@@ -321,3 +321,5 @@ A run is a data block (P, CLAIM, and the referee's REF_VALID / REF_ENERGY for th
 - WHAT IT WAS a soundness-only test battery · KILLED BY known-bad 2, which passed it · CAUSE on 10-bead chains the bonds ceiling has so much slack that a formula error stays above the truth · REPLACED BY SOUND + RECOUNT · WHY IT'S KEPT a loose bound hides small mistakes in its slack, so a bound needs an independent recount as well as a soundness test
 
 **`palette.i13`:** every member of the firm chooses its own colour from a number its own work produced this session. Hue = fingerprint mod 360, saturation = 30 + (fingerprint ÷ 360) mod 41. Five of seven chose a blue (211–268°), the referee a sea-green (159°), the bounder an olive (77°). The open publisher seat has no work yet, so no colour.
+
+- **Correction (v0+8.1, 2026-12-01):** the line above says five of seven chose a blue (211–268°). 268° renders violet. Four chose blue (211–238°), the second referee chose violet (268°).
