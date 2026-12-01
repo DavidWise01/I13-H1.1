@@ -1,0 +1,45 @@
+// PALETTE v0: hand-written I-13. Every member of the firm chooses its own colour.
+// Nobody picks for them: each one's hue and saturation come from a number its own work produced
+// this session (a score, a seal, a signature, a step count). An unhired seat has no work, so no colour.
+//   hue        = fingerprint mod 360
+//   saturation = 30 + (fingerprint / 360, whole part) mod 41, so 30..70 percent: muted enough for newsprint
+
+def hue(I f) {
+    -> f % 360
+}
+
+def sat(I f) {
+    I whole <- (f - f % 360) / 360
+    -> 30 + whole % 41
+}
+
+// the runner: the best fold it found that the referee signed (591 contacts)
+I RUNNER_PRINT <- 591
+// the referee: the contact signature of that -591 fold
+I REFEREE_PRINT <- 1200886719
+// the archivist: the closing seal of the archive's four volumes
+I ARCHIVIST_PRINT <- 1300460638
+// the challenger: steps for all nine trials against archivist v0+1
+I CHALLENGER_PRINT <- 549950
+// the conductor: steps for its own twelve-case test battery
+I CONDUCTOR_PRINT <- 1651
+// the second referee: steps to judge the -591 fold
+I SECOND_PRINT <- 1772188
+// the bounder: the ceiling it computed (797)
+I BOUNDER_PRINT <- 797
+
+I RUNNER_HUE <- hue(RUNNER_PRINT)
+I RUNNER_SAT <- sat(RUNNER_PRINT)
+I REFEREE_HUE <- hue(REFEREE_PRINT)
+I REFEREE_SAT <- sat(REFEREE_PRINT)
+I ARCHIVIST_HUE <- hue(ARCHIVIST_PRINT)
+I ARCHIVIST_SAT <- sat(ARCHIVIST_PRINT)
+I CHALLENGER_HUE <- hue(CHALLENGER_PRINT)
+I CHALLENGER_SAT <- sat(CHALLENGER_PRINT)
+I CONDUCTOR_HUE <- hue(CONDUCTOR_PRINT)
+I CONDUCTOR_SAT <- sat(CONDUCTOR_PRINT)
+I SECOND_HUE <- hue(SECOND_PRINT)
+I SECOND_SAT <- sat(SECOND_PRINT)
+I BOUNDER_HUE <- hue(BOUNDER_PRINT)
+I BOUNDER_SAT <- sat(BOUNDER_PRINT)
+// the publisher's seat is open: no work, no fingerprint, no colour yet

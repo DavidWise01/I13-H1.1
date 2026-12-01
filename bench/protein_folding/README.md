@@ -298,3 +298,26 @@ A run is a data block (P, CLAIM, and the referee's REF_VALID / REF_ENERGY for th
 
 **Graveyard:**
 - WHAT IT WAS the first second referee (every bead pair for collisions, every H–H pair for contacts) · KILLED BY the VM's 8,000,000-step ceiling, on every fold · CAUSE 267,000 pairs at ~30 steps each; I estimated the cost instead of measuring it · REPLACED BY sort + binary search, about 1.78M steps · WHY IT'S KEPT the cheaper algorithm is also the more independent one; the step ceiling pushed the design somewhere better
+
+---
+## v0+8 · 2026-12-01 · the bounder (hand-written I-13) and the palette
+
+`bounder.i13` computes three independent ceilings on H–H contacts in the 3D cubic lattice, from counting alone, and takes the lowest:
+- **PARITY:** bonds alternate checkerboard colour, so every contact joins an even H to an odd H. Contacts ≤ the free faces of either side (4 per bead, 5 at a chain end).
+- **BONDS:** every face of every H bead is a contact, an H–H bond, an H–P bond, or open. So 6nH = 2C + 2bHH + bHP + rest, giving C ≤ (6nH − bHP)/2 − bHH.
+- **SURFACE:** the same face count using the H set's outer surface, which is at least 6k where k³ ≤ nH² (projection areas, Loomis–Whitney). So C ≤ (6nH − 6k)/2 − bHH.
+
+**N1 (LIT, 81,676 steps):** parity **797**, bonds 798, surface 946, so the **ceiling is 797** and the gap to −591 is 206. The bounder did not shrink 797. This sequence has 619 H–P bonds out of 730, so the H beads are short of faces before geometry matters, and a tighter ceiling needs more than counting.
+
+**`bounder_test.i13`** (12 chains of 10–11 beads, solved exactly outside I-13):
+- **SOUND:** every ceiling ≥ the true maximum. 12/12. The ceilings sit 38 contacts above the truth in total, and none is exactly tight.
+- **RECOUNT:** every ceiling, and N1's three, equals the same formulas computed independently outside I-13. 12/12, N1 ✓. **VERDICT 1.**
+- **Known-bads, each VERDICT 0:**
+  - parity halved → SOUND 11
+  - surface overstated → SOUND 6
+  - **H–H bonds subtracted twice → SOUND 12** (missed) but RECOUNT 0 (caught)
+
+**Graveyard:**
+- WHAT IT WAS a soundness-only test battery · KILLED BY known-bad 2, which passed it · CAUSE on 10-bead chains the bonds ceiling has so much slack that a formula error stays above the truth · REPLACED BY SOUND + RECOUNT · WHY IT'S KEPT a loose bound hides small mistakes in its slack, so a bound needs an independent recount as well as a soundness test
+
+**`palette.i13`:** every member of the firm chooses its own colour from a number its own work produced this session. Hue = fingerprint mod 360, saturation = 30 + (fingerprint ÷ 360) mod 41. Five of seven chose a blue (211–268°), the referee a sea-green (159°), the bounder an olive (77°). The open publisher seat has no work yet, so no colour.

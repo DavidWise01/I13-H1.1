@@ -1,0 +1,88 @@
+// BOUNDER v0: hand-written I-13. Knows the ceiling: the most H-H contacts any fold of a chain could have.
+// Three independent ceilings on the 3D cubic lattice, each derived from counting, and the lowest wins.
+//
+//   PARITY   the grid is a checkerboard and bonds alternate colour, so every contact joins an even bead
+//            to an odd bead. An H bead has 4 free faces (5 at a chain end), so
+//            contacts <= the free faces of the even H beads, and <= those of the odd H beads.
+//   BONDS    every face of every H bead is one of: a contact (counted from both ends), an H-H bond
+//            (both ends), an H-P bond, or a face toward P or empty space. So
+//            6 nH = 2 contacts + 2 bHH + bHP + rest   =>   contacts <= (6 nH - bHP) / 2 - bHH
+//   SURFACE  the same face count, but with the H set's whole outer surface instead of bHP. Each grid
+//            line through the set leaves it twice, and the set has at least 3 n^(2/3) such lines
+//            (projection areas, Loomis-Whitney), so the surface is at least 6 n^(2/3). With k the
+//            largest whole number where k^3 <= n^2, the surface is at least 6k, and
+//            contacts <= (6 nH - 6k) / 2 - bHH
+//
+// The counts come from a sequence: N1's own rule, or an array of 1s and 0s for test chains.
+// A logic benchmark on the HP lattice model, not a physical protein model.
+
+def is_hydrophobic(I index) {
+    I groups_of_three <- (index - index % 3) / 3
+    I marker <- (index * 17 + groups_of_three + 5) % 11
+    if marker < 6 { -> 1 }
+    -> 0
+}
+
+def face_cap(I i, I n) {
+    if i == 0 { -> 5 }
+    if i == n - 1 { -> 5 }
+    -> 4
+}
+
+// A = [even H faces, odd H faces, nH, bHH, bHP]; h is bead i's type, prev the type before it
+def tally(I A, I i, I n, I h, I prev) {
+    if h == 1 {
+        A[2] <- A[2] + 1
+        if i % 2 == 0 { A[0] <- A[0] + face_cap(i, n) }
+        if i % 2 == 1 { A[1] <- A[1] + face_cap(i, n) }
+    }
+    if i > 0 {
+        if h + prev == 2 { A[3] <- A[3] + 1 }
+        if h + prev == 1 { A[4] <- A[4] + 1 }
+    }
+    -> A
+}
+
+def counts_rule(I A, I i, I n, I prev) {
+    if i >= n { -> A }
+    I h <- is_hydrophobic(i)
+    -> counts_rule(tally(A, i, n, h, prev), i + 1, n, h)
+}
+
+def counts_array(I A, I H, I i, I n, I prev) {
+    if i >= n { -> A }
+    -> counts_array(tally(A, i, n, H[i], prev), H, i + 1, n, H[i])
+}
+
+// largest k with k^3 <= m
+def cube_floor(I m, I k) {
+    if (k + 1) * (k + 1) * (k + 1) > m { -> k }
+    -> cube_floor(m, k + 1)
+}
+
+def half_floor(I v) {
+    -> (v - v % 2) / 2
+}
+
+def low(I a, I b) {
+    if a < b { -> a }
+    -> b
+}
+
+// returns [ceiling, parity, bonds, surface]
+def ceilings(I A) {
+    I nh <- A[2]
+    I parity <- low(A[0], A[1])
+    I bonds <- half_floor(6 * nh - A[4]) - A[3]
+    I k <- cube_floor(nh * nh, 0)
+    I surface <- half_floor(6 * nh - 6 * k) - A[3]
+    -> [low(parity, low(bonds, surface)), parity, bonds, surface]
+}
+
+I N1C <- ceilings(counts_rule([0, 0, 0, 0, 0], 0, 731, 0))
+I CEILING <- N1C[0]
+I PARITY_CEILING <- N1C[1]
+I BONDS_CEILING <- N1C[2]
+I SURFACE_CEILING <- N1C[3]
+I FLOOR_ON_FILE <- 591
+I GAP <- CEILING - FLOOR_ON_FILE

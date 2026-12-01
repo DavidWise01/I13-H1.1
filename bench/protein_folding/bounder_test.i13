@@ -1,0 +1,112 @@
+// BOUNDER TEST v0: hand-written checks + a data block of small chains solved exactly outside I-13.
+// Two kinds of check:
+//   SOUND    every ceiling must be at or above the true maximum (a ceiling below it would be a lie)
+//   RECOUNT  every ceiling must equal the same formula computed independently outside I-13. This catches
+//            a formula error that SOUND can't see, because a loose ceiling hides small mistakes in its slack.
+// A run is assembled as:  bounder.i13  +  this file.
+
+def sound(I H, I n, I exact) {
+    I c <- ceilings(counts_array([0, 0, 0, 0, 0], H, 0, n, 0))
+    I ok <- 1
+    if c[1] < exact { ok <- 0 }
+    if c[2] < exact { ok <- 0 }
+    if c[3] < exact { ok <- 0 }
+    -> ok
+}
+
+def slack(I H, I n, I exact) {
+    I c <- ceilings(counts_array([0, 0, 0, 0, 0], H, 0, n, 0))
+    -> c[0] - exact
+}
+
+def recount(I H, I n, I want_p, I want_b, I want_s) {
+    I c <- ceilings(counts_array([0, 0, 0, 0, 0], H, 0, n, 0))
+    if c[1] == want_p { if c[2] == want_b { if c[3] == want_s { -> 1 } } }
+    -> 0
+}
+
+I RECOUNT <- 0
+I SOUND <- 0
+I CASES <- 0
+I TOTAL_SLACK <- 0
+I TIGHT <- 0
+
+// 1010011010  exact 3
+SOUND <- SOUND + sound([1, 0, 1, 0, 0, 1, 1, 0, 1, 0], 10, 3)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 0, 1, 0, 0, 1, 1, 0, 1, 0], 10, 3)
+if slack([1, 0, 1, 0, 0, 1, 1, 0, 1, 0], 10, 3) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 1111111111  exact 6
+SOUND <- SOUND + sound([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 10, 6)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 10, 6)
+if slack([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 10, 6) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 10010010011  exact 4
+SOUND <- SOUND + sound([1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1], 11, 4)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1], 11, 4)
+if slack([1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1], 11, 4) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 01101101101  exact 5
+SOUND <- SOUND + sound([0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1], 11, 5)
+TOTAL_SLACK <- TOTAL_SLACK + slack([0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1], 11, 5)
+if slack([0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1], 11, 5) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 0011011110  exact 3
+SOUND <- SOUND + sound([0, 0, 1, 1, 0, 1, 1, 1, 1, 0], 10, 3)
+TOTAL_SLACK <- TOTAL_SLACK + slack([0, 0, 1, 1, 0, 1, 1, 1, 1, 0], 10, 3)
+if slack([0, 0, 1, 1, 0, 1, 1, 1, 1, 0], 10, 3) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 01011111011  exact 5
+SOUND <- SOUND + sound([0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1], 11, 5)
+TOTAL_SLACK <- TOTAL_SLACK + slack([0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1], 11, 5)
+if slack([0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1], 11, 5) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 11001100010  exact 3
+SOUND <- SOUND + sound([1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0], 11, 3)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0], 11, 3)
+if slack([1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0], 11, 3) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 10110111011  exact 6
+SOUND <- SOUND + sound([1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], 11, 6)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], 11, 6)
+if slack([1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], 11, 6) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 0111011101  exact 3
+SOUND <- SOUND + sound([0, 1, 1, 1, 0, 1, 1, 1, 0, 1], 10, 3)
+TOTAL_SLACK <- TOTAL_SLACK + slack([0, 1, 1, 1, 0, 1, 1, 1, 0, 1], 10, 3)
+if slack([0, 1, 1, 1, 0, 1, 1, 1, 0, 1], 10, 3) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 11011010111  exact 5
+SOUND <- SOUND + sound([1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1], 11, 5)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1], 11, 5)
+if slack([1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1], 11, 5) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 00111011000  exact 2
+SOUND <- SOUND + sound([0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0], 11, 2)
+TOTAL_SLACK <- TOTAL_SLACK + slack([0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0], 11, 2)
+if slack([0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0], 11, 2) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+// 1000011011  exact 3
+SOUND <- SOUND + sound([1, 0, 0, 0, 0, 1, 1, 0, 1, 1], 10, 3)
+TOTAL_SLACK <- TOTAL_SLACK + slack([1, 0, 0, 0, 0, 1, 1, 0, 1, 1], 10, 3)
+if slack([1, 0, 0, 0, 0, 1, 1, 0, 1, 1], 10, 3) == 0 { TIGHT <- TIGHT + 1 }
+CASES <- CASES + 1
+
+RECOUNT <- RECOUNT + recount([1, 0, 1, 0, 0, 1, 1, 0, 1, 0], 10, 4, 10, 8)
+RECOUNT <- RECOUNT + recount([1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 10, 21, 21, 9)
+RECOUNT <- RECOUNT + recount([1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1], 11, 8, 11, 8)
+RECOUNT <- RECOUNT + recount([0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1], 11, 12, 14, 9)
+RECOUNT <- RECOUNT + recount([0, 0, 1, 1, 0, 1, 1, 1, 1, 0], 10, 12, 12, 5)
+RECOUNT <- RECOUNT + recount([0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1], 11, 13, 16, 7)
+RECOUNT <- RECOUNT + recount([1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0], 11, 9, 10, 7)
+RECOUNT <- RECOUNT + recount([1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1], 11, 16, 17, 8)
+RECOUNT <- RECOUNT + recount([0, 1, 1, 1, 0, 1, 1, 1, 0, 1], 10, 8, 14, 8)
+RECOUNT <- RECOUNT + recount([1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1], 11, 12, 17, 8)
+RECOUNT <- RECOUNT + recount([0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0], 11, 8, 10, 6)
+RECOUNT <- RECOUNT + recount([1, 0, 0, 0, 0, 1, 1, 0, 1, 1], 10, 9, 11, 7)
+// N1, recounted outside I-13: parity 797, bonds 798, surface 946
+I N1_RECOUNT <- 0
+if PARITY_CEILING == 797 { if BONDS_CEILING == 798 { if SURFACE_CEILING == 946 { N1_RECOUNT <- 1 } } }
+
+I VERDICT <- 0
+if SOUND == CASES { if RECOUNT == CASES { if N1_RECOUNT == 1 { VERDICT <- 1 } } }
