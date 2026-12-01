@@ -131,3 +131,26 @@ The solution witness is `[34,35,35,36]`; the membrane witness is
 charge surrogate from `18` to `20`, but region topology stays fixed. A
 `[140,0,0,0]` single-fold answer is explicitly rejected. This is an ensemble
 preservation benchmark, not a claim to solve α-synuclein aggregation dynamics.
+
+---
+## v0+1 · 2026-12-01 · N0 — exact folding by branch and bound
+
+N1–N13 **check** folds they are given. N0 is the first bench that **finds** one. It does an exact search over every 2D square-lattice fold of a 14-bead HP chain, pruning any partial chain that can no longer beat the best fold found so far.
+
+- `n0_exact_14.i13`: sequence `HPHPPHHPHPPHPH`. It finds the minimum **−6** in exactly **9,340** nodes, against 174,556 unpruned, and sets VERDICT=1 only if both numbers match the references.
+- `n0_reference.py`: the same search in Python, plus brute force with pruning off. The oracle minimum comes from brute force, independently of the search.
+- `gen_n0.py`: writes the .i13 for any sequence, since array literals have to be written out in full.
+- Grid parity: bead j always sits on a cell with (x+y)%2 == j%2. So only same-parity beads can block a cell and only opposite-parity beads can touch it, and each scan skips every other bead. That cut steps enough for 14 beads to fit the VM's 8,000,000-step ceiling.
+
+**Known-bad inputs (each must set VERDICT=0):**
+- bound tightened by 2 gives −5
+- a bead's contact scan starting at k−1 counts its bonded neighbour and gives −7
+- an occupancy stride of 3 lets beads overlap and gives −10
+- the sequence changed with the oracle left alone gives VERDICT 0
+
+**Limit (LIT):** 15 beads and up exceed 8,000,000 VM steps. The Wasm backend's 1 MiB array arena is smaller than the copies the search makes. Going larger needs a tighter bound, a raised ceiling (the author's call), or the sampling route.
+
+**Finding on N1 (LIT):** N1's fold is computed from the residue index, so its −365 is the energy of one chosen shape. A 3D end+corner Metropolis search starting from that shape reached **−374**, with chain validity and energy recounted at the end. So −365 is not the minimum for N1's sequence. The run was time-boxed and is not byte-reproducible; saving that fold so N1's own code can score it is the next step.
+
+**Graveyard:**
+WHAT IT WAS diagonal-contact known-bad · KILLED BY the parity scan · CAUSE diagonal cells share a bead's parity, so the opposite-parity contact scan never visits them and the mutation can't fire · REPLACED BY the bonded-neighbour known-bad · WHY IT'S KEPT it shows a known-bad can be made unreachable by a correct optimisation, and has to be rechecked after every one
