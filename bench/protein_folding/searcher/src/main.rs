@@ -7,9 +7,12 @@
 //! also writes <out>.line: a ready-to-append entry for archivist.i13
 //! A logic benchmark on the HP lattice model, not a physical protein model.
 
-use std::{env, fs, thread, time::Instant};
+use std::{env, fs, sync::OnceLock, thread, time::Instant};
 
-const N: usize = 731;
+/// the chain being folded: N1 by default, or any H/P string given with --seq (v0+1)
+static SEQ: OnceLock<Vec<bool>> = OnceLock::new();
+#[inline]
+fn nn() -> usize { SEQ.get().unwrap().len() }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
 const DIRS: [[i32; 3]; 6] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
@@ -28,6 +31,14 @@ fn serpentine(i: usize) -> [i32; 3] {
     let col = (i % 9) as i32;
     let x = if (row + z) % 2 == 0 { col } else { 8 - col };
     [x + 60, y + 60, z + 60]
+}
+
+/// any chain up to 1000 beads: rows of 10 in one plane, inside the legal range
+fn flat_snake(i: usize) -> [i32; 3] {
+    let row = (i / 10) as i32;
+    let col = (i % 10) as i32;
+    let x = if row % 2 == 0 { col } else { 9 - col };
+    [x + 60, row + 14, 64]
 }
 
 struct Rng(u64);
@@ -85,10 +96,10 @@ impl Chain {
             assert!(grid[gi(q)] == 0, "start fold collides at bead {}", i);
             grid[gi(q)] = (i + 1) as u16;
         }
-        for i in 1..N {
+        for i in 1..nn() {
             assert!(adj(p[i - 1], p[i]), "start fold has a broken bond at {}", i);
         }
-        Chain { h: (0..N).map(hydro).collect(), p, grid, mark: vec![false; N] }
+        Chain { h: SEQ.get().unwrap().clone(), p, grid, mark: vec![false; nn()] }
     }
     #[inline]
     fn at(&self, q: [i32; 3]) -> Option<usize> {
@@ -98,7 +109,7 @@ impl Chain {
     /// full recount, used only for checks
     fn energy(&self) -> i32 {
         let mut c = 0;
-        for i in 0..N {
+        for i in 0..nn() {
             if !self.h[i] { continue; }
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
@@ -137,7 +148,7 @@ impl Chain {
         if ok {
             for &(i, q) in mv { self.p[i] = q; }
             for &(i, _) in mv {
-                if (i > 0 && !adj(self.p[i], self.p[i - 1])) || (i + 1 < N && !adj(self.p[i], self.p[i + 1])) {
+                if (i > 0 && !adj(self.p[i], self.p[i - 1])) || (i + 1 < nn() && !adj(self.p[i], self.p[i + 1])) {
                     ok = false;
                     break;
                 }
@@ -164,9 +175,9 @@ impl Chain {
 fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
     out.clear();
     let fwd = rng.below(2) == 0;
-    let m = |k: isize| -> usize { if fwd { k as usize } else { N - 1 - k as usize } };
-    let k = rng.below(N) as isize;
-    if k == N as isize - 1 {
+    let m = |k: isize| -> usize { if fwd { k as usize } else { nn() - 1 - k as usize } };
+    let k = rng.below(nn()) as isize;
+    if k == nn() as isize - 1 {
         // free end: hop to any empty neighbour of its bonded partner
         let q = add(ch.p[m(k - 1)], DIRS[rng.below(6)]);
         if !inb(q) || ch.at(q).is_some() { return false; }
@@ -245,15 +256,25 @@ fn main() {
     let secs: f64 = a.get(1).and_then(|s| s.parse().ok()).unwrap_or(60.0);
     let seed: u64 = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(1);
     let out = a.get(3).cloned().unwrap_or("best_fold.json".into());
+    let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
+    let name = match &custom {
+        Some(q) => {
+            assert!(q.len() >= 2 && q.len() <= 1000 && q.chars().all(|c| c == 'H' || c == 'P'), "--seq takes 2..1000 letters of H and P");
+            SEQ.set(q.chars().map(|c| c == 'H').collect()).unwrap();
+            format!("custom-{}", q.len())
+        }
+        None => { SEQ.set((0..731).map(hydro).collect()).unwrap(); "N1-731".to_string() }
+    };
     let start: Vec<[i32; 3]> = match a.iter().position(|s| s == "--from").and_then(|i| a.get(i + 1)) {
         Some(f) if f != "serpentine" => {
             let txt = fs::read_to_string(f).expect("read start fold");
             let nums: Vec<i32> = txt[txt.find("\"coords\"").unwrap()..]
                 .split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|s| !s.is_empty())
                 .map(|s| s.parse().unwrap()).collect();
-            nums.chunks(3).take(N).map(|c| [c[0], c[1], c[2]]).collect()
+            nums.chunks(3).take(nn()).map(|c| [c[0], c[1], c[2]]).collect()
         }
-        _ => (0..N).map(serpentine).collect(),
+        _ if custom.is_some() => (0..nn()).map(flat_snake).collect(),
+        _ => (0..nn()).map(serpentine).collect(),
     };
     let threads = thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     let hs: Vec<_> = (0..threads)
@@ -268,8 +289,8 @@ fn main() {
     let check = Chain::new(p.clone()).energy(); // independent rebuild: legal fold + recount
     assert_eq!(*best, check, "best fold failed its own recount");
     let coords: Vec<String> = p.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
-    fs::write(&out, format!("{{\"chain\":\"N1-731\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"coords\":[{}]}}\n",
-        best, secs, seed, threads, coords.join(","))).unwrap();
+    fs::write(&out, format!("{{\"chain\":\"{}\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"coords\":[{}]}}\n",
+        name, best, secs, seed, threads, coords.join(","))).unwrap();
     // the archivist's entry line: packed cells p = x*128*128 + y*128 + z, ready to append to a volume
     let packed: Vec<String> = p.iter().map(|q| (q[0] * 16384 + q[1] * 128 + q[2]).to_string()).collect();
     let line = out.trim_end_matches(".json").to_string() + ".line";

@@ -349,3 +349,35 @@ Live run on the real volumes: vol1 → vol2 → vol2 again (refused, 33) → vol
 **Colour (palette v0+1):** 1465543069 gives hue 349, saturation 51. That's crimson, the only red on the team.
 
 **The firm's name: Even, Odd & Partners.** Every contact on the lattice joins an even bead to an odd one. The referee's collision rule, the Bounder's 797 and the jumping scan all come from that one fact. The firm also works in pairs: one finds, one checks.
+
+## v0+10 (2026-12-01): fold any chain
+
+Until now the runner and the second referee were wired to N1 alone. Both now take any chain.
+- The runner takes `--seq <H/P string>` (2–1000 beads). Without it, it runs N1 exactly as before.
+- `fold_any.sh` runs the pipeline: runner (Rust) ~~> second referee (I-13, with the sequence read from an array) ~~> bounder (I-13 ceiling).
+- If the refereed score equals the ceiling, the fold is **proven best**.
+
+The second referee's algorithm is unchanged; only `N` and `hydro` are substituted when the run is assembled.
+
+| chain | runner | refereed | ceiling | result |
+|---|---|---|---|---|
+| 12 small chains, exact best known | 12/12 hit, 0.5 s each | | | **LIT** |
+| all-H, 27 | −28 | signed | −28 | **PROVEN BEST** (the 3×3×3 cube) |
+| all-H, 64 | −81 | signed | −81 | **PROVEN BEST** (the 4×4×4 cube) |
+| 20 beads, the 2D go-to fold's chain, folded in 3D | −11 | signed | −16 | gap 5 |
+| 26 beads | −17 | signed | −21 | gap 4 |
+| random 100 (seed 2026) | −54…−57 | signed | −66 | gap 9; a 30 s run beat the 6 s runs |
+| random 300 (seed 1201) | −235 | signed | −299 | gap 64 |
+
+Known-bads, all caught by the second referee:
+- claim inflated by 1: VERDICT 0
+- one bead nudged: BONDS 0
+- two beads in one cell: CLASH
+
+AMBER: on mixed chains the gap is still open. A gap means either the search is short or the ceiling is loose, and nothing here can tell which.
+
+Not yet per-chain:
+- Patricia (`gen_referee.py` is N1-only)
+- the archivist and the publisher (both key on N1's ledger)
+
+Folding is still on the HP lattice: two letters on a grid, not a real protein.
