@@ -1,0 +1,110 @@
+// PUBLISHER TEST v0: hand-written. Assembled as  publisher.i13 + this file.
+// Ledgers below are the four real archive closings (vol1..vol4). Expected PUBs come from a separate Python mirror.
+
+I V1 <- [1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0]
+I V2 <- [2, 1, 0, 1, -591, 1, 1756878955, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0]
+I V3 <- [3, 1, 1, 1, -591, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0]
+I V4 <- [4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0]
+
+def is(I got, I want) {
+    if got == want { -> 1 }
+    -> 0
+}
+
+// ---- publishing: the true sequence must go through, every bad closing must be refused with the right code
+I GOOD <- 0
+GOOD <- GOOD + is(decide(ZERO, V1), 0)
+GOOD <- GOOD + is(decide(V1, V2), 0)
+GOOD <- GOOD + is(decide(V2, V3), 0)
+GOOD <- GOOD + is(decide(V3, V4), 0)
+
+I REFUSED <- 0
+I BAD <- 0
+def bad(I P, I N, I want) {
+    -> is(decide(P, N), want)
+}
+I W <- V4
+W[0] <- 5
+REFUSED <- REFUSED + bad(V3, W, 21)
+BAD <- BAD + 1
+W <- V4
+W[1] <- 9
+W[0] <- 11
+REFUSED <- REFUSED + bad(V3, W, 22)
+BAD <- BAD + 1
+W <- V4
+W[9] <- 0
+REFUSED <- REFUSED + bad(V3, W, 23)
+BAD <- BAD + 1
+W <- V4
+W[5] <- 9
+REFUSED <- REFUSED + bad(V3, W, 24)
+BAD <- BAD + 1
+W <- V4
+W[4] <- 3
+REFUSED <- REFUSED + bad(V3, W, 25)
+BAD <- BAD + 1
+W <- V4
+W[7] <- 12345
+REFUSED <- REFUSED + bad(V3, W, 26)
+BAD <- BAD + 1
+REFUSED <- REFUSED + bad(V4, V2, 31)
+BAD <- BAD + 1
+W <- V3
+W[6] <- 1
+REFUSED <- REFUSED + bad(V3, W, 32)
+BAD <- BAD + 1
+REFUSED <- REFUSED + bad(V4, V4, 33)
+BAD <- BAD + 1
+W <- V3
+W[0] <- 4
+W[2] <- 0
+W[3] <- 3
+REFUSED <- REFUSED + bad(V3, W, 34)
+BAD <- BAD + 1
+W <- V4
+W[4] <- -580
+REFUSED <- REFUSED + bad(V3, W, 35)
+BAD <- BAD + 1
+W <- V4
+W[8] <- 777
+W[7] <- 1676613695
+REFUSED <- REFUSED + bad(V3, W, 36)
+BAD <- BAD + 1
+W <- V4
+W[6] <- 774377615
+REFUSED <- REFUSED + bad(V3, W, 37)
+BAD <- BAD + 1
+
+// ---- the PUB chain must match the Python mirror line for line
+I PUB1 <- publish(0, 1, V1)
+I PUB2 <- publish(PUB1, 2, V2)
+I PUB3 <- publish(PUB2, 3, V3)
+I PUB4 <- publish(PUB3, 4, V4)
+I MIRROR <- is(PUB1, 1403649791) + is(PUB2, 89866631) + is(PUB3, 692431418) + is(PUB4, 1465543069)
+
+// ---- the audit: the true log reads clean; each tampering is caught at the right line with the right code
+I LOG <- [1, 1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 1403649791, 2, 2, 1, 0, 1, -591, 1, 1756878955, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 89866631, 3, 3, 1, 1, 1, -591, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 692431418, 4, 4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0, 1465543069]
+I A <- audit(LOG, 0, 4, 0, ZERO)
+I CLEAN <- is(A[0], 0) * is(A[2], PUB4)
+I CAUGHT <- 0
+I EDIT <- [1, 1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 1403649791, 2, 2, 1, 0, 1, -591, 1, 1756878955, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 89866631, 3, 3, 1, 1, 1, -592, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 692431418, 4, 4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0, 1465543069]
+A <- audit(EDIT, 0, 4, 0, ZERO)
+CAUGHT <- CAUGHT + is(A[0], 42) * is(A[1], 3)
+I DROP <- [1, 1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 1403649791, 3, 3, 1, 1, 1, -591, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 692431418, 4, 4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0, 1465543069]
+A <- audit(DROP, 0, 3, 0, ZERO)
+CAUGHT <- CAUGHT + is(A[0], 41) * is(A[1], 2)
+I SWAP <- [1, 1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 1403649791, 3, 3, 1, 1, 1, -591, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 692431418, 2, 2, 1, 0, 1, -591, 1, 1756878955, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 89866631, 4, 4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0, 1465543069]
+A <- audit(SWAP, 0, 4, 0, ZERO)
+CAUGHT <- CAUGHT + is(A[0], 41) * is(A[1], 2)
+I FORGE <- [1, 1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 1403649791, 2, 2, 1, 0, 1, -591, 1, 1756878955, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 89866631, 3, 3, 1, 1, 1, -591, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 692431418, 4, 4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0, 1465543070]
+A <- audit(FORGE, 0, 4, 0, ZERO)
+CAUGHT <- CAUGHT + is(A[0], 42) * is(A[1], 4)
+
+// ---- the honest limit: drop line 2 and RE-SEAL everything after it. The log is self-consistent again,
+// so the audit passes. Only a copy of an old PUB kept OUTSIDE the log catches it.
+I REWRITE <- [1, 1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 1403649791, 2, 3, 1, 1, 1, -591, 1, 774377615, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0, 613627766, 3, 4, 2, 1, 1, -591, 1, 1300460638, 1676613695, 1200886719, 1676613695, 0, 0, 0, 0, 0, 0, 1143508067]
+A <- audit(REWRITE, 0, 3, 0, ZERO)
+I REWRITE_AUDIT_PASSES <- is(A[0], 0)
+I REWRITE_ANCHOR_CATCHES <- 1 - anchored(REWRITE, 3, 2, 89866631)
+I TRUE_ANCHOR_HOLDS <- anchored(LOG, 4, 2, 89866631)

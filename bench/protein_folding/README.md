@@ -323,3 +323,29 @@ A run is a data block (P, CLAIM, and the referee's REF_VALID / REF_ENERGY for th
 **`palette.i13`:** every member of the firm chooses its own colour from a number its own work produced this session. Hue = fingerprint mod 360, saturation = 30 + (fingerprint ÷ 360) mod 41. Five of seven chose a blue (211–268°), the referee a sea-green (159°), the bounder an olive (77°). The open publisher seat has no work yet, so no colour.
 
 - **Correction (v0+8.1, 2026-12-01):** the line above says five of seven chose a blue (211–268°). 268° renders violet. Four chose blue (211–238°), the second referee chose violet (268°).
+
+## v0+9 (2026-12-01): the Publisher, and the firm's name
+
+The last seat. `publisher.i13` is hand-written I-13; `publish.sh` is its hands; the log is `seals/PUBLISHED.log`.
+**Where seals go:** that call wasn't made, so it defaults to an append-only log in this repo. Pointing it at the public corpus as well is one copy step, and it is the step that closes the gap below.
+
+- A line is `[line no., 16 closing slots, PUB]`, where PUB(k) = seal(seal(PUB(k-1), k), digest(closing k)).
+- `decide(P, N)` refuses on 13 codes (21–26 for a closing that isn't a possible ledger, 31–37 for one that can't follow the last line). `audit` re-reads the log from line 1 (41 = line order, 42 = seal mismatch).
+- The Publisher re-runs each volume itself. It never takes a closing someone hands it.
+
+Test (`publisher.i13 + publisher_test.i13`, 29,683 steps), green on the first run:
+- **LIT:** 4/4 true closings publish, and 13/13 forged closings are refused with the right code.
+- **LIT:** all 4 PUBs match a separate Python mirror.
+- **LIT:** the audit catches 4 of 4 tamperings (edit, drop, swap, forged seal) at the right line.
+- **AMBER:** if a line is dropped and every later line is re-sealed, the log reads clean. **Only an outside copy of an old PUB catches it**, and that case is tested too (`REWRITE_ANCHOR_CATCHES = 1`).
+
+Planted bugs, all caught:
+- no worse-best check: REFUSED 12/13
+- PUB ignores the line number: MIRROR 0/4
+- no line-order check: CAUGHT 2/4
+
+Live run on the real volumes: vol1 → vol2 → vol2 again (refused, 33) → vol3 → vol4 → vol1 again (refused, 31). The log has 4 lines, the audit is clean, and LAST PUB = 1465543069. A copy with one number edited is caught by the audit at line 3, code 42.
+
+**Colour (palette v0+1):** 1465543069 gives hue 349, saturation 51. That's crimson, the only red on the team.
+
+**The firm's name: Even, Odd & Partners.** Every contact on the lattice joins an even bead to an odd one. The referee's collision rule, the Bounder's 797 and the jumping scan all come from that one fact. The firm also works in pairs: one finds, one checks.

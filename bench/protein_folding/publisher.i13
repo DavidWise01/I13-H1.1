@@ -1,0 +1,121 @@
+// PUBLISHER v0: hand-written I-13. The last seat of the firm.
+// The archivist keeps the books inside the house. The publisher posts each closing outside it, one line at a time,
+// to an append-only seal log. A line is published only if the archive's closing could honestly follow the last one.
+//
+// A published line is 18 numbers:  [line number, the 16 closing ledger slots, PUB]
+//   PUB(k) = seal(seal(PUB(k-1), k), digest(closing k)),  PUB(0) = 0
+// so every line carries the whole history before it. Change one number anywhere and every later PUB is wrong.
+//
+// Refusal codes (0 = publish):
+//   21 counts don't add up (entries != accepted + rejected + duplicates)
+//   22 more accepted folds than the archive has signature slots
+//   23 number of filed signatures != accepted
+//   24 best entry points outside the entries
+//   25 a best energy above zero
+//   26 last signature isn't one of the filed signatures
+//   31 the archive shrank          32 same length, different chain: history was rewritten
+//   33 nothing new to publish      34 a count went backwards
+//   35 the best energy got worse   36 an earlier signature was changed
+//   37 new entries but the chain didn't move
+// Log-reading codes (the audit):
+//   41 line number out of order (a line dropped, swapped or inserted)
+//   42 PUB doesn't match: the line, or one before it, was edited
+
+I PRIME <- 2147483647
+I MIX <- 1000003
+
+def seal(I c, I v) {
+    -> (c * MIX + v) % PRIME
+}
+
+def digest(I L, I k, I d) {
+    if k >= 16 { -> d }
+    -> digest(L, k + 1, seal(d, L[k] + 1000000))
+}
+
+def filed(I L, I k, I n) {
+    if k >= 16 { -> n }
+    if L[k] != 0 { -> filed(L, k + 1, n + 1) }
+    -> filed(L, k + 1, n)
+}
+
+def among(I L, I s, I k, I n) {
+    if k >= n { -> 0 }
+    if L[8 + k] == s { -> 1 }
+    -> among(L, s, k + 1, n)
+}
+
+def prefix(I N, I P, I k, I n) {
+    if k >= n { -> 1 }
+    if N[8 + k] != P[8 + k] { -> 0 }
+    -> prefix(N, P, k + 1, n)
+}
+
+// is this closing a possible ledger at all?
+def well_formed(I N) {
+    if N[0] != N[1] + N[2] + N[3] { -> 21 }
+    if N[1] > 8 { -> 22 }
+    if filed(N, 8, 0) != N[1] { -> 23 }
+    if N[1] > 0 {
+        if N[5] < 1 { -> 24 }
+        if N[5] > N[0] { -> 24 }
+        if N[4] > 0 { -> 25 }
+        if among(N, N[7], 0, N[1]) == 0 { -> 26 }
+    }
+    -> 0
+}
+
+// can closing N honestly follow the last published closing P?
+def follows(I P, I N) {
+    if N[0] < P[0] { -> 31 }
+    if N[0] == P[0] {
+        if N[6] != P[6] { -> 32 }
+        -> 33
+    }
+    if N[1] < P[1] { -> 34 }
+    if N[2] < P[2] { -> 34 }
+    if N[3] < P[3] { -> 34 }
+    if N[4] > P[4] { -> 35 }
+    if prefix(N, P, 0, P[1]) == 0 { -> 36 }
+    if N[6] == P[6] { -> 37 }
+    -> 0
+}
+
+def decide(I P, I N) {
+    I r <- well_formed(N)
+    if r != 0 { -> r }
+    -> follows(P, N)
+}
+
+def publish(I prev_pub, I k, I N) {
+    -> seal(seal(prev_pub, k), digest(N, 0, 0))
+}
+
+// ---- the audit: re-read the whole log from line 1 and re-derive every PUB
+def slice(I G, I base, I T, I j) {
+    if j >= 16 { -> T }
+    T[j] <- G[base + 1 + j]
+    -> slice(G, base, T, j + 1)
+}
+
+// returns [code, line it failed on (0 = none), last PUB]
+def audit(I G, I k, I K, I pp, I P) {
+    if k >= K { -> [0, 0, pp] }
+    I base <- k * 18
+    if G[base] != k + 1 { -> [41, k + 1, pp] }
+    I N <- slice(G, base, P, 0)
+    I r <- decide(P, N)
+    if r != 0 { -> [r, k + 1, pp] }
+    I pub <- publish(pp, k + 1, N)
+    if G[base + 17] != pub { -> [42, k + 1, pp] }
+    -> audit(G, k + 1, K, pub, N)
+}
+
+// a reader who copied PUB of line `line` somewhere outside the log can hold the log to it
+def anchored(I G, I K, I line, I seen) {
+    if line > K { -> 0 }
+    if G[(line - 1) * 18 + 17] == seen { -> 1 }
+    -> 0
+}
+
+I ZERO <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

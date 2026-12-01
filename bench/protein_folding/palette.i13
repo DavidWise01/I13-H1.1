@@ -43,3 +43,9 @@ I SECOND_SAT <- sat(SECOND_PRINT)
 I BOUNDER_HUE <- hue(BOUNDER_PRINT)
 I BOUNDER_SAT <- sat(BOUNDER_PRINT)
 // the publisher's seat is open: no work, no fingerprint, no colour yet
+
+// ---- v0+1 (2026-12-01): the publisher is hired, so it has work, so it has a colour
+// the publisher: the PUB on line 4 of the seal log, the last seal it posted
+I PUBLISHER_PRINT <- 1465543069
+I PUBLISHER_HUE <- hue(PUBLISHER_PRINT)
+I PUBLISHER_SAT <- sat(PUBLISHER_PRINT)
