@@ -244,3 +244,31 @@ Closing CHAIN: 1300460638.
 
 **Graveyard:**
 - WHAT IT WAS T4 as first drafted (slide the chain up by a fixed 66) · KILLED BY the archivist, who accepted it, correctly · CAUSE on this fold, +66 is a plain legal translation, so it was never a forgery · REPLACED BY sliding until the lowest bead sits on z = 127, which is always illegal · WHY IT'S KEPT the red team's own trials need known-bads too. A forgery that isn't one makes a red team look weaker than it is
+
+---
+## v0+6 · 2026-12-01 · the conductor (brain in I-13, hands in shell)
+
+The house language can't launch a program or read a file, so the conductor is two hand-written parts:
+- **`conductor.i13`, the brain:** `decide(S)` is a **pure function** of a 15-slot state array. It returns [action, runner-seconds, seed]:
+  - 1 continue from the best fold, 2 fresh start, 3 red team
+  - 10 stop: budget, 11 stop: gap closed, 12 stop: plateau, 13 stop: red team failed, 14 stop: runner caught lying
+  - Order of checks: alarms, red team if due, reasons to stop, work.
+  - BEST is always the archivist's best on file, never the runner's claim.
+- **`conductor.sh`, the hands:** they do only what the brain decides. They run the runner, file through `archivist_v0p1.i13` with the ledger header carried from volume to volume, run the red team (`challenger.i13`), and log the spend in work units: runner-seconds bought and VM steps used. They never judge the clock.
+
+**Brain tests (LIT):** `conductor_test.i13` has 12 cases covering every action and the edges between them (gap 97 vs 101, a budget trimmed to the last 4 runner-seconds, overspend). **12/12, 1,651 steps.** Three sabotaged brains each fail the battery: one without the red-team alarm, one that never runs the red team, and one that never restarts.
+
+**Live runs (LIT, budget 12 runner-s, legs of 4):**
+
+| run | setup | turns | stop |
+|---|---|---|---|
+| A | normal | fresh −548 → continue −559 (filed, accepted) → red team 8/8 → leg 3 claims −559, **not filed** (192 steps vs ~4M) | budget |
+| B | runner lies on leg 2 (−9999) | the archivist rejects it | **runner caught lying** |
+| C | red team runs against `archivist.i13` (v0, header hole) | 7/8 | **red team failed** |
+| D | gap target 300 | gap 237 after leg 1 | **gap closed** |
+
+The runner is time-boxed, so energies vary between runs. The stop decisions don't.
+
+**Graveyard:**
+- WHAT IT WAS a brain that read and wrote the state as globals · KILLED BY the language (functions may not assign globals: E0302) · REPLACED BY `decide(S)`, a pure function of a state array · WHY IT'S KEPT the language's no-hidden-state rule turned out to be the right design: nothing outside S can steer a decision
+- WHAT IT WAS filing every leg's claim · KILLED BY run A: two legs re-claimed the best fold, and each cost ~4M VM steps to mark a duplicate · REPLACED BY not filing a claim that's no better than the best on file · WHY IT'S KEPT a lie always claims to be better, so it's still filed and still caught (run B after the fix)

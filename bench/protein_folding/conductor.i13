@@ -1,0 +1,70 @@
+// CONDUCTOR v0: the brain. Hand-written I-13.
+//
+// The house language can't launch a program or read a file, so the conductor is two parts:
+//   this brain, which reads the firm's state and decides the next action, and
+//   conductor.sh, the hands, which does exactly what the brain says and nothing else.
+// A run is assembled as:  <state block: the I lines below, written by the hands>  +  this file.
+//
+// State the brain reads (all declared in the state block):
+//   BUDGET, SPENT        runner-seconds the house will pay for, and how many are spent
+//   LEG                  runner-seconds per leg
+//   LEGS                 legs run so far
+//   BEST                 best energy ON FILE (read from the archivist, never from the runner)
+//   LAST_GAIN_LEG        the leg that last improved BEST
+//   CEILING, TARGET_GAP  stop once CEILING - |BEST| <= TARGET_GAP
+//   STALE_RESTART        legs without gain before trying a fresh start
+//   STALE_STOP           legs without gain before calling it a plateau
+//   RED_EVERY            legs between red-team runs; LEGS_SINCE_RED counts up to it
+//   RED_VERDICT          the last red-team verdict (1 = every forgery caught)
+//   REJECTED             archivist rejections of a runner claim (must stay 0)
+//   SEED                 base seed
+//
+// Actions:
+//   1 run a leg, continuing from the best fold on file
+//   2 run a leg from a fresh start (the first leg, or after STALE_RESTART legs without gain)
+//   3 run the red team
+//   10 stop: budget spent             11 stop: gap closed
+//   12 stop: plateau                  13 stop: red team failed, archive can't be trusted
+//   14 stop: the runner's claim was rejected, runner can't be trusted
+// Order of checks: alarms first, then the red team if it's due, then reasons to stop, then work.
+
+def min2(I a, I b) {
+    if a < b { -> a }
+    -> b
+}
+
+// decide is a pure function of the state array it's handed. The house language won't let a
+// function write a global, and that suits the job: nothing outside S can steer the decision.
+// S = [BUDGET, SPENT, LEG, LEGS, BEST, LAST_GAIN_LEG, CEILING, TARGET_GAP,
+//      STALE_RESTART, STALE_STOP, RED_EVERY, LEGS_SINCE_RED, RED_VERDICT, REJECTED, SEED]
+// returns [action, runner-seconds for the leg, seed]
+def decide(I S) {
+    I budget <- S[0]
+    I spent <- S[1]
+    I leg <- S[2]
+    I legs <- S[3]
+    I best <- S[4]
+    I gain <- S[5]
+    if S[12] == 0 { -> [13, 0, 0] }
+    if S[13] > 0 { -> [14, 0, 0] }
+    if S[11] >= S[10] { -> [3, 0, 0] }
+    if legs > 0 {
+        if S[6] + best <= S[7] { -> [11, 0, 0] }
+    }
+    I remaining <- budget - spent
+    if remaining <= 0 { -> [10, 0, 0] }
+    I stale <- legs - gain
+    if legs > 0 {
+        if stale >= S[9] { -> [12, 0, 0] }
+    }
+    I secs <- min2(leg, remaining)
+    I seed <- S[14] + legs * 7 + 1
+    if legs == 0 { -> [2, secs, seed] }
+    if stale >= S[8] { -> [2, secs, seed] }
+    -> [1, secs, seed]
+}
+
+I DECISION <- decide([BUDGET, SPENT, LEG, LEGS, BEST, LAST_GAIN_LEG, CEILING, TARGET_GAP, STALE_RESTART, STALE_STOP, RED_EVERY, LEGS_SINCE_RED, RED_VERDICT, REJECTED, SEED])
+I ACTION <- DECISION[0]
+I LEG_SECONDS <- DECISION[1]
+I LEG_SEED <- DECISION[2]

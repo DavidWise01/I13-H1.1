@@ -1,0 +1,45 @@
+// CONDUCTOR TEST v0: hand-written I-13 test battery for the conductor's decide().
+// A run is assembled as:  <any state block>  +  conductor.i13  +  this file.
+// Each case hands decide() a state array and compares the action with the one the rules demand.
+// Every stop reason and every work action is covered, and so are the edges between them.
+// S = [BUDGET, SPENT, LEG, LEGS, BEST, LAST_GAIN_LEG, CEILING, TARGET_GAP,
+//      STALE_RESTART, STALE_STOP, RED_EVERY, LEGS_SINCE_RED, RED_VERDICT, REJECTED, SEED]
+
+def check(I S, I want) {
+    I d <- decide(S)
+    if d[0] == want { -> 1 }
+    -> 0
+}
+
+I PASS <- 0
+I CASES <- 12
+
+// first leg ever: fresh start
+PASS <- PASS + check([24, 0, 6, 0, 0, 0, 797, 100, 2, 4, 2, 0, 1, 0, 1], 2)
+// gaining, budget left: continue from best
+PASS <- PASS + check([24, 6, 6, 1, 0 - 550, 1, 797, 100, 2, 4, 2, 1, 1, 0, 1], 1)
+// red team due beats work
+PASS <- PASS + check([24, 12, 6, 2, 0 - 560, 2, 797, 100, 2, 4, 2, 2, 1, 0, 1], 3)
+// red team failed: stop, even with budget left and the red team "due"
+PASS <- PASS + check([24, 12, 6, 2, 0 - 560, 2, 797, 100, 2, 4, 2, 2, 0, 0, 1], 13)
+// runner's claim was rejected: stop
+PASS <- PASS + check([24, 6, 6, 1, 0 - 550, 1, 797, 100, 2, 4, 2, 1, 1, 1, 1], 14)
+// budget exactly spent: stop
+PASS <- PASS + check([24, 24, 6, 4, 0 - 591, 4, 797, 100, 2, 4, 2, 0, 1, 0, 1], 10)
+// gap closed (797 - 700 = 97 <= 100): stop, even with budget left
+PASS <- PASS + check([24, 6, 6, 1, 0 - 700, 1, 797, 100, 2, 4, 2, 0, 1, 0, 1], 11)
+// gap one short of closed (797 - 696 = 101 > 100): keep working
+PASS <- PASS + check([24, 6, 6, 1, 0 - 696, 1, 797, 100, 2, 4, 2, 0, 1, 0, 1], 1)
+// two legs without gain: fresh start
+PASS <- PASS + check([48, 18, 6, 3, 0 - 591, 1, 797, 100, 2, 4, 2, 1, 1, 0, 1], 2)
+// four legs without gain: plateau stop
+PASS <- PASS + check([48, 30, 6, 5, 0 - 591, 1, 797, 100, 2, 4, 2, 1, 1, 0, 1], 12)
+// overspent (should never happen, must still stop)
+PASS <- PASS + check([24, 30, 6, 5, 0 - 580, 5, 797, 100, 2, 4, 2, 0, 1, 0, 1], 10)
+
+// last scraps of budget: a leg trimmed to the 4 runner-seconds left
+I TRIM <- decide([24, 20, 6, 3, 0 - 580, 3, 797, 100, 2, 4, 2, 1, 1, 0, 1])
+if TRIM[0] == 1 { if TRIM[1] == 4 { PASS <- PASS + 1 } }
+
+I VERDICT <- 0
+if PASS == CASES { VERDICT <- 1 }
