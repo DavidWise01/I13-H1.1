@@ -1,0 +1,172 @@
+// SECOND REFEREE v0: hand-written I-13. An independent implementation of the referee's judgement.
+//
+// N-version: same specification as the referee (what a legal fold is, N1's sequence),
+// a deliberately different algorithm, so one hand's mistake can't pass both:
+//   bonds       decoded |dx|+|dy|+|dz| == 1        (the referee squares packed differences)
+//   range       decode, bounds, and re-encode must equal the original number
+//   collisions  sort every bead by cell (merge sort), then any two neighbours in sorted order
+//               sharing a cell is a clash         (the referee: same-parity backward scan)
+//   contacts    for each H bead, look up its 6 neighbouring cells by binary search in the sorted list
+//                                                  (the referee: opposite-parity jumping scan)
+//
+// A run is assembled as:  <data block>  +  this file.  The data block defines:
+//   P (731 packed cells), CLAIM, and the referee's result for the same fold: REF_VALID, REF_ENERGY.
+// Outputs: VALID2, ENERGY2, VERDICT2 (legal and claim matches), and AGREE.
+// AGREE = both call the fold illegal, or both call it legal with the same energy.
+// The energy of an illegal fold means nothing, so it isn't compared.
+// A logic benchmark on the HP lattice model, not a physical protein model.
+
+I N <- 731
+I B <- 128
+I B2 <- 16384
+
+// N1's sequence rule, retyped here independently
+def hydro(I i) {
+    I third <- (i - i % 3) / 3
+    I m <- (17 * i + third + 5) % 11
+    if m <= 5 { -> 1 }
+    -> 0
+}
+
+// decoded coordinate w (0 = x, 1 = y, 2 = z) of every bead, written into a copy of P
+def dec(I P, I C, I i, I w) {
+    if i >= N { -> C }
+    I p <- P[i]
+    I z <- p % B
+    I q <- (p - z) / B
+    I y <- q % B
+    I x <- (q - y) / B
+    I v <- z
+    if w == 0 { v <- x }
+    if w == 1 { v <- y }
+    C[i] <- v
+    -> dec(P, C, i + 1, w)
+}
+
+def inside(I v) {
+    if v >= 1 { if v <= 126 { -> 1 } }
+    -> 0
+}
+
+// every coordinate in range, and decoding is exact: x*B2 + y*B + z gives back p
+def range_ok(I P, I X, I Y, I Z, I i) {
+    if i >= N { -> 1 }
+    if P[i] != X[i] * B2 + Y[i] * B + Z[i] { -> 0 }
+    if inside(X[i]) + inside(Y[i]) + inside(Z[i]) != 3 { -> 0 }
+    -> range_ok(P, X, Y, Z, i + 1)
+}
+
+def ab(I v) {
+    if v < 0 { -> 0 - v }
+    -> v
+}
+
+def dist(I X, I Y, I Z, I i, I j) {
+    -> ab(X[i] - X[j]) + ab(Y[i] - Y[j]) + ab(Z[i] - Z[j])
+}
+
+def bonds_ok(I X, I Y, I Z, I i) {
+    if i >= N - 1 { -> 1 }
+    if dist(X, Y, Z, i, i + 1) != 1 { -> 0 }
+    -> bonds_ok(X, Y, Z, i + 1)
+}
+
+// merge A[i..mid) and A[j..hi) into D from position k
+def merge(I A, I D, I i, I j, I k, I mid, I hi) {
+    if k >= hi { -> D }
+    if i < mid {
+        if j >= hi {
+            D[k] <- A[i]
+            -> merge(A, D, i + 1, j, k + 1, mid, hi)
+        }
+        if A[i] <= A[j] {
+            D[k] <- A[i]
+            -> merge(A, D, i + 1, j, k + 1, mid, hi)
+        }
+    }
+    D[k] <- A[j]
+    -> merge(A, D, i, j + 1, k + 1, mid, hi)
+}
+
+def low(I a, I b) {
+    if a < b { -> a }
+    -> b
+}
+
+// one bottom-up pass: merge runs of width w, writing into D
+def pass(I A, I D, I lo, I w) {
+    if lo >= N { -> D }
+    I mid <- low(lo + w, N)
+    I hi <- low(lo + w + w, N)
+    -> pass(A, merge(A, D, lo, mid, lo, mid, hi), lo + w + w, w)
+}
+
+def msort(I A, I w) {
+    if w >= N { -> A }
+    -> msort(pass(A, A, 0, w), w + w)
+}
+
+// keys: cell * 1024 + bead index, so sorting by key sorts by cell and remembers the bead
+def keys(I P, I K, I i) {
+    if i >= N { -> K }
+    K[i] <- P[i] * 1024 + i
+    -> keys(P, K, i + 1)
+}
+
+def cell_of(I key) {
+    -> (key - key % 1024) / 1024
+}
+
+// any two neighbours in sorted order on the same cell?
+def clash_sorted(I S, I t) {
+    if t >= N - 1 { -> 0 }
+    if cell_of(S[t]) == cell_of(S[t + 1]) { -> 1 }
+    -> clash_sorted(S, t + 1)
+}
+
+// bead sitting on cell q, by binary search over S[lo..hi), else -1
+def find(I S, I lo, I hi, I q) {
+    if lo >= hi { -> 0 - 1 }
+    I mid <- (lo + hi - (lo + hi) % 2) / 2
+    I c <- cell_of(S[mid])
+    if c == q { -> S[mid] % 1024 }
+    if c < q { -> find(S, mid + 1, hi, q) }
+    -> find(S, lo, mid, q)
+}
+
+// 1 if the cell (x,y,z) holds an H bead j with j > i + 1 (so each contact is counted once)
+def h_at(I S, I i, I x, I y, I z) {
+    I j <- find(S, 0, N, x * B2 + y * B + z)
+    if j > i + 1 { -> hydro(j) }
+    -> 0
+}
+
+def contacts(I S, I X, I Y, I Z, I i) {
+    if i >= N { -> 0 }
+    I c <- 0
+    if hydro(i) == 1 {
+        I x <- X[i]
+        I y <- Y[i]
+        I z <- Z[i]
+        c <- h_at(S, i, x + 1, y, z) + h_at(S, i, x - 1, y, z) + h_at(S, i, x, y + 1, z) + h_at(S, i, x, y - 1, z) + h_at(S, i, x, y, z + 1) + h_at(S, i, x, y, z - 1)
+    }
+    -> c + contacts(S, X, Y, Z, i + 1)
+}
+
+I X <- dec(P, P, 0, 0)
+I Y <- dec(P, P, 0, 1)
+I Z <- dec(P, P, 0, 2)
+I RANGE_OK2 <- range_ok(P, X, Y, Z, 0)
+I BONDS_OK2 <- bonds_ok(X, Y, Z, 0)
+I S <- msort(keys(P, P, 0), 1)
+I NO_CLASH2 <- 1 - clash_sorted(S, 0)
+I VALID2 <- RANGE_OK2 * BONDS_OK2 * NO_CLASH2
+I CONTACTS2 <- contacts(S, X, Y, Z, 0)
+I ENERGY2 <- 0 - CONTACTS2
+I VERDICT2 <- 0
+if VALID2 == 1 { if ENERGY2 == CLAIM { VERDICT2 <- 1 } }
+I AGREE <- 0
+if VALID2 == REF_VALID {
+    AGREE <- 1
+    if VALID2 == 1 { if ENERGY2 != REF_ENERGY { AGREE <- 0 } }
+}

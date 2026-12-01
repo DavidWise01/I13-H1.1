@@ -272,3 +272,29 @@ The runner is time-boxed, so energies vary between runs. The stop decisions don'
 **Graveyard:**
 - WHAT IT WAS a brain that read and wrote the state as globals · KILLED BY the language (functions may not assign globals: E0302) · REPLACED BY `decide(S)`, a pure function of a state array · WHY IT'S KEPT the language's no-hidden-state rule turned out to be the right design: nothing outside S can steer a decision
 - WHAT IT WAS filing every leg's claim · KILLED BY run A: two legs re-claimed the best fold, and each cost ~4M VM steps to mark a duplicate · REPLACED BY not filing a claim that's no better than the best on file · WHY IT'S KEPT a lie always claims to be better, so it's still filed and still caught (run B after the fix)
+
+---
+## v0+7 · 2026-12-01 · the second referee (hand-written I-13, N-version)
+
+`second_referee.i13` is an independent implementation of the referee's judgement. It uses the same specification (what a legal fold is, N1's sequence rule retyped) and a deliberately different algorithm:
+
+| | referee / archivist | second referee |
+|---|---|---|
+| bonds | packed difference squared, 3-factor test | decoded \|dx\|+\|dy\|+\|dz\| = 1 |
+| range | decode, bounds | decode, bounds, **re-encode must equal the original** |
+| collisions | same-parity backward scan | **merge sort** by cell, then adjacent equal cells |
+| contacts | opposite-parity jumping scan | **binary search** of each H bead's 6 neighbour cells |
+
+A run is a data block (P, CLAIM, and the referee's REF_VALID / REF_ENERGY for the same fold) + `second_referee.i13`. It outputs VALID2, ENERGY2, VERDICT2 and **AGREE**. AGREE means both call the fold illegal, or both call it legal with the same energy. An illegal fold's energy means nothing, and the two count bad geometry differently (−362 vs −365, −591 vs −589), so it isn't compared.
+
+**Result (LIT):**
+- **22/22 folds AGREE:** 16 genuine (−591 and its rotated copy, −365, −547, all seven conductor legs) and 6 forgeries, including a new full-length collision with every bond legal.
+- **Cost:** about **1.78M steps per fold, less than half the referee's 4.04M.** In this language, sorting once beats scanning repeatedly.
+
+**Known-bads, a bug planted in one referee and caught by the other (each AGREE 0):**
+- **In the referee:** contacts along x dropped. It now calls the good −591 fold invalid, −386, because its bond check uses the same test. The second referee says legal, −591.
+- **In the second referee:** the z−1 neighbour skipped. It gives −485 against −591.
+- **In the second referee:** the clash check switched off. It calls the legal-bond collision legal.
+
+**Graveyard:**
+- WHAT IT WAS the first second referee (every bead pair for collisions, every H–H pair for contacts) · KILLED BY the VM's 8,000,000-step ceiling, on every fold · CAUSE 267,000 pairs at ~30 steps each; I estimated the cost instead of measuring it · REPLACED BY sort + binary search, about 1.78M steps · WHY IT'S KEPT the cheaper algorithm is also the more independent one; the step ceiling pushed the design somewhere better
