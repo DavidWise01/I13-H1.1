@@ -169,3 +169,25 @@ Measured with `i13 trace` on the 10-bead run (426 nodes):
 **Graveyard:**
 - WHAT IT WAS a free-cell parity bound · KILLED BY measurement · CAUSE sound but only 1.0–1.1× fewer nodes at 14–24 beads, and up to 4× more work per node · REPLACED BY nothing; the old bound stays · WHY IT'S KEPT it shows the old bound is already close to what this problem allows
 - WHAT IT WAS greedy move ordering (v0+2) · KILLED BY `i13 trace` · CAUSE 18% fewer nodes but 292 vs 231 steps per node, because the ordering loop passes 11 arguments 4 times per node; net slower (154 vs 73 ms) · REPLACED BY v0+1 · WHY IT'S KEPT the same idea wins in Python and loses in this language. The cost model is different, and optimisations don't carry over between languages
+
+---
+## v0+3 · 2026-12-01 · the referee and the runner
+
+Folding problems are fast to check and slow to search. This splits them into two jobs.
+
+**The referee (I-13):** `gen_referee.py` writes `referee_*.i13` for any proposed fold of N1's 731-bead chain. It trusts only the coordinates and the claimed energy:
+- it recomputes the H/P sequence with N1's own `is_hydrophobic`, copied verbatim from `n1_hydrophobic_oracle.i13`
+- every coordinate must decode to 1..126
+- every bond must be one lattice step
+- no two beads may share a cell
+- it counts the contacts itself
+
+VERDICT=1 only if the fold is legal and the count equals the claim. One run takes about 0.8 s.
+
+**Calibration (LIT):** N1's serpentine gives ENERGY −365, 399 H beads, VERDICT 1. Five known-bads each give VERDICT 0: a wrong claim, two beads in one cell, a stretched bond, swapped beads, and coordinates outside the range. The out-of-range fold **passes the bond check**, because the packing wrap-around preserves the differences, and only the range check catches it.
+
+**The runner (Rust, `searcher/`):** pull moves plus simulated annealing, one chain per core. It proves nothing and writes `{energy, coords}` JSON for the referee. `cargo build --release`, then `hp-searcher <seconds> <seed> <out.json> --from serpentine|<fold.json>`.
+
+**Result:** 90 s on 2 cores starting from N1's fold reached **−591**, and the referee says VERDICT 1 (`n1_fold_591.json`, `referee_n1_591.i13`). A second 90 s leg from that fold found nothing better, so the runner plateaus at −591 with this schedule. −591 is a floor, not the minimum. The contact upper bound for this sequence is 797.
+
+**Note:** the −591 fold's bounding box is 13×13×12, looser than N1's 9×9×10. Packing beads tightly isn't the same as packing the H beads together.

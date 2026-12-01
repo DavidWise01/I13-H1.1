@@ -1,0 +1,273 @@
+//! hp-searcher: the runner. Hunts low-energy folds of N1's 731-bead HP chain on the
+//! 3D cubic lattice with pull moves + simulated annealing, one chain per CPU core.
+//! It proves nothing. Every fold it reports is handed to the I-13 referee, and only a
+//! VERDICT = 1 from the referee makes the fold believed.
+//!
+//! usage: hp-searcher <seconds> <seed> <out.json> [--from serpentine|<fold.json>]
+//! A logic benchmark on the HP lattice model, not a physical protein model.
+
+use std::{env, fs, thread, time::Instant};
+
+const N: usize = 731;
+const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
+const DIRS: [[i32; 3]; 6] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+
+/// N1's sequence rule, copied from n1_hydrophobic_oracle.i13 (the referee recomputes it in I-13).
+fn hydro(i: usize) -> bool {
+    let i = i as i64;
+    ((i * 17 + (i - i % 3) / 3 + 5) % 11) < 6
+}
+
+/// N1's fixed snake through a 9x9x9 cube, moved to the middle of the grid.
+fn serpentine(i: usize) -> [i32; 3] {
+    let z = (i / 81) as i32;
+    let w = (i % 81) as i32;
+    let row = w / 9;
+    let y = if z % 2 == 0 { row } else { 8 - row };
+    let col = (i % 9) as i32;
+    let x = if (row + z) % 2 == 0 { col } else { 8 - col };
+    [x + 60, y + 60, z + 60]
+}
+
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> u64 {
+        let mut x = self.0;
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        self.0 = x;
+        x
+    }
+    fn below(&mut self, n: usize) -> usize {
+        (self.next() % n as u64) as usize
+    }
+    fn unit(&mut self) -> f64 {
+        (self.next() >> 11) as f64 / (1u64 << 53) as f64
+    }
+}
+
+#[inline]
+fn gi(q: [i32; 3]) -> usize {
+    ((q[0] * S + q[1]) * S + q[2]) as usize
+}
+#[inline]
+fn inb(q: [i32; 3]) -> bool {
+    q.iter().all(|&c| c >= 1 && c <= S - 2)
+}
+#[inline]
+fn add(a: [i32; 3], b: [i32; 3]) -> [i32; 3] {
+    [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
+}
+#[inline]
+fn sub(a: [i32; 3], b: [i32; 3]) -> [i32; 3] {
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+}
+#[inline]
+fn adj(a: [i32; 3], b: [i32; 3]) -> bool {
+    let d = sub(a, b);
+    d[0].abs() + d[1].abs() + d[2].abs() == 1
+}
+
+struct Chain {
+    p: Vec<[i32; 3]>,
+    h: Vec<bool>,
+    grid: Vec<u16>, // bead index + 1, 0 = empty
+    mark: Vec<bool>,
+}
+
+impl Chain {
+    fn new(p: Vec<[i32; 3]>) -> Self {
+        let mut grid = vec![0u16; (S * S * S) as usize];
+        for (i, &q) in p.iter().enumerate() {
+            assert!(inb(q), "start bead {} out of range", i);
+            assert!(grid[gi(q)] == 0, "start fold collides at bead {}", i);
+            grid[gi(q)] = (i + 1) as u16;
+        }
+        for i in 1..N {
+            assert!(adj(p[i - 1], p[i]), "start fold has a broken bond at {}", i);
+        }
+        Chain { h: (0..N).map(hydro).collect(), p, grid, mark: vec![false; N] }
+    }
+    #[inline]
+    fn at(&self, q: [i32; 3]) -> Option<usize> {
+        let v = self.grid[gi(q)];
+        if v == 0 { None } else { Some(v as usize - 1) }
+    }
+    /// full recount, used only for checks
+    fn energy(&self) -> i32 {
+        let mut c = 0;
+        for i in 0..N {
+            if !self.h[i] { continue; }
+            for d in DIRS {
+                if let Some(j) = self.at(add(self.p[i], d)) {
+                    if j > i + 1 && self.h[j] { c += 1; }
+                }
+            }
+        }
+        -c
+    }
+    /// contacts touching the marked (moved) beads, each counted once
+    fn local(&self, moved: &[usize]) -> i32 {
+        let mut c2 = 0;
+        for &i in moved {
+            if !self.h[i] { continue; }
+            for d in DIRS {
+                if let Some(j) = self.at(add(self.p[i], d)) {
+                    if (j as isize - i as isize).abs() > 1 && self.h[j] {
+                        c2 += if self.mark[j] { 1 } else { 2 };
+                    }
+                }
+            }
+        }
+        -(c2 / 2)
+    }
+    /// move beads; on any collision or broken bond, undo and return false
+    fn apply(&mut self, mv: &[(usize, [i32; 3])], old: &mut Vec<(usize, [i32; 3])>) -> bool {
+        old.clear();
+        for &(i, _) in mv { old.push((i, self.p[i])); self.grid[gi(self.p[i])] = 0; }
+        let mut placed = 0;
+        let mut ok = true;
+        for &(i, q) in mv {
+            if !inb(q) || self.grid[gi(q)] != 0 { ok = false; break; }
+            self.grid[gi(q)] = (i + 1) as u16;
+            placed += 1;
+        }
+        if ok {
+            for &(i, q) in mv { self.p[i] = q; }
+            for &(i, _) in mv {
+                if (i > 0 && !adj(self.p[i], self.p[i - 1])) || (i + 1 < N && !adj(self.p[i], self.p[i + 1])) {
+                    ok = false;
+                    break;
+                }
+            }
+            if !ok {
+                for &(_, q) in mv { self.grid[gi(q)] = 0; }
+                for &(i, q) in old.iter() { self.p[i] = q; self.grid[gi(q)] = (i + 1) as u16; }
+                return false;
+            }
+            return true;
+        }
+        for &(_, q) in &mv[..placed] { self.grid[gi(q)] = 0; }
+        for &(i, q) in old.iter() { self.grid[gi(q)] = (i + 1) as u16; }
+        false
+    }
+    fn revert(&mut self, old: &[(usize, [i32; 3])]) {
+        for &(i, _) in old { self.grid[gi(self.p[i])] = 0; }
+        for &(i, q) in old { self.p[i] = q; self.grid[gi(q)] = (i + 1) as u16; }
+    }
+}
+
+/// One pull move. In the mapped frame the anchor is bead k+1 and beads k, k-1, ... are pulled.
+/// fwd = false mirrors the chain so the pull runs the other way.
+fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
+    out.clear();
+    let fwd = rng.below(2) == 0;
+    let m = |k: isize| -> usize { if fwd { k as usize } else { N - 1 - k as usize } };
+    let k = rng.below(N) as isize;
+    if k == N as isize - 1 {
+        // free end: hop to any empty neighbour of its bonded partner
+        let q = add(ch.p[m(k - 1)], DIRS[rng.below(6)]);
+        if !inb(q) || ch.at(q).is_some() { return false; }
+        out.push((m(k), q));
+        return true;
+    }
+    let pk = ch.p[m(k)];
+    let pa = ch.p[m(k + 1)];
+    let u = DIRS[rng.below(6)];
+    let l = add(pa, u);
+    let dl = sub(l, pk);
+    if dl.iter().filter(|&&c| c != 0).count() != 2 || dl.iter().map(|c| c.abs()).sum::<i32>() != 2 { return false; }
+    if !inb(l) || ch.at(l).is_some() { return false; }
+    out.push((m(k), l));
+    if k == 0 { return true; }
+    let c = add(pk, u); // completes the square pa, l, c, pk
+    if c == ch.p[m(k - 1)] { return true; }
+    if !inb(c) || ch.at(c).is_some() { return false; }
+    out.push((m(k - 1), c));
+    let mut last = c;
+    let mut j = k - 2;
+    while j >= 0 {
+        let oj = ch.p[m(j)];
+        if adj(oj, last) { break; }
+        let np = ch.p[m(j + 2)]; // old cell of bead j+2, just vacated
+        out.push((m(j), np));
+        last = np;
+        j -= 1;
+    }
+    true
+}
+
+fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
+    let mut ch = Chain::new(start);
+    let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
+    let mut e = ch.energy();
+    let e0 = e;
+    let (mut best, mut bestp) = (e, ch.p.clone());
+    let (mut mv, mut old, mut moved) = (Vec::new(), Vec::new(), Vec::new());
+    let (t_hi, t_lo, cycle) = (1.6f64, 0.28f64, secs / 4.0);
+    let t0 = Instant::now();
+    let (mut tries, mut acc) = (0u64, 0u64);
+    let mut temp = t_hi;
+    loop {
+        tries += 1;
+        if tries & 4095 == 0 {
+            let el = t0.elapsed().as_secs_f64();
+            if el >= secs { break; }
+            let f = (el % cycle) / cycle;
+            temp = t_hi * (t_lo / t_hi).powf(f);
+        }
+        if !pull(&ch, &mut rng, &mut mv) { continue; }
+        moved.clear();
+        for &(i, _) in &mv { moved.push(i); ch.mark[i] = true; }
+        let before = ch.local(&moved);
+        if !ch.apply(&mv, &mut old) {
+            for &i in &moved { ch.mark[i] = false; }
+            continue;
+        }
+        let de = ch.local(&moved) - before;
+        for &i in &moved { ch.mark[i] = false; }
+        if de <= 0 || rng.unit() < (-(de as f64) / temp).exp() {
+            e += de;
+            acc += 1;
+            if e < best { best = e; bestp = ch.p.clone(); }
+        } else {
+            ch.revert(&old);
+        }
+    }
+    assert_eq!(e, ch.energy(), "running energy drifted from a full recount");
+    (best, bestp, tries, acc, e0)
+}
+
+fn main() {
+    let a: Vec<String> = env::args().collect();
+    let secs: f64 = a.get(1).and_then(|s| s.parse().ok()).unwrap_or(60.0);
+    let seed: u64 = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(1);
+    let out = a.get(3).cloned().unwrap_or("best_fold.json".into());
+    let start: Vec<[i32; 3]> = match a.iter().position(|s| s == "--from").and_then(|i| a.get(i + 1)) {
+        Some(f) if f != "serpentine" => {
+            let txt = fs::read_to_string(f).expect("read start fold");
+            let nums: Vec<i32> = txt[txt.find("\"coords\"").unwrap()..]
+                .split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|s| !s.is_empty())
+                .map(|s| s.parse().unwrap()).collect();
+            nums.chunks(3).take(N).map(|c| [c[0], c[1], c[2]]).collect()
+        }
+        _ => (0..N).map(serpentine).collect(),
+    };
+    let threads = thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
+    let hs: Vec<_> = (0..threads)
+        .map(|t| { let s = start.clone(); thread::spawn(move || run(s, secs, seed * 1000 + t as u64)) })
+        .collect();
+    let mut res: Vec<_> = hs.into_iter().map(|h| h.join().unwrap()).collect();
+    for (t, r) in res.iter().enumerate() {
+        eprintln!("thread {}: start {} best {} | {} tries, {} accepted", t, r.4, r.0, r.2, r.3);
+    }
+    res.sort_by_key(|r| r.0);
+    let (best, p, ..) = &res[0];
+    let check = Chain::new(p.clone()).energy(); // independent rebuild: legal fold + recount
+    assert_eq!(*best, check, "best fold failed its own recount");
+    let coords: Vec<String> = p.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
+    fs::write(&out, format!("{{\"chain\":\"N1-731\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"coords\":[{}]}}\n",
+        best, secs, seed, threads, coords.join(","))).unwrap();
+    println!("best {} (claimed; not believed until the referee says VERDICT 1) -> {}", best, out);
+}
