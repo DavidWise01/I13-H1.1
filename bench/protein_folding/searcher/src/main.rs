@@ -4,6 +4,7 @@
 //! VERDICT = 1 from the referee makes the fold believed.
 //!
 //! usage: hp-searcher <seconds> <seed> <out.json> [--from serpentine|<fold.json>]
+//! also writes <out>.line: a ready-to-append entry for archivist.i13
 //! A logic benchmark on the HP lattice model, not a physical protein model.
 
 use std::{env, fs, thread, time::Instant};
@@ -269,5 +270,9 @@ fn main() {
     let coords: Vec<String> = p.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
     fs::write(&out, format!("{{\"chain\":\"N1-731\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"coords\":[{}]}}\n",
         best, secs, seed, threads, coords.join(","))).unwrap();
-    println!("best {} (claimed; not believed until the referee says VERDICT 1) -> {}", best, out);
+    // the archivist's entry line: packed cells p = x*128*128 + y*128 + z, ready to append to a volume
+    let packed: Vec<String> = p.iter().map(|q| (q[0] * 16384 + q[1] * 128 + q[2]).to_string()).collect();
+    let line = out.trim_end_matches(".json").to_string() + ".line";
+    fs::write(&line, format!("LEDGER <- file(LEDGER, {}, [{}])\n", best, packed.join(", "))).unwrap();
+    println!("best {} (claimed; not believed until the archivist re-referees it) -> {} + {}", best, out, line);
 }

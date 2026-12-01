@@ -1,0 +1,185 @@
+// ARCHIVIST v0: hand-written I-13.
+// Keeps a ranked, deduplicated, hash-chained, append-only ledger of folds of N1's 731-bead chain.
+//
+// Rules this file keeps:
+//   1. Nothing is filed on anyone's word. Each entry is re-refereed here: coordinates in range,
+//      bonds one step, no shared cells, contacts counted here, and the count must equal the claim.
+//   2. Duplicates are judged by contact map (which bead touches which). A fold turned, mirrored or
+//      shifted has the same map, so all 48 cube symmetries count as one fold without any geometry.
+//      The map is summarised as a weighted sum mod 2^31-1, so two different maps could collide (AMBER).
+//   3. Every outcome, accepted or not, is folded into CHAIN. Change any earlier entry and CHAIN changes.
+//   4. Append-only: the program above the ENTRIES line is frozen. New entries go at the bottom.
+//
+// Positions are packed p = x*128*128 + y*128 + z, every coordinate must decode to 1..126.
+// A logic benchmark on the HP lattice model, not a physical protein model.
+
+I N <- 731
+I B <- 128
+I B2 <- 16384
+I B4 <- 268435456
+I PRIME <- 2147483647
+I MIX <- 1000003
+I SLOTS <- 8
+
+// N1's sequence rule, the same arithmetic as n1_hydrophobic_oracle.i13
+def is_hydrophobic(I index) {
+    I groups_of_three <- (index - index % 3) / 3
+    I marker <- (index * 17 + groups_of_three + 5) % 11
+    if marker < 6 { -> 1 }
+    -> 0
+}
+
+def in_range(I v) {
+    if v < 1 { -> 0 }
+    if v > B - 2 { -> 0 }
+    -> 1
+}
+
+def coords_ok(I P, I i) {
+    if i >= N { -> 1 }
+    I p <- P[i]
+    I z <- p % B
+    I y <- ((p - z) / B) % B
+    I x <- (p - z - y * B) / B2
+    if in_range(x) * in_range(y) * in_range(z) == 0 { -> 0 }
+    -> coords_ok(P, i + 1)
+}
+
+// two packed cells are lattice neighbours iff their difference squared is 1, B^2 or B^4
+def touching(I d) {
+    I dd <- d * d
+    if (dd - 1) * (dd - B2) * (dd - B4) == 0 { -> 1 }
+    -> 0
+}
+
+def bonds_ok(I P, I i) {
+    if i >= N - 1 { -> 1 }
+    if touching(P[i + 1] - P[i]) == 0 { -> 0 }
+    -> bonds_ok(P, i + 1)
+}
+
+// decoded coordinates: w = 0 for x, 1 for y, 2 for z. Built by copying P, so no long literal is needed.
+def unpack(I P, I C, I i, I w) {
+    if i >= N { -> C }
+    I p <- P[i]
+    I z <- p % B
+    I y <- ((p - z) / B) % B
+    I v <- (p - z - y * B) / B2
+    if w == 1 { v <- y }
+    if w == 2 { v <- z }
+    C[i] <- v
+    -> unpack(P, C, i + 1, w)
+}
+
+// One backward scan from bead j finds both collisions (distance 0) and contacts (distance 1).
+// Bonds are one step long, so if bead j is D steps from (x,y,z), beads j-1 ... j-(D-2) are all at
+// distance 2 or more and can be skipped: the scan jumps D-1 beads at a time instead of crawling.
+// returns  count + 2048 * sum of (j+1)^2  over H contacts, or a large negative number on a collision
+def scan(I X, I Y, I Z, I x, I y, I z, I j) {
+    if j < 0 { -> 0 }
+    I dx <- X[j] - x
+    if dx < 0 { dx <- 0 - dx }
+    I dy <- Y[j] - y
+    if dy < 0 { dy <- 0 - dy }
+    I dz <- Z[j] - z
+    if dz < 0 { dz <- 0 - dz }
+    I D <- dx + dy + dz
+    if D == 0 { -> 0 - 1000000000000000 }
+    I step <- 1
+    if D > 2 { step <- D - 1 }
+    I here <- 0
+    if D == 1 { if is_hydrophobic(j) == 1 { here <- 1 + 2048 * (j + 1) * (j + 1) } }
+    -> here + scan(X, Y, Z, x, y, z, j - step)
+}
+
+// A = [contacts, signature, collision flag]. The signature is a weighted sum over the contact map,
+// so it depends only on which beads touch, not on scan order.
+def scan_all(I X, I Y, I Z, I i, I A) {
+    if i >= N { -> A }
+    I r <- scan(X, Y, Z, X[i], Y[i], Z[i], i - 2)
+    if r < 0 {
+        A[2] <- 1
+        -> A
+    }
+    if is_hydrophobic(i) == 1 {
+        I c <- r % 2048
+        if c > 0 {
+            A[0] <- A[0] + c
+            A[1] <- (A[1] + (i + 1) * (((r - c) / 2048) % PRIME)) % PRIME
+        }
+    }
+    -> scan_all(X, Y, Z, i + 1, A)
+}
+
+// is signature s already among the first n filed signatures (stored from index 8)?
+def seen(I L, I s, I k, I n) {
+    if k >= n { -> 0 }
+    if L[8 + k] == s { -> 1 }
+    -> seen(L, s, k + 1, n)
+}
+
+def seal(I chain, I v) {
+    -> (chain * MIX + v) % PRIME
+}
+
+// LEDGER layout:
+//   [0] entries  [1] accepted  [2] rejected  [3] duplicates
+//   [4] best energy  [5] best entry number  [6] chain seal  [7] last signature
+//   [8 .. 8+SLOTS-1] signatures of accepted folds, in filing order
+def file(I L, I claim, I P) {
+    L[0] <- L[0] + 1
+    I X <- unpack(P, P, 0, 0)
+    I Y <- unpack(P, P, 0, 1)
+    I Z <- unpack(P, P, 0, 2)
+    I valid <- coords_ok(P, 0) * bonds_ok(P, 0)
+    I A <- [0, 0, 0]
+    if valid == 1 { A <- scan_all(X, Y, Z, 0, A) }
+    if A[2] == 1 { valid <- 0 }
+    I energy <- 0 - A[0]
+    I sig <- A[1]
+    I verdict <- 0
+    if valid == 1 { if energy == claim { verdict <- 1 } }
+    I outcome <- 0
+    if verdict == 1 {
+        outcome <- 1
+        if seen(L, sig, 0, L[1]) == 1 { outcome <- 2 }
+        if outcome == 1 { if L[1] >= SLOTS { outcome <- 3 } }
+    }
+    // outcome: 0 rejected by the referee, 1 accepted, 2 duplicate, 3 archive full
+    if outcome == 0 { L[2] <- L[2] + 1 }
+    if outcome == 2 { L[3] <- L[3] + 1 }
+    if outcome == 1 {
+        L[8 + L[1]] <- sig
+        L[1] <- L[1] + 1
+        if energy < L[4] {
+            L[4] <- energy
+            L[5] <- L[0]
+        }
+    }
+    L[6] <- seal(seal(L[6], (energy + 1000) * 4 + outcome), sig % MIX)
+    L[7] <- sig
+    -> L
+}
+
+// ---- volume header: a fresh archive starts at zero; a continuing volume copies the last volume's closing LEDGER
+
+// ---- ENTRIES: append below this line, one per fold: LEDGER <- file(LEDGER, <claimed energy>, [<731 packed cells>])
+I LEDGER <- [1, 1, 0, 0, -591, 1, 1637888030, 1200886719, 1200886719, 0, 0, 0, 0, 0, 0, 0]
+LEDGER <- file(LEDGER, -591, [165892, 149508, 149507, 165891, 165763, 165764, 165765, 165893, 182277, 182276, 182404, 182403, 182275, 182147, 182019, 181891, 165507, 165635, 149251, 149379, 132995, 132996, 149380, 149252, 165636, 165508, 181892, 182020, 182148, 182149, 182021, 165637, 165509, 165510, 165638, 165766, 182150, 182151, 198535, 198407, 182023, 165639, 165767, 165768, 165896, 165897, 165898, 149514, 149513, 133129, 133001, 116617, 116616, 116744, 116743, 133127, 132999, 133000, 133128, 149512, 149384, 149383, 149511, 165895, 166023, 166024, 149640, 149639, 133255, 133383, 133382, 149766, 149765, 149637, 166021, 166149, 166150, 166278, 166279, 166407, 150023, 149895, 149896, 166280, 166408, 166409, 166537, 182921, 182793, 182792, 182664, 199048, 199047, 182663, 182791, 199175, 199176, 215560, 215688, 232072, 231944, 231945, 248329, 248330, 264714, 264586, 264458, 264459, 248075, 231691, 215307, 215306, 215305, 231689, 231690, 231818, 231817, 215433, 215434, 215562, 215561, 199177, 199178, 199050, 199049, 182665, 182666, 166282, 166281, 149897, 149769, 149768, 149767, 166151, 166152, 182536, 198920, 198792, 198793, 198794, 215178, 215177, 231561, 231433, 231434, 247818, 247690, 247562, 263946, 264074, 280458, 280457, 280456, 264072, 264073, 263945, 247561, 247560, 231176, 231304, 231432, 247816, 247688, 247689, 247817, 264201, 264200, 264199, 264327, 264328, 247944, 247945, 248073, 264457, 264456, 248072, 231688, 231560, 231559, 215175, 215174, 215173, 215172, 215300, 231684, 231812, 231940, 231941, 232069, 232070, 215686, 215558, 215430, 199046, 199045, 199044, 198916, 198915, 198787, 215171, 215043, 198659, 198660, 198788, 198789, 182405, 182406, 198790, 198791, 198919, 182535, 182534, 182533, 198917, 198918, 215302, 215301, 215429, 215428, 215556, 215557, 215685, 199301, 199302, 199174, 199173, 182789, 182661, 182660, 182532, 166148, 166020, 166019, 149635, 149636, 133252, 133253, 133125, 149509, 149510, 149382, 149254, 149255, 149127, 149128, 132744, 132616, 116232, 116360, 116361, 132745, 149129, 149130, 149258, 165642, 165641, 149257, 149385, 165769, 182153, 182025, 198409, 198537, 214921, 231305, 231306, 231178, 231177, 214793, 214665, 198281, 181897, 181896, 181895, 165511, 165512, 165640, 149256, 132872, 132873, 116489, 116488, 100104, 99976, 83592, 83591, 99975, 99847, 116231, 116103, 132487, 132359, 132360, 132488, 116104, 116105, 116233, 132617, 132618, 149002, 149003, 148875, 148874, 165258, 181642, 181641, 165257, 148873, 148745, 148746, 165130, 181514, 181513, 181385, 197769, 197770, 197898, 214282, 214281, 197897, 197896, 181512, 165128, 165256, 181640, 181639, 181511, 165127, 165255, 165383, 165382, 148998, 148997, 165381, 181765, 181766, 181638, 165254, 165253, 148869, 148870, 148742, 148743, 148744, 148872, 148871, 148999, 132615, 132614, 132486, 116102, 116230, 116358, 132742, 149126, 149125, 149253, 149381, 132997, 132869, 116485, 116486, 116487, 116359, 132743, 132871, 132870, 132998, 133126, 133254, 149638, 166022, 165894, 182278, 198662, 198663, 182279, 182407, 182408, 182409, 182410, 166026, 149642, 133258, 133257, 149641, 166025, 166153, 166154, 182538, 182537, 198921, 198922, 198923, 198795, 215179, 215051, 231435, 231563, 231562, 247946, 248074, 248202, 248201, 264585, 264584, 248200, 248199, 248198, 248326, 231942, 231943, 248327, 248328, 264712, 264713, 264841, 248457, 248456, 248455, 232071, 215687, 215559, 215431, 215432, 231816, 231815, 231814, 231686, 248070, 247942, 231558, 231430, 231431, 231303, 247687, 247686, 231302, 214918, 214917, 215045, 231429, 231557, 231685, 231813, 248197, 248069, 264453, 264454, 264582, 264583, 264455, 280839, 280711, 280712, 280713, 264329, 264330, 264202, 280586, 280585, 280584, 280583, 280455, 280454, 264070, 264069, 247685, 247557, 247558, 231174, 214790, 214662, 231046, 231047, 230919, 214535, 214536, 230920, 231048, 247432, 247431, 247303, 247302, 247430, 263814, 263942, 263943, 247559, 231175, 214791, 214792, 198408, 182024, 182152, 198536, 214920, 215048, 215176, 215304, 215303, 231687, 248071, 247943, 247815, 247814, 264198, 264326, 264325, 247941, 247813, 264197, 264196, 264068, 247684, 247556, 247555, 247683, 247811, 247812, 247940, 231556, 231555, 231427, 231428, 215044, 214916, 198532, 198404, 198276, 198275, 198403, 198531, 214915, 231299, 231300, 231301, 231173, 231172, 231044, 214660, 214659, 214787, 214788, 214789, 214661, 214533, 214534, 214406, 198022, 198150, 198149, 198277, 198405, 198533, 198534, 198406, 182022, 181894, 198278, 198279, 214663, 214664, 198280, 198152, 198153, 181769, 165385, 149001, 149000, 165384, 181768, 181767, 198151, 198023, 198024, 198025, 214409, 214537, 230921, 231049, 247433, 247434, 231050, 230922, 214538, 214410, 198026, 198154, 198282, 214666, 214794, 214795, 198411, 198412, 214796, 214924, 214923, 214922, 215050, 215049, 198665, 198664, 182280, 182281, 182282, 198666, 198538, 198539, 198667, 182283, 182411, 166027, 149643, 133259, 133131, 149515, 165899, 165771, 165770, 149386, 149387, 133003, 133002, 132874, 132746, 116362, 116234, 116235, 116107, 116106, 115978, 132362, 132361, 132489, 132490, 132491, 132619, 132620, 149004, 149132, 149131, 132747, 132875, 149259, 149260, 149388, 149389, 149517, 149516, 165900, 165772, 165644, 165643, 165515, 165516, 165388, 165389, 165261, 148877, 148876, 165260, 181644, 181643, 165259, 165387, 165386, 181770, 181771, 181772, 181773, 181901, 198285, 198286, 214670, 214669, 214541, 198157, 198029, 198028, 197900, 181516, 181515, 197899, 198027, 214411, 214539, 198155, 198283, 214667, 231051, 231179, 247563, 247691, 231307, 231308, 231180, 231052, 214668, 214540, 198156, 198284, 181900, 181899, 181898, 182026, 182154, 182155, 182027, 182028, 182156, 182284, 182285, 182286, 182158, 182157, 182029, 198413, 198414, 214798, 214797, 214925, 215053, 215054, 198670, 198542, 198541, 198540, 198668, 198669, 198797])
+// ---- READOUT: always the last lines of a volume (arrays don't print, so the ledger is read out here)
+I ENTRIES <- LEDGER[0]
+I ACCEPTED <- LEDGER[1]
+I REJECTED <- LEDGER[2]
+I DUPLICATES <- LEDGER[3]
+I BEST_ENERGY <- LEDGER[4]
+I BEST_ENTRY <- LEDGER[5]
+I CHAIN <- LEDGER[6]
+I LAST_SIGNATURE <- LEDGER[7]
+I SIG_0 <- LEDGER[8]
+I SIG_1 <- LEDGER[9]
+I SIG_2 <- LEDGER[10]
+I SIG_3 <- LEDGER[11]
+I SIG_4 <- LEDGER[12]
+I SIG_5 <- LEDGER[13]
+I SIG_6 <- LEDGER[14]
+I SIG_7 <- LEDGER[15]

@@ -191,3 +191,29 @@ VERDICT=1 only if the fold is legal and the count equals the claim. One run take
 **Result:** 90 s on 2 cores starting from N1's fold reached **−591**, and the referee says VERDICT 1 (`n1_fold_591.json`, `referee_n1_591.i13`). A second 90 s leg from that fold found nothing better, so the runner plateaus at −591 with this schedule. −591 is a floor, not the minimum. The contact upper bound for this sequence is 797.
 
 **Note:** the −591 fold's bounding box is 13×13×12, looser than N1's 9×9×10. Packing beads tightly isn't the same as packing the H beads together.
+
+---
+## v0+4 · 2026-12-01 · the archivist (hand-written I-13)
+
+`archivist.i13` is hand-written I-13 and frozen at v0. It keeps a ranked, deduplicated, hash-chained, append-only ledger of folds of N1's 731-bead chain.
+- **It re-referees every entry itself:** range, bonds, collisions and its own contact count, which must equal the claim. Nothing is filed on the runner's word.
+- **Duplicates are judged by contact map** (which bead touches which), summarised as a weighted sum mod 2³¹−1. Rotations, mirrors and shifts have identical maps, so all 48 cube symmetries collapse with no geometry. Two different maps could share a signature (AMBER).
+- **Every outcome is sealed into CHAIN:** accepted, rejected, duplicate or full. Reorder or edit any entry and the final CHAIN changes.
+- **The scan jumps:** bonds are one step long, so a bead D steps away lets the scan skip D−1 beads. One backward scan finds both collisions and contacts.
+- **Cost:** about 4.0M of the VM's 8,000,000 steps per fold, so **one fold per volume**. `archive_volumes.sh` builds each volume as frozen code + the previous volume's closing ledger + one entry + `archivist_close.i13` (readout). The runner now writes `<out>.line`, a ready-to-append entry, so the pipeline is Rust runner → I-13 archivist with no other language in between.
+
+**`archive/` (LIT):**
+
+| volume | entry | outcome |
+|---|---|---|
+| 1 | the refereed −591 fold | accepted |
+| 2 | the same fold rotated 90°, mirrored and shifted | same signature 1200886719 → **duplicate** |
+| 3 | the −591 fold claimed as −600 | **rejected** |
+| 4 | N1's −365 | accepted; best stays −591 at entry 1 |
+
+Closing CHAIN: 1300460638.
+
+**Known-bad:** the same four entries filed in a different order give the same counts but CHAIN 1388852550 and a different best entry, so history can't be quietly rewritten.
+
+**Graveyard:**
+- WHAT IT WAS the first archivist scan (separate collision and contact scans, bead by bead) · KILLED BY a profile: 96% of 6.27M steps were those two scans · REPLACED BY one jumping scan, 4.04M steps, identical signature · WHY IT'S KEPT the identical signature (1200886719 before and after) is the proof the rewrite finds exactly the same contacts
