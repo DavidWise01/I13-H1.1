@@ -91,3 +91,8 @@ curl -L "https://archive.org/download/RetroGameDesignAndProgrammingBooks/<URL_EN
   by far. We ship the index + 5 samples; on-demand fetch handles the rest.
 - `rm -r` / `rm -rf` are i13n-flagged — never used; promote via `mkdir -p` +
   `cp -r`. No force-push.
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (1978-1983 commercial books, still in copyright). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

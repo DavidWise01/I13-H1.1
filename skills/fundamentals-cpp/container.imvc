@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | fundamentals-cpp ::::
+source:    https://archive.org/details/2018FundamentalsOfCppProgramming
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 2008-2018 Richard L. Halterman, all rights reserved (free to read, not to redistribute)
+url:       https://archive.org/details/2018FundamentalsOfCppProgramming
+files:
+  - name: corpus/cpp.pdf
+    size: 9326752
+    sha256: 228a685e1376920b705b1a6021ecf3cf5a121f23e6b081b7b85c3de62d5709f7
+    kind: pdf
+  - name: corpus/cpp_djvu.txt
+    size: 1608711
+    sha256: ebea065428d3236f2995541b1bea28da5605312ca9ff8e3cdb20cc902f8b7282
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

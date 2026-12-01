@@ -46,3 +46,8 @@ the flay workflow itself.
 ## Verification (LIT, this turn)
 - `book.pdf` downloaded: 1,464,011 bytes, `%PDF-` magic confirmed.
 - `book_djvu.txt` downloaded: 55,032 bytes, real OCR ("What is Internet Archive" present).
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (Licence not confirmed in the text (AMBER, left out until confirmed)). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

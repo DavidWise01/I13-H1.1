@@ -80,3 +80,8 @@ software, data.
 - 1975 tech (8080, wire-wrap, cassette tape storage) — historical context, not
   current practice.
 - i13n: no `rm -rf`; promote via `mkdir -p` + `cp -r`. No force-push.
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (Copyright 1975 Green Publishing (renewal automatic for 1964-77 works)). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

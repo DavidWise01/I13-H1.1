@@ -57,3 +57,8 @@ flay ships a runnable artifact; plain HTML/JS, honestly labeled; not WASM.)
 - **Spaces in filenames:** download names have spaces → URL-encode the path.
 - No `rm -rf` / `rm -r` (i13n-flagged) — promote via `mkdir -p` + `cp -r`.
 - No force-push; ff-only merges.
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (Copyright 2017 CareerMonk Publications, all rights reserved). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

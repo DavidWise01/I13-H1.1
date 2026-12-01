@@ -73,3 +73,8 @@ scans) — local-only reference only.
 - Data model: `grep -ni "special methods\|__getitem__" corpus/pf_djvu.txt | head`
 - asyncio: `grep -ni "asyncio\|aiohttp" corpus/pf_djvu.txt | head`
 - Descriptors: `grep -ni "descriptor\|__get__" corpus/pf_djvu.txt | head`
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (Copyright 2015 Luciano Ramalho / O'Reilly). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

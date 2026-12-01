@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | programming-8086 ::::
+source:    https://archive.org/details/Programming_the_8086_8088
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 1983 SYBEX Inc
+url:       https://archive.org/details/Programming_the_8086_8088
+files:
+  - name: corpus/8086.pdf
+    size: 25469965
+    sha256: f717202dee0187e7a880f1af3284764656c0a0057c61a48c9a549aa51ad90eac
+    kind: pdf
+  - name: corpus/8086_djvu.txt
+    size: 383966
+    sha256: 7bcbd8f108ddb9a615f8a38de44763df0fb9d8b340be12343424037159d36e07
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

@@ -49,3 +49,8 @@ are the machine path.
 ## Verification (LIT, this turn)
 - `ia_tool.asr.srt` downloaded: 38,401 bytes, valid SRT (cue/timing format).
 - `ia_tool.mp3` downloaded: 20,785,964 bytes, `ID3` magic (494433) confirmed.
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (No licence stated on the recording (AMBER, left out until one is confirmed)). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

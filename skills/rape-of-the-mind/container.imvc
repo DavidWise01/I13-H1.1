@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | rape-of-the-mind ::::
+source:    see SKILL.md
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 2015 Pickle Partners edition, all rights reserved (Meerloo text 1956/1960)
+url:       see SKILL.md
+files:
+  - name: corpus/rape-of-the-mind.pdf
+    size: 2118648
+    sha256: 577d87609e95cebcf7146c1d6917aa4e4410725c1077553471e3b2b9d854c99c
+    kind: pdf
+  - name: corpus/rape-of-the-mind_djvu.txt
+    size: 623794
+    sha256: b4a92cec392c2fd35cda8143e7f3fd11eed44813556c91711df1fc359cfac1e2
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | beginning-r ::::
+source:    https://archive.org/details/isbn_9788126541201
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 2012 John Wiley & Sons
+url:       https://archive.org/details/isbn_9788126541201
+files:
+  - name: corpus/r.pdf
+    size: 24043502
+    sha256: e729047b81c3bacccca757a63036c22dead7226a3f43ce39dd54ce399e79783e
+    kind: pdf
+  - name: corpus/r_djvu.txt
+    size: 1007545
+    sha256: 679d4d56ecc453da0e49bbba34727cb823b25c95a24ede4fc3609872f73df9e2
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

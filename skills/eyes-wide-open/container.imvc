@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | eyes-wide-open ::::
+source:    https://archive.org/details/eyeswideopen-2020-edition
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 2020 Fiona Barnett
+url:       https://archive.org/details/eyeswideopen-2020-edition
+files:
+  - name: corpus/eyes-wide-open.pdf
+    size: 64691288
+    sha256: 7cf49ab428fd422b5a98a2ae2769bfe46f70a29e8ecbbf79f75330258dff57ca
+    kind: pdf
+  - name: corpus/eyes-wide-open_djvu.txt
+    size: 1715361
+    sha256: 59885937c92ff232112918cf361e043c9111488fd8ed9029d86aa5a6f42c96d4
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

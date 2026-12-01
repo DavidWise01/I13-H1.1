@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | embedded-8051 ::::
+source:    https://archive.org/details/EmbeddedProgramming
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Modern commercial text, no open licence found
+url:       https://archive.org/details/EmbeddedProgramming
+files:
+  - name: corpus/8051Cmicro.pdf
+    size: 13191544
+    sha256: 47c688d961d193181890041d98fff5194704030804edbeddb75df7e80d0c16ec
+    kind: pdf
+  - name: corpus/8051Cmicro_djvu.txt
+    size: 768430
+    sha256: fed63793c800620b2a87d22ec75760b1d33440337ce6b4808e60c4d7469ef109
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

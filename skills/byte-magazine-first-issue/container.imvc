@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | byte-magazine-first-issue ::::
+source:    https://archive.org/details/byte-magazine-1975-09
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 1975 Green Publishing (renewal automatic for 1964-77 works)
+url:       https://archive.org/details/byte-magazine-1975-09
+files:
+  - name: corpus/byte-1975-09.pdf
+    size: 62035693
+    sha256: 353bb910a7ff70bf8c4f7aeac50e4e787ac2cf9bd02390c37c0f699d8743ed58
+    kind: pdf
+  - name: corpus/byte-1975-09_djvu.txt
+    size: 443605
+    sha256: 87cae964d64444a6853b621be13866575c5080a8800fc40968b97cbe9455cea5
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

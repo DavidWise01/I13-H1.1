@@ -1,0 +1,29 @@
+:::: I13 VM CONTAINER | retro-game-books ::::
+source:    https://archive.org/details/RetroGameDesignAndProgrammingBooks
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    1978-1983 commercial books, still in copyright
+url:       https://archive.org/details/RetroGameDesignAndProgrammingBooks
+files:
+  - name: corpus/24_Tested_Ready-to-Run_Game_Programs_in_BASIC_1978.pdf
+    size: 9655836
+    sha256: ca2126a60459e83c548b2bd6f089fbe189d2fa1f7a2cd6f401a989525c14e5b0
+    kind: pdf
+  - name: corpus/25ExcitingComputerGamesInBasicForAllAges1983.pdf
+    size: 6981713
+    sha256: 974ff43f02485e5b82f8235652f2937f44ac47714277ed9a6104635a6feb02ff
+    kind: pdf
+  - name: corpus/34MoreTestedReady-to-runGameProgramsInBasic1981.pdf
+    size: 9951154
+    sha256: ea0d1d5455d96a942264528c8f44926278dd4045e2394d90e8276824d564e84d
+    kind: pdf
+  - name: corpus/57PracticalProgramsAndGamesInBasic1978.pdf
+    size: 5960526
+    sha256: 9ab37da6d9b81d98c7fa4a945f9f367e12215c85a3f031997d8626bb1cb5834b
+    kind: pdf
+  - name: corpus/6502Games1980.pdf
+    size: 15715123
+    sha256: 9e22b112d98f6af0d10e340d7aedb17619debe19537eddb31dacbf1751562c50
+    kind: pdf
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

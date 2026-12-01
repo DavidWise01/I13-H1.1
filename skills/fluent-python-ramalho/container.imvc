@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | fluent-python-ramalho ::::
+source:    see SKILL.md
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 2015 Luciano Ramalho / O'Reilly
+url:       see SKILL.md
+files:
+  - name: corpus/pf.pdf
+    size: 14072728
+    sha256: 05014ce129c8a8f6ab971b74d2903831cbb714c734286a228f9655dc832ded11
+    kind: pdf
+  - name: corpus/pf_djvu.txt
+    size: 1665917
+    sha256: 6eacc9876caa82004e99a5c85e4ceb012481500037946303f2018e404d19afbe
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::

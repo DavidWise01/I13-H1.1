@@ -35,3 +35,8 @@ typical scan-noise but the text is intact. Common queries:
 ## Verification (LIT, this turn)
 - `book.pdf` downloaded: 8,204,128 bytes, `%PDF-` magic confirmed.
 - `book_djvu.txt` downloaded: 434,683 bytes, real OCR (Aho/Kernighan/Weinberger header).
+
+
+---
+## v0+1 · 2026-12-01 · corpus left out of git
+The third-party corpus file(s) for this skill are no longer carried in the repo (Copyright 1988 Bell Telephone Laboratories / Addison-Wesley). Their exact identity (size + sha256) and source are in `container.imvc`. Obtain the work from its source or a lawful copy and place it at the same path to run the skill locally. See `skills/SHELF.md`.

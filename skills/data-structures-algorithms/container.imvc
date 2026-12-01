@@ -1,0 +1,17 @@
+:::: I13 VM CONTAINER | data-structures-algorithms ::::
+source:    https://archive.org/details/data-structures-and-algorithms-narasimha-karumanchi
+
+:::: v0+1 2026-12-01 | LEFT OUT OF GIT ::::
+reason:    Copyright 2017 CareerMonk Publications, all rights reserved
+url:       https://archive.org/details/data-structures-and-algorithms-narasimha-karumanchi
+files:
+  - name: corpus/dsa.pdf
+    size: 34326809
+    sha256: 1d3d9b446a701d22b86a1da3d83926bb657f9b6bc5d118e103967052a6f78789
+    kind: pdf
+  - name: corpus/dsa_djvu.txt
+    size: 1013449
+    sha256: a872ef23f5d83c4937382fd54cf6ae8dc05fc7bc83e5744fbeb838b82dbb727c
+    kind: txt
+status:    LOCAL_ONLY  (binary not in git; sha256 identifies the exact copy)
+:::: END v0+1 ::::
