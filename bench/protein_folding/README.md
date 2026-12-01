@@ -154,3 +154,18 @@ N1–N13 **check** folds they are given. N0 is the first bench that **finds** on
 
 **Graveyard:**
 WHAT IT WAS diagonal-contact known-bad · KILLED BY the parity scan · CAUSE diagonal cells share a bead's parity, so the opposite-parity contact scan never visits them and the mutation can't fire · REPLACED BY the bonded-neighbour known-bad · WHY IT'S KEPT it shows a known-bad can be made unreachable by a correct optimisation, and has to be rechecked after every one
+
+---
+## v0+2 · 2026-12-01 · optimising N0: what the language is best at
+
+Measured with `i13 trace` on the 10-bead run (426 nodes):
+
+- **Where N0's steps go:** 60% is the two bead scans (`occupied` 31%, `contacts` 29%). By opcode, 43% is `Ask` (reading a variable), most of it arguments passed on every recursive call.
+- **`n0_exact_14_v0p1.i13` (kept):** positions are packed as one number `x*64 + y`, the contact test is one compare `(d*d-1)*(d*d-4096) == 0`, and the contact scan visits only H beads through an `HS` table built in I-13. Steps per node drop **305 → 231 (−24%)** and 14 beads drops 93 → 73 ms. The tree is the same 9,340 nodes. Generator: `gen_n0_v0p1.py`.
+- **Reach is unchanged:** 15 beads and up still exceed 8,000,000 steps. The 15-bead prefix has an unusually large tree (61,451 nodes).
+
+**What the language is best at (measured):** checking, not searching. N1 scores a 731-bead fold in 63 ms; exact search stops at 14 beads. The language charges for every variable read, so short, few-argument code is cheap and wide search is expensive. The natural role is referee: any searcher proposes a fold, and an I-13 bench proves its validity and score.
+
+**Graveyard:**
+- WHAT IT WAS a free-cell parity bound · KILLED BY measurement · CAUSE sound but only 1.0–1.1× fewer nodes at 14–24 beads, and up to 4× more work per node · REPLACED BY nothing; the old bound stays · WHY IT'S KEPT it shows the old bound is already close to what this problem allows
+- WHAT IT WAS greedy move ordering (v0+2) · KILLED BY `i13 trace` · CAUSE 18% fewer nodes but 292 vs 231 steps per node, because the ordering loop passes 11 arguments 4 times per node; net slower (154 vs 73 ms) · REPLACED BY v0+1 · WHY IT'S KEPT the same idea wins in Python and loses in this language. The cost model is different, and optimisations don't carry over between languages
