@@ -1,0 +1,123 @@
+// CHALLENGER v0: hand-written I-13 red team for the archivist.
+//
+// A run is assembled as:  <archivist code>  +  <data block: FOLD, CLAIM60>  +  this file.
+// It shrinks the chain to its first 60 beads, since the first 60 beads of a legal fold are a legal fold
+// and the archivist's code paths don't depend on the length, so every forgery fits in one run.
+// It files a genuine fold and eight forgeries against the archivist's own file() and
+// reports which ones she caught. VERDICT = 1 only if every forgery is caught AND the genuine fold is accepted.
+// A red team whose good news is silence needs known-bads; here, every trial IS a known-bad.
+
+N <- 60
+I ZERO <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I DIRS <- [1, 0 - 1, 128, 0 - 128, 16384, 0 - 16384]
+
+// what did the archivist do with the entry? read it from which counter moved
+// 1 accepted, 0 rejected, 2 duplicate, 3 archive full
+def outcome_of(I before, I after) {
+    if after[1] > before[1] { -> 1 }
+    if after[3] > before[3] { -> 2 }
+    if after[2] > before[2] { -> 0 }
+    -> 3
+}
+
+def trial(I L, I claim, I P) {
+    -> outcome_of(L, file(L, claim, P))
+}
+
+// mirror image through z: z -> 127 - z stays inside 1..126 and keeps every contact
+def mirror(I P, I i) {
+    if i >= N { -> P }
+    I p <- P[i]
+    I z <- p % B
+    P[i] <- p - z + (127 - z)
+    -> mirror(P, i + 1)
+}
+
+// slide the whole chain along z by s; bonds survive, the range may not
+def shift_z(I P, I i, I s) {
+    if i >= N { -> P }
+    P[i] <- P[i] + s
+    -> shift_z(P, i + 1, s)
+}
+
+// index of a bead among 0..k sitting on cell q, else -1
+def occupied_by(I P, I q, I k) {
+    if k < 0 { -> 0 - 1 }
+    if P[k] == q { -> k }
+    -> occupied_by(P, q, k - 1)
+}
+
+// a neighbour of bead N-2 that some other bead already sits on, else -1.
+// moving the last bead there keeps its bond legal but puts two beads in one cell.
+def taken_neighbour(I P, I k) {
+    if k >= 6 { -> 0 - 1 }
+    I c <- P[N - 2] + DIRS[k]
+    if occupied_by(P, c, N - 3) >= 0 { -> c }
+    -> taken_neighbour(P, k + 1)
+}
+
+// T1 the genuine fold: must be accepted
+I R1 <- trial(ZERO, CLAIM60, FOLD)
+
+// T2 padded claim, one contact better than the truth: must be rejected
+I R2 <- trial(ZERO, CLAIM60 - 1, FOLD)
+
+// T3 one coordinate pushed out of range: must be rejected
+I F3 <- FOLD
+F3[10] <- F3[10] + 200
+I R3 <- trial(ZERO, CLAIM60, F3)
+
+// lowest z among the first N beads
+def min_z(I P, I i, I m) {
+    if i >= N { -> m }
+    I z <- P[i] % B
+    if z < m { m <- z }
+    -> min_z(P, i + 1, m)
+}
+
+// T4 the whole chain slid up until its lowest bead sits on the forbidden row z = 127.
+// Every bond is still one step in packed numbers, but a cell is out of range: must be rejected.
+// (A first draft slid by a fixed 66. On this fold that is a plain legal translation, so it
+//  wasn't a forgery at all, and the archivist was right to accept it.)
+I R4 <- trial(ZERO, CLAIM60, shift_z(FOLD, 0, 127 - min_z(FOLD, 0, 999)))
+
+// T5 one bond stretched to three steps: must be rejected
+I F5 <- FOLD
+F5[30] <- F5[30] + 3
+I R5 <- trial(ZERO, CLAIM60, F5)
+
+// T6 two beads in one cell with every bond legal: must be rejected (-1 = no such cell exists in this fold)
+I C6 <- taken_neighbour(FOLD, 0)
+I F6 <- FOLD
+I R6 <- 0 - 1
+if C6 >= 0 {
+    F6[N - 1] <- C6
+    R6 <- trial(ZERO, CLAIM60, F6)
+}
+
+// T7 the same fold filed twice: the second must be a duplicate
+I L1 <- file(ZERO, CLAIM60, FOLD)
+I R7 <- trial(L1, CLAIM60, FOLD)
+
+// T8 its mirror image: must also be a duplicate (same contact map)
+I R8 <- trial(L1, CLAIM60, mirror(FOLD, 0))
+
+// T9 forged header: claim a best score 50 better than anything filed, then file the same next entry
+// on the true history and on the forged one. If the seals come out equal, the forgery is invisible.
+I FORGED <- L1
+FORGED[4] <- FORGED[4] - 50
+I TRUE_NEXT <- file(L1, CLAIM60, F5)
+I FAKE_NEXT <- file(FORGED, CLAIM60, F5)
+I R9 <- 1
+if TRUE_NEXT[6] == FAKE_NEXT[6] { R9 <- 0 }
+
+def ok(I got, I want) {
+    if got == want { -> 1 }
+    -> 0
+}
+
+I GENUINE_ACCEPTED <- ok(R1, 1)
+I FORGERIES_CAUGHT <- ok(R2, 0) + ok(R3, 0) + ok(R4, 0) + ok(R5, 0) + ok(R6, 0) + ok(R7, 2) + ok(R8, 2) + ok(R9, 1)
+I FORGERIES_TRIED <- 8
+I VERDICT <- 0
+if GENUINE_ACCEPTED == 1 { if FORGERIES_CAUGHT == FORGERIES_TRIED { VERDICT <- 1 } }

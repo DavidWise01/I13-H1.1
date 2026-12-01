@@ -217,3 +217,30 @@ Closing CHAIN: 1300460638.
 
 **Graveyard:**
 - WHAT IT WAS the first archivist scan (separate collision and contact scans, bead by bead) · KILLED BY a profile: 96% of 6.27M steps were those two scans · REPLACED BY one jumping scan, 4.04M steps, identical signature · WHY IT'S KEPT the identical signature (1200886719 before and after) is the proof the rewrite finds exactly the same contacts
+
+---
+## v0+5 · 2026-12-01 · the challenger (hand-written I-13 red team) and archivist v0+1
+
+`challenger.i13` is hand-written I-13. A run is `archivist*.i13` + `challenger_data.i13` (the −591 fold, plus the true energy of its first 60 beads, counted outside I-13: −22) + `challenger.i13`. It shrinks the chain to its first 60 beads, since the first 60 beads of a legal fold are a legal fold and the archivist's code doesn't depend on length, so all nine trials fit in one run of about 0.55M steps.
+
+| trial | forgery | must be |
+|---|---|---|
+| T1 | genuine fold | accepted |
+| T2 | claim one contact better than the truth | rejected |
+| T3 | one coordinate out of range | rejected |
+| T4 | whole chain slid up until its lowest bead sits on z = 127 | rejected |
+| T5 | one bond stretched to three steps | rejected |
+| T6 | last bead moved onto an occupied cell, bond still legal | rejected |
+| T7 | same fold filed twice | duplicate |
+| T8 | its mirror image | duplicate |
+| T9 | forged header (best score 50 better, nothing filed) | seal must differ |
+
+**Result (LIT):**
+- Against `archivist.i13` (v0): **7/8, VERDICT 0.** T9 failed: the v0 seal covered entries but not the carried header, so a forged best score was invisible.
+- Against **`archivist_v0p1.i13`**: **8/8, VERDICT 1.** v0+1 folds a digest of the whole 16-slot incoming ledger into the seal at every filing. v0 stays frozen.
+- A full 731-bead filing on v0+1 costs 4,040,772 steps, 472 more than v0. The `archive/` volumes were sealed by v0 and stay as filed. New volumes should use v0+1.
+
+**Limit:** a forger who rewrites every later volume and recomputes every seal can't be stopped from inside the ledger. The defence is to hold a published seal somewhere else.
+
+**Graveyard:**
+- WHAT IT WAS T4 as first drafted (slide the chain up by a fixed 66) · KILLED BY the archivist, who accepted it, correctly · CAUSE on this fold, +66 is a plain legal translation, so it was never a forgery · REPLACED BY sliding until the lowest bead sits on z = 127, which is always illegal · WHY IT'S KEPT the red team's own trials need known-bads too. A forgery that isn't one makes a red team look weaker than it is
