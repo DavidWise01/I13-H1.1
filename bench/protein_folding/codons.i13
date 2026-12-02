@@ -1,0 +1,214 @@
+// CODON BOOKS v0 (2026-12-02): hand-written I-13. Every worker gets its own 4^3 = 64 codons.
+// A codon is three letters over U C A G (0 1 2 3), packed c = 16 b1 + 4 b2 + b3. A BOOK gives each of the 64 a meaning (0..63).
+// NATURE is the standard genetic code in the same packing (0 = stop, 1..20 = the amino acids, alphabetical by one-letter name),
+// carried as level-0 data: the one book that was not invented here.
+// Measured for every book: how many meanings, how many of the 576 single-letter changes (64 codons x 3 places x 3 letters)
+// keep the meaning (SYNONYMOUS), and how many of those land on the third letter (the WOBBLE share).
+// The eight workers sit around the Witness (seat 9, centre), who holds no book: it reads the others.
+
+I NATURE <- [5, 5, 10, 10, 16, 16, 16, 16, 20, 20, 0, 0, 2, 2, 0, 19, 10, 10, 10, 10, 13, 13, 13, 13, 7, 7, 14, 14, 15, 15, 15, 15, 8, 8, 8, 11, 17, 17, 17, 17, 12, 12, 9, 9, 16, 16, 15, 15, 18, 18, 18, 18, 1, 1, 1, 1, 3, 3, 4, 4, 6, 6, 6, 6]
+// house sticky rule (IVLFCMA sticky = 1, the rest plain = 0, stop = 2), the same rule as real_to_hp.sh
+I NATURE_HP <- [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 2, 2, 1, 1, 2, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+
+def letter(I c, I w) { -> ((c - c % w) / w) % 4 }
+def place(I k) {
+    if k < 3 { -> 16 }
+    if k < 6 { -> 4 }
+    -> 1
+}
+def mutant(I c, I k) {
+    I w <- place(k)
+    I l <- letter(c, w)
+    I nl <- (l + k % 3 + 1) % 4
+    -> c + (nl - l) * w
+}
+// [kept, kept on the third letter] over the 9 single-letter changes of codon c
+def keep_c(I B, I c, I k, I n, I n3) {
+    if k >= 9 { -> [n, n3] }
+    if B[mutant(c, k)] == B[c] {
+        if k >= 6 { -> keep_c(B, c, k + 1, n + 1, n3 + 1) }
+        -> keep_c(B, c, k + 1, n + 1, n3)
+    }
+    -> keep_c(B, c, k + 1, n, n3)
+}
+def syn(I B, I c, I n, I n3) {
+    if c >= 64 { -> [n, n3] }
+    I r <- keep_c(B, c, 0, 0, 0)
+    -> syn(B, c + 1, n + r[0], n3 + r[1])
+}
+// distinct meanings, with a 64-slot mark table; meanings outside 0..63 are counted as faults, not marked
+def distinct(I B, I c, I M, I n, I bad) {
+    if c >= 64 { -> [n, bad] }
+    I v <- B[c]
+    if v < 0 { -> distinct(B, c + 1, M, n, bad + 1) }
+    if v > 63 { -> distinct(B, c + 1, M, n, bad + 1) }
+    if v % 1 != 0 { -> distinct(B, c + 1, M, n, bad + 1) }
+    if M[v] == 0 {
+        M[v] <- 1
+        -> distinct(B, c + 1, M, n + 1, bad)
+    }
+    -> distinct(B, c + 1, M, n, bad)
+}
+I Z64 <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+// THE EIGHT BOOKS. Letters: b1 = what, b2 = where / how much, b3 = the wobble.
+// 0 RUNNER       b1: U pull anywhere, C pull at a sticky bead, A regrow a loop, G regrow a loop through a sticky bead;
+//                b2: loop of 2/3/4/6 (pulls ignore it); b3 ignored.            WIRED: runner v0+4 --codons
+// 1 BOUNDER      b1: ceiling rule (faces, parity, pairs, shape); b2: box side 5/6/7/8; b3: chain 60/120/200/300. All 64 differ.
+// 2 PATRICIA     b1: check (range, collision, bond, count); b2: window (head, middle, tail, whole); b3 ignored.
+// 3 SECOND REF   b1: check, same four; b3: window; b2 ignored (its wobble sits in the middle, unlike nature's).
+// 4 ARCHIVIST    b1: field (energy, fingerprint 1, fingerprint 2, header); b2: tamper (+1, -1, x2, sign); b3 ignored.
+// 5 PUBLISHER    b1: step (append, hash, audit, header copy); b2: line (first, previous, last, all); b3 ignored.
+// 6 CHALLENGER   b1: what is forged (a bead, a bond, the claim, the header); b2: where (head, middle, tail, random);
+//                b3: how (+1, swap, alias, sign). All 64 differ: 64 forgeries.
+// 7 CONDUCTOR    b1: who is called (runner, judges, archivist + publisher, red team); b2: every 1/2/4/8 rounds;
+//                b3 = stop (U A G = carry on, C = stop the round): three senses and one stop per family, like nature's stops.
+def book(I m, I c) {
+    I b1 <- letter(c, 16)
+    I b2 <- letter(c, 4)
+    I b3 <- letter(c, 1)
+    if m == 0 {
+        if b1 < 2 { -> b1 }
+        -> 2 + (b1 - 2) * 4 + b2
+    }
+    if m == 1 { -> c }
+    if m == 6 { -> c }
+    if m == 3 { -> b1 * 4 + b3 }
+    if m == 7 {
+        if b3 == 1 { -> 16 }
+        -> b1 * 4 + b2
+    }
+    -> b1 * 4 + b2
+}
+def fill(I m, I c, I B) {
+    if c >= 64 { -> B }
+    B[c] <- book(m, c)
+    -> fill(m, c + 1, B)
+}
+// one row per book: [meanings, faults, synonymous, synonymous on the third letter]
+def measure(I B) {
+    I d <- distinct(B, 0, Z64, 0, 0)
+    I s <- syn(B, 0, 0, 0)
+    -> [d[0], d[1], s[0], s[1]]
+}
+I R_NATURE <- measure(NATURE)
+I R_RUNNER <- measure(fill(0, 0, Z64))
+I R_BOUNDER <- measure(fill(1, 0, Z64))
+I R_PATRICIA <- measure(fill(2, 0, Z64))
+I R_SECOND_REF <- measure(fill(3, 0, Z64))
+I R_ARCHIVIST <- measure(fill(4, 0, Z64))
+I R_PUBLISHER <- measure(fill(5, 0, Z64))
+I R_CHALLENGER <- measure(fill(6, 0, Z64))
+I R_CONDUCTOR <- measure(fill(7, 0, Z64))
+
+// NATURE at level 0: stops, the middle-letter rule, and how often a one-letter change keeps sticky as sticky
+def count_v(I B, I v, I c, I n) {
+    if c >= 64 { -> n }
+    if B[c] == v { -> count_v(B, v, c + 1, n + 1) }
+    -> count_v(B, v, c + 1, n)
+}
+// codons with middle letter x: how many are sticky, how many plain, how many stop
+def middle(I x, I c, I h, I p, I s) {
+    if c >= 64 { -> [h, p, s] }
+    if letter(c, 4) != x { -> middle(x, c + 1, h, p, s) }
+    I v <- NATURE_HP[c]
+    if v == 1 { -> middle(x, c + 1, h + 1, p, s) }
+    if v == 0 { -> middle(x, c + 1, h, p + 1, s) }
+    -> middle(x, c + 1, h, p, s + 1)
+}
+// over single-letter changes between two non-stop codons: [pairs, same sticky class]
+def hp_keep(I c, I k, I t, I same) {
+    if c >= 64 { -> [t, same] }
+    if k >= 9 { -> hp_keep(c + 1, 0, t, same) }
+    I a <- NATURE_HP[c]
+    I b <- NATURE_HP[mutant(c, k)]
+    if a == 2 { -> hp_keep(c, k + 1, t, same) }
+    if b == 2 { -> hp_keep(c, k + 1, t, same) }
+    if a == b { -> hp_keep(c, k + 1, t + 1, same + 1) }
+    -> hp_keep(c, k + 1, t + 1, same)
+}
+I NATURE_STOPS <- count_v(NATURE, 0, 0, 0)
+I MIDDLE_U <- middle(0, 0, 0, 0, 0)
+I MIDDLE_C <- middle(1, 0, 0, 0, 0)
+I MIDDLE_A <- middle(2, 0, 0, 0, 0)
+I MIDDLE_G <- middle(3, 0, 0, 0, 0)
+I NATURE_HP_KEEP <- hp_keep(0, 0, 0, 0)
+
+// KNOWN-BADS: each must make noise
+// 1. a book with one codon pointing at meaning 99 must show 1 fault
+I BAD1 <- fill(2, 0, Z64)
+BAD1[37] <- 99
+I KB_RANGE_FAULTS <- measure(BAD1)[1]
+// 2. a one-to-one book (64 meanings) must show 0 synonymous changes; a constant book must show all 576
+I KB_ONE_TO_ONE_SYN <- measure(fill(1, 0, Z64))[2]
+def const_book(I c, I B) {
+    if c >= 64 { -> B }
+    B[c] <- 5
+    -> const_book(c + 1, B)
+}
+I KB_CONSTANT_SYN <- measure(const_book(0, Z64))[2]
+// 3. every mutant must be a different codon, and mutating back must return home (k and its inverse on the same place)
+def mut_sound(I c, I k, I bad) {
+    if c >= 64 { -> bad }
+    if k >= 9 { -> mut_sound(c + 1, 0, bad) }
+    I m <- mutant(c, k)
+    I back <- k - k % 3 + (2 - k % 3)
+    if m == c { -> mut_sound(c, k + 1, bad + 1) }
+    if m < 0 { -> mut_sound(c, k + 1, bad + 1) }
+    if m > 63 { -> mut_sound(c, k + 1, bad + 1) }
+    if mutant(m, back) != c { -> mut_sound(c, k + 1, bad + 1) }
+    -> mut_sound(c, k + 1, bad)
+}
+I MUTANT_FAULTS <- mut_sound(0, 0, 0)
+
+// readout: arrays are not printed, so each row is spelled out as numbers
+I NATURE_MEANINGS <- R_NATURE[0]
+I NATURE_FAULTS <- R_NATURE[1]
+I NATURE_SYN <- R_NATURE[2]
+I NATURE_SYN3 <- R_NATURE[3]
+I RUNNER_MEANINGS <- R_RUNNER[0]
+I RUNNER_FAULTS <- R_RUNNER[1]
+I RUNNER_SYN <- R_RUNNER[2]
+I RUNNER_SYN3 <- R_RUNNER[3]
+I BOUNDER_MEANINGS <- R_BOUNDER[0]
+I BOUNDER_FAULTS <- R_BOUNDER[1]
+I BOUNDER_SYN <- R_BOUNDER[2]
+I BOUNDER_SYN3 <- R_BOUNDER[3]
+I PATRICIA_MEANINGS <- R_PATRICIA[0]
+I PATRICIA_FAULTS <- R_PATRICIA[1]
+I PATRICIA_SYN <- R_PATRICIA[2]
+I PATRICIA_SYN3 <- R_PATRICIA[3]
+I SECOND_REF_MEANINGS <- R_SECOND_REF[0]
+I SECOND_REF_FAULTS <- R_SECOND_REF[1]
+I SECOND_REF_SYN <- R_SECOND_REF[2]
+I SECOND_REF_SYN3 <- R_SECOND_REF[3]
+I ARCHIVIST_MEANINGS <- R_ARCHIVIST[0]
+I ARCHIVIST_FAULTS <- R_ARCHIVIST[1]
+I ARCHIVIST_SYN <- R_ARCHIVIST[2]
+I ARCHIVIST_SYN3 <- R_ARCHIVIST[3]
+I PUBLISHER_MEANINGS <- R_PUBLISHER[0]
+I PUBLISHER_FAULTS <- R_PUBLISHER[1]
+I PUBLISHER_SYN <- R_PUBLISHER[2]
+I PUBLISHER_SYN3 <- R_PUBLISHER[3]
+I CHALLENGER_MEANINGS <- R_CHALLENGER[0]
+I CHALLENGER_FAULTS <- R_CHALLENGER[1]
+I CHALLENGER_SYN <- R_CHALLENGER[2]
+I CHALLENGER_SYN3 <- R_CHALLENGER[3]
+I CONDUCTOR_MEANINGS <- R_CONDUCTOR[0]
+I CONDUCTOR_FAULTS <- R_CONDUCTOR[1]
+I CONDUCTOR_SYN <- R_CONDUCTOR[2]
+I CONDUCTOR_SYN3 <- R_CONDUCTOR[3]
+I MID_U_H <- MIDDLE_U[0]
+I MID_U_P <- MIDDLE_U[1]
+I MID_U_STOP <- MIDDLE_U[2]
+I MID_C_H <- MIDDLE_C[0]
+I MID_C_P <- MIDDLE_C[1]
+I MID_C_STOP <- MIDDLE_C[2]
+I MID_A_H <- MIDDLE_A[0]
+I MID_A_P <- MIDDLE_A[1]
+I MID_A_STOP <- MIDDLE_A[2]
+I MID_G_H <- MIDDLE_G[0]
+I MID_G_P <- MIDDLE_G[1]
+I MID_G_STOP <- MIDDLE_G[2]
+I HP_PAIRS <- NATURE_HP_KEEP[0]
+I HP_KEPT <- NATURE_HP_KEEP[1]

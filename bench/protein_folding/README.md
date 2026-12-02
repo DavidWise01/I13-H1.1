@@ -911,3 +911,44 @@ Both gains: Patricia, second referee (AGREE) and Python mirror equal, known-bad 
 - unfloored: 124 / 120 / 118 / 116
 
 The unfloored total is *forced*: HP bonds and HH bonds are fixed by the chain, so the identity makes each extra contact remove exactly 2 unfloored faces. Only the split between loose P and empty carries information. v0+30/v0+31 read "empty fell" as "the clump fills its holes late". From −245 on, empty **rises** while loose P falls. That reading is withdrawn (AMBER → DEAD): no consistent hole-filling pattern is seen. Recipe 2.3 (the late nudge) loses the evidence it was resting on.
+
+## v0+33 (2026-12-02): a codon book for each of the eight
+**Terms.** A *codon* is a three-letter word over U C A G: 4³ = 64 of them. A book that gives each codon a meaning is a *codon table* (a *genetic code*). Nature's is *degenerate* (64 codons, 21 meanings), and most of the slack sits in the third letter, the *wobble*. The eight workers each get a book. The Witness, seat 9, sits in the centre with none: it reads the others.
+
+`codons.i13` (v0, hand-written) holds nature's code as level-0 data plus the eight books, and measures each. The Python mirror agrees on every number.
+
+| book | meanings | single-letter changes that keep the meaning (of 576) | of those, on letter 3 |
+|---|---|---|---|
+| nature | 21 | 138 (24%) | 128 |
+| runner | 10 | 288 | 192 |
+| bounder | 64 | 0 | 0 |
+| Patricia | 16 | 192 | 192 |
+| second referee | 16 | 192 | 0 (its wobble is the middle letter) |
+| archivist | 16 | 192 | 192 |
+| publisher | 16 | 192 | 192 |
+| challenger | 64 | 0 | 0 |
+| conductor | 17 | 192 | 96 |
+
+**Nature at level 0 [LIT]:**
+- 3 stops.
+- Middle letter U: all 16 codons sticky (IVLFCMA). Middle A: 0 sticky (14 plain, 2 stops).
+- A one-letter change between two non-stop codons keeps the sticky/plain class 384 times out of 526 (73%).
+
+The house's sticky/plain split is mostly written in the middle letter.
+
+**Known-bads [LIT]:** a book with one codon pointing at meaning 99 shows 1 fault. A one-to-one book shows 0 synonymous changes; a constant book shows all 576. Every mutation is a different codon, and undoing it returns home (0 faults).
+
+**Wired: the runner (v0+4, `--codons`, off by default; the default path makes the same random draws as before).** Each try draws a codon:
+- b1 picks the move: U pull anywhere, C pull at a sticky bead, A regrow a loop, G regrow a loop through a sticky bead. *Regrow* is new: cut a loop of 2/3/4/6 beads and re-thread it by a random self-avoiding walk that still meets its neighbours.
+- b2 picks the loop length.
+- b3 is wobble.
+
+The running-energy recount holds.
+
+**Result [AMBER, no help shown]:**
+- On the −247 plateau, the same seeds 91–94 that pulls alone left at −247: 4 × 115 s with codons gives −247 ×4.
+- From the plain start, 5 s, one seed: codons −225 against pulls −231.
+- Regrow is accepted about 57% of the time, against about 5% for pulls. That points to most regrows putting the loop back where it was: spent tries, not progress (suspected, not yet counted).
+
+The other seven books are tables only [AMBER]: their meanings are assigned, not wired into the workers.
+Files: `codons.i13`, runner v0+4, `archive/torus/codons/` (per-letter tallies of the four legs).

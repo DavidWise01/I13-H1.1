@@ -17,6 +17,7 @@ fn nn() -> usize { SEQ.get().unwrap().len() }
 static TORUS: OnceLock<i32> = OnceLock::new();
 /// v0+3: --tidy w, a fading penalty on sticky faces that look at empty space (0 = off, the default)
 static TIDY: OnceLock<f64> = OnceLock::new();
+static CODONS: OnceLock<bool> = OnceLock::new();
 #[inline]
 fn tl() -> i32 { *TORUS.get().unwrap() }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
@@ -216,11 +217,11 @@ impl Chain {
 
 /// One pull move. In the mapped frame the anchor is bead k+1 and beads k, k-1, ... are pulled.
 /// fwd = false mirrors the chain so the pull runs the other way.
-fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
+fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, force: Option<usize>) -> bool {
     out.clear();
     let fwd = rng.below(2) == 0;
     let m = |k: isize| -> usize { if fwd { k as usize } else { nn() - 1 - k as usize } };
-    let k = rng.below(nn()) as isize;
+    let k = match force { Some(b) => (if fwd { b } else { nn() - 1 - b }) as isize, None => rng.below(nn()) as isize };
     if k == nn() as isize - 1 {
         // free end: hop to any empty neighbour of its bonded partner
         let q = add(ch.p[m(k - 1)], DIRS[rng.below(6)]);
@@ -254,6 +255,56 @@ fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
     true
 }
 
+
+/// v0+4 (2026-12-02): the Runner's codon book. Codon c in 0..64 reads as three letters b1 b2 b3 over U C A G (c = 16 b1 + 4 b2 + b3).
+///   b1 = what:  U pull at any bead · C pull at a sticky bead · A regrow a loop anywhere · G regrow a loop through a sticky bead
+///   b2 = loop length for A and G: 2, 3, 4, 6 beads (a pull ignores it: synonymous)
+///   b3 = wobble: ignored by every move (synonymous), as nature mostly ignores its third letter
+/// Must match RUNNER_BOOK in codons.i13.
+const LOOP: [usize; 4] = [2, 3, 4, 6];
+fn tdist(a: [i32; 3], b: [i32; 3]) -> i32 { let d = sub(a, b); d[0].abs() + d[1].abs() + d[2].abs() }
+/// Cut beads s..s+len-1 out and re-thread them by a random self-avoiding walk that still meets its neighbours.
+/// Proposes only; Chain::apply judges collisions and bonds.
+fn regrow(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, len: usize, sticky: bool) -> bool {
+    out.clear();
+    let n = nn();
+    if len >= n { return false; }
+    let s = if sticky {
+        let mut h = rng.below(n);
+        let mut tries = 0;
+        while !ch.h[h] { h = rng.below(n); tries += 1; if tries > 64 { return false; } }
+        let back = rng.below(len);
+        if h < back { 0 } else { (h - back).min(n - len) }
+    } else { rng.below(n - len + 1) };
+    let e = s + len; // first bead after the loop
+    // grow away from a fixed neighbour; toward the other one if it exists
+    let (from, target, order): (usize, Option<usize>, Vec<usize>) = if s > 0 {
+        (s - 1, if e < n { Some(e) } else { None }, (s..e).collect())
+    } else { (e, None, (s..e).rev().collect()) };
+    let mut cur = ch.p[from];
+    let mut used: Vec<[i32; 3]> = Vec::with_capacity(len);
+    for (k, &b) in order.iter().enumerate() {
+        let left = (len - 1 - k) as i32; // beads still to place after this one
+        let mut cand = [[0i32; 3]; 6];
+        let mut nc = 0;
+        for d in DIRS.iter() {
+            let q = add(cur, *d);
+            if !inb(q) || used.contains(&q) { continue; }
+            if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
+            if let Some(t) = target {
+                let dt = tdist(q, ch.p[t]);
+                if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
+            }
+            cand[nc] = q; nc += 1;
+        }
+        if nc == 0 { return false; }
+        let q = cand[rng.below(nc)];
+        out.push((b, q)); used.push(q); cur = q;
+        let _ = b;
+    }
+    true
+}
+
 fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
     let mut ch = Chain::new(start);
     let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
@@ -268,6 +319,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let t0 = Instant::now();
     let (mut tries, mut acc) = (0u64, 0u64);
     let mut temp = t_hi;
+    let codons = CODONS.get().copied().unwrap_or(false);
+    let mut stat = [[0u64; 3]; 4]; // per first letter: tries, accepted, accepted-and-better
     loop {
         tries += 1;
         if tries & 4095 == 0 {
@@ -276,7 +329,16 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             let f = (el % cycle) / cycle;
             temp = t_hi * (t_lo / t_hi).powf(f);
         }
-        if !pull(&ch, &mut rng, &mut mv) { continue; }
+        let codon = if codons { rng.below(64) } else { 0 };
+        let what = codon / 16;
+        stat[what][0] += 1;
+        let proposed = match what {
+            0 => pull(&ch, &mut rng, &mut mv, None),
+            1 => { let mut h = rng.below(nn()); let mut t = 0; while !ch.h[h] && t < 64 { h = rng.below(nn()); t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
+            2 => regrow(&ch, &mut rng, &mut mv, LOOP[(codon / 4) % 4], false),
+            _ => regrow(&ch, &mut rng, &mut mv, LOOP[(codon / 4) % 4], true),
+        };
+        if !proposed { continue; }
         moved.clear();
         for &(i, _) in &mv { moved.push(i); ch.mark[i] = true; }
         let before = ch.local(&moved);
@@ -296,6 +358,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             e += de;
             emp += demp;
             acc += 1;
+            stat[what][1] += 1;
+            if de < 0 { stat[what][2] += 1; }
             if e < best { best = e; bestp = ch.p.clone(); }
         } else {
             ch.revert(&old);
@@ -303,6 +367,11 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     }
     assert_eq!(e, ch.energy(), "running energy drifted from a full recount");
     if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
+    if codons {
+        let nm = ["U pull", "C pull@H", "A regrow", "G regrow@H"];
+        let parts: Vec<String> = (0..4).map(|w| format!("{} {}/{}/{}", nm[w], stat[w][0], stat[w][1], stat[w][2])).collect();
+        eprintln!("codons (tries/accepted/better): {}", parts.join(" | "));
+    }
     (best, bestp, tries, acc, e0)
 }
 
@@ -314,6 +383,7 @@ fn main() {
     let t: i32 = a.iter().position(|s| s == "--torus").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0);
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
+    CODONS.set(a.iter().any(|s| s == "--codons")).unwrap();
     TIDY.set(a.iter().position(|s| s == "--tidy").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
     let name = match &custom {
