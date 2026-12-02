@@ -530,3 +530,6 @@ The torus referee and this second referee check the same things by different met
   - no short way round: legal wrapped bonds refused
   - x − 1 neighbour not wrapped: 223 against 229, which shows that 6 contacts cross the x seam
   - clash check removed: a shared cell passes
+
+### v0+17.1 correction (2026-12-01)
+v0+17 said the x − 1 sabotage "shows that 6 contacts cross the x seam". Wrong: **10** contacts on that fold cross the x seam (Python count). The sabotage only blinds the −x lookup. It still finds the 4 x-seam contacts whose lower-numbered bead looks +x, and misses the 6 whose lower-numbered bead has to look −x. The catch (AGREE 0) stands.
