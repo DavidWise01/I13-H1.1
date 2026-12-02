@@ -1,0 +1,4 @@
+turn 1 | FRESH leg 1 from serpentine | 3s seed 2 claims -227 | archivist: best -227, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 5488627
+turn 2 | CONTINUE leg 2 from best.json | 3s seed 9 claims -227 | not filed: no better than -227
+turn 3 | RED_TEAM against a4.i13 | caught 11/12, verdict 0 | vm steps 1427979
+turn 4 | STOP (13): the house's checks failed | spent 6/9 runner-s over 2 legs | best on file -227 | torus ceiling -301 | gap 74

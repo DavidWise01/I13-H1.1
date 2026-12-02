@@ -4,7 +4,9 @@
 # Per leg:  runner --torus L --seq ~~> torus archivist re-referees and files ~~> torus second referee re-judges the same fold.
 # The ceiling is the torus bounder's (faces / parity if L even / pairs), computed once in I-13 at the start.
 # Two judges disagreeing is the house's own checks failing, so the hands report it to the brain as a failed red team
-# (RED_VERDICT 0, stop 13). No torus challenger exists yet, so the red-team turn is pushed out of reach (RED_EVERY 999).
+# (RED_VERDICT 0, stop 13).
+# v0+1 (2026-12-02): the torus challenger exists, so the red-team turn is back (RED_EVERY, default 2). It forges against
+# the archivist on a fixed 60-bead fixture. Known-bad hook: CH_ARCHIVIST=<file> runs the red team against another archivist.
 #
 # usage:  WORK=<dir> bash torus_conductor.sh <L> <H/P string>
 #   settings (env): BUDGET LEG TARGET_GAP STALE_RESTART STALE_STOP SEED
@@ -13,6 +15,7 @@ set -euo pipefail
 PF=$(cd "$(dirname "$0")" && pwd)
 I13=${I13:-$PF/../../target/release/i13}; RUNNER=${RUNNER:-$PF/searcher/target/release/hp-searcher}
 JUDGE2=${JUDGE2:-$PF/torus_second_referee.i13}
+CH_ARCHIVIST=${CH_ARCHIVIST:-$PF/torus_archivist.i13}
 L=$1; SEQ=$2; n=${#SEQ}; HA=$(echo $SEQ | sed 's/H/1, /g; s/P/0, /g; s/, $//')
 W=${WORK:-./torus_conductor_run}; mkdir -p "$W"; cd "$W"
 get()  { echo "$2" | grep -E "^$1 = " | awk '{print $3}'; }
@@ -30,7 +33,7 @@ I CEILING <- $CEIL
 I TARGET_GAP <- ${TARGET_GAP:-0}
 I STALE_RESTART <- ${STALE_RESTART:-2}
 I STALE_STOP <- ${STALE_STOP:-4}
-I RED_EVERY <- 999
+I RED_EVERY <- ${RED_EVERY:-2}
 I LEGS_SINCE_RED <- 0
 I RED_VERDICT <- 1
 I REJECTED <- 0
@@ -53,7 +56,7 @@ for turn in $(seq 1 ${MAX_TURNS:-60}); do
     "$RUNNER" "$SECS" "$SEED_" "leg$legs.json" --seq "$SEQ" --torus "$L" --from "$from" >/dev/null 2>runner.err
     if [ "${TAMPER_LEG:-}" = "$legs" ]; then sed -i 's/^LEDGER <- file(LEDGER, -\?[0-9]*,/LEDGER <- file(LEDGER, -9999,/' "leg$legs.line"; fi
     claim=$(grep -oE 'file\(LEDGER, -?[0-9]+' "leg$legs.line" | grep -oE -- '-?[0-9]+$')
-    setv LEGS "$legs"; setv SPENT $(( $(val SPENT) + SECS ))
+    setv LEGS "$legs"; setv SPENT $(( $(val SPENT) + SECS )); setv LEGS_SINCE_RED $(( $(val LEGS_SINCE_RED) + 1 ))
     if [ "$claim" -ge "$(val BEST)" ] && [ "$legs" -gt 1 ]; then
       log "turn $turn | ${NAMES[$A]} leg $legs from $from | ${SECS}s seed $SEED_ claims $claim | not filed: no better than $(val BEST)"; continue
     fi
@@ -72,6 +75,10 @@ for turn in $(seq 1 ${MAX_TURNS:-60}); do
     if [ "$onfile" -lt "$old" ]; then setv LAST_GAIN_LEG "$legs"; cp "leg$legs.json" best.json; fi
     setv BEST "$onfile"; setv REJECTED "$(get REJECTED "$vo")"
     log "turn $turn | ${NAMES[$A]} leg $legs from $from | ${SECS}s seed $SEED_ claims $claim | archivist: best $onfile, acc $(get ACCEPTED "$vo") rej $(get REJECTED "$vo") dup $(get DUPLICATES "$vo") | judge 2: verdict $v2, judges agree $ok | vm steps $(( $(steps "$vo") + $(steps "$jo") ))"
+  elif [ "$A" = 3 ]; then
+    { cat "$PF/torus_challenger_fixture.i13"; sed '/^I LEDGER <- \[0, 0, 0/d;/^\/\/ ---- ENTRIES/d' "$CH_ARCHIVIST"; cat "$PF/torus_challenger.i13"; } > red.i13
+    ro=$("$I13" run red.i13); setv RED_VERDICT "$(get VERDICT "$ro")"; setv LEGS_SINCE_RED 0
+    log "turn $turn | RED_TEAM against $(basename "$CH_ARCHIVIST") | caught $(get FORGERIES_CAUGHT "$ro")/$(get FORGERIES_TRIED "$ro"), verdict $(get VERDICT "$ro") | vm steps $(steps "$ro")"
   else
     log "turn $turn | STOP ($A): ${STOPS[$A]} | spent $(val SPENT)/$(val BUDGET) runner-s over $(val LEGS) legs | best on file $(val BEST) | torus ceiling -$CEIL | gap $(( CEIL + $(val BEST) ))"
     exit 0

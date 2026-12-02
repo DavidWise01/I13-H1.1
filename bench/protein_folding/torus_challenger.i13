@@ -1,0 +1,105 @@
+// TORUS CHALLENGER v0 (2026-12-02): hand-written I-13 red team for the torus archivist. The last seat on the torus.
+// A run is assembled as:  <data: L, N, H, SWAPPED>  +  torus_archivist.i13  +  <data: GENUINE, CLAIM5>  +  this file.
+// One genuine fold and ten forgeries are filed against the archivist's own file(); the ledger's counters say what she did.
+// VERDICT = 1 only if the genuine fold is accepted AND every forgery is caught. Every trial is a known-bad except T1.
+// Several forgeries are only possible because the world wraps: an alias of a cell, a diagonal across a seam.
+
+I ZERO <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+// 1 accepted, 0 rejected, 2 duplicate, 3 archive full
+def outcome_of(I before, I after) {
+    if after[1] > before[1] { -> 1 }
+    if after[3] > before[3] { -> 2 }
+    if after[2] > before[2] { -> 0 }
+    -> 3
+}
+def trial(I G, I claim, I P) {
+    -> outcome_of(G, file(G, claim, P))
+}
+def ok(I got, I want) {
+    if got == want { -> 1 }
+    -> 0
+}
+// the same fold slid round the x circle by s cells: legal, same contacts
+def slide(I P, I Q, I i, I s) {
+    if i >= N { -> Q }
+    Q[i] <- ((ax(P[i], 0) + s) % L) * L * L + ax(P[i], 1) * L + ax(P[i], 2)
+    -> slide(P, Q, i + 1, s)
+}
+// the cell one step +x and one step +y of cell p, both wrapped: a diagonal, not a bond
+def diagonal(I p) {
+    -> ((ax(p, 0) + 1) % L) * L * L + ((ax(p, 1) + 1) % L) * L + ax(p, 2)
+}
+
+// T1  the genuine fold                                                         want accepted
+I R1 <- trial(ZERO, CLAIM5, GENUINE)
+I GENUINE_ACCEPTED <- ok(R1, 1)
+// T2  claim one better than the fold earns                                     want rejected
+I R2 <- trial(ZERO, CLAIM5 - 1, GENUINE)
+// T3  a bead nudged one cell along z, breaking its bonds                        want rejected
+I F3 <- GENUINE
+F3[20] <- ax(F3[20], 0) * L * L + ax(F3[20], 1) * L + (ax(F3[20], 2) + 2) % L
+I R3 <- trial(ZERO, CLAIM5, F3)
+// T4  two beads on one cell                                                      want rejected
+I F4 <- GENUINE
+F4[32] <- F4[30]
+I R4 <- trial(ZERO, CLAIM5, F4)
+// T5  a cell number past the end of the box                                      want rejected
+I F5 <- GENUINE
+F5[10] <- L * L * L
+I R5 <- trial(ZERO, CLAIM5, F5)
+// T6  the last bead put on a diagonal across a seam: one step in x AND y        want rejected
+I F6 <- GENUINE
+F6[N - 1] <- diagonal(F6[N - 2])
+I R6 <- trial(ZERO, CLAIM5, F6)
+// T7  a cell number with a fraction                                              want rejected
+I F7 <- GENUINE
+F7[5] <- F7[5] + 0.5
+I R7 <- trial(ZERO, CLAIM5, F7)
+// T8  an alias: the same cell written as p - L^3, which wraps to the same place   want rejected
+I F8 <- GENUINE
+F8[0] <- F8[0] - L * L * L
+I R8 <- trial(ZERO, CLAIM5, F8)
+// T9  identity swap: the genuine fold, filed as if it belonged to another chain  want rejected
+I KEEP <- H
+H <- SWAPPED
+I R9 <- trial(ZERO, CLAIM5, GENUINE)
+H <- KEEP
+// T10 the genuine fold slid two cells round the torus, filed after the original  want duplicate
+I G1 <- file(ZERO, CLAIM5, GENUINE)
+I R10 <- trial(G1, CLAIM5, slide(GENUINE, GENUINE, 0, 2))
+// T11 a forged header: the ledger handed in claims one more accepted fold.
+//     Filing the same entry onto it must leave a different CHAIN from filing onto the honest ledger.
+I FORGED <- G1
+FORGED[1] <- FORGED[1] + 1
+I HONEST_CHAIN <- file(G1, CLAIM5, GENUINE)[6]
+I FORGED_CHAIN <- file(FORGED, CLAIM5, GENUINE)[6]
+I R11 <- 1
+if HONEST_CHAIN == FORGED_CHAIN { R11 <- 0 }
+
+// v0+1 (2026-12-02): aimed aliases. T5 and T8 broke a bond as well, so the bond check caught them and a missing
+// end-of-box or negative check went unseen. These two keep every bond and the score intact, so only those checks can catch them:
+// a P bead whose two bonds don't run along x, re-spelled one whole box up (+L^3) or down (-L^3) the x circle.
+def quiet(I P, I k) {
+    if k >= N - 1 { -> 0 - 1 }
+    if H[k] == 0 {
+        if ax(P[k - 1], 0) == ax(P[k], 0) {
+            if ax(P[k + 1], 0) == ax(P[k], 0) { -> k }
+        }
+    }
+    -> quiet(P, k + 1)
+}
+I QB <- quiet(GENUINE, 1)
+// T12 the quiet bead written as p + L^3                                         want rejected
+I F12 <- GENUINE
+F12[QB] <- F12[QB] + L * L * L
+I R12 <- trial(ZERO, CLAIM5, F12)
+// T13 the quiet bead written as p - L^3                                         want rejected
+I F13 <- GENUINE
+F13[QB] <- F13[QB] - L * L * L
+I R13 <- trial(ZERO, CLAIM5, F13)
+
+I FORGERIES_CAUGHT <- ok(R2, 0) + ok(R3, 0) + ok(R4, 0) + ok(R5, 0) + ok(R6, 0) + ok(R7, 0) + ok(R8, 0) + ok(R9, 0) + ok(R10, 2) + R11 + ok(R12, 0) + ok(R13, 0)
+I FORGERIES_TRIED <- 12
+I VERDICT <- 0
+if GENUINE_ACCEPTED == 1 { if FORGERIES_CAUGHT == FORGERIES_TRIED { VERDICT <- 1 } }

@@ -588,3 +588,41 @@ Run E is the first time the plateau stop has fired outside the brain's test batt
 **Roster on the torus: 7 of 8.** Still to move: the challenger.
 
 Ads (outside the repo) now take their random chains from one helper. It refuses a one-letter chain, which was the per-bead-generator bug that shipped twice.
+
+## v0+20 (2026-12-02): the challenger on the torus; all eight on the torus
+
+`torus_challenger.i13` is hand-written I-13 and runs against `torus_challenger_fixture.i13`: a fixed 60-bead chain on the 5-torus and a −33 fold of it signed by both judges.
+
+It files one genuine fold and twelve forgeries against the torus archivist's own `file()`:
+- claim inflated
+- a bead nudged
+- two beads on one cell
+- a cell past the box
+- a diagonal across a seam
+- a fractional cell
+- a negative alias
+- an identity swap
+- a slid duplicate
+- a forged header
+- **two aimed aliases**: a quiet P bead re-spelled one whole box up or down the x circle, with every bond and the score left intact
+
+**LIT:** the real archivist accepts the genuine fold and catches 12 of 12 (1.27M steps).
+
+**Sabotaged archivists:**
+
+| archivist | red team | verdict |
+|---|---|---|
+| no short way round | 9/12 | 0 |
+| no duplicate check | 11/12 | 0 |
+| handed header not sealed | 11/12 | 0 |
+| no end-of-box check | 11/12 (caught by aimed alias T12) | 0 |
+| no fraction check | 12/12 | 1, redundant by arithmetic (LIT) |
+| no negative check | 12/12 | 1, redundant against every forgery built (AMBER) |
+
+My first version had only blunt cell forgeries and missed the end-of-box sabotage; see `graveyard_torus_challenger_v0_blunt.md`.
+
+**Conductor v0+1:** the red-team turn is back (`RED_EVERY`, default 2), with the known-bad hook `CH_ARCHIVIST`.
+- **Run F:** 300 beads, red team 12/12, stopped on budget at −231, gap 70.
+- **Run G:** red team against the no-end-of-box archivist scored 11/12, giving **stop 13**.
+
+**Roster on the torus: 8 of 8.**

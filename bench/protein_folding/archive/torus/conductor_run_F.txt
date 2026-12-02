@@ -1,0 +1,5 @@
+turn 1 | FRESH leg 1 from serpentine | 3s seed 2 claims -231 | archivist: best -231, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 5497430
+turn 2 | CONTINUE leg 2 from best.json | 3s seed 9 claims -231 | not filed: no better than -231
+turn 3 | RED_TEAM against torus_archivist.i13 | caught 12/12, verdict 1 | vm steps 1270770
+turn 4 | CONTINUE leg 3 from best.json | 3s seed 16 claims -231 | not filed: no better than -231
+turn 5 | STOP (10): budget spent | spent 9/9 runner-s over 3 legs | best on file -231 | torus ceiling -301 | gap 70
