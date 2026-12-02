@@ -15,6 +15,8 @@ static SEQ: OnceLock<Vec<bool>> = OnceLock::new();
 fn nn() -> usize { SEQ.get().unwrap().len() }
 /// toroidal world (v0+2): side of the periodic box, 0 = the ordinary open grid
 static TORUS: OnceLock<i32> = OnceLock::new();
+/// v0+3: --tidy w, a fading penalty on sticky faces that look at empty space (0 = off, the default)
+static TIDY: OnceLock<f64> = OnceLock::new();
 #[inline]
 fn tl() -> i32 { *TORUS.get().unwrap() }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
@@ -156,6 +158,26 @@ impl Chain {
         }
         -(c2 / 2)
     }
+    /// v0+3 (2026-12-02): faces of affected H beads that look at an empty cell. Affected = the moved beads, plus every bead
+    /// sitting next to a cell a moved bead left or entered (passed in as `cells`). Each bead counted once.
+    fn empties(&self, moved: &[usize], cells: &[[i32; 3]], seen: &mut Vec<usize>) -> i32 {
+        seen.clear();
+        let mut n = 0;
+        let mut visit = |b: usize, ch: &Chain, seen: &mut Vec<usize>, n: &mut i32| {
+            if !ch.h[b] || seen.contains(&b) { return; }
+            seen.push(b);
+            for d in DIRS { if ch.at(add(ch.p[b], d)).is_none() { *n += 1; } }
+        };
+        for &b in moved { visit(b, self, seen, &mut n); }
+        for &c in cells { for d in DIRS { if let Some(b) = self.at(add(c, d)) { visit(b, self, seen, &mut n); } } }
+        n
+    }
+    /// full count of H faces looking at empty cells, used only for checks
+    fn empties_all(&self) -> i32 {
+        let mut n = 0;
+        for i in 0..nn() { if self.h[i] { for d in DIRS { if self.at(add(self.p[i], d)).is_none() { n += 1; } } } }
+        n
+    }
     /// move beads; on any collision or broken bond, undo and return false
     fn apply(&mut self, mv: &[(usize, [i32; 3])], old: &mut Vec<(usize, [i32; 3])>) -> bool {
         old.clear();
@@ -239,6 +261,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let e0 = e;
     let (mut best, mut bestp) = (e, ch.p.clone());
     let (mut mv, mut old, mut moved) = (Vec::new(), Vec::new(), Vec::new());
+    let (mut cells, mut seen): (Vec<[i32; 3]>, Vec<usize>) = (Vec::new(), Vec::new());
+    let tidy: f64 = TIDY.get().copied().unwrap_or(0.0);
+    let mut emp = if tidy > 0.0 { ch.empties_all() } else { 0 };
     let (t_hi, t_lo, cycle) = (1.6f64, 0.28f64, secs / 4.0);
     let t0 = Instant::now();
     let (mut tries, mut acc) = (0u64, 0u64);
@@ -255,14 +280,21 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         moved.clear();
         for &(i, _) in &mv { moved.push(i); ch.mark[i] = true; }
         let before = ch.local(&moved);
+        // v0+3: tidy weight, fading linearly to 0 over the leg; touched cells = old and new places of the moved beads
+        let w = if tidy > 0.0 { tidy * (1.0 - (t0.elapsed().as_secs_f64() / secs).min(1.0)) } else { 0.0 };
+        if tidy > 0.0 { cells.clear(); for &(i, q) in &mv { cells.push(ch.p[i]); cells.push(q); } }
+        let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
         if !ch.apply(&mv, &mut old) {
             for &i in &moved { ch.mark[i] = false; }
             continue;
         }
         let de = ch.local(&moved) - before;
+        let demp = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) - emp_before } else { 0 };
         for &i in &moved { ch.mark[i] = false; }
-        if de <= 0 || rng.unit() < (-(de as f64) / temp).exp() {
+        let score = de as f64 + w * demp as f64;
+        if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             e += de;
+            emp += demp;
             acc += 1;
             if e < best { best = e; bestp = ch.p.clone(); }
         } else {
@@ -270,6 +302,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         }
     }
     assert_eq!(e, ch.energy(), "running energy drifted from a full recount");
+    if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
     (best, bestp, tries, acc, e0)
 }
 
@@ -281,6 +314,7 @@ fn main() {
     let t: i32 = a.iter().position(|s| s == "--torus").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0);
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
+    TIDY.set(a.iter().position(|s| s == "--tidy").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
     let name = match &custom {
         Some(q) => {

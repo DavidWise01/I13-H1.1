@@ -859,3 +859,26 @@ At these sizes the **pairs** ceiling binds, and parity sits about 2.7× above th
 - **LIT:** sound on all 12 exactly solved chains, and exact on the all-H cubes (28, 81).
 - It **lowers the ceiling on 8 of 12**; total gap to exact goes 38 → **19**. The cause is rounding: v0 rounded the cube root down *before* multiplying by 3. N1: unchanged at 797 (parity binds).
 - **Planted bug** (3 faces per line instead of 2): the all-H 27 ceiling drops below the exact 28. Caught.
+
+## v0+30 (2026-12-02): steering the runner (no gain); a longer leg (−243)
+
+**N.1 as written was a no-op.** contacts = (6k − chained − crowded − empty)/2 − HH bonds, and k, the chained faces and the HH bonds are fixed by the chain. So "penalise crowded + empty skin" is exactly "maximise contacts". The one non-trivial variant, penalising **empty** faces only with a weight fading to 0 over each leg, is built as runner `--tidy w` (v0+3, default off):
+- The local empty-face delta covers the moved beads plus the beads next to every cell a moved bead left or entered.
+- A running total is asserted against a full recount at the end of every thread, as the contact count already was.
+
+**Measured, DEAD:** 300 beads, L = 8, seeds 31–34, 15 s each:
+
+| weight | best | mean |
+|---|---|---|
+| 0 | −234 | 232.75 |
+| 0.25 | −231 | 226.75 |
+| 0.5 | −231 | 229.75 |
+| 1.0 | −228 | 223.75 |
+
+Every weight did worse than none. See `graveyard_tidy_penalty.md`.
+
+**Re-running the 300:** 4 seeds × 60 s continuing from the −241 fold gave **−243**, −241, −241, −241.
+- **−243 judged by all LIT:** archivist v0+1 accepted it as best (entry 2 of the RUN2 ledger, with the header taken from its sealed line); the publisher appended line 2 (PUB 679261071, audit clean); Patricia 243; the second referee 243, AGREE; the Python mirror legal, 243.
+- Fold: `archive/torus/best_243.json`.
+- **Gap 60 → 58.**
+- **Skin audit:** unfloored 128 → 124; **empty 61 → 44, crowded 67 → 80**. The better fold is more compact, with plain beads filling the holes. That is the opposite of what the empty-face penalty pushed for early.
