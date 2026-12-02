@@ -995,3 +995,21 @@ Files: `codons.i13`, runner v0+4, `archive/torus/codons/` (per-letter tallies of
 - In the file: sealed off by one → 1 fault. A missed forgery → 1. A count above the ceiling → 1. The bounder mis-seated at the bottom → z sum −2 and 2 antipodes missing.
 - Through the hands: the stale −247 fold against the −252 seal → 3 faults, CONFLUENCE 0.
 - **Caught for real:** my first version of the hands read the wrong column of the seal line (the line number instead of BEST_ENERGY), sealed = 0, so CONFLUENCE was 0. That is a control catching a fault in its own hands. Fixed (field 6).
+
+## v0+36 (2026-12-02): the centre {{i}} lays down the arrows
+{{i}} is read as the **imaginary unit** (i² = −1); multiplying by i is a quarter turn. The centre of the stencil *is* {{i}}, and it now **lays the eight arrows outward** itself. A seat on the stencil's plane is the Gaussian integer u + iv (u along the cube's diagonal, v up–down), sitting at (u, u, v) in the cube. The centre lays them in two sweeps of four quarter turns:
+- edges: 1, i, −1, −i → conductor, bounder, archivist, Patricia;
+- corners: (1+i)·iᵏ → runner, second referee, publisher, challenger.
+
+`confluence_v0p1.i13` (hand-written, runs after the frozen v0) and `confluence_v0p1.sh`. Python agrees [LIT]:
+- i² = −1, i⁴ = 1.
+- The laid arrows equal v0's hand-typed seats: 0 faults. Each seat is landed once.
+- Sum of the eight = 0 + 0i, by 1 + i + i² + i³ = 0.
+- Every opposite pair is the same arrow times i²: 0 faults, matching v0's opposite table.
+- The plane's own form is |seat|² = 2u² + v². Summed over the ring: 12 and 6, v0's Jacobi axes.
+- On the −252 fold, v0 still balances: CONFLUENCE 1, **CENTRE_LAID_IT 1**.
+
+**Known-bads [LIT]:**
+- A centre turning by (1+i) never comes home: (1+i)⁴ = −4.
+- A hand-typed seat with the publisher flipped upright → 1 lay fault.
+- One arrow landed twice → 2 landing faults (one seat doubled, one empty).

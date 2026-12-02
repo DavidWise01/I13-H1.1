@@ -1,0 +1,100 @@
+// CONFLUENCE v0+1 (2026-12-02): hand-written I-13. Appended after confluence.i13 (v0, frozen), never instead of it.
+// The centre is {{i}}, the imaginary unit (i^2 = -1), and IT lays down the arrows: nobody types a seat any more.
+// A seat on the stencil's plane is a Gaussian integer u + i v  (u: left-rear -1 .. right-front +1 along the cube's diagonal,
+// v: bottom -1 .. upper +1); in the cube it sits at (u, u, v). Multiplying by i is a quarter turn about the centre.
+// The centre lays eight arrows OUTWARD in two sweeps of four quarter turns:
+//   edges    i^k        k = 0..3 :  1 conductor   i bounder           -1 archivist   -i Patricia
+//   corners  (1+i) i^k  k = 0..3 :  1+i runner    -1+i second referee  -1-i publisher  1-i challenger
+// Opposite seats are the same arrow times i^2 = -1. The zero sum is 1 + i + i^2 + i^3 = 0.
+// The hand-typed seats P of v0 must equal what the centre lays down.
+
+def gmul(I a, I b) { -> [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]] }
+def gpow(I z, I k) {
+    if k == 0 { -> [1, 0] }
+    -> gmul(z, gpow(z, k - 1))
+}
+I I1 <- [0, 1]
+I ONE_PLUS_I <- [1, 1]
+I I_SQUARED_RE <- gmul(I1, I1)[0]
+I I_FOURTH_RE <- gpow(I1, 4)[0]
+I I_FOURTH_IM <- gpow(I1, 4)[1]
+// the eight arrows, in laying order, and which worker each lands on (indices of v0's P table)
+def arrow(I t, I k) {
+    if t == 0 { -> gpow(I1, k) }
+    -> gmul(ONE_PLUS_I, gpow(I1, k))
+}
+I LANDS <- [1, 3, 6, 4,  0, 5, 7, 2]
+// laid arrow vs hand-typed seat: (u, u, v) against P
+def lay_faults(I Q, I j, I n) {
+    if j >= 8 { -> n }
+    I z <- arrow((j - j % 4) / 4, j % 4)
+    I w <- LANDS[j]
+    if Q[3 * w] != z[0] { -> lay_faults(Q, j + 1, n + 1) }
+    if Q[3 * w + 1] != z[0] { -> lay_faults(Q, j + 1, n + 1) }
+    if Q[3 * w + 2] != z[1] { -> lay_faults(Q, j + 1, n + 1) }
+    -> lay_faults(Q, j + 1, n)
+}
+I LAY_FAULTS <- lay_faults(P, 0, 0)
+// every seat lands once
+def landed(I j, I M) {
+    if j >= 8 { -> M }
+    M[LANDS[j]] <- M[LANDS[j]] + 1
+    -> landed(j + 1, M)
+}
+I LM <- landed(0, [0, 0, 0, 0, 0, 0, 0, 0])
+def once(I w, I n) {
+    if w >= 8 { -> n }
+    if LM[w] != 1 { -> once(w + 1, n + 1) }
+    -> once(w + 1, n)
+}
+I LANDING_FAULTS <- once(0, 0)
+// the sum of the eight laid arrows, by algebra
+def gsum(I j, I s) {
+    if j >= 8 { -> s }
+    I z <- arrow((j - j % 4) / 4, j % 4)
+    -> gsum(j + 1, [s[0] + z[0], s[1] + z[1]])
+}
+I LAID_SUM <- gsum(0, [0, 0])
+I LAID_SUM_RE <- LAID_SUM[0]
+I LAID_SUM_IM <- LAID_SUM[1]
+// opposite = times i^2: arrow k + 2 of a sweep is arrow k times i^2, and it lands on v0's opposite seat
+def opp_faults(I j, I n) {
+    if j >= 8 { -> n }
+    I t <- (j - j % 4) / 4
+    I k <- j % 4
+    I z <- gmul(gmul(I1, I1), arrow(t, k))
+    I y <- arrow(t, (k + 2) % 4)
+    if z[0] != y[0] { -> opp_faults(j + 1, n + 1) }
+    if z[1] != y[1] { -> opp_faults(j + 1, n + 1) }
+    if OPP[LANDS[j]] != LANDS[4 * t + (k + 2) % 4] { -> opp_faults(j + 1, n + 1) }
+    -> opp_faults(j + 1, n)
+}
+I OPPOSITE_BY_I2_FAULTS <- opp_faults(0, 0)
+// the plane's own quadratic form: a step along u is a cube diagonal (length^2 2), a step along v is length^2 1,
+// so |seat|^2 in the cube = 2 u^2 + v^2. Summed over the ring: 2 sum u^2 = 12 and sum v^2 = 6, the v0 Jacobi axes.
+def ring_uv(I j, I su, I sv) {
+    if j >= 8 { -> [su, sv] }
+    I z <- arrow((j - j % 4) / 4, j % 4)
+    -> ring_uv(j + 1, su + 2 * z[0] * z[0], sv + z[1] * z[1])
+}
+I RING <- ring_uv(0, 0, 0)
+I AXIS_U_FROM_I <- RING[0]
+I AXIS_V_FROM_I <- RING[1]
+I AXES_AGREE_WITH_V0 <- 0
+if AXIS_U_FROM_I == 12 { if AXIS_V_FROM_I == 6 { if TRACE_M == 18 { AXES_AGREE_WITH_V0 <- 1 } } }
+
+// KNOWN-BADS, each must make noise
+// 1. a centre that turns by (1+i) instead of i: four turns do not come home ((1+i)^4 = -4)
+I KB_WRONG_TURN_RE <- gpow(ONE_PLUS_I, 4)[0]
+// 2. a hand-typed seat with the publisher flipped upright: the laid arrows disagree with it
+I PTYPO <- [1, 1, 1,  1, 1, 0,  1, 1, -1,  0, 0, 1,  0, 0, -1,  -1, -1, 1,  -1, -1, 0,  -1, -1, 1]
+I KB_TYPO_LAY_FAULTS <- lay_faults(PTYPO, 0, 0)
+// 3. one arrow landed twice (runner instead of challenger): a seat goes empty
+I LANDS <- [1, 3, 6, 4,  0, 5, 7, 0]
+I KB_DOUBLE_LANDING <- once(0, 0)
+I LM <- landed(0, [0, 0, 0, 0, 0, 0, 0, 0])
+I KB_DOUBLE_LANDING <- once(0, 0)
+I LANDS <- [1, 3, 6, 4,  0, 5, 7, 2]
+I LM <- landed(0, [0, 0, 0, 0, 0, 0, 0, 0])
+I CENTRE_LAID_IT <- 0
+if LAY_FAULTS + LANDING_FAULTS + OPPOSITE_BY_I2_FAULTS + LAID_SUM_RE * LAID_SUM_RE + LAID_SUM_IM * LAID_SUM_IM == 0 { if I_SQUARED_RE == -1 { if I_FOURTH_RE == 1 { CENTRE_LAID_IT <- 1 } } }
