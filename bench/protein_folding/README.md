@@ -1073,3 +1073,17 @@ Files: `confluence_v0p3.i13`, `confluence_v0p3.sh`, `legs_v0p3.sh`, `archive/tor
 Both fresh routes stall at −245, 7 below the sealed −252. No second route past −252 was found. The −252 funnel is the deepest seen [AMBER: 4 fresh starts is a small sample]. Gap stays 49.
 
 Files: runner v0+6, `legs_v0p4.sh`, `confluence_v0p4.sh`, `archive/torus/climb/`.
+
+## v0+40 (2026-12-02): shaking −252
+**Runner v0+7 `--kick k`:** force k random 12-bead re-threads before annealing, accepted whatever they cost. The leg's best starts as the unkicked fold, so a kick can never worsen the claim. A separate "best reached after the kick" line is printed.
+
+**Kick size, 2 s probes from −252:** 1 → −239; 2 → −235; 4 → −208; 10 → −159; 30 → −101.
+
+**Round 1** (`legs_v0p4.sh`, kick 3, seeds 171–174, 120 s): −252 ×4, no gain. That number hides the recovery, so the readout above was added.
+
+**Round 2** (kick 3, seeds 181–184, 115 s, 2 threads each) [LIT]:
+- After the kick: −212..−228.
+- Best reached after the kick: −245, −240, −240, −234, −241, −241, −243, −239 (mean 240.4).
+- **0 of 8 threads returned to −252.**
+
+**DEAD** as a method at this size and time; tombstone `graveyard_kick3.md`. −252 is a narrow, deep valley, not one shake from a deeper one. Two empty rounds, so the stop rule is met. Gap stays 49. `archive/torus/kick/` holds the leg outputs.

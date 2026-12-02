@@ -267,6 +267,9 @@ const LOOP: [usize; 4] = [2, 3, 4, 6];
 /// v0+6 (2026-12-02): --bigloops swaps the regrow lengths for 6, 8, 10, 12 (the second letter still picks which)
 const BIGLOOP: [usize; 4] = [6, 8, 10, 12];
 static BIG: OnceLock<bool> = OnceLock::new();
+/// v0+7 (2026-12-02): --kick k forces k random 12-bead re-threads before annealing, accepted whatever they cost.
+/// The leg's best still starts as the unkicked start fold, so a kick can never make the claim worse.
+static KICK: OnceLock<usize> = OnceLock::new();
 fn tdist(a: [i32; 3], b: [i32; 3]) -> i32 { let d = sub(a, b); d[0].abs() + d[1].abs() + d[2].abs() }
 /// Cut beads s..s+len-1 out and re-thread them by a random self-avoiding walk that still meets its neighbours.
 /// Proposes only; Chain::apply judges collisions and bonds.
@@ -316,6 +319,18 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let mut e = ch.energy();
     let e0 = e;
     let (mut best, mut bestp) = (e, ch.p.clone());
+    let kick = KICK.get().copied().unwrap_or(0);
+    if kick > 0 {
+        let (mut done, mut tries_k) = (0usize, 0u64);
+        let (mut kv, mut ko) = (Vec::new(), Vec::new());
+        while done < kick && tries_k < 10_000_000 {
+            tries_k += 1;
+            if regrow(&ch, &mut rng, &mut kv, 12, false) && !kv.iter().all(|&(i, q)| ch.p[i] == q) && ch.apply(&kv, &mut ko) { done += 1; }
+        }
+        e = ch.energy();
+        eprintln!("kick: {} re-threads of 12 beads, energy {} -> {}", done, e0, e);
+    }
+    let mut after_kick = e; // v0+7: best reached after the kick, reported apart from the start
     let (mut mv, mut old, mut moved) = (Vec::new(), Vec::new(), Vec::new());
     let (mut cells, mut seen): (Vec<[i32; 3]>, Vec<usize>) = (Vec::new(), Vec::new());
     let tidy: f64 = TIDY.get().copied().unwrap_or(0.0);
@@ -372,12 +387,14 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             stat[what][1] += 1;
             if de < 0 { stat[what][2] += 1; }
             if e < best { best = e; bestp = ch.p.clone(); }
+            if e < after_kick { after_kick = e; }
         } else {
             ch.revert(&old);
         }
     }
     assert_eq!(e, ch.energy(), "running energy drifted from a full recount");
     if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
+    if kick > 0 { eprintln!("after kick, best reached {}", after_kick); }
     if codons {
         let nm = ["U pull", "C pull@H", "A regrow", "G regrow@H"];
         let parts: Vec<String> = (0..4).map(|w| format!("{} {}/{}/{}/{}", nm[w], stat[w][0], stat[w][1], stat[w][2], stat[w][3])).collect();
@@ -395,6 +412,7 @@ fn main() {
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
     BIG.set(a.iter().any(|s| s == "--bigloops")).unwrap();
+    KICK.set(a.iter().position(|s| s == "--kick").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0)).unwrap();
     let q = a.iter().any(|s| s == "--quad");
     QUAD.set(q).unwrap();
     CODONS.set(q || a.iter().any(|s| s == "--codons")).unwrap();

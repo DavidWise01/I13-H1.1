@@ -1,0 +1,8 @@
+kick: 3 re-threads of 12 beads, energy -252 -> -222
+kick: 3 re-threads of 12 beads, energy -252 -> -228
+after kick, best reached -241
+codons (tries/accepted/better/no-change): U pull 34855764/1531114/241728/0 | C pull@H 34862748/993352/274219/0 | A regrow 34863358/2839950/654998/1769294 | G regrow@H 34862353/2435097/615713/1953054
+after kick, best reached -241
+codons (tries/accepted/better/no-change): U pull 33866322/1484935/233973/0 | C pull@H 33875049/961772/266632/0 | A regrow 33876951/2781116/639230/1683489 | G regrow@H 33873261/2392772/600777/1839097
+thread 0: start -252 best -252 | 135491584 tries, 7620595 accepted
+thread 1: start -252 best -252 | 139444224 tries, 7799513 accepted
