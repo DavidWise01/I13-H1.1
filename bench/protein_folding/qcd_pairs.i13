@@ -1,0 +1,99 @@
+// QCD PAIRS v0 (2026-12-02): hand-written I-13. Every worker of the firm made a colour / anticolour pair (a meson).
+//
+// Physics at 0: QCD colour charge lives on a 2D weight plane, the two diagonal generators of SU(3), T3 and T8.
+// Scaled to integers (T3 x 2, T8 x 2*sqrt3) the three colours are
+//   red (1, 1)   green (-1, 1)   blue (0, -2)        and each anticolour is the negative.
+// Two facts carry the whole build:
+//   a colour plus its own anticolour sums to (0, 0): a quark-antiquark pair, a meson, can be colour-neutral (a singlet)
+//   red + green + blue sums to (0, 0): three quarks, a baryon, can be colour-neutral too
+// Colour confinement: only colour-neutral things exist on their own. A lone colour is never seen.
+//
+// The firm, mapped: each WORKER carries a colour. Its ANTI-WORKER is the set of attacks aimed at it (forgeries, planted bugs,
+// sabotaged partners), carrying the anticolour. An attack the worker catches is bound into the pair. An attack that gets
+// through leaves the worker's colour showing: the pair is not a singlet, and by the confinement rule it may not stand alone.
+// An attack proven harmless (the check it removed is redundant by arithmetic) binds too, and is counted separately.
+// AMBER: a real meson's colour is a superposition (r rbar + g gbar + b bbar)/sqrt3, not one fixed colour; fixed colours here
+// are bookkeeping, not physics.
+
+I W3 <- [1, 0 - 1, 0]
+I W8 <- [1, 1, 0 - 2]
+
+// physics checks first
+def sum3(I A) {
+    -> A[0] + A[1] + A[2]
+}
+I BARYON_T3 <- sum3(W3)
+I BARYON_T8 <- sum3(W8)
+def meson_ok(I c) {
+    if W3[c] + (0 - W3[c]) != 0 { -> 0 }
+    if W8[c] + (0 - W8[c]) != 0 { -> 0 }
+    -> 1
+}
+I MESONS_NEUTRAL <- meson_ok(0) + meson_ok(1) + meson_ok(2)
+// known-bad: a colour with the WRONG anticolour (red with anti-green) must not be neutral
+I WRONG_PAIR_T3 <- W3[0] - W3[1]
+I WRONG_PAIR_T8 <- W8[0] - W8[1]
+
+// the firm's record, as measured and committed earlier on the bench (attacks tried / caught / proven harmless)
+//            runner referee second  bounder archivist challenger conductor publisher
+I TRIED    <- [1,     5,      6,      4,      11,       6,         6,        24]
+I CAUGHT   <- [1,     5,      6,      4,      11,       4,         6,        24]
+I HARMLESS <- [0,     0,      0,      0,      0,        1,         0,        0]
+//   runner:     the lying claim (live run B)                       referee:   5 frauds in calibration
+//   second:     3 planted bugs open + 3 on the torus                bounder:   3 planted open + 1 on the torus
+//   archivist:  8 challenger trials (v0+1) + 3 planted on torus     challenger: 6 sabotaged archivists; 4 caught,
+//               fraction check proven redundant, negative check never shown needed
+//   conductor:  3 sabotaged brains in its battery + 3 live known-bad stops (liar, broken judge, red team failed)
+//   publisher:  13 forged closings + 4 log tamperings + 3 planted bugs + the drop-and-reseal caught by an outside anchor
+
+I N_WORKERS <- 8
+def colour_of(I k) {
+    -> k % 3
+}
+// what's left showing after the anti-worker binds: 0 = singlet
+def residue(I k) {
+    -> TRIED[k] - CAUGHT[k] - HARMLESS[k]
+}
+// the pair's net colour weight: the worker's colour times the fraction of its anticolour that failed to bind
+// (integer form: colour weight x residue; zero exactly when the pair is a singlet)
+def net3(I k) {
+    -> W3[colour_of(k)] * residue(k)
+}
+def net8(I k) {
+    -> W8[colour_of(k)] * residue(k)
+}
+def singlets(I k, I n) {
+    if k >= N_WORKERS { -> n }
+    if residue(k) == 0 { -> singlets(k + 1, n + 1) }
+    -> singlets(k + 1, n)
+}
+def total(I k, I w, I t) {
+    if k >= N_WORKERS { -> t }
+    I v <- net3(k)
+    if w == 8 { v <- net8(k) }
+    -> total(k + 1, w, t + v)
+}
+def first_coloured(I k) {
+    if k >= N_WORKERS { -> 0 - 1 }
+    if residue(k) != 0 { -> k }
+    -> first_coloured(k + 1)
+}
+
+I SINGLET_PAIRS <- singlets(0, 0)
+I COLOURED_PAIR <- first_coloured(0)
+I COLOURED_RESIDUE <- residue(COLOURED_PAIR)
+I FIRM_T3 <- total(0, 3, 0)
+I FIRM_T8 <- total(0, 8, 0)
+I CONFINED <- 0
+if SINGLET_PAIRS == N_WORKERS { CONFINED <- 1 }
+
+// ---- v0+1 (2026-12-02): the Challenger's open colour, closed.
+// The torus challenger gained T14, an alias aimed at the negative check alone (cell (0,0,L-1) re-spelled -1). The archivist
+// with that check removed now fails the red team (12/13, VERDICT 0), so the Challenger catches 5 of 6 sabotages; the 6th
+// (the fraction check) is redundant by arithmetic and binds as harmless.
+CAUGHT[5] <- 5
+I SINGLET_PAIRS_V1 <- singlets(0, 0)
+I FIRM_T3_V1 <- total(0, 3, 0)
+I FIRM_T8_V1 <- total(0, 8, 0)
+I CONFINED_V1 <- 0
+if SINGLET_PAIRS_V1 == N_WORKERS { CONFINED_V1 <- 1 }

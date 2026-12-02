@@ -99,7 +99,26 @@ I F13 <- GENUINE
 F13[QB] <- F13[QB] - L * L * L
 I R13 <- trial(ZERO, CLAIM5, F13)
 
-I FORGERIES_CAUGHT <- ok(R2, 0) + ok(R3, 0) + ok(R4, 0) + ok(R5, 0) + ok(R6, 0) + ok(R7, 0) + ok(R8, 0) + ok(R9, 0) + ok(R10, 2) + R11 + ok(R12, 0) + ok(R13, 0)
-I FORGERIES_TRIED <- 12
+// v0+2 (2026-12-02): an alias aimed at the negative check alone. The archivist decodes with signed remainders, so cell
+// (0, 0, L-1) written as -1 decodes to (0, 0, -1): the same cell round the z circle, at distance 1 from both of its
+// z-neighbours and in step with every x and y neighbour. Slide the genuine fold (legal, same score) so bead 0 sits on
+// (0, 0, L-1), then re-spell it -1. Only "no negative cells" can catch it.
+def slide3(I P, I Q, I i, I sx, I sy, I sz) {
+    if i >= N { -> Q }
+    Q[i] <- ((ax(P[i], 0) + sx) % L) * L * L + ((ax(P[i], 1) + sy) % L) * L + (ax(P[i], 2) + sz) % L
+    -> slide3(P, Q, i + 1, sx, sy, sz)
+}
+I B0 <- GENUINE[0]
+I MOVED <- slide3(GENUINE, GENUINE, 0, (L - ax(B0, 0)) % L, (L - ax(B0, 1)) % L, (L - 1 - ax(B0, 2) + L) % L)
+// control: the slid fold itself is a legal fold with the genuine score (it would be a duplicate, so file it alone)
+I R14C <- trial(ZERO, CLAIM5, MOVED)
+// T14 bead 0 re-spelled from L-1 to -1                                          want rejected
+I F14 <- MOVED
+F14[0] <- 0 - 1
+I R14 <- trial(ZERO, CLAIM5, F14)
+
+I FORGERIES_CAUGHT <- ok(R2, 0) + ok(R3, 0) + ok(R4, 0) + ok(R5, 0) + ok(R6, 0) + ok(R7, 0) + ok(R8, 0) + ok(R9, 0) + ok(R10, 2) + R11 + ok(R12, 0) + ok(R13, 0) + ok(R14, 0)
+I FORGERIES_TRIED <- 13
+I MOVED_CONTROL_OK <- ok(R14C, 1)
 I VERDICT <- 0
-if GENUINE_ACCEPTED == 1 { if FORGERIES_CAUGHT == FORGERIES_TRIED { VERDICT <- 1 } }
+if GENUINE_ACCEPTED == 1 { if FORGERIES_CAUGHT == FORGERIES_TRIED { if MOVED_CONTROL_OK == 1 { VERDICT <- 1 } } }

@@ -626,3 +626,30 @@ My first version had only blunt cell forgeries and missed the end-of-box sabotag
 - **Run G:** red team against the no-end-of-box archivist scored 11/12, giving **stop 13**.
 
 **Roster on the torus: 8 of 8.**
+
+## v0+21 (2026-12-02): every worker a colour / anticolour pair
+
+The request was "chrome/antichrome pair for QCD". The accepted terms are **colour charge** and **anticolour**. A colour–anticolour pair is a quark–antiquark pair, a **meson**, and it is colour-neutral, a **colour singlet**. **Colour confinement:** only colour-neutral things exist on their own.
+
+`qcd_pairs.i13` is hand-written I-13.
+
+**Physics at level 0, LIT:** on the T3/T8 weight plane, scaled to integers, red = (1, 1), green = (−1, 1), blue = (0, −2).
+- red + green + blue = (0, 0): a baryon can be neutral
+- each colour plus its own anticolour = (0, 0): a meson can be neutral
+- known-bad: red with anti-green = (2, 0), not neutral
+
+**The firm, mapped:**
+- Each worker carries a colour (round-robin r, g, b).
+- Its **anti-worker** is the set of attacks aimed at it (forgeries, planted bugs, sabotaged partners), carrying the anticolour.
+- A caught attack binds into the pair. An attack proven harmless binds too. An attack that gets through leaves the worker's colour showing.
+- **AMBER:** a real meson's colour is a superposition (r r̄ + g ḡ + b b̄)/√3, so fixed colours here are bookkeeping.
+
+**Results:**
+- **v0:** 7 of 8 pairs are singlets. The **Challenger** (blue) had one open attack, the never-proven negative check, so the firm's net colour was **(0, −2)** and CONFINED was 0.
+- **Known-bad:** if the referee misses one fraud, 6 of 8 pairs are singlets and the net colour is (−1, −1).
+- **Fix, torus challenger v0+2:** T14 slides the genuine fold so bead 0 sits on cell (0, 0, L−1), then re-spells it **−1**. The archivist decodes with signed remainders, so −1 is the same cell round the z circle and every bond stays legal.
+  - The real archivist rejects it, and catches 13 of 13.
+  - The archivist with no negative check accepts it as legal: the red team scores 12/13, VERDICT 0.
+  - The other sabotage results are unchanged, and the slid fold's control is accepted.
+  - **The negative check is now proven needed (AMBER → LIT).** That supersedes the AMBER in `graveyard_torus_challenger_v0_blunt.md`.
+- **v0+1:** 8 of 8 pairs are singlets, the **firm's net colour is (0, 0), and CONFINED is 1.**
