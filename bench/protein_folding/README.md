@@ -1013,3 +1013,14 @@ Files: `codons.i13`, runner v0+4, `archive/torus/codons/` (per-letter tallies of
 - A centre turning by (1+i) never comes home: (1+i)⁴ = −4.
 - A hand-typed seat with the publisher flipped upright → 1 lay fault.
 - One arrow landed twice → 2 landing faults (one seat doubled, one empty).
+
+## v0+37 (2026-12-02): every seat lays its own eight · confluence in every filing · quad rounds from −252
+**`confluence_v0p2.i13` (hand-written, runs after v0 and v0+1) [LIT, Python agrees].** Every seat is itself a centre, and its own {{i}} lays its eight by the same quarter turns. A seat z owns the cells 3z + w (w = 0 or one of the eight arrows). Two levels are two balanced-ternary digits.
+- The 9 × 9 = 81 cells (u, v ∈ −4..4) are laid with **0 gaps and 0 doubles**. In the cube that fills the whole diagonal plane x = y of a 9 × 9 × 9 (81 of 729).
+- Around all 9 centres, the eight sub-arrows cancel and sub-opposites are i² apart: 0 faults. **CENTRE_LAID_LEVEL2 = 1.**
+- **Unreached:** quarter turns by i never leave the plane, so i reaches 9 of each seat's 27 cells. 18 per seat, 162 in all, lie off the plane along its normal (the zero axis). Reaching them needs a turn out of the plane, a second unit beside i. Counted, not hidden.
+- **Known-bads:** a centre scaling by 2 leaves 32 gaps and 24 doubles; by 4, 32 gaps.
+
+**Confluence in every filing:** `confluence_v0p2.sh` (v0+1 hands plus the level-2 file) and `legs_v0p2.sh` (EXTRA defaults to `--quad`). After every filing it runs the confluence check and prints FAULT if CONFLUENCE ≠ 1 or the check comes back empty. Standalone on the −252 filing: CONFLUENCE 1, CENTRE_LAID_IT 1, CENTRE_LAID_LEVEL2 1. **Not yet exercised inside a live filing [AMBER]:** no round below found a gain.
+
+**Quad rounds from −252** (4 seeds × 120 s, stop after two empty rounds): seeds 111–114 → −252 ×4; seeds 121–124 → −252 ×4. Stop. **0 gains in 8 legs.** Together with v0+34's 1 in 4, that is 1 gain in 12 quad legs. The case that the quadratic book, rather than luck, made the −252 jump is **weaker [AMBER]**. Gap stays 49.

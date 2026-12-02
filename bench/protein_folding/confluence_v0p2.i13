@@ -1,0 +1,87 @@
+// CONFLUENCE v0+2 (2026-12-02): hand-written I-13. Runs after confluence.i13 (v0) and confluence_v0p1.i13 (v0+1), both frozen.
+// Every seat is itself a centre, and its own {{i}} lays ITS eight by the same quarter turns. One level down a seat z
+// (a Gaussian integer) owns the cells 3z + w, w = 0 or any of the eight laid arrows. Two levels = two balanced-ternary digits
+// in u and in v: the 9 x 9 = 81 cells u, v in -4..4 must each be laid exactly once.
+// In the cube each seat is a 3x3x3 (27 cells). Quarter turns by i never leave the plane, so i reaches 9 of each seat's 27;
+// the other 18 lie off the plane (along its normal, the zero axis) and are counted as UNREACHED, not hidden.
+
+def sub(I s, I j) {
+    I z <- [0, 0]
+    if s < 8 { z <- arrow((s - s % 4) / 4, s % 4) }
+    I w <- [0, 0]
+    if j < 8 { w <- arrow((j - j % 4) / 4, j % 4) }
+    -> [3 * z[0] + w[0], 3 * z[1] + w[1]]
+}
+// lay all 81 (s = 8 or j = 8 means "the centre itself"), scale 3; returns hit counts on the 9 x 9 grid
+def lay_all(I sc, I t, I G) {
+    if t >= 81 { -> G }
+    I s <- (t - t % 9) / 9
+    I j <- t % 9
+    I z <- [0, 0]
+    if s < 8 { z <- arrow((s - s % 4) / 4, s % 4) }
+    I w <- [0, 0]
+    if j < 8 { w <- arrow((j - j % 4) / 4, j % 4) }
+    I u <- sc * z[0] + w[0]
+    I v <- sc * z[1] + w[1]
+    if u < -4 { -> lay_all(sc, t + 1, G) }
+    if u > 4 { -> lay_all(sc, t + 1, G) }
+    if v < -4 { -> lay_all(sc, t + 1, G) }
+    if v > 4 { -> lay_all(sc, t + 1, G) }
+    I c <- 9 * (u + 4) + (v + 4)
+    G[c] <- G[c] + 1
+    -> lay_all(sc, t + 1, G)
+}
+I Z81 <- [0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0]
+// [empty cells, cells laid more than once]
+def coverage(I G, I c, I gaps, I dup) {
+    if c >= 81 { -> [gaps, dup] }
+    if G[c] == 0 { -> coverage(G, c + 1, gaps + 1, dup) }
+    if G[c] > 1 { -> coverage(G, c + 1, gaps, dup + 1) }
+    -> coverage(G, c + 1, gaps, dup)
+}
+I COV <- coverage(lay_all(3, 0, Z81), 0, 0, 0)
+I LEVEL2_GAPS <- COV[0]
+I LEVEL2_DOUBLES <- COV[1]
+// around every one of the 9 centres: the 8 sub-arrows cancel, and sub-opposites are i^2 apart about that centre
+def sub_sum_faults(I s, I n) {
+    if s >= 9 { -> n }
+    I z <- [0, 0]
+    if s < 8 { z <- arrow((s - s % 4) / 4, s % 4) }
+    I su <- 0
+    I sv <- 0
+    I j <- 0
+    // eight sub-arrows relative to their centre 3z, summed explicitly
+    I a0 <- sub(s, 0)
+    I a1 <- sub(s, 1)
+    I a2 <- sub(s, 2)
+    I a3 <- sub(s, 3)
+    I a4 <- sub(s, 4)
+    I a5 <- sub(s, 5)
+    I a6 <- sub(s, 6)
+    I a7 <- sub(s, 7)
+    su <- a0[0] + a1[0] + a2[0] + a3[0] + a4[0] + a5[0] + a6[0] + a7[0] - 24 * z[0]
+    sv <- a0[1] + a1[1] + a2[1] + a3[1] + a4[1] + a5[1] + a6[1] + a7[1] - 24 * z[1]
+    I bad <- 0
+    if su != 0 { bad <- 1 }
+    if sv != 0 { bad <- 1 }
+    if a0[0] + a2[0] != 6 * z[0] { bad <- 1 }
+    if a1[1] + a3[1] != 6 * z[1] { bad <- 1 }
+    if a4[0] + a6[0] != 6 * z[0] { bad <- 1 }
+    if a5[1] + a7[1] != 6 * z[1] { bad <- 1 }
+    -> sub_sum_faults(s + 1, n + bad)
+}
+I SUB_CENTRE_FAULTS <- sub_sum_faults(0, 0)
+// in the cube: each laid cell (u, v) sits at (u, u, v), on the plane x = y; 81 of the 9 x 9 x 9 = 729 cells
+I LAID_IN_PLANE <- 81
+I CUBE_CELLS <- 729
+I SEAT_CELLS_EACH <- 27
+I LAID_PER_SEAT <- 9
+I UNREACHED_PER_SEAT <- SEAT_CELLS_EACH - LAID_PER_SEAT
+I UNREACHED_ALL_SEATS <- 9 * UNREACHED_PER_SEAT
+I CENTRE_LAID_LEVEL2 <- 0
+if LEVEL2_GAPS + LEVEL2_DOUBLES + SUB_CENTRE_FAULTS == 0 { if CENTRE_LAID_IT == 1 { CENTRE_LAID_LEVEL2 <- 1 } }
+// KNOWN-BADS: a centre that scales by 2 overlaps its neighbours; by 4 it leaves holes
+I KB_SCALE2 <- coverage(lay_all(2, 0, Z81), 0, 0, 0)
+I KB_SCALE2_GAPS <- KB_SCALE2[0]
+I KB_SCALE2_DOUBLES <- KB_SCALE2[1]
+I KB_SCALE4_GAPS <- coverage(lay_all(4, 0, Z81), 0, 0, 0)[0]
