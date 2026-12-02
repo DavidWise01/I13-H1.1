@@ -971,3 +971,27 @@ Files: `codons.i13`, runner v0+4, `archive/torus/codons/` (per-letter tallies of
 
 −252 was filed by `legs_v0p1.sh` (v0 + `EXTRA` runner options and `LEGS_DIR` to file legs already run). Checks: Patricia and the second referee both −252, verdict 1; Python −252; the known-bad claim −253 is refused. RUN2 sealed line 6, PUB 332422989, audit of 6 lines clean. Skin: loose P 65, empty 41, unfloored 106.
 - **Gap 301 − 252 = 49.** It is **one hit in four [AMBER]**. It is the first leg off the plateau in 16 tried there, but one seed does not yet prove the quadratic book is why.
+
+## v0+35 (2026-12-02): the stencil and its confluence (his meaning of "quadratic")
+**Correction of reading.** v0+34 read "quadratic" as 4² meanings per book. That was my reading. His meaning is **a centre focus made explicit by the seats around it**. The accepted terms are a *stencil* (or *neighbourhood*), and *concurrent vectors* for his "vectors of confluence". The v0+34 work stays as measured.
+
+**His nine cells** are left-rear {upper, centre, bottom}, centre {upper, FOCUS, bottom} and right-front {upper, centre, bottom}. They form a 3 × 3 stencil standing on the cube's **diagonal plane x = y** (Miller indices (1 −1 0)): an ocho tilted through the cube, not the full 26-cell surround. {{n}}^{{n}} is taken with n = 3: each seat is itself a 3 × 3 × 3 (27 cells), so the stencil holds 243 = 3⁵. 64 is not n^n for any whole n. The Witness stands on the FOCUS (the cubit, where the fold sits). Each worker's vector of confluence is −p and points into it.
+
+**Seats:** runner (1,1,1) ↔ publisher (−1,−1,−1) · conductor (1,1,0) ↔ archivist (−1,−1,0) · challenger (1,1,−1) ↔ second referee (−1,−1,1) · bounder (0,0,1) ↔ Patricia (0,0,−1). Opposite seats cancel, and each opposite pair must **balance** on the live fold:
+- claimed = sealed;
+- reported best = filed best;
+- forgeries tried = caught, with the moved control passing;
+- ceiling ≥ counted;
+- and all six readings of the focus energy agree.
+
+**`confluence.i13` (hand-written) [LIT, numpy agrees]:**
+- Inflow sums to (0, 0, 0). No antipode is missing and no seat is off the plane.
+- Vector lengths: 1 ×2, √2 ×2, √3 ×4.
+- The quadratic form M = Σ p pᵀ = [[6,6,0],[6,6,0],[0,0,6]]. Traces 18 / 180 / 1944, det 0. **Jacobi axes:** left-rear ↔ right-front diagonal λ = 12, upper ↔ bottom λ = 6, plane normal λ = 0, each checked as M v = λ v. The 8 × 8 Gram table has the same nonzero spectrum (12, 6). The confluence is planar.
+
+**`confluence.sh`** gathers every seat's live reading and hands them to the I-13 file. On the −252 fold: claim −252 = sealed −252, conductor −252 = archivist −252, forgeries 13 = 13 (control ok), ceiling 301 ≥ Patricia 252 = second referee 252. **CONFLUENCE = 1, gap 49.**
+
+**Known-bads [LIT]:**
+- In the file: sealed off by one → 1 fault. A missed forgery → 1. A count above the ceiling → 1. The bounder mis-seated at the bottom → z sum −2 and 2 antipodes missing.
+- Through the hands: the stale −247 fold against the −252 seal → 3 faults, CONFLUENCE 0.
+- **Caught for real:** my first version of the hands read the wrong column of the seal line (the line number instead of BEST_ENERGY), sealed = 0, so CONFLUENCE was 0. That is a control catching a fault in its own hands. Fixed (field 6).
