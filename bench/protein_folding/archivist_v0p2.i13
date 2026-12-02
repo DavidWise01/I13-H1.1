@@ -1,0 +1,196 @@
+// ARCHIVIST v0+2 (2026-12-02): hand-written I-13. archivist.i13 (v0) and archivist_v0p1.i13 stay frozen.
+// New, as on the torus (torus_archivist_v0p1.i13):
+//   a SECOND, INDEPENDENT FINGERPRINT. sig1 = sum over contacts of (i+1)*(j+1)^2 mod 2^31-1 (v0's, i the later bead);
+//     sig2 = sum over contacts of (j+1)*((i+1)^3 mod P2) mod P2, P2 = 2097143. Stored in ONE slot as sig1 * 2^21 + sig2 + 1
+//     (under 2^52, exact in f64), so the 16-slot ledger and the publisher are unchanged.
+//   the +1 means a fold with no contacts never leaves a slot reading 0 (which the publisher counts as empty), and the first
+//     accepted fold always sets the best (a best of 0 would otherwise never "improve" on the empty ledger's 0).
+//   the scan now packs three numbers: count + 2048 * sum(j+1) + 2048*8192 * sum((j+1)^2)  (max 4.5e13, exact, and still
+//     far from the -1e15 collision flag).
+// Lines changed from v0+1 are marked v0+2. v0+1's own header follows.
+// ARCHIVIST v0+1 (2026-12-01): hand-written I-13. Same as v0 except rule 3.
+// v0+1: the challenger showed a forged header (e.g. a fake best score) left the v0 seal unchanged.
+//       Now every file() first folds the whole 16-slot ledger it receives into the seal.
+// Keeps a ranked, deduplicated, hash-chained, append-only ledger of folds of N1's 731-bead chain.
+//
+// Rules this file keeps:
+//   1. Nothing is filed on anyone's word. Each entry is re-refereed here: coordinates in range,
+//      bonds one step, no shared cells, contacts counted here, and the count must equal the claim.
+//   2. Duplicates are judged by contact map (which bead touches which). A fold turned, mirrored or
+//      shifted has the same map, so all 48 cube symmetries count as one fold without any geometry.
+//      The map is summarised as a weighted sum mod 2^31-1, so two different maps could collide (AMBER).
+//   3. Every outcome, accepted or not, AND the whole incoming ledger are folded into CHAIN.
+//      Change any earlier entry or any carried header value and CHAIN changes.
+//   4. Append-only: the program above the ENTRIES line is frozen. New entries go at the bottom.
+//
+// Positions are packed p = x*128*128 + y*128 + z, every coordinate must decode to 1..126.
+// A logic benchmark on the HP lattice model, not a physical protein model.
+
+I N <- 731
+I B <- 128
+I B2 <- 16384
+I B4 <- 268435456
+I PRIME <- 2147483647
+I MIX <- 1000003
+I SLOTS <- 8
+I P2 <- 2097143    // v0+2
+I SHIFT <- 2097152 // v0+2
+
+// N1's sequence rule, the same arithmetic as n1_hydrophobic_oracle.i13
+def is_hydrophobic(I index) {
+    I groups_of_three <- (index - index % 3) / 3
+    I marker <- (index * 17 + groups_of_three + 5) % 11
+    if marker < 6 { -> 1 }
+    -> 0
+}
+
+def in_range(I v) {
+    if v < 1 { -> 0 }
+    if v > B - 2 { -> 0 }
+    -> 1
+}
+
+def coords_ok(I P, I i) {
+    if i >= N { -> 1 }
+    I p <- P[i]
+    I z <- p % B
+    I y <- ((p - z) / B) % B
+    I x <- (p - z - y * B) / B2
+    if in_range(x) * in_range(y) * in_range(z) == 0 { -> 0 }
+    -> coords_ok(P, i + 1)
+}
+
+// two packed cells are lattice neighbours iff their difference squared is 1, B^2 or B^4
+def touching(I d) {
+    I dd <- d * d
+    if (dd - 1) * (dd - B2) * (dd - B4) == 0 { -> 1 }
+    -> 0
+}
+
+def bonds_ok(I P, I i) {
+    if i >= N - 1 { -> 1 }
+    if touching(P[i + 1] - P[i]) == 0 { -> 0 }
+    -> bonds_ok(P, i + 1)
+}
+
+// decoded coordinates: w = 0 for x, 1 for y, 2 for z. Built by copying P, so no long literal is needed.
+def unpack(I P, I C, I i, I w) {
+    if i >= N { -> C }
+    I p <- P[i]
+    I z <- p % B
+    I y <- ((p - z) / B) % B
+    I v <- (p - z - y * B) / B2
+    if w == 1 { v <- y }
+    if w == 2 { v <- z }
+    C[i] <- v
+    -> unpack(P, C, i + 1, w)
+}
+
+// One backward scan from bead j finds both collisions (distance 0) and contacts (distance 1).
+// Bonds are one step long, so if bead j is D steps from (x,y,z), beads j-1 ... j-(D-2) are all at
+// distance 2 or more and can be skipped: the scan jumps D-1 beads at a time instead of crawling.
+// returns  count + 2048 * sum of (j+1)^2  over H contacts, or a large negative number on a collision
+def scan(I X, I Y, I Z, I x, I y, I z, I j) {
+    if j < 0 { -> 0 }
+    I dx <- X[j] - x
+    if dx < 0 { dx <- 0 - dx }
+    I dy <- Y[j] - y
+    if dy < 0 { dy <- 0 - dy }
+    I dz <- Z[j] - z
+    if dz < 0 { dz <- 0 - dz }
+    I D <- dx + dy + dz
+    if D == 0 { -> 0 - 1000000000000000 }
+    I step <- 1
+    if D > 2 { step <- D - 1 }
+    I here <- 0
+    if D == 1 { if is_hydrophobic(j) == 1 { here <- 1 + 2048 * (j + 1) + 16777216 * (j + 1) * (j + 1) } } // v0+2
+    -> here + scan(X, Y, Z, x, y, z, j - step)
+}
+
+// A = [contacts, signature, collision flag]. The signature is a weighted sum over the contact map,
+// so it depends only on which beads touch, not on scan order.
+def scan_all(I X, I Y, I Z, I i, I A) {
+    if i >= N { -> A }
+    I r <- scan(X, Y, Z, X[i], Y[i], Z[i], i - 2)
+    if r < 0 {
+        A[2] <- 1
+        -> A
+    }
+    if is_hydrophobic(i) == 1 {
+        I c <- r % 2048
+        if c > 0 {
+            A[0] <- A[0] + c
+            I t <- (r - c) / 2048                                                // v0+2
+            I sj <- t % 8192                                                     // v0+2: sum of (j+1)
+            I sq <- (t - sj) / 8192                                              // v0+2: sum of (j+1)^2
+            A[1] <- (A[1] + (i + 1) * (sq % PRIME)) % PRIME
+            A[3] <- (A[3] + (((i + 1) * (i + 1) * (i + 1)) % P2) * sj) % P2      // v0+2
+        }
+    }
+    -> scan_all(X, Y, Z, i + 1, A)
+}
+
+// is signature s already among the first n filed signatures (stored from index 8)?
+def seen(I L, I s, I k, I n) {
+    if k >= n { -> 0 }
+    if L[8 + k] == s { -> 1 }
+    -> seen(L, s, k + 1, n)
+}
+
+def seal(I chain, I v) {
+    -> (chain * MIX + v) % PRIME
+}
+
+// digest of all 16 ledger slots (offset keeps negative energies positive)
+def digest(I L, I k, I d) {
+    if k >= 16 { -> d }
+    -> digest(L, k + 1, seal(d, L[k] + 1000000))
+}
+
+// LEDGER layout:
+//   [0] entries  [1] accepted  [2] rejected  [3] duplicates
+//   [4] best energy  [5] best entry number  [6] chain seal  [7] last signature
+//   [8 .. 8+SLOTS-1] signatures of accepted folds, in filing order
+def file(I L, I claim, I P) {
+    I handed <- digest(L, 0, 0)
+    L[0] <- L[0] + 1
+    I X <- unpack(P, P, 0, 0)
+    I Y <- unpack(P, P, 0, 1)
+    I Z <- unpack(P, P, 0, 2)
+    I valid <- coords_ok(P, 0) * bonds_ok(P, 0)
+    I A <- [0, 0, 0, 0] // v0+2
+    if valid == 1 { A <- scan_all(X, Y, Z, 0, A) }
+    if A[2] == 1 { valid <- 0 }
+    I energy <- 0 - A[0]
+    I sig <- A[1] * SHIFT + A[3] + 1 // v0+2
+    I verdict <- 0
+    if valid == 1 { if energy == claim { verdict <- 1 } }
+    I outcome <- 0
+    if verdict == 1 {
+        outcome <- 1
+        if seen(L, sig, 0, L[1]) == 1 { outcome <- 2 }
+        if outcome == 1 { if L[1] >= SLOTS { outcome <- 3 } }
+    }
+    // outcome: 0 rejected by the referee, 1 accepted, 2 duplicate, 3 archive full
+    if outcome == 0 { L[2] <- L[2] + 1 }
+    if outcome == 2 { L[3] <- L[3] + 1 }
+    if outcome == 1 {
+        L[8 + L[1]] <- sig
+        L[1] <- L[1] + 1
+        I better <- 0                    // v0+2: the first accepted fold always sets the best
+        if L[5] == 0 { better <- 1 }
+        if energy < L[4] { better <- 1 }
+        if better == 1 {
+            L[4] <- energy
+            L[5] <- L[0]
+        }
+    }
+    L[6] <- seal(seal(seal(L[6], handed), (energy + 1000) * 4 + outcome), sig % MIX)
+    L[7] <- sig
+    -> L
+}
+
+// ---- volume header: a fresh archive starts at zero; a continuing volume copies the last volume's closing LEDGER
+I LEDGER <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+// ---- ENTRIES: append below this line, one per fold: LEDGER <- file(LEDGER, <claimed energy>, [<731 packed cells>])

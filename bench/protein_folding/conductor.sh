@@ -14,7 +14,8 @@ set -euo pipefail
 PF=$(cd "$(dirname "$0")" && pwd)
 I13=${I13:-$PF/../../target/release/i13}
 RUNNER=${RUNNER:-$PF/searcher/target/release/hp-searcher}
-ARCHIVIST=${ARCHIVIST:-$PF/archivist_v0p1.i13}
+# v0+1 (2026-12-02): files with archivist_v0p2.i13 (second fingerprint, zero-contact fix) unless ARCHIVIST is given
+ARCHIVIST=${ARCHIVIST:-$PF/archivist_v0p2.i13}
 CH_ARCHIVIST=${CH_ARCHIVIST:-$ARCHIVIST}
 W=${WORK:-./conductor_run}; mkdir -p "$W"; cd "$W"
 

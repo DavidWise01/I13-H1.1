@@ -737,3 +737,21 @@ The request was "chrome/antichrome pair for QCD". The accepted terms are **colou
 - **Colour:** hue 158°, saturation 37%, from the torus PUB it witnessed. That is one degree from Patricia's 159°.
 
 **Quincunx v0+2, nine workers** (I-13 = Python mirror): **gray 9/9, white 9/9** (team 3 = red + green + blue = (0, 0); 3 blues now), **black 9/9, neutral in all five 9/9.**
+
+## v0+25 (2026-12-02): the open-box archivist gets its second fingerprint
+
+`archivist_v0p2.i13` is hand-written I-13 (v0 and v0+1 stay frozen). It does what the torus archivist v0+1 does, inside the open box's jumping scan:
+- **Packing:** the scan packs three numbers in one return value: count + 2048·Σ(j+1) + 2048·8192·Σ(j+1)². That is at most 4.5×10¹³: exact in f64 and still far from the −10¹⁵ collision flag.
+- **Fingerprints:** sig1 is unchanged (Σ (i+1)(j+1)² mod 2³¹−1, with i the later bead). sig2 = Σ (j+1)·((i+1)³ mod P2) mod P2.
+- **Storage:** one slot holds sig1·2²¹ + sig2 + 1, so the 16-slot ledger and the publisher are unchanged.
+- **Zero-contact fixes**, as on the torus: the +1, and the first accepted fold always sets the best.
+
+**LIT:**
+- **Same outcomes on the archive's four real entries:** −591 accepted, its rotated copy a duplicate, the −600 fraud rejected, −365 accepted. That costs about +15k steps per fold (~4.11M), still one fold per volume.
+- **Python mirror:** 591 and 365 contacts; sig1 = 1200886719 and 1676613695 (identical to v0+1's); fingerprints 2518441985332047 and 3516113765422970, matching I-13 exactly.
+- **Open-box challenger:** 8/8, VERDICT 1.
+- **Collision demo on the two real folds:** with sig1 shrunk to mod 2, v0+1 files −365 as a **duplicate** of −591. v0+2 accepts both (acc 2, dup 0).
+- **Publisher:** the four new volumes publish and the audit is clean.
+- **Conductor v0+1** files with v0+2. Live run: leg −541 accepted, red team 8/8 twice, stop 10 (budget).
+
+`archive_volumes.sh` v0+1 accepts `ARCHIVIST_FILE`. **Both archivists, open box and torus, now carry two fingerprints.**
