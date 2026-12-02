@@ -1123,3 +1123,11 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - **The firm's cube holds 3 of the 5 axes:** i gives ±1, ±i; J and K add up–down. That is 6 tips in the cube, and **2 axes lie beyond it**.
 
 **Known-bads:** an eleventh + tip with no − partner leaves the sum at 1. A tip skewed onto two axes breaks 9 of the 45 pair distances. (A first draft of the lone-tip test added 1 by hand and could not fail; it was replaced before commit with a real eleventh tip.)
+
+## v0+43 (2026-12-02): eleven, at the physics level
+**`m11.i13` (hand-written) [arithmetic LIT, Python agrees].**
+- **Odd dimension 2n+1:** rotations pair 2n directions into n planes (± each) and leave 1 unpaired. For D = 11 the weights of the vector are ±e₁..±e₅ and 0. **ELEVENFOLD (v0+42) is exactly the weight diagram of the 11-dimensional vector representation of SO(11).** This explains the form ±n + 1, not why n = 5.
+- **Why n = 5.** Minimal real spinor size (Lorentzian), D = 4..13: 4, 8, 8, 16, 16, 16, 16, **32**, 64, 128. With Q supercharges the massless helicity span is Q/8: 4 at Q = 32 (−2..+2), 8 at Q = 64. Taking the established premise that no interacting massless field has spin above 2 (taken as given, not derived here), Q ≤ 32, and **the largest dimension with a 32-component spinor is 11**. So 32 = 2⁵ forces five planes, and 11 = 2·5 + 1.
+- **The spinor, built:** 32 corners (±½ per plane), summing to 0; 80 edges of the 5-cube. Every edge is one step along one of the ten tips, 16 per axis. The ±5 are the moves between supercharge states.
+- **Counts that rhyme [AMBER, no mechanism]:** field strengths 4 and 11 − 4 = 7 (the 2-brane's dual is the 11 − 2 − 4 = 5-brane), 4 large + 7 curled = 11, and the cubit's 7 palms of 4 digits, 7 + 4 = 11.
+- **Known-bads:** "ten dimensions need 32" → caught (minimal is 16); a twelve-dimensional spinor gives span 8 > 4 → caught.

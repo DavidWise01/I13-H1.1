@@ -1,0 +1,96 @@
+// M11 v0 (2026-12-02): hand-written I-13. Why eleven, run as arithmetic from the ground.
+// A. Odd dimension D = 2n+1: rotations pair 2n directions into n planes (each a +- pair) and leave 1 unpaired.
+//    The vector's weights are +-e1..+-en and 0: for D = 11 exactly ELEVENFOLD's ten tips and centre.
+// B. A spinor carries +-1/2 in each plane: 2^n weights, the corners of an n-cube. Minimal real size per dimension below
+//    (Lorentzian, one time): 2 * 2^floor(D/2) real, halved where a Majorana condition exists (D mod 8 in 0..4),
+//    halved again for Majorana-Weyl (D mod 8 = 2), or halved for Weyl alone where Majorana is absent and D is even.
+// C. Q supercharges: on a massless state half act, half of those raise helicity by 1/2, so the helicity span is Q/8.
+//    A span of at most 4 (helicity -2 .. +2: nothing beyond the graviton) allows Q <= 32. The largest D whose minimal
+//    spinor fits in 32 is the answer. (The premise "no interacting massless spin above 2" is established physics,
+//    taken as given here, not derived.)
+// D. Counts that rhyme: 4 + 7 = 11, brane duality p -> D - p - 4, and the cubit's 7 palms of 4 digits.
+
+def p2(I k) {
+    if k == 0 { -> 1 }
+    -> 2 * p2(k - 1)
+}
+def half(I D) { -> (D - D % 2) / 2 }
+def realmin(I D) {
+    I r <- 2 * p2(half(D))
+    I m <- D % 8
+    I maj <- 0
+    if m <= 4 { maj <- 1 }
+    if maj == 1 { r <- r / 2 }
+    if m == 2 { r <- r / 2 }
+    if maj == 0 { if D % 2 == 0 { r <- r / 2 } }
+    -> r
+}
+I SPINOR_D4 <- realmin(4)
+I SPINOR_D5 <- realmin(5)
+I SPINOR_D6 <- realmin(6)
+I SPINOR_D7 <- realmin(7)
+I SPINOR_D8 <- realmin(8)
+I SPINOR_D9 <- realmin(9)
+I SPINOR_D10 <- realmin(10)
+I SPINOR_D11 <- realmin(11)
+I SPINOR_D12 <- realmin(12)
+I SPINOR_D13 <- realmin(13)
+def span(I Q) { -> Q / 8 }
+I HELICITY_SPAN_Q32 <- span(32)
+I HELICITY_SPAN_Q64 <- span(64)
+I MAX_Q <- 32
+def largest_fit(I D, I best) {
+    if D > 20 { -> best }
+    if realmin(D) <= MAX_Q { -> largest_fit(D + 1, D) }
+    -> largest_fit(D + 1, best)
+}
+I MAX_DIMENSION <- largest_fit(2, 0)
+I PLANES_AT_MAX <- half(MAX_DIMENSION)
+I UNPAIRED_AT_MAX <- MAX_DIMENSION - 2 * PLANES_AT_MAX
+I VECTOR_WEIGHTS <- 2 * PLANES_AT_MAX + UNPAIRED_AT_MAX
+
+// B, built: the 32 spinor corners (+-1 per plane, i.e. 2 x +-1/2) in 5 planes
+def corner(I k, I c) {
+    if ((k - k % p2(c)) / p2(c)) % 2 == 0 { -> 1 }
+    -> -1
+}
+def ccount(I k, I c, I s) {
+    if k >= 32 { -> s }
+    -> ccount(k + 1, c, s + corner(k, c))
+}
+def corner_sum_faults(I c, I n) {
+    if c >= 5 { -> n }
+    if ccount(0, c, 0) != 0 { -> corner_sum_faults(c + 1, n + 1) }
+    -> corner_sum_faults(c + 1, n)
+}
+I SPINOR_CORNERS <- p2(PLANES_AT_MAX)
+I SPINOR_SUM_FAULTS <- corner_sum_faults(0, 0)
+// edges of the 5-cube: corners differing in exactly one plane. Each edge's step is one of ELEVENFOLD's ten tips.
+def diffs(I a, I b, I c, I n) {
+    if c >= 5 { -> n }
+    if corner(a, c) != corner(b, c) { -> diffs(a, b, c + 1, n + 1) }
+    -> diffs(a, b, c + 1, n)
+}
+def edges(I a, I b, I n) {
+    if a >= 32 { -> n }
+    if b >= 32 { -> edges(a + 1, a + 2, n) }
+    if diffs(a, b, 0, 0) == 1 { -> edges(a, b + 1, n + 1) }
+    -> edges(a, b + 1, n)
+}
+I SPINOR_EDGES <- edges(0, 1, 0)
+I EDGES_PER_TIP <- SPINOR_EDGES * 2 / 10
+
+// D, the counts that rhyme
+I FIELD_STRENGTH <- 4
+I DUAL_STRENGTH <- 11 - FIELD_STRENGTH
+I M2_DUAL <- 11 - 2 - 4
+I LARGE_PLUS_CURLED <- 4 + 7
+I CUBIT_PALMS <- 7
+I CUBIT_DIGITS_PER_PALM <- 4
+I CUBIT_RADIX_SUM <- CUBIT_PALMS + CUBIT_DIGITS_PER_PALM
+
+// KNOWN-BADS: a claim that ten dimensions need 32 real supercharges, and a twelve-dimensional spinor's helicity span
+I KB_D10_CLAIM_32_WRONG <- 0
+if realmin(10) != 32 { KB_D10_CLAIM_32_WRONG <- 1 }
+I KB_D12_SPAN_TOO_WIDE <- 0
+if span(realmin(12)) > 4 { KB_D12_SPAN_TOO_WIDE <- 1 }
