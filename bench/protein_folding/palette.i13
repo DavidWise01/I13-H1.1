@@ -49,3 +49,9 @@ I BOUNDER_SAT <- sat(BOUNDER_PRINT)
 I PUBLISHER_PRINT <- 1465543069
 I PUBLISHER_HUE <- hue(PUBLISHER_PRINT)
 I PUBLISHER_SAT <- sat(PUBLISHER_PRINT)
+
+// ---- v0+2 (2026-12-02): the ninth seat, the witness, picks its colour from its own work:
+// the last seal it witnessed matching on both sides, the torus log's PUB 141934838
+I WITNESS_PRINT <- 141934838
+I WITNESS_HUE <- hue(WITNESS_PRINT)
+I WITNESS_SAT <- sat(WITNESS_PRINT)

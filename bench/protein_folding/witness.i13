@@ -1,0 +1,34 @@
+// WITNESS v0 (2026-12-02): hand-written I-13. The ninth seat (colour: blue), on the team that runs the show and posts the
+// record (conductor red, publisher green). The witness stands outside: it holds the home seal log and a copy kept
+// somewhere else, and says whether they tell the same story.
+//   1. each log is re-audited from line 1 with the publisher's own audit (every PUB re-derived)
+//   2. the outside copy must agree with home line for line, as far as it goes (a copy may lag; it may never differ)
+//   3. home may not be shorter than the copy: a record that loses lines it already published has been cut
+// Assembled as:  publisher.i13  +  <data: HOME, KH (lines), OUT, KO (lines)>  +  this file.   A line is 18 numbers.
+// Codes: 0 they agree; 51 home fails its own audit; 52 the copy fails its own audit; 53 they differ at a line;
+//        54 home is shorter than the copy (lines were cut). LAG = how many home lines the copy hasn't caught up on.
+
+def line_same(I A, I B, I k, I i) {
+    if i >= 18 { -> 1 }
+    if A[k * 18 + i] != B[k * 18 + i] { -> 0 }
+    -> line_same(A, B, k, i + 1)
+}
+def first_diff(I A, I B, I k, I n) {
+    if k >= n { -> 0 }
+    if line_same(A, B, k, 0) == 0 { -> k + 1 }
+    -> first_diff(A, B, k + 1, n)
+}
+def witness(I H, I kh, I O, I ko) {
+    I ah <- audit(H, 0, kh, 0, ZERO)
+    if ah[0] != 0 { -> [51, ah[1]] }
+    I ao <- audit(O, 0, ko, 0, ZERO)
+    if ao[0] != 0 { -> [52, ao[1]] }
+    if kh < ko { -> [54, kh + 1] }
+    I d <- first_diff(H, O, 0, ko)
+    if d != 0 { -> [53, d] }
+    -> [0, 0]
+}
+I WV <- witness(HOME, KH, OUT, KO)
+I WITNESS_CODE <- WV[0]
+I WITNESS_LINE <- WV[1]
+I LAG <- KH - KO

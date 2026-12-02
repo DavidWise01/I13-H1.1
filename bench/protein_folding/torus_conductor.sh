@@ -15,7 +15,9 @@ set -euo pipefail
 PF=$(cd "$(dirname "$0")" && pwd)
 I13=${I13:-$PF/../../target/release/i13}; RUNNER=${RUNNER:-$PF/searcher/target/release/hp-searcher}
 JUDGE2=${JUDGE2:-$PF/torus_second_referee.i13}
-CH_ARCHIVIST=${CH_ARCHIVIST:-$PF/torus_archivist.i13}
+# v0+2 (2026-12-02): files with the v0+1 archivist (second fingerprint, zero-contact fix) unless ARCHIVIST is given
+ARCHIVIST=${ARCHIVIST:-$PF/torus_archivist_v0p1.i13}
+CH_ARCHIVIST=${CH_ARCHIVIST:-$ARCHIVIST}
 L=$1; SEQ=$2; n=${#SEQ}; HA=$(echo $SEQ | sed 's/H/1, /g; s/P/0, /g; s/, $//')
 W=${WORK:-./torus_conductor_run}; mkdir -p "$W"; cd "$W"
 get()  { echo "$2" | grep -E "^$1 = " | awk '{print $3}'; }
@@ -60,7 +62,7 @@ for turn in $(seq 1 ${MAX_TURNS:-60}); do
     if [ "$claim" -ge "$(val BEST)" ] && [ "$legs" -gt 1 ]; then
       log "turn $turn | ${NAMES[$A]} leg $legs from $from | ${SECS}s seed $SEED_ claims $claim | not filed: no better than $(val BEST)"; continue
     fi
-    { echo "I L <- $L"; echo "I N <- $n"; echo "I H <- [$HA]"; sed '/^I LEDGER <- \[0, 0, 0/d' "$PF/torus_archivist.i13"; cat header.i13 "leg$legs.line"; echo; cat "$PF/archivist_close.i13"; } > "vol$legs.i13"
+    { echo "I L <- $L"; echo "I N <- $n"; echo "I H <- [$HA]"; sed '/^I LEDGER <- \[0, 0, 0/d' "$ARCHIVIST"; cat header.i13 "leg$legs.line"; echo; cat "$PF/archivist_close.i13"; } > "vol$legs.i13"
     vo=$("$I13" run "vol$legs.i13")
     echo "I LEDGER <- [$(get ENTRIES "$vo"), $(get ACCEPTED "$vo"), $(get REJECTED "$vo"), $(get DUPLICATES "$vo"), $(get BEST_ENERGY "$vo"), $(get BEST_ENTRY "$vo"), $(get CHAIN "$vo"), $(get LAST_SIGNATURE "$vo"), $(get SIG_0 "$vo"), $(get SIG_1 "$vo"), $(get SIG_2 "$vo"), $(get SIG_3 "$vo"), $(get SIG_4 "$vo"), $(get SIG_5 "$vo"), $(get SIG_6 "$vo"), $(get SIG_7 "$vo")]" > header.i13
     # the second judge, on the same fold. The archivist's verdict stands in as the first judge's.

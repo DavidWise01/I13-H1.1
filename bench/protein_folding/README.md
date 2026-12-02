@@ -700,3 +700,40 @@ The request was "chrome/antichrome pair for QCD". The accepted terms are **colou
 - Every worker has stabilizer 12, orbit 10 (= C(5, 2) = C(5, 3)), and 12 × 10 = 120. That is 0 orbit-stabilizer failures in 8.
 - **108 of 120** reshuffles change the reading, so they are caught. The other 12 swap equal cells and leave the data byte-identical: harmless, not hidden.
 - **A reshuffle can never change the number of neutral cells.** A forger can't make a worker look more colourless by shuffling its record, only move which cell is open. Position-wise reading catches every such move.
+
+## v0+24 (2026-12-02): the three open items, finished; nine of nine colourless in all five cells
+
+**1. Patricia on any chain.** `gen_referee_any.py`; her v0 generator stays frozen for N1.
+- **Open box:** her method is unchanged, with the chain's letters written in as an array.
+- **Torus:** p = x·L² + y·L + z, and cells must be whole numbers in 0..L³−1. Bonds and contacts decode and take the short way round. A packed difference is ambiguous on a torus: L−1 is both a wrapped z-step and a y+1, z−1 diagonal.
+- **Her checkerboard shortcut** (scan only same-parity beads) is kept when L is even and switched off when L is odd.
+- **LIT:** 9 of 9 folds match the other judges: open box n = 20/26/27/300, and tori L = 3/4/5 (fills), L = 5 (60 beads), L = 8 (300 beads).
+- **Known-bads:** claim +1, alias +L³, −1, a fraction and a shared cell are all refused.
+- **Planted bug:** the old shortcut forced onto the odd 3-torus counts 28 instead of 55. It misses exactly the 27 same-parity seam contacts. Caught (VERDICT 0).
+
+**2. A second, independent Archivist fingerprint.** `torus_archivist_v0p1.i13`; v0 is frozen and now in the graveyard.
+- **sig2** = Σ (j+1)·((i+1)³ mod P2) mod P2, with P2 = 2097143 (prime, under 2²¹). It is stored with sig1 in **one** slot as sig1·2²¹ + sig2 + 1, under 2⁵², exact in f64.
+- **LIT:** the publisher's worst-case seal is still under 2⁵³, and the Python mirror's fingerprints match.
+- **Collision demo:** with sig1 shrunk to mod 5, v0 calls a genuinely different fold a **duplicate**, and v0+1 tells them apart.
+- **Same behaviour on real data:** the 300-bead entries give the same outcomes (~4.86M steps per fold), the challenger scores 13/13, and the publisher's audit is clean.
+- **Found on the way and fixed (see the tombstone):** a zero-contact fold had fingerprint 0 and best-entry 0, so the publisher refused it (23, then 24). Now it passes with code 0.
+- The torus conductor v0+2 files with v0+1. Live check: L = 3 all-H, red team 13/13, gap closed.
+
+**3. The ninth seat: the Witness (blue).** `witness.i13`, hand-written.
+- **What it does:** holds the home seal log and the outside copy, re-audits both with the publisher's own audit, requires the copy to match home line for line, and refuses a home log shorter than its copy. A lagging copy is legal, and its LAG is reported.
+- **LIT:** both real logs agree with their prions copies (code 0).
+- **Known-bads, all caught:**
+
+| known-bad | caught as |
+|---|---|
+| home edited | 51 at line 3 |
+| home dropped and re-sealed | 54 |
+| home cut | 54 |
+| copy forged | 52 at line 2 |
+| home line 2 edited and the whole log re-sealed at the same length | **53 at line 2** |
+
+- The re-sealed log passes the publisher's own audit alone (code 0). Only the outside copy catches it.
+- **Planted bugs:** with no line compare, the same-length re-seal passes (so the compare is load-bearing). With no length check, the run fails noisily on an out-of-bounds read.
+- **Colour:** hue 158°, saturation 37%, from the torus PUB it witnessed. That is one degree from Patricia's 159°.
+
+**Quincunx v0+2, nine workers** (I-13 = Python mirror): **gray 9/9, white 9/9** (team 3 = red + green + blue = (0, 0); 3 blues now), **black 9/9, neutral in all five 9/9.**
