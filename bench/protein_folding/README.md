@@ -381,3 +381,22 @@ Not yet per-chain:
 - the archivist and the publisher (both key on N1's ledger)
 
 Folding is still on the HP lattice: two letters on a grid, not a real protein.
+
+## v0+11 (2026-12-01): why not real, measured
+
+`real_to_hp.sh` maps a real amino-acid sequence to H/P. A residue becomes H when its Kyte–Doolittle hydropathy is above 0, so I V L F C M A are H and the other 13 are P. Each chain was run through `fold_any.sh` on two seeds; both seeds agreed.
+
+| protein (sequence) | as H/P | signed | ceiling |
+|---|---|---|---|
+| Trp-cage, 20 | PHPHPPHPPPPPPPPPPPPP | −2 | −3. The −2 is best by hand: the only H pairs allowed to touch are (1,6) and (3,6), since odd beads can only touch even ones and bonded neighbours don't count |
+| insulin B chain, 30 | HHPPPHHPPPHHPHHPHHHPPPPHHPPPPP | −13 | −17 |
+| villin headpiece HP35 | HPPPPHPHHHPHPPPHHHPHPHPPPPPHPPPPPHH | −13 | −18 |
+
+What this shows: the firm can fold a real sequence, but only after the sequence is turned into the toy. A signed answer is then a statement about the toy.
+- Trp-cage: its real core forms around tryptophan 6, and this mapping calls tryptophan P.
+- Trp-cage: its real helix needs angles a cubic grid doesn't have.
+- Insulin B: in life it is half of a two-chain protein held by disulfide bonds.
+
+Recommended, not built: a fourth ceiling, PAIRS, that counts the eligible opposite-parity H pairs directly. It would have closed the Trp-cage gap.
+
+Graveyard: `graveyard_real_to_hp_v0.md`. The v0 mapping turned histidine's H back into P, and the pipeline signed and "proved" three all-P chains. **The firm checks folds, not inputs.**
