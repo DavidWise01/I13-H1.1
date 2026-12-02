@@ -891,3 +891,23 @@ Four legs of 125 s each (twice v0+30's), seeds 51–54, continuing from `best_24
 - **Skin audit** (−243 → −245): HP 156 → 156, loose P 80 → 77, empty 44 → 43, unfloored 124 → 120. Identity OK. The gain came from tightening the unfloored skin, as on −241 → −243.
 - **Gap:** ceiling 301 (parity), found 245, **gap 56** (was 58).
 Files: `archive/torus/best_245.json`, `archive/torus/run2_vol3.i13`, `archive/torus/legs_125s.txt`; `seals/TORUS_L8_N300_RUN2.log` line 3.
+
+## v0+32 (2026-12-02): patience rounds until two come back empty (−247)
+`legs.sh` (v0) makes one round one call: legs from a start fold. On a gain it runs three judges and a known-bad claim of one point too many, which Patricia must refuse, before anything is filed. If all pass, the fold is filed by archivist v0+1 on the RUN2 ledger (header = last sealed line) and sealed, and a skin audit is run. `seqhelp.py` (the one chain generator) now lives in the repo. Rule: 4 seeds × 120 s per round, stop after two empty rounds in a row.
+
+| round | start | seeds | legs | result |
+|---|---|---|---|---|
+| 1 | −245 | 61–64 | −246 −245 −245 −245 | −246, line 4, PUB 562160467 |
+| 2 | −246 | 71–74 | −246 ×4 | empty |
+| 3 | −246 | 81–84 | −246 −246 −247 −246 | −247, line 5, PUB 1600043861 |
+| 4 | −247 | 91–94 | −247 ×4 | empty |
+| 5 | −247 | 101–104 | −247 ×4 | empty, stop |
+
+Both gains: Patricia, second referee (AGREE) and Python mirror equal, known-bad refused (VERDICT 0), publisher audit of the whole log clean. 2 gains in 20 legs. **Gap 301 − 247 = 54.**
+
+**Skin, and a retraction.** The four sealed folds −243 / −245 / −246 / −247 give:
+- loose P: 80 / 77 / 66 / 58
+- empty: 44 / 43 / 52 / 58
+- unfloored: 124 / 120 / 118 / 116
+
+The unfloored total is *forced*: HP bonds and HH bonds are fixed by the chain, so the identity makes each extra contact remove exactly 2 unfloored faces. Only the split between loose P and empty carries information. v0+30/v0+31 read "empty fell" as "the clump fills its holes late". From −245 on, empty **rises** while loose P falls. That reading is withdrawn (AMBER → DEAD): no consistent hole-filling pattern is seen. Recipe 2.3 (the late nudge) loses the evidence it was resting on.

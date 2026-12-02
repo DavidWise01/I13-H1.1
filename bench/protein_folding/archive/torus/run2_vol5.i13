@@ -1,0 +1,162 @@
+I L <- 8
+I N <- 300
+I H <- [1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1]
+// TORUS ARCHIVIST v0+1 (2026-12-02): hand-written I-13. v0 (torus_archivist.i13) stays frozen.
+// New: a SECOND, INDEPENDENT FINGERPRINT. The contact map is summarised twice with different weights:
+//   sig1 = sum over contacts (i,j) of (i+1)*(j+1)^2   mod 2^31-1     (v0's)
+//   sig2 = sum over contacts (i,j) of (j+1)*((i+1)^3 mod P2)  mod P2, P2 = 2097143 (prime, under 2^21)
+// and stored in ONE ledger slot as  sig1 * 2^21 + sig2  (under 2^52, exact in f64), so the 16-slot ledger and the
+// publisher are unchanged. Two different maps must now collide in both at once to pass as duplicates.
+// (Everything below is v0's text except the lines marked v0+1.)
+// ---- v0 header follows
+// TORUS ARCHIVIST v0 (2026-12-01): hand-written I-13. The archivist, moved onto the torus.
+// Same rules and the same 16-slot ledger as archivist_v0p1.i13, so the publisher reads it unchanged:
+//   [entries, accepted, rejected, duplicates, best_energy, best_entry, chain, last_sig, sig x 8]
+//   1. Nothing is filed on anyone's word: every fold is re-refereed here on the L-torus.
+//   2. Duplicates are judged by contact map. A torus fold shifted round any circle, turned or mirrored has the same map,
+//      so every symmetry of the torus counts as one fold. Summarised mod 2^31-1, so two maps could collide (AMBER).
+//   3. Every outcome is folded into CHAIN, and handed ledgers are digested in (as v0+1).
+//   4. New: an empty ledger is seeded with the chain's IDENTITY (L, N and its H/P letters), so a torus ledger
+//      can't be mistaken for another chain's or the open box's, and every seal after it carries the identity.
+// The data block before this file defines L, N, H (1/0 per bead). Entries go at the bottom, as the runner writes them:
+//   LEDGER <- file(LEDGER, <claimed energy>, [<N packed cells, p = x*L*L + y*L + z>])
+// A logic benchmark on the HP lattice model, not a physical protein model.
+
+I PRIME <- 2147483647
+I MIX <- 1000003
+I SLOTS <- 8
+I P2 <- 2097143    // v0+1
+I SHIFT <- 2097152 // v0+1
+
+def seal(I c, I v) {
+    -> (c * MIX + v) % PRIME
+}
+def digest(I G, I k, I d) {
+    if k >= 16 { -> d }
+    -> digest(G, k + 1, seal(d, G[k] + 1000000))
+}
+def letters(I i, I d) {
+    if i >= N { -> d }
+    -> letters(i + 1, seal(d, H[i] + 2))
+}
+I IDENTITY <- letters(0, seal(seal(7, L), N))
+
+def ax(I p, I w) {
+    I z <- p % L
+    I q <- (p - z) / L
+    I y <- q % L
+    if w == 2 { -> z }
+    if w == 1 { -> y }
+    -> (q - y) / L
+}
+def short(I a, I b) {
+    I d <- a - b
+    if d < 0 { d <- 0 - d }
+    if L - d < d { -> L - d }
+    -> d
+}
+def gap(I p, I q) {
+    -> short(ax(p, 0), ax(q, 0)) + short(ax(p, 1), ax(q, 1)) + short(ax(p, 2), ax(q, 2))
+}
+def cells_ok(I P, I i) {
+    if i >= N { -> 1 }
+    if P[i] < 0 { -> 0 }
+    if P[i] >= L * L * L { -> 0 }
+    if P[i] % 1 != 0 { -> 0 }
+    -> cells_ok(P, i + 1)
+}
+def bonds_ok(I P, I i) {
+    if i >= N - 1 { -> 1 }
+    if gap(P[i], P[i + 1]) != 1 { -> 0 }
+    -> bonds_ok(P, i + 1)
+}
+// one bead against every later bead: A = [contacts, signature, clash]
+def against(I P, I i, I j, I A) {
+    if j >= N { -> A }
+    if P[i] == P[j] {
+        A[2] <- 1
+        -> A
+    }
+    if j > i + 1 {
+        if H[i] * H[j] == 1 {
+            if gap(P[i], P[j]) == 1 {
+                A[0] <- A[0] + 1
+                A[1] <- (A[1] + (i + 1) * (((j + 1) * (j + 1)) % PRIME)) % PRIME
+                A[3] <- (A[3] + (j + 1) * (((i + 1) * (i + 1) * (i + 1)) % P2)) % P2 // v0+1
+            }
+        }
+    }
+    -> against(P, i, j + 1, A)
+}
+def judge(I P, I i, I A) {
+    if i >= N { -> A }
+    I B <- against(P, i, i + 1, A)
+    if B[2] == 1 { -> B }
+    -> judge(P, i + 1, B)
+}
+def seen(I G, I s, I k, I n) {
+    if k >= n { -> 0 }
+    if G[8 + k] == s { -> 1 }
+    -> seen(G, s, k + 1, n)
+}
+
+def file(I G, I claim, I P) {
+    if G[0] == 0 { G[6] <- IDENTITY }
+    I handed <- digest(G, 0, 0)
+    G[0] <- G[0] + 1
+    I valid <- cells_ok(P, 0)
+    if valid == 1 { valid <- bonds_ok(P, 0) }
+    I A <- [0, 0, 0, 0] // v0+1
+    if valid == 1 { A <- judge(P, 0, A) }
+    if A[2] == 1 { valid <- 0 }
+    I energy <- 0 - A[0]
+    I sig <- A[1] * SHIFT + A[3] + 1 // v0+1 (+1: a fold with no contacts must not leave a slot reading 0, which the publisher counts as empty)
+    I outcome <- 0
+    if valid == 1 {
+        if energy == claim { outcome <- 1 }
+    }
+    if outcome == 1 {
+        if seen(G, sig, 0, G[1]) == 1 { outcome <- 2 }
+        if outcome == 1 { if G[1] >= SLOTS { outcome <- 3 } }
+    }
+    // outcome: 0 rejected, 1 accepted, 2 duplicate, 3 archive full
+    if outcome == 0 { G[2] <- G[2] + 1 }
+    if outcome == 2 { G[3] <- G[3] + 1 }
+    if outcome == 1 {
+        G[8 + G[1]] <- sig
+        G[1] <- G[1] + 1
+        // v0+1: the first accepted fold always sets the best (a best of 0 would otherwise never "improve" on the empty 0)
+        I better <- 0
+        if G[5] == 0 { better <- 1 }
+        if energy < G[4] { better <- 1 }
+        if better == 1 {
+            G[4] <- energy
+            G[5] <- G[0]
+        }
+    }
+    G[6] <- seal(seal(seal(G[6], handed), (energy + 1000) * 4 + outcome), sig % MIX)
+    G[7] <- sig
+    -> G
+}
+
+// ---- ENTRIES: append below this line
+I LEDGER <- [4, 4, 0, 0, -246, 4, 1690006197, 3392717183617529, 3585292155002301, 3084379972203188, 3257636558197765, 3392717183617529, 0, 0, 0, 0]
+LEDGER <- file(LEDGER, -247, [202, 210, 146, 138, 139, 75, 74, 73, 65, 129, 128, 184, 185, 249, 250, 194, 193, 201, 200, 192, 256, 320, 384, 391, 399, 407, 415, 351, 359, 423, 487, 495, 488, 480, 481, 417, 418, 410, 402, 401, 393, 457, 9, 1, 2, 3, 59, 51, 43, 44, 52, 53, 45, 37, 485, 493, 494, 486, 422, 358, 350, 414, 406, 342, 334, 335, 343, 279, 287, 223, 216, 280, 281, 217, 218, 154, 155, 147, 148, 84, 85, 93, 157, 221, 213, 149, 150, 142, 78, 14, 462, 470, 478, 479, 472, 473, 465, 464, 400, 392, 328, 336, 272, 208, 215, 214, 206, 207, 143, 151, 144, 136, 137, 145, 209, 273, 337, 329, 321, 385, 386, 322, 258, 257, 265, 264, 271, 263, 262, 270, 278, 277, 269, 268, 276, 284, 220, 219, 283, 347, 348, 412, 404, 405, 413, 421, 420, 419, 355, 354, 362, 361, 353, 345, 409, 408, 344, 352, 416, 424, 431, 367, 303, 302, 301, 293, 357, 365, 429, 437, 436, 428, 364, 356, 292, 228, 227, 235, 171, 172, 236, 300, 299, 291, 290, 282, 346, 338, 274, 275, 211, 212, 204, 140, 132, 188, 187, 186, 130, 131, 67, 66, 122, 114, 113, 121, 120, 112, 104, 168, 175, 167, 160, 152, 159, 95, 88, 96, 103, 111, 110, 118, 182, 174, 166, 165, 229, 237, 173, 109, 117, 125, 124, 116, 108, 107, 99, 98, 162, 163, 164, 156, 92, 91, 27, 35, 483, 491, 492, 484, 476, 477, 469, 21, 29, 28, 36, 100, 101, 102, 38, 39, 31, 24, 16, 8, 456, 463, 471, 23, 87, 86, 22, 30, 94, 158, 222, 230, 238, 239, 232, 233, 225, 224, 231, 295, 294, 286, 285, 349, 341, 333, 332, 340, 339, 403, 395, 394, 330, 266])
+
+// ---- READOUT: always the last lines of a volume (arrays don't print, so the ledger is read out here)
+I ENTRIES <- LEDGER[0]
+I ACCEPTED <- LEDGER[1]
+I REJECTED <- LEDGER[2]
+I DUPLICATES <- LEDGER[3]
+I BEST_ENERGY <- LEDGER[4]
+I BEST_ENTRY <- LEDGER[5]
+I CHAIN <- LEDGER[6]
+I LAST_SIGNATURE <- LEDGER[7]
+I SIG_0 <- LEDGER[8]
+I SIG_1 <- LEDGER[9]
+I SIG_2 <- LEDGER[10]
+I SIG_3 <- LEDGER[11]
+I SIG_4 <- LEDGER[12]
+I SIG_5 <- LEDGER[13]
+I SIG_6 <- LEDGER[14]
+I SIG_7 <- LEDGER[15]
