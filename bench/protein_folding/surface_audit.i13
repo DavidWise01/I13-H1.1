@@ -1,0 +1,75 @@
+// SURFACE AUDIT v0 (2026-12-02): hand-written I-13. Where does a sticky core's skin go?
+// For every face of every sticky (H) bead on the L-torus, say what is on the other side:
+//   contact (an H bead, not chained to it)  |  HH bond  |  HP bond (a P bead chained to it)
+//   loose P (a P bead NOT chained to it)    |  empty
+// The skin is everything that isn't H:  SKIN = HP_BOND + LOOSE_P + EMPTY. Identity to check:
+//   6k = 2 * CONTACTS + 2 * HH_BONDS... per bead, so  CONTACTS = (6k - SKIN)/2 - HH_BONDS
+// The ceilings so far only know the HP bonds are skin. LOOSE_P + EMPTY is the skin nobody has a floor for yet.
+// Assembled as:  <data: L, N, H, P>  +  this file.
+
+def at(I q, I j) {
+    if j >= N { -> 0 - 1 }
+    if P[j] == q { -> j }
+    -> at(q, j + 1)
+}
+def cell(I x, I y, I z) {
+    -> ((x + L) % L) * L * L + ((y + L) % L) * L + (z + L) % L
+}
+def ax(I p, I w) {
+    I z <- p % L
+    I q <- (p - z) / L
+    I y <- q % L
+    if w == 2 { -> z }
+    if w == 1 { -> y }
+    -> (q - y) / L
+}
+// A = [contact faces, HH bond faces, HP bond faces, loose P faces, empty faces]
+def face(I i, I q, I A) {
+    I j <- at(q, 0)
+    if j < 0 {
+        A[4] <- A[4] + 1
+        -> A
+    }
+    I chained <- 0
+    if j == i - 1 { chained <- 1 }
+    if j == i + 1 { chained <- 1 }
+    if H[j] == 1 {
+        if chained == 1 { A[1] <- A[1] + 1 }
+        if chained == 0 { A[0] <- A[0] + 1 }
+        -> A
+    }
+    if chained == 1 { A[2] <- A[2] + 1 }
+    if chained == 0 { A[3] <- A[3] + 1 }
+    -> A
+}
+def bead(I i, I A) {
+    I x <- ax(P[i], 0)
+    I y <- ax(P[i], 1)
+    I z <- ax(P[i], 2)
+    I B <- face(i, cell(x + 1, y, z), A)
+    B <- face(i, cell(x - 1, y, z), B)
+    B <- face(i, cell(x, y + 1, z), B)
+    B <- face(i, cell(x, y - 1, z), B)
+    B <- face(i, cell(x, y, z + 1), B)
+    -> face(i, cell(x, y, z - 1), B)
+}
+def all(I i, I A) {
+    if i >= N { -> A }
+    if H[i] == 1 { -> all(i + 1, bead(i, A)) }
+    -> all(i + 1, A)
+}
+def count_h(I i, I k) {
+    if i >= N { -> k }
+    -> count_h(i + 1, k + H[i])
+}
+I AU <- all(0, [0, 0, 0, 0, 0])
+I K <- count_h(0, 0)
+I CONTACTS <- AU[0] / 2
+I HH_BONDS <- AU[1] / 2
+I HP_BOND_FACES <- AU[2]
+I LOOSE_P_FACES <- AU[3]
+I EMPTY_FACES <- AU[4]
+I SKIN <- HP_BOND_FACES + LOOSE_P_FACES + EMPTY_FACES
+I IDENTITY_OK <- 0
+if CONTACTS == (6 * K - SKIN) / 2 - HH_BONDS { IDENTITY_OK <- 1 }
+I UNFLOORED_SKIN <- LOOSE_P_FACES + EMPTY_FACES

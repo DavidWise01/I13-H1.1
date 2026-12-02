@@ -835,3 +835,27 @@ At these sizes the **pairs** ceiling binds, and parity sits about 2.7× above th
 **The 300-bead chain:** k = 152, bHH = 73, bHP = **156**. The shape bound gives surface ≥ **58**, so the bonds dominate: no change, and the ceiling stays 301.
 
 **RETHINK: the shape ceiling helps sticky-rich chains, not half-sticky ones.** On a half-H chain the sticky–plain bonds already force more surface than the core's shape does. The 300-bead gap needs a different idea, about where the plain beads go. Every plain bead bonded to the core occupies a cell beside it, and those cells can't also hold sticky beads. **Next idea, not built:** count how many of the core's surface faces those plain beads must cover, and how many cells they need.
+
+## v0+29 (2026-12-02): where the skin goes; the open-box shape rule
+
+**`surface_audit.i13`** (hand-written probe): every face of every sticky bead is a contact, an HH bond, an HP bond, a **loose P** (a plain bead not chained to it) or **empty**. Identity: contacts = (6k − skin)/2 − HH bonds, and it checks on every fold below.
+
+- **The −241 fold** (k = 152): skin 284 = 156 HP-bond faces + **67 loose-P + 61 empty**. That is **128 "unfloored" faces**, the skin no ceiling has a floor for, worth exactly the gap below the face-count ceiling (305 − 241 = 64). **LIT.**
+- Unfloored skin by fold:
+
+| fold | k | unfloored skin |
+|---|---|---|
+| exact optima, n = 12, L = 4 (8 folds) | 5–8 | 12–22 |
+| saturated n = 60 fold | 34 | 47 |
+| −241 fold, n = 300 | 152 | 128 |
+| n = 120 fold (−79) | 51 | **47** |
+
+- **A law that failed (DEAD):** n = 60 and n = 300 both fit unfloored ≈ 4.49·k^{2/3}. Predicting the *unseen* n = 120 chain with it gives ~72, but we had already found 80, and its fold's constant is **3.42**. There is no law; it's two points of coincidence.
+- **What follows (AMBER):** if the 300-bead core could be as tidy as the 120-bead one (constant 3.42), the identity allows about 256 contacts, not 241. **The 300 may have room**, which weakens v0+27's "mostly ceiling" read again. The concrete lead is to search for tidier cores, with less loose and empty skin.
+- **No sound floor on loose + empty skin was found.** A core whose whole surface is covered by its bonded P beads isn't ruled out by counting.
+
+**`bounder_v0p1.i13`: the shape rule for the open box** (v0 frozen).
+- Every line the core meets has at least 2 surface faces (runs end at empty cells, walls included), so surface ≥ 2·⌈3k^{2/3}⌉ (smallest s with s³ ≥ 27k²). It takes the larger of that and the HP-bond floor.
+- **LIT:** sound on all 12 exactly solved chains, and exact on the all-H cubes (28, 81).
+- It **lowers the ceiling on 8 of 12**; total gap to exact goes 38 → **19**. The cause is rounding: v0 rounded the cube root down *before* multiplying by 3. N1: unchanged at 797 (parity binds).
+- **Planted bug** (3 faces per line instead of 2): the all-H 27 ceiling drops below the exact 28. Caught.

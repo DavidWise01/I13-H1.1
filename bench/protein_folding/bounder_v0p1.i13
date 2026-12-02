@@ -1,0 +1,19 @@
+// BOUNDER v0+1 (2026-12-02): hand-written I-13. The shape rule for the OPEN BOX; bounder.i13 (v0) stays frozen.
+// Open box: every line the sticky core meets has at least 2 surface faces along it (a run that reaches a wall still ends
+// at an empty cell), so with the projection count  mx + my + mz >= 3 k^(2/3):   surface >= 2 (mx + my + mz)
+// v0's surface rule used 6 * floor(k^(2/3)) (rounded down, separately from the bonds rule). This rounds up,
+// and takes the larger of the two surface floors (shape, sticky-plain bonds) in one ceiling.
+// Assembled as: bounder.i13 (functions) + "I HSEQ <- [...]" + "I TN <- n" + this file.
+
+def shadow_sum(I k, I s) {
+    if s * s * s >= 27 * k * k { -> s }
+    -> shadow_sum(k, s + 1)
+}
+I OA <- counts_array([0, 0, 0, 0, 0], HSEQ, 0, TN, 0)
+I OC <- ceilings(OA)
+I OPEN_SURFACE_SHAPE <- 2 * shadow_sum(OA[2], 0)
+I OPEN_SURFACE_LOW <- OA[4]
+if OPEN_SURFACE_SHAPE > OPEN_SURFACE_LOW { OPEN_SURFACE_LOW <- OPEN_SURFACE_SHAPE }
+I OPEN_SHAPE_CEILING <- half_floor(6 * OA[2] - OPEN_SURFACE_LOW) - OA[3]
+I OPEN_CEILING_V0 <- OC[0]
+I OPEN_CEILING_V1 <- low(OC[0], OPEN_SHAPE_CEILING)
