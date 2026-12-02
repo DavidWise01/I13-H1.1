@@ -1,0 +1,78 @@
+// TORUS REFEREE v0: hand-written I-13. The firm's grid made toroidal: periodic boundary conditions on an L x L x L box,
+// every axis glued end to end, a 3-torus T^3 = (visible x) x (infrared y) x (ultraviolet z'), three circles.
+// Cell p = x*L*L + y*L + z with 0 <= x, y, z < L. Two cells touch when they differ by 1 on one axis, counted around the circle.
+// Small chains only: contacts are counted over all pairs.
+// A run is assembled as:  <data: L, N, H (1/0 per bead), P (packed cells)>  +  this file.
+
+def cx(I p) {
+    -> (p - p % (L * L)) / (L * L)
+}
+def cy(I p) {
+    I r <- p % (L * L)
+    -> (r - r % L) / L
+}
+def cz(I p) {
+    -> p % L
+}
+// distance around a circle of length L
+def ring(I a, I b) {
+    I d <- (a - b + L) % L
+    if d > L - d { -> L - d }
+    -> d
+}
+def touch(I a, I b) {
+    I s <- ring(cx(a), cx(b)) + ring(cy(a), cy(b)) + ring(cz(a), cz(b))
+    if s == 1 { -> 1 }
+    -> 0
+}
+// does the contact cross a seam? (the straight-line distance in the box isn't 1)
+def seam(I a, I b) {
+    I dx <- cx(a) - cx(b)
+    I dy <- cy(a) - cy(b)
+    I dz <- cz(a) - cz(b)
+    if dx * dx + dy * dy + dz * dz == 1 { -> 0 }
+    -> 1
+}
+def in_box(I i) {
+    if i >= N { -> 1 }
+    if P[i] < 0 { -> 0 }
+    if P[i] >= L * L * L { -> 0 }
+    -> in_box(i + 1)
+}
+def bonds(I i) {
+    if i >= N - 1 { -> 1 }
+    if touch(P[i], P[i + 1]) == 0 { -> 0 }
+    -> bonds(i + 1)
+}
+def clash_row(I i, I j) {
+    if j >= N { -> 0 }
+    if P[i] == P[j] { -> 1 }
+    -> clash_row(i, j + 1)
+}
+def clash(I i) {
+    if i >= N { -> 0 }
+    if clash_row(i, i + 1) == 1 { -> 1 }
+    -> clash(i + 1)
+}
+// [contacts, contacts across a seam, contacts joining same-parity beads]
+def row(I i, I j, I A) {
+    if j >= N { -> A }
+    if H[i] * H[j] == 1 {
+        if touch(P[i], P[j]) == 1 {
+            A[0] <- A[0] + 1
+            A[1] <- A[1] + seam(P[i], P[j])
+            if (i - j) % 2 == 0 { A[2] <- A[2] + 1 }
+        }
+    }
+    -> row(i, j + 1, A)
+}
+def scan(I i, I A) {
+    if i >= N { -> A }
+    -> scan(i + 1, row(i, i + 2, A))
+}
+
+I VALID <- in_box(0) * bonds(0) * (1 - clash(0))
+I T <- scan(0, [0, 0, 0])
+I CONTACTS <- T[0]
+I SEAM_CONTACTS <- T[1]
+I SAME_PARITY_CONTACTS <- T[2]

@@ -454,3 +454,28 @@ Terminology: "Planck foam" in the accepted wording is *spacetime foam* (or *quan
 **FLAG:** the physical spectrum is a line, not a circle. In wavelength order it runs UV (10–380 nm) → visible (380–750 nm) → IR (750 nm–1 mm). His wheel keeps that cyclic order and glues IR back to UV.
 
 The bands are also nothing like equal in width. Measured in powers of ten of wavelength: visible spans 0.30, UV 1.58, IR 3.13. Giving each band 120° is a choice of the map, not a fact about light.
+
+## v0+15 (2026-12-01): toroidal
+
+"Toroidal" for a grid means **periodic boundary conditions**: each axis wraps around, so the L×L×L box becomes a 3-torus, T³. On the spectral wheel that is visible × infrared × ultraviolet, three circles. The wheel's IR-to-UV glue was the first gluing; this glues all three axes.
+
+- `torus_referee.i13` (hand-written I-13) checks a fold on the torus: wrapped bonds, clashes, contacts. It also reports how many contacts cross a seam and how many join same-parity beads.
+- `torus_cases.py` writes the test data only (filling snakes plus known-bads).
+
+**LIT, measured** (I-13 = Python mirror):
+
+| L | all-H fill, contacts | across a seam | same-parity | open-box best |
+|---|---|---|---|---|
+| 3 | 55 | 27 | **27** | 28 |
+| 4 | 129 | 48 | 0 | 81 |
+| 5 | 251 | 75 | **75** | 176 |
+| 6 | 433 | 108 | 0 | 325 |
+
+Filling the torus gives 2L³+1 contacts every time: every cell has six filled neighbours. Known-bads: a moved bead and a shared cell both come back VALID 0.
+
+**Which of the Bounder's ceilings survive the torus:**
+- **BONDS** (face counting) holds on every torus, exactly tight at 2n+1. It only counts each bead's own faces, so it can't tell a torus from open space.
+- **PARITY** (checkerboard) holds only when L is even, where it is exactly tight. With L odd, a seam glues an even cell to an even cell and same-parity contacts appear: 55 > 52 at L = 3, 251 > 248 at L = 5. **DEAD on odd tori.**
+- **SURFACE** (Loomis–Whitney) is broken on every torus. It assumes the cluster has an outside, and a torus has none. **DEAD on any torus.**
+
+Caught by the I-13 referee, not by the mirror: my first snake generator (copied from N1's 9-wide serpentine) breaks between layers whenever L is even. The referee refused the L = 4 fold. The Python mirror built the same broken data and missed it. The generator is fixed: the row direction now follows a global row counter.
