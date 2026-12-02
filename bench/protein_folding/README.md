@@ -1087,3 +1087,25 @@ Files: runner v0+6, `legs_v0p4.sh`, `confluence_v0p4.sh`, `archive/torus/climb/`
 - **0 of 8 threads returned to −252.**
 
 **DEAD** as a method at this size and time; tombstone `graveyard_kick3.md`. −252 is a narrow, deep valley, not one shake from a deeper one. Two empty rounds, so the stop rule is met. Gap stays 49. `archive/torus/kick/` holds the leg outputs.
+
+## v0+41 (2026-12-02): four implicit, one explicit · {{ −+5 [[n]]⁴ ((n))³ }}^2^3
+**Flags:**
+- "4 implicit, one explicit to make 5" is a **quincunx** (four around one).
+- `^2^3` is ambiguous: as a tower (the convention) x^(2³) = x⁸; left to right, (x²)³ = x⁶. Both are computed; the tower is the reading taken.
+- `[[ ]]` and `(( ))` are read as grouping: for a whole n, rounding changes nothing.
+- The `−+` cannot matter, because the first square removes it.
+
+**`quincunx_power.i13` (hand-written; runs after the Gaussian-integer lines of confluence_v0p1.i13) [LIT, Python agrees on every limb]:**
+- **The quincunx in the firm:** the centre i is the 1 explicit thing; its 4 quarter-turn arrows are implicit. The 4 corners are implicit twice over: (1+i)iᵏ = iᵏ + iᵏ⁺¹, 0 faults. The whole 8-seat stencil comes from one explicit generator.
+- **At n = 3** (the house nesting base): 5 = the quincunx, n⁴ = 81 (the two-level laid plane, v0+37), n³ = 27 (a seat's cube, v0+38). Reading ^2 as the two laying levels and ^3 as the three turns i, J, K is a mapping, not a measurement [AMBER].
+- X = ±5·3⁷ = ±10,935.
+  - **X^(2³) = X⁸ = 204,432,669,151,312,709,849,027,937,890,625 (33 digits).**
+  - **(X²)³ = X⁶ = 1,709,671,705,179,880,612,640,625 (25 digits).**
+- In powers of n: (5n⁷)⁸ = 390,625 n⁵⁶ and (5n⁷)⁶ = 15,625 n⁴².
+- **Exact arithmetic:** base-10000 limbs, cross-checked by a second route (X⁸ = (X²)⁴, X⁶ = (X³)²): 0 faults. Sign of (−1)² = 1.
+
+**Known-bads:**
+- One limb of X⁸ tampered → caught.
+- Plain f64 gets X⁸'s last four digits wrong: I-13 gives …4512 and Python's float gives …0544, against the exact …0625. Exact limbs are required past 2⁵³.
+
+From here each line's fix slots in the reply's ASCII take the quincunx shape: one explicit move at the centre, four implicit around it.

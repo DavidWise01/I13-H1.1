@@ -1,0 +1,120 @@
+// QUINCUNX POWER v0 (2026-12-02): hand-written I-13. Four implicit around one explicit = 5, and his expression
+//   {{ -+5 [[n]]^4 ((n))^3 }}^2^3
+// read as (+-5 n^4 n^3)^(2^3) (a tower reads from the top: x^8), with (x^2)^3 = x^6 computed beside it.
+// [[n]] and ((n)) are taken as plain grouping (for a whole n, floor and rounding change nothing).
+// Exact: numbers pass 2^53, so they live as base-10000 limb arrays, least significant first, 16 limbs (64 digits).
+
+// PART 1: the quincunx. The centre i is the one explicit thing. Its four arrows i^k are implicit (made by turning).
+// The four corners are implicit twice over: each is the sum of its two neighbouring edges, (1+i) i^k = i^k + i^(k+1).
+def corner_faults(I k, I n) {
+    if k >= 4 { -> n }
+    I c <- gmul(ONE_PLUS_I, gpow(I1, k))
+    I e1 <- gpow(I1, k)
+    I e2 <- gpow(I1, k + 1)
+    if c[0] != e1[0] + e2[0] { -> corner_faults(k + 1, n + 1) }
+    if c[1] != e1[1] + e2[1] { -> corner_faults(k + 1, n + 1) }
+    -> corner_faults(k + 1, n)
+}
+I EXPLICIT <- 1
+I IMPLICIT <- 4
+I QUINCUNX <- EXPLICIT + IMPLICIT
+I CORNERS_FROM_EDGES_FAULTS <- corner_faults(0, 0)
+
+// PART 2: exact big numbers
+I ZL <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+def from_small(I x, I k, I A) {
+    if x == 0 { -> A }
+    A[k] <- x % 10000
+    -> from_small((x - x % 10000) / 10000, k + 1, A)
+}
+// C += A[i] * B[j] for all j, carries pushed up as we go
+def row(I A, I B, I i, I j, I C, I carry) {
+    if i + j >= 16 { -> C }
+    if j >= 16 { -> C }
+    I t <- C[i + j] + A[i] * B[j] + carry
+    C[i + j] <- t % 10000
+    -> row(A, B, i, j + 1, C, (t - t % 10000) / 10000)
+}
+def mul_rows(I A, I B, I i, I C) {
+    if i >= 16 { -> C }
+    if A[i] == 0 { -> mul_rows(A, B, i + 1, C) }
+    -> mul_rows(A, B, i + 1, row(A, B, i, 0, C, 0))
+}
+def bmul(I A, I B) { -> mul_rows(A, B, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) }
+def bpow(I A, I k) {
+    if k == 0 { -> from_small(1, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) }
+    -> bmul(A, bpow(A, k - 1))
+}
+// decimal digits of a limb array
+def top(I A, I k) {
+    if k < 0 { -> -1 }
+    if A[k] != 0 { -> k }
+    -> top(A, k - 1)
+}
+def ndig(I x, I d) {
+    if x < 10 { -> d + 1 }
+    -> ndig((x - x % 10) / 10, d + 1)
+}
+def digits(I A) {
+    I t <- top(A, 15)
+    -> 4 * t + ndig(A[t], 0)
+}
+// limbs read out as plain numbers (each 0..9999), most significant first, for the record
+def same(I A, I B, I k) {
+    if k >= 16 { -> 1 }
+    if A[k] != B[k] { -> 0 }
+    -> same(A, B, k + 1)
+}
+
+I NB <- 3
+I N4 <- NB * NB * NB * NB
+I N3 <- NB * NB * NB
+I BASE_X <- 5 * N4 * N3
+I X <- from_small(BASE_X, 0, ZL)
+I X2 <- bmul(X, X)
+I X6 <- bpow(X2, 3)
+I X8 <- bpow(X, 8)
+I DIGITS_X2 <- digits(X2)
+I DIGITS_X6_LEFT_TO_RIGHT <- digits(X6)
+I DIGITS_X8_TOWER <- digits(X8)
+// the sign: (-X)^2 = X^2, so -+ cannot matter after the first square. Carried as a sign bit through the powers.
+def sign_after(I s, I k) {
+    if k == 0 { -> s }
+    -> sign_after(s * -1 * -1 * s * s, k - 1)
+}
+I SIGN_OF_MINUS_SQUARED <- (-1) * (-1)
+I SIGN_FAULTS <- 0
+if SIGN_OF_MINUS_SQUARED != 1 { SIGN_FAULTS <- 1 }
+// cross-check by a second route: X^8 = (X^2)^4 and X^6 = (X^3)^2
+I CROSS_FAULTS <- 2 - same(X8, bpow(X2, 4), 0) - same(X6, bpow(bpow(X, 3), 2), 0)
+// limb readout, least significant first
+I X8_L0 <- X8[0]
+I X8_L1 <- X8[1]
+I X8_L2 <- X8[2]
+I X8_L3 <- X8[3]
+I X8_L4 <- X8[4]
+I X8_L5 <- X8[5]
+I X8_L6 <- X8[6]
+I X8_L7 <- X8[7]
+I X8_L8 <- X8[8]
+I X6_L0 <- X6[0]
+I X6_L1 <- X6[1]
+I X6_L2 <- X6[2]
+I X6_L3 <- X6[3]
+I X6_L4 <- X6[4]
+I X6_L5 <- X6[5]
+I X6_L6 <- X6[6]
+// in powers of n: (5 n^7)^6 = 15625 n^42 and (5 n^7)^8 = 390625 n^56
+I COEFF_X6 <- 5 * 5 * 5 * 5 * 5 * 5
+I COEFF_X8 <- COEFF_X6 * 25
+I NPOW_X6 <- 7 * 6
+I NPOW_X8 <- 7 * 8
+// KNOWN-BADS: a limb dropped from the middle of X^8 must break the cross-check; and the f64 shortcut must be shown
+// to be inexact where the limbs are exact (X^8 by plain multiplication loses its low digits)
+I X8BAD <- bpow(X, 8)
+X8BAD[3] <- X8BAD[3] + 1
+I KB_LIMB_TAMPER_CAUGHT <- 1 - same(X8BAD, bpow(X2, 4), 0)
+I F64_X8 <- BASE_X * BASE_X * BASE_X * BASE_X * BASE_X * BASE_X * BASE_X * BASE_X
+I F64_X8_LOW4 <- F64_X8 % 10000
+I KB_F64_LOW4_WRONG <- 0
+if F64_X8_LOW4 != X8[0] { KB_F64_LOW4_WRONG <- 1 }
