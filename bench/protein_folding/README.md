@@ -400,3 +400,17 @@ What this shows: the firm can fold a real sequence, but only after the sequence 
 Recommended, not built: a fourth ceiling, PAIRS, that counts the eligible opposite-parity H pairs directly. It would have closed the Trp-cage gap.
 
 Graveyard: `graveyard_real_to_hp_v0.md`. The v0 mapping turned histidine's H back into P, and the pipeline signed and "proved" three all-P chains. **The firm checks folds, not inputs.**
+
+## v0+12 (2026-12-01): the quantum wall, at physics level 0
+
+Correction to v0+11 and its ad. Nature's exact rule **is** written down: it is quantum mechanics for every electron and nucleus. What can't be done is running it at protein size. `quantum_wall.i13` counts the cost, hand-written.
+
+- Trp-cage alone, in vacuum, no water: C98H149N27O29. That is 303 atoms and 1,158 electrons. **LIT:** it weighs 2,169.5 Da, matching the known mass of about 2,169.
+- In the smallest textbook orbital set there are 919 orbitals, so 1,838 spin slots.
+- An exact state needs C(1838, 1158) amplitudes, a **525-digit number** (1.868 × 10^524). **LIT:** I-13's mantissa method and Python's exact big integer agree.
+- Atoms in the observable universe are about 10^80, an 81-digit number. The exact Trp-cage state is **444 more digits** than that.
+- 266 two-level systems (qubits) already hold more amplitudes than there are atoms in the universe. Simulating electrons is the original job quantum computers were proposed for.
+
+Terminology: this is the *quantum origin of chemistry*. *Quantum biology* is the field where quantum effects act directly in a living process (photosynthetic energy transfer, enzyme tunnelling, magnetoreception); folding mostly isn't one of those. Practical folding work uses classical approximations whose numbers come from quantum calculations on small pieces.
+
+AMBER: the residue atom table was typed from memory into both I-13 and the Python mirror, so the mirror checks the arithmetic, not the table. The mass match is the independent check on the table.

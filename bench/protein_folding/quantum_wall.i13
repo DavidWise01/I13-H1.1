@@ -1,0 +1,62 @@
+// QUANTUM WALL v0: hand-written I-13. Physics at 0: why the exact rule for a real protein is written down but can't be run.
+// The exact rule is quantum mechanics for every electron. An exact answer has to hold one number (an amplitude) for every
+// way of placing the electrons into the available orbitals. Count those ways for Trp-cage (20 residues), alone in vacuum,
+// in the smallest textbook orbital set (minimal basis: H 1 orbital; C, N, O 5; S 9). Each orbital holds 2 electrons (spin).
+//   ways = C(2 * orbitals, electrons)   (the size of the exact state, before any symmetry savings)
+// Big numbers are carried as mantissa * 10^exponent so f64 never overflows.
+
+// residue atom counts (amino acid minus one water), in order: C, H, N, O, S
+// Trp-cage: N L Y I Q W L K D G G P S S G R P P P S
+I RC <- [4, 6, 9, 6, 5, 11, 6, 6, 4, 2, 2, 5, 3, 3, 2, 6, 5, 5, 5, 3]
+I RH <- [6, 11, 9, 11, 8, 10, 11, 12, 5, 3, 3, 7, 5, 5, 3, 12, 7, 7, 7, 5]
+I RN <- [2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1]
+I RO <- [2, 1, 2, 1, 2, 1, 1, 1, 3, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2]
+I R <- 20
+
+def sum(I A, I i) {
+    if i >= R { -> 0 }
+    -> A[i] + sum(A, i + 1)
+}
+
+// the chain's two ends carry one extra water: H2O
+I CARBON <- sum(RC, 0)
+I HYDROGEN <- sum(RH, 0) + 2
+I NITROGEN <- sum(RN, 0)
+I OXYGEN <- sum(RO, 0) + 1
+I ATOMS <- CARBON + HYDROGEN + NITROGEN + OXYGEN
+I ELECTRONS <- 6 * CARBON + HYDROGEN + 7 * NITROGEN + 8 * OXYGEN
+I ORBITALS <- 5 * (CARBON + NITROGEN + OXYGEN) + HYDROGEN
+I SLOTS <- 2 * ORBITALS
+
+def norm(I m, I e) {
+    if m >= 10 { -> norm(m / 10, e + 1) }
+    -> [m, e]
+}
+
+// C(a, b) as [mantissa, exponent]: multiply by (a - i) / (i + 1), b times, renormalising every step
+def binom(I a, I b, I i, I m, I e) {
+    if i >= b { -> [m, e] }
+    I x <- norm(m * (a - i) / (i + 1), e)
+    -> binom(a, b, i + 1, x[0], x[1])
+}
+
+def low(I a, I b) {
+    if a < b { -> a }
+    -> b
+}
+
+I W <- binom(SLOTS, low(ELECTRONS, SLOTS - ELECTRONS), 0, 1, 0)
+I WAYS_MANTISSA <- W[0]
+I WAYS_DIGITS <- W[1] + 1
+
+// yardstick: atoms in the observable universe, about 10^80 (an 81-digit number)
+I UNIVERSE_DIGITS <- 81
+I TIMES_OVER_IN_DIGITS <- WAYS_DIGITS - UNIVERSE_DIGITS
+
+// a register of n two-level systems (qubits) holds 2^n amplitudes: the smallest n that passes 10^80
+def pow2(I n, I m, I e) {
+    if e >= 80 { -> n }
+    I x <- norm(m * 2, e)
+    -> pow2(n + 1, x[0], x[1])
+}
+I QUBITS_TO_PASS_UNIVERSE <- pow2(0, 1, 0)
