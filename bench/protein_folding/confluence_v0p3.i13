@@ -1,0 +1,85 @@
+// CONFLUENCE v0+3 (2026-12-02): hand-written I-13. Runs after v0, v0+1, v0+2 (frozen).
+// The flat turn i never leaves the plane x = y, so it reaches 9 of a seat's 27 cells. Give the centre real turns in space:
+//   J = quarter turn about the upright axis      (x, y, z) -> (-y, x, z)
+//   K = quarter turn about the left-right axis   (x, y, z) -> (x, -z, y)
+// (As quaternion rotations, q v q*: J is (1+k)/sqrt2, about z, and K is (1+i)/sqrt2, about x. A bare unit k would be a HALF turn.)
+// Start from the 9 cells the flat turn lays in a seat, (a, a, c), and keep turning until nothing new appears.
+// Cells of a seat: offsets a, b, c in -1..1, index 9 (a+1) + 3 (b+1) + (c+1).
+
+def cidx(I a, I b, I c) { -> 9 * (a + 1) + 3 * (b + 1) + (c + 1) }
+def ca(I t) { -> (t - t % 9) / 9 - 1 }
+def cb(I t) { -> ((t - t % 3) / 3) % 3 - 1 }
+def cc(I t) { -> t % 3 - 1 }
+// g = 0: J, g = 1: K, g = 2: the known-bad "turn" that swaps x and y (a mirror, which fixes the plane)
+def turn(I g, I t) {
+    if g == 0 { -> cidx(0 - cb(t), ca(t), cc(t)) }
+    if g == 1 { -> cidx(ca(t), 0 - cc(t), cb(t)) }
+    -> cidx(cb(t), ca(t), cc(t))
+}
+def plane9(I t, I M) {
+    if t >= 27 { -> M }
+    if ca(t) == cb(t) { M[t] <- 1 }
+    -> plane9(t + 1, M)
+}
+I Z27 <- [0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0]
+// one pass: every marked cell, turned by every allowed generator (lo..hi), marks its image
+def pass_g(I M, I t, I lo, I hi, I g) {
+    if t >= 27 { -> M }
+    if g > hi { -> pass_g(M, t + 1, lo, hi, lo) }
+    if M[t] == 1 { M[turn(g, t)] <- 1 }
+    -> pass_g(M, t, lo, hi, g + 1)
+}
+def close(I M, I lo, I hi, I k) {
+    if k == 0 { -> M }
+    -> close(pass_g(M, 0, lo, hi, lo), lo, hi, k - 1)
+}
+def count(I M, I t, I n) {
+    if t >= 27 { -> n }
+    -> count(M, t + 1, n + M[t])
+}
+I REACH_FLAT_I <- count(plane9(0, Z27), 0, 0)
+I REACH_WITH_J <- count(close(plane9(0, Z27), 0, 0, 8), 0, 0)
+I REACH_WITH_J_AND_K <- count(close(plane9(0, Z27), 0, 1, 8), 0, 0)
+I UNREACHED_ALL_SEATS_I <- 9 * (27 - REACH_FLAT_I)
+I UNREACHED_ALL_SEATS_J <- 9 * (27 - REACH_WITH_J)
+I UNREACHED_ALL_SEATS_JK <- 9 * (27 - REACH_WITH_J_AND_K)
+// what J alone reaches: exactly the cells with a + b even
+def even_faults(I M, I t, I n) {
+    if t >= 27 { -> n }
+    I ev <- 0
+    if (ca(t) + cb(t) + 2) % 2 == 0 { ev <- 1 }
+    if M[t] != ev { -> even_faults(M, t + 1, n + 1) }
+    -> even_faults(M, t + 1, n)
+}
+I J_REACH_IS_EVEN_SUBLATTICE_FAULTS <- even_faults(close(plane9(0, Z27), 0, 0, 8), 0, 0)
+// the turns themselves: four quarter turns come home, two do not; J and K do not commute (like quaternions)
+def power(I g, I t, I k) {
+    if k == 0 { -> t }
+    -> power(g, turn(g, t), k - 1)
+}
+def home_faults(I g, I k, I t, I n) {
+    if t >= 27 { -> n }
+    if power(g, t, k) != t { -> home_faults(g, k, t + 1, n + 1) }
+    -> home_faults(g, k, t + 1, n)
+}
+I J4_NOT_HOME <- home_faults(0, 4, 0, 0)
+I K4_NOT_HOME <- home_faults(1, 4, 0, 0)
+I J2_MOVED <- home_faults(0, 2, 0, 0)
+def commute_faults(I t, I n) {
+    if t >= 27 { -> n }
+    if turn(0, turn(1, t)) != turn(1, turn(0, t)) { -> commute_faults(t + 1, n + 1) }
+    -> commute_faults(t + 1, n)
+}
+I JK_KJ_DIFFER_ON <- commute_faults(0, 0)
+// every turn keeps the seat's centre and keeps lengths (a^2 + b^2 + c^2)
+def len_faults(I g, I t, I n) {
+    if t >= 27 { -> n }
+    I u <- turn(g, t)
+    if ca(t) * ca(t) + cb(t) * cb(t) + cc(t) * cc(t) != ca(u) * ca(u) + cb(u) * cb(u) + cc(u) * cc(u) { -> len_faults(g, t + 1, n + 1) }
+    -> len_faults(g, t + 1, n)
+}
+I LENGTH_FAULTS <- len_faults(0, 0, 0) + len_faults(1, 0, 0)
+I CENTRE_REACHES_ALL <- 0
+if REACH_WITH_J_AND_K == 27 { if LENGTH_FAULTS == 0 { if J4_NOT_HOME + K4_NOT_HOME == 0 { CENTRE_REACHES_ALL <- 1 } } }
+// KNOWN-BAD: a mirror that swaps x and y fixes the plane: it reaches nothing new
+I KB_MIRROR_REACH <- count(close(plane9(0, Z27), 2, 2, 8), 0, 0)

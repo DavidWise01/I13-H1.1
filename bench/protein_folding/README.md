@@ -1024,3 +1024,35 @@ Files: `codons.i13`, runner v0+4, `archive/torus/codons/` (per-letter tallies of
 **Confluence in every filing:** `confluence_v0p2.sh` (v0+1 hands plus the level-2 file) and `legs_v0p2.sh` (EXTRA defaults to `--quad`). After every filing it runs the confluence check and prints FAULT if CONFLUENCE ≠ 1 or the check comes back empty. Standalone on the −252 filing: CONFLUENCE 1, CENTRE_LAID_IT 1, CENTRE_LAID_LEVEL2 1. **Not yet exercised inside a live filing [AMBER]:** no round below found a gain.
 
 **Quad rounds from −252** (4 seeds × 120 s, stop after two empty rounds): seeds 111–114 → −252 ×4; seeds 121–124 → −252 ×4. Stop. **0 gains in 8 legs.** Together with v0+34's 1 in 4, that is 1 gain in 12 quad legs. The case that the quadratic book, rather than luck, made the −252 jump is **weaker [AMBER]**. Gap stays 49.
+
+## v0+38 (2026-12-02): turns out of the plane · the in-filing check proven · fresh climbs
+**Flags.** In quaternions a bare unit (i, j, k) used as a rotation q v q* is a **half** turn; the quarter turn about an axis is (1 + unit)/√2. Also, v0+36's i was a quarter turn in the plane's own coordinates, not a rigid turn in the cube: it swaps a diagonal step (length √2) with an upright step (length 1), which is why the axes there were 12 and 6.
+
+**`confluence_v0p3.i13` (hand-written, after v0..v0+2) [LIT, Python's quaternions agree].** Two lattice quarter turns in space:
+- **J**: about the upright, (x, y, z) → (−y, x, z) = quaternion (1+k)/√2.
+- **K**: about left–right, (x, y, z) → (x, −z, y) = (1+i)/√2.
+
+Starting from the 9 cells the flat i lays in each seat:
+- flat i reaches **9** of 27;
+- with J, **15**: exactly the cells with x + y even (0 faults);
+- with J and K, **27**. Unreached over the nine seats goes **162 → 108 → 0**.
+
+Why all 27: J and K sweep all six diagonal planes, and any three numbers from {−1, 0, 1} have two of equal size, so every cell sits on one of them.
+
+Checks: J⁴ and K⁴ come home; J² moves 24 cells; J and K disagree on 24 cells when swapped (they do not commute); lengths kept. **Known-bad:** a mirror (swap x, y) reaches only the same 9.
+
+**The in-filing check, proven** (`legs_v0p3.sh` with `confluence_v0p3.sh`, in a scratch copy; the real log is untouched at −252):
+- An honest re-filing of line 6 gives CONFLUENCE 1.
+- A doctored publisher seals honestly, then raises field 6 of its own line by one. The publisher's own audit still passes, because it ran before the tamper. The in-filing check reads sealed −251 against claimed −252: **BALANCE_FAULTS 1, CONFLUENCE 0, "FAULT: THIS FILING DOES NOT BALANCE"** [LIT]. The confluence caught what the publisher's self-audit could not.
+
+**Fresh climbs from the plain start** (60 s, same seeds 131–134):
+
+| seed | 131 | 132 | 133 | 134 | mean |
+|---|---|---|---|---|---|
+| pulls | −241 | −241 | −244 | −241 | 241.75 |
+| quad | −241 | −241 | −242 | −243 | 241.75 |
+
+- The move sets tie [LIT for these 8 runs]: no sign the quad book helps from scratch.
+- No fresh run gets near −252; the record came from long continuation. Whether −252 is a dead end stays open [AMBER].
+
+Files: `confluence_v0p3.i13`, `confluence_v0p3.sh`, `legs_v0p3.sh`, `archive/torus/fresh/`.
