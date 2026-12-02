@@ -13,6 +13,10 @@ use std::{env, fs, sync::OnceLock, thread, time::Instant};
 static SEQ: OnceLock<Vec<bool>> = OnceLock::new();
 #[inline]
 fn nn() -> usize { SEQ.get().unwrap().len() }
+/// toroidal world (v0+2): side of the periodic box, 0 = the ordinary open grid
+static TORUS: OnceLock<i32> = OnceLock::new();
+#[inline]
+fn tl() -> i32 { *TORUS.get().unwrap() }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
 const DIRS: [[i32; 3]; 6] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
@@ -41,6 +45,17 @@ fn flat_snake(i: usize) -> [i32; 3] {
     [x + 60, row + 14, 64]
 }
 
+/// fills an L-torus row by row; the row direction follows a global row counter, so it stays connected for any L
+fn torus_snake(i: usize) -> [i32; 3] {
+    let l = tl() as usize;
+    let z = i / (l * l);
+    let r = (i / l) % l;
+    let y = if z % 2 == 0 { r } else { l - 1 - r };
+    let c = i % l;
+    let x = if (z * l + r) % 2 == 0 { c } else { l - 1 - c };
+    [x as i32, y as i32, z as i32]
+}
+
 struct Rng(u64);
 impl Rng {
     fn next(&mut self) -> u64 {
@@ -61,19 +76,25 @@ impl Rng {
 
 #[inline]
 fn gi(q: [i32; 3]) -> usize {
-    ((q[0] * S + q[1]) * S + q[2]) as usize
+    let w = if tl() > 0 { tl() } else { S };
+    ((q[0] * w + q[1]) * w + q[2]) as usize
 }
 #[inline]
 fn inb(q: [i32; 3]) -> bool {
+    if tl() > 0 { return true; } // a torus has no edge
     q.iter().all(|&c| c >= 1 && c <= S - 2)
 }
 #[inline]
 fn add(a: [i32; 3], b: [i32; 3]) -> [i32; 3] {
+    let t = tl();
+    if t > 0 { return [(a[0] + b[0] + t) % t, (a[1] + b[1] + t) % t, (a[2] + b[2] + t) % t]; }
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 }
 #[inline]
 fn sub(a: [i32; 3], b: [i32; 3]) -> [i32; 3] {
-    [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+    let t = tl();
+    let w = |d: i32| -> i32 { if t > 0 { let r = ((d % t) + t) % t; if r > t / 2 { r - t } else { r } } else { d } };
+    [w(a[0] - b[0]), w(a[1] - b[1]), w(a[2] - b[2])]
 }
 #[inline]
 fn adj(a: [i32; 3], b: [i32; 3]) -> bool {
@@ -90,7 +111,8 @@ struct Chain {
 
 impl Chain {
     fn new(p: Vec<[i32; 3]>) -> Self {
-        let mut grid = vec![0u16; (S * S * S) as usize];
+        let w = if tl() > 0 { tl() } else { S };
+        let mut grid = vec![0u16; (w * w * w) as usize];
         for (i, &q) in p.iter().enumerate() {
             assert!(inb(q), "start bead {} out of range", i);
             assert!(grid[gi(q)] == 0, "start fold collides at bead {}", i);
@@ -256,6 +278,9 @@ fn main() {
     let secs: f64 = a.get(1).and_then(|s| s.parse().ok()).unwrap_or(60.0);
     let seed: u64 = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(1);
     let out = a.get(3).cloned().unwrap_or("best_fold.json".into());
+    let t: i32 = a.iter().position(|s| s == "--torus").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0);
+    assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
+    TORUS.set(t).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
     let name = match &custom {
         Some(q) => {
@@ -273,9 +298,11 @@ fn main() {
                 .map(|s| s.parse().unwrap()).collect();
             nums.chunks(3).take(nn()).map(|c| [c[0], c[1], c[2]]).collect()
         }
+        _ if tl() > 0 => (0..nn()).map(torus_snake).collect(),
         _ if custom.is_some() => (0..nn()).map(flat_snake).collect(),
         _ => (0..nn()).map(serpentine).collect(),
     };
+    assert!(tl() == 0 || nn() <= (tl() * tl() * tl()) as usize, "the chain is longer than the torus has cells");
     let threads = thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     let hs: Vec<_> = (0..threads)
         .map(|t| { let s = start.clone(); thread::spawn(move || run(s, secs, seed * 1000 + t as u64)) })
@@ -292,7 +319,11 @@ fn main() {
     fs::write(&out, format!("{{\"chain\":\"{}\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"coords\":[{}]}}\n",
         name, best, secs, seed, threads, coords.join(","))).unwrap();
     // the archivist's entry line: packed cells p = x*128*128 + y*128 + z, ready to append to a volume
-    let packed: Vec<String> = p.iter().map(|q| (q[0] * 16384 + q[1] * 128 + q[2]).to_string()).collect();
+    let packed: Vec<String> = if tl() > 0 {
+        p.iter().map(|q| (q[0] * tl() * tl() + q[1] * tl() + q[2]).to_string()).collect() // the torus referee's packing
+    } else {
+        p.iter().map(|q| (q[0] * 16384 + q[1] * 128 + q[2]).to_string()).collect()
+    };
     let line = out.trim_end_matches(".json").to_string() + ".line";
     fs::write(&line, format!("LEDGER <- file(LEDGER, {}, [{}])\n", best, packed.join(", "))).unwrap();
     println!("best {} (claimed; not believed until the archivist re-referees it) -> {} + {}", best, out, line);

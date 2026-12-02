@@ -1,0 +1,30 @@
+// TORUS BOUNDER v0+1 (2026-12-01): hand-written I-13. v0 stays frozen; this adds a PAIRS ceiling.
+// A contact needs a pair of H beads that are allowed to touch at all:
+//   opposite parity, at least 3 apart along the chain        (any closed loop through a contact is even unless it wraps)
+//   same parity, at least L-1 apart, only when L is odd       (an odd loop must wind around the torus, so it needs >= L steps)
+// Every contact uses a different pair, so contacts <= the number of such pairs.
+// Assembled as:  bounder.i13 (functions only) + TL, HSEQ, TN + torus_bounder.i13 + this file.
+
+def allowed(I i, I j) {
+    I d <- j - i
+    if d % 2 == 1 {
+        if d >= 3 { -> 1 }
+        -> 0
+    }
+    if TL % 2 == 1 {
+        if d >= TL - 1 { -> 1 }
+    }
+    -> 0
+}
+def pairs_row(I i, I j, I c) {
+    if j >= TN { -> c }
+    if HSEQ[j] == 1 { -> pairs_row(i, j + 1, c + allowed(i, j)) }
+    -> pairs_row(i, j + 1, c)
+}
+def pairs(I i, I c) {
+    if i >= TN { -> c }
+    if HSEQ[i] == 1 { -> pairs(i + 1, pairs_row(i, i + 2, c)) }
+    -> pairs(i + 1, c)
+}
+I PAIRS_CEILING <- pairs(0, 0)
+I TORUS_CEILING_V1 <- low(TORUS_CEILING, PAIRS_CEILING)

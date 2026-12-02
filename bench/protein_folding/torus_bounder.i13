@@ -1,0 +1,19 @@
+// TORUS BOUNDER v0: hand-written I-13. The Bounder, refitted for the toroidal world (an L x L x L periodic box).
+// Measured last issue: of the three open-space ceilings, on a torus
+//   FACES (bonds formula)  holds everywhere: it only counts each bead's own six faces       -> kept
+//   PARITY (checkerboard)  holds when L is even (the torus is still a checkerboard)         -> kept for even L
+//                          fails when L is odd: every seam edge joins two cells of one colour
+//   SURFACE                fails on every torus: a torus has no outside                       -> dropped
+// Repair for odd L: same-colour contacts can only sit on seam edges, and the box has 3 L^2 of them, so
+//   contacts <= PARITY + 3 L^2     (sound; loose)
+// Assembled as:  bounder.i13 (functions only)  +  "I TL <- side"  +  "I HSEQ <- [...]"  +  "I TN <- length"  +  this file.
+
+def torus_ceiling(I c) {
+    I faces <- c[2]
+    I parity <- c[1]
+    if TL % 2 == 0 { -> low(faces, parity) }
+    -> low(faces, parity + 3 * TL * TL)
+}
+I TC <- ceilings(counts_array([0, 0, 0, 0, 0], HSEQ, 0, TN, 0))
+I TORUS_CEILING <- torus_ceiling(TC)
+I OPEN_CEILING <- TC[0]

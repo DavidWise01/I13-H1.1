@@ -479,3 +479,28 @@ Filling the torus gives 2L³+1 contacts every time: every cell has six filled ne
 - **SURFACE** (Loomis–Whitney) is broken on every torus. It assumes the cluster has an outside, and a torus has none. **DEAD on any torus.**
 
 Caught by the I-13 referee, not by the mirror: my first snake generator (copied from N1's 9-wide serpentine) breaks between layers whenever L is even. The referee refused the L = 4 fold. The Python mirror built the same broken data and missed it. The generator is fixed: the row direction now follows a global row counter.
+
+## v0+16 (2026-12-01): the team, refit for the toroidal world
+
+- **Runner:** `--torus L` (3–40). Coordinates wrap modulo L, the start is a torus snake, and a chain longer than L³ is refused. Without the flag it runs exactly as before: N1 and `fold_any.sh` re-checked.
+- **Referee:** `torus_referee.i13` (v0+15) judges every torus fold.
+- **Bounder:**
+  - `torus_bounder.i13` keeps FACES, keeps PARITY only when L is even, and drops SURFACE. For odd L it repairs PARITY with +3L².
+  - `torus_bounder_v0p1.i13` adds **PAIRS**: contacts ≤ the number of H pairs allowed to touch. That means opposite parity at least 3 apart, or, on an odd torus only, same parity at least L−1 apart, because an odd loop has to wind around the torus.
+- **Pipeline:** `fold_torus.sh` runs the runner, then the torus referee, then the torus bounder.
+
+**LIT:**
+- Exam on exactly solved torus chains (n = 10, L = 3 and 4): the runner hit the exact best **8 of 8**.
+- The torus ceiling is sound on **38 of 38** exactly solved chains, tight on some, and proves one.
+- A planted error (same-parity pairs needing 5 extra steps) goes unsound on 2 of 34 chains: caught.
+- All-H fills at L = 3, 4, 5 are proven best at 55, 129 and 251.
+
+**Finding:** the same random 300-bead chain, 8 s per run, scored open 231, L=7 torus 234, L=8 230, L=10 228. The wrap barely helps a mixed chain; its score is limited by its sequence, not by walls.
+
+**AMBER, not yet refit:**
+- the second referee: there is one torus judge, so one hand
+- the archivist and publisher (they key on N1's packing)
+- the conductor
+- the challenger
+
+The odd-L ceiling is still loose on H-rich chains.
