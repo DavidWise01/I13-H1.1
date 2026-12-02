@@ -533,3 +533,33 @@ The torus referee and this second referee check the same things by different met
 
 ### v0+17.1 correction (2026-12-01)
 v0+17 said the x − 1 sabotage "shows that 6 contacts cross the x seam". Wrong: **10** contacts on that fold cross the x seam (Python count). The sabotage only blinds the −x lookup. It still finds the 4 x-seam contacts whose lower-numbered bead looks +x, and misses the 6 whose lower-numbered bead has to look −x. The catch (AGREE 0) stands.
+
+## v0+18 (2026-12-01): the archivist and the publisher on the torus
+
+`torus_archivist.i13` is hand-written I-13. It keeps the same 16-slot ledger as `archivist_v0p1.i13`, so **the publisher works on it unchanged**.
+
+- **Re-refereeing:** every fold is re-refereed on the L-torus, using the short-way-round distance and all pairs.
+- **Signature:** taken over the contact map, as before. It is now also the same under every symmetry of the torus: a fold moved round a circle has the same map.
+- **New, IDENTITY:** an empty ledger is seeded with the chain's identity (L, N and its letters). A torus ledger can't pass for another chain's, and every seal after it carries the identity.
+- **`torus_archive.sh`:** files one fold per volume, about **4.85M steps per 300-bead fold**.
+
+**LIT, 300-bead chain on the 8-torus** (entries in `archive/torus/`):
+
+| entry | outcome |
+|---|---|
+| the −229 fold | accepted |
+| the same fold moved +3 x and +5 y round the torus | duplicate |
+| the same fold turned a quarter turn | duplicate |
+| the same fold, claim inflated by one | rejected |
+| a second runner leg, −228 | accepted |
+
+- **Python mirror:** the same contacts (229, 229, 228) and the same signatures, with the shifted copy's equal to the original's.
+
+**Planted bugs in the archivist, all caught:**
+- no short way round: the legal fold is rejected
+- duplicate check removed: the shifted copy is accepted as new
+- identity seed removed: the same broken fold leaves an identical CHAIN in two different chains' ledgers (449835089 twice); with the seed they differ (40599248 / 1879136824)
+
+**Publisher, unchanged:** `SEALS=… bash publish.sh tvol1..5` publishes 5 lines and refuses a re-filed tvol3 (code 31, the archive shrank). The audit is clean, LAST PUB 141934838. The log is `seals/TORUS_L8_N300.log`.
+
+**Roster on the torus: 6 of 8.** Still to move: the conductor and the challenger.

@@ -1,0 +1,125 @@
+// TORUS ARCHIVIST v0 (2026-12-01): hand-written I-13. The archivist, moved onto the torus.
+// Same rules and the same 16-slot ledger as archivist_v0p1.i13, so the publisher reads it unchanged:
+//   [entries, accepted, rejected, duplicates, best_energy, best_entry, chain, last_sig, sig x 8]
+//   1. Nothing is filed on anyone's word: every fold is re-refereed here on the L-torus.
+//   2. Duplicates are judged by contact map. A torus fold shifted round any circle, turned or mirrored has the same map,
+//      so every symmetry of the torus counts as one fold. Summarised mod 2^31-1, so two maps could collide (AMBER).
+//   3. Every outcome is folded into CHAIN, and handed ledgers are digested in (as v0+1).
+//   4. New: an empty ledger is seeded with the chain's IDENTITY (L, N and its H/P letters), so a torus ledger
+//      can't be mistaken for another chain's or the open box's, and every seal after it carries the identity.
+// The data block before this file defines L, N, H (1/0 per bead). Entries go at the bottom, as the runner writes them:
+//   LEDGER <- file(LEDGER, <claimed energy>, [<N packed cells, p = x*L*L + y*L + z>])
+// A logic benchmark on the HP lattice model, not a physical protein model.
+
+I PRIME <- 2147483647
+I MIX <- 1000003
+I SLOTS <- 8
+
+def seal(I c, I v) {
+    -> (c * MIX + v) % PRIME
+}
+def digest(I G, I k, I d) {
+    if k >= 16 { -> d }
+    -> digest(G, k + 1, seal(d, G[k] + 1000000))
+}
+def letters(I i, I d) {
+    if i >= N { -> d }
+    -> letters(i + 1, seal(d, H[i] + 2))
+}
+I IDENTITY <- letters(0, seal(seal(7, L), N))
+
+def ax(I p, I w) {
+    I z <- p % L
+    I q <- (p - z) / L
+    I y <- q % L
+    if w == 2 { -> z }
+    if w == 1 { -> y }
+    -> (q - y) / L
+}
+def short(I a, I b) {
+    I d <- a - b
+    if d < 0 { d <- 0 - d }
+    if L - d < d { -> L - d }
+    -> d
+}
+def gap(I p, I q) {
+    -> short(ax(p, 0), ax(q, 0)) + short(ax(p, 1), ax(q, 1)) + short(ax(p, 2), ax(q, 2))
+}
+def cells_ok(I P, I i) {
+    if i >= N { -> 1 }
+    if P[i] < 0 { -> 0 }
+    if P[i] >= L * L * L { -> 0 }
+    if P[i] % 1 != 0 { -> 0 }
+    -> cells_ok(P, i + 1)
+}
+def bonds_ok(I P, I i) {
+    if i >= N - 1 { -> 1 }
+    if gap(P[i], P[i + 1]) != 1 { -> 0 }
+    -> bonds_ok(P, i + 1)
+}
+// one bead against every later bead: A = [contacts, signature, clash]
+def against(I P, I i, I j, I A) {
+    if j >= N { -> A }
+    if P[i] == P[j] {
+        A[2] <- 1
+        -> A
+    }
+    if j > i + 1 {
+        if H[i] * H[j] == 1 {
+            if gap(P[i], P[j]) == 1 {
+                A[0] <- A[0] + 1
+                A[1] <- (A[1] + (i + 1) * (((j + 1) * (j + 1)) % PRIME)) % PRIME
+            }
+        }
+    }
+    -> against(P, i, j + 1, A)
+}
+def judge(I P, I i, I A) {
+    if i >= N { -> A }
+    I B <- against(P, i, i + 1, A)
+    if B[2] == 1 { -> B }
+    -> judge(P, i + 1, B)
+}
+def seen(I G, I s, I k, I n) {
+    if k >= n { -> 0 }
+    if G[8 + k] == s { -> 1 }
+    -> seen(G, s, k + 1, n)
+}
+
+def file(I G, I claim, I P) {
+    if G[0] == 0 { G[6] <- IDENTITY }
+    I handed <- digest(G, 0, 0)
+    G[0] <- G[0] + 1
+    I valid <- cells_ok(P, 0)
+    if valid == 1 { valid <- bonds_ok(P, 0) }
+    I A <- [0, 0, 0]
+    if valid == 1 { A <- judge(P, 0, A) }
+    if A[2] == 1 { valid <- 0 }
+    I energy <- 0 - A[0]
+    I sig <- A[1]
+    I outcome <- 0
+    if valid == 1 {
+        if energy == claim { outcome <- 1 }
+    }
+    if outcome == 1 {
+        if seen(G, sig, 0, G[1]) == 1 { outcome <- 2 }
+        if outcome == 1 { if G[1] >= SLOTS { outcome <- 3 } }
+    }
+    // outcome: 0 rejected, 1 accepted, 2 duplicate, 3 archive full
+    if outcome == 0 { G[2] <- G[2] + 1 }
+    if outcome == 2 { G[3] <- G[3] + 1 }
+    if outcome == 1 {
+        G[8 + G[1]] <- sig
+        G[1] <- G[1] + 1
+        if energy < G[4] {
+            G[4] <- energy
+            G[5] <- G[0]
+        }
+    }
+    G[6] <- seal(seal(seal(G[6], handed), (energy + 1000) * 4 + outcome), sig % MIX)
+    G[7] <- sig
+    -> G
+}
+
+I LEDGER <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+// ---- ENTRIES: append below this line
