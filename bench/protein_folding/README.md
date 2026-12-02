@@ -882,3 +882,12 @@ Every weight did worse than none. See `graveyard_tidy_penalty.md`.
 - Fold: `archive/torus/best_243.json`.
 - **Gap 60 → 58.**
 - **Skin audit:** unfloored 128 → 124; **empty 61 → 44, crowded 67 → 80**. The better fold is more compact, with plain beads filling the holes. That is the opposite of what the empty-face penalty pushed for early.
+
+## v0+31 (2026-12-02): more patience (−245)
+Four legs of 125 s each (twice v0+30's), seeds 51–54, continuing from `best_243.json`: **−243, −245, −243, −243**. One of four improved again; the doubled time did not raise that rate on this sample of four.
+- **Archivist v0+1** filed −245 as RUN2 entry 3, header taken from sealed line 2: ACCEPTED 3, BEST_ENTRY 3, CHAIN 2104751763 (4,866,153 steps).
+- **Publisher:** line 3, PUB 1302664967; the audit of all 3 lines comes back clean.
+- **Patricia** 245, VERDICT 1. The **second referee** gives 245, AGREE. The **Python mirror** says legal, 245. Known-bad: Patricia handed a claim of −246 for the same fold refuses it, VERDICT 0 (LIT).
+- **Skin audit** (−243 → −245): HP 156 → 156, loose P 80 → 77, empty 44 → 43, unfloored 124 → 120. Identity OK. The gain came from tightening the unfloored skin, as on −241 → −243.
+- **Gap:** ceiling 301 (parity), found 245, **gap 56** (was 58).
+Files: `archive/torus/best_245.json`, `archive/torus/run2_vol3.i13`, `archive/torus/legs_125s.txt`; `seals/TORUS_L8_N300_RUN2.log` line 3.
