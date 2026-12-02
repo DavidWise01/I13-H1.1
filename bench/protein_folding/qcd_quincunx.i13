@@ -1,0 +1,74 @@
+// QCD QUINCUNX v0 (2026-12-02): hand-written I-13. Each worker becomes 2x2 + 1: four cells around a centre.
+//   top left  COLOUR      the worker's colour charge                 top right  ANTICOLOUR  every attack aimed at it
+//   centre    GRAY        a MESON: colour + its anticolour bound = the attacks the worker caught (or proved harmless)
+//   bottom left  WHITE    a BARYON: the worker with two partners of the other two colours, red + green + blue
+//   bottom right BLACK    the VACUUM: nothing there, so the one place trouble can hide = what nobody has attacked yet
+// Physics at 0: on the T3/T8 weight plane white, gray and black all sit at the origin (0, 0); they are the three routes to
+// colourless. "White" is QCD's own informal word for colour-neutral; gray and black are this build's names.
+// A worker is NEUTRAL IN ALL FIVE when gray binds every attack, its white triple closes to (0, 0), and its black cell is empty.
+
+I W3 <- [1, 0 - 1, 0]
+I W8 <- [1, 1, 0 - 2]
+I N_WORKERS <- 8
+//               runner referee second bounder archivist challenger conductor publisher
+I COLOUR     <- [0,     1,      2,     0,      1,        2,         0,        1]
+I TRIED      <- [1,     5,      6,     4,      11,       6,         6,        24]
+I CAUGHT     <- [1,     5,      6,     4,      11,       5,         6,        24]
+I HARMLESS   <- [0,     0,      0,     0,      0,        1,         0,        0]
+// the baryon each worker belongs to, by job: (propose, judge, judge), (bound, file, attack), (direct, publish)
+I TRIPLE     <- [0,     0,      0,     1,      1,        1,         2,        2]
+// black: open items nobody has attacked yet (each one is listed in README v0+22)
+//   referee: still N1-only (no per-chain or torus port of her generator)
+//   archivist: the contact-map signature can collide; no second, independent signature exists
+//   publisher: the seal logs have no copy outside the repo, and only an outside copy catches drop-and-reseal
+I BLACK      <- [0,     1,      0,     0,      1,        0,         0,        1]
+
+def gray_ok(I k) {
+    if TRIED[k] - CAUGHT[k] - HARMLESS[k] == 0 { -> 1 }
+    -> 0
+}
+// a baryon closes when it has three members and their colour weights sum to (0, 0)
+def tri_sum(I t, I k, I w, I s) {
+    if k >= N_WORKERS { -> s }
+    if TRIPLE[k] == t {
+        if w == 3 { -> tri_sum(t, k + 1, w, s + W3[COLOUR[k]]) }
+        if w == 8 { -> tri_sum(t, k + 1, w, s + W8[COLOUR[k]]) }
+        -> tri_sum(t, k + 1, w, s + 1)
+    }
+    -> tri_sum(t, k + 1, w, s)
+}
+def white_ok(I k) {
+    I t <- TRIPLE[k]
+    if tri_sum(t, 0, 0, 0) != 3 { -> 0 }
+    if tri_sum(t, 0, 3, 0) != 0 { -> 0 }
+    if tri_sum(t, 0, 8, 0) != 0 { -> 0 }
+    -> 1
+}
+def black_ok(I k) {
+    if BLACK[k] == 0 { -> 1 }
+    -> 0
+}
+def five(I k) {
+    -> gray_ok(k) * white_ok(k) * black_ok(k)
+}
+def count(I k, I which, I n) {
+    if k >= N_WORKERS { -> n }
+    I v <- five(k)
+    if which == 1 { v <- gray_ok(k) }
+    if which == 2 { v <- white_ok(k) }
+    if which == 3 { v <- black_ok(k) }
+    -> count(k + 1, which, n + v)
+}
+I GRAY_BOUND <- count(0, 1, 0)
+I WHITE_CLOSED <- count(0, 2, 0)
+I BLACK_EMPTY <- count(0, 3, 0)
+I NEUTRAL_IN_ALL_FIVE <- count(0, 0, 0)
+I OPEN_TRIPLE_T3 <- tri_sum(2, 0, 3, 0)
+I OPEN_TRIPLE_T8 <- tri_sum(2, 0, 8, 0)
+I OPEN_TRIPLE_SIZE <- tri_sum(2, 0, 0, 0)
+
+// ---- v0+1 (2026-12-02): the publisher's black cell, emptied. Both seal logs now have outside copies (posted to the record
+// site, even-odd-partners/seals/), and the home logs' last PUBs match them. The drop-and-reseal attack now has an anchor.
+BLACK[7] <- 0
+I BLACK_EMPTY_V1 <- count(0, 3, 0)
+I NEUTRAL_IN_ALL_FIVE_V1 <- count(0, 0, 0)

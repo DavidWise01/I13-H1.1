@@ -653,3 +653,33 @@ The request was "chrome/antichrome pair for QCD". The accepted terms are **colou
   - The other sabotage results are unchanged, and the slid fold's control is accepted.
   - **The negative check is now proven needed (AMBER → LIT).** That supersedes the AMBER in `graveyard_torus_challenger_v0_blunt.md`.
 - **v0+1:** 8 of 8 pairs are singlets, the **firm's net colour is (0, 0), and CONFINED is 1.**
+
+## v0+22 (2026-12-02): each worker 2×2 + 1, with white, black and gray added
+
+`qcd_quincunx.i13` is hand-written I-13. Each worker gets four cells around a centre:
+
+| cell | what it holds |
+|---|---|
+| **colour** (top left) | the worker's colour charge |
+| **anticolour** (top right) | every attack aimed at it |
+| **gray** (centre) | a **meson**: colour bound to its anticolour, the attacks caught or proven harmless |
+| **white** (bottom left) | a **baryon**: the worker plus two partners of the other two colours, red + green + blue |
+| **black** (bottom right) | the **vacuum**: nothing there, so the open items nobody has attacked yet |
+
+**Physics at 0, LIT:** white, gray and black all sit at the origin (0, 0) of the weight plane: the three routes to colourless. "White" is QCD's own informal word for colour-neutral. Gray and black are this build's names.
+
+**Results** (I-13 = Python mirror):
+
+| cell | count | note |
+|---|---|---|
+| gray bound | **8/8** | |
+| white closed | **6/8** | the third team (Conductor red, Publisher green) has only two members and sums to (0, 2), anti-blue showing |
+| black empty | **5/8 → 6/8** | see below |
+| **neutral in all five** | **4/8** | runner, second referee, bounder, challenger |
+
+- **Known-bad:** two greens in the first team gives white 3/8 and all-five 2/8.
+- **White can't fully close with eight members.** Round-robin colouring gives 3 red, 3 green and only **2 blue**, and three baryons need three of each. **Recommended, not built:** a ninth member, blue. That is the firm's call.
+- **Black, the three open items:**
+  1. **Patricia (the referee):** N1-only; her generator has no per-chain or torus port.
+  2. **Archivist:** contact-map signatures can collide; there is no second, independent signature.
+  3. **Publisher: closed this turn.** Both seal logs were posted outside the repo (`even-odd-partners/seals/` on the record site), and the home logs' last PUBs match the outside copies (MATCH ×2). The drop-and-reseal attack now has its anchor.
