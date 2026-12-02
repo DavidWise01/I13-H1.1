@@ -775,3 +775,36 @@ Known-bad: with a doctored outside copy, the Witness answered code 52 at line 2,
 - **Witness:** checked it as it was posted.
 
 **Gap: 70 → 60. AMBER.** That is 1.59 contacts per H bead found against 1.98 allowed. On small exactly-solved torus chains the ceiling ran about twice the true best (for example exact 4 against ceiling 7), and the long legs here plateaued. That points at a **loose ceiling** more than a short search, but nothing here proves it.
+
+## v0+27 (2026-12-02): measuring the torus ceiling's looseness
+
+`ceiling_gauge.py`: Python finds the exact best by trying every fold (data side; I-13 can't fit a full 10-bead torus search under its 8M-step ceiling). Every ceiling comes from the I-13 torus bounder.
+
+**Which ceiling binds at 300 beads:** parity (checkerboard) **301**; faces 305; pairs 5702 (useless at this size).
+
+**Exactly solved, LIT** (sound on every chain, ceiling ≥ exact):
+
+| L | n | chains | ceiling/exact | exact per H | parity per H | tight |
+|---|---|---|---|---|---|---|
+| 4 | 10 | 12 | 1.45 | 0.45 | 1.41 | 7/12 |
+| 6 | 10 | 12 | 1.39 | 0.51 | 1.55 | 8/12 |
+| 4 | 8 | 8 | 1.44 | 0.41 | 1.46 | |
+| 4 | 10 | 8 | 1.50 | 0.62 | 1.71 | |
+| 4 | 12 | 8 | 1.48 | 0.61 | 1.68 | |
+
+At these sizes the **pairs** ceiling binds, and parity sits about 2.7× above the truth. The true best per H is still climbing with n.
+
+**RETHINK of v0+26.** I said the 300-bead gap was "mostly a loose ceiling" because small chains ran about 2× under the ceiling. That was the wrong evidence: at small n a different ceiling binds, and the truth per H is still rising. **That evidence is withdrawn.**
+
+**Middle of the curve, AMBER.** Runner, 3 seeds × 6 s; the best found is a floor under the truth, so ceiling/found is an upper limit on the looseness:
+
+| n | L | best found | per H | ceiling | per H | ceiling/found |
+|---|---|---|---|---|---|---|
+| 30 | 4 | 14 | 1.00 | 16 | 1.14 | 1.14 |
+| 60 | 6 | 45 | 1.32 | 60 | 1.76 | 1.33 |
+| 120 | 6 | 78 | 1.53 | 100 | 1.96 | 1.28 |
+| 300 | 8 | 224 | 1.52 | 293 | 1.99 | 1.31 |
+
+**Saturation test at n = 60:** 4 new seeds × 30 s (5× the time) give 44, 45, 44, 45. Nothing beats 45, so the search looks saturated, and n = 60's 1.33 ratio is most likely the ceiling's own looseness.
+
+**Revised read, AMBER and on better evidence:** in the size range where the checkerboard ceiling binds, it runs about a third above what folds achieve. The 300-bead chain's −241 against 301 (1.25) fits that, so most of its gap of 60 is likely the ceiling. A tighter ceiling needs shape: counting faces and colours has gone as far as it can.
