@@ -1109,3 +1109,17 @@ Files: runner v0+6, `legs_v0p4.sh`, `confluence_v0p4.sh`, `archive/torus/climb/`
 - Plain f64 gets X⁸'s last four digits wrong: I-13 gives …4512 and Python's float gives …0544, against the exact …0625. Exact limbs are required past 2⁵³.
 
 From here each line's fix slots in the reply's ASCII take the quincunx shape: one explicit move at the centre, four implicit around it.
+
+## v0+42 (2026-12-02): −5 and +5 are ten things, plus one: eleven
+**Correction of v0+41.** v0+41 said the −+ "cannot matter". That is true of the *value*, since (−X)² = (+X)². It is false of the *count*: −5 and +5 are two sets of five, 10 things, and with the centre 11. Squaring is a two-to-one map that merges each ± pair. Both facts stand.
+
+**Flag:** the 11-dimensional theory is **M-theory**; superstring theories are 10-dimensional. Its 11 is split 10 space + 1 time (or 4 large + 7 compact), not 5 + 5 + 1. The count matches. A mechanism linking ±5 + 1 to it is **not shown [AMBER]**.
+
+**`elevenfold.i13` (hand-written) [LIT, numpy agrees]:** five axes, each with a + tip and a − tip, around one centre: the 5-D plus sign (cross-polytope).
+- **11 things.** The ten tips sum to 0. Opposite tips are −1 (i²) apart: 0 faults.
+- **The 45 pairs:** 40 neighbours at distance² 2 and 5 opposites at distance² 4; nothing else.
+- **Quadratic form** M = Σ v vᵀ = **2·I₅** (0 cells off). Trace 10, det 32. In Jacobi space all five axes weigh 2 (the planar stencil of v0+35 weighed 12 / 6 / 0).
+- **What squaring sees:** the ten tips give **5** distinct squares (each ± pair merges), so 5 + centre = **6** things survive the square. The 11 are there before squaring, and the form sees 6.
+- **The firm's cube holds 3 of the 5 axes:** i gives ±1, ±i; J and K add up–down. That is 6 tips in the cube, and **2 axes lie beyond it**.
+
+**Known-bads:** an eleventh + tip with no − partner leaves the sum at 1. A tip skewed onto two axes breaks 9 of the 45 pair distances. (A first draft of the lone-tip test added 1 by hand and could not fail; it was replaced before commit with a real eleventh tip.)

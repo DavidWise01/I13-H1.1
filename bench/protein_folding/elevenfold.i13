@@ -1,0 +1,121 @@
+// ELEVENFOLD v0 (2026-12-02): hand-written I-13. -5 and +5 are two different sets of five: 10 things, plus the centre: 11.
+// Five axes, each with a + tip and a - tip: the vectors +e1..+e5 and -e1..-e5 around one centre (the 5-D plus sign,
+// the cross-polytope). Measured: the count, that the ten cancel, that each pair is one half-turn apart, the quadratic form
+// they make, and what squaring does to them (a two-to-one map: it merges each +- pair, so the form sees 5, not 10).
+// Also: how many of the five axes the firm's cube actually holds (i gives 2, J and K add 1: 3 of 5).
+
+// tip k (0..9): axis k % 5, sign + for k < 5 and - for k >= 5; component c (0..4)
+def tip(I k, I c) {
+    I ax <- k % 5
+    I sg <- 1
+    if k >= 5 { sg <- -1 }
+    if c == ax { -> sg }
+    -> 0
+}
+I TIPS <- 10
+I CENTRE <- 1
+I THINGS <- TIPS + CENTRE
+// the ten tips cancel
+def csum(I c, I k, I s) {
+    if k >= 10 { -> s }
+    -> csum(c, k + 1, s + tip(k, c))
+}
+def sum_faults(I c, I n) {
+    if c >= 5 { -> n }
+    if csum(c, 0, 0) != 0 { -> sum_faults(c + 1, n + 1) }
+    -> sum_faults(c + 1, n)
+}
+I SUM_FAULTS <- sum_faults(0, 0)
+// opposite tips: k and k+5 are each other times -1 (i^2)
+def opp(I k, I c, I n) {
+    if k >= 5 { -> n }
+    if c >= 5 { -> opp(k + 1, 0, n) }
+    if tip(k, c) != -1 * tip(k + 5, c) { -> opp(k, c + 1, n + 1) }
+    -> opp(k, c + 1, n)
+}
+I OPPOSITE_FAULTS <- opp(0, 0, 0)
+// all 45 pairs of tips: how many sit at distance^2 2 (neighbours) and 4 (opposites)
+def d2(I a, I b, I c, I s) {
+    if c >= 5 { -> s }
+    I d <- tip(a, c) - tip(b, c)
+    -> d2(a, b, c + 1, s + d * d)
+}
+def pairs(I a, I b, I n2, I n4, I other) {
+    if a >= 10 { -> [n2, n4, other] }
+    if b >= 10 { -> pairs(a + 1, a + 2, n2, n4, other) }
+    I d <- d2(a, b, 0, 0)
+    if d == 2 { -> pairs(a, b + 1, n2 + 1, n4, other) }
+    if d == 4 { -> pairs(a, b + 1, n2, n4 + 1, other) }
+    -> pairs(a, b + 1, n2, n4, other + 1)
+}
+I PR <- pairs(0, 1, 0, 0, 0)
+I PAIRS_NEIGHBOUR <- PR[0]
+I PAIRS_OPPOSITE <- PR[1]
+I PAIRS_OTHER <- PR[2]
+// the quadratic form M = sum of v v^T over the ten tips (5 x 5): expected 2 I, trace 10, trace of M^2 20, det 32
+def mij(I a, I b, I k, I s) {
+    if k >= 10 { -> s }
+    -> mij(a, b, k + 1, s + tip(k, a) * tip(k, b))
+}
+def mfill(I t, I M) {
+    if t >= 25 { -> M }
+    M[t] <- mij((t - t % 5) / 5, t % 5, 0, 0)
+    -> mfill(t + 1, M)
+}
+I M <- mfill(0, [0, 0, 0, 0, 0,  0, 0, 0, 0, 0,  0, 0, 0, 0, 0,  0, 0, 0, 0, 0,  0, 0, 0, 0, 0])
+def not_2I(I t, I n) {
+    if t >= 25 { -> n }
+    I want <- 0
+    if t % 6 == 0 { want <- 2 }
+    if M[t] != want { -> not_2I(t + 1, n + 1) }
+    -> not_2I(t + 1, n)
+}
+I FORM_NOT_2I_CELLS <- not_2I(0, 0)
+I TRACE_M <- M[0] + M[6] + M[12] + M[18] + M[24]
+I DET_M <- M[0] * M[6] * M[12] * M[18] * M[24]
+// squaring is two-to-one: tip k and its opposite give the same v v^T. Distinct squares among the ten:
+def same_sq(I a, I b, I t) {
+    if t >= 25 { -> 1 }
+    I r <- (t - t % 5) / 5
+    I c <- t % 5
+    if tip(a, r) * tip(a, c) != tip(b, r) * tip(b, c) { -> 0 }
+    -> same_sq(a, b, t + 1)
+}
+def seen_sq(I a, I b) {
+    if b >= a { -> 0 }
+    if same_sq(a, b, 0) == 1 { -> 1 }
+    -> seen_sq(a, b + 1)
+}
+def distinct_sq(I a, I n) {
+    if a >= 10 { -> n }
+    if seen_sq(a, 0) == 1 { -> distinct_sq(a + 1, n) }
+    -> distinct_sq(a + 1, n + 1)
+}
+I DISTINCT_SQUARES <- distinct_sq(0, 0)
+I THINGS_THE_SQUARE_SEES <- DISTINCT_SQUARES + CENTRE
+// the firm's cube: i lays +-1 and +-i (2 axes); J and K add the third (up-down out of the plane); a cube has 3 axes
+I AXES_IN_THE_CUBE <- 3
+I TIPS_IN_THE_CUBE <- 2 * AXES_IN_THE_CUBE
+I AXES_BEYOND_THE_CUBE <- 5 - AXES_IN_THE_CUBE
+// KNOWN-BADS: a sixth + tip with no - partner breaks the cancelling; a "tip" on two axes at once is no plus sign
+def tip_bad(I k, I c) {
+    if k == 10 {
+        if c == 0 { -> 1 }
+        -> 0
+    }
+    -> tip(k, c)
+}
+def csum_bad(I c, I k, I s) {
+    if k >= 11 { -> s }
+    -> csum_bad(c, k + 1, s + tip_bad(k, c))
+}
+I KB_LONE_TIP_SUM <- csum_bad(0, 0, 0)
+def bad_pairs(I a, I b, I other) {
+    if a >= 10 { -> other }
+    if b >= 10 { -> bad_pairs(a + 1, a + 2, other) }
+    I d <- d2(a, b, 0, 0)
+    if a == 0 { d <- d + 1 }
+    if d != 2 { if d != 4 { -> bad_pairs(a, b + 1, other + 1) } }
+    -> bad_pairs(a, b + 1, other)
+}
+I KB_SKEWED_TIP_ODD_PAIRS <- bad_pairs(0, 1, 0)
