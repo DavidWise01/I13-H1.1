@@ -952,3 +952,22 @@ The running-energy recount holds.
 
 The other seven books are tables only [AMBER]: their meanings are assigned, not wired into the workers.
 Files: `codons.i13`, runner v0+4, `archive/torus/codons/` (per-letter tallies of the four legs).
+
+## v0+34 (2026-12-02): quadratic books, 3 × 2 × 1 × 3, and −252
+**Reading of the brief.**
+- *Quadratic* (strictly: degree two) is read two ways. (a) Every book has two letters that carry meaning, so 4² = 16 meanings, plus one wobble letter. (b) The firm, with each worker at the centre of the other eight, is a *quadratic form*: a symmetric 8 × 8 matrix Q, read in Jacobi space.
+- *3 × 2 × 1 × 3* = the 3! orderings of the jobs (what, where, wobble) over a codon's three letters, times the 3 *reading frames*.
+
+**`codons_v0p1.i13` (hand-written, appended; v0 frozen) [LIT, numpy agrees on every number]:**
+- The 18 readings give **6 distinct books**. For a single codon, a frame shift is a rotation of its letters, which is already one of the orderings.
+- All eight books are quadratic: 16 meanings each, 192 harmless slips each, all on the wobble letter.
+- Orderings: runner 0, Patricia 1, second referee 2, challenger 3, archivist = publisher 4, bounder = conductor 5. Eight workers over six orderings, so two pairs share.
+- **Q[i][j] = codon pairs both books call harmless.** It is symmetric (0 asymmetric cells), entries 0 or 96. Power sums 768 / 221184 / 70778880 give **eigenvalues 384, 192, 192, 0 ×5**. In Jacobi space the eight workers collapse onto three axes, one per wobble position: {archivist, publisher, bounder, conductor}, {runner, Patricia}, {second referee, challenger}.
+- **The two judges share 0 harmless slips:** independent, as N-version judging wants. Known-bad: give the second referee Patricia's ordering, and they share 96 (loud).
+
+**Runner v0+5 `--quad`:** the quadratic runner book. The second letter is *where* for a pull (which quarter of the chain) and *how much* for a regrow (2/3/4/6). A regrow that would put every bead back where it was is now refused and counted.
+- **Counted [LIT]:** about 40% of regrow tries are no-change moves. Under v0+4 they made up about 70% of accepted regrows. That confirms v0+33's suspicion.
+- **Plateau test:** the same seeds 91–94, 115 s from −247. Earlier results there: pulls alone −247 ×8 legs; codons v0 −247 ×4. Quad: **−247, −252, −247, −247**.
+
+−252 was filed by `legs_v0p1.sh` (v0 + `EXTRA` runner options and `LEGS_DIR` to file legs already run). Checks: Patricia and the second referee both −252, verdict 1; Python −252; the known-bad claim −253 is refused. RUN2 sealed line 6, PUB 332422989, audit of 6 lines clean. Skin: loose P 65, empty 41, unfloored 106.
+- **Gap 301 − 252 = 49.** It is **one hit in four [AMBER]**. It is the first leg off the plateau in 16 tried there, but one seed does not yet prove the quadratic book is why.

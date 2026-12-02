@@ -18,6 +18,8 @@ static TORUS: OnceLock<i32> = OnceLock::new();
 /// v0+3: --tidy w, a fading penalty on sticky faces that look at empty space (0 = off, the default)
 static TIDY: OnceLock<f64> = OnceLock::new();
 static CODONS: OnceLock<bool> = OnceLock::new();
+/// v0+5 (2026-12-02): --quad = the quadratic runner book (16 meanings: what x where, wobble on letter 3; codons.v0p1 ordering 0)
+static QUAD: OnceLock<bool> = OnceLock::new();
 #[inline]
 fn tl() -> i32 { *TORUS.get().unwrap() }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
@@ -320,7 +322,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let (mut tries, mut acc) = (0u64, 0u64);
     let mut temp = t_hi;
     let codons = CODONS.get().copied().unwrap_or(false);
-    let mut stat = [[0u64; 3]; 4]; // per first letter: tries, accepted, accepted-and-better
+    let mut stat = [[0u64; 4]; 4]; // per first letter: tries, accepted, accepted-and-better, no-change re-threads
+    let quad = QUAD.get().copied().unwrap_or(false);
     loop {
         tries += 1;
         if tries & 4095 == 0 {
@@ -331,13 +334,17 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         }
         let codon = if codons { rng.below(64) } else { 0 };
         let what = codon / 16;
+        let wh = (codon / 4) % 4; // v0+5: the second letter is WHERE for a pull (which quarter of the chain), HOW MUCH for a regrow
         stat[what][0] += 1;
+        let quarter = |rng: &mut Rng| -> usize { let n = nn(); wh * n / 4 + rng.below(((wh + 1) * n / 4 - wh * n / 4).max(1)) };
         let proposed = match what {
-            0 => pull(&ch, &mut rng, &mut mv, None),
-            1 => { let mut h = rng.below(nn()); let mut t = 0; while !ch.h[h] && t < 64 { h = rng.below(nn()); t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
-            2 => regrow(&ch, &mut rng, &mut mv, LOOP[(codon / 4) % 4], false),
-            _ => regrow(&ch, &mut rng, &mut mv, LOOP[(codon / 4) % 4], true),
+            0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
+            1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
+            2 => regrow(&ch, &mut rng, &mut mv, LOOP[wh], false),
+            _ => regrow(&ch, &mut rng, &mut mv, LOOP[wh], true),
         };
+        // v0+5: a re-thread that puts every bead back where it was is refused and counted, not paid for
+        if proposed && what >= 2 && mv.iter().all(|&(i, q)| ch.p[i] == q) { stat[what][3] += 1; if quad { continue; } }
         if !proposed { continue; }
         moved.clear();
         for &(i, _) in &mv { moved.push(i); ch.mark[i] = true; }
@@ -369,8 +376,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
     if codons {
         let nm = ["U pull", "C pull@H", "A regrow", "G regrow@H"];
-        let parts: Vec<String> = (0..4).map(|w| format!("{} {}/{}/{}", nm[w], stat[w][0], stat[w][1], stat[w][2])).collect();
-        eprintln!("codons (tries/accepted/better): {}", parts.join(" | "));
+        let parts: Vec<String> = (0..4).map(|w| format!("{} {}/{}/{}/{}", nm[w], stat[w][0], stat[w][1], stat[w][2], stat[w][3])).collect();
+        eprintln!("codons (tries/accepted/better/no-change): {}", parts.join(" | "));
     }
     (best, bestp, tries, acc, e0)
 }
@@ -383,7 +390,9 @@ fn main() {
     let t: i32 = a.iter().position(|s| s == "--torus").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0);
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
-    CODONS.set(a.iter().any(|s| s == "--codons")).unwrap();
+    let q = a.iter().any(|s| s == "--quad");
+    QUAD.set(q).unwrap();
+    CODONS.set(q || a.iter().any(|s| s == "--codons")).unwrap();
     TIDY.set(a.iter().position(|s| s == "--tidy").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
     let name = match &custom {

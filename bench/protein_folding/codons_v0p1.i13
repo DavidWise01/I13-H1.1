@@ -1,0 +1,134 @@
+// CODON BOOKS v0+1 (2026-12-02): hand-written I-13. Appended beside codons.i13 (v0, frozen).
+// Every book is QUADRATIC: two letters carry the meaning (4 x 4 = 16 meanings), one letter wobbles.
+// 3 x 2 x 1 x 3: the 3! = 6 ways to hand the jobs (what, where, wobble) to a codon's three letters, times 3 reading frames.
+// Each worker sits in the centre with 8 around it; how two workers relate is the 8 x 8 symmetric matrix Q (a quadratic form):
+//   Q[i][j] = codon pairs that BOTH books call synonymous (a slip harmless to both).
+// Its spectrum is checked by power sums (trace of Q, Q^2, Q^3), so the house language needs no rotation to read Jacobi space.
+
+def letter(I c, I w) { -> ((c - c % w) / w) % 4 }
+// the six orderings, as letter weights [what, where, wobble]; letter 1 = 16, letter 2 = 4, letter 3 = 1
+I ORD <- [16, 4, 1,  4, 16, 1,  16, 1, 4,  1, 16, 4,  4, 1, 16,  1, 4, 16]
+def qbook(I o, I c) { -> 4 * letter(c, ORD[3 * o]) + letter(c, ORD[3 * o + 1]) }
+// reading frame f: start reading f letters later, so the letters come round as (l2 l3 l1) for f = 1, (l3 l1 l2) for f = 2
+def rot(I c, I f) {
+    if f == 0 { -> c }
+    -> rot(16 * letter(c, 4) + 4 * letter(c, 1) + letter(c, 16), f - 1)
+}
+def reading(I r, I c) { -> qbook((r - r % 3) / 3, rot(c, r % 3)) }
+def same_reading(I r, I s, I c) {
+    if c >= 64 { -> 1 }
+    if reading(r, c) != reading(s, c) { -> 0 }
+    -> same_reading(r, s, c + 1)
+}
+def seen_before(I r, I s) {
+    if s >= r { -> 0 }
+    if same_reading(r, s, 0) == 1 { -> 1 }
+    -> seen_before(r, s + 1)
+}
+def count_new(I r, I n) {
+    if r >= 18 { -> n }
+    if seen_before(r, 0) == 1 { -> count_new(r + 1, n) }
+    -> count_new(r + 1, n + 1)
+}
+I READINGS <- 18
+I DISTINCT_READINGS <- count_new(0, 0)
+
+// THE EIGHT, each given one ordering: 0 runner, 1 bounder, 2 Patricia, 3 second referee, 4 archivist, 5 publisher,
+// 6 challenger, 7 conductor. 8 workers, 6 orderings: two pairs share (archivist = publisher, bounder = conductor).
+I W_ORD <- [0, 5, 1, 2, 4, 4, 3, 5]
+def fillq(I o, I c, I B) {
+    if c >= 64 { -> B }
+    B[c] <- qbook(o, c)
+    -> fillq(o, c + 1, B)
+}
+I Z64 <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+def wbook(I w) { -> fillq(W_ORD[w], 0, Z64) }
+// meanings and harmless slips, as in v0
+def place(I k) {
+    if k < 3 { -> 16 }
+    if k < 6 { -> 4 }
+    -> 1
+}
+def mutant(I c, I k) {
+    I w <- place(k)
+    I l <- letter(c, w)
+    -> c + ((l + k % 3 + 1) % 4 - l) * w
+}
+def keep_c(I B, I c, I k, I n) {
+    if k >= 9 { -> n }
+    if B[mutant(c, k)] == B[c] { -> keep_c(B, c, k + 1, n + 1) }
+    -> keep_c(B, c, k + 1, n)
+}
+def syn(I B, I c, I n) {
+    if c >= 64 { -> n }
+    -> syn(B, c + 1, n + keep_c(B, c, 0, 0))
+}
+def distinct(I B, I c, I M, I n) {
+    if c >= 64 { -> n }
+    if M[B[c]] == 0 {
+        M[B[c]] <- 1
+        -> distinct(B, c + 1, M, n + 1)
+    }
+    -> distinct(B, c + 1, M, n)
+}
+def all_quadratic(I w, I bad) {
+    if w >= 8 { -> bad }
+    I B <- wbook(w)
+    if distinct(B, 0, Z64, 0) != 16 { -> all_quadratic(w + 1, bad + 1) }
+    if syn(B, 0, 0) != 192 { -> all_quadratic(w + 1, bad + 1) }
+    -> all_quadratic(w + 1, bad)
+}
+I NOT_QUADRATIC <- all_quadratic(0, 0)
+
+// Q, flat 8 x 8
+def pair_b(I A, I B, I a, I b, I n) {
+    if b >= 64 { -> n }
+    if A[a] == A[b] {
+        if B[a] == B[b] { -> pair_b(A, B, a, b + 1, n + 1) }
+    }
+    -> pair_b(A, B, a, b + 1, n)
+}
+def pair_a(I A, I B, I a, I n) {
+    if a >= 64 { -> n }
+    -> pair_a(A, B, a + 1, pair_b(A, B, a, a + 1, n))
+}
+def qfill(I i, I j, I Q) {
+    if i >= 8 { -> Q }
+    if j >= 8 { -> qfill(i + 1, 0, Q) }
+    Q[8 * i + j] <- pair_a(wbook(i), wbook(j), 0, 0)
+    -> qfill(i, j + 1, Q)
+}
+I Q <- qfill(0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+def asym(I k, I n) {
+    if k >= 64 { -> n }
+    I i <- (k - k % 8) / 8
+    if Q[k] != Q[8 * (k % 8) + i] { -> asym(k + 1, n + 1) }
+    -> asym(k + 1, n)
+}
+I Q_ASYMMETRIC_CELLS <- asym(0, 0)
+def tr1(I i, I s) {
+    if i >= 8 { -> s }
+    -> tr1(i + 1, s + Q[9 * i])
+}
+def tr2(I k, I s) {
+    if k >= 64 { -> s }
+    -> tr2(k + 1, s + Q[k] * Q[k])
+}
+def tr3(I t, I s) {
+    if t >= 512 { -> s }
+    I i <- (t - t % 64) / 64
+    I j <- ((t - t % 8) / 8) % 8
+    I k <- t % 8
+    -> tr3(t + 1, s + Q[8 * i + j] * Q[8 * j + k] * Q[8 * k + i])
+}
+I POWER_SUM_1 <- tr1(0, 0)
+I POWER_SUM_2 <- tr2(0, 0)
+I POWER_SUM_3 <- tr3(0, 0)
+// the two judges: harmless slips they share (0 = independent, as N-version judging wants)
+I JUDGES_SHARED <- Q[8 * 2 + 3]
+I RUNNER_PATRICIA <- Q[2]
+I ARCHIVIST_BOUNDER <- Q[8 * 4 + 1]
+I RUNNER_SELF <- Q[0]
+// KNOWN-BAD: hand the second referee Patricia's ordering; the judges must then share every harmless slip (96, loud)
+I W_ORD_BAD <- [0, 5, 1, 1, 4, 4, 3, 5]
+I KB_SAME_JUDGES <- pair_a(fillq(W_ORD_BAD[2], 0, Z64), fillq(W_ORD_BAD[3], 0, Z64), 0, 0)
