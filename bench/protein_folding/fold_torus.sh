@@ -10,6 +10,11 @@ HA=$(echo $SEQ | sed 's/H/1, /g; s/P/0, /g; s/, $//'); PK=$(sed 's/.*\[\(.*\)\])
 J=$($B run $W/judge.i13 2>&1); jv(){ echo "$J" | grep -E "^$1 = " | awk '{print $3}'; }
 { sed '/^I N1C <-/,$d' $PF/bounder.i13; echo "I TL <- $L"; echo "I HSEQ <- [$HA]"; echo "I TN <- $n"; cat $PF/torus_bounder.i13 $PF/torus_bounder_v0p1.i13; } > $W/bound.i13
 BO=$($B run $W/bound.i13 2>&1); CE=$(echo "$BO" | grep "^TORUS_CEILING_V1 = " | awk '{print $3}'); OC=$(echo "$BO" | grep '^OPEN_CEILING = ' | awk '{print $3}')
-C2=$(jv CONTACTS); V=REFUSED; [ "$(jv VALID)" = "1" ] && [ "$((0 - C2))" = "$CLAIM" ] && V=SIGNED
+C2=$(jv CONTACTS)
+# v0+1: the second referee re-judges independently; the fold is signed only when both judges agree
+{ echo "I L <- $L"; echo "I N <- $n"; echo "I H <- [$HA]"; echo "I P <- [$PK]"; echo "I CLAIM <- $CLAIM"; echo "I REF_VALID <- $(jv VALID)"; echo "I REF_ENERGY <- $((0 - C2))"; cat $PF/torus_second_referee.i13; } > $W/judge2.i13
+J2=$($B run $W/judge2.i13 2>&1); kv(){ echo "$J2" | grep -E "^$1 = " | awk '{print $3}'; }
+V=REFUSED; [ "$(jv VALID)" = "1" ] && [ "$((0 - C2))" = "$CLAIM" ] && [ "$(kv VERDICT2)" = "1" ] && [ "$(kv AGREE)" = "1" ] && V="SIGNED x2"
+[ "$(kv AGREE)" = "1" ] || V="JUDGES DISAGREE"
 GAP=$((CE - C2)); [ $GAP -eq 0 ] && P=PROVEN-BEST || P="gap $GAP"
 echo "L=$L n=$n  runner $CLAIM  torus-referee $V ($C2, $(jv SEAM_CONTACTS) across seams)  torus ceiling -$CE (open-box ceiling -$OC)  $P"

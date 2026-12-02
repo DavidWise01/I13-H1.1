@@ -504,3 +504,29 @@ Caught by the I-13 referee, not by the mirror: my first snake generator (copied 
 - the challenger
 
 The odd-L ceiling is still loose on H-rich chains.
+
+## v0+17 (2026-12-01): the second referee moves onto the torus
+
+`torus_second_referee.i13` is hand-written I-13. The open-space `second_referee.i13` stays frozen; its merge sort, merge and binary search are copied unchanged.
+
+The torus referee and this second referee check the same things by different methods:
+
+| check | torus referee | second referee |
+|---|---|---|
+| wrapped bonds | ring arithmetic, (a − b + L) % L, folded | min(\|d\|, L − \|d\|) per axis, summed |
+| clashes | all pairs | sorted keys, neighbours in order |
+| contacts | all pairs | the 6 wrapped neighbour cells, by binary search |
+
+`fold_torus.sh` v0+1 signs a fold **only when both judges agree** and the claim matches ("SIGNED x2"); otherwise it reports "JUDGES DISAGREE".
+
+**LIT:**
+- **11 of 11 folds signed by both judges, with identical counts:** 8 exam chains, the all-H fills at L = 3 and 5, and a 300-bead fold on L = 8 (633k steps for the second judge).
+- **Forgeries on the 300-bead fold, all refused by both judges, who agree:**
+  - claim inflated by 1: VERDICT 0
+  - bead moved: VALID 0
+  - two beads on one cell: VALID 0
+  - a cell outside the box: VALID 0
+- **Planted bugs in the second referee, all caught as AGREE 0:**
+  - no short way round: legal wrapped bonds refused
+  - x − 1 neighbour not wrapped: 223 against 229, which shows that 6 contacts cross the x seam
+  - clash check removed: a shared cell passes
