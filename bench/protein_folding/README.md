@@ -427,3 +427,30 @@ AMBER: the residue atom table was typed from memory into both I-13 and the Pytho
 - The exact electron state of Trp-cage needs a **525-digit** number of amplitudes. That is **340 digits more** than the Planck cells in the observable universe. The quantum-chemistry wall is combinatorics at the atomic scale, not Planck-scale geometry.
 
 Terminology: "Planck foam" in the accepted wording is *spacetime foam* (or *quantum foam*): a proposed structure of spacetime at the Planck length. No accepted theory describes it and no measurement has resolved it. **AMBER:** a Planck "bubble" has a size that can be computed, but nothing measured exists for it.
+
+## v0+14 (2026-12-01): the spectral wheel, six axioms or {{x,y:z′}}²
+
+`spectral_wheel.i13` puts his map in code. A 360° wheel has three bands: visible 1–120, infrared 121–240, ultraviolet 241–360. His ranges share the points 120 and 240, and each boundary goes to the lower band. The six axioms:
+
+| | axiom | rule |
+|---|---|---|
+| A1 | circle | every position is an angle t from 1 to 360 |
+| A2 | bands | band = ceil(t/120) |
+| A3 | halves | the first 60° of a band is +, the last 60° is − |
+| A4 | axes | visible = x, infrared = y, ultraviolet = z′; z′ closes the seam back to visible |
+| A5 | directions | (band, half) ↔ the six lattice steps ±x ±y ±z′, one-to-one |
+| A6 | square | a squared step loses its sign: (±x)² = x². Six directions fold onto three bands, giving {{x,y:z′}}² |
+
+**LIT:** all six axioms hold for every angle 1–360. The firm's lattice has exactly these six steps, so every bond of every fold has a place on the wheel. A teleported bead shows up as a broken bond, never as a seventh direction (known-bad: 2 broken).
+
+**Results** (I-13 and Python agree):
+
+- **The firm's hues:** 1 visible (the Bounder, 77°), 5 infrared (Runner, Patricia, Archivist, Challenger, Conductor), 2 ultraviolet (Second Referee, Publisher).
+- **N1's −591 fold:** x / y / z′ bonds are 241 / 250 / 239.
+- **N1's starting snake:** 649 / 72 / 9, which is 89% visible. The search took the fold from nearly all-visible to an even three-way split. A compact fold can't favour an axis.
+- **The 4×4×4 cube:** 23 / 20 / 20.
+- **Villin as a toy:** 9 / 12 / 13.
+
+**FLAG:** the physical spectrum is a line, not a circle. In wavelength order it runs UV (10–380 nm) → visible (380–750 nm) → IR (750 nm–1 mm). His wheel keeps that cyclic order and glues IR back to UV.
+
+The bands are also nothing like equal in width. Measured in powers of ten of wavelength: visible spans 0.30, UV 1.58, IR 3.13. Giving each band 120° is a choice of the map, not a fact about light.

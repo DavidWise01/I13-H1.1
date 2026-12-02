@@ -1,0 +1,126 @@
+// SPECTRAL WHEEL v0: hand-written I-13. His map: a 360-degree wheel in three bands, read as six axioms or {{x,y:z'}}^2.
+//
+//   A1 CIRCLE      every position is an angle t in 1..360
+//   A2 BANDS       band = ceil(t / 120):  1 visible (1-120), 2 infrared (121-240), 3 ultraviolet (241-360)
+//                  (his ranges share the points 120 and 240; each boundary goes to the lower band)
+//   A3 HALVES      each band splits at its midpoint: first 60 degrees +, last 60 degrees -
+//   A4 AXES        visible = x, infrared = y, ultraviolet = z'   (z' is the axis that closes the seam back to visible)
+//   A5 DIRECTIONS  (band, half) is one of the six lattice steps +x -x +y -y +z' -z', one-to-one
+//   A6 SQUARE      squaring a step drops its sign, (+x)^2 = (-x)^2 = x^2, so six directions fold onto three bands:
+//                  {{x, y : z'}}^2
+// The lattice the firm folds on has exactly these six steps, so every bond of every fold has a place on the wheel.
+// A run is assembled as:  <fold data block>  +  this file.
+
+def band(I t) {
+    I b <- (t - (t - 1) % 120 - 1) / 120 + 1
+    -> b
+}
+def half(I t) {
+    I r <- (t - 1) % 120
+    if r < 60 { -> 1 }
+    -> -1
+}
+// direction code: 1 +x, 2 -x, 3 +y, 4 -y, 5 +z', 6 -z'
+def direction(I t) {
+    I d <- 2 * band(t) - 1
+    if half(t) < 0 { d <- d + 1 }
+    -> d
+}
+// A6: square a direction -> its band
+def square(I d) {
+    -> (d - (d - 1) % 2 + 1) / 2
+}
+// the inverse of A5: the middle angle of a direction's 60-degree sector
+def angle_of(I d) {
+    -> (d - 1) * 60 + 30
+}
+
+// ---- axiom checks: every angle lands in one band and one direction, the map is one-to-one, squaring agrees with A2
+def check(I t, I ok) {
+    if t > 360 { -> ok }
+    I d <- direction(t)
+    I good <- 1
+    if d < 1 { good <- 0 }
+    if d > 6 { good <- 0 }
+    if square(d) != band(t) { good <- 0 }
+    if direction(angle_of(d)) != d { good <- 0 }
+    -> check(t + 1, ok * good)
+}
+I AXIOMS_HOLD <- check(1, 1)
+I BAND_AT_120 <- band(120)
+I BAND_AT_121 <- band(121)
+I BAND_AT_240 <- band(240)
+I BAND_AT_360 <- band(360)
+
+// ---- the firm's chosen hues, read on the wheel (a hue of 0 would be 360)
+I RUNNER_BAND <- band(231)
+I REFEREE_BAND <- band(159)
+I ARCHIVIST_BAND <- band(238)
+I CHALLENGER_BAND <- band(230)
+I CONDUCTOR_BAND <- band(211)
+I SECOND_BAND <- band(268)
+I BOUNDER_BAND <- band(77)
+I PUBLISHER_BAND <- band(349)
+I VISIBLE_MEMBERS <- 0
+I INFRARED_MEMBERS <- 0
+I ULTRAVIOLET_MEMBERS <- 0
+def tally3(I b, I v) {
+    if b == v { -> 1 }
+    -> 0
+}
+def members(I v) {
+    -> tally3(band(231), v) + tally3(band(159), v) + tally3(band(238), v) + tally3(band(230), v) + tally3(band(211), v) + tally3(band(268), v) + tally3(band(77), v) + tally3(band(349), v)
+}
+VISIBLE_MEMBERS <- members(1)
+INFRARED_MEMBERS <- members(2)
+ULTRAVIOLET_MEMBERS <- members(3)
+
+// ---- a fold on the wheel: every bond is one of the six steps, so it has a direction and, squared, a band
+// packed cell p = x*16384 + y*128 + z;  a bond's difference is +-16384 (x), +-128 (y), +-1 (z')
+def step(I a, I b) {
+    I d <- b - a
+    if d == 16384 { -> 1 }
+    if d == -16384 { -> 2 }
+    if d == 128 { -> 3 }
+    if d == -128 { -> 4 }
+    if d == 1 { -> 5 }
+    if d == -1 { -> 6 }
+    -> 0
+}
+// C = [broken, +x, -x, +y, -y, +z', -z']
+def census(I P, I n, I i, I C) {
+    if i >= n - 1 { -> C }
+    I d <- step(P[i], P[i + 1])
+    C[d] <- C[d] + 1
+    -> census(P, n, i + 1, C)
+}
+
+I CN1 <- census(FOLD_N1, 731, 0, [0, 0, 0, 0, 0, 0, 0])
+I N1_BROKEN <- CN1[0]
+I N1_VISIBLE_X <- CN1[1] + CN1[2]
+I N1_INFRARED_Y <- CN1[3] + CN1[4]
+I N1_ULTRAVIOLET_Z <- CN1[5] + CN1[6]
+I N1_PX <- CN1[1]
+I N1_MX <- CN1[2]
+I N1_PY <- CN1[3]
+I N1_MY <- CN1[4]
+I N1_PZ <- CN1[5]
+I N1_MZ <- CN1[6]
+
+I CC <- census(FOLD_CUBE, 64, 0, [0, 0, 0, 0, 0, 0, 0])
+I CUBE_VISIBLE_X <- CC[1] + CC[2]
+I CUBE_INFRARED_Y <- CC[3] + CC[4]
+I CUBE_ULTRAVIOLET_Z <- CC[5] + CC[6]
+I CUBE_BROKEN <- CC[0]
+
+I CV <- census(FOLD_VILLIN, 35, 0, [0, 0, 0, 0, 0, 0, 0])
+I VILLIN_VISIBLE_X <- CV[1] + CV[2]
+I VILLIN_INFRARED_Y <- CV[3] + CV[4]
+I VILLIN_ULTRAVIOLET_Z <- CV[5] + CV[6]
+I VILLIN_BROKEN <- CV[0]
+
+// known-bad: a fold with one bead teleported must show a broken bond, not a seventh direction
+I BAD <- FOLD_CUBE
+BAD[10] <- BAD[10] + 2
+I CB <- census(BAD, 64, 0, [0, 0, 0, 0, 0, 0, 0])
+I KNOWN_BAD_BROKEN <- CB[0]
