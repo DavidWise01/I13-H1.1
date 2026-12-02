@@ -683,3 +683,20 @@ The request was "chrome/antichrome pair for QCD". The accepted terms are **colou
   1. **Patricia (the referee):** N1-only; her generator has no per-chain or torus port.
   2. **Archivist:** contact-map signatures can collide; there is no second, independent signature.
   3. **Publisher: closed this turn.** Both seal logs were posted outside the repo (`even-odd-partners/seals/` on the record site), and the home logs' last PUBs match the outside copies (MATCH ×2). The drop-and-reseal attack now has its anchor.
+
+## v0+23 (2026-12-02): a permutation cube for every worker, {{5×5}}^{{5}}
+
+**Terms:**
+- "Permutation cube" is not a standard term. Every reshuffle of a worker's five cells (colour, anticolour, gray, white, black) is a **5×5 permutation matrix**, and all of them together are the **symmetric group S₅**: 5! = **120** elements.
+- The literal (5×5)⁵ = 25⁵ = 9,765,625. That counts something else.
+- Stacking one matrix's powers P¹…P⁵ gives a **5×5×5 cube**, and its top layer is the identity exactly when **P⁵ = I**. That holds for **25 = 5×5** of the 120: the identity plus the 24 five-cycles.
+
+`permutation_cube.i13` is hand-written I-13. It builds all 120 from their factorial-base (Lehmer) codes. **LIT, I-13 = Python:**
+- 120 real permutations
+- 25 come home after 5 steps
+- known-bad: a non-bijective "map" ([1,1,2,3,4]) is not a permutation and never comes home
+
+**The audit:** each worker's cells read neutral (1) or charged (0).
+- Every worker has stabilizer 12, orbit 10 (= C(5, 2) = C(5, 3)), and 12 × 10 = 120. That is 0 orbit-stabilizer failures in 8.
+- **108 of 120** reshuffles change the reading, so they are caught. The other 12 swap equal cells and leave the data byte-identical: harmless, not hidden.
+- **A reshuffle can never change the number of neutral cells.** A forger can't make a worker look more colourless by shuffling its record, only move which cell is open. Position-wise reading catches every such move.

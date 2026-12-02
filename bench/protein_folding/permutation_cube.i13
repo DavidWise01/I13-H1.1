@@ -1,0 +1,116 @@
+// PERMUTATION CUBE v0 (2026-12-02): hand-written I-13. {{5x5}}^{{5}} for every worker.
+// A worker has five cells (colour, anticolour, gray, white, black). Every reshuffle of five cells is a 5x5 permutation
+// matrix; all of them together are the symmetric group S5, 5! = 120 elements. Stacking a matrix's powers P^1 .. P^5 gives a
+// 5x5x5 cube; its top layer is home again exactly when P^5 = I.
+// The audit: a worker's cells read as neutral (1) or charged (0). A forger who reshuffles the five cells is caught when the
+// reading changes. Shuffles that only swap equal readings change nothing at all: they are the worker's STABILIZER, and
+//   orbit size x stabilizer size = 120        (the orbit-stabilizer theorem)
+
+I K <- 5
+I FACT <- [1, 1, 2, 6, 24, 120]
+
+// the n-th still-unused value (0-based) among U, used values marked 1
+def nth_free(I U, I n, I v) {
+    if U[v] == 0 {
+        if n == 0 { -> v }
+        -> nth_free(U, n - 1, v + 1)
+    }
+    -> nth_free(U, n, v + 1)
+}
+// permutation number idx (0..119), by its factorial-base digits (Lehmer code)
+def build(I idx, I pos, I U, I P) {
+    if pos >= K { -> P }
+    I f <- FACT[K - 1 - pos]
+    I d <- (idx - idx % f) / f
+    I v <- nth_free(U, d, 0)
+    P[pos] <- v
+    U[v] <- 1
+    -> build(idx % f, pos + 1, U, P)
+}
+def perm(I idx) {
+    -> build(idx, 0, [0, 0, 0, 0, 0], [0, 0, 0, 0, 0])
+}
+// a real permutation hits every value once
+def is_perm(I P, I v) {
+    if v >= K { -> 1 }
+    if hits(P, v, 0, 0) != 1 { -> 0 }
+    -> is_perm(P, v + 1)
+}
+def hits(I P, I v, I i, I n) {
+    if i >= K { -> n }
+    if P[i] == v { -> hits(P, v, i + 1, n + 1) }
+    -> hits(P, v, i + 1, n)
+}
+// P applied k times to position i
+def walk(I P, I i, I k) {
+    if k == 0 { -> i }
+    -> walk(P, P[i], k - 1)
+}
+def home_after(I P, I k, I i) {
+    if i >= K { -> 1 }
+    if walk(P, i, k) != i { -> 0 }
+    -> home_after(P, k, i + 1)
+}
+// how many of the 120 are distinct real permutations, and how many satisfy P^5 = I
+def scan(I idx, I seen, I real, I fifth) {
+    if idx >= 120 { -> [real, fifth, seen] }
+    I P <- perm(idx)
+    I code <- P[0] * 625 + P[1] * 125 + P[2] * 25 + P[3] * 5 + P[4]
+    -> scan(idx + 1, seen + code % 7, real + is_perm(P, 0), fifth + home_after(P, 5, 0))
+}
+I S <- scan(0, 0, 0, 0)
+I REAL_PERMUTATIONS <- S[0]
+I HOME_AFTER_FIVE <- S[1]
+
+// known-bad: a map that sends two cells to one place is not a permutation, and never comes home
+I FAKE <- [1, 1, 2, 3, 4]
+I FAKE_IS_PERM <- is_perm(FAKE, 0)
+I FAKE_HOME_AFTER_FIVE <- home_after(FAKE, 5, 0)
+
+// ---- the audit, per worker. Readings (1 neutral / 0 charged) for colour, anticolour, gray, white, black,
+// from qcd_quincunx v0+1: colour and anticolour are charged alone; gray bound; white closed; black empty.
+//              runner     referee    second     bounder    archivist  challenger conductor  publisher
+I READ <- [0, 0, 1, 1, 1,  0, 0, 1, 1, 0,  0, 0, 1, 1, 1,  0, 0, 1, 1, 1,  0, 0, 1, 1, 0,  0, 0, 1, 1, 1,  0, 0, 1, 0, 1,  0, 0, 1, 0, 1]
+
+def same_after(I w, I P, I i) {
+    if i >= K { -> 1 }
+    if READ[w * 5 + P[i]] != READ[w * 5 + i] { -> 0 }
+    -> same_after(w, P, i + 1)
+}
+def pattern_after(I w, I P, I i, I c) {
+    if i >= K { -> c }
+    -> pattern_after(w, P, i + 1, c * 2 + READ[w * 5 + P[i]])
+}
+def stab(I w, I idx, I n) {
+    if idx >= 120 { -> n }
+    -> stab(w, idx + 1, n + same_after(w, perm(idx), 0))
+}
+// distinct readings reachable by reshuffling = the orbit, counted directly with a 32-slot mark table
+def orbit(I w, I idx, I M, I n) {
+    if idx >= 120 { -> n }
+    I c <- pattern_after(w, perm(idx), 0, 0)
+    if M[c] == 0 {
+        M[c] <- 1
+        -> orbit(w, idx + 1, M, n + 1)
+    }
+    -> orbit(w, idx + 1, M, n)
+}
+I Z32 <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+def audit(I w, I A) {
+    if w >= 8 { -> A }
+    I st <- stab(w, 0, 0)
+    I ob <- orbit(w, 0, Z32, 0)
+    A[w] <- st
+    A[8 + w] <- ob
+    if st * ob != 120 { A[16] <- A[16] + 1 }
+    -> audit(w + 1, A)
+}
+I AUD <- audit(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I ORBIT_STABILIZER_FAILURES <- AUD[16]
+I STAB_RUNNER <- AUD[0]
+I ORBIT_RUNNER <- AUD[8]
+I STAB_REFEREE <- AUD[1]
+I ORBIT_REFEREE <- AUD[9]
+// a shuffle is CAUGHT if it changes the reading; the rest change nothing (they swap equal cells): harmless, not hidden
+I CAUGHT_RUNNER <- 120 - AUD[0]
+I CAUGHT_REFEREE <- 120 - AUD[1]
