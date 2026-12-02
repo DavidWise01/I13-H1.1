@@ -808,3 +808,30 @@ At these sizes the **pairs** ceiling binds, and parity sits about 2.7× above th
 **Saturation test at n = 60:** 4 new seeds × 30 s (5× the time) give 44, 45, 44, 45. Nothing beats 45, so the search looks saturated, and n = 60's 1.33 ratio is most likely the ceiling's own looseness.
 
 **Revised read, AMBER and on better evidence:** in the size range where the checkerboard ceiling binds, it runs about a third above what folds achieve. The 300-bead chain's −241 against 301 (1.25) fits that, so most of its gap of 60 is likely the ceiling. A tighter ceiling needs shape: counting faces and colours has gone as far as it can.
+
+## v0+28 (2026-12-02): the shape ceiling, and the 5× test at 120 beads
+
+**5× test at 120 beads** (n = 120, L = 6): 4 new seeds × 30 s give 80, 79, 79, 79. The 6 s best was 78. So there was a little room (+2), unlike n = 60 (+0). Ceiling 100 ÷ 80 = **1.25**, and the read stands: mostly ceiling (AMBER).
+
+**`torus_bounder_v0p2.i13`: a shape ceiling from first principles**, hand-written I-13.
+- **Faces:** 6k = 2·(contacts + HH bonds) + surface, so contacts = (6k − surface)/2 − HH bonds, and any lower bound on the sticky core's surface is a ceiling.
+- **Bond bound (old):** every sticky–plain bond is a surface face, so surface ≥ bHP.
+- **Shape bound (new):** projection counting gives k² ≤ mx·my·mz (the lines the core meets along each axis), so mx + my + mz ≥ 3k^{2/3}. Every line the core meets but doesn't fill has at least 2 surface faces along it, and at most ⌊k/L⌋ lines per axis are full. So surface ≥ 2(mx + my + mz) − 6⌊k/L⌋.
+- **The ceiling** uses the larger of the two surface bounds.
+
+**LIT** (`shape_gauge.py`; exact answers from trying every fold, ceilings from I-13):
+- **Sound on 44 exactly solved chains.** Tight on the all-H fills (L = 3, 4, 5: 55, 129, 251).
+- **Effect by stickiness:**
+
+| chains | ceiling lowered on | points cut |
+|---|---|---|
+| half-H | 0/12 | 0 |
+| 85% H | 2/12 | 6 |
+| 90% H (L = 3, n = 10) | 12/12 | 51 |
+| 90% H (L = 4, n = 12) | 7/8 | 40 |
+
+- **Planted bug:** without the full-lines correction the fills come out 28 and 81, below the truth (55 and 129). Those are the open-box cube values, so the planted bug reverts to the open-box surface rule, already shown to fail on a torus.
+
+**The 300-bead chain:** k = 152, bHH = 73, bHP = **156**. The shape bound gives surface ≥ **58**, so the bonds dominate: no change, and the ceiling stays 301.
+
+**RETHINK: the shape ceiling helps sticky-rich chains, not half-sticky ones.** On a half-H chain the sticky–plain bonds already force more surface than the core's shape does. The 300-bead gap needs a different idea, about where the plain beads go. Every plain bead bonded to the core occupies a cell beside it, and those cells can't also hold sticky beads. **Next idea, not built:** count how many of the core's surface faces those plain beads must cover, and how many cells they need.

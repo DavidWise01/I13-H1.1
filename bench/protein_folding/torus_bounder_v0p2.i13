@@ -1,0 +1,29 @@
+// TORUS BOUNDER v0+2 (2026-12-02): hand-written I-13. A SHAPE ceiling, from first principles. v0 and v0+1 stay frozen.
+// Faces of the k sticky cells:  6k = 2 * (contacts + HH bonds) + surface,  so  contacts = (6k - surface)/2 - HH bonds.
+// Any lower bound on the sticky core's SURFACE is a ceiling. Two are known:
+//   bonds:  every sticky-plain bond is a surface face                                          surface >= bHP
+//   shape:  on the L-torus, the core's shadows on the three axis planes (lines it meets) satisfy
+//           k^2 <= mx * my * mz  (projection counting), so mx + my + mz >= 3 k^(2/3), and every line the core meets
+//           without filling it has at least 2 surface faces along it; at most floor(k/L) lines per axis are full:
+//                                                                                surface >= 2 (mx + my + mz) - 6 floor(k/L)
+// The shape bound can only help when it beats the bond bound.
+// Assembled as: bounder.i13 (functions) + TL, HSEQ, TN + torus_bounder.i13 + torus_bounder_v0p1.i13 + this file.
+
+// smallest s with s^3 >= 27 k^2, i.e. the least whole number at or above 3 k^(2/3)
+def shadow_sum(I k, I s) {
+    if s * s * s >= 27 * k * k { -> s }
+    -> shadow_sum(k, s + 1)
+}
+I TA <- counts_array([0, 0, 0, 0, 0], HSEQ, 0, TN, 0)
+I K_H <- TA[2]
+I B_HH <- TA[3]
+I B_HP <- TA[4]
+I SHADOWS <- shadow_sum(K_H, 0)
+I FULL <- (K_H - K_H % TL) / TL
+I SURFACE_SHAPE <- 2 * SHADOWS - 6 * FULL
+I SURFACE_LOW <- B_HP
+if SURFACE_SHAPE > SURFACE_LOW { SURFACE_LOW <- SURFACE_SHAPE }
+I SHAPE_CEILING <- half_floor(6 * K_H - SURFACE_LOW) - B_HH
+I TORUS_CEILING_V2 <- low(TORUS_CEILING_V1, SHAPE_CEILING)
+I SHAPE_HELPS <- 0
+if TORUS_CEILING_V2 < TORUS_CEILING_V1 { SHAPE_HELPS <- 1 }
