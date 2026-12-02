@@ -1056,3 +1056,20 @@ Checks: J⁴ and K⁴ come home; J² moves 24 cells; J and K disagree on 24 cell
 - No fresh run gets near −252; the record came from long continuation. Whether −252 is a dead end stays open [AMBER].
 
 Files: `confluence_v0p3.i13`, `confluence_v0p3.sh`, `legs_v0p3.sh`, `archive/torus/fresh/`.
+
+## v0+39 (2026-12-02): long loops · the filing check now refuses · long climbs from fresh starts
+**Runner v0+6 `--bigloops`:** regrow lengths 6/8/10/12 instead of 2/3/4/6 (the second letter still picks which). Measured on the −252 fold, 5 s: about 5% of long re-threads change nothing, against about 40% for short ones [LIT].
+
+**`legs_v0p4.sh` + `confluence_v0p4.sh`: refuse, not just shout.** The seal is written to a **staged** copy of the log, the volume and best fold go to a staging folder, and the confluence check reads the staged copy (`SEALS_LOG`). Only CONFLUENCE = 1 moves them into place; anything else prints REFUSED and exits 2. Proven in a scratch copy [LIT]:
+- An honest re-filing of line 6 → sealed.
+- A crooked publisher (shaves a point after its own audit) → **REFUSED**. The real log is byte-identical to before (5 lines, last −247), with no volume and no best file written.
+
+**Plateau with long loops:** `legs_v0p4.sh`, EXTRA "--quad --bigloops", seeds 141–144, 120 s from −252 → −252 ×4. No gain, so the live refusal path was not exercised.
+
+**Long climbs from fresh starts (quad + long loops):**
+- 140 s from the plain start, seeds 151–154: −242, −244, −245, −245 (mean 244.0, up from 241.75 at 60 s).
+- The two −245 folds continued 135 s each, two seeds each (161–164): −245 ×4.
+
+Both fresh routes stall at −245, 7 below the sealed −252. No second route past −252 was found. The −252 funnel is the deepest seen [AMBER: 4 fresh starts is a small sample]. Gap stays 49.
+
+Files: runner v0+6, `legs_v0p4.sh`, `confluence_v0p4.sh`, `archive/torus/climb/`.

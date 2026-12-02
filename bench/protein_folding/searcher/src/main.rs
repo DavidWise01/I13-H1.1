@@ -264,6 +264,9 @@ fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, force: Opti
 ///   b3 = wobble: ignored by every move (synonymous), as nature mostly ignores its third letter
 /// Must match RUNNER_BOOK in codons.i13.
 const LOOP: [usize; 4] = [2, 3, 4, 6];
+/// v0+6 (2026-12-02): --bigloops swaps the regrow lengths for 6, 8, 10, 12 (the second letter still picks which)
+const BIGLOOP: [usize; 4] = [6, 8, 10, 12];
+static BIG: OnceLock<bool> = OnceLock::new();
 fn tdist(a: [i32; 3], b: [i32; 3]) -> i32 { let d = sub(a, b); d[0].abs() + d[1].abs() + d[2].abs() }
 /// Cut beads s..s+len-1 out and re-thread them by a random self-avoiding walk that still meets its neighbours.
 /// Proposes only; Chain::apply judges collisions and bonds.
@@ -324,6 +327,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let codons = CODONS.get().copied().unwrap_or(false);
     let mut stat = [[0u64; 4]; 4]; // per first letter: tries, accepted, accepted-and-better, no-change re-threads
     let quad = QUAD.get().copied().unwrap_or(false);
+    let big = BIG.get().copied().unwrap_or(false);
     loop {
         tries += 1;
         if tries & 4095 == 0 {
@@ -340,8 +344,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let proposed = match what {
             0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
             1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
-            2 => regrow(&ch, &mut rng, &mut mv, LOOP[wh], false),
-            _ => regrow(&ch, &mut rng, &mut mv, LOOP[wh], true),
+            2 => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, false),
+            _ => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, true),
         };
         // v0+5: a re-thread that puts every bead back where it was is refused and counted, not paid for
         if proposed && what >= 2 && mv.iter().all(|&(i, q)| ch.p[i] == q) { stat[what][3] += 1; if quad { continue; } }
@@ -390,6 +394,7 @@ fn main() {
     let t: i32 = a.iter().position(|s| s == "--torus").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0);
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
+    BIG.set(a.iter().any(|s| s == "--bigloops")).unwrap();
     let q = a.iter().any(|s| s == "--quad");
     QUAD.set(q).unwrap();
     CODONS.set(q || a.iter().any(|s| s == "--codons")).unwrap();
