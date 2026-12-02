@@ -1,0 +1,2 @@
+turn 1 | FRESH leg 1 from serpentine | 1s seed 2 claims -55 | archivist: best -55, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 167540
+turn 2 | STOP (11): gap closed | spent 1/9 runner-s over 1 legs | best on file -55 | torus ceiling -55 | gap 0

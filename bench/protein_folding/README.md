@@ -563,3 +563,28 @@ v0+17 said the x − 1 sabotage "shows that 6 contacts cross the x seam". Wrong:
 **Publisher, unchanged:** `SEALS=… bash publish.sh tvol1..5` publishes 5 lines and refuses a re-filed tvol3 (code 31, the archive shrank). The audit is clean, LAST PUB 141934838. The log is `seals/TORUS_L8_N300.log`.
 
 **Roster on the torus: 6 of 8.** Still to move: the conductor and the challenger.
+
+## v0+19 (2026-12-02): the conductor on the torus
+
+`torus_conductor.sh` holds the hands; the brain is **`conductor.i13`, unchanged**. It reads only 15 numbers, so it doesn't care which world it's in.
+
+Each leg goes: runner `--torus L --seq`, then the torus archivist (re-referees and files), then the torus second referee (re-judges the same fold).
+- The ceiling is the torus bounder's, computed once in I-13 at the start.
+- When the two judges disagree, the hands report it to the brain as a failed red team: RED_VERDICT 0, stop 13, "the house's checks failed".
+- There is no torus challenger yet, so the red-team turn is set out of reach (RED_EVERY 999). **AMBER.**
+
+**Live runs, ledgers in `archive/torus/conductor_run_*.txt`. LIT, every stop fired:**
+
+| run | setup | stop |
+|---|---|---|
+| A | 300 beads, L = 8 | **10, budget**: −229 → −230, gap 71. Legs no better than the best are not filed. |
+| B | the claim on leg 2 replaced with a lie | **14, runner lying**: the archivist rejects it and judge 2 refuses it; the judges agree |
+| C | a broken second judge (−x lookup not wrapped) | **13, checks failed**: judge 2 refused a fold the archivist accepted |
+| D | all-H 27 on L = 3 | **11, gap closed**: −55 = ceiling, proven, after 1 runner-second |
+| E | 10 beads on L = 4 (exact best −4) | **12, plateau**: the first live firing of the plateau stop |
+
+Run E is the first time the plateau stop has fired outside the brain's test battery, so that stop moves from AMBER to **LIT**. The fold it stopped on is the exact best, while the ceiling still says −7. Stopping at the plateau saved 26 of 30 runner-seconds.
+
+**Roster on the torus: 7 of 8.** Still to move: the challenger.
+
+Ads (outside the repo) now take their random chains from one helper. It refuses a one-letter chain, which was the per-bead-generator bug that shipped twice.

@@ -1,0 +1,5 @@
+turn 1 | FRESH leg 1 from serpentine | 3s seed 2 claims -229 | archivist: best -229, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 5490690
+turn 2 | CONTINUE leg 2 from best.json | 3s seed 9 claims -229 | not filed: no better than -229
+turn 3 | CONTINUE leg 3 from best.json | 3s seed 16 claims -230 | archivist: best -230, acc 2 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 5492866
+turn 4 | CONTINUE leg 4 from best.json | 3s seed 23 claims -230 | not filed: no better than -230
+turn 5 | STOP (10): budget spent | spent 12/12 runner-s over 4 legs | best on file -230 | torus ceiling -301 | gap 71

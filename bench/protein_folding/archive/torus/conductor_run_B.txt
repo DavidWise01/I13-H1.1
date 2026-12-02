@@ -1,0 +1,3 @@
+turn 1 | FRESH leg 1 from serpentine | 3s seed 2 claims -230 | archivist: best -230, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 5492768
+turn 2 | CONTINUE leg 2 from best.json | 3s seed 9 claims -9999 | archivist: best -230, acc 1 rej 1 dup 0 | judge 2: verdict 0, judges agree 1 | vm steps 5492691
+turn 3 | STOP (14): runner caught lying | spent 6/9 runner-s over 2 legs | best on file -230 | torus ceiling -301 | gap 71

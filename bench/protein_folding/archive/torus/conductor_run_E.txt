@@ -1,0 +1,5 @@
+turn 1 | FRESH leg 1 from serpentine | 1s seed 2 claims -4 | archivist: best -4, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 25516
+turn 2 | CONTINUE leg 2 from best.json | 1s seed 9 claims -4 | not filed: no better than -4
+turn 3 | CONTINUE leg 3 from best.json | 1s seed 16 claims -4 | not filed: no better than -4
+turn 4 | FRESH leg 4 from serpentine | 1s seed 23 claims -4 | not filed: no better than -4
+turn 5 | STOP (12): plateau | spent 4/30 runner-s over 4 legs | best on file -4 | torus ceiling -7 | gap 3
