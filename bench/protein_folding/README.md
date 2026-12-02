@@ -414,3 +414,16 @@ Correction to v0+11 and its ad. Nature's exact rule **is** written down: it is q
 Terminology: this is the *quantum origin of chemistry*. *Quantum biology* is the field where quantum effects act directly in a living process (photosynthetic energy transfer, enzyme tunnelling, magnetoreception); folding mostly isn't one of those. Practical folding work uses classical approximations whose numbers come from quantum calculations on small pieces.
 
 AMBER: the residue atom table was typed from memory into both I-13 and the Python mirror, so the mirror checks the arithmetic, not the table. The mass match is the independent check on the table.
+
+## v0+13 (2026-12-01): the Planck scale, counted
+
+`planck_count.i13` builds the Planck scale from three measured constants (ħ, G, c). Numbers ride as [mantissa, exponent] pairs because the VM takes no `1e-34` literals. Python agrees with every figure below. **LIT**
+
+- Planck length 1.616 × 10^-35 m; Planck time 5.391 × 10^-44 s; Planck energy 1.221 × 10^19 GeV.
+- A carbon–carbon bond is about **10^25** Planck lengths. Chemistry, and the protein's electron bill, sit at the atomic scale, about 25 orders of magnitude above Planck.
+- The Planck energy is about **10^15** times the largest collider's 13.6 TeV. Nobody has looked at a Planck-sized region, and no planned machine comes close.
+- Trp-cage (2.67 nm³ at 1,350 kg/m³) holds about 6.3 × 10^77 Planck cells, a **78-digit** number.
+- The observable universe (radius 4.4 × 10^26 m) holds about 8.5 × 10^184 Planck cells, a **185-digit** number.
+- The exact electron state of Trp-cage needs a **525-digit** number of amplitudes. That is **340 digits more** than the Planck cells in the observable universe. The quantum-chemistry wall is combinatorics at the atomic scale, not Planck-scale geometry.
+
+Terminology: "Planck foam" in the accepted wording is *spacetime foam* (or *quantum foam*): a proposed structure of spacetime at the Planck length. No accepted theory describes it and no measurement has resolved it. **AMBER:** a Planck "bubble" has a size that can be computed, but nothing measured exists for it.

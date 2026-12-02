@@ -1,0 +1,80 @@
+// PLANCK COUNT v0: hand-written I-13. Physics at 0: build the Planck scale from three measured constants, then count.
+// Every quantity is a pair [mantissa, exponent] meaning mantissa * 10^exponent, mantissa in [1, 10).
+// (The VM takes no 1e-34 literals and f64 can't hold every product safely, so the exponent rides separately.)
+//   Planck length  l = sqrt(hbar G / c^3)      Planck time  t = l / c      Planck energy  E = sqrt(hbar c^5 / G)
+// What it answers: how far below chemistry the Planck scale sits, what it would cost to look at it,
+// and how many Planck cells fit in one small protein and in the observable universe.
+
+def norm(I m, I e) {
+    if m >= 10 { -> norm(m / 10, e + 1) }
+    if m < 1 { -> norm(m * 10, e - 1) }
+    -> [m, e]
+}
+def mul(I A, I B) {
+    -> norm(A[0] * B[0], A[1] + B[1])
+}
+def div(I A, I B) {
+    -> norm(A[0] / B[0], A[1] - B[1])
+}
+def newton(I x, I g, I k) {
+    if k >= 60 { -> g }
+    -> newton(x, (g + x / g) / 2, k + 1)
+}
+def root(I A) {
+    I m <- A[0]
+    I e <- A[1]
+    if e % 2 != 0 {
+        m <- m * 10
+        e <- e - 1
+    }
+    -> norm(newton(m, m, 0), e / 2)
+}
+def digits(I A) {
+    -> A[1] + 1
+}
+
+// measured constants (SI)
+I HBAR <- [1.054571817, -34]
+I G <- [6.6743, -11]
+I C <- [2.99792458, 8]
+I C3 <- mul(C, mul(C, C))
+I C5 <- mul(C3, mul(C, C))
+
+I LP <- root(div(mul(HBAR, G), C3))
+I TP <- div(LP, C)
+I EP_J <- root(div(mul(HBAR, C5), G))
+I EP_GEV <- div(EP_J, [1.602176634, -10])
+
+I PLANCK_LENGTH_M <- LP[0]
+I PLANCK_LENGTH_EXP <- LP[1]
+I PLANCK_TIME_S <- TP[0]
+I PLANCK_TIME_EXP <- TP[1]
+I PLANCK_ENERGY_GEV <- EP_GEV[0]
+I PLANCK_ENERGY_EXP <- EP_GEV[1]
+
+// 1. distance from chemistry: a carbon-carbon bond is about 1.5e-10 m
+I BOND <- [1.5, -10]
+I BOND_OVER_PLANCK <- div(BOND, LP)
+I ORDERS_BELOW_CHEMISTRY <- BOND_OVER_PLANCK[1]
+
+// 2. the cost of looking: the largest collider runs at 13.6 TeV = 1.36e4 GeV
+I LHC <- [1.36, 4]
+I PLANCK_OVER_LHC <- div(EP_GEV, LHC)
+I ORDERS_SHORT_OF_A_LOOK <- PLANCK_OVER_LHC[1]
+
+// 3. Planck cells in Trp-cage: 2169.5 Da at an average protein density of 1350 kg/m^3
+I DALTON_KG <- [1.66053907, -27]
+I PROTEIN_VOLUME <- div(mul([2.1695, 3], DALTON_KG), [1.35, 3])
+I LP3 <- mul(LP, mul(LP, LP))
+I CELLS_PROTEIN <- div(PROTEIN_VOLUME, LP3)
+I CELLS_PROTEIN_DIGITS <- digits(CELLS_PROTEIN)
+
+// 4. Planck cells in the observable universe: radius about 4.4e26 m, volume 4/3 pi r^3
+I R <- [4.4, 26]
+I UNIVERSE_VOLUME <- mul([4.18879, 0], mul(R, mul(R, R)))
+I CELLS_UNIVERSE <- div(UNIVERSE_VOLUME, LP3)
+I CELLS_UNIVERSE_DIGITS <- digits(CELLS_UNIVERSE)
+
+// 5. against last issue's bill: the exact electron state of Trp-cage needs a 525-digit count of amplitudes
+I TRPCAGE_STATE_DIGITS <- 525
+I STATE_OVER_UNIVERSE_CELLS_DIGITS <- TRPCAGE_STATE_DIGITS - CELLS_UNIVERSE_DIGITS
