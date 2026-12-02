@@ -1,0 +1,7 @@
+turn 1 | FRESH leg 1 from serpentine | 20s seed 12 claims -241 | archivist: best -241, acc 1 rej 0 dup 0 | judge 2: verdict 1, judges agree 1 | vm steps 5484527
+turn 2 | CONTINUE leg 2 from best.json | 20s seed 19 claims -241 | not filed: no better than -241
+turn 3 | CONTINUE leg 3 from best.json | 20s seed 26 claims -241 | not filed: no better than -241
+turn 4 | RED_TEAM against torus_archivist_v0p1.i13 | caught 13/13, verdict 1 | vm steps 1448353
+turn 5 | FRESH leg 4 from serpentine | 20s seed 33 claims -237 | not filed: no better than -241
+turn 6 | FRESH leg 5 from serpentine | 20s seed 40 claims -237 | not filed: no better than -241
+turn 7 | STOP (12): plateau | spent 100/120 runner-s over 5 legs | best on file -241 | torus ceiling -301 | gap 60

@@ -755,3 +755,23 @@ The request was "chrome/antichrome pair for QCD". The accepted terms are **colou
 - **Conductor v0+1** files with v0+2. Live run: leg −541 accepted, red team 8/8 twice, stop 10 (budget).
 
 `archive_volumes.sh` v0+1 accepts `ARCHIVIST_FILE`. **Both archivists, open box and torus, now carry two fingerprints.**
+
+## v0+26 (2026-12-02): the 300-bead torus gap with all nine at work; the Witness on every post
+
+**The Witness after every post.** `post_prions.py` (outside the repo) runs `witness.i13` on each home seal log against its outside copy *before* updating the copy. Any disagreement refuses the whole post. A lagging copy is legal.
+
+Known-bad: with a doctored outside copy, the Witness answered code 52 at line 2, the post was refused, and nothing was committed.
+
+**The 300-bead chain on the 8-torus, with all nine at work.** `torus_conductor.sh` ran with BUDGET 120, LEG 20, RED_EVERY 3 and SEED 11 (ledger `archive/torus/conductor_run_GAP.txt`). Every member touched the result:
+- **Runner:** leg 1 found **−241**. The best before was −231.
+- **Archivist v0+1:** accepted it.
+- **Second referee:** agreed.
+- **Challenger:** red team 13/13.
+- Legs 2–5 found nothing better; the two fresh starts reached −237.
+- **Conductor:** **stop 12, plateau**, with 20 of 120 runner-seconds unspent.
+- **Patricia** (`gen_referee_any.py`, stride 2): VALID, 241, VERDICT 1. The Python mirror agrees: legal, 241.
+- **Bounder:** ceiling 301.
+- **Publisher:** sealed it in `seals/TORUS_L8_N300_RUN2.log` (PUB 99646750). It is a new log because the v0+1 archivist's ledger is a new chain.
+- **Witness:** checked it as it was posted.
+
+**Gap: 70 → 60. AMBER.** That is 1.59 contacts per H bead found against 1.98 allowed. On small exactly-solved torus chains the ceiling ran about twice the true best (for example exact 4 against ceiling 7), and the long legs here plateaued. That points at a **loose ceiling** more than a short search, but nothing here proves it.
