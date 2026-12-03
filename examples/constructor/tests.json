@@ -1,0 +1,135 @@
+[
+ {
+  "name": "the constructor: 3 x 2 x 3 torus, claim gap 2",
+  "result": {
+   "N": 18.0,
+   "SWEEPS": 8.0,
+   "CLAIM": 2.0,
+   "OFFDIAG": 7.47561316240101e-24,
+   "GAP": 2.000000000000001,
+   "ZERO_MODES": 1.0,
+   "LAMBDA_MAX": 8.000000000000002,
+   "CONNECTED": 1.0,
+   "CLAIM_OK": 1.0
+  },
+  "expect": {
+   "GAP": 2,
+   "ZERO_MODES": 1,
+   "CONNECTED": 1,
+   "CLAIM_OK": 1,
+   "LAMBDA_MAX": 8
+  },
+  "ok": true,
+  "numpy_gap": 1.999999999999999,
+  "secs": 0.17
+ },
+ {
+  "name": "KB open box (no wrap), claim the torus gap 2",
+  "result": {
+   "N": 18.0,
+   "SWEEPS": 8.0,
+   "CLAIM": 2.0,
+   "OFFDIAG": 5.1538359499854864e-24,
+   "GAP": 1.0000000000000002,
+   "ZERO_MODES": 1.0,
+   "LAMBDA_MAX": 7.999999999999999,
+   "CONNECTED": 1.0,
+   "CLAIM_OK": 0.0
+  },
+  "expect": {
+   "GAP": 1,
+   "CONNECTED": 1,
+   "CLAIM_OK": 0
+  },
+  "ok": true,
+  "numpy_gap": 1.0,
+  "secs": 0.19
+ },
+ {
+  "name": "KB section 2 cut (its ring removed), claim 2",
+  "result": {
+   "N": 18.0,
+   "SWEEPS": 8.0,
+   "CLAIM": 2.0,
+   "OFFDIAG": 5.286948686368255e-27,
+   "GAP": 2.999999999999999,
+   "ZERO_MODES": 2.0,
+   "LAMBDA_MAX": 6.000000000000001,
+   "CONNECTED": 0.0,
+   "CLAIM_OK": 0.0
+  },
+  "expect": {
+   "ZERO_MODES": 2,
+   "CONNECTED": 0,
+   "CLAIM_OK": 0
+  },
+  "ok": true,
+  "numpy_gap": 2.9999999999999964,
+  "secs": 0.06
+ },
+ {
+  "name": "KB claim a quad gap (3) for the whole",
+  "result": {
+   "N": 18.0,
+   "SWEEPS": 8.0,
+   "CLAIM": 3.0,
+   "OFFDIAG": 7.47561316240101e-24,
+   "GAP": 2.000000000000001,
+   "ZERO_MODES": 1.0,
+   "LAMBDA_MAX": 8.000000000000002,
+   "CONNECTED": 1.0,
+   "CLAIM_OK": 0.0
+  },
+  "expect": {
+   "GAP": 2,
+   "CLAIM_OK": 0
+  },
+  "ok": true,
+  "numpy_gap": 1.999999999999999,
+  "secs": 0.17
+ },
+ {
+  "name": "control: a 4 x 4 torus, gap 2-2cos(pi/2) = 2",
+  "result": {
+   "N": 16.0,
+   "SWEEPS": 8.0,
+   "CLAIM": 2.0,
+   "OFFDIAG": 8.9319127638185e-25,
+   "GAP": 1.9999999999999987,
+   "ZERO_MODES": 1.0,
+   "LAMBDA_MAX": 7.999999999999999,
+   "CONNECTED": 1.0,
+   "CLAIM_OK": 1.0
+  },
+  "expect": {
+   "GAP": 2,
+   "CONNECTED": 1,
+   "CLAIM_OK": 1
+  },
+  "ok": true,
+  "numpy_gap": 1.9999999999999998,
+  "secs": 0.1
+ },
+ {
+  "name": "control: a 6-cycle, gap 2-2cos(pi/3) = 1",
+  "result": {
+   "N": 6.0,
+   "SWEEPS": 8.0,
+   "CLAIM": 1.0,
+   "OFFDIAG": 1.738702409471662e-27,
+   "GAP": 1.0,
+   "ZERO_MODES": 1.0,
+   "LAMBDA_MAX": 4.0,
+   "CONNECTED": 1.0,
+   "CLAIM_OK": 1.0
+  },
+  "expect": {
+   "GAP": 1,
+   "CONNECTED": 1,
+   "CLAIM_OK": 1
+  },
+  "ok": true,
+  "numpy_gap": 0.9999999999999991,
+  "secs": 0.01
+ }
+]
