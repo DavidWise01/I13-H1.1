@@ -1622,3 +1622,33 @@ A thin slice has no width, so no pixel centre lands on it at any grid size (v0+6
 - **Fine scale [AMBER]:** 200-step walks smooth the finest detail (v0+68's rule: the walk must outlast the escape time).
 - **Symmetry check [LIT]:** the I-13 counts for parent rows j and 9 − j are identical, as the set's up–down mirror requires.
 - **Known-bad:** the far-corner parent (−1.875 − 1.125i) has 0 of 100 children in, so it is not mixed. **Weak:** its good news is silence. A stronger known-bad is listed as a fix.
+
+## v0+70 (2026-12-03): three jobs: generation 4, a fair gate deal, patience
+### Generation 4 (numpy, `gen4_sample.py`) [AMBER: sampled, outside check only]
+The edge's growth rate is the mean number of mixed children per mixed parent. Each sampled parent is split to its 10 × 10 children, and each child is judged by its 10 × 10 grandchildren. All walks are 1,000 steps.
+
+| step | mixed parents sampled | mixed children per mixed parent | dimension |
+|---|---|---|---|
+| gen 1 → 2 | 32 (all) | 16.44 ± 1.26 | 1.216 |
+| gen 2 → 3 | 95 | 19.42 ± 0.99 | 1.288 |
+| gen 3 → 4 | 100 | 33.34 ± 2.37 | 1.523 |
+
+- Still rising. Gen 1 → 2 at 200 steps (v0+69) gave 18.25; the shorter walk blurs the edge into more mixed cells.
+
+### A fair gate deal (`fair_gate_colours.i13`, hand-written) [LIT]
+Pool: the 10,000 generation-2 centres, visited at q = (p · 7919) mod 10000. Each sticky bead takes the next point whose colour still has room, with quotas R 51 / G 51 / B 50.
+- Run in 6 batches (two larger batches hit the 8M cap first). Checksum **55579** in both I-13 and Python; 1,551 points looked at.
+- **Uneven order [AMBER]:** only about 3% of points are undecided, so the last 43 sticky beads are all B.
+
+| fold (60 s) | plain | fair score | like-colour | RG / GB / BR |
+|---|---|---|---|---|
+| **f601** | 217 | **206** | 11 | 69 / 62 / 75 |
+| f602 | 218 | 205 | 13 | 64 / 72 / 69 |
+| f603 | 215 | 206 | 9 | 60 / 65 / 81 |
+| g503 (lopsided fold) | 199 | 132 | 67 | |
+| sealed −254 | 254 | 164 | 90 | |
+
+### Patience from 176 (lopsided gate colours, `--from g503 --thi 0.25`)
+Four seeds scored 180, 180, 179, 180 (q511: plain 206, GB 9, like-colour 26). The ceiling stays ≤ 212, and q511's own is 212 − 9 = 203. **Not sealed [AMBER].**
+
+Files: `archive/torus/fairgate/`, `archive/torus/gate/q511–q514.json`, `archive/torus/colour/fair_gate_colours.txt`.
