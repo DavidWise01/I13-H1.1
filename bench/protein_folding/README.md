@@ -1131,3 +1131,15 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - **The spinor, built:** 32 corners (±½ per plane), summing to 0; 80 edges of the 5-cube. Every edge is one step along one of the ten tips, 16 per axis. The ±5 are the moves between supercharge states.
 - **Counts that rhyme [AMBER, no mechanism]:** field strengths 4 and 11 − 4 = 7 (the 2-brane's dual is the 11 − 2 − 4 = 5-brane), 4 large + 7 curled = 11, and the cubit's 7 palms of 4 digits, 7 + 4 = 11.
 - **Known-bads:** "ten dimensions need 32" → caught (minimal is 16); a twelve-dimensional spinor gives span 8 > 4 → caught.
+
+## v0+44 (2026-12-02): galactic, who orbits whom
+**Flags.** There is no Nibiru and no "Nibiru sun": no observation supports either. Our Sun has no known companion star. "Planet Nine" is a real hypothesis, but it would orbit our own Sun. A star cannot orbit a planet, and the Sun orbits the galaxy's whole mass, not Sgr A* alone (both computed below).
+
+**`galactic.i13` (hand-written) [arithmetic LIT, Python agrees; the inputs are standard measured values, AMBER as inputs]:**
+- **Mass inside the Sun's orbit** = v²R/G = **1.009 × 10¹¹ suns**. Sgr A* (4.3 million) is **43 per million** of it. Pulled by the black hole alone, the Sun would move at **1.5 km/s**, not 230.
+- **One galactic lap ≈ 219 million years.**
+- **The Sun's tidal radius** (where its pull beats the galaxy's tide) = **1.22 pc ≈ 252,000 AU**. Proxima at 1.30 pc lies outside it and is not bound to us. Any companion sun would have to sit closer than every known star.
+- **Lighter orbits heavier:** the Sun–Earth balance point is 449 km from the Sun's centre (inside the Sun). Sun–Jupiter is 1.06 Sun radii out, and the Sun carries 0.095% of the relative motion.
+- **The real chain outward:** Earth → Sun → galactic centre → Local Group (with Andromeda) → Laniakea's flow. **5 counted, 1 uncounted above** (what Laniakea moves toward). The count he reached for holds, without Nibiru.
+- **Against the ±5 + 1 = 11 reading:** each orbit is a rotation in a plane with two senses, but all five orbital planes live in the same 3-D space. 3-D has room for **1** independent rotation plane (3 = 2·1 + 1), and 11-D has **5**. The galactic chain is five *nested* rotations, not five *independent* ones; the mapping to 11 dimensions is a rhyme [AMBER].
+- **Known-bads:** a companion sun at 2 pc comes out unbound; a sun orbiting a planet fails the balance test.

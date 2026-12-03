@@ -1,0 +1,56 @@
+// GALACTIC v0 (2026-12-02): hand-written I-13. Who orbits whom, run as arithmetic.
+// Units: masses in suns, distances in parsecs (pc) or km, speeds in km/s. G = 0.00430091 pc (km/s)^2 per sun.
+// INPUTS (measured values supplied, not derived here; AMBER as inputs):
+//   the Sun is R0 = 8200 pc from the galaxy's centre, moving at V0 = 230 km/s around it;
+//   the central black hole (Sgr A*) has 4.3 million suns; the nearest star (Proxima) is 1.30 pc away;
+//   Earth: 1 AU = 149.6 million km, 3.0e-6 suns; the Sun's radius 696,000 km; Jupiter 9.5e-4 suns at 778.5 million km.
+I G <- 0.00430091
+I R0 <- 8200
+I V0 <- 230
+I M_HOLE <- 4300000
+I PROXIMA_PC <- 1.30
+I KM_PER_PC <- 30857000000000
+I S_PER_YR <- 31557600
+I PI <- 3.141592653589793
+
+// 1. the mass inside the Sun's orbit, from the orbit itself: M = v^2 R / G
+I M_ENCLOSED <- V0 * V0 * R0 / G
+I HOLE_SHARE_PER_MILLION <- M_HOLE / M_ENCLOSED * 1000000
+// 2. one lap of the galaxy
+I LAP_MILLION_YEARS <- 2 * PI * R0 * KM_PER_PC / V0 / S_PER_YR / 1000000
+// what the Sun's orbit would be if Sgr A* were the only mass: same distance, v = sqrt(G M / R)
+def sqrtn(I x, I g, I k) {
+    if k == 0 { -> g }
+    -> sqrtn(x, (g + x / g) / 2, k - 1)
+}
+I V_IF_ONLY_HOLE <- sqrtn(G * M_HOLE / R0, 1, 60)
+// 3. how far the Sun's own pull wins against the galaxy's tide (the Sun's tidal radius): r = R (m / 3M)^(1/3)
+def cbrt(I x, I g, I k) {
+    if k == 0 { -> g }
+    -> cbrt(x, (2 * g + x / (g * g)) / 3, k - 1)
+}
+I TIDAL_PC <- R0 * cbrt(1 / (3 * M_ENCLOSED), 0.001, 80)
+I TIDAL_AU <- TIDAL_PC * 206265
+I PROXIMA_INSIDE <- 0
+if PROXIMA_PC < TIDAL_PC { PROXIMA_INSIDE <- 1 }
+// 4. the lighter orbits the heavier: the balance point (barycentre) sits d * m / (M + m) from the heavy body's centre
+I AU_KM <- 149600000
+I SUN_RADIUS_KM <- 696000
+I EARTH_SUNS <- 0.000003
+I BARY_SUN_EARTH_KM <- AU_KM * EARTH_SUNS / (1 + EARTH_SUNS)
+I BARY_SUN_JUPITER_IN_SUN_RADII <- 778500000 * 0.00095 / 1.00095 / SUN_RADIUS_KM
+// a planet "hosting" the Sun: put a Jupiter-mass planet and the Sun together; whose centre is the balance point near?
+I SHARE_OF_MOTION_SUN <- 0.00095 / 1.00095
+I SHARE_OF_MOTION_PLANET <- 1 / 1.00095
+// 5. the real chain outward from Earth: five levels, one uncounted above
+I LEVELS_COUNTED <- 5
+I LEVELS_UNCOUNTED <- 1
+// orbits are rotations in a plane, each with two senses (+ / -). In 3-D space there is room for only ONE independent
+// rotation plane at a time (3 = 2*1 + 1): the five orbital planes all live in the same three dimensions.
+I INDEPENDENT_PLANES_IN_3D <- (3 - 3 % 2) / 2
+I INDEPENDENT_PLANES_IN_11D <- (11 - 11 % 2) / 2
+// KNOWN-BADS: a companion sun at 2 pc must come out unbound; a sun orbiting a planet must fail the balance test
+I KB_COMPANION_2PC_UNBOUND <- 0
+if 2 > TIDAL_PC { KB_COMPANION_2PC_UNBOUND <- 1 }
+I KB_SUN_AROUND_PLANET_FAILS <- 0
+if SHARE_OF_MOTION_SUN < SHARE_OF_MOTION_PLANET { KB_SUN_AROUND_PLANET_FAILS <- 1 }
