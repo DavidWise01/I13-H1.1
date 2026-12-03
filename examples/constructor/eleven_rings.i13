@@ -1,0 +1,43 @@
+
+// five 4-rings (C4), each with notes 0, 2, 2, 4.  Count how many ways the five notes add to each total 0..20.
+def ways(I r, I total) {
+    if r == 0 {
+        if total == 0 { -> 1 }
+        -> 0
+    }
+    if total < 0 { -> 0 }
+    -> ways(r - 1, total) + 2 * ways(r - 1, total - 2) + ways(r - 1, total - 4)
+}
+I N0 <- ways(5, 0)
+I N2 <- ways(5, 2)
+I N4 <- ways(5, 4)
+I N6 <- ways(5, 6)
+I N8 <- ways(5, 8)
+I N10 <- ways(5, 10)
+I N12 <- ways(5, 12)
+I N14 <- ways(5, 14)
+I N16 <- ways(5, 16)
+I N18 <- ways(5, 18)
+I N20 <- ways(5, 20)
+I CORNERS <- N0 + N2 + N4 + N6 + N8 + N10 + N12 + N14 + N16 + N18 + N20
+def count_nonzero(I k) {
+    if k > 20 { -> 0 }
+    I c <- 0
+    if ways(5, k) > 0 { c <- 1 }
+    -> c + count_nonzero(k + 2)
+}
+I DISTINCT_NOTES <- count_nonzero(0)
+def first_gap(I k) {
+    if k > 20 { -> 0 }
+    if ways(5, k) > 0 { -> k }
+    -> first_gap(k + 2)
+}
+I GAP <- first_gap(2)
+def peak(I k, I best, I at) {
+    if k > 20 { -> at }
+    if ways(5, k) > best { -> peak(k + 2, ways(5, k), k) }
+    -> peak(k + 2, best, at)
+}
+I CENTRE <- peak(0, 0, 0)
+I SYMMETRIC <- 0
+if N0 == N20 { if N2 == N18 { if N4 == N16 { if N6 == N14 { if N8 == N12 { SYMMETRIC <- 1 } } } } }
