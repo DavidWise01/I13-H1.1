@@ -1,0 +1,73 @@
+// CREEP METER v0+1 (2026-12-03): lengths 1, 2, 4 AND 8 (the -1 +- 0.25i points need 8): hand-written I-13. Header supplies NU, CX[], CY[]: the 9 points still undecided after
+// junction_long.i13. For each: gap_p(n) = |z_(n+p) - z_n| for p in {1, 2, 4}. Pick the p with the smallest gap at n = 16000,
+// then RATIO = gap_p(16000) / gap_p(1000).
+//   CREEPING  ratio < 1/2: the gap to that cycle is still shrinking, so the walker heads toward a cycle it only reaches in
+//             the limit (a cycle being born)
+//   STALLED   ratio >= 1/2: no shrinking gap at lengths 1, 2, 4. Wandering (chaos), or a cycle longer than 4
+// Shrinking 16x in steps: ratio 1/4 means gap ~ n^-1/2, 1/16 means n^-1, 1/256 means n^-2.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def walk(I x, I y, I cx, I cy, I n, I stop) {
+    if n >= stop { -> [x, y] }
+    -> walk(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1, stop)
+}
+def long(I w, I cx, I cy, I n, I stop) {
+    if n >= stop { -> w }
+    I m <- n + 2000
+    if m > stop { m <- stop }
+    -> long(walk(w[0], w[1], cx, cy, n, m), cx, cy, m, stop)
+}
+def gap(I w, I cx, I cy, I p) {
+    I v <- walk(w[0], w[1], cx, cy, 0, p)
+    -> ab(v[0] - w[0]) + ab(v[1] - w[1])
+}
+def best_p(I w, I cx, I cy) {
+    I p <- 1
+    if gap(w, cx, cy, 2) < gap(w, cx, cy, p) { p <- 2 }
+    if gap(w, cx, cy, 4) < gap(w, cx, cy, p) { p <- 4 }
+    if gap(w, cx, cy, 8) < gap(w, cx, cy, p) { p <- 8 }
+    -> p
+}
+// R: [creeping count, stalled count, then per point (p, ratio * 10000 rounded down) for up to 3 points]
+def each(I k, I R) {
+    if k >= NU { -> R }
+    I cx <- CX[k]
+    I cy <- CY[k]
+    I a <- long([0, 0], cx, cy, 0, 1000)
+    I b <- long(a, cx, cy, 1000, 16000)
+    I p <- best_p(b, cx, cy)
+    I r <- gap(b, cx, cy, p) / gap(a, cx, cy, p)
+    if r < 0.5 { R[0] <- R[0] + 1 }
+    if r >= 0.5 { R[1] <- R[1] + 1 }
+    R[2 + 2 * k] <- p
+    R[3 + 2 * k] <- r
+    -> each(k + 1, R)
+}
+I R <- each(0, [0, 0, 0, 0, 0, 0, 0, 0])
+I CREEPING <- R[0]
+I STALLED <- R[1]
+I P_A <- R[2]
+I RATIO_A <- R[3]
+I P_B <- R[4]
+I RATIO_B <- R[5]
+I P_C <- R[6]
+I RATIO_C <- R[7]
+// KNOWN-BAD: a point that already sits ON a cycle (c = -1, cycle 0, -1) has gap 0 at both checkpoints; the meter must not
+// call 0/0 creeping. Its gap at 1000 must read exactly 0, flagged here so the ratio is never taken.
+I KB_SETTLED_GAP <- gap(long([0, 0], -1, 0, 0, 1000), -1, 0, 2)
+// THE MULTIPLIER (first principles): a cycle pulls neighbours in by |m| per lap; |m| = 1 is neutral, a cycle being born.
+// Fixed point z* (z*^2 + c = z*) has m = 2 z*.  The 2-cycle {a, b} has m = 4ab = 4(c + 1) (since ab = c + 1).
+// c = 0.25 + 0.5i: z* = 0.5i (check: (0.5i)^2 + 0.25 + 0.5i = 0.5i), m = i: |m| = 1, a quarter turn -> a 4-cycle is born.
+I FIX_CHECK_RE <- 0 * 0 - 0.5 * 0.5 + 0.25
+I FIX_CHECK_IM <- 2 * 0 * 0.5 + 0.5
+I M_CARDIOID_RE <- 2 * 0
+I M_CARDIOID_IM <- 2 * 0.5
+// c = -1 + 0.25i: m = 4(c + 1) = i: a quarter turn of the 2-cycle -> an 8-cycle is born.
+I M_BULB2_RE <- 4 * (-1 + 1)
+I M_BULB2_IM <- 4 * 0.25
+// c = -0.75: z* = -0.5, m = -1 (a half turn: 1 -> 2). c = -1.25: m = 4(-0.25) = -1 (2 -> 4). c = 0.25: z* = 0.5, m = 1 (the cusp).
+I M_MINUS_075 <- 2 * (-0.5)
+I M_MINUS_125 <- 4 * (-1.25 + 1)
+I M_PLUS_025 <- 2 * 0.5

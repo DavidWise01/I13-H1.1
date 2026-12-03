@@ -1436,3 +1436,24 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **Known-bad:** c = 1 slipped into the list is caught as MISLISTED (1).
 - **No "not yet" became NO [LIT on this grid]:** every resolution was YES.
 - **The nine:** −¾ (1 → 2 split), −1¼ (2 → 4 split) and ¼ (cusp) are birth points. There the orbit creeps toward a cycle it never closes, so more steps will not decide them [AMBER]. −1.5 and −1.875 are on the chaotic real segment. ¼ ± ½i and −1 ± ¼i hug the edge.
+
+## v0+62 (2026-12-03): the creep meter
+**The question:** are the 9 still-undecided points of v0+61 closing in on a cycle? For p in {1, 2, 4, 8}, the gap is g_p(n) = |z_(n+p) − z_n|. Take the p with the smallest gap at n = 16,000. RATIO = g_p(16000) / g_p(1000): CREEPING if < ½, STALLED otherwise. The exponent is −log₁₆ RATIO (gap ~ n^−exponent).
+
+**`creep_meter.i13` (v0) + `creep_meter_v0p1.i13` (hand-written); Python agrees to every printed digit:**
+
+| c | best p | ratio | exponent | verdict | multiplier m |
+|---|---|---|---|---|---|
+| ¼ | 1 | 0.00397 | 1.99 | CREEPING | 2z* = 1 (cusp) |
+| −¾ | 2 | 0.0156 | 1.50 | CREEPING | 2z* = −1 (half turn) |
+| −1¼ | 4 | 0.0157 | 1.50 | CREEPING | 4(c+1) = −1 (half turn) |
+| ¼ ± ½i | 4 | 0.0309 | 1.25 | CREEPING | 2z* = ±i (quarter turn), z* = ±½i |
+| −1 ± ¼i | 8 | 0.0287 | 1.28 | CREEPING (v0+1; v0 said STALLED at 0.505) | 4(c+1) = ±i (quarter turn) |
+| −1.5 | 4 | 3.33 | −0.43 | STALLED | (chaotic segment) |
+| −1.875 | 2 | 0.998 | 0.00 | STALLED | (chaotic segment) |
+
+- **Seven of the nine are exact birth points [LIT]:** |m| = 1, checked in I-13 from first principles. The fixed point has m = 2z*. The 2-cycle has m = 4ab = 4(c + 1), because ab = c + 1. The 1/8 grid lands on them exactly.
+- **Rule [AMBER, fits 4 points, not derived]:** for a 1/q turn the exponent is 1 + 1/q (2, 1.5, 1.25).
+- **Known-bad:** a walker already on its cycle (c = −1) reads gap exactly 0 at step 1,000, so the meter must not form 0/0.
+- **DEAD:** v0's lengths {1, 2, 4} missed the two quarter-turn points on the 2-bulb (tombstone: `graveyard_creep_v0.md`).
+- **Cost:** 6M steps in 5 batches.
