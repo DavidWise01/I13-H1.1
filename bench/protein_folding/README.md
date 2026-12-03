@@ -1254,3 +1254,20 @@ Same seeds 251–254, 4 × 120 s from −254, through `legs_v0p5.sh`:
 With v0+51's rounds 2–3 at 0.25, **0 of 20 gentle legs went past −254**. Over all gentle legs: **1 gain in 24** (the −254 itself). No setting stands out on this sample [AMBER]; the −254 valley resists gentle search as −252 resisted hot search. Gap stays 47. The ceiling under that gap, whether 301 is near the truth, is now the biggest unknown.
 
 Runner v0+9: `--tlo x` sets the coolest temperature of each cycle (default 0.28).
+
+## v0+53 (2026-12-02): how loose is the ceiling? Measured where the truth is known
+**`exact_bb.py`** (data side; I-13 cannot fit a search this wide): exact best fold on the L = 8 torus by branch and bound. Bound: contacts so far + 4 per unplaced sticky bead (5 for the last). Ceilings from the I-13 torus bounder (v0+2 shape ceiling).
+
+**12 chains, 10–14 beads [LIT for these chains]** (`archive/torus/gauge_trend_10_14.txt`): the ceiling overshoots the true best by
+
+| beads | overshoot by chain |
+|---|---|
+| 10 | 1, 1, 1, 2 |
+| 12 | 2, 1, 1, 1 |
+| 14 | 2, 1, 1, **5** |
+
+The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true bests of only 3–6, that is 20–80% relative overshoot. Every ceiling is sound (≥ the truth), as v0+14 found at 10–11 beads.
+
+**The cost wall [LIT]:** the search tree grows about **63× per 2 beads** (seed 7: 223,582 nodes at 12 beads, 0.2 s; 14,036,532 at 14, 13.3 s). 16 beads did not finish in 300 s. With this bound, exact truth stops near 15 beads.
+
+**What it does not say [AMBER]:** whether 301 is tight for 300 beads. Small-chain overshoot (absolute 1–5) cannot be scaled honestly to 300. The 49 → 47 gap remains split unknowably between real room and ceiling slack. The way forward is a sharper bound (a parity-and-faces bound per partial fold for the solver, and a tighter 300-bead ceiling), not more runs.

@@ -1,0 +1,12 @@
+10 1 HHPHPPPPHH exact=3 ceiling=4 over=1
+10 2 HHHPHPPHHH exact=5 ceiling=6 over=1
+10 3 HHPPHHPPHH exact=4 ceiling=5 over=1
+10 4 HPHPPHHHHP exact=3 ceiling=5 over=2
+12 1 HHPHPPPPHHPH exact=4 ceiling=6 over=2
+12 2 HHHPHPPHHHPP exact=5 ceiling=6 over=1
+12 3 HHPPHHPPHHPP exact=4 ceiling=5 over=1
+12 4 HPHPPHHHHPPH exact=6 ceiling=7 over=1
+14 1 HHPHPPPPHHPHPP exact=4 ceiling=6 over=2
+14 2 HHHPHPPHHHPPPP exact=5 ceiling=6 over=1
+14 3 HHPPHHPPHHPPPH exact=6 ceiling=7 over=1
+14 4 HPHPPHHHHPPHHP exact=6 ceiling=11 over=5
