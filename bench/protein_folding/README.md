@@ -1186,3 +1186,16 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - **The symmetric ring is now checked in I-13:** an 8-bead straight ring gives 8 self-symmetries (v0+47 checked this only in Python).
 
 Next: the archivist refuses a filing whose family key is already on the ledger.
+
+## v0+49 (2026-12-02): the family check at the door, and the names of every run
+**`legs_v0p5.sh`:** before staging, the new fold is named by `canon.sh`. A name already in `archive/torus/families.txt` is **REFUSED as a twin** (exit 3, nothing staged); a filed fold appends its name. The ledger was seeded with the six sealed records. Honest scope: while only strict gains file, a twin of a filed record cannot be a gain, so this guards against tampering and future rule changes (filing ties, say), not against an ordinary run.
+
+**Proven in a scratch copy [LIT]:**
+- **Known-bad:** the −252 fold turned ¼ about z and slid (3, 5, 1), offered as a gain over −247 with the full ledger. All three judges pass it (it is a legal −252 fold), but the door says *REFUSED: TWIN of −252*. Nothing is staged; the log is byte-unchanged; the ledger stays at 6 families.
+- **Control:** the same fold with the ledger rolled back to before −252 files as a new family. The staged confluence check gives 1, it is sealed as line 6, and its name is appended.
+
+**Every run's fold, named** (`archive/torus/names_of_runs.txt`): 20 folds → **13 families**.
+- The 8 fresh starts (v0+38) are 8 different families.
+- The four kicked runs (v0+40) all name as −252 itself. Each leg's "best" was its unkicked start, now confirmed by name.
+- The continuations from the two fresh −245 folds (v0+39) returned **the same fold they started from**, not new folds at −245: b161 and b162 are a153's family, b163 and b164 are a154's. "Stuck at −245" was literally no movement.
+- Apart from the kicks, no run's fold is a twin of a sealed record.
