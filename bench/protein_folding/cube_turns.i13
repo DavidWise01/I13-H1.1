@@ -1,0 +1,110 @@
+// CUBE TURNS v0 (2026-12-02): hand-written I-13. The 3-D version of five_turns: which turns keep the cubic lattice
+// (the lattice every fold lives on)? SEARCH: every 3x3 matrix with entries -1, 0, 1 whose rows are unit length and at right
+// angles (it keeps lengths, so it is a turn or a turn-plus-mirror). Count them, split by det (+1 turn, -1 mirror), tally orders.
+// Then the sealed fold: of those symmetries, how many carry the fold onto itself (up to sliding round the L = 8 torus)?
+// That gives the number of distinct copies of the fold that score the same, which an archivist can use to spot duplicates.
+// Header supplies P (packed x*64 + y*8 + z, 300 beads) and N.
+
+// row vector r in 0..26 -> components in -1..1
+def rc(I r, I c) {
+    if c == 0 { -> (r - r % 9) / 9 - 1 }
+    if c == 1 { -> ((r - r % 3) / 3) % 3 - 1 }
+    -> r % 3 - 1
+}
+def dotr(I a, I b) { -> rc(a, 0) * rc(b, 0) + rc(a, 1) * rc(b, 1) + rc(a, 2) * rc(b, 2) }
+def m3(I r1, I r2, I r3) { -> [rc(r1, 0), rc(r1, 1), rc(r1, 2), rc(r2, 0), rc(r2, 1), rc(r2, 2), rc(r3, 0), rc(r3, 1), rc(r3, 2)] }
+def mul3(I A, I B) {
+    -> [A[0] * B[0] + A[1] * B[3] + A[2] * B[6], A[0] * B[1] + A[1] * B[4] + A[2] * B[7], A[0] * B[2] + A[1] * B[5] + A[2] * B[8],
+        A[3] * B[0] + A[4] * B[3] + A[5] * B[6], A[3] * B[1] + A[4] * B[4] + A[5] * B[7], A[3] * B[2] + A[4] * B[5] + A[5] * B[8],
+        A[6] * B[0] + A[7] * B[3] + A[8] * B[6], A[6] * B[1] + A[7] * B[4] + A[8] * B[7], A[6] * B[2] + A[7] * B[5] + A[8] * B[8]]
+}
+def id3(I A) {
+    if A[0] != 1 { -> 0 }
+    if A[4] != 1 { -> 0 }
+    if A[8] != 1 { -> 0 }
+    if A[1] + A[2] + A[3] + A[5] + A[6] + A[7] != 0 { -> 0 }
+    if A[1] * A[1] + A[2] * A[2] + A[3] * A[3] + A[5] * A[5] + A[6] * A[6] + A[7] * A[7] != 0 { -> 0 }
+    -> 1
+}
+def ord3(I M, I P, I k) {
+    if k > 12 { -> 0 }
+    if id3(P) == 1 { -> k }
+    -> ord3(M, mul3(P, M), k + 1)
+}
+def det3(I A) { -> A[0] * (A[4] * A[8] - A[5] * A[7]) - A[1] * (A[3] * A[8] - A[5] * A[6]) + A[2] * (A[3] * A[7] - A[4] * A[6]) }
+// tally layout: T[0] turns (det +1), T[1] mirrors (det -1), T[2 + o] turns of order o, T[16 + o] mirrors of order o
+// and the fold check: T[30] = symmetries that carry the fold onto itself
+def unit(I r) { -> dotr(r, r) }
+def r3loop(I r1, I r2, I r3, I T) {
+    if r3 >= 27 { -> T }
+    if unit(r3) == 1 {
+        if dotr(r1, r3) == 0 {
+            if dotr(r2, r3) == 0 {
+                I M <- m3(r1, r2, r3)
+                I d <- det3(M)
+                I o <- ord3(M, M, 1)
+                if d == 1 { T[0] <- T[0] + 1 }
+                if d == 1 { T[2 + o] <- T[2 + o] + 1 }
+                if d == -1 { T[1] <- T[1] + 1 }
+                if d == -1 { T[16 + o] <- T[16 + o] + 1 }
+                T[30] <- T[30] + fixes(M)
+            }
+        }
+    }
+    -> r3loop(r1, r2, r3 + 1, T)
+}
+def r2loop(I r1, I r2, I T) {
+    if r2 >= 27 { -> T }
+    if unit(r2) == 1 { if dotr(r1, r2) == 0 { -> r2loop(r1, r2 + 1, r3loop(r1, r2, 0, T)) } }
+    -> r2loop(r1, r2 + 1, T)
+}
+def r1loop(I r1, I T) {
+    if r1 >= 27 { -> T }
+    if unit(r1) == 1 { -> r1loop(r1 + 1, r2loop(r1, 0, T)) }
+    -> r1loop(r1 + 1, T)
+}
+// the fold under M: bead i at p = (x, y, z) goes to M p, then slid so bead 0 lands where bead 0 was. Same cells, same order?
+def px(I v) { -> (v - v % 64) / 64 }
+def py(I v) { -> ((v - v % 8) / 8) % 8 }
+def pz(I v) { -> v % 8 }
+def md(I a) { -> ((a % 8) + 8) % 8 }
+def img(I M, I v, I c) { -> M[3 * c] * px(v) + M[3 * c + 1] * py(v) + M[3 * c + 2] * pz(v) }
+def fixes_from(I M, I dx, I dy, I dz, I i) {
+    if i >= N { -> 1 }
+    I v <- P[i]
+    if md(img(M, v, 0) + dx) != px(v) { -> 0 }
+    if md(img(M, v, 1) + dy) != py(v) { -> 0 }
+    if md(img(M, v, 2) + dz) != pz(v) { -> 0 }
+    -> fixes_from(M, dx, dy, dz, i + 1)
+}
+def fixes(I M) {
+    I v <- P[0]
+    -> fixes_from(M, px(v) - img(M, v, 0), py(v) - img(M, v, 1), pz(v) - img(M, v, 2), 0)
+}
+I T <- r1loop(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I TURNS <- T[0]
+I MIRRORS <- T[1]
+I TURN_ORDER1 <- T[3]
+I TURN_ORDER2 <- T[4]
+I TURN_ORDER3 <- T[5]
+I TURN_ORDER4 <- T[6]
+I TURN_ORDER6 <- T[8]
+I TURN_ORDER5_7_8 <- T[7] + T[9] + T[10]
+I MIRROR_ORDER2 <- T[18]
+I MIRROR_ORDER4 <- T[20]
+I MIRROR_ORDER6 <- T[22]
+I FOLD_SELF_SYMMETRIES <- T[30]
+I TRANSLATIONS <- 8 * 8 * 8
+I SAME_SCORE_COPIES <- (TURNS + MIRRORS) * TRANSLATIONS / FOLD_SELF_SYMMETRIES
+// his five turns on the cube: 90 (order 4), 120 (3), 180 (2), 360 (1) present as turns; 300 (order 6) as a turn?
+I HAS_90 <- 0
+if TURN_ORDER4 > 0 { HAS_90 <- 1 }
+I HAS_120 <- 0
+if TURN_ORDER3 > 0 { HAS_120 <- 1 }
+I HAS_180 <- 0
+if TURN_ORDER2 > 0 { HAS_180 <- 1 }
+I HAS_300_AS_TURN <- 0
+if TURN_ORDER6 > 0 { HAS_300_AS_TURN <- 1 }
+I HAS_300_AS_MIRROR_TURN <- 0
+if MIRROR_ORDER6 > 0 { HAS_300_AS_MIRROR_TURN <- 1 }
+I HAS_360 <- TURN_ORDER1

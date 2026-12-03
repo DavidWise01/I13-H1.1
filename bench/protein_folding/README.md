@@ -1167,3 +1167,11 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - **His five, each as a whole-number turn in its own lattice** (square for 90, hexagonal for 120 and 300): orders 4, 3, 2, 6, 1. Traces 0, −1, −2, 1, 2, **each possible trace used exactly once**.
 - **Five bodies, one turn each per tick:** all home together at **tick 12** (the lcm of 4, 3, 2, 6, 1, checked here by stepping, not assumed).
 - **His pairing** weak→90, medium→120, strong→180, fission→300, fusion→360 is kept as stated: a model's assignment, not derived [AMBER].
+
+## v0+47 (2026-12-02): the five turns on the folding cube
+**`cube_turns.i13` (hand-written) [LIT, numpy agrees].** Search: every 3 × 3 matrix with entries −1..1 whose rows are unit length and at right angles.
+- **48 symmetries:** 24 turns (det +1) and 24 turn-plus-mirrors (det −1).
+- **Turn orders:** 1 ×1, 2 ×9, 3 ×8, 4 ×6, **6 ×0**; no 5, 7 or 8. Turn-plus-mirror orders: 2 ×10, 4 ×6, 6 ×8.
+- **His five on the cube:** 90° (order 4), 120° (order 3, about the body diagonals), 180° and 360° are present as true turns. **300° (six-fold) is absent as a turn**; it exists only fused with a mirror (8 such). The flat crystal allows all five; the folding cube keeps four cleanly.
+- **The sealed −252 fold:** only the identity carries it onto itself, up to sliding round the torus. So it has **48 × 512 = 24,576 same-score copies** on the L = 8 torus. A future archivist can file a canonical form and spot duplicates.
+- **Known-bad (Python side):** an 8-bead straight ring along x registers 8 self-symmetries, so the detector makes noise when symmetry is there.
