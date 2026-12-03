@@ -1,0 +1,6 @@
+# TOMBSTONE: the make-room move as a breaker of −254 (2026-12-03)
+- WHAT IT WAS: runner v0+18 `--room P`. Cut 16–24 beads around a sticky bead and re-thread them bead by bead through the holes they left, each next cell chosen with odds exp(new contacts / temperature) among cells that can still reach the far end. Built because the pivot (0.9% legal) could not move a 59%-full fold.
+- KILLED BY: four runs from −254 (cool seeds 991, 992 at thi 0.25; warm seeds 993, 994 at thi 0.6): all end at −254, bead for bead the start. From scratch (seed 995, 60 s) room −240 vs plain −239: a one-point tie on one seed.
+- CAUSE: not legality. The move is live: about 1 in 3 proposals walks through legally, and at full heat an accepted move shifts 18 beads. At cool heat only 0.6% of walked-through moves are kept, and they shift 2.3 beads; at thi 0.6 the fold melts to −220s. Re-threading any 20-bead stretch of the −254 fold costs contacts. The basin is deep, not the room small.
+- REPLACED BY: the tool stays in the runner (it is not dead, its claim is). Next: many cuts at once (two stretches swapped), or proof that −254 is near the ceiling for this torus.
+- WHY IT'S KEPT: the pivot died from no room; this died with room to spare. Two different deaths, same fold. Measure which wall you hit.

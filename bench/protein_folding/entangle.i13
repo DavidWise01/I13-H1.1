@@ -1,0 +1,38 @@
+// ENTANGLE v0 (2026-12-03): hand-written I-13. Entangled partners on the chain: bead i and bead 299 - i share one joint state
+// and always answer opposite (the singlet). A bond is a pair answering opposite (up meets down). Header: H[300] (1 sticky),
+// SP[300] (1 up, 0 down). Counts what the deal makes possible before any fold: how many sticky pairs CAN bond, and whether
+// the deal really is locked partner-to-partner.
+def cnt(I i, I want, I acc) {
+    if i >= 300 { -> acc }
+    I t <- 0
+    if H[i] == 1 { if SP[i] == want { t <- 1 } }
+    -> cnt(i + 1, want, acc + t)
+}
+I UP <- cnt(0, 1, 0)
+I DN <- cnt(0, 0, 0)
+I NS <- UP + DN
+// any two sticky beads: they can bond only if one is up and one down. Opposite pairs = UP x DN out of NS(NS-1)/2.
+I OPP_PAIRS <- UP * DN
+I ALL_PAIRS <- NS * (NS - 1) / 2
+I CAN_BOND_FRACTION <- OPP_PAIRS / ALL_PAIRS
+// the partners: i with 299 - i, for i < 150
+def lock(I i, I acc) {
+    if i >= 150 { -> acc }
+    I t <- 0
+    if SP[i] != SP[299 - i] { t <- 1 }
+    -> lock(i + 1, acc + t)
+}
+I LOCKED_PARTNERS <- lock(0, 0)
+def sticky_pairs(I i, I all, I opp) {
+    if i >= 150 { -> all * 1000 + opp }
+    I a <- 0
+    I o <- 0
+    if H[i] == 1 { if H[299 - i] == 1 { a <- 1
+        if SP[i] != SP[299 - i] { o <- 1 } } }
+    -> sticky_pairs(i + 1, all + a, opp + o)
+}
+I SP2 <- sticky_pairs(0, 0, 0)
+I STICKY_PARTNERS <- (SP2 - SP2 % 1000) / 1000
+I STICKY_PARTNERS_OPPOSITE <- SP2 % 1000
+I ENTANGLED <- 0
+if LOCKED_PARTNERS == 150 { ENTANGLED <- 1 }

@@ -422,6 +422,52 @@ fn regrow(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, len: usiz
     true
 }
 
+/// v0+18 (2026-12-03): --room P. With probability P a move is a MAKE-ROOM re-thread: cut a stretch of 16 to 24 beads around a
+/// sticky bead and grow it back bead by bead through the holes it left and any empty cell, choosing each next cell with odds
+/// exp(new weighted contacts / temperature) among the cells that can still reach the far end. A blind 20-bead walk almost never
+/// lands well in a 59%-full box; a leaning walk makes room where the contacts are. Proposes only; Metropolis judges the total.
+static ROOM: OnceLock<f64> = OnceLock::new();
+fn room(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -> bool {
+    out.clear();
+    let n = nn();
+    let len = 16 + rng.below(9);
+    if len + 2 >= n { return false; }
+    let mut h = rng.below(n); let mut tries = 0;
+    while !ch.h[h] { h = rng.below(n); tries += 1; if tries > 64 { return false; } }
+    let s = { let back = rng.below(len); if h < back + 1 { 1 } else { (h - back).min(n - len - 1) } };
+    let e = s + len;
+    let (from, t) = (s - 1, e);
+    let mut cur = ch.p[from];
+    let mut used: Vec<([i32; 3], usize)> = Vec::with_capacity(len);
+    for b in s..e {
+        let left = (e - 1 - b) as i32;
+        let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
+        for d in DIRS.iter() {
+            let q = add(cur, *d);
+            if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
+            if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
+            let dt = tdist(q, ch.p[t]);
+            if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
+            let mut g = 0;
+            if ch.h[b] {
+                for d2 in DIRS.iter() {
+                    let r = add(q, *d2);
+                    let who = match ch.at(r) { Some(o) if o < s || o >= e => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
+                    if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
+                }
+            }
+            let w = (g as f64 / temp.max(1e-6)).min(60.0).exp();
+            cand[nc] = q; wt[nc] = w; tot += w; nc += 1;
+        }
+        if nc == 0 { return false; }
+        let mut x = rng.unit() * tot; let mut k = 0;
+        while k + 1 < nc && x >= wt[k] { x -= wt[k]; k += 1; }
+        let q = cand[k];
+        out.push((b, q)); used.push((q, b)); cur = q;
+    }
+    true
+}
+
 fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
     let mut ch = Chain::new(start);
     let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
@@ -457,6 +503,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let mut stat = [[0u64; 4]; 4]; // per first letter: tries, accepted, accepted-and-better, no-change re-threads
     let quad = QUAD.get().copied().unwrap_or(false);
     let big = BIG.get().copied().unwrap_or(false);
+    let mut rst = [0u64; 5]; // v0+18 make-room: proposed, walked through, changed a bead, legal+accepted-and-changed, beads moved
     loop {
         tries += 1;
         if tries & 4095 == 0 {
@@ -479,7 +526,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         stat[what][0] += 1;
         let quarter = |rng: &mut Rng| -> usize { let n = nn(); wh * n / 4 + rng.below(((wh + 1) * n / 4 - wh * n / 4).max(1)) };
         let piv = PIVOT.get().copied().unwrap_or(0.0);
-        let proposed = if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
+        let rm = ROOM.get().copied().unwrap_or(0.0);
+        let isroom = rm > 0.0 && rng.unit() < rm;
+        let proposed = if isroom { let ok = room(&ch, &mut rng, &mut mv, temp); rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
             0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
             1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
             2 => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, false),
@@ -506,6 +555,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         for &i in &moved { ch.mark[i] = false; }
         let score = de as f64 + w * demp as f64 + bg * dbr;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
+            if isroom { let c = mv.iter().filter(|&&(i, _)| old.iter().any(|&(j, q)| j == i && q != ch.p[i])).count(); if c > 0 { rst[3] += 1; rst[4] += c as u64; } }
             e += de;
             emp += demp;
             acc += 1;
@@ -520,6 +570,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     assert_eq!(e, ch.energy(), "running energy drifted from a full recount");
     if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
     if kick > 0 { eprintln!("after kick, best reached {}", after_kick); }
+    if rst[0] > 0 { eprintln!("room: {} proposed, {} walked through, {} changed a bead, {} accepted with change (mean {:.1} beads moved), final {}", rst[0], rst[1], rst[2], rst[3], rst[4] as f64 / rst[3].max(1) as f64, e); }
     if codons {
         let nm = ["U pull", "C pull@H", "A regrow", "G regrow@H"];
         let parts: Vec<String> = (0..4).map(|w| format!("{} {}/{}/{}/{}", nm[w], stat[w][0], stat[w][1], stat[w][2], stat[w][3])).collect();
@@ -560,6 +611,7 @@ fn main() {
         FW.set([v[0], v[1], v[2], v[3]]).unwrap();
     }
     PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
+    ROOM.set(a.iter().position(|s| s == "--room").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     PIVOT.set(a.iter().position(|s| s == "--pivot").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--cone") {
         let v: Vec<i32> = a[i + 1].split(',').map(|x| x.parse().expect("--cone takes V,HIN,HQUAD")).collect();

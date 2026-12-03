@@ -1976,3 +1976,47 @@ The mean curve crosses ⅓ at **54.4°** (linear interpolation); predicted 54.74
   - unentangled pair (both up along z): CHSH 1.414;
   - classical limit (all 16 ready-answer sets): **2**.
 - **For the fold [AMBER, measurement only]:** palindrome partners (i, 299 − i) that are both sticky: 35. Touching in the −254 fold: 0.
+
+---
+## v0+80 (2026-12-03): the whole book in I-13 SHA-256, entangled partners in the fold, a make-room move
+
+Called before running: entangled and independent spins within 5%; blind −254 fold ≈ 254 under either; partners touch fewer than 5 times.
+
+### The whole book through I-13's SHA-256 [LIT]
+- All 15 lines: I-13 re-derives each chain hash from the previous chain + the line. **15 of 15 CHAIN_MATCH = 1**, each equal to Python. About 3.93M steps per line, 59M in all.
+- **Known-bad:** line 1 with 254 → 253: CHAIN_MATCH = 0.
+- The new line 16 (below) was checked the same way the moment it was sealed: CHAIN_MATCH = 1.
+
+### Entangled partners in the fold (`entangle.i13` + `entangle.sh`) [LIT]
+- **Rule (first principles):** a bond is a pair answering opposite: an up bead (force 48: input x, output w) meets a down bead (84: input w, output x); weight 2. Up–up and down–down weigh 0.
+- **Entangled deal:** beads 0–149 dealt up/down; bead 299 − i always the opposite of bead i (the singlet). **Independent deal:** every bead dealt alone.
+- **I-13 counts per deal:**
+
+| deal | locked partners | sticky partners opposite | sticky pairs able to bond |
+|---|---|---|---|
+| ent1 | 150/150 | 35/35 | 0.502 |
+| ent2 | 150/150 | 35/35 | 0.502 |
+| ind1 | 74/150 | 21/35 | 0.503 |
+| ind2 | 83/150 | 13/35 | 0.503 |
+| **same (known-bad)** | 0 | 0/35 | **0** |
+
+- **Blind −254 fold** scored under each deal: 254, 256, 252, 276. Chance, as called. Under "same": 0.
+- **Folded (seed 971, 60 s, heat ×1):** ent1 **382**, ent2 **390**; ind1 **386**, ind2 **388**. I-13 judge = Python mirror on all four. Entangled mean 386 vs independent 387: **no effect, as called.**
+- **Partner touches:** ent 2, 1; ind 1, 3. Entanglement does not pull partners together: they sit 2 to 297 beads apart along the chain.
+- **What the folds did learn:** 191–195 of 205–214 contacts are opposite pairs (92%), against 50% by chance. The fold sorts itself so that touching pairs answer opposite, whether or not they are partners.
+- **Sealed:** BOOK line 16 `entangled 390`, chain `e84a8101015173c3`.
+
+### Make-room move (runner v0+18, `--room P`) [move LIT · claim DEAD]
+- Cut 16–24 beads at a sticky bead; re-thread through the holes, leaning to contacts (odds exp(gain/T)).
+
+| heat | walked through | kept with change | beads moved | final |
+|---|---|---|---|---|
+| 0.25 | 34% | 0.6% of those | 2.3 | −254, −253 |
+| 0.6 | 33% | 1.3% | 5.1 | −228, −219 |
+| 1000 | 25% | ~100% | 18.1 | −75, −87 |
+
+- From −254: four runs (991–994) all end at −254.
+- From scratch, seed 995, 60 s: with room −240, plain −239. A tie on one seed.
+- Tombstone: `graveyard_room.md`.
+
+**LEDGER v0+80:** about 20 calls. 16 I-13 SHA runs (63M steps) + 1 for line 16; 5 I-13 entangle runs (135k steps); 4 entangled folds + 4 I-13 judges; 4 room runs from −254, 3 room probes, 2 from-scratch runs. **Waste:** 2 mirror calls with missing arguments; one from-scratch run killed by an environment restart and rerun (60 s).
