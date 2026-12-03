@@ -1,0 +1,74 @@
+// MANDEL WALK v0 (2026-12-03): hand-written I-13. Walk c along the real axis from 0, both ways. For each c iterate
+// z <- z*z + c from z = 0. ESCAPE n = |z| passed 2 at step n (left the set). Otherwise burn in, then look for the
+// smallest p with |z_(k+p) - z_k| < 1e-9: that is the cycle the orbit repeats (0 = no repeat found up to 64: chaos).
+// Then the ruler made cyclic: a log ruler's fractional part repeats every decade (1, 10, 100 sit on the same spot),
+// so the 0-to-Planck ruler wraps onto a circle: 34.79 decades = 34 full turns + 0.79. Beads per turn, and where the
+// visible band sits on the circle.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def burn(I z, I c, I n) {
+    if ab(z) > 2 { -> 100 + n }
+    if n >= 3000 { -> z }
+    -> burn(z * z + c, c, n + 1)
+}
+def escapes_at(I z, I c, I n) {
+    if ab(z) > 2 { -> n }
+    if n >= 3000 { -> 0 }
+    -> escapes_at(z * z + c, c, n + 1)
+}
+def step_p(I z, I c, I p) {
+    if p == 0 { -> z }
+    -> step_p(z * z + c, c, p - 1)
+}
+def period(I z, I c, I p) {
+    if p > 64 { -> 0 }
+    if ab(step_p(z, c, p) - z) < 0.000000001 { -> p }
+    -> period(z, c, p + 1)
+}
+def walk(I c) {
+    I e <- escapes_at(0, c, 0)
+    if e > 0 { -> 0 - e }
+    -> period(burn(0, c, 0), c, 1)
+}
+// right of 0: positive = cycle length, negative = escaped at that step
+I R_0_10 <- walk(0.1)
+I R_0_20 <- walk(0.2)
+I R_0_25 <- walk(0.25)
+I R_0_26 <- walk(0.26)
+I R_0_30 <- walk(0.3)
+I R_0_50 <- walk(0.5)
+I R_1_00 <- walk(1)
+// left of 0
+I L_0_50 <- walk(-0.5)
+I L_1_00 <- walk(-1)
+I L_1_30 <- walk(-1.3)
+I L_1_38 <- walk(-1.38)
+I L_1_395 <- walk(-1.395)
+I L_1_45 <- walk(-1.45)
+I L_1_75 <- walk(-1.75)
+I L_1_76 <- walk(-1.76)
+I L_1_90 <- walk(-1.9)
+I L_2_10 <- walk(-2.1)
+// c = -2: 0 -> -2 -> 2 -> 2 -> 2 ... the orbit lands on a fixed point after 2 steps (it repeats, but 0 is not on the cycle)
+I L_2_00_Z3 <- step_p(0, -2, 3)
+I L_2_00_Z9 <- step_p(0, -2, 9)
+// KNOWN-BAD: the cycle test must refuse a wrong length. At c = -1 the cycle is 0, -1, 0, -1: length 2, never 3.
+I KB_C_MINUS1_LEN3_HOLDS <- 0
+if ab(step_p(burn(0, -1, 0), -1, 3) - burn(0, -1, 0)) < 0.000000001 { KB_C_MINUS1_LEN3_HOLDS <- 1 }
+// the cyclic ruler
+I DECADES <- 34.7915
+I PER_BEAD <- DECADES / 299
+def whole(I x, I n) {
+    if x < 1 { -> n }
+    -> whole(x - 1, n + 1)
+}
+I FULL_TURNS <- whole(DECADES, 0)
+I LEFTOVER_TURN <- DECADES - FULL_TURNS
+I BEADS_PER_TURN <- 1 / PER_BEAD
+// visible light, 700 nm and 400 nm, as places on the circle (fractional part of log10 of the length in metres):
+// log10(7e-7) = -6.1549 -> 1 - 0.1549 = 0.8451 ; log10(4e-7) = -6.3979 -> 0.6021. Arc = 0.243 of a turn.
+I VISIBLE_FROM <- 1 - 0.1549
+I VISIBLE_TO <- 1 - 0.3979
+I VISIBLE_ARC_OF_A_TURN <- VISIBLE_FROM - VISIBLE_TO

@@ -1380,3 +1380,26 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **Known-bad:** a bead moved into another's cell → collisions 1, broken bonds 2, LEGAL 0.
 - **Waste:** one stray 60-second run on the default 731 chain (`--help` read as seconds). The output was moved out of the repo, not committed.
 - Files: `archive/torus/pinwheel/` (colours.txt, p401–403, q411).
+
+## v0+59 (2026-12-03): the walk that repeats
+**Flags:**
+- "torrodial" → toroidal.
+- "diodic" read as one-way, like a diode (in maths: an irreversible map).
+- "walk mandel from 0 to the right … repeat": on the real axis the set is [−2, ¼]. Walking right you exit at ¼. The repeating is on the left. **DEAD as stated; LIT mirrored.**
+
+**`mandel_walk.i13` (hand-written), 2.6M steps:** iterates z ← z² + c from 0. It reports the step at which the orbit escapes (negative), or the smallest cycle length p ≤ 64 with |z_(k+p) − z_k| < 1e-9 after 3000 steps of burn-in.
+
+| c | 0.1 | 0.2 | 0.25 | 0.26 | 0.3 | 0.5 | 1 |
+|---|---|---|---|---|---|---|---|
+| result | 1 | 1 | none | esc 30 | esc 12 | esc 5 | esc 3 |
+
+| c | −0.5 | −1 | −1.3 | −1.38 | −1.395 | −1.45 | −1.75 | −1.76 | −1.9 | −2.1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| result | 1 | 2 | 4 | 8 | 16 | none | none | 3 | none | esc 1 |
+
+- Python agrees on all 17 points. **LIT**
+- **Edges [AMBER, a limit of the instrument]:** c = ¼ and c = −1.75 are where a cycle is born; it closes too slowly for 3000 steps. "None" there is not chaos.
+- c = −2: 0 → −2 → 2 → 2 … the orbit lands on a fixed point after 2 steps, but 0 is not on the cycle.
+- **Known-bad:** at c = −1 the cycle-of-3 test must fail; it does (0).
+
+**The cyclic ruler [LIT]:** a log ruler's fractional part repeats every decade, so 1 m to Planck is a coil of 34 full turns + 0.7915, at 8.59 beads per turn. Visible light sits from 0.602 to 0.845 of a turn, an arc of 0.243.
