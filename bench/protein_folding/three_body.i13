@@ -1,0 +1,129 @@
+// THREE BODY v0 (2026-12-03; half-way tie fixed before first commit, see `lean`): hand-written I-13. {{ body ; x,y:z }}^n^n with x8, y8 : `z{v}`.
+// Each body: x and y as 8 bits of cell + 6 bits below the cell (L = 256 * 64 = 16384, wrapping: a torus), and the z slot
+// given to velocity (vx, vy). State S[0..5] = x0 y0 x1 y1 x2 y2, S[6..11] = vx0 vy0 vx1 vy1 vx2 vy2. Whole numbers only.
+// Pull between two bodies (flat gravity, 1/r): k = trunc(G * d / (r^2 + EPS)) along each axis, d the shortest way round.
+// trunc(-a) = -trunc(a), so the pull of i on j is exactly minus the pull of j on i: total momentum is conserved exactly.
+// One step: KICK (v += pull at the current x), then DRIFT (x += v, wrapped). UNDO: x -= v (wrapped), then v -= pull at that x.
+I L <- 16384
+I HALF <- 8192
+I G <- 100000
+I EPS <- 250000
+def md(I a) { -> a % L }
+def wrap(I a) { -> (a % L + L) % L }
+def shortest(I a, I b) {
+    I d <- wrap(b - a)
+    if d > HALF { -> d - L }
+    -> d
+}
+// exactly half-way round, both ways are equally short: the two pulls along that axis cancel, so its direction is 0.
+// (v0 used shortest() for direction too; at d = HALF both bodies saw the other ahead of them and momentum drifted: 0 -> 22.)
+def lean(I a, I b) {
+    I d <- shortest(a, b)
+    if d == HALF { -> 0 }
+    -> d
+}
+def tdiv(I a, I b) {
+    if a >= 0 { -> (a - a % b) / b }
+    -> 0 - ((0 - a) - (0 - a) % b) / b
+}
+// pull on body i from body j along x (axis 0) or y (axis 1)
+def pull(I S, I i, I j, I ax) {
+    I dx <- shortest(S[2 * i], S[2 * j])
+    I dy <- shortest(S[2 * i + 1], S[2 * j + 1])
+    I d <- lean(S[2 * i], S[2 * j])
+    if ax == 1 { d <- lean(S[2 * i + 1], S[2 * j + 1]) }
+    -> tdiv(G * d, dx * dx + dy * dy + EPS)
+}
+def kick(I S, I sign) {
+    I a0x <- pull(S, 0, 1, 0) + pull(S, 0, 2, 0)
+    I a0y <- pull(S, 0, 1, 1) + pull(S, 0, 2, 1)
+    I a1x <- pull(S, 1, 0, 0) + pull(S, 1, 2, 0)
+    I a1y <- pull(S, 1, 0, 1) + pull(S, 1, 2, 1)
+    I a2x <- pull(S, 2, 0, 0) + pull(S, 2, 1, 0)
+    I a2y <- pull(S, 2, 0, 1) + pull(S, 2, 1, 1)
+    S[6] <- S[6] + sign * a0x
+    S[7] <- S[7] + sign * a0y
+    S[8] <- S[8] + sign * a1x
+    S[9] <- S[9] + sign * a1y
+    S[10] <- S[10] + sign * a2x
+    S[11] <- S[11] + sign * a2y
+    -> S
+}
+def drift(I S, I sign, I k) {
+    if k > 5 { -> S }
+    S[k] <- wrap(S[k] + sign * S[6 + k])
+    -> drift(S, sign, k + 1)
+}
+def fwd(I S, I n) {
+    if n == 0 { -> S }
+    -> fwd(drift(kick(S, 1), 1, 0), n - 1)
+}
+def back(I S, I n) {
+    if n == 0 { -> S }
+    -> back(kick(drift(S, -1, 0), -1), n - 1)
+}
+def runf(I S, I n) {
+    if n <= 400 { -> fwd(S, n) }
+    -> runf(fwd(S, 400), n - 400)
+}
+def runb(I S, I n) {
+    if n <= 400 { -> back(S, n) }
+    -> runb(back(S, 400), n - 400)
+}
+def diff(I A, I B, I k, I s) {
+    if k > 11 { -> s }
+    I d <- A[k] - B[k]
+    if d < 0 { d <- 0 - d }
+    -> diff(A, B, k + 1, s + d)
+}
+// z{ starting vector {{ x,y || x,y }} }: each body is entered as two points, TAIL || HEAD. It starts at the tail; its
+// starting velocity is head - tail (the step it would take with no pull). Z[0..3] = body 0 tail x, tail y, head x, head y, ...
+I Z <- [4000, 4000, 4030, 3980, 12000, 5000, 11990, 5035, 8000, 12000, 7980, 11985]
+def from_z(I Z) {
+    -> [Z[0], Z[1], Z[4], Z[5], Z[8], Z[9], Z[2] - Z[0], Z[3] - Z[1], Z[6] - Z[4], Z[7] - Z[5], Z[10] - Z[8], Z[11] - Z[9]]
+}
+I S0 <- from_z(Z)
+I N <- 500
+I SF <- runf(S0, N)
+I SB <- runb(SF, N)
+I RETURN_ERROR <- diff(S0, SB, 0, 0)
+I MOMENTUM_X_START <- S0[6] + S0[8] + S0[10]
+I MOMENTUM_Y_START <- S0[7] + S0[9] + S0[11]
+I MOMENTUM_X_END <- SF[6] + SF[8] + SF[10]
+I MOMENTUM_Y_END <- SF[7] + SF[9] + SF[11]
+I BODY0_X_END <- SF[0]
+I BODY0_Y_END <- SF[1]
+I BODY0_VX_END <- SF[6]
+I DISTANCE_TRAVELLED_CHECK <- diff(S0, SF, 0, 0)
+// KNOWN-BAD: undo in the wrong order (kick back before drifting back). The pull is then taken at the wrong place, so the
+// walk must NOT come home exactly.
+def back_wrong(I S, I n) {
+    if n == 0 { -> S }
+    -> back_wrong(drift(kick(S, -1), -1, 0), n - 1)
+}
+def runbw(I S, I n) {
+    if n <= 400 { -> back_wrong(S, n) }
+    -> runbw(back_wrong(S, 400), n - 400)
+}
+I KB_WRONG_ORDER_RETURN_ERROR <- diff(S0, runbw(SF, N), 0, 0)
+// CHAOS: move body 0's HEAD by one unit (1/64 of a cell) and walk both; the gap (sum over positions, shortest way round)
+def gapx(I A, I B, I k, I s) {
+    if k > 5 { -> s }
+    I d <- shortest(A[k], B[k])
+    if d < 0 { d <- 0 - d }
+    -> gapx(A, B, k + 1, s + d)
+}
+I Z2 <- Z
+Z2[2] <- Z2[2] + 1
+I A8 <- fwd(S0, 8)
+I B8 <- fwd(from_z(Z2), 8)
+I GAP_AT_8 <- gapx(A8, B8, 0, 0)
+I A32 <- fwd(A8, 24)
+I B32 <- fwd(B8, 24)
+I GAP_AT_32 <- gapx(A32, B32, 0, 0)
+I A64 <- fwd(A32, 32)
+I B64 <- fwd(B32, 32)
+I GAP_AT_64 <- gapx(A64, B64, 0, 0)
+I A128 <- fwd(A64, 64)
+I B128 <- fwd(B64, 64)
+I GAP_AT_128 <- gapx(A128, B128, 0, 0)

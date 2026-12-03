@@ -1491,3 +1491,30 @@ Going round q times, mᑫ = 1 and u^q is unchanged by the turn to leading order,
 - **β ≠ 0 [LIT through q = 6; AMBER beyond].**
 - **Known-bad:** composing 4 times with a 1/5 turn does not cancel (lower coefficients up to 6.98).
 - **Not yet expanded [AMBER]:** the bulb cycles (−1¼, −1 ± ¼i) need the same series on the cycle's return map. The argument is identical; the expansion has not been run.
+
+## v0+65 (2026-12-03): three bodies, one way home
+**His notation:** `{{ body ; x,y:z }}^{{n}}^{{n}}`, with x8, y8 : `z{v}`, and z = the starting vector `{{ x,y || x,y }}`.
+
+**Reading [AMBER]:**
+- x, y: 8 bits of cell plus 6 bits below the cell, on a plane that wraps (a torus, L = 16384).
+- z: each body's starting vector, tail ‖ head. Velocity = head − tail, the same role as z₀ in z² + c.
+- n × n: 3 bodies × their slots.
+
+**Flags:**
+- "the three body problem" is the accepted name (three masses under mutual gravity; no general closed form; chaotic).
+- With z given to the start, the motion is flat, and flat-plane gravity falls off as 1/r. Pull: k = trunc(G·d / (r² + ε)), G = 10⁵, ε = 2.5 × 10⁵.
+
+**`three_body.i13` (hand-written), whole numbers only.** Each step is KICK (v += pull at x), then DRIFT (x += v, wrapped). To undo a step: x −= v, then v −= pull at that x.
+
+| check | result |
+|---|---|
+| 500 forward, 500 back | return error **0** [LIT] |
+| total momentum, start / end | 0, 0 / 0, 0, exactly [LIT] |
+| known-bad: undo in the wrong order | 32,362 off [LIT] |
+| 1-unit nudge of body 0's head: gap at steps 8 / 32 / 64 / 128 | 8 / 410 / 6,556 / 21,732 [LIT] |
+| doubling time (steps 8 → 64) | ≈ 5.8 steps [LIT] |
+
+- Python agrees on every number (also 2,000 forward / back: return error 0).
+- **Fixed before commit [DEAD → tombstone in the README only]:** at exactly half-way round (d = 8192), both directions are equally short, so each body saw the other ahead of it. Momentum drifted 0 → 22 in Python. Rule: at half-way the two pulls cancel, so that axis contributes 0 (`lean`).
+- **Repeat [LIT, by counting]:** the step is a bijection on a finite set (positions mod L; velocities bounded in practice). So the orbit must return exactly to its start, with no transient. The period is not measured: the state space is about 2^84 at these sizes.
+- **Cost:** 8.4M steps; one run lost to the 8M cap (2,000 steps cut to 500).
