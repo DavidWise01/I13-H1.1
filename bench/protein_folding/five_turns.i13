@@ -1,0 +1,85 @@
+// FIVE TURNS v0 (2026-12-02): hand-written I-13. His five degrees 90, 120, 180, 300, 360 are turns of order 4, 3, 2, 6, 1.
+// On a lattice a turn must carry lattice points to lattice points, so in lattice coordinates it is a whole-number matrix.
+// SEARCH (not quoted): every 2x2 whole-number matrix with entries -2..2 and determinant 1; which orders (smallest k with
+// M^k = I, k <= 12) occur? The claim to test: only 1, 2, 3, 4, 6 (never 5, never 8 ...).
+// Then his five, one turn per body, each in its own plane and its own lattice: square for 90, hexagonal for 120, 300.
+
+def mm(I A, I B) { -> [A[0] * B[0] + A[1] * B[2], A[0] * B[1] + A[1] * B[3], A[2] * B[0] + A[3] * B[2], A[2] * B[1] + A[3] * B[3]] }
+def is_id(I A) {
+    if A[0] != 1 { -> 0 }
+    if A[1] != 0 { -> 0 }
+    if A[2] != 0 { -> 0 }
+    if A[3] != 1 { -> 0 }
+    -> 1
+}
+def order(I M, I P, I k) {
+    if k > 12 { -> 0 }
+    if is_id(P) == 1 { -> k }
+    -> order(M, mm(P, M), k + 1)
+}
+// tally orders 1..12 over all 625 matrices with determinant 1
+def tally(I t, I T) {
+    if t >= 625 { -> T }
+    I a <- (t - t % 125) / 125 - 2
+    I b <- ((t - t % 25) / 25) % 5 - 2
+    I c <- ((t - t % 5) / 5) % 5 - 2
+    I d <- t % 5 - 2
+    if a * d - b * c != 1 { -> tally(t + 1, T) }
+    I M <- [a, b, c, d]
+    I o <- order(M, M, 1)
+    if o > 0 { T[o] <- T[o] + 1 }
+    -> tally(t + 1, T)
+}
+I T <- tally(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I ORDER1 <- T[1]
+I ORDER2 <- T[2]
+I ORDER3 <- T[3]
+I ORDER4 <- T[4]
+I ORDER5 <- T[5]
+I ORDER6 <- T[6]
+I ORDER7 <- T[7]
+I ORDER8 <- T[8]
+I ORDER9_TO_12 <- T[9] + T[10] + T[11] + T[12]
+// the reason, at the ground: a whole-number matrix has a whole-number trace, and a turn by theta has trace 2 cos theta.
+// 2 cos theta in {-2, -1, 0, 1, 2} gives theta in {180, 120, 90, 60, 0}: orders 2, 3, 4, 6, 1. Five-fold needs 2 cos 72.
+I TWO_COS_72_TIMES_1000 <- 618
+// HIS FIVE, each as a whole-number turn in its own lattice
+I R90 <- [0, -1, 1, 0]
+I R120 <- [0, -1, 1, -1]
+I R180 <- [-1, 0, 0, -1]
+I R300 <- [1, 1, -1, 0]
+I R360 <- [1, 0, 0, 1]
+I ORD_90 <- order(R90, R90, 1)
+I ORD_120 <- order(R120, R120, 1)
+I ORD_180 <- order(R180, R180, 1)
+I ORD_300 <- order(R300, R300, 1)
+I ORD_360 <- order(R360, R360, 1)
+I TRACE_90 <- R90[0] + R90[3]
+I TRACE_120 <- R120[0] + R120[3]
+I TRACE_180 <- R180[0] + R180[3]
+I TRACE_300 <- R300[0] + R300[3]
+I TRACE_360 <- R360[0] + R360[3]
+// five bodies, each doing its own turn once per tick: first tick when all five are home together
+def mpow(I M, I k) {
+    if k == 0 { -> [1, 0, 0, 1] }
+    -> mm(M, mpow(M, k - 1))
+}
+def all_home(I t) {
+    if is_id(mpow(R90, t)) == 0 { -> 0 }
+    if is_id(mpow(R120, t)) == 0 { -> 0 }
+    if is_id(mpow(R180, t)) == 0 { -> 0 }
+    if is_id(mpow(R300, t)) == 0 { -> 0 }
+    if is_id(mpow(R360, t)) == 0 { -> 0 }
+    -> 1
+}
+def first_home(I t) {
+    if t > 100 { -> -1 }
+    if all_home(t) == 1 { -> t }
+    -> first_home(t + 1)
+}
+I ALL_FIVE_HOME_TICK <- first_home(1)
+// his mapping of influences to turns, kept as stated (AMBER: a model's assignment, not derived)
+// weak -> 90 (order 4) · medium -> 120 (order 3) · strong -> 180 (order 2) · fission -> 300 (order 6) · fusion -> 360 (order 1)
+// KNOWN-BADS: a 72-degree (five-fold) turn has no whole-number form, and the search must find no order 5 or 8
+I KB_ORDER5_FOUND <- ORDER5
+I KB_ORDER8_FOUND <- ORDER8

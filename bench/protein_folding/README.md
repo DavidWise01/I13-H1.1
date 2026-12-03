@@ -1155,3 +1155,15 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - Rank (most independent turns): 5 in 11-D, 1 in 3-D. Known-bad: two bodies sharing an axis (nested in the same 3-D) do **not** commute, matching v0+38's J/K. A sixth body does not fit in 11-D.
 - **When the whole system first returns** (body k turns every k ticks, so one lap = 4k ticks): **144 ticks**, by stepping. Turn counts at 144: 144, 72, 48, 36, 28, all multiples of 4.
 - **Self-correction [caught by a second method]:** the lcm shortcut predicted 240. It wrongly required every body to sit on a lap boundary at the same tick. A body that finishes early waits at home until its next turn (body 5: 7 laps by tick 140, still home at 144). The shortcut is DEAD; the stepping run is the measurement.
+
+## v0+46 (2026-12-02): five influences, five turns
+**Flags:**
+- **Influences:** physics has four fundamental interactions: gravity, electromagnetism, weak and strong. "Weak" and "strong" are two of them. "Medium" is read as electromagnetism, the one between them in strength. Fission and fusion are nuclear *processes*, not forces. Gravity is the one absent.
+- **Angles:** 90°, 120°, 180°, 300°, 360° are turns of order 4, 3, 2, 6, 1, exactly the turns a lattice allows (the **crystallographic restriction**). His list is that whole set.
+
+**`five_turns.i13` (hand-written) [LIT, Python agrees]:**
+- **The search:** all 2 × 2 whole-number matrices with entries −2..2 and determinant 1. Orders found (≤ 12): 1 ×1, 2 ×1, 3 ×4, 4 ×10, 6 ×4. Orders 5, 7, 8 and 9–12: **0**. (Order 4 found ten times shows the search detects orders when they exist.)
+- **The reason at the ground:** a lattice turn is a whole-number matrix, so its trace 2 cos θ is a whole number in −2..2. θ ∈ {180, 120, 90, 60, 0}. A five-fold turn would need 2 cos 72° ≈ 0.618.
+- **His five, each as a whole-number turn in its own lattice** (square for 90, hexagonal for 120 and 300): orders 4, 3, 2, 6, 1. Traces 0, −1, −2, 1, 2, **each possible trace used exactly once**.
+- **Five bodies, one turn each per tick:** all home together at **tick 12** (the lcm of 4, 3, 2, 6, 1, checked here by stepping, not assumed).
+- **His pairing** weak→90, medium→120, strong→180, fission→300, fusion→360 is kept as stated: a model's assignment, not derived [AMBER].
