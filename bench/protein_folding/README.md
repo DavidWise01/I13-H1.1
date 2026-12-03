@@ -1752,3 +1752,57 @@ Base 8 and base 10 agree within about 5% at matching scales. The roughness belon
 - **Strong breath: DEAD** as a search aid (tombstone: `graveyard_strong_breath.md`).
 - **Gentle breath:** within noise [AMBER, 3 seeds].
 - **Next:** an uneven breath, which does not cancel.
+
+## v0+74 (2026-12-03): five jobs: three breaths, forces by strength, gyroscopes
+**His line:** the three options, plus "make them gyroscopic and have a shadow that tethers to spacetime/fabric".
+
+**Concept flags:**
+- **Gyroscopic rigidity:** a spinning body keeps its axis fixed in space, held by the inertial frame.
+- **Shadow and tether [AMBER, our reading]:** the bead's spin axis (its invisible pointer) is tethered to the fabric, i.e. the lattice, not to the chain.
+- **Forces by rank [AMBER]:** real strengths span about 10³⁹, too wide to use as weights, so they are weighted by rank: w 1, x 2, y 3, z 4.
+
+**Runner v0+14:**
+- `--breath-duty D`: contract for the fraction D of each breath.
+- `--breath-plain`: only plain beads breathe.
+- `--fweights a,b,c,d`: weights for the four forces.
+- `--spins DIGITS`: axis 0/1/2 per bead. A contact along axis d bonds only if neither bead spins about d.
+- The weight now takes the contact's direction.
+
+**`spins.i13` (hand-written):** sticky bead s spins about s mod 3, giving 51 / 51 / 50. Checksum 23328 in both I-13 and Python.
+- **Chance of passing the gate:** same axis (1/3) × 4/6 + different axes (2/3) × 2/6 = 8/18 = 44%.
+
+**`force10_referee.i13` + `force10_judge.sh`:** weights, spin gate, per-force bond counts.
+- Known-bad: a same-axis contact along that axis is refused.
+- With weights 1,1,1,1 and no spins it reproduces k901 = 613.
+
+**Breaths (forces8, scored on unweighted bonds, seeds 901 / 902 / 903):**
+
+| breath | scores | mean |
+|---|---|---|
+| none | 613 / 601 / 603 | 605.7 |
+| even, gentle | 601 / 606 / 591 | 599.3 |
+| lopsided `--breath-duty 0.625` | 591 / 591 / 588 | 590.0 |
+| plain beads only | 589 / 585 / 603 | 592.3 |
+
+Every breath is below no breath. **DEAD** as search aids at these settings (3 seeds each).
+
+**Forces weighted 1,2,3,4 (judged by I-13):**
+
+| run | scores |
+|---|---|
+| old heat | 1365 / 1373 / 1350, below unweighted k901 judged the same way (1503): **DEAD**, see `graveyard_cold_weights.md` |
+| heat × 2.5 (`--thi 4 --tlo 0.7`) | **1533 / 1550 / 1556** |
+| W903 bonds by force (w / x / y / z) | 138 / 135 / 156 / 170: leans on the strong channels |
+| sealed −254, blind | 1284 |
+
+**Gyroscopic (weighted + spins, heat × 2.5):**
+
+| fold | score | contacts passing the equator gate |
+|---|---|---|
+| G901 | **1116** | 142 of 178 = **80%** |
+| G902 | 1081 | 134 / 156 |
+| G903 | 1080 | 133 / 158 |
+| sealed −254, blind | 522 | 105 / 254 = **41%** (chance 44%) |
+
+- At the old heat the gyroscopic runs gave 988 / 951 / 953.
+- G901 bonds by force (w / x / y / z): 87 / 104 / 107 / 125.

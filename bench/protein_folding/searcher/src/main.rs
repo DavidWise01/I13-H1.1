@@ -140,7 +140,7 @@ impl Chain {
             if !self.h[i] { continue; }
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
-                    if j > i + 1 && self.h[j] { c += weight(i, j); }
+                    if j > i + 1 && self.h[j] { c += weightd(i, j, d); }
                 }
             }
         }
@@ -150,14 +150,17 @@ impl Chain {
     /// else expands. Touching beads both contracting: gravity pulls (-1); both expanding: void pushes (+1); else 0.
     /// Contacts touching the moved beads, each counted once. A SEARCH bias only: never part of the scored energy.
     fn breathe(&self, moved: &[usize], ph: f64, lam: f64) -> f64 {
-        let sg = |i: usize| -> f64 { if (ph + i as f64 / lam).fract() < 0.5 { 1.0 } else { -1.0 } };
+        let (duty, plain_only) = BREATH2.get().copied().unwrap_or((0.5, false));
+        // v0+14: --breath-duty D contracts for the fraction D of each breath (0.5 = even, which cancels);
+        // --breath-plain lets only plain beads breathe (sticky beads hold still: 0)
+        let sg = |i: usize| -> f64 { if plain_only && self.h[i] { 0.0 } else if (ph + i as f64 / lam).fract() < duty { 1.0 } else { -1.0 } };
         let mut c2 = 0.0;
         for &i in moved {
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
                     if (j as isize - i as isize).abs() > 1 {
                         let (si, sj) = (sg(i), sg(j));
-                        if si == sj { c2 += si * if self.mark[j] { 1.0 } else { 2.0 }; }
+                        if si == sj && si != 0.0 { c2 += si * if self.mark[j] { 1.0 } else { 2.0 }; }
                     }
                 }
             }
@@ -172,7 +175,7 @@ impl Chain {
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
                     if (j as isize - i as isize).abs() > 1 && self.h[j] {
-                        c2 += weight(i, j) * if self.mark[j] { 1 } else { 2 };
+                        c2 += weightd(i, j, d) * if self.mark[j] { 1 } else { 2 };
                     }
                 }
             }
@@ -300,10 +303,27 @@ static COL8: OnceLock<Vec<u8>> = OnceLock::new();
 static FORCES: OnceLock<Vec<u8>> = OnceLock::new();
 /// v0+13: --breath G PERIOD LAMBDA : breath strength G, one breath every PERIOD seconds, phase wave of LAMBDA beads
 static BREATH: OnceLock<(f64, f64, f64)> = OnceLock::new();
+static BREATH2: OnceLock<(f64, bool)> = OnceLock::new();
+/// v0+14 (2026-12-03): --fweights a,b,c,d weighs bonds on w, x, y, z (integers; default 1,1,1,1).
+/// --spins DIGITS gives every bead a spin axis 0 (x), 1 (y), 2 (z), held fixed in the lattice (gyroscopic rigidity: the
+/// axis is tethered to the fabric, not the chain). A contact bonds only if its direction is perpendicular to BOTH axes.
+static FW: OnceLock<[i32; 4]> = OnceLock::new();
+static SPINS: OnceLock<Vec<u8>> = OnceLock::new();
+fn axis_of(d: [i32; 3]) -> u8 { if d[0] != 0 { 0 } else if d[1] != 0 { 1 } else { 2 } }
+fn weightd(i: usize, j: usize, d: [i32; 3]) -> i32 {
+    if let Some(sp) = SPINS.get() { let a = axis_of(d); if sp[i] == a || sp[j] == a { return 0; } }
+    weight(i, j)
+}
 fn weight(i: usize, j: usize) -> i32 {
     if let Some(f) = FORCES.get() {
         let (a, b) = (f[i], f[j]);
-        return (((a & 15) & (b >> 4)).count_ones() + ((b & 15) & (a >> 4)).count_ones()) as i32;
+        let fw = FW.get().copied().unwrap_or([1, 1, 1, 1]);
+        let mut s = 0;
+        for k in 0..4 { // k = 0 is w: input bit 7, output bit 3
+            let (ib, ob) = (7 - k, 3 - k);
+            s += fw[k] * ((((a >> ob) & 1) & ((b >> ib) & 1)) + (((b >> ob) & 1) & ((a >> ib) & 1))) as i32;
+        }
+        return s;
     }
     if let Some(c) = COL8.get() { return (c[i] ^ c[j]).count_ones() as i32; }
     if unlike(i, j) { 1 } else { 0 }
@@ -485,6 +505,19 @@ fn main() {
     if let Some(i) = a.iter().position(|s| s == "--breath") {
         let v: Vec<f64> = (1..4).map(|k| a[i + k].parse().expect("--breath takes G PERIOD LAMBDA")).collect();
         BREATH.set((v[0], v[1], v[2])).unwrap();
+    }
+    {
+        let duty: f64 = a.iter().position(|s| s == "--breath-duty").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.5);
+        BREATH2.set((duty, a.iter().any(|s| s == "--breath-plain"))).unwrap();
+    }
+    if let Some(i) = a.iter().position(|s| s == "--fweights") {
+        let v: Vec<i32> = a[i + 1].split(',').map(|x| x.parse().expect("--fweights takes a,b,c,d")).collect();
+        FW.set([v[0], v[1], v[2], v[3]]).unwrap();
+    }
+    if let Some(i) = a.iter().position(|s| s == "--spins") {
+        let c: Vec<u8> = a[i + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
+        assert!(c.iter().all(|&b| b < 3), "--spins takes digits 0 to 2");
+        SPINS.set(c).unwrap();
     }
     if let Some(i) = a.iter().position(|s| s == "--forces") {
         let h = a[i + 1].as_bytes();

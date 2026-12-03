@@ -1,0 +1,103 @@
+// FORCE10 REFEREE v0 (2026-12-03): weighted forces + gyroscopic spins, built on FORCE8 REFEREE v0 (2026-12-03): hand-written I-13. Judges a coloured fold on the L = 8 torus.
+// Header supplies N, H (1 sticky / 0 plain), C (0 plain, 1 R, 2 G, 3 B), P (packed x*64 + y*8 + z).
+// Checks: every cell used once, every bond one step (with wrap). Counts: plain sticky-sticky contacts, and the coloured
+// score (contacts between UNLIKE colours only). Also how the coloured contacts split by pair (RG, GB, BR).
+def md(I a) { -> ((a % 8) + 8) % 8 }
+def px(I v) { -> (v - v % 64) / 64 }
+def py(I v) { -> ((v - v % 8) / 8) % 8 }
+def pz(I v) { -> v % 8 }
+// cell map: M[cell] = bead, -1 empty; slot 512 counts collisions
+def fill(I i, I M) {
+    if i >= N { -> M }
+    if M[P[i]] >= 0 { M[512] <- M[512] + 1 }
+    M[P[i]] <- i
+    -> fill(i + 1, M)
+}
+I M <- fill(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0])
+I COLLISIONS <- M[512]
+def step1(I a, I b) {
+    I dx <- md(px(a) - px(b))
+    I dy <- md(py(a) - py(b))
+    I dz <- md(pz(a) - pz(b))
+    I s <- 0
+    if dx == 1 { s <- s + 1 }
+    if dx == 7 { s <- s + 1 }
+    if dx > 1 { if dx < 7 { s <- s + 9 } }
+    if dy == 1 { s <- s + 1 }
+    if dy == 7 { s <- s + 1 }
+    if dy > 1 { if dy < 7 { s <- s + 9 } }
+    if dz == 1 { s <- s + 1 }
+    if dz == 7 { s <- s + 1 }
+    if dz > 1 { if dz < 7 { s <- s + 9 } }
+    if s == 1 { -> 1 }
+    -> 0
+}
+def bonds(I i, I n) {
+    if i >= N - 1 { -> n }
+    if step1(P[i], P[i + 1]) == 0 { -> bonds(i + 1, n + 1) }
+    -> bonds(i + 1, n)
+}
+I BROKEN_BONDS <- bonds(0, 0)
+// Forces: C[i] in 0..255 = 16 * inputs (w x y z) + outputs (w x y z). A contact bonds on force f for each direction where
+// one bead's output meets the other's input. T = [plain contacts, bonds, bonds on w, x, y, z]
+def nbr(I v, I d) {
+    if d == 0 { -> 64 * md(px(v) + 1) + 8 * py(v) + pz(v) }
+    if d == 1 { -> 64 * px(v) + 8 * md(py(v) + 1) + pz(v) }
+    -> 64 * px(v) + 8 * py(v) + md(pz(v) + 1)
+}
+def bit(I a, I k) {
+    if k == 0 { -> a % 2 }
+    -> bit((a - a % 2) / 2, k - 1)
+}
+// force f = 0 (w) .. 3 (z): input bit is 7 - f, output bit is 3 - f
+def bond(I a, I b, I f) {
+    -> bit(a, 3 - f) * bit(b, 7 - f) + bit(b, 3 - f) * bit(a, 7 - f)
+}
+// Header also supplies W[0..3] (weights of w x y z), GY (1 = gyroscopic spins on) and SP[i] (spin axis 0 x, 1 y, 2 z).
+// Gyroscopic rigidity: the spin axis is held by the fabric (the lattice), so a contact along axis d bonds only if neither
+// bead spins about d (the contact lies in both equators). T[6] counts contacts the spins allow.
+def addf(I a, I b, I f, I T) {
+    if f > 3 { -> T }
+    I k <- bond(a, b, f)
+    T[1] <- T[1] + W[f] * k
+    T[2 + f] <- T[2 + f] + k
+    -> addf(a, b, f + 1, T)
+}
+def allowed(I i, I j, I d) {
+    if GY == 0 { -> 1 }
+    if SP[i] == d { -> 0 }
+    if SP[j] == d { -> 0 }
+    -> 1
+}
+def cnt(I i, I d, I T) {
+    if i >= N { -> T }
+    if d >= 3 { -> cnt(i + 1, 0, T) }
+    if H[i] == 0 { -> cnt(i + 1, 0, T) }
+    I j <- M[nbr(P[i], d)]
+    if j < 0 { -> cnt(i, d + 1, T) }
+    if H[j] == 0 { -> cnt(i, d + 1, T) }
+    if j - i == 1 { -> cnt(i, d + 1, T) }
+    if i - j == 1 { -> cnt(i, d + 1, T) }
+    T[0] <- T[0] + 1
+    if allowed(i, j, d) == 0 { -> cnt(i, d + 1, T) }
+    T[6] <- T[6] + 1
+    -> cnt(i, d + 1, addf(C[i], C[j], 0, T))
+}
+I T <- cnt(0, 0, [0, 0, 0, 0, 0, 0, 0])
+I SPIN_ALLOWED_CONTACTS <- T[6]
+I PLAIN_CONTACTS <- T[0]
+I SCORE <- T[1]
+I BONDS_W <- T[2]
+I BONDS_X <- T[3]
+I BONDS_Y <- T[4]
+I BONDS_Z <- T[5]
+I LEGAL <- 0
+if COLLISIONS + BROKEN_BONDS == 0 { LEGAL <- 1 }
+// KNOWN-BADS on the bond rule: all-in meets all-out = 4 (one way only); a bead with itself all-on = 8; in meets in = 0
+I KB_IN_OUT <- bond(240, 15, 0) + bond(240, 15, 1) + bond(240, 15, 2) + bond(240, 15, 3)
+I KB_FULL <- bond(255, 255, 0) + bond(255, 255, 1) + bond(255, 255, 2) + bond(255, 255, 3)
+I KB_IN_IN <- bond(240, 240, 0) + bond(240, 240, 1) + bond(240, 240, 2) + bond(240, 240, 3)
+// KNOWN-BAD on the spin gate: a contact along x between two beads that both spin about x must be refused (0)
+I KB_SPIN_SAME_AXIS <- 0
+if SP[0] == 0 { KB_SPIN_SAME_AXIS <- 1 - allowed(0, 0, 0) }
+
