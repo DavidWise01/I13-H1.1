@@ -2,13 +2,14 @@
 import numpy as np, json
 W=1.0; T=2*np.pi/W; NS=128; h=T/NS
 def f(p,t,idc,iac): return idc+iac*np.sin(W*t)-np.sin(p)
+def dfp(p): return -np.cos(p)     # d f / d phi : the stretch rate. MUST be replaced together with f.
 def period_map(p,s,idc,iac):
     t=0.0
     for _ in range(NS):
-        k1=f(p,t,idc,iac); l1=-np.cos(p)
-        k2=f(p+h/2*k1,t+h/2,idc,iac); l2=-np.cos(p+h/2*k1)
-        k3=f(p+h/2*k2,t+h/2,idc,iac); l3=-np.cos(p+h/2*k2)
-        k4=f(p+h*k3,t+h,idc,iac); l4=-np.cos(p+h*k3)
+        k1=f(p,t,idc,iac); l1=dfp(p)
+        k2=f(p+h/2*k1,t+h/2,idc,iac); l2=dfp(p+h/2*k1)
+        k3=f(p+h/2*k2,t+h/2,idc,iac); l3=dfp(p+h/2*k2)
+        k4=f(p+h*k3,t+h,idc,iac); l4=dfp(p+h*k3)
         p=p+h/6*(k1+2*k2+2*k3+k4); s=s+h/6*(l1+2*l2+2*l3+l4); t+=h
     return p,s
 def read(idc,iac,p0=0.0,trans=80,qmax=6):
