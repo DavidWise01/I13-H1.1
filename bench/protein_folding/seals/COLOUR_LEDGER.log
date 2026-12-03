@@ -1,0 +1,9 @@
+1 forces 613 53ede874d2170823 judge=613 mirror=613 cedaed2a43a7216a
+2 forces_weighted 1556 b7b8cc6caf30698b judge=1556 mirror=1556 121030b3bb531a4a
+3 gyroscope 1116 513b8cc079207930 judge=1116 mirror=1116 4dd230c73b816bd6
+4 precession 2292 32522d04ab875245 judge=2292 mirror=2292 ac57d6393e1e7223
+5 dice_rgb 216 f8b72275469b9ed5 judge=216 mirror=216 952aa44bdf8ee823
+6 pinwheel_rgb 210 df2cef009cf0b41b judge=210 mirror=210 4a19ea6cf5bae901
+7 gate_lopsided 180 4ef5959f77b0670d judge=180 mirror=180 32227c50ccf8ec17
+8 gate_fair 206 e7c83879cd66865d judge=206 mirror=206 e9b89eb3dabf29f9
+9 bits3 507 78690958b5a3d678 judge=507 mirror=507 80ddb78e7c09dba0

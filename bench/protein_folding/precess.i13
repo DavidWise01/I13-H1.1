@@ -1,0 +1,39 @@
+// PRECESS v0 (2026-12-03): hand-written I-13. Precession on the cubic lattice: the spin axis turns a third of a circle about
+// the long diagonal each phase, x -> y -> z -> x (axis a at phase k is (a + k) mod 3). A contact along axis d between beads
+// with axes a and b passes the equator gate at phase k iff neither (a + k) mod 3 nor (b + k) mod 3 equals d.
+// CLAIM: over the 3 phases it passes 2 times if a = b and 1 time if a != b, WHATEVER d is: precession erases direction.
+def pass(I a, I b, I d, I k) {
+    if (a + k) % 3 == d { -> 0 }
+    if (b + k) % 3 == d { -> 0 }
+    -> 1
+}
+def over(I a, I b, I d) { -> pass(a, b, d, 0) + pass(a, b, d, 1) + pass(a, b, d, 2) }
+// count the (a, b, d) of 27 that break the claim
+def bad(I m, I n) {
+    if m >= 27 { -> n }
+    I a <- m % 3
+    I b <- ((m - a) / 3) % 3
+    I d <- (m - a - 3 * b) / 9
+    I want <- 1
+    if a == b { want <- 2 }
+    if over(a, b, d) != want { -> bad(m + 1, n + 1) }
+    -> bad(m + 1, n)
+}
+I BREAKS_OF_27 <- bad(0, 0)
+I SAME_AXIS_PASSES <- over(1, 1, 0)
+I DIFF_AXIS_PASSES <- over(0, 1, 2)
+// KNOWN-BAD: a wobble that only swaps x and y (z fixed: a -> {0:1, 1:0, 2:2}) over 2 phases is NOT direction-blind:
+// beads both spinning about z never pass along z, but pass along x both phases.
+def swap(I a) {
+    if a == 0 { -> 1 }
+    if a == 1 { -> 0 }
+    -> 2
+}
+def pass2(I a, I b, I d) {
+    I s <- 0
+    if a != d { if b != d { s <- s + 1 } }
+    if swap(a) != d { if swap(b) != d { s <- s + 1 } }
+    -> s
+}
+I KB_SWAP_ZZ_ALONG_Z <- pass2(2, 2, 2)
+I KB_SWAP_ZZ_ALONG_X <- pass2(2, 2, 0)

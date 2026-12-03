@@ -310,8 +310,15 @@ static BREATH2: OnceLock<(f64, bool)> = OnceLock::new();
 static FW: OnceLock<[i32; 4]> = OnceLock::new();
 static SPINS: OnceLock<Vec<u8>> = OnceLock::new();
 fn axis_of(d: [i32; 3]) -> u8 { if d[0] != 0 { 0 } else if d[1] != 0 { 1 } else { 2 } }
+/// v0+15 (2026-12-03): --precess : the spin axes precess x -> y -> z about the long diagonal. Averaged over the 3 phases a
+/// contact passes the gate 2 times if the two beads share an axis, 1 time if not, whatever its direction (precess.i13).
+/// The weight is then (bonds) x (2 or 1): the score in thirds of a full precession.
+static PRECESS: OnceLock<bool> = OnceLock::new();
 fn weightd(i: usize, j: usize, d: [i32; 3]) -> i32 {
-    if let Some(sp) = SPINS.get() { let a = axis_of(d); if sp[i] == a || sp[j] == a { return 0; } }
+    if let Some(sp) = SPINS.get() {
+        if PRECESS.get().copied().unwrap_or(false) { return weight(i, j) * if sp[i] == sp[j] { 2 } else { 1 }; }
+        let a = axis_of(d); if sp[i] == a || sp[j] == a { return 0; }
+    }
     weight(i, j)
 }
 fn weight(i: usize, j: usize) -> i32 {
@@ -514,6 +521,7 @@ fn main() {
         let v: Vec<i32> = a[i + 1].split(',').map(|x| x.parse().expect("--fweights takes a,b,c,d")).collect();
         FW.set([v[0], v[1], v[2], v[3]]).unwrap();
     }
+    PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--spins") {
         let c: Vec<u8> = a[i + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
         assert!(c.iter().all(|&b| b < 3), "--spins takes digits 0 to 2");

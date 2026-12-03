@@ -1806,3 +1806,46 @@ Every breath is below no breath. **DEAD** as search aids at these settings (3 se
 
 - At the old heat the gyroscopic runs gave 988 / 951 / 953.
 - G901 bonds by force (w / x / y / z): 87 / 104 / 107 / 125.
+
+## v0+75 (2026-12-03): precession, the breath settled, and the colour ledger
+### Precession (`precess.i13`, hand-written) [LIT]
+On the cube, an axis precesses x → y → z (a third of a turn about the long diagonal). Over the 3 phases, a contact along any axis d passes the equator gate **2 times if the beads share an axis, 1 time if not, whatever d is: 0 of 27 cases break it** (I-13 and Python).
+- **Known-bad:** an x↔y swap wobble is not direction-blind (z–z pairs: 0 passes along z, 2 along x).
+- **Runner v0+15, `--precess`:** weight = weighted bonds × (2 if same spin else 1), the score in thirds. Run at heat thi 5 / tlo 0.9 (scale ≈ mean weight × 4/3).
+- **`force11_referee.i13` + `force11_judge.sh`:** adds PR mode. Without precession it reproduces G901 = 1116.
+
+| fold | score | same-spin contacts |
+|---|---|---|
+| P901 | 2221 | 104 / 203 = 51% |
+| **P902** | **2292** | 124 / 199 = **62%** |
+| P903 | 2261 | 117 / 189 = 62% |
+| G901 (gyro, not precessing) | 1847 | 77 / 178 = 43% |
+| W903 (weighted, no spins) | 2078 | 68 / 209 = 33% |
+| sealed −254 | 1639 | 72 / 254 = 28% |
+
+Chance for same-spin is 1/3. **Prediction confirmed [LIT]:** precessing folds pack like spins.
+
+### The breath, six seeds (seeds 901–906, forces8, unweighted bonds)
+| breath | scores | mean | below none | one-sided permutation p |
+|---|---|---|---|---|
+| none | 613 601 603 598 609 601 | 604.2 | | |
+| gentle, even | 601 606 591 598 594 598 | 598.0 | 6.2 | 0.051 |
+| lopsided 0.625 | 591 591 588 613 583 587 | 592.2 | 12.0 | 0.025 |
+| plain only | 589 585 603 597 603 598 | 595.8 | 8.3 | 0.035 |
+
+- **No breath beats no breath [LIT].**
+- **"Breath hurts" [AMBER]:** suggestive; correcting for three tests moves p to ~0.08–0.15.
+
+### The colour ledger (`colour_ledger.sh`, `ledger_mirror.py`, `seals/COLOUR_LEDGER.log`) [LIT]
+- **Append-only and hash-chained:** each line = sha256(previous chain hash + line), first 16 hex digits.
+- **A record seals only if:**
+  - the fold is legal;
+  - the I-13 judge's score equals the claim;
+  - an independent Python recount (`ledger_mirror.py`) equals the claim;
+  - the fold is not already sealed.
+- **Nine sealed:** forces 613, forces_weighted 1556, gyroscope 1116, precession 2292, dice_rgb 216, pinwheel_rgb 210, gate_lopsided 180, gate_fair 206, bits3 507. The chain verifies from genesis in Python and in the ad's browser.
+- **Refused:**
+  - claim 217 for the 216 fold ("judge says 216");
+  - an illegal fold (bead moved onto another);
+  - re-sealing the 613 fold.
+- **Tombstone `graveyard_ledger_reader.md`:** the first reader matched BONDS inside BROKEN_BONDS. It refused every colour record, the known-bad included, for the wrong reason. Caught by a person, not a control.
