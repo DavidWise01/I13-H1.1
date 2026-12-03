@@ -1,0 +1,76 @@
+// PINWHEEL COLOURS v0 (2026-12-03): hand-written I-13. Primer: the 366 pinwheel (his cern H378).
+//   {{ 1-122, +, quantum infrared, hydrogen [[ 122-244, +-, quantum chrome, oxygen (( 244-366, -, quantum ultraviolet,
+//   nitrogen )) ]] }}. The pinwheel spins 2^3 = 8 times along the chain (its 8 colour layers), so bead i sits on day
+//   d(i) = floor(i * 8 * 366 / N) mod 366 + 1 and takes that day's band. Sticky beads carry the band as a charge
+//   (1 = IR +, 2 = chrome +-, 3 = UV -); plain beads carry none (0).
+// Colours from 0 to Planck: bead i also carries a wavelength 10^(-i * D / (N - 1)) metres, D = 34.7915 decades (the Planck
+// length 1.616255e-35 m, a measured constant supplied as input). Counted: which beads fall in the physical IR, visible
+// and UV ranges (IR 1 mm .. 700 nm, visible 700 .. 400 nm, UV 400 .. 10 nm), against the pinwheel's equal thirds.
+// Header supplies N and H (1 sticky, 0 plain).
+def day(I i) { -> (i * 8 * 366 - (i * 8 * 366) % N) / N % 366 + 1 }
+def band(I d) {
+    if d <= 122 { -> 1 }
+    if d <= 244 { -> 2 }
+    -> 3
+}
+def bead_charge(I i) {
+    if H[i] == 0 { -> 0 }
+    -> band(day(i))
+}
+// tallies: T[1..3] sticky beads per band, T[4..6] all beads per band, T[7] block count (changes of band along the chain + 1)
+def tally(I i, I T, I prev) {
+    if i >= N { -> T }
+    I b <- band(day(i))
+    T[3 + b] <- T[3 + b] + 1
+    if H[i] == 1 { T[b] <- T[b] + 1 }
+    if b != prev { T[7] <- T[7] + 1 }
+    -> tally(i + 1, T, b)
+}
+I T <- tally(0, [0, 0, 0, 0, 0, 0, 0, 0], 0)
+I STICKY_IR <- T[1]
+I STICKY_CHROME <- T[2]
+I STICKY_UV <- T[3]
+I BEADS_IR <- T[4]
+I BEADS_CHROME <- T[5]
+I BEADS_UV <- T[6]
+I BLOCKS <- T[7]
+I TURNS <- 8
+I BLOCKS_EXPECTED <- TURNS * 3
+// the colour string for the runner, as numbers: written out by the hands (0 P, 1 R = IR, 2 G = chrome, 3 B = UV)
+def emit(I i, I C) {
+    if i >= N { -> C }
+    C[i] <- bead_charge(i)
+    -> emit(i + 1, C)
+}
+// 0 to Planck: decades per bead, and where the physical bands land (log10 of the band edges, in metres)
+I DECADES <- 34.7915
+I PER_BEAD <- DECADES / (N - 1)
+def first_bead_below(I logm, I i) {
+    if i >= N { -> N }
+    if 0 - i * PER_BEAD <= logm { -> i }
+    -> first_bead_below(logm, i + 1)
+}
+I IR_FROM <- first_bead_below(-3, 0)
+I VIS_FROM <- first_bead_below(-6.1549, 0)
+I UV_FROM <- first_bead_below(-6.3979, 0)
+I UV_TO <- first_bead_below(-8, 0)
+I PHYS_IR_BEADS <- VIS_FROM - IR_FROM
+I PHYS_VISIBLE_BEADS <- UV_FROM - VIS_FROM
+I PHYS_UV_BEADS <- UV_TO - UV_FROM
+I VISIBLE_DAYS_ON_A_366_WHEEL <- 366 * (6.3979 - 6.1549) / DECADES
+// KNOWN-BAD: a pinwheel that spins 7 times gives 21 blocks, not 24; and nf = 10 gives bands of 101 days (his own KB-1)
+def blocks_for(I turns, I i, I prev, I n) {
+    if i >= N { -> n }
+    I d <- (i * turns * 366 - (i * turns * 366) % N) / N % 366 + 1
+    I b <- band(d)
+    if b != prev { -> blocks_for(turns, i + 1, b, n + 1) }
+    -> blocks_for(turns, i + 1, prev, n)
+}
+I KB_SEVEN_TURNS_BLOCKS <- blocks_for(7, 0, 0, 0)
+I KB_NF10_BAND_DAYS <- 10 * 10 + 1
+// CHECKSUM so the hands can prove their letter string is the one I-13 made: sum over beads of (i + 1) * charge
+def checksum(I i, I s) {
+    if i >= N { -> s }
+    -> checksum(i + 1, s + (i + 1) * bead_charge(i))
+}
+I COLOUR_CHECKSUM <- checksum(0, 0)

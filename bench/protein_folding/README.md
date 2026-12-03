@@ -1343,3 +1343,40 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **Fresh coloured runs (60 s):** −214, −210, −211, −216. **Gentle from the −254 fold:** −211, −215, −210, −205.
 - **The trade [LIT]:** the colour-sorted fold gives up 26 plain contacts to cut like-colour contacts from 90 to 12. The −254 fold is colour-blind: 164 is close to the two-thirds a random colouring would give (169).
 - **Not sealed [AMBER]:** the archivist and seal pipeline score plain contacts. The coloured best is judged by I-13 but has no ledger of its own yet. Files: `archive/torus/colour/`.
+
+## v0+58 (2026-12-03): the pinwheel deals the colours
+**Primer:** his 366 pinwheel (read from his own write-up, H378): `{{ 1–122, +, quantum infrared, hydrogen [[ 122–244, ±, quantum chrome, oxygen (( 244–366, −, quantum ultraviolet, nitrogen )) ]] }}`, turning through 2³ = 8 colour layers.
+
+**The deal (Claude's derivation [AMBER]):** the wheel turns 8 times down the 300-bead chain. Bead *i* lands on day `floor(i·8·366/300) mod 366 + 1` and takes that day's band: infrared → R, chrome → G, ultraviolet → B. Plain beads stay P. The folding rule is unchanged from v0+57: a contact counts only between unlike colours.
+
+**Flags:** "plank" → **Planck** (the Planck length, 1.616255 × 10⁻³⁵ m, a measured constant supplied as input). "From 0" has no place on a log scale, since a wavelength of 0 is undefined. Read as **10⁰ = 1 metre** [AMBER]. That gives a ruler 34.7915 decades long, 0.116 decades per bead.
+
+**`pinwheel_colours.i13` (hand-written) + `pinwheel_judge.sh` [LIT]:**
+
+| quantity | value |
+|---|---|
+| beads per band | 100 / 100 / 100 |
+| sticky beads per band (IR / chrome / UV) | 47 / 51 / 54 (the seed-42 dice gave 56 / 44 / 52) |
+| colour blocks along the chain | 24 = 8 turns × 3 bands |
+| known-bad: 7 turns | 21 blocks |
+| known-bad: nf = 10 | bands of 101 days (his own KB-1) |
+| checksum Σ (i+1)·charge | 49757: I-13 and the hands' letter string agree |
+| known-bad: one letter changed | DISAGREES (49758) |
+
+**The ruler:** physical infrared (1 mm–700 nm) falls on beads 26–52, visible light (700–400 nm) on beads 53–54, ultraviolet (400–10 nm) on beads 55–68. On a 366-day wheel the visible band would be **2.56 days, not 122**. **DEAD as a spectrum:** equal thirds do not match the real bands. The wheel is kept as a fair dealer, which is the job it was given here.
+
+**Runs (60 s each; judged by I-13, Python agrees on p401):**
+
+| fold | plain | score under the pinwheel | like-colour | score under the seed-42 dice |
+|---|---|---|---|---|
+| pinwheel fresh, seed 401 | 222 | **210** | 12 | 145 |
+| pinwheel gentle from −254, seed 411 (thi 0.25) | 220 | 202 | 18 | 143 |
+| sealed −254 | 254 | 160 | 94 | 164 |
+| dice best 216 (v0+57) | 228 | 156 | 72 | **216** |
+
+- Fresh seeds 402 and 403 each scored 207.
+- **Finding [LIT]:** each colour champion is tailored to its own deal. On the other colouring it scores near chance: 145 vs 222 · ⅔ ≈ 148, and 156 vs 228 · ⅔ = 152.
+- The pinwheel keeps 94.6% of its plain contacts; the dice kept 94.7%. Fairer balance did not change how hard the problem is [AMBER, one run each].
+- **Known-bad:** a bead moved into another's cell → collisions 1, broken bonds 2, LEGAL 0.
+- **Waste:** one stray 60-second run on the default 731 chain (`--help` read as seconds). The output was moved out of the repo, not committed.
+- Files: `archive/torus/pinwheel/` (colours.txt, p401–403, q411).
