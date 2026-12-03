@@ -1420,3 +1420,19 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - Python and the ad's in-browser recomputation agree on every count. **LIT**
 - **Known-bads:** gate(escaped, cycled) → CONTRADICTION (4); gate(neither) → UNDECIDABLE (3), not folded into yes or no.
 - **The asymmetry [LIT]:** a finite walk can certify NO and can witness YES only by a repeat. Everything else waits at the third gate. This is the same four-way split as the TRIAD's HOLD / VIOLATED / UNDECIDABLE / CONTRADICTION.
+
+## v0+61 (2026-12-03): the junction
+**Flags:** "Josephne" / "josophene" → **Josephson junction** (two superconductors across a thin barrier; the current depends only on the phase difference). "juliet" → **Julia set**: c fixed, a walk from every z. The Mandelbrot set is the parameter plane: one walk per c, always from 0.
+
+**Reading of `{{ mandel /``-Josephne____ juliet }}` [AMBER]:** two planes joined across a barrier. The wire is z = 0. From first principles, z ↦ z² + c has slope 2z, which vanishes only at z = 0. That fold point is the one point the Mandelbrot side follows. The `/``-____` shape is read as a barrier profile, rising on the Mandelbrot side and falling to ground on the Julia side, not computed.
+
+**`junction_long.i13` (hand-written):** the 26 undecided points of v0+60 (listed by the hands in `archive/mandel/undecided_26.txt`; I-13 re-checks each is still undecided at 500 steps) walk on to 20,000 steps in 2,000-step chunks, with the cycle cap raised to 64. Run in 9 batches of ≤ 3 points, 23M steps; two whole-list runs hit the 8M cap first.
+
+| now HOLD | now VIOLATED | still UNDECIDABLE | CONTRADICTION | MISLISTED |
+|---|---|---|---|---|
+| 17 (cycles: 1 ×10, 6 ×2, 7 ×2, 17 ×2, 3 ×1) | 0 | 9 | 0 | 0 |
+
+- Python agrees: 17 / 0 / 9. **LIT**
+- **Known-bad:** c = 1 slipped into the list is caught as MISLISTED (1).
+- **No "not yet" became NO [LIT on this grid]:** every resolution was YES.
+- **The nine:** −¾ (1 → 2 split), −1¼ (2 → 4 split) and ¼ (cusp) are birth points. There the orbit creeps toward a cycle it never closes, so more steps will not decide them [AMBER]. −1.5 and −1.875 are on the chaotic real segment. ¼ ± ½i and −1 ± ¼i hug the edge.

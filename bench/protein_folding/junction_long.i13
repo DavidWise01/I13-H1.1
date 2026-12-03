@@ -1,0 +1,63 @@
+// JUNCTION, LONG WALK v0 (2026-12-03): hand-written I-13. Header supplies NU and the undecided points CX[], CY[] from
+// mandel_gates.i13 (the hands list them; I-13 re-checks each is still undecided at 500 steps, else MISLISTED counts it).
+// Each walks on to 20000 steps in chunks of 2000 (to keep the call depth small), then the gate runs again with cycles up to 64.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def walk(I x, I y, I cx, I cy, I n, I stop) {
+    if x * x + y * y > 4 { -> [x, y, n + 1] }
+    if n >= stop { -> [x, y, 0] }
+    -> walk(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1, stop)
+}
+def long(I w, I cx, I cy, I n, I stop) {
+    if w[2] > 0 { -> w }
+    if n >= stop { -> w }
+    -> long(walk(w[0], w[1], cx, cy, n, n + 2000), cx, cy, n + 2000, stop)
+}
+def stepx(I x, I y, I cx, I cy, I p) {
+    if p == 0 { -> x }
+    -> stepx(x * x - y * y + cx, 2 * x * y + cy, cx, cy, p - 1)
+}
+def stepy(I x, I y, I cx, I cy, I p) {
+    if p == 0 { -> y }
+    -> stepy(x * x - y * y + cx, 2 * x * y + cy, cx, cy, p - 1)
+}
+def period(I x, I y, I cx, I cy, I p, I cap) {
+    if p > cap { -> 0 }
+    if ab(stepx(x, y, cx, cy, p) - x) + ab(stepy(x, y, cx, cy, p) - y) < 0.000000001 { -> p }
+    -> period(x, y, cx, cy, p + 1, cap)
+}
+def verdict(I w, I cx, I cy, I cap) {
+    if w[2] > 0 { -> 2 }
+    if period(w[0], w[1], cx, cy, 1, cap) > 0 { -> 1 }
+    -> 3
+}
+// T: [unused, HOLD, VIOLATED, UNDECIDABLE, CONTRADICTION, MISLISTED, slowest escape step, longest cycle]
+def each(I k, I T) {
+    if k >= NU { -> T }
+    I cx <- CX[k]
+    I cy <- CY[k]
+    I w5 <- walk(0, 0, cx, cy, 0, 500)
+    if verdict(w5, cx, cy, 16) != 3 { T[5] <- T[5] + 1 }
+    I w <- long(w5, cx, cy, 500, 20000)
+    I v <- verdict(w, cx, cy, 64)
+    T[v] <- T[v] + 1
+    if v == 2 { if w[2] > T[6] { T[6] <- w[2] } }
+    if v == 1 {
+        I p <- period(w[0], w[1], cx, cy, 1, 64)
+        if p > T[7] { T[7] <- p }
+    }
+    -> each(k + 1, T)
+}
+I T <- each(0, [0, 0, 0, 0, 0, 0, 0, 0])
+I NOW_HOLD <- T[1]
+I NOW_VIOLATED <- T[2]
+I STILL_UNDECIDABLE <- T[3]
+I CONTRADICTION <- T[4]
+I MISLISTED <- T[5]
+I SLOWEST_ESCAPE_STEP <- T[6]
+I LONGEST_CYCLE <- T[7]
+// KNOWN-BAD: a point that escapes fast (c = 1) slipped into the list must be counted MISLISTED
+I KB_MISLISTED <- 0
+if verdict(walk(0, 0, 1, 0, 0, 500), 1, 0, 16) != 3 { KB_MISLISTED <- 1 }
