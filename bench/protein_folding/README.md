@@ -1457,3 +1457,20 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **Known-bad:** a walker already on its cycle (c = −1) reads gap exactly 0 at step 1,000, so the meter must not form 0/0.
 - **DEAD:** v0's lengths {1, 2, 4} missed the two quarter-turn points on the 2-bulb (tombstone: `graveyard_creep_v0.md`).
 - **Cost:** 6M steps in 5 batches.
+
+## v0+63 (2026-12-03): the creep rule, called in advance
+**Derivation.** At a cycle being born with multiplier m = e^(2πi/q), shift to the point being approached (z = z* + w). If the q-fold map is w ↦ w + a·w^(q+1) + …, with every lower power cancelled, then w ~ n^(−1/q) and the gap a·w^(q+1) ~ n^(−(1 + 1/q)).
+- **Checked [LIT]:** c = ¼ gives f(w) = w + w² (I-13 coefficient 1.000). c = −¾ gives f²(w) = w − 2w³ + w⁴: the w² term cancels (I-13 reads 0.002 at w = 0.001; w³ coefficient −1.999).
+- **Every q [AMBER]:** the cancellation is shown algebraically for q = 1, 2 only; q = 3, 4, 5 are measured.
+
+**`creep_rule.i13` (hand-written), blind points:** on the main cardioid, z* = m/2 and c = z* − z*², with √3 and √5 by Newton's method in I-13. Python agrees.
+
+| turn | c | gap ratio (pred) | exponent (pred) | distance ratio (pred) |
+|---|---|---|---|---|
+| ⅓ | −0.125 + 0.6495i | 0.0264 (0.0248) | 1.311 (1.333) | 0.407 (0.397) |
+| ⅕ | 0.3568 + 0.3286i | 0.0344 (0.0359) | 1.215 (1.200) | 0.560 (0.574) |
+
+- **Result [LIT]:** both predictions were written down before the walk. Exponents land within 2%; distances within 3%.
+- **Residual [AMBER]:** the remaining error is finite n (16,000 steps), with slower corrections not modelled.
+- **Known-bad:** the ⅓-turn point measured at the wrong length p = 1 shrinks at the distance's rate (0.408), not the gap's (0.025). The meter tells lengths apart.
+- 1.5M steps.

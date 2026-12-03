@@ -1,0 +1,74 @@
+// CREEP RULE v0 (2026-12-03): hand-written I-13. The derivation of "gap ~ n^-(1 + 1/q)" and two blind predictions.
+// (1) THE CANCELLATION, checked numerically. Shift to the point being approached, z = z* + w.
+//   c = 1/4,  z* = 1/2:  f(w) = w + w^2                 -> (f(w) - w) / w^2 must be 1        (q = 1)
+//   c = -3/4, z* = -1/2: f(w) = -w + w^2, f(f(w)) = w - 2w^3 + w^4: the w^2 term cancels
+//                        -> (f2(w) - w) / w^2 must be ~0, (f2(w) - w) / w^3 must be ~ -2     (q = 2)
+I W <- 0.001
+def f025(I w) { -> w + w * w }
+def fm075(I w) { -> 0 - w + w * w }
+I Q1_COEFF_W2 <- (f025(W) - W) / (W * W)
+I Q2_COEFF_W2 <- (fm075(fm075(W)) - W) / (W * W)
+I Q2_COEFF_W3 <- (fm075(fm075(W)) - W) / (W * W * W)
+// (2) THE RATE. If the q-fold map is w -> w + a w^(q+1), then w ~ n^(-1/q) and the gap a w^(q+1) ~ n^(-(1 + 1/q)).
+// Over n = 1000 -> 16000 the predicted shrink factors are 16^(-1/q) for the distance and 16^(-1 - 1/q) for the gap.
+def root(I x, I q, I g, I k) {
+    if k >= 60 { -> g }
+    -> root(x, q, g - (pw(g, q) - x) / (q * pw(g, q - 1)), k + 1)
+}
+def pw(I g, I q) {
+    if q == 0 { -> 1 }
+    -> g * pw(g, q - 1)
+}
+def sq(I x) { -> root(x, 2, 1, 0) }
+// (3) BLIND POINTS on the main cardioid: multiplier m = e^(2 pi i / q), fixed point z* = m / 2, c = z* - z*^2.
+//   q = 3: m = -1/2 + (sqrt 3 / 2) i.   q = 5: cos 72 = (sqrt 5 - 1) / 4, sin 72 = sqrt(1 - cos^2).
+def walk(I x, I y, I cx, I cy, I n, I stop) {
+    if n >= stop { -> [x, y] }
+    -> walk(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1, stop)
+}
+def long(I w, I cx, I cy, I n, I stop) {
+    if n >= stop { -> w }
+    I m <- n + 2000
+    if m > stop { m <- stop }
+    -> long(walk(w[0], w[1], cx, cy, n, m), cx, cy, m, stop)
+}
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def gap(I w, I cx, I cy, I p) {
+    I v <- walk(w[0], w[1], cx, cy, 0, p)
+    -> ab(v[0] - w[0]) + ab(v[1] - w[1])
+}
+def test(I q, I mr, I mi) {
+    I zr <- mr / 2
+    I zi <- mi / 2
+    I cx <- zr - (zr * zr - zi * zi)
+    I cy <- zi - 2 * zr * zi
+    I a <- long([0, 0], cx, cy, 0, 1000)
+    I b <- long(a, cx, cy, 1000, 16000)
+    I gap_ratio <- gap(b, cx, cy, q) / gap(a, cx, cy, q)
+    I dist_ratio <- (ab(b[0] - zr) + ab(b[1] - zi)) / (ab(a[0] - zr) + ab(a[1] - zi))
+    I pred_dist <- root(1 / 16, q, 1, 0)
+    I pred_gap <- pred_dist / 16
+    -> [cx, cy, gap_ratio, pred_gap, dist_ratio, pred_dist]
+}
+I C5 <- (sq(5) - 1) / 4
+I T3 <- test(3, -0.5, sq(3) / 2)
+I T5 <- test(5, C5, sq(1 - C5 * C5))
+I Q3_C_RE <- T3[0]
+I Q3_C_IM <- T3[1]
+I Q3_GAP_RATIO <- T3[2]
+I Q3_GAP_PREDICTED <- T3[3]
+I Q3_DIST_RATIO <- T3[4]
+I Q3_DIST_PREDICTED <- T3[5]
+I Q5_C_RE <- T5[0]
+I Q5_C_IM <- T5[1]
+I Q5_GAP_RATIO <- T5[2]
+I Q5_GAP_PREDICTED <- T5[3]
+I Q5_DIST_RATIO <- T5[4]
+I Q5_DIST_PREDICTED <- T5[5]
+// KNOWN-BAD: measure the q = 3 point at the WRONG length p = 1. Its gap there is ~ |m - 1| w (no cancellation), so it must
+// shrink like the distance (~16^(-1/3) = 0.397), NOT like the predicted gap (0.0248). If the two come out equal, the meter
+// cannot tell lengths apart.
+I KB_Q3_AT_P1_RATIO <- gap(long(long([0, 0], T3[0], T3[1], 0, 1000), T3[0], T3[1], 1000, 16000), T3[0], T3[1], 1) / gap(long([0, 0], T3[0], T3[1], 0, 1000), T3[0], T3[1], 1)
