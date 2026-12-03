@@ -1913,3 +1913,34 @@ The ad rack's Witness (I-13: `publisher.i13` + `witness.i13`) compares each home
 **Fault on the record:** the first run of those known-bads was itself wrong. It edited a line that didn't hold 1556, so it changed nothing and "passed", and the post went out before that was caught. The post was sound because the real copies were untampered; the known-bads were then redone correctly.
 
 **`BOOK.log`** went up fresh (no outside copy existed), so the Witness checks it from the next post on.
+
+## v0+78 (2026-12-03): the whole curve, the house text witness, and −254 holds
+### Tilt sweep (30 s each, seed 960, forces8 + `--cone`; weights ×200 from the cone formulas; heat × mean weight) [AMBER: one seed]
+| tilt | 0° | 15° | 30° | 45° | **54.74°** | 60° | 75° | 90° |
+|---|---|---|---|---|---|---|---|---|
+| V / HIN / HQ | 0/200/200 | 1/187/187 | 12/155/152 | 50/119/106 | 89/100/78 | 112/92/64 | 174/79/35 | 200/75/25 |
+| vertical share | 0.077 | 0.116 | 0.115 | 0.200 | **0.317** | 0.438 | 0.518 | 0.515 |
+
+The share rises from upright to flat and crosses ⅓ at the magic angle (0.317 there).
+
+### The plain −254, four more tries (from best_254, `--thi 0.25`, 60 s, seeds 971–974)
+All four end at −254. The record holds (ceiling 301, gap 47). **DEAD:** "more cool patience will beat it" at this heat and length.
+
+### House text witness (`text_witness.i13` + `text_witness.sh`) [LIT]
+The hands turn each line into its character codes (lossless); I-13 does the rest:
+- the outside copy must equal home code for code, line for line, as far as it goes;
+- home may not be shorter than the copy;
+- HOUSE_HEAD = a chain over all of home with the publisher's own `seal`.
+
+Codes: 0 agree, 53 differ (LINE), 54 home shorter.
+
+| case | result |
+|---|---|
+| real copy | 0 |
+| known-bad: copy altered on line 2 (1556 → 1557) | **53, line 2** |
+| known-bad: one character changed on line 4 | **53, line 4** |
+| known-bad: home cut to 5 lines | **54** |
+| honest copy lagging 5 lines | 0, lag 5 |
+| BOOK.log vs its rack copy | 0 |
+
+**Poster v0+3:** text logs are judged by the I-13 text witness; the SHA-256 chain check stays as a second gate.
