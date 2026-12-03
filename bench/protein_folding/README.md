@@ -1474,3 +1474,20 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **Residual [AMBER]:** the remaining error is finite n (16,000 steps), with slower corrections not modelled.
 - **Known-bad:** the ⅓-turn point measured at the wrong length p = 1 shrinks at the distance's rate (0.408), not the gap's (0.025). The meter tells lengths apart.
 - 1.5M steps.
+
+## v0+64 (2026-12-03): why every turn cancels
+**Proof (first principles).** At a fixed point with turn m, one step is f(w) = m·w + w². A near-identity change of coordinates removes the w^k term unless m^(k−1) = 1. For a primitive 1/q turn that happens only when q divides k − 1. So w², …, w^q can all be removed, and the step becomes u ↦ m·u·(1 + β·u^q + …).
+
+Going round q times, mᑫ = 1 and u^q is unchanged by the turn to leading order, so fᑫ(u) = u + qβ·u^(q+1) + …. The lowest term of fᑫ − id is unchanged by a near-identity coordinate change. That holds for every q, provided β ≠ 0.
+
+**`creep_proof.i13` (hand-written), 79k steps:** composes f q times as a complex power series to degree 7 and reads fᑫ(w) − w. Python agrees.
+
+| q | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| largest coefficient, degrees 1..q | 0 | 0 | 3e−16 | 0 | 1e−14 | 2e−14 |
+| degree q+1 coefficient | 1 | −2 | 4.5 + 0.866i | −10 − 6i | 16.91 + 27.98i | 6 − 100.46i |
+
+- **Cancellation for every q [LIT, proof].**
+- **β ≠ 0 [LIT through q = 6; AMBER beyond].**
+- **Known-bad:** composing 4 times with a 1/5 turn does not cancel (lower coefficients up to 6.98).
+- **Not yet expanded [AMBER]:** the bulb cycles (−1¼, −1 ± ¼i) need the same series on the cycle's return map. The argument is identical; the expansion has not been run.

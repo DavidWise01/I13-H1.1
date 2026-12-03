@@ -1,0 +1,74 @@
+// CREEP PROOF v0 (2026-12-03): hand-written I-13. Shifted to the fixed point, one step is f(w) = m w + w^2 (m = 2 z*).
+// Compose it q times as a power series in w, kept to degree 7, with complex coefficients, and read off f^q(w) - w.
+// Claim: when m is a 1/q turn (m^q = 1), every coefficient of degree 1 .. q vanishes and degree q + 1 does not.
+// Series layout: S[0..7] real parts, S[8..15] imaginary parts.
+def zero(I k, I S) {
+    if k > 15 { -> S }
+    S[k] <- 0
+    -> zero(k + 1, S)
+}
+// coefficient k of A*B, accumulated over i = 0..k: returns [re, im]
+def prod_k(I A, I B, I k, I i, I sr, I si) {
+    if i > k { -> [sr, si] }
+    I ar <- A[i]
+    I ai <- A[8 + i]
+    I br <- B[k - i]
+    I bi <- B[8 + k - i]
+    -> prod_k(A, B, k, i + 1, sr + ar * br - ai * bi, si + ar * bi + ai * br)
+}
+// one step: P <- m P + P*P, coefficient by coefficient
+def step_k(I P, I mr, I mi, I k, I R) {
+    if k > 7 { -> R }
+    I sq <- prod_k(P, P, k, 0, 0, 0)
+    R[k] <- mr * P[k] - mi * P[8 + k] + sq[0]
+    R[8 + k] <- mr * P[8 + k] + mi * P[k] + sq[1]
+    -> step_k(P, mr, mi, k + 1, R)
+}
+def iterate(I P, I mr, I mi, I n) {
+    if n == 0 { -> P }
+    -> iterate(step_k(P, mr, mi, 0, zero(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])), mr, mi, n - 1)
+}
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+// size of the largest coefficient of f^q(w) - w over degrees 1..q, and the size of degree q + 1 (|re| + |im|)
+def worst(I P, I k, I q, I w) {
+    if k > q { -> w }
+    I re <- P[k]
+    if k == 1 { re <- re - 1 }
+    I s <- ab(re) + ab(P[8 + k])
+    if s > w { -> worst(P, k + 1, q, s) }
+    -> worst(P, k + 1, q, w)
+}
+def test(I q, I mr, I mi) {
+    I P <- iterate([0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], mr, mi, q)
+    -> [worst(P, 1, q, 0), ab(P[q + 1]) + ab(P[8 + q + 1])]
+}
+def sq(I x, I g, I k) {
+    if k >= 60 { -> g }
+    -> sq(x, (g + x / g) / 2, k + 1)
+}
+I R3 <- sq(3, 1, 0) / 2
+I C5 <- (sq(5, 1, 0) - 1) / 4
+I S5 <- sq(1 - C5 * C5, 1, 0)
+I T1 <- test(1, 1, 0)
+I T2 <- test(2, -1, 0)
+I T3 <- test(3, -0.5, R3)
+I T4 <- test(4, 0, 1)
+I T5 <- test(5, C5, S5)
+I T6 <- test(6, 0.5, R3)
+I Q1_LOWER_MAX <- T1[0]
+I Q1_LEADING <- T1[1]
+I Q2_LOWER_MAX <- T2[0]
+I Q2_LEADING <- T2[1]
+I Q3_LOWER_MAX <- T3[0]
+I Q3_LEADING <- T3[1]
+I Q4_LOWER_MAX <- T4[0]
+I Q4_LEADING <- T4[1]
+I Q5_LOWER_MAX <- T5[0]
+I Q5_LEADING <- T5[1]
+I Q6_LOWER_MAX <- T6[0]
+I Q6_LEADING <- T6[1]
+// KNOWN-BAD: compose 4 times with a 1/5 turn. m^4 != 1, so the degree-1 coefficient m^4 - 1 must NOT vanish.
+I KB_WRONG_TURN_LOWER_MAX <- test(4, C5, S5)[0]
