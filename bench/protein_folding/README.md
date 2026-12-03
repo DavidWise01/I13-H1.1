@@ -1143,3 +1143,15 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - **The real chain outward:** Earth → Sun → galactic centre → Local Group (with Andromeda) → Laniakea's flow. **5 counted, 1 uncounted above** (what Laniakea moves toward). The count he reached for holds, without Nibiru.
 - **Against the ±5 + 1 = 11 reading:** each orbit is a rotation in a plane with two senses, but all five orbital planes live in the same 3-D space. 3-D has room for **1** independent rotation plane (3 = 2·1 + 1), and 11-D has **5**. The galactic chain is five *nested* rotations, not five *independent* ones; the mapping to 11 dimensions is a rhyme [AMBER].
 - **Known-bads:** a companion sun at 2 pc comes out unbound; a sun orbiting a planet fails the balance test.
+
+## v0+45 (2026-12-02): the orbit chain as a toy model
+**Correction of reading.** v0+44 read the galactic chain as a claim about the sky and argued physics against it. He meant a **toy model**: bodies in orbit as a way to collate the eleven, not reality. v0+44's physics stands as physics, but its DEAD stamp on his proposal is withdrawn; it judged a reading he did not make.
+
+**As a model it works:** give each body its own plane. Five independent orbits need 2 × 5 = 10 dimensions, and the uncounted one is the axis that no orbit moves: 10 + 1 = 11. The accepted name for the largest set of independent rotations is the **maximal torus**: for 11 dimensions, five circles (T⁵).
+
+**`orbit_model.i13` (hand-written) [LIT, Python agrees]:**
+- 11 dimensions, 5 bodies, 1 uncounted axis.
+- The turns of different bodies **commute** (0 faults): they are independent. The uncounted axis never moves.
+- Rank (most independent turns): 5 in 11-D, 1 in 3-D. Known-bad: two bodies sharing an axis (nested in the same 3-D) do **not** commute, matching v0+38's J/K. A sixth body does not fit in 11-D.
+- **When the whole system first returns** (body k turns every k ticks, so one lap = 4k ticks): **144 ticks**, by stepping. Turn counts at 144: 144, 72, 48, 36, 28, all multiples of 4.
+- **Self-correction [caught by a second method]:** the lcm shortcut predicted 240. It wrongly required every body to sit on a lap boundary at the same tick. A body that finishes early waits at home until its next turn (body 5: 7 laps by tick 140, still home at 144). The shortcut is DEAD; the stepping run is the measurement.

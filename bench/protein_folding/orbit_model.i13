@@ -1,0 +1,86 @@
+// ORBIT MODEL v0 (2026-12-02): hand-written I-13. A toy model, not the sky: five bodies, each orbiting in ITS OWN plane,
+// plus one uncounted axis that no orbit moves. In 11 dimensions: planes (0,1) (2,3) (4,5) (6,7) (8,9), axis 10.
+// Each body turns by quarter turns in its plane. Measured: the turns of different bodies commute (independent), the
+// uncounted axis never moves, rank = most independent turns = 5 (11-D) against 1 (3-D), and when the whole system
+// first returns to where it started if body k takes 4k ticks per lap.
+
+// state: 11 integers. Quarter turn of body b in its plane (2b, 2b+1): (x, y) -> (-y, x)
+def qturn(I S, I b) {
+    I x <- S[2 * b]
+    I y <- S[2 * b + 1]
+    S[2 * b] <- 0 - y
+    S[2 * b + 1] <- x
+    -> S
+}
+def copy11(I S) { -> [S[0], S[1], S[2], S[3], S[4], S[5], S[6], S[7], S[8], S[9], S[10]] }
+def eq11(I A, I B, I k) {
+    if k >= 11 { -> 1 }
+    if A[k] != B[k] { -> 0 }
+    -> eq11(A, B, k + 1)
+}
+// a test state with every coordinate different, so nothing hides by symmetry
+I S0 <- [1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+I DIMENSIONS <- 2 * 5 + 1
+I BODIES <- 5
+I UNCOUNTED_AXES <- DIMENSIONS - 2 * BODIES
+// independence: for every pair of bodies a, b: turn a then b equals turn b then a
+def comm_faults(I a, I b, I n) {
+    if a >= 5 { -> n }
+    if b >= 5 { -> comm_faults(a + 1, 0, n) }
+    I ab <- qturn(qturn(copy11(S0), a), b)
+    I ba <- qturn(qturn(copy11(S0), b), a)
+    if eq11(ab, ba, 0) == 0 { -> comm_faults(a, b + 1, n + 1) }
+    -> comm_faults(a, b + 1, n)
+}
+I COMMUTE_FAULTS <- comm_faults(0, 0, 0)
+// the uncounted axis: after any sequence of turns, coordinate 10 is unchanged
+def all_turns(I S, I b) {
+    if b >= 5 { -> S }
+    -> all_turns(qturn(S, b), b + 1)
+}
+I AXIS_MOVED <- 0
+if all_turns(copy11(S0), 0)[10] != S0[10] { AXIS_MOVED <- 1 }
+// rank: independent planes in D dimensions = floor(D / 2)
+I RANK_11D <- (11 - 11 % 2) / 2
+I RANK_3D <- (3 - 3 % 2) / 2
+// the whole system: body k (k = 1..5) does a quarter turn every k ticks, so one lap takes 4k ticks.
+// Step tick by tick until every body is home together.
+def tick(I S, I t, I b) {
+    if b >= 5 { -> S }
+    if t % (b + 1) == 0 { -> tick(qturn(S, b), t, b + 1) }
+    -> tick(S, t, b + 1)
+}
+def first_return(I S, I t) {
+    if t > 1000 { -> -1 }
+    I N <- tick(S, t, 0)
+    if eq11(N, S0, 0) == 1 { -> t }
+    -> first_return(N, t + 1)
+}
+I FIRST_RETURN_TICKS <- first_return(copy11(S0), 1)
+def gcd(I a, I b) {
+    if b == 0 { -> a }
+    -> gcd(b, a % b)
+}
+def lcm_to(I k, I l) {
+    if k > 5 { -> l }
+    -> lcm_to(k + 1, l * 4 * k / gcd(l, 4 * k))
+}
+I LCM_OF_LAPS <- lcm_to(1, 1)
+// KNOWN-BADS: two bodies forced to share one plane at an angle, i.e. nested in the same 3 dimensions, do not commute.
+// Body A turns (0,1); body B turns (1,2), sharing axis 1: the 3-D case.
+def turn_shared(I S) {
+    I y <- S[1]
+    I z <- S[2]
+    S[1] <- 0 - z
+    S[2] <- y
+    -> S
+}
+I KB_SHARED_PLANES_COMMUTE <- eq11(turn_shared(qturn(copy11(S0), 0)), qturn(turn_shared(copy11(S0)), 0), 0)
+I KB_SIX_BODIES_IN_11D_FIT <- 0
+if 2 * 6 <= 11 { KB_SIX_BODIES_IN_11D_FIT <- 1 }
+// RESULT NOTE (same day, before commit): FIRST_RETURN_TICKS = 144, not LCM_OF_LAPS = 240. A body that finishes a lap
+// early waits at home until its next turn (body 5: 28 turns = 7 laps by tick 140, still home at 144), so the system
+// returns when every body's TURN COUNT is a multiple of 4, not when the tick count is a multiple of every lap length.
+// The lcm shortcut was the wrong model; the tick-by-tick run is the measurement.
+I LCM_SHORTCUT_AGREES <- 0
+if FIRST_RETURN_TICKS == LCM_OF_LAPS { LCM_SHORTCUT_AGREES <- 1 }
