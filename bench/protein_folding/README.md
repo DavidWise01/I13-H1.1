@@ -1222,3 +1222,22 @@ Next: the archivist refuses a filing whose family key is already on the ledger.
 | 0.2 | −250..−252 | 274–282 |
 
 At 0.2–0.3 a leg finally explores *around* the record. No deeper fold in these 30 s legs, so whether it helps is not yet shown [AMBER]. **The first real test of "patience from the record" is now possible.**
+
+## v0+51 (2026-12-02): the first real patience test: −254
+`legs_v0p5.sh`, EXTRA "--quad --bigloops --thi 0.25" (a cool run that keeps the record; v0+50), 4 seeds × 120 s, stop after two empty rounds.
+
+| round | start | seeds | legs | result |
+|---|---|---|---|---|
+| 1 | −252 | 221–224 | −254 −252 −252 −252 | **−254**, sealed line 7, PUB 193888414 |
+| 2 | −254 | 231–234 | −254 ×4 | empty |
+| 3 | −254 | 241–244 | −254 ×4 | empty, stop |
+
+**−254: the first live filing through every gate [LIT].**
+- Patricia and the second referee both −254, verdict 1; Python −254; the one-point-too-high claim −255 refused.
+- **Family door:** new family 1692570 / 1751515632, now in `families.txt` (7 families).
+- **Staged confluence:** 1 (claim = sealed = −254), then sealed as line 7, with the audit of 7 lines clean.
+- Skin: loose P 61, empty 41, unfloored 102.
+
+**Gap 301 − 254 = 47.**
+
+**Reading [AMBER, one hit]:** the hot "continuations" from −252 found nothing in 20 legs (v0+37 to v0+40). Those were fresh starts in disguise. The first round of cool continuations found −254. One hit in 12 cool legs is thin evidence, but it is the first gain ever made *from* a record rather than beside it.
