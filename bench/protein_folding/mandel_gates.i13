@@ -1,0 +1,78 @@
+// MANDEL GATES v0 (2026-12-03): hand-written I-13. Every c on a 21 x 21 grid of the plane (re -2 .. 0.5, im -1.25 .. 1.25,
+// step 0.125) walks z <- z^2 + c from 0 for up to 500 steps, then gets one of four verdicts:
+//   VIOLATED      |z| passed 2: out, and provably so (first principles: if |z| > 2 and |z| >= |c|, then
+//                 |z^2 + c| >= |z|^2 - |c| >= |z|(|z| - 1) > |z|, so it grows from then on)
+//   HOLD          still in bounds and a cycle of length p <= 16 closes to 1e-9: in, and seen to repeat
+//   UNDECIDABLE   still in bounds, no cycle found: not out YET. 500 steps cannot prove "in" (chaos, slow edges, and
+//                 points that will escape later all land here)
+//   CONTRADICTION escaped AND cycled: must never happen. The known-bad feeds one on purpose.
+// The verify gate: only escape can be certified by a finite walk; staying in can only be shown by a closed cycle.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def walk(I x, I y, I cx, I cy, I n) {
+    if x * x + y * y > 4 { -> [x, y, n + 1] }
+    if n >= 500 { -> [x, y, 0] }
+    -> walk(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1)
+}
+def stepx(I x, I y, I cx, I cy, I p) {
+    if p == 0 { -> x }
+    -> stepx(x * x - y * y + cx, 2 * x * y + cy, cx, cy, p - 1)
+}
+def stepy(I x, I y, I cx, I cy, I p) {
+    if p == 0 { -> y }
+    -> stepy(x * x - y * y + cx, 2 * x * y + cy, cx, cy, p - 1)
+}
+def period(I x, I y, I cx, I cy, I p) {
+    if p > 16 { -> 0 }
+    if ab(stepx(x, y, cx, cy, p) - x) + ab(stepy(x, y, cx, cy, p) - y) < 0.000000001 { -> p }
+    -> period(x, y, cx, cy, p + 1)
+}
+// the gate: escaped flag e (0/1) and cycle length p (0 = none) -> 1 HOLD, 2 VIOLATED, 3 UNDECIDABLE, 4 CONTRADICTION
+def gate(I e, I p) {
+    if e == 1 {
+        if p > 0 { -> 4 }
+        -> 2
+    }
+    if p > 0 { -> 1 }
+    -> 3
+}
+// T: [unused, HOLD, VIOLATED, UNDECIDABLE, CONTRADICTION, p1, p2, p3, p4, p5+]
+def point(I cx, I cy, I T) {
+    I w <- walk(0, 0, cx, cy, 0)
+    I e <- 0
+    I p <- 0
+    if w[2] > 0 { e <- 1 }
+    if e == 0 { p <- period(w[0], w[1], cx, cy, 1) }
+    I v <- gate(e, p)
+    T[v] <- T[v] + 1
+    if v == 1 {
+        if p >= 5 { T[9] <- T[9] + 1 }
+        if p < 5 { T[4 + p] <- T[4 + p] + 1 }
+    }
+    -> T
+}
+def row(I i, I j, I T) {
+    if i > 20 { -> T }
+    -> row(i + 1, j, point(-2 + i * 0.125, -1.25 + j * 0.125, T))
+}
+def grid(I j, I T) {
+    if j > 20 { -> T }
+    -> grid(j + 1, row(0, j, T))
+}
+I T <- grid(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I HOLD <- T[1]
+I VIOLATED <- T[2]
+I UNDECIDABLE <- T[3]
+I CONTRADICTION <- T[4]
+I TOTAL <- HOLD + VIOLATED + UNDECIDABLE + CONTRADICTION
+I CYCLE_1 <- T[5]
+I CYCLE_2 <- T[6]
+I CYCLE_3 <- T[7]
+I CYCLE_4 <- T[8]
+I CYCLE_5_UP <- T[9]
+// KNOWN-BAD: a verdict fed "escaped and cycled" must come out CONTRADICTION (4), not be folded into another verdict
+I KB_GATE_BOTH <- gate(1, 2)
+// KNOWN-BAD: "neither" must stay UNDECIDABLE (3), the value a three-verdict gate drops
+I KB_GATE_NEITHER <- gate(0, 0)

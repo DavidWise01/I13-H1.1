@@ -1403,3 +1403,20 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **Known-bad:** at c = −1 the cycle-of-3 test must fail; it does (0).
 
 **The cyclic ruler [LIT]:** a log ruler's fractional part repeats every decade, so 1 m to Planck is a coil of 34 full turns + 0.7915, at 8.59 beads per turn. Visible light sits from 0.602 to 0.845 of a turn, an arc of 0.243.
+
+## v0+60 (2026-12-03): the three gates of the set
+**His claim:** "no matter where you walk, to be in bounds you are always somewhere on a mandel." **LIT by definition.** The set is exactly the c whose walk from 0 stays bounded. The content is in proving it over a finite walk.
+
+**`mandel_gates.i13` (hand-written), 2.5M steps:** a 21 × 21 grid (re −2 .. ½, im −1.25 .. 1.25, step ⅛), 500 steps per point, four verdicts:
+- **VIOLATED (NO):** |z| > 2. Certain after a finite walk. From first principles: if |z| > 2 and |z| ≥ |c|, then |z² + c| ≥ |z|(|z| − 1) > |z|, so the distance keeps growing.
+- **HOLD (YES):** in bounds and a cycle p ≤ 16 closes to 1e-9. The repeat is the witness.
+- **UNDECIDABLE:** in bounds, no cycle. "Not out yet" is not "in": chaos, slow edges and late leavers all land here.
+- **CONTRADICTION:** escaped and cycled. Must never fire.
+
+| HOLD | VIOLATED | UNDECIDABLE | CONTRADICTION | cycles 1 / 2 / 3 / 4 / 5+ |
+|---|---|---|---|---|
+| 81 | 334 | 26 | 0 | 64 / 11 / 2 / 0 / 4 |
+
+- Python and the ad's in-browser recomputation agree on every count. **LIT**
+- **Known-bads:** gate(escaped, cycled) → CONTRADICTION (4); gate(neither) → UNDECIDABLE (3), not folded into yes or no.
+- **The asymmetry [LIT]:** a finite walk can certify NO and can witness YES only by a repeat. Everything else waits at the third gate. This is the same four-way split as the TRIAD's HOLD / VIOLATED / UNDECIDABLE / CONTRADICTION.
