@@ -1271,3 +1271,23 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 **The cost wall [LIT]:** the search tree grows about **63× per 2 beads** (seed 7: 223,582 nodes at 12 beads, 0.2 s; 14,036,532 at 14, 13.3 s). 16 beads did not finish in 300 s. With this bound, exact truth stops near 15 beads.
 
 **What it does not say [AMBER]:** whether 301 is tight for 300 beads. Small-chain overshoot (absolute 1–5) cannot be scaled honestly to 300. The 49 → 47 gap remains split unknowably between real room and ceiling slack. The way forward is a sharper bound (a parity-and-faces bound per partial fold for the solver, and a tighter 300-bead ceiling), not more runs.
+
+## v0+54 (2026-12-03): a faster exact search, and the ceiling's slack at 16 beads
+**`exact/` (hp-exact, Rust, data side)** + **`exact_down.sh`**.
+- **Validated:** reproduces all 12 exact answers of v0+53 (10–14 beads): 12/12 MATCH.
+- **Two pruning ideas measured, neither helped [LIT]:**
+  - *Checkerboard bound*, min(UE + PE, UO + PO, UE + UO): node counts identical to the plain bound on all 12 chains. The placed beads' free faces are too generous for it ever to bind.
+  - *Stepping down from the I-13 ceiling* ("is there a fold with ≥ T?"): no real saving, because proving "nothing reaches truth + 1" still searches nearly the whole tree.
+- The weakness is the cap of 4 new contacts per unplaced sticky bead. What helped is raw speed (Rust).
+
+**16 beads, 4 chains** (`archive/torus/gauge_trend_16.txt`):
+
+| chain | ceiling | exact | overshoot | time |
+|---|---|---|---|---|
+| 1 | 8 | 6 | 2 | 4.6 s |
+| 2 | 11 | 6 | 5 | 43.5 s |
+| 3 | 12 | — | timed out at 240 s | — |
+| 4 | 13 | 9 | 4 | 12.9 s |
+
+- **Overshoot by length:** 10 beads 1, 1, 1, 2 · 12 beads 2, 1, 1, 1 · 14 beads 2, 1, 1, 5 · 16 beads 2, 5, 4.
+- **The ceiling's slack grows with length and is largest on sticky-heavy chains [LIT for these chains].** Whether it keeps growing toward 300 beads is a trend from 15 points [AMBER]. If it does, much of the 47 gap is ceiling, not room. That would make −254 closer to the true best than the gap suggests.
