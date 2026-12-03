@@ -1,0 +1,163 @@
+
+def abs_i(I v) {
+    if v < 0 { -> 0 - v }
+    -> v
+}
+def newton(I x, I g, I k) {
+    if k == 0 { -> g }
+    -> newton(x, (g + x / g) / 2, k - 1)
+}
+def sqrt(I x) {
+    if x <= 0 { -> 0 }
+    -> newton(x, x / 2 + 0.5, 60)
+}
+// one chunk of the orbit: returns [x, y] after n steps of z <- z^2 + c, or [9999, 9999] once it escapes
+def run(I x, I y, I cx, I cy, I n) {
+    if n == 0 { -> [x, y] }
+    if x * x + y * y > 16 { -> [9999, 9999] }
+    -> run(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n - 1)
+}
+def burn(I z, I cx, I cy, I chunks) {
+    if chunks == 0 { -> z }
+    -> burn(run(z[0], z[1], cx, cy, 500), cx, cy, chunks - 1)
+}
+// first k in 1..24 with |z_k - z_0| < tol: the period
+def period(I x0, I y0, I x, I y, I cx, I cy, I k) {
+    if k > 24 { -> 0 }
+    I nx <- x * x - y * y + cx
+    I ny <- 2 * x * y + cy
+    I dx <- nx - x0
+    I dy <- ny - y0
+    if dx * dx + dy * dy < 0.0000000001 { -> k }
+    -> period(x0, y0, nx, ny, cx, cy, k + 1)
+}
+// multiplier: product of the Jacobian 2z round the cycle, as a complex number [re, im]
+def mult(I x, I y, I cx, I cy, I k, I mr, I mi) {
+    if k == 0 { -> [mr, mi] }
+    I jr <- 2 * x
+    I ji <- 2 * y
+    -> mult(x * x - y * y + cx, 2 * x * y + cy, cx, cy, k - 1, mr * jr - mi * ji, mr * ji + mi * jr)
+}
+def lam(I cx, I cy, I sx, I sy) {
+    I z <- burn([sx, sy], cx, cy, 8)
+    if z[0] > 9000 { -> [0, 0, 0 - 1] }
+    I p <- period(z[0], z[1], z[0], z[1], cx, cy, 1)
+    if p == 0 { -> [0, 0, 0] }
+    I m <- mult(z[0], z[1], cx, cy, p, 1, 0)
+    -> [m[0], m[1], p]
+}
+
+def csqrt(I a, I b) {
+    I r <- sqrt(a * a + b * b)
+    I re <- sqrt((r + a) / 2)
+    I im <- sqrt((r - a) / 2)
+    if b < 0 { im <- 0 - im }
+    -> [re, im]
+}
+def rootlam(I cx, I cy) {
+    I s <- csqrt(1 - 4 * cx, 0 - 4 * cy)
+    -> [1 - s[0], 0 - s[1]]
+}
+def cpow(I a, I b, I k, I pr, I pi) {
+    if k == 0 { -> [pr, pi] }
+    -> cpow(a, b, k - 1, pr * a - pi * b, pr * b + pi * a)
+}
+def order(I a, I b, I k) {
+    if k > 48 { -> 0 }
+    I p <- cpow(a, b, k, 1, 0)
+    I dx <- p[0] - 1
+    if dx * dx + p[1] * p[1] < 0.000000000001 { -> k }
+    -> order(a, b, k + 1)
+}
+def note(I a, I b, I k) {
+    I p <- cpow(a, b, k, 1, 0)
+    I dx <- 1 - p[0]
+    -> dx * dx + p[1] * p[1]
+}
+def trace(I a, I b, I k, I m) {
+    if k >= m { -> 0 }
+    -> note(a, b, k) + trace(a, b, k + 1, m)
+}
+def lownz(I a, I b, I k, I m, I best) {
+    if k >= m { -> best }
+    I v <- note(a, b, k)
+    if v > 0.000000001 { if v < best { best <- v } }
+    -> lownz(a, b, k + 1, m, best)
+}
+def topn(I a, I b, I k, I m, I best) {
+    if k >= m { -> best }
+    I v <- note(a, b, k)
+    if v > best { best <- v }
+    -> topn(a, b, k + 1, m, best)
+}
+
+def fix1(I cx, I cy) {
+    I s <- csqrt(1 - 4 * cx, 0 - 4 * cy)
+    -> [(1 - s[0]) / 2, (0 - s[1]) / 2]
+}
+def fix2(I cx, I cy) {
+    I s <- csqrt(0 - 3 - 4 * cx, 0 - 4 * cy)
+    -> [(0 - 1 + s[0]) / 2, s[1] / 2]
+}
+def gapat(I cx, I cy, I z) {
+    I L <- lam(cx, cy, z[0], z[1])
+    if L[2] <= 0 { -> 0 - 1 }
+    -> 1 - sqrt(L[0] * L[0] + L[1] * L[1])
+}
+def slow(I cx, I cy, I chunks) {
+    I z <- burn([0, 0], cx, cy, chunks)
+    I m <- mult(z[0], z[1], cx, cy, 2, 1, 0)
+    -> 1 - sqrt(m[0] * m[0] + m[1] * m[1])
+}
+I G0_0 <- gapat(0.21, 0.0, fix1(0.21, 0.0))
+I G0_1 <- gapat(0.24, 0.0, fix1(0.24, 0.0))
+I G0_2 <- gapat(0.2475, 0.0, fix1(0.2475, 0.0))
+I G0_3 <- gapat(0.249375, 0.0, fix1(0.249375, 0.0))
+I G0_4 <- gapat(0.24984375, 0.0, fix1(0.24984375, 0.0))
+I G0_5 <- gapat(0.2499609375, 0.0, fix1(0.2499609375, 0.0))
+I R0_0 <- G0_0 / G0_1
+I R0_1 <- G0_1 / G0_2
+I R0_2 <- G0_2 / G0_3
+I R0_3 <- G0_3 / G0_4
+I R0_4 <- G0_4 / G0_5
+I G1_0 <- gapat(-0.71, 0.0, fix1(-0.71, 0.0))
+I G1_1 <- gapat(-0.74, 0.0, fix1(-0.74, 0.0))
+I G1_2 <- gapat(-0.7475, 0.0, fix1(-0.7475, 0.0))
+I G1_3 <- gapat(-0.749375, 0.0, fix1(-0.749375, 0.0))
+I G1_4 <- gapat(-0.74984375, 0.0, fix1(-0.74984375, 0.0))
+I G1_5 <- gapat(-0.7499609375, 0.0, fix1(-0.7499609375, 0.0))
+I R1_0 <- G1_0 / G1_1
+I R1_1 <- G1_1 / G1_2
+I R1_2 <- G1_2 / G1_3
+I R1_3 <- G1_3 / G1_4
+I R1_4 <- G1_4 / G1_5
+I G2_0 <- gapat(-0.79, 0.0, fix2(-0.79, 0.0))
+I G2_1 <- gapat(-0.76, 0.0, fix2(-0.76, 0.0))
+I G2_2 <- gapat(-0.7525, 0.0, fix2(-0.7525, 0.0))
+I G2_3 <- gapat(-0.750625, 0.0, fix2(-0.750625, 0.0))
+I G2_4 <- gapat(-0.75015625, 0.0, fix2(-0.75015625, 0.0))
+I G2_5 <- gapat(-0.7500390625, 0.0, fix2(-0.7500390625, 0.0))
+I R2_0 <- G2_0 / G2_1
+I R2_1 <- G2_1 / G2_2
+I R2_2 <- G2_2 / G2_3
+I R2_3 <- G2_3 / G2_4
+I R2_4 <- G2_4 / G2_5
+I G3_0 <- gapat(0.03538507163126532, 0.5844323105688889, fix1(0.03538507163126532, 0.5844323105688889))
+I G3_1 <- gapat(0.04465558146251374, 0.6129640060577435, fix1(0.04465558146251374, 0.6129640060577435))
+I G3_2 <- gapat(0.04697320892032585, 0.6200969299299571, fix1(0.04697320892032585, 0.6200969299299571))
+I G3_3 <- gapat(0.04755261578477888, 0.6218801608980106, fix1(0.04755261578477888, 0.6218801608980106))
+I G3_4 <- gapat(0.047697467500892134, 0.622325968640024, fix1(0.047697467500892134, 0.622325968640024))
+I G3_5 <- gapat(0.04773368042992045, 0.6224374205755273, fix1(0.04773368042992045, 0.6224374205755273))
+I R3_0 <- G3_0 / G3_1
+I R3_1 <- G3_1 / G3_2
+I R3_2 <- G3_2 / G3_3
+I R3_3 <- G3_3 / G3_4
+I R3_4 <- G3_4 / G3_5
+I KB_OUT <- gapat(0.2501, 0.0, [0, 0])
+I S0 <- slow(0 - 0.75, 0.0, 2)
+I S1 <- slow(0 - 0.75, 0.0, 8)
+I S2 <- slow(0 - 0.75, 0.0, 32)
+I S3 <- slow(0 - 0.75, 0.0, 128)
+I SR0 <- S0 / S1
+I SR1 <- S1 / S2
+I SR2 <- S2 / S3
