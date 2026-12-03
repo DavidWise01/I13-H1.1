@@ -1,0 +1,327 @@
+
+def abs_i(I v) {
+    if v < 0 { -> 0 - v }
+    -> v
+}
+def newton(I x, I g, I k) {
+    if k == 0 { -> g }
+    -> newton(x, (g + x / g) / 2, k - 1)
+}
+def sqrt(I x) {
+    if x <= 0 { -> 0 }
+    -> newton(x, x / 2 + 0.5, 60)
+}
+// one chunk of the orbit: returns [x, y] after n steps of z <- z^2 + c, or [9999, 9999] once it escapes
+def run(I x, I y, I cx, I cy, I n) {
+    if n == 0 { -> [x, y] }
+    if x * x + y * y > 16 { -> [9999, 9999] }
+    -> run(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n - 1)
+}
+def burn(I z, I cx, I cy, I chunks) {
+    if chunks == 0 { -> z }
+    -> burn(run(z[0], z[1], cx, cy, 500), cx, cy, chunks - 1)
+}
+// first k in 1..24 with |z_k - z_0| < tol: the period
+def period(I x0, I y0, I x, I y, I cx, I cy, I k) {
+    if k > 24 { -> 0 }
+    I nx <- x * x - y * y + cx
+    I ny <- 2 * x * y + cy
+    I dx <- nx - x0
+    I dy <- ny - y0
+    if dx * dx + dy * dy < 0.0000000001 { -> k }
+    -> period(x0, y0, nx, ny, cx, cy, k + 1)
+}
+// multiplier: product of the Jacobian 2z round the cycle, as a complex number [re, im]
+def mult(I x, I y, I cx, I cy, I k, I mr, I mi) {
+    if k == 0 { -> [mr, mi] }
+    I jr <- 2 * x
+    I ji <- 2 * y
+    -> mult(x * x - y * y + cx, 2 * x * y + cy, cx, cy, k - 1, mr * jr - mi * ji, mr * ji + mi * jr)
+}
+def lam(I cx, I cy, I sx, I sy) {
+    I z <- burn([sx, sy], cx, cy, 8)
+    if z[0] > 9000 { -> [0, 0, 0 - 1] }
+    I p <- period(z[0], z[1], z[0], z[1], cx, cy, 1)
+    if p == 0 { -> [0, 0, 0] }
+    I m <- mult(z[0], z[1], cx, cy, p, 1, 0)
+    -> [m[0], m[1], p]
+}
+
+
+def csqrt(I a, I b) {
+    I r <- sqrt(a * a + b * b)
+    I re <- sqrt((r + a) / 2)
+    I im <- sqrt((r - a) / 2)
+    if b < 0 { im <- 0 - im }
+    -> [re, im]
+}
+def rootlam(I cx, I cy) {
+    I s <- csqrt(1 - 4 * cx, 0 - 4 * cy)
+    -> [1 - s[0], 0 - s[1]]
+}
+def cpow(I a, I b, I k, I pr, I pi) {
+    if k == 0 { -> [pr, pi] }
+    -> cpow(a, b, k - 1, pr * a - pi * b, pr * b + pi * a)
+}
+def order(I a, I b, I k) {
+    if k > 48 { -> 0 }
+    I p <- cpow(a, b, k, 1, 0)
+    I dx <- p[0] - 1
+    if dx * dx + p[1] * p[1] < 0.000000000001 { -> k }
+    -> order(a, b, k + 1)
+}
+def note(I a, I b, I k) {
+    I p <- cpow(a, b, k, 1, 0)
+    I dx <- 1 - p[0]
+    -> dx * dx + p[1] * p[1]
+}
+def trace(I a, I b, I k, I m) {
+    if k >= m { -> 0 }
+    -> note(a, b, k) + trace(a, b, k + 1, m)
+}
+def lownz(I a, I b, I k, I m, I best) {
+    if k >= m { -> best }
+    I v <- note(a, b, k)
+    if v > 0.000000001 { if v < best { best <- v } }
+    -> lownz(a, b, k + 1, m, best)
+}
+def topn(I a, I b, I k, I m, I best) {
+    if k >= m { -> best }
+    I v <- note(a, b, k)
+    if v > best { best <- v }
+    -> topn(a, b, k + 1, m, best)
+}
+
+def min2(I a, I b) {
+    if a < b { -> a }
+    -> b
+}
+
+I LD0 <- lam(0.0, 0.0, 0.0, 0.0)
+I DYN0 <- LD0[2]
+I RL0 <- rootlam(0.25, 0.0)
+I ORD0 <- order(RL0[0], RL0[1], 1)
+I AGREE0 <- 0
+if DYN0 == ORD0 { if DYN0 > 0 { AGREE0 <- 1 } }
+I CLAIM_OK0 <- 0
+if ORD0 == 1 { if AGREE0 == 1 { CLAIM_OK0 <- 1 } }
+I TRACE0 <- trace(RL0[0], RL0[1], 0, 1)
+I LOW0 <- lownz(RL0[0], RL0[1], 0, 1, 99)
+I TOP0 <- topn(RL0[0], RL0[1], 0, 1, 0)
+I N0_0 <- note(RL0[0], RL0[1], 0)
+
+I LD1 <- lam(0.2822713907669139, 0.5300606175785253, 0.0, 0.0)
+I DYN1 <- LD1[2]
+I RL1 <- rootlam(0.25000000000000006, 0.49999999999999994)
+I ORD1 <- order(RL1[0], RL1[1], 1)
+I AGREE1 <- 0
+if DYN1 == ORD1 { if DYN1 > 0 { AGREE1 <- 1 } }
+I CLAIM_OK1 <- 0
+if ORD1 == 4 { if AGREE1 == 1 { CLAIM_OK1 <- 1 } }
+I TRACE1 <- trace(RL1[0], RL1[1], 0, 2)
+I LOW1 <- lownz(RL1[0], RL1[1], 0, 2, 99)
+I TOP1 <- topn(RL1[0], RL1[1], 0, 2, 0)
+I N1_0 <- note(RL1[0], RL1[1], 0)
+I N1_1 <- note(RL1[0], RL1[1], 1)
+
+I LD2 <- lam(-0.12256116687665362, 0.7448617666197442, 0.0, 0.0)
+I DYN2 <- LD2[2]
+I RL2 <- rootlam(-0.1249999999999998, 0.649519052838329)
+I ORD2 <- order(RL2[0], RL2[1], 1)
+I AGREE2 <- 0
+if DYN2 == ORD2 { if DYN2 > 0 { AGREE2 <- 1 } }
+I CLAIM_OK2 <- 0
+if ORD2 == 3 { if AGREE2 == 1 { CLAIM_OK2 <- 1 } }
+I TRACE2 <- trace(RL2[0], RL2[1], 0, 3)
+I LOW2 <- lownz(RL2[0], RL2[1], 0, 3, 99)
+I TOP2 <- topn(RL2[0], RL2[1], 0, 3, 0)
+I N2_0 <- note(RL2[0], RL2[1], 0)
+I N2_1 <- note(RL2[0], RL2[1], 1)
+I N2_2 <- note(RL2[0], RL2[1], 2)
+
+I LD3 <- lam(0.35903106283661446, 0.10093487686429756, 0.0, 0.0)
+I DYN3 <- LD3[2]
+I RL3 <- rootlam(0.35355339059327373, 0.10355339059327373)
+I ORD3 <- order(RL3[0], RL3[1], 1)
+I AGREE3 <- 0
+if DYN3 == ORD3 { if DYN3 > 0 { AGREE3 <- 1 } }
+I CLAIM_OK3 <- 0
+if ORD3 == 8 { if AGREE3 == 1 { CLAIM_OK3 <- 1 } }
+I TRACE3 <- trace(RL3[0], RL3[1], 0, 4)
+I LOW3 <- lownz(RL3[0], RL3[1], 0, 4, 99)
+I TOP3 <- topn(RL3[0], RL3[1], 0, 4, 0)
+I N3_0 <- note(RL3[0], RL3[1], 0)
+I N3_1 <- note(RL3[0], RL3[1], 1)
+I N3_2 <- note(RL3[0], RL3[1], 2)
+I N3_3 <- note(RL3[0], RL3[1], 3)
+
+I LD4 <- lam(0.3795135880159238, 0.33493230559749754, 0.0, 0.0)
+I DYN4 <- LD4[2]
+I RL4 <- rootlam(0.3567627457812106, 0.3285819450744585)
+I ORD4 <- order(RL4[0], RL4[1], 1)
+I AGREE4 <- 0
+if DYN4 == ORD4 { if DYN4 > 0 { AGREE4 <- 1 } }
+I CLAIM_OK4 <- 0
+if ORD4 == 5 { if AGREE4 == 1 { CLAIM_OK4 <- 1 } }
+I TRACE4 <- trace(RL4[0], RL4[1], 0, 5)
+I LOW4 <- lownz(RL4[0], RL4[1], 0, 5, 99)
+I TOP4 <- topn(RL4[0], RL4[1], 0, 5, 0)
+I N4_0 <- note(RL4[0], RL4[1], 0)
+I N4_1 <- note(RL4[0], RL4[1], 1)
+I N4_2 <- note(RL4[0], RL4[1], 2)
+I N4_3 <- note(RL4[0], RL4[1], 3)
+I N4_4 <- note(RL4[0], RL4[1], 4)
+
+I LD5 <- lam(0.30922922123657415, 0.032123926984394785, 0.0, 0.0)
+I DYN5 <- LD5[2]
+I RL5 <- rootlam(0.3080127018922193, 0.03349364905389032)
+I ORD5 <- order(RL5[0], RL5[1], 1)
+I AGREE5 <- 0
+if DYN5 == ORD5 { if DYN5 > 0 { AGREE5 <- 1 } }
+I CLAIM_OK5 <- 0
+if ORD5 == 12 { if AGREE5 == 1 { CLAIM_OK5 <- 1 } }
+I TRACE5 <- trace(RL5[0], RL5[1], 0, 6)
+I LOW5 <- lownz(RL5[0], RL5[1], 0, 6, 99)
+I TOP5 <- topn(RL5[0], RL5[1], 0, 6, 0)
+I N5_0 <- note(RL5[0], RL5[1], 0)
+I N5_1 <- note(RL5[0], RL5[1], 1)
+I N5_2 <- note(RL5[0], RL5[1], 2)
+I N5_3 <- note(RL5[0], RL5[1], 3)
+I N5_4 <- note(RL5[0], RL5[1], 4)
+I N5_5 <- note(RL5[0], RL5[1], 5)
+
+I LD6 <- lam(0.37600868184676756, 0.14474937132163287, 0.0, 0.0)
+I DYN6 <- LD6[2]
+I RL6 <- rootlam(0.3673751344184454, 0.14718376318855897)
+I ORD6 <- order(RL6[0], RL6[1], 1)
+I AGREE6 <- 0
+if DYN6 == ORD6 { if DYN6 > 0 { AGREE6 <- 1 } }
+I CLAIM_OK6 <- 0
+if ORD6 == 7 { if AGREE6 == 1 { CLAIM_OK6 <- 1 } }
+I TRACE6 <- trace(RL6[0], RL6[1], 0, 7)
+I LOW6 <- lownz(RL6[0], RL6[1], 0, 7, 99)
+I TOP6 <- topn(RL6[0], RL6[1], 0, 7, 0)
+I N6_0 <- note(RL6[0], RL6[1], 0)
+I N6_1 <- note(RL6[0], RL6[1], 1)
+I N6_2 <- note(RL6[0], RL6[1], 2)
+I N6_3 <- note(RL6[0], RL6[1], 3)
+I N6_4 <- note(RL6[0], RL6[1], 4)
+I N6_5 <- note(RL6[0], RL6[1], 5)
+I N6_6 <- note(RL6[0], RL6[1], 6)
+
+I LD7 <- lam(0.2855546152322471, 0.013893501479656201, 0.0, 0.0)
+I DYN7 <- LD7[2]
+I RL7 <- rootlam(0.2851630709590065, 0.014565020885907998)
+I ORD7 <- order(RL7[0], RL7[1], 1)
+I AGREE7 <- 0
+if DYN7 == ORD7 { if DYN7 > 0 { AGREE7 <- 1 } }
+I CLAIM_OK7 <- 0
+if ORD7 == 16 { if AGREE7 == 1 { CLAIM_OK7 <- 1 } }
+I TRACE7 <- trace(RL7[0], RL7[1], 0, 8)
+I LOW7 <- lownz(RL7[0], RL7[1], 0, 8, 99)
+I TOP7 <- topn(RL7[0], RL7[1], 0, 8, 0)
+I N7_0 <- note(RL7[0], RL7[1], 0)
+I N7_1 <- note(RL7[0], RL7[1], 1)
+I N7_2 <- note(RL7[0], RL7[1], 2)
+I N7_3 <- note(RL7[0], RL7[1], 3)
+I N7_4 <- note(RL7[0], RL7[1], 4)
+I N7_5 <- note(RL7[0], RL7[1], 5)
+I N7_6 <- note(RL7[0], RL7[1], 6)
+I N7_7 <- note(RL7[0], RL7[1], 7)
+
+I LD8 <- lam(0.34320449315556173, 0.07284237788759529, 0.0, 0.0)
+I DYN8 <- LD8[2]
+I RL8 <- rootlam(0.33961017714275643, 0.07519186659021765)
+I ORD8 <- order(RL8[0], RL8[1], 1)
+I AGREE8 <- 0
+if DYN8 == ORD8 { if DYN8 > 0 { AGREE8 <- 1 } }
+I CLAIM_OK8 <- 0
+if ORD8 == 9 { if AGREE8 == 1 { CLAIM_OK8 <- 1 } }
+I TRACE8 <- trace(RL8[0], RL8[1], 0, 9)
+I LOW8 <- lownz(RL8[0], RL8[1], 0, 9, 99)
+I TOP8 <- topn(RL8[0], RL8[1], 0, 9, 0)
+I N8_0 <- note(RL8[0], RL8[1], 0)
+I N8_1 <- note(RL8[0], RL8[1], 1)
+I N8_2 <- note(RL8[0], RL8[1], 2)
+I N8_3 <- note(RL8[0], RL8[1], 3)
+I N8_4 <- note(RL8[0], RL8[1], 4)
+I N8_5 <- note(RL8[0], RL8[1], 5)
+I N8_6 <- note(RL8[0], RL8[1], 6)
+I N8_7 <- note(RL8[0], RL8[1], 7)
+I N8_8 <- note(RL8[0], RL8[1], 8)
+
+I LD9 <- lam(0.2734328442014377, 0.007196218793004532, 0.0, 0.0)
+I DYN9 <- LD9[2]
+I RL9 <- rootlam(0.27327400955383996, 0.007562184114355441)
+I ORD9 <- order(RL9[0], RL9[1], 1)
+I AGREE9 <- 0
+if DYN9 == ORD9 { if DYN9 > 0 { AGREE9 <- 1 } }
+I CLAIM_OK9 <- 0
+if ORD9 == 20 { if AGREE9 == 1 { CLAIM_OK9 <- 1 } }
+I TRACE9 <- trace(RL9[0], RL9[1], 0, 10)
+I LOW9 <- lownz(RL9[0], RL9[1], 0, 10, 99)
+I TOP9 <- topn(RL9[0], RL9[1], 0, 10, 0)
+I N9_0 <- note(RL9[0], RL9[1], 0)
+I N9_1 <- note(RL9[0], RL9[1], 1)
+I N9_2 <- note(RL9[0], RL9[1], 2)
+I N9_3 <- note(RL9[0], RL9[1], 3)
+I N9_4 <- note(RL9[0], RL9[1], 4)
+I N9_5 <- note(RL9[0], RL9[1], 5)
+I N9_6 <- note(RL9[0], RL9[1], 6)
+I N9_7 <- note(RL9[0], RL9[1], 7)
+I N9_8 <- note(RL9[0], RL9[1], 8)
+I N9_9 <- note(RL9[0], RL9[1], 9)
+
+I LD10 <- lam(0.3, 0.0, 0.0, 0.0)
+I DYN10 <- LD10[2]
+I RL10 <- rootlam(-0.1249999999999998, 0.649519052838329)
+I ORD10 <- order(RL10[0], RL10[1], 1)
+I AGREE10 <- 0
+if DYN10 == ORD10 { if DYN10 > 0 { AGREE10 <- 1 } }
+I CLAIM_OK10 <- 0
+if ORD10 == 3 { if AGREE10 == 1 { CLAIM_OK10 <- 1 } }
+I TRACE10 <- trace(RL10[0], RL10[1], 0, 3)
+I LOW10 <- lownz(RL10[0], RL10[1], 0, 3, 99)
+I TOP10 <- topn(RL10[0], RL10[1], 0, 3, 0)
+I N10_0 <- note(RL10[0], RL10[1], 0)
+I N10_1 <- note(RL10[0], RL10[1], 1)
+I N10_2 <- note(RL10[0], RL10[1], 2)
+
+I LD11 <- lam(-0.12256116687665362, 0.7448617666197442, 0.0, 0.0)
+I DYN11 <- LD11[2]
+I RL11 <- rootlam(-0.1249999999999998, 0.649519052838329)
+I ORD11 <- order(RL11[0], RL11[1], 1)
+I AGREE11 <- 0
+if DYN11 == ORD11 { if DYN11 > 0 { AGREE11 <- 1 } }
+I CLAIM_OK11 <- 0
+if ORD11 == 4 { if AGREE11 == 1 { CLAIM_OK11 <- 1 } }
+I TRACE11 <- trace(RL11[0], RL11[1], 0, 3)
+I LOW11 <- lownz(RL11[0], RL11[1], 0, 3, 99)
+I TOP11 <- topn(RL11[0], RL11[1], 0, 3, 0)
+I N11_0 <- note(RL11[0], RL11[1], 0)
+I N11_1 <- note(RL11[0], RL11[1], 1)
+I N11_2 <- note(RL11[0], RL11[1], 2)
+
+I LD12 <- lam(0.35903106283661446, 0.10093487686429756, 0.0, 0.0)
+I DYN12 <- LD12[2]
+I RL12 <- rootlam(0.35355339059327373, 0.10355339059327373)
+I ORD12 <- order(RL12[0], RL12[1], 1)
+I AGREE12 <- 0
+if DYN12 == ORD12 { if DYN12 > 0 { AGREE12 <- 1 } }
+I CLAIM_OK12 <- 0
+if ORD12 == 8 { if AGREE12 == 1 { CLAIM_OK12 <- 1 } }
+I TRACE12 <- trace(RL12[0], RL12[1], 0, 8)
+I LOW12 <- lownz(RL12[0], RL12[1], 0, 8, 99)
+I TOP12 <- topn(RL12[0], RL12[1], 0, 8, 0)
+I N12_0 <- note(RL12[0], RL12[1], 0)
+I N12_1 <- note(RL12[0], RL12[1], 1)
+I N12_2 <- note(RL12[0], RL12[1], 2)
+I N12_3 <- note(RL12[0], RL12[1], 3)
+I N12_4 <- note(RL12[0], RL12[1], 4)
+I N12_5 <- note(RL12[0], RL12[1], 5)
+I N12_6 <- note(RL12[0], RL12[1], 6)
+I N12_7 <- note(RL12[0], RL12[1], 7)
+
+I GAP <- min2(LOW0, min2(LOW1, min2(LOW2, min2(LOW3, min2(LOW4, min2(LOW5, min2(LOW6, min2(LOW7, min2(LOW8, LOW9)))))))))
+
+I TOPALL <- TOP0 + TOP1 + TOP2 + TOP3 + TOP4 + TOP5 + TOP6 + TOP7 + TOP8 + TOP9
