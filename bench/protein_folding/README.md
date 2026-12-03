@@ -1241,3 +1241,16 @@ At 0.2–0.3 a leg finally explores *around* the record. No deeper fold in these
 **Gap 301 − 254 = 47.**
 
 **Reading [AMBER, one hit]:** the hot "continuations" from −252 found nothing in 20 legs (v0+37 to v0+40). Those were fresh starts in disguise. The first round of cool continuations found −254. One hit in 12 cool legs is thin evidence, but it is the first gain ever made *from* a record rather than beside it.
+
+## v0+52 (2026-12-02): which gentle setting? None, so far
+Same seeds 251–254, 4 × 120 s from −254, through `legs_v0p5.sh`:
+
+| setting | legs | result |
+|---|---|---|
+| heat 0.3 (constant) | −254 ×4 | empty |
+| heat 0.2 (constant) | −254 ×4 | empty |
+| breathing 0.4 → 0.2 (runner v0+9 `--tlo`) | −254 ×4 | empty |
+
+With v0+51's rounds 2–3 at 0.25, **0 of 20 gentle legs went past −254**. Over all gentle legs: **1 gain in 24** (the −254 itself). No setting stands out on this sample [AMBER]; the −254 valley resists gentle search as −252 resisted hot search. Gap stays 47. The ceiling under that gap, whether 301 is near the truth, is now the biggest unknown.
+
+Runner v0+9: `--tlo x` sets the coolest temperature of each cycle (default 0.28).

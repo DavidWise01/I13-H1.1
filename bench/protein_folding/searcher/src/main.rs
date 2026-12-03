@@ -275,6 +275,8 @@ static SNAP: OnceLock<(usize, String)> = OnceLock::new();
 /// v0+8: --thi x sets the hottest temperature of each cycle (default 1.6). The default melts a 300-bead record within the
 /// first moments of a leg (snapshot finding), so a "continuation" is really a fresh start; a low --thi keeps the start.
 static THI: OnceLock<f64> = OnceLock::new();
+/// v0+9 (2026-12-02): --tlo x sets the coolest temperature of each cycle (default 0.28), for a breathing schedule
+static TLO: OnceLock<f64> = OnceLock::new();
 fn tdist(a: [i32; 3], b: [i32; 3]) -> i32 { let d = sub(a, b); d[0].abs() + d[1].abs() + d[2].abs() }
 /// Cut beads s..s+len-1 out and re-thread them by a random self-avoiding walk that still meets its neighbours.
 /// Proposes only; Chain::apply judges collisions and bonds.
@@ -340,7 +342,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let (mut cells, mut seen): (Vec<[i32; 3]>, Vec<usize>) = (Vec::new(), Vec::new());
     let tidy: f64 = TIDY.get().copied().unwrap_or(0.0);
     let mut emp = if tidy > 0.0 { ch.empties_all() } else { 0 };
-    let (t_hi, t_lo, cycle) = (THI.get().copied().unwrap_or(1.6f64), 0.28f64, secs / 4.0);
+    let (t_hi, t_lo, cycle) = (THI.get().copied().unwrap_or(1.6f64), TLO.get().copied().unwrap_or(0.28f64), secs / 4.0);
     let t_lo = t_lo.min(t_hi);
     let t0 = Instant::now();
     let (mut tries, mut acc) = (0u64, 0u64);
@@ -427,6 +429,7 @@ fn main() {
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
     BIG.set(a.iter().any(|s| s == "--bigloops")).unwrap();
+    TLO.set(a.iter().position(|s| s == "--tlo").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.28)).unwrap();
     THI.set(a.iter().position(|s| s == "--thi").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(1.6)).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--snap") { SNAP.set((a[i + 1].parse().unwrap(), a[i + 2].clone())).unwrap(); }
     KICK.set(a.iter().position(|s| s == "--kick").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0)).unwrap();
