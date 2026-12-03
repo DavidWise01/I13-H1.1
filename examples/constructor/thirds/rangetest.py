@@ -10,6 +10,7 @@ def G(ph,idc,p,q):
 def extremes(idc,p,q):
     g,d=G(PH,idc,p,q); n=len(PH)
     sc=np.where(np.sign(d)!=np.sign(np.roll(d,-1)))[0]        # G' changes sign between k and k+1
+    if len(sc)==0: return float(g.min()), float(g.max())      # extremum narrower than the grid: grid range is a safe side test only far from the lock
     a=PH[sc]; b=np.where(sc+1<n,PH[(sc+1)%n],PH[0]+2*np.pi); da=d[sc]; db=d[(sc+1)%n]
     for _ in range(44):                                        # vectorised bisection on G' (cannot stall)
         m=(a+b)/2; _,dm=G(m,idc,p,q)
