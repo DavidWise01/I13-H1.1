@@ -1541,3 +1541,26 @@ Going round q times, mᑫ = 1 and u^q is unchanged by the turn to leading order,
 - **Grid limit [AMBER]:** at 41 × 41 the rabbit (−0.12 + 0.75i) splits at its pinch points (χ = 3).
 - **Three bodies as (c, z₀) [AMBER, scaling is mine: x/4096 − 2]:** all three starting vectors land outside, escaping in 3, 2 and 9 steps. Body 2 sits near the top of the set.
 - **Cost:** 5.2M steps. I-13 arrays do not grow, so the blank picture is supplied in the header.
+
+## v0+67 (2026-12-03): the bridge says yes
+**`bridge_grid.i13` (hand-written):** the test from `bridge4.i13`, run over all 441 points of the `mandel_gates.i13` grid. "In" means the walk from 0 stays for 500 steps. Settings: a 13 × 13 Julia picture on [−1.6, 1.6]², 40 steps. Seven batches of 3 rows, 36M steps in all.
+
+| in & one piece | in & not one | **out & one piece** | out & not one |
+|---|---|---|---|
+| 102 | 5 | **0** | 334 |
+
+- Python agrees exactly, with the same distance test (x² + y² > 4). An earlier scout that used |z|² differed at c = −2. **LIT**
+- **One-sided [LIT on this grid]:** no outside point gave a one-piece slice. The 5 misses are all inside points with slices too thin for the grid: −1 ± 0.125i, −0.125 ± 0.875i, and −2. At −2 the walk is 0 → −2 → 2 → 2 (|z|² = 4 exactly) and the slice is the segment [−2, 2], which the grid cuts.
+- **The bridge as a YES witness [AMBER; Python only, its grid totals match I-13 exactly]:** 24 of the 26 points undecided in v0+60 have a one-piece slice. The 2 that don't are −0.125 ± 0.875i, the thinnest slices; v0+61 found them cycling with period 6. A one-piece slice is a witness, not a proof.
+- **Grid scouting (Python):**
+
+| picture | steps | agree | note |
+|---|---|---|---|
+| 9 × 9 | 20 | 429 | coarse: glues real dust |
+| 11 × 11 | 30 | 435 | |
+| 13 × 13 | 40 | 437 | best |
+| 25 × 25 | 100 | 424 | fine pixels lose thin threads |
+
+- **DEAD:** "finer grid, fewer misses".
+- **DEAD:** last turn's "2–3 calls" estimate. At the 25 × 25 settings this run would have cost about 280M steps.
+- **Standing note:** his misspellings are watermarks; they are no longer flagged.

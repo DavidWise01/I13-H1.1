@@ -1,0 +1,77 @@
+// BRIDGE GRID v0 (2026-12-03): bridge4.i13's test over the whole 21 x 21 grid of mandel_gates.i13, rows J0..J1 per run: hand-written I-13. z = {{ x{}, y{}, x{}, y{} }}: four numbers = two complex numbers (c, z0).
+// The z^2 + c family lives in that 4-number space. Mandelbrot = the slice z0 = 0 (implicit). Julia = the slice c fixed
+// (implicit). The full z is the explicit object. The bridge is where the slices meet: z0 = 0.
+// TEST: the Mandelbrot verdict at c should predict the SHAPE of the Julia slice at c: one piece if c is in, dust if out.
+// Pieces are counted by the Euler characteristic chi = pieces - holes, from 2x2 windows of a 25 x 25 picture
+// (8-neighbour pieces): chi = (Q1 - Q3 - 2 QD) / 4, Q1 = windows with 1 filled pixel, Q3 = with 3, QD = 2 on a diagonal.
+// Header supplies NG (Julia picture side), IT (Julia walk), J0, J1 (grid rows), BLANK[NG*NG].
+I RNG <- 1.6
+def bounded(I x, I y, I cx, I cy, I n, I it) {
+    if x * x + y * y > 4 { -> 0 }
+    if n >= it { -> 1 }
+    -> bounded(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1, it)
+}
+def picture(I k, I cx, I cy, I B) {
+    if k >= NG * NG { -> B }
+    I i <- k % NG
+    I j <- (k - i) / NG
+    B[k] <- bounded(0 - RNG + 2 * RNG * i / (NG - 1), 0 - RNG + 2 * RNG * j / (NG - 1), cx, cy, 0, IT)
+    -> picture(k + 1, cx, cy, B)
+}
+def px(I B, I i, I j) {
+    if i < 0 { -> 0 }
+    if j < 0 { -> 0 }
+    if i >= NG { -> 0 }
+    if j >= NG { -> 0 }
+    -> B[j * NG + i]
+}
+// Q: [q1, q3, qd, filled]
+def quads(I B, I i, I j, I Q) {
+    if j >= NG { -> Q }
+    if i >= NG { -> quads(B, -1, j + 1, Q) }
+    I a <- px(B, i, j)
+    I b <- px(B, i + 1, j)
+    I c <- px(B, i, j + 1)
+    I d <- px(B, i + 1, j + 1)
+    I s <- a + b + c + d
+    if s == 1 { Q[0] <- Q[0] + 1 }
+    if s == 3 { Q[1] <- Q[1] + 1 }
+    if s == 2 { if a == d { Q[2] <- Q[2] + 1 } }
+    Q[3] <- Q[3] + a
+    -> quads(B, i + 1, j, Q)
+}
+def chi(I B) {
+    I Q <- quads(B, -1, -1, [0, 0, 0, 0])
+    -> [(Q[0] - Q[1] - 2 * Q[2]) / 4, Q[3]]
+}
+// BLANK (625 zeros) is supplied by the header: I-13 arrays do not grow.
+// T: [in & one piece, in & not one, out & one piece, out & not one]  (in = walk from 0 stays 500 steps)
+def cell(I i, I j, I T) {
+    I cx <- -2 + i * 0.125
+    I cy <- -1.25 + j * 0.125
+    I m <- bounded(0, 0, cx, cy, 0, 500)
+    I r <- chi(picture(0, cx, cy, BLANK))
+    I one <- 0
+    if r[0] == 1 { one <- 1 }
+    I k <- 3
+    if m == 1 { k <- 1 }
+    if m == 1 { if one == 0 { k <- 1 + 1 } }
+    if m == 0 { if one == 1 { k <- 3 } }
+    if m == 0 { if one == 0 { k <- 4 } }
+    if m == 1 { if one == 1 { k <- 1 } }
+    T[k - 1] <- T[k - 1] + 1
+    -> T
+}
+def row(I i, I j, I T) {
+    if i > 20 { -> T }
+    -> row(i + 1, j, cell(i, j, T))
+}
+def rows(I j, I T) {
+    if j > J1 { -> T }
+    -> rows(j + 1, row(0, j, T))
+}
+I T <- rows(J0, [0, 0, 0, 0])
+I IN_ONE <- T[0]
+I IN_NOT <- T[1]
+I OUT_ONE <- T[2]
+I OUT_NOT <- T[3]
