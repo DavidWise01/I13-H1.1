@@ -1310,3 +1310,17 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **The junction:** current = Ic sin(phase step). At 0, no current; at a quarter turn, full current; at a half turn, none.
 - **Rhyme [AMBER]:** the 32 here equals the 32 states of an 11-D spinor (m11.i13). Same number, no shown link.
 - **Known-bads:** the factorial reading gives 120,978 ≠ 42; counting all 9 pairings as gluons gives 43.
+
+## v0+56 (2026-12-03): 24-bit colour, done properly
+**Correction of v0+55.** "r8!, b8!, g8!" means **8 bits per channel** (his meaning: how many colours r, g, b can make), not emphasis. The accepted term is *bit depth*. The count is a power of two, not a factorial: 2⁸ = 256 levels per channel, 256³ = 2²⁴ = **16,777,216** colours (24-bit "true colour"); 8! = 40,320 counts orderings. v0+55's 24 + 8 = 32 is the real **32-bit colour**: the extra 8 bits are the **alpha** (transparency) channel, which is what shadows and layers are made of.
+
+**Terms:** shade (toward black), tint (toward white), tone (toward grey). "Tempo" is read as tone/tint. "Temperature" is two things: warm/cool hue (a painter's convention, done here) and Kelvin blackbody colour (needs measured colour-matching tables; next).
+
+**`color24.i13` (hand-written) [LIT, Python's colorsys agrees]:**
+- **Counts:** 256 levels; 16,777,216 colours; 4,294,967,296 with alpha; 2²⁴ check 1.
+- **The hue wheel:** red 0, yellow 60, green 120, cyan 180, blue 240, magenta 300.
+- **His turns as hue turns:** shifting the channels (r, g, b) → (b, r, g) is exactly a **120°** turn; the complement (255 − each) is exactly **180°**. 0 faults over four colours. R, G and B sit at the order-3 turn of v0+46.
+- **Shade, tint and tone keep the hue** (all 1). A red → blue gradient's middle stop is hue 300 (magenta).
+- **A shadow is a shade:** black laid over a colour at alpha a equals mixing that colour toward black by a (three alphas checked).
+- **Warm/cool (convention [AMBER]):** red and yellow warm; green and blue cool.
+- **Known-bads:** swapping two channels is not a 120° turn (0); a red overlay is not a shade (0).

@@ -1,0 +1,98 @@
+// COLOR 24 v0 (2026-12-03): hand-written I-13. 8 bits per channel: r8, g8, b8 = 24-bit colour; + 8 alpha = 32-bit.
+// Measured: how many colours; hue on the 360-degree wheel; his turns as hue turns; shade / tint / tone; a gradient;
+// a shadow laid over a colour (alpha compositing); warm vs cool (the painter's convention, not Kelvin).
+def p2(I k) {
+    if k == 0 { -> 1 }
+    -> 2 * p2(k - 1)
+}
+def fact(I n) {
+    if n <= 1 { -> 1 }
+    -> n * fact(n - 1)
+}
+I LEVELS_PER_CHANNEL <- p2(8)
+I COLOURS_24BIT <- LEVELS_PER_CHANNEL * LEVELS_PER_CHANNEL * LEVELS_PER_CHANNEL
+I COLOURS_32BIT_WITH_ALPHA <- p2(32)
+I EIGHT_FACTORIAL <- fact(8)
+I BITS_24_IS_2_TO_24 <- 0
+if COLOURS_24BIT == p2(24) { BITS_24_IS_2_TO_24 <- 1 }
+
+def mx(I a, I b) {
+    if a > b { -> a }
+    -> b
+}
+def mn(I a, I b) {
+    if a < b { -> a }
+    -> b
+}
+// hue in degrees (0..360), the hexagon formula
+def hue(I r, I g, I b) {
+    I M <- mx(r, mx(g, b))
+    I m <- mn(r, mn(g, b))
+    I d <- M - m
+    if d == 0 { -> 0 }
+    I h <- 0
+    if M == r { h <- 60 * (g - b) / d }
+    if M == g { if M != r { h <- 60 * (b - r) / d + 120 } }
+    if M == b { if M != r { if M != g { h <- 60 * (r - g) / d + 240 } } }
+    if h < 0 { h <- h + 360 }
+    -> h
+}
+def sat(I r, I g, I b) {
+    I M <- mx(r, mx(g, b))
+    if M == 0 { -> 0 }
+    -> (M - mn(r, mn(g, b))) / M
+}
+def val(I r, I g, I b) { -> mx(r, mx(g, b)) / 255 }
+I HUE_RED <- hue(255, 0, 0)
+I HUE_YELLOW <- hue(255, 255, 0)
+I HUE_GREEN <- hue(0, 255, 0)
+I HUE_CYAN <- hue(0, 255, 255)
+I HUE_BLUE <- hue(0, 0, 255)
+I HUE_MAGENTA <- hue(255, 0, 255)
+// his turns on the hue wheel: 120 = shift the channels (r, g, b) -> (b, r, g); 180 = complement (255 - each)
+def turn_faults(I r, I g, I b, I n) {
+    I h0 <- hue(r, g, b)
+    I h120 <- hue(b, r, g)
+    I h180 <- hue(255 - r, 255 - g, 255 - b)
+    I bad <- 0
+    if (h120 - h0 - 120 + 720) % 360 != 0 { bad <- bad + 1 }
+    if (h180 - h0 - 180 + 720) % 360 != 0 { bad <- bad + 1 }
+    -> n + bad
+}
+I TURN_FAULTS <- turn_faults(255, 0, 0, 0) + turn_faults(255, 128, 0, 0) + turn_faults(40, 200, 90, 0) + turn_faults(10, 60, 250, 0)
+// shade (toward black by t), tint (toward white), tone (toward grey 128): hue kept? (t = 0.5)
+def mix(I c, I target, I t) { -> c + (target - c) * t }
+def hue_kept(I r, I g, I b, I target) {
+    I h <- hue(mix(r, target, 0.5), mix(g, target, 0.5), mix(b, target, 0.5))
+    if (h - hue(r, g, b) + 720) % 360 < 0.000001 { -> 1 }
+    -> 0
+}
+I SHADE_KEEPS_HUE <- hue_kept(200, 120, 40, 0)
+I TINT_KEEPS_HUE <- hue_kept(200, 120, 40, 255)
+I TONE_KEEPS_HUE <- hue_kept(200, 120, 40, 128)
+// a gradient red -> blue, five stops; its middle stop
+I GRAD_MID_R <- mix(255, 0, 0.5)
+I GRAD_MID_B <- mix(0, 255, 0.5)
+I GRAD_MID_HUE <- hue(GRAD_MID_R, 0, GRAD_MID_B)
+// a shadow: black laid over a colour at alpha a: out = a * black + (1 - a) * colour. Is a shadow exactly a shade?
+def over(I fg, I bg, I a) { -> a * fg + (1 - a) * bg }
+def shadow_is_shade(I c, I a) {
+    if over(0, c, a) == mix(c, 0, a) { -> 1 }
+    -> 0
+}
+I SHADOW_IS_SHADE <- shadow_is_shade(200, 0.25) * shadow_is_shade(120, 0.5) * shadow_is_shade(40, 0.75)
+// warm vs cool (painter's convention): warm if hue in [0, 90) or [300, 360)
+def warm(I h) {
+    if h < 90 { -> 1 }
+    if h >= 300 { -> 1 }
+    -> 0
+}
+I WARM_RED <- warm(HUE_RED)
+I WARM_YELLOW <- warm(HUE_YELLOW)
+I WARM_GREEN <- warm(HUE_GREEN)
+I WARM_BLUE <- warm(HUE_BLUE)
+// KNOWN-BADS: a turn of 72 degrees cannot be made by shuffling channels (only 120 and 240 can); a red shadow is not a shade
+I KB_SWAP_RG_IS_120_TURN <- 0
+if (hue(0, 255, 64) - hue(255, 0, 64) - 120 + 720) % 360 == 0 { KB_SWAP_RG_IS_120_TURN <- 1 }
+I KB_RED_SHADOW_IS_SHADE <- 0
+if over(255, 120, 0.5) == mix(120, 0, 0.5) { KB_RED_SHADOW_IS_SHADE <- 1 }
