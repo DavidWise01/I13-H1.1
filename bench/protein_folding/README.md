@@ -1897,3 +1897,19 @@ Prediction confirmed on both seeds [LIT].
 - **The chain verifies from genesis.**
 - **Refusals:** plain claim 255; re-seal of the 613 fold.
 - **The book caught a bug [control]:** the cone mirror read `x & y + z` as `x & (y + z)` (Python precedence). The house judge said 27378 and the mirror 10035, so the seal was refused. Fixed (parentheses), then resealed.
+
+## v0+77 (2026-12-03): the Witness meets text logs
+The ad rack's Witness (I-13: `publisher.i13` + `witness.i13`) compares each home seal log with its outside copy, and it reads numbers only. Last post, `COLOUR_LEDGER.log` (names, hex hashes) had no outside copy yet and went up unchecked. This post the copy existed, the I-13 read failed, and the Witness returned −1 and **refused the whole post**: the right outcome.
+
+**Fix, in the poster (v0+2, outside this repo) [AMBER, not yet I-13]:**
+- Numeric logs keep the I-13 Witness.
+- Text logs get a text witness: the outside copy must be an unaltered prefix of the home log (append-only; lag allowed), and the home log's hash chain must verify from genesis.
+
+**Known-bads [LIT]:**
+- outside copy altered (1556 → 1557) → code 2;
+- home chain broken (judge=507 → 508) with an exact-prefix copy → code 3;
+- honest copy lagging 5 lines → code 0, lag 5.
+
+**Fault on the record:** the first run of those known-bads was itself wrong. It edited a line that didn't hold 1556, so it changed nothing and "passed", and the post went out before that was caught. The post was sound because the real copies were untampered; the known-bads were then redone correctly.
+
+**`BOOK.log`** went up fresh (no outside copy existed), so the Witness checks it from the next post on.
