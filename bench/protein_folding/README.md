@@ -1518,3 +1518,26 @@ Going round q times, mᑫ = 1 and u^q is unchanged by the turn to leading order,
 - **Fixed before commit [DEAD → tombstone in the README only]:** at exactly half-way round (d = 8192), both directions are equally short, so each body saw the other ahead of it. Momentum drifted 0 → 22 in Python. Rule: at half-way the two pulls cancel, so that axis contributes 0 (`lean`).
 - **Repeat [LIT, by counting]:** the step is a bijection on a finite set (positions mod L; velocities bounded in practice). So the orbit must return exactly to its start, with no transient. The period is not measured: the state space is about 2^84 at these sizes.
 - **Cost:** 8.4M steps; one run lost to the 8M cap (2,000 steps cut to 500).
+
+## v0+66 (2026-12-03): four numbers, one bridge
+**His line:** three bodies, one Mandelbrot set, one Julia ("juliet") set: 2 implicit, 1 explicit, + 1 Josephson bridge `{{ z = x{},y{},x{},y{} }}`.
+
+**Reading [AMBER]:** z is four numbers, which makes two complex numbers (c, z₀). The z² + c family lives in that 4-number space.
+- **Implicit:** the Mandelbrot set is the slice z₀ = 0. A Julia set is the slice with c fixed.
+- **Explicit:** the full z.
+- **Bridge:** the point z₀ = 0, which lies in both slices (the junction of v0+61).
+- Each body's starting vector tail ‖ head is the same four numbers.
+
+**`bridge4.i13` (hand-written):** for each c it gives the Mandelbrot verdict (z₀ = 0, 500 steps) and counts the pieces of the Julia slice. The slice is a 25 × 25 grid on [−1.6, 1.6]², 100 steps. Pieces are counted with the Euler characteristic χ = (Q1 − Q3 − 2·QD)/4 over 2 × 2 windows (8-neighbour pieces minus holes), in one sweep with no flood fill.
+
+| c | 0 | −0.5 | −1 | −0.12+0.75i | 0.35+0.35i | 0.28+0.01i | −0.75+0.15i | 0.3 |
+|---|---|---|---|---|---|---|---|---|
+| Mandelbrot | in | in | in | in | in | out | out | out |
+| Julia χ (filled px) | 1 (177) | 1 (149) | 1 (75) | 1 (71) | 1 (95) | 10 (62) | 4 (4) | 0 (0) |
+
+- **In ⇔ one piece: 8 of 8 [LIT].** Python agrees exactly once it counts the same number of steps.
+- **Known-bad:** a picture with two separate blobs counts χ = 2.
+- **Outside counts depend on walk length [AMBER]:** the scout, one step shorter, got 8 and 6. The dust thins as the walk lengthens; the inside piece does not move.
+- **Grid limit [AMBER]:** at 41 × 41 the rabbit (−0.12 + 0.75i) splits at its pinch points (χ = 3).
+- **Three bodies as (c, z₀) [AMBER, scaling is mine: x/4096 − 2]:** all three starting vectors land outside, escaping in 3, 2 and 9 steps. Body 2 sits near the top of the set.
+- **Cost:** 5.2M steps. I-13 arrays do not grow, so the blank picture is supplied in the header.
