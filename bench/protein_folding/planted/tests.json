@@ -1,0 +1,197 @@
+[
+ {
+  "name": "firm best fold, real chain",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 254,
+   "CEILING": 301,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 1
+  },
+  "expect": {
+   "VALID": 1,
+   "CONTACTS": 254,
+   "CEILING": 301,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 1
+  },
+  "ok": true
+ },
+ {
+  "name": "planted fold, planted0",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 204,
+   "CEILING": 204,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 1,
+   "CLAIM_OK": 1
+  },
+  "expect": {
+   "VALID": 1,
+   "CONTACTS": 204,
+   "CEILING": 204,
+   "OPTIMAL": 1,
+   "CLAIM_OK": 1
+  },
+  "ok": true
+ },
+ {
+  "name": "runner fold, planted0",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 202,
+   "CEILING": 204,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 1
+  },
+  "expect": {
+   "VALID": 1,
+   "CONTACTS": 202,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 1
+  },
+  "ok": true
+ },
+ {
+  "name": "planted fold, planted1",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 212,
+   "CEILING": 212,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 1,
+   "CLAIM_OK": 1
+  },
+  "expect": {
+   "VALID": 1,
+   "CONTACTS": 212,
+   "CEILING": 212,
+   "OPTIMAL": 1,
+   "CLAIM_OK": 1
+  },
+  "ok": true
+ },
+ {
+  "name": "runner fold, planted1",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 207,
+   "CEILING": 212,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 1
+  },
+  "expect": {
+   "VALID": 1,
+   "CONTACTS": 207,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 1
+  },
+  "ok": true
+ },
+ {
+  "name": "KB collision (bead 150 onto bead 10)",
+  "result": {
+   "BROKEN_BONDS": 2,
+   "COLLISIONS": 1,
+   "CONTACTS": 254,
+   "CEILING": 301,
+   "VALID": 0,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "expect": {
+   "VALID": 0,
+   "CLAIM_OK": 0
+  },
+  "ok": true
+ },
+ {
+  "name": "KB broken bond (bead 0 moved two cells)",
+  "result": {
+   "BROKEN_BONDS": 1,
+   "COLLISIONS": 1,
+   "CONTACTS": 251,
+   "CEILING": 301,
+   "VALID": 0,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "expect": {
+   "VALID": 0,
+   "CLAIM_OK": 0
+  },
+  "ok": true
+ },
+ {
+  "name": "KB inflated claim (255 for a 254 fold)",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 254,
+   "CEILING": 301,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "expect": {
+   "VALID": 1,
+   "CLAIM_OK": 0
+  },
+  "ok": true
+ },
+ {
+  "name": "KB runner fold of planted0, judged under planted1 sequence, claiming planted1 optimum",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 125,
+   "CEILING": 212,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "expect": {
+   "VALID": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "ok": true
+ },
+ {
+  "name": "KB real chain on the planted geometry, claiming the ceiling 301",
+  "result": {
+   "BROKEN_BONDS": 0,
+   "COLLISIONS": 0,
+   "CONTACTS": 254,
+   "CEILING": 301,
+   "VALID": 1,
+   "SANE": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "expect": {
+   "VALID": 1,
+   "OPTIMAL": 0,
+   "CLAIM_OK": 0
+  },
+  "ok": true
+ }
+]
