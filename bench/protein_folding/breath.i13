@@ -1,0 +1,36 @@
+// BREATH v0 (2026-12-03): hand-written I-13. 10 inputs = 8 force carriers + gravity (pull, in, contract) + void (push, out,
+// expand). Each bead breathes: a breath is T = 16 slices; bead with phase a contracts in slices where (t + a) mod 16 < C,
+// and expands otherwise. A pair of touching beads: both contracting -> gravity pulls (+1); both expanding -> void pushes (-1);
+// one of each -> nothing. CLAIM: with an even breath (C = 8), the pull and the push cancel over a full breath for EVERY pair
+// of phases, so breathing adds nothing to a resting fold's score on average. It can only matter while the fold moves.
+def s(I t, I a, I c) {
+    if (t + a) % 16 < c { -> 1 }
+    -> -1
+}
+def pair_t(I t, I a, I b, I c) {
+    if s(t, a, c) == s(t, b, c) { -> s(t, a, c) }
+    -> 0
+}
+def breath(I a, I b, I c, I t, I sum) {
+    if t >= 16 { -> sum }
+    -> breath(a, b, c, t + 1, sum + pair_t(t, a, b, c))
+}
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+// largest |net| over all 256 phase pairs
+def worst(I k, I c, I w) {
+    if k >= 256 { -> w }
+    I a <- k % 16
+    I v <- ab(breath(a, (k - a) / 16, c, 0, 0))
+    if v > w { -> worst(k + 1, c, v) }
+    -> worst(k + 1, c, w)
+}
+I EVEN_BREATH_WORST_NET <- worst(0, 8, 0)
+I IN_STEP_PULL_SLICES <- 8
+I IN_STEP_NET <- breath(3, 3, 8, 0, 0)
+I OUT_OF_STEP_NET <- breath(0, 8, 8, 0, 0)
+// KNOWN-BAD: an uneven breath (contract 10 of 16 slices) must NOT cancel: in-step pairs net +10 - 6 = +4
+I KB_UNEVEN_BREATH_WORST_NET <- worst(0, 10, 0)
+I KB_UNEVEN_IN_STEP_NET <- breath(3, 3, 10, 0, 0)

@@ -146,6 +146,24 @@ impl Chain {
         }
         -c
     }
+    /// v0+13 (2026-12-03): the breath. Every bead (plain too) breathes: bead i contracts while frac(ph + i / lam) < 1/2,
+    /// else expands. Touching beads both contracting: gravity pulls (-1); both expanding: void pushes (+1); else 0.
+    /// Contacts touching the moved beads, each counted once. A SEARCH bias only: never part of the scored energy.
+    fn breathe(&self, moved: &[usize], ph: f64, lam: f64) -> f64 {
+        let sg = |i: usize| -> f64 { if (ph + i as f64 / lam).fract() < 0.5 { 1.0 } else { -1.0 } };
+        let mut c2 = 0.0;
+        for &i in moved {
+            for d in DIRS {
+                if let Some(j) = self.at(add(self.p[i], d)) {
+                    if (j as isize - i as isize).abs() > 1 {
+                        let (si, sj) = (sg(i), sg(j));
+                        if si == sj { c2 += si * if self.mark[j] { 1.0 } else { 2.0 }; }
+                    }
+                }
+            }
+        }
+        -(c2 / 2.0)
+    }
     /// contacts touching the marked (moved) beads, each counted once
     fn local(&self, moved: &[usize]) -> i32 {
         let mut c2 = 0;
@@ -280,6 +298,8 @@ static COL8: OnceLock<Vec<u8>> = OnceLock::new();
 /// v0+12 (2026-12-03): --forces HEX gives every bead 8 channels, 2 hex digits each: high nibble = inputs (w x y z),
 /// low nibble = outputs (w x y z). A contact bonds on force f when one bead's output meets the other's input, either way.
 static FORCES: OnceLock<Vec<u8>> = OnceLock::new();
+/// v0+13: --breath G PERIOD LAMBDA : breath strength G, one breath every PERIOD seconds, phase wave of LAMBDA beads
+static BREATH: OnceLock<(f64, f64, f64)> = OnceLock::new();
 fn weight(i: usize, j: usize) -> i32 {
     if let Some(f) = FORCES.get() {
         let (a, b) = (f[i], f[j]);
@@ -365,6 +385,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let t0 = Instant::now();
     let (mut tries, mut acc) = (0u64, 0u64);
     let mut temp = t_hi;
+    let (bg, bper, blam) = BREATH.get().copied().unwrap_or((0.0, 1.0, 1.0));
+    let mut ph = 0.0f64;
     let snap = SNAP.get().cloned().filter(|_| seed % 1000 == 0);
     let mut snaps_done = 0usize;
     let codons = CODONS.get().copied().unwrap_or(false);
@@ -378,6 +400,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             if el >= secs { break; }
             let f = (el % cycle) / cycle;
             temp = t_hi * (t_lo / t_hi).powf(f);
+            ph = el / bper;
             if let Some((k, dir)) = &snap {
                 while snaps_done < *k && el >= secs * (snaps_done as f64 + 1.0) / (*k as f64 + 1.0) {
                     let co: Vec<String> = ch.p.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
@@ -407,14 +430,16 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let w = if tidy > 0.0 { tidy * (1.0 - (t0.elapsed().as_secs_f64() / secs).min(1.0)) } else { 0.0 };
         if tidy > 0.0 { cells.clear(); for &(i, q) in &mv { cells.push(ch.p[i]); cells.push(q); } }
         let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
+        let br_before = if bg > 0.0 { ch.breathe(&moved, ph, blam) } else { 0.0 };
         if !ch.apply(&mv, &mut old) {
             for &i in &moved { ch.mark[i] = false; }
             continue;
         }
         let de = ch.local(&moved) - before;
         let demp = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) - emp_before } else { 0 };
+        let dbr = if bg > 0.0 { ch.breathe(&moved, ph, blam) - br_before } else { 0.0 };
         for &i in &moved { ch.mark[i] = false; }
-        let score = de as f64 + w * demp as f64;
+        let score = de as f64 + w * demp as f64 + bg * dbr;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             e += de;
             emp += demp;
@@ -456,6 +481,10 @@ fn main() {
         let c: Vec<u8> = a[i + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
         assert!(c.iter().all(|&b| b < 8), "--colors8 takes digits 0 to 7");
         COL8.set(c).unwrap();
+    }
+    if let Some(i) = a.iter().position(|s| s == "--breath") {
+        let v: Vec<f64> = (1..4).map(|k| a[i + k].parse().expect("--breath takes G PERIOD LAMBDA")).collect();
+        BREATH.set((v[0], v[1], v[2])).unwrap();
     }
     if let Some(i) = a.iter().position(|s| s == "--forces") {
         let h = a[i + 1].as_bytes();

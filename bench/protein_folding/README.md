@@ -1722,3 +1722,33 @@ Base 8 and base 10 agree within about 5% at matching scales. The roughness belon
 - The runner's energy and the I-13 judge agree [LIT].
 - **Control [LIT]:** the blind fold sits at chance, 4 forces × 2 directions × ¼ = 2.
 - Not sealed.
+
+## v0+73 (2026-12-03): every bead breathes
+**His line:** "each bead has 10 inputs, 8 force carriers and then gravity/void forces, push/pull in/out contract/expand, they each breath".
+
+**Concept flags:**
+- Gravity is the fifth fundamental force, so the list now covers all of them.
+- "Void" is not a force in physics. The nearest real thing is the outward push of empty space (dark energy / the cosmological constant). It is read here as the push to gravity's pull [AMBER].
+
+**Reading [AMBER]:**
+- 10 inputs = the 8 carriers + gravity (pull, contract) + void (push, expand).
+- Every bead breathes on its own phase, a wave down the chain.
+- Touching beads both contracting pull (+1); both expanding push (−1); one of each, 0.
+
+**`breath.i13` (hand-written), the cancellation [LIT]:** a breath of 16 slices, contracting for C of them. With C = 8, the net pull − push over a full breath is **0 for all 256 phase pairs**. In step, a pair pulls half and pushes half; out of step, it is never both. Python agrees.
+- **Known-bad:** with C = 10 the breath does not cancel (worst net 4; in-step net +4).
+- **Consequence:** an even breath adds nothing to a resting fold. It can only matter while the fold moves.
+
+**Runner v0+13, `--breath G PERIOD LAMBDA`:** bead i contracts while frac(t/PERIOD + i/LAMBDA) < ½; plain beads breathe too. The breath is a search bias only: the scored energy stays force bonds.
+
+**Paired seeds 901–903 (forces8 deal, 60 s, judged by I-13):**
+
+| | 901 | 902 | 903 | mean |
+|---|---|---|---|---|
+| no breath (v0+72) | 613 | 601 | 603 | 605.7 |
+| gentle `--breath 0.15 15 30` | 601 | 606 | 591 | 599.3 |
+| strong `--breath 0.5 7.5 30` | 586 | 575 | 580 | 580.3 |
+
+- **Strong breath: DEAD** as a search aid (tombstone: `graveyard_strong_breath.md`).
+- **Gentle breath:** within noise [AMBER, 3 seeds].
+- **Next:** an uneven breath, which does not cancel.
