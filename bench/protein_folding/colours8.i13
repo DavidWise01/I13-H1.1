@@ -1,0 +1,48 @@
+// COLOURS8 v0 (2026-12-03): hand-written I-13. 2^3: every bead has a colour or a lack of colour, as 3 bits.
+// Pool: the 262,144 generation-3 cells of the 8-primitive grid (side 512), visited at q = (p * 7919) mod 262144
+// (7919 is odd, so this visits every cell once). A point's 3 bits are its ANCESTRY: bit k = is its generation-k ancestor
+// cell (side 8, 64, 512) in, by the cell centre's walk from 0 staying 200 steps. Code = 4 b1 + 2 b2 + b3.
+// Sticky beads take the next point whose code still has room: 19 of each of the 8 codes (152 sticky = 8 x 19).
+// Plain beads lack colour (0) and are not dealt. Header: N, H, I0, I1 (bead range this batch), DI (state).
+def inb(I x, I y, I cx, I cy, I n) {
+    if x * x + y * y > 4 { -> 0 }
+    if n >= 200 { -> 1 }
+    -> inb(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1)
+}
+def anc(I i, I j, I s) {
+    I d <- 512 / s
+    I ci <- (i - i % d) / d
+    I cj <- (j - j % d) / d
+    -> inb(0, 0, -2 + 2.5 * (ci + 0.5) / s, -1.25 + 2.5 * (cj + 0.5) / s, 0)
+}
+def code(I q) {
+    I i <- q % 512
+    I j <- (q - i) / 512
+    -> 4 * anc(i, j, 8) + 2 * anc(i, j, 64) + anc(i, j, 512)
+}
+// D: [p, quota 0..7 at D[1..8], checksum D[9]]
+def find(I p, I D) {
+    I c <- code((p * 7919) % 262144)
+    if D[1 + c] > 0 { -> [p + 1, c] }
+    -> find(p + 1, D)
+}
+def deal(I i, I D) {
+    if i >= I1 { -> D }
+    if H[i] == 0 { -> deal(i + 1, D) }
+    I f <- find(D[0], D)
+    D[0] <- f[0]
+    D[1 + f[1]] <- D[1 + f[1]] - 1
+    D[9] <- D[9] + (i + 1) * f[1]
+    -> deal(i + 1, D)
+}
+I D <- deal(I0, DI)
+I NEXT_P <- D[0]
+I Q0 <- D[1]
+I Q1 <- D[2]
+I Q2 <- D[3]
+I Q3 <- D[4]
+I Q4 <- D[5]
+I Q5 <- D[6]
+I Q6 <- D[7]
+I Q7 <- D[8]
+I CHECKSUM <- D[9]

@@ -140,7 +140,7 @@ impl Chain {
             if !self.h[i] { continue; }
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
-                    if j > i + 1 && self.h[j] && unlike(i, j) { c += 1; }
+                    if j > i + 1 && self.h[j] { c += weight(i, j); }
                 }
             }
         }
@@ -153,8 +153,8 @@ impl Chain {
             if !self.h[i] { continue; }
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
-                    if (j as isize - i as isize).abs() > 1 && self.h[j] && unlike(i, j) {
-                        c2 += if self.mark[j] { 1 } else { 2 };
+                    if (j as isize - i as isize).abs() > 1 && self.h[j] {
+                        c2 += weight(i, j) * if self.mark[j] { 1 } else { 2 };
                     }
                 }
             }
@@ -274,6 +274,13 @@ static KICK: OnceLock<usize> = OnceLock::new();
 /// A contact then counts only between UNLIKE colours: colour wants to be neutral. Without it, every H-H contact counts.
 static COL: OnceLock<Vec<u8>> = OnceLock::new();
 fn unlike(i: usize, j: usize) -> bool { match COL.get() { Some(c) => c[i] != c[j], None => true } }
+/// v0+11 (2026-12-03): --colors8 DIGITS gives every bead a 3-bit colour 0..7 (2^3: each bit a colour on or off; 0 = lack of
+/// colour). A contact between sticky beads then weighs the number of bits that differ (0 to 3). --colors is the 1-bit case.
+static COL8: OnceLock<Vec<u8>> = OnceLock::new();
+fn weight(i: usize, j: usize) -> i32 {
+    if let Some(c) = COL8.get() { return (c[i] ^ c[j]).count_ones() as i32; }
+    if unlike(i, j) { 1 } else { 0 }
+}
 /// v0+8 (2026-12-02): --snap k dir : thread 0 writes its CURRENT fold k times, evenly through the leg, to dir/snapNN.json
 static SNAP: OnceLock<(usize, String)> = OnceLock::new();
 /// v0+8: --thi x sets the hottest temperature of each cycle (default 1.6). The default melts a 300-bead record within the
@@ -437,6 +444,11 @@ fn main() {
         let c: Vec<u8> = a[i + 1].bytes().collect();
         assert!(c.iter().all(|b| b"RGBP".contains(b)), "--colors takes R, G, B and P");
         COL.set(c).unwrap();
+    }
+    if let Some(i) = a.iter().position(|s| s == "--colors8") {
+        let c: Vec<u8> = a[i + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
+        assert!(c.iter().all(|&b| b < 8), "--colors8 takes digits 0 to 7");
+        COL8.set(c).unwrap();
     }
     TLO.set(a.iter().position(|s| s == "--tlo").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.28)).unwrap();
     THI.set(a.iter().position(|s| s == "--thi").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(1.6)).unwrap();

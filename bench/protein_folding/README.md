@@ -1652,3 +1652,41 @@ Pool: the 10,000 generation-2 centres, visited at q = (p · 7919) mod 10000. Eac
 Four seeds scored 180, 180, 179, 180 (q511: plain 206, GB 9, like-colour 26). The ceiling stays ≤ 212, and q511's own is 212 − 9 = 203. **Not sealed [AMBER].**
 
 Files: `archive/torus/fairgate/`, `archive/torus/gate/q511–q514.json`, `archive/torus/colour/fair_gate_colours.txt`.
+
+## v0+71 (2026-12-03): the primitive of eight, and colour as 2³
+**His line:** "its a primitive of 8s so try that lol. or 2^3 everything has a color or lack of color".
+
+**Reading [AMBER]:** the generational split is 8 × 8, so generations are 8, 64, 512, 4096 across. Colour is 3 bits (R, G, B switched on or off): 8 colours, with 000 a lack of colour.
+
+### Primitive 8 (numpy, `gen8_sample.py`, 1,000-step walks) [AMBER: sampled]
+| step | scale | mixed kids per mixed parent | dimension (log₈) | base 10 at a matching scale |
+|---|---|---|---|---|
+| gen 1 → 2 | 1/8 → 1/64 | 13.70 ± 1.17 (20 parents, all) | 1.259 | 1.216 |
+| gen 2 → 3 | 1/64 → 1/512 | 14.09 ± 0.56 | 1.272 | 1.288 |
+| gen 3 → 4 | 1/512 → 1/4096 | 19.96 ± 1.11 | 1.440 | 1.523 (reaches 1/10⁴) |
+
+Base 8 and base 10 agree within about 5% at matching scales. The roughness belongs to the edge, not to the ruler.
+
+### Colour as 2³ (`colours8.i13`, hand-written)
+- **The code:** a point's 3 bits are its ancestry. Bit k says whether its generation-k ancestor cell (side 8, 64, 512) is in, by a 200-step walk from the cell centre. Code = 4·b₁ + 2·b₂ + b₃.
+- **The pool:** the 262,144 generation-3 cells, visited at (p · 7919) mod 2¹⁸.
+- **The deal:** quotas of 19 per code (152 sticky = 8 × 19). Plain beads lack colour (0).
+- **Code frequency (numpy, 20,000 points):** 0: 70.7%, 7: 20.2%, 4: 4.0%, 3: 3.4%, and 1, 2, 5, 6 under 0.5% each.
+- **I-13 run:** 17 batches (one hit the 8M cap and was split), 5,542 points sifted. Checksum **85107** matches Python. String in `archive/torus/colour/colours8.txt`.
+
+### Bit-difference scoring
+- **Runner v0+11:** `--colors8 DIGITS` weighs each sticky–sticky contact by popcount(cᵢ ⊕ cⱼ), from 0 to 3. `--colors` is the 1-bit case.
+- **`colour8_referee.i13` + `colour8_judge.sh`:** same legality checks; the bits are read by halving, since I-13 has no XOR.
+- **Known-bads:** differ(0, 7) = 3 and differ(5, 5) = 0. A moved bead gives collisions 1, broken bonds 2, LEGAL 0.
+
+| fold | plain | bit score | contacts by bits differing (0 / 1 / 2 / 3) | per contact |
+|---|---|---|---|---|
+| **e801** (60 s) | 212 | **507** | 7 / 21 / 66 / **118** | 2.39 |
+| e802 | 224 | 505 | 11 / 30 / 74 / 109 | 2.25 |
+| e803 | 212 | 499 | 11 / 23 / 58 / 120 | 2.35 |
+| sealed −254 (blind to these colours) | 254 | 382 | 41 / 82 / 93 / 38 | **1.50** = chance |
+| f601 (fair gate) | 217 | 342 | 18 / 80 / 95 / 24 | 1.58 |
+
+- The runner's own energy (−507) and the I-13 judge agree. **LIT**
+- **Control [LIT]:** the colour-blind fold scores exactly the chance value for two random 3-bit codes (1.5 bits).
+- **Ceiling [AMBER, loose]:** ≤ 3 × 301 = 903.

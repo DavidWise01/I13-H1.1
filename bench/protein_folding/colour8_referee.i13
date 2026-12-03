@@ -1,0 +1,85 @@
+// COLOUR8 REFEREE v0 (2026-12-03), built on COLOUR REFEREE v0 (2026-12-03): hand-written I-13. Judges a coloured fold on the L = 8 torus.
+// Header supplies N, H (1 sticky / 0 plain), C (0 plain, 1 R, 2 G, 3 B), P (packed x*64 + y*8 + z).
+// Checks: every cell used once, every bond one step (with wrap). Counts: plain sticky-sticky contacts, and the coloured
+// score (contacts between UNLIKE colours only). Also how the coloured contacts split by pair (RG, GB, BR).
+def md(I a) { -> ((a % 8) + 8) % 8 }
+def px(I v) { -> (v - v % 64) / 64 }
+def py(I v) { -> ((v - v % 8) / 8) % 8 }
+def pz(I v) { -> v % 8 }
+// cell map: M[cell] = bead, -1 empty; slot 512 counts collisions
+def fill(I i, I M) {
+    if i >= N { -> M }
+    if M[P[i]] >= 0 { M[512] <- M[512] + 1 }
+    M[P[i]] <- i
+    -> fill(i + 1, M)
+}
+I M <- fill(0, [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0])
+I COLLISIONS <- M[512]
+def step1(I a, I b) {
+    I dx <- md(px(a) - px(b))
+    I dy <- md(py(a) - py(b))
+    I dz <- md(pz(a) - pz(b))
+    I s <- 0
+    if dx == 1 { s <- s + 1 }
+    if dx == 7 { s <- s + 1 }
+    if dx > 1 { if dx < 7 { s <- s + 9 } }
+    if dy == 1 { s <- s + 1 }
+    if dy == 7 { s <- s + 1 }
+    if dy > 1 { if dy < 7 { s <- s + 9 } }
+    if dz == 1 { s <- s + 1 }
+    if dz == 7 { s <- s + 1 }
+    if dz > 1 { if dz < 7 { s <- s + 9 } }
+    if s == 1 { -> 1 }
+    -> 0
+}
+def bonds(I i, I n) {
+    if i >= N - 1 { -> n }
+    if step1(P[i], P[i + 1]) == 0 { -> bonds(i + 1, n + 1) }
+    -> bonds(i + 1, n)
+}
+I BROKEN_BONDS <- bonds(0, 0)
+// 2^3 colours: C[i] in 0..7 (3 bits; 0 = lack of colour). A sticky-sticky contact weighs the number of bits that differ.
+// T = [plain contacts, bit score, contacts by bits differing 0, 1, 2, 3]
+def nbr(I v, I d) {
+    if d == 0 { -> 64 * md(px(v) + 1) + 8 * py(v) + pz(v) }
+    if d == 1 { -> 64 * px(v) + 8 * md(py(v) + 1) + pz(v) }
+    -> 64 * px(v) + 8 * py(v) + md(pz(v) + 1)
+}
+def bit(I a, I k) {
+    if k == 0 { -> a % 2 }
+    -> bit((a - a % 2) / 2, k - 1)
+}
+def differ(I a, I b) {
+    I s <- 0
+    if bit(a, 0) != bit(b, 0) { s <- s + 1 }
+    if bit(a, 1) != bit(b, 1) { s <- s + 1 }
+    if bit(a, 2) != bit(b, 2) { s <- s + 1 }
+    -> s
+}
+def cnt(I i, I d, I T) {
+    if i >= N { -> T }
+    if d >= 3 { -> cnt(i + 1, 0, T) }
+    if H[i] == 0 { -> cnt(i + 1, 0, T) }
+    I j <- M[nbr(P[i], d)]
+    if j < 0 { -> cnt(i, d + 1, T) }
+    if H[j] == 0 { -> cnt(i, d + 1, T) }
+    if j - i == 1 { -> cnt(i, d + 1, T) }
+    if i - j == 1 { -> cnt(i, d + 1, T) }
+    I w <- differ(C[i], C[j])
+    T[0] <- T[0] + 1
+    T[1] <- T[1] + w
+    T[2 + w] <- T[2 + w] + 1
+    -> cnt(i, d + 1, T)
+}
+I T <- cnt(0, 0, [0, 0, 0, 0, 0, 0])
+I PLAIN_CONTACTS <- T[0]
+I BIT_SCORE <- T[1]
+I DIFFER_0 <- T[2]
+I DIFFER_1 <- T[3]
+I DIFFER_2 <- T[4]
+I DIFFER_3 <- T[5]
+I LEGAL <- 0
+if COLLISIONS + BROKEN_BONDS == 0 { LEGAL <- 1 }
+// KNOWN-BAD on the weight itself: complements must differ in 3 bits, a colour with itself in 0
+I KB_DIFFER_0_7 <- differ(0, 7)
+I KB_DIFFER_5_5 <- differ(5, 5)
