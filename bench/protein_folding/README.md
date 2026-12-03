@@ -1291,3 +1291,22 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 
 - **Overshoot by length:** 10 beads 1, 1, 1, 2 · 12 beads 2, 1, 1, 1 · 14 beads 2, 1, 1, 5 · 16 beads 2, 5, 4.
 - **The ceiling's slack grows with length and is largest on sticky-heavy chains [LIT for these chains].** Whether it keeps growing toward 300 beads is a trend from 15 points [AMBER]. If it does, much of the 47 gap is ceiling, not room. That would make −254 closer to the true best than the gap suggests.
+
+## v0+55 (2026-12-03): colours, and 42
+**His brace:** {{ brace [[ box (( toroid \gap/ || )) ]] }}, and {{ r8, b8, g8 = 24 + 8 QCD = 32 ±5 directions = 42 }}. Bands: [0, 17.5) Mandelbrot pinned to 0 · [17.5, 33.5) Julia pinned to 0 · [33.5, 42] the junction (\|//|\ linear to parallel).
+
+**Flags:**
+- "!" is the factorial sign; read that way the sum is 120,978, so it is read as emphasis.
+- "QCD" is quantum chromodynamics.
+- "Juliet" is the Julia set.
+- "Josophene junction" is the Josephson junction.
+- A superconducting ring interrupted by a junction is a **SQUID**, so ((toroid \gap/ ||)) names a real device.
+- Colour already lives in the firm (qcd_pairs, quincunx; every worker colour-neutral), but not yet in the chain: beads are only sticky or plain.
+
+**`colors42.i13` (hand-written) [LIT, Python agrees]:**
+- **The count:** 3 colours × 8 workers = 24. Gluons **derived**: 3 × 3 = 9 colour–anticolour pairings minus 1 fully neutral mix = 8 (= 3 × 3 traceless hermitian matrices: 2 diagonal + 3 pairs × 2). 24 + 8 = 32; + 10 tips = **42**. The bands' widths 17.5 + 16 + 8.5 tile 42 exactly.
+- **Mandelbrot, pinned (z starts at 0):** c = 0, −1, −2, 0.25 and i stay bounded; c = 0.5 and 1 escape.
+- **Julia, pinned (c = 0):** bounded exactly inside the unit circle. 0.5, 0.99, 1 and i stay; 1.01 escapes; (0.7, 0.7) at radius 0.99 stays; (0.71, 0.71) at radius 1.004 escapes.
+- **The junction:** current = Ic sin(phase step). At 0, no current; at a quarter turn, full current; at a half turn, none.
+- **Rhyme [AMBER]:** the 32 here equals the 32 states of an 11-D spinor (m11.i13). Same number, no shown link.
+- **Known-bads:** the factorial reading gives 120,978 ≠ 42; counting all 9 pairings as gluons gives 43.

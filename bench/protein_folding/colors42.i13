@@ -1,0 +1,78 @@
+// COLORS 42 v0 (2026-12-03): hand-written I-13. {{ brace [[ box (( toroid \gap/ || )) ]] }}
+//   {{ r8, b8, g8 = 24  + 8 (QCD) = 32  +- 5 directions to brace = 42 }}
+//   bands of the 42: [0, 17.5) Mandelbrot, pinned to 0 · [17.5, 33.5) Julia, pinned to 0 · [33.5, 42] the junction
+// The 8 is DERIVED: colour charge has 3 values; a gluon carries one colour and one anticolour (3 x 3 = 9 pairings);
+// independent ones = the 3 x 3 traceless hermitian matrices = 2 diagonal (traceless) + 3 pairs x 2 (real, imaginary) = 8.
+
+I COLOURS <- 3
+I WORKERS <- 8
+I COLOURED_SEATS <- COLOURS * WORKERS
+// count a basis of 3 x 3 traceless hermitian matrices by construction:
+// diagonal: n - 1 independent (the trace removes one); off-diagonal: each of the n(n-1)/2 pairs gives a real and an imaginary one
+def diag_free(I n) { -> n - 1 }
+def offdiag(I n) { -> n * (n - 1) / 2 * 2 }
+I GLUONS <- diag_free(COLOURS) + offdiag(COLOURS)
+I PAIRINGS <- COLOURS * COLOURS
+I NEUTRAL_MIXES <- PAIRINGS - GLUONS
+I SUBTOTAL <- COLOURED_SEATS + GLUONS
+I DIRECTIONS <- 2 * 5
+I TOTAL <- SUBTOTAL + DIRECTIONS
+// the three bands tile the 42 exactly (widths in halves, to stay whole)
+I BAND_M_HALVES <- 35
+I BAND_J_HALVES <- 67 - 35
+I BAND_X_HALVES <- 84 - 67
+I BANDS_SUM_HALVES <- BAND_M_HALVES + BAND_J_HALVES + BAND_X_HALVES
+I BANDS_TILE_42 <- 0
+if BANDS_SUM_HALVES == 2 * TOTAL { BANDS_TILE_42 <- 1 }
+
+// MANDELBROT, pinned to 0: start z = 0, iterate z -> z^2 + c, ask whether |z| stays under 2 for 60 steps
+def mand(I cr, I ci, I zr, I zi, I k) {
+    if k == 0 { -> 1 }
+    if zr * zr + zi * zi > 4 { -> 0 }
+    -> mand(cr, ci, zr * zr - zi * zi + cr, 2 * zr * zi + ci, k - 1)
+}
+I M_C0 <- mand(0, 0, 0, 0, 60)
+I M_C_MINUS1 <- mand(-1, 0, 0, 0, 60)
+I M_C_MINUS2 <- mand(-2, 0, 0, 0, 60)
+I M_C_QUARTER <- mand(0.25, 0, 0, 0, 60)
+I M_C_HALF <- mand(0.5, 0, 0, 0, 60)
+I M_C_I <- mand(0, 1, 0, 0, 60)
+I M_C_1 <- mand(1, 0, 0, 0, 60)
+// JULIA, pinned to c = 0: iterate z -> z^2 from a start z; stays bounded exactly when |z| <= 1 (the unit circle)
+def jul(I zr, I zi, I k) {
+    if k == 0 { -> 1 }
+    if zr * zr + zi * zi > 4 { -> 0 }
+    -> jul(zr * zr - zi * zi, 2 * zr * zi, k - 1)
+}
+I J_0_5 <- jul(0.5, 0, 60)
+I J_0_99 <- jul(0.99, 0, 60)
+I J_1 <- jul(1, 0, 60)
+I J_1_01 <- jul(1.01, 0, 60)
+I J_ON_CIRCLE_I <- jul(0, 1, 60)
+I J_DIAG_INSIDE <- jul(0.7, 0.7, 60)
+I J_DIAG_OUTSIDE <- jul(0.71, 0.71, 60)
+// THE JUNCTION: current through a Josephson junction goes as the sine of the phase step across it: I = Ic sin(phi).
+// Pinned to 0 like the others: no phase step, no current; a quarter turn of phase gives the full current.
+def sinq(I k) {
+    if k % 4 == 0 { -> 0 }
+    if k % 4 == 1 { -> 1 }
+    if k % 4 == 2 { -> 0 }
+    -> -1
+}
+I JJ_CURRENT_AT_0 <- sinq(0)
+I JJ_CURRENT_AT_QUARTER <- sinq(1)
+I JJ_CURRENT_AT_HALF <- sinq(2)
+// rhyme, not physics: 32 here and the 32 states of an 11-D spinor (m11.i13)
+I SPINOR_11D <- 32
+I SAME_32 <- 0
+if SUBTOTAL == SPINOR_11D { SAME_32 <- 1 }
+// KNOWN-BAD: read "!" as factorial and the sum cannot be 42
+def fact(I n) {
+    if n <= 1 { -> 1 }
+    -> n * fact(n - 1)
+}
+I KB_FACTORIAL_READING <- 3 * fact(8) + GLUONS + DIRECTIONS
+I KB_FACTORIAL_IS_42 <- 0
+if KB_FACTORIAL_READING == 42 { KB_FACTORIAL_IS_42 <- 1 }
+// KNOWN-BAD: forget the neutral mix (count all 9 pairings as gluons) and the total misses 42
+I KB_NINE_GLUONS_TOTAL <- COLOURED_SEATS + PAIRINGS + DIRECTIONS
