@@ -1,0 +1,87 @@
+// CANON v0 (2026-12-02): hand-written I-13. A fold's FAMILY NAME: of its 48 x 512 twins (cube symmetries x slides round
+// the L = 8 torus), take the smallest one, read bead by bead, and fingerprint it. Twins get the same key; different folds
+// almost surely do not. Slides are removed by pinning bead 0 at (0,0,0); the 48 symmetries are found by search (as in
+// cube_turns.i13), and the smallest image is chosen by comparing bead by bead.
+// Header supplies P (packed x*64 + y*8 + z) and N.
+
+def rc(I r, I c) {
+    if c == 0 { -> (r - r % 9) / 9 - 1 }
+    if c == 1 { -> ((r - r % 3) / 3) % 3 - 1 }
+    -> r % 3 - 1
+}
+def dotr(I a, I b) { -> rc(a, 0) * rc(b, 0) + rc(a, 1) * rc(b, 1) + rc(a, 2) * rc(b, 2) }
+def unit(I r) { -> dotr(r, r) }
+def put(I G, I k, I r1, I r2, I r3) {
+    G[9 * k] <- rc(r1, 0)
+    G[9 * k + 1] <- rc(r1, 1)
+    G[9 * k + 2] <- rc(r1, 2)
+    G[9 * k + 3] <- rc(r2, 0)
+    G[9 * k + 4] <- rc(r2, 1)
+    G[9 * k + 5] <- rc(r2, 2)
+    G[9 * k + 6] <- rc(r3, 0)
+    G[9 * k + 7] <- rc(r3, 1)
+    G[9 * k + 8] <- rc(r3, 2)
+    -> G
+}
+// arrays travel by value in the house language, so the table is handed back through every return; slot 432 = count
+def l3(I r1, I r2, I r3, I G) {
+    if r3 >= 27 { -> G }
+    if unit(r3) == 1 { if dotr(r1, r3) == 0 { if dotr(r2, r3) == 0 {
+        I H <- put(G, G[432], r1, r2, r3)
+        H[432] <- H[432] + 1
+        -> l3(r1, r2, r3 + 1, H)
+    } } }
+    -> l3(r1, r2, r3 + 1, G)
+}
+def l2(I r1, I r2, I G) {
+    if r2 >= 27 { -> G }
+    if unit(r2) == 1 { if dotr(r1, r2) == 0 { -> l2(r1, r2 + 1, l3(r1, r2, 0, G)) } }
+    -> l2(r1, r2 + 1, G)
+}
+def l1(I r1, I G) {
+    if r1 >= 27 { -> G }
+    if unit(r1) == 1 { -> l1(r1 + 1, l2(r1, 0, G)) }
+    -> l1(r1 + 1, G)
+}
+I G <- l1(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I SYMMETRIES <- G[432]
+
+def px(I v) { -> (v - v % 64) / 64 }
+def py(I v) { -> ((v - v % 8) / 8) % 8 }
+def pz(I v) { -> v % 8 }
+def md(I a) { -> ((a % 8) + 8) % 8 }
+def gim(I k, I v, I c) { -> G[9 * k + 3 * c] * px(v) + G[9 * k + 3 * c + 1] * py(v) + G[9 * k + 3 * c + 2] * pz(v) }
+// bead i of the image under symmetry k, slid so bead 0 sits at (0,0,0)
+def bead(I k, I i) {
+    I v <- P[i]
+    I w <- P[0]
+    -> 64 * md(gim(k, v, 0) - gim(k, w, 0)) + 8 * md(gim(k, v, 1) - gim(k, w, 1)) + md(gim(k, v, 2) - gim(k, w, 2))
+}
+// is image k smaller than image b, bead by bead? (-1 smaller, 0 equal, 1 larger)
+def cmp(I k, I b, I i) {
+    if i >= N { -> 0 }
+    I x <- bead(k, i)
+    I y <- bead(b, i)
+    if x < y { -> -1 }
+    if x > y { -> 1 }
+    -> cmp(k, b, i + 1)
+}
+// smallest image, and how many symmetries give exactly it (= the fold's self-symmetries)
+def pick(I k, I best, I ties) {
+    if k >= SYMMETRIES { -> [best, ties] }
+    I c <- cmp(k, best, 0)
+    if c < 0 { -> pick(k + 1, k, 1) }
+    if c == 0 { -> pick(k + 1, best, ties + 1) }
+    -> pick(k + 1, best, ties)
+}
+I PK <- pick(1, 0, 1)
+I CANON_SYM <- PK[0]
+I SELF_SYMMETRIES <- PK[1]
+def fp(I i, I a, I b) {
+    if i >= N { -> [a, b] }
+    I v <- bead(CANON_SYM, i)
+    -> fp(i + 1, (a + (i + 1) * (v + 1)) % 2097143, (b * 31 + v + 7) % 2147483629)
+}
+I FPK <- fp(0, 0, 0)
+I KEY_A <- FPK[0]
+I KEY_B <- FPK[1]

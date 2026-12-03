@@ -1175,3 +1175,14 @@ From here each line's fix slots in the reply's ASCII take the quincunx shape: on
 - **His five on the cube:** 90° (order 4), 120° (order 3, about the body diagonals), 180° and 360° are present as true turns. **300° (six-fold) is absent as a turn**; it exists only fused with a mirror (8 such). The flat crystal allows all five; the folding cube keeps four cleanly.
 - **The sealed −252 fold:** only the identity carries it onto itself, up to sliding round the torus. So it has **48 × 512 = 24,576 same-score copies** on the L = 8 torus. A future archivist can file a canonical form and spot duplicates.
 - **Known-bad (Python side):** an 8-bead straight ring along x registers 8 self-symmetries, so the detector makes noise when symmetry is there.
+
+## v0+48 (2026-12-02): a family name for every fold
+**`canon.i13` (hand-written) + `canon.sh`:** of a fold's 48 × 512 twins (cube symmetries × slides round the L = 8 torus), take the **smallest**, read bead by bead after pinning bead 0 at (0,0,0), and fingerprint it (two keys). The 48 symmetries are found by search inside the file.
+- **Caught on the way:** arrays travel by value in the house language. A first draft filled the symmetry table in a copy, left it all zeros, and ran past the 8M-step budget. Fixed by handing the table back through every return; the run now takes 0.46M steps.
+
+**Results [LIT, Python agrees on every key]:**
+- **Twins share a key (the known-bad):** the −252 fold, and the same fold turned 90° about z and slid by (3, 5, 1), both give KEY 1979712 / 1108222372.
+- **All six sealed records are different families:** −241, −243, −245, −246, −247, −252 each have a distinct key and 1 self-symmetry. No twin has been filed twice so far.
+- **The symmetric ring is now checked in I-13:** an 8-bead straight ring gives 8 self-symmetries (v0+47 checked this only in Python).
+
+Next: the archivist refuses a filing whose family key is already on the ledger.
