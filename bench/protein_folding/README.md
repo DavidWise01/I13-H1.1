@@ -1199,3 +1199,26 @@ Next: the archivist refuses a filing whose family key is already on the ledger.
 - The four kicked runs (v0+40) all name as −252 itself. Each leg's "best" was its unkicked start, now confirmed by name.
 - The continuations from the two fresh −245 folds (v0+39) returned **the same fold they started from**, not new folds at −245: b161 and b162 are a153's family, b163 and b164 are a154's. "Stuck at −245" was literally no movement.
 - Apart from the kicks, no run's fold is a twin of a sealed record.
+
+## v0+50 (2026-12-02): what a search actually does
+**Runner v0+8:**
+- **`moved`:** the output JSON says whether the best fold differs from the start, and stderr prints "NO MOVEMENT" when the best is the start, bead for bead. Checked: from −252 for 5 s, moved false; fresh, moved true.
+- **`--snap k dir`:** thread 0 writes its current fold k times through the leg.
+- **`--thi x`:** the hottest temperature of each cycle (default 1.6).
+
+**Snapshots, 60 s, 20 each, every one named [LIT]:**
+- **From −252 at the default 1.6:** the first snapshot is already −126, with 0 of 300 beads in their starting cells. Energy climbs and crashes four times, once per cycle. 20 snapshots = **20 families**, min −238.
+- **Fresh at 1.6:** 20 snapshots = 20 families, min −238. **Indistinguishable.**
+
+**The finding: the default schedule melts the record.** Every "continuation" since v0+30 was a fresh start that remembered nothing. Tombstone: `graveyard_hot_continuation.md`. This explains v0+49 (continuations returned their own start) and v0+40 (kicks never came home).
+
+**Cold continuation (30 s from −252):**
+
+| --thi | energies seen | beads still in their start cell |
+|---|---|---|
+| 0.8 | −164..−228 | 0–2 |
+| 0.5 | −217..−234 | 3–34 |
+| 0.3 | −244..−251 | 181–249 |
+| 0.2 | −250..−252 | 274–282 |
+
+At 0.2–0.3 a leg finally explores *around* the record. No deeper fold in these 30 s legs, so whether it helps is not yet shown [AMBER]. **The first real test of "patience from the record" is now possible.**

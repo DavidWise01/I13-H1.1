@@ -1,0 +1,6 @@
+# TOMBSTONE: the hot continuation (2026-12-02)
+- WHAT IT WAS: every "continue from the best fold" leg (v0+30 to v0+40: patience rounds, quad rounds, long loops, kicks). It started from a sealed record and annealed with the default schedule: four cycles, each from temperature 1.6 down to 0.28.
+- KILLED BY: snapshots (runner v0+8 `--snap`). A 60 s leg from −252 was at −126 by its first snapshot, with 0 of 300 beads in their starting cells. Its 20 snapshots were 20 different families, the same spread and depth (−238) as a fresh run's.
+- CAUSE: at 1.6 the first moments of each cycle melt a 300-bead record completely. The start fold survived only as the leg's reported best. So "continuing" was a fresh start that remembered nothing, which is why continuations returned their own start fold (v0+49) and kicked runs never came home (v0+40).
+- REPLACED BY: `--thi` (the hottest temperature of each cycle). At 0.3 a leg stays in the record's valley (−244..−251, 181–249 beads in place); at 0.2 it hugs it (−250..−252, 274–282 beads).
+- WHY IT'S KEPT: it rewrites how v0+30..v0+40 should be read. The gains there (−241 → −252) came from fresh anneals that happened to beat the best so far, not from refining the record. Patience from a record was never tested until now.

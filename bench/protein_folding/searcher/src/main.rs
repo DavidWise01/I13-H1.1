@@ -270,6 +270,11 @@ static BIG: OnceLock<bool> = OnceLock::new();
 /// v0+7 (2026-12-02): --kick k forces k random 12-bead re-threads before annealing, accepted whatever they cost.
 /// The leg's best still starts as the unkicked start fold, so a kick can never make the claim worse.
 static KICK: OnceLock<usize> = OnceLock::new();
+/// v0+8 (2026-12-02): --snap k dir : thread 0 writes its CURRENT fold k times, evenly through the leg, to dir/snapNN.json
+static SNAP: OnceLock<(usize, String)> = OnceLock::new();
+/// v0+8: --thi x sets the hottest temperature of each cycle (default 1.6). The default melts a 300-bead record within the
+/// first moments of a leg (snapshot finding), so a "continuation" is really a fresh start; a low --thi keeps the start.
+static THI: OnceLock<f64> = OnceLock::new();
 fn tdist(a: [i32; 3], b: [i32; 3]) -> i32 { let d = sub(a, b); d[0].abs() + d[1].abs() + d[2].abs() }
 /// Cut beads s..s+len-1 out and re-thread them by a random self-avoiding walk that still meets its neighbours.
 /// Proposes only; Chain::apply judges collisions and bonds.
@@ -335,10 +340,13 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let (mut cells, mut seen): (Vec<[i32; 3]>, Vec<usize>) = (Vec::new(), Vec::new());
     let tidy: f64 = TIDY.get().copied().unwrap_or(0.0);
     let mut emp = if tidy > 0.0 { ch.empties_all() } else { 0 };
-    let (t_hi, t_lo, cycle) = (1.6f64, 0.28f64, secs / 4.0);
+    let (t_hi, t_lo, cycle) = (THI.get().copied().unwrap_or(1.6f64), 0.28f64, secs / 4.0);
+    let t_lo = t_lo.min(t_hi);
     let t0 = Instant::now();
     let (mut tries, mut acc) = (0u64, 0u64);
     let mut temp = t_hi;
+    let snap = SNAP.get().cloned().filter(|_| seed % 1000 == 0);
+    let mut snaps_done = 0usize;
     let codons = CODONS.get().copied().unwrap_or(false);
     let mut stat = [[0u64; 4]; 4]; // per first letter: tries, accepted, accepted-and-better, no-change re-threads
     let quad = QUAD.get().copied().unwrap_or(false);
@@ -350,6 +358,13 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             if el >= secs { break; }
             let f = (el % cycle) / cycle;
             temp = t_hi * (t_lo / t_hi).powf(f);
+            if let Some((k, dir)) = &snap {
+                while snaps_done < *k && el >= secs * (snaps_done as f64 + 1.0) / (*k as f64 + 1.0) {
+                    let co: Vec<String> = ch.p.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
+                    fs::write(format!("{}/snap{:02}.json", dir, snaps_done), format!("{{\"energy\":{},\"coords\":[{}]}}\n", e, co.join(","))).unwrap();
+                    snaps_done += 1;
+                }
+            }
         }
         let codon = if codons { rng.below(64) } else { 0 };
         let what = codon / 16;
@@ -412,6 +427,8 @@ fn main() {
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
     BIG.set(a.iter().any(|s| s == "--bigloops")).unwrap();
+    THI.set(a.iter().position(|s| s == "--thi").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(1.6)).unwrap();
+    if let Some(i) = a.iter().position(|s| s == "--snap") { SNAP.set((a[i + 1].parse().unwrap(), a[i + 2].clone())).unwrap(); }
     KICK.set(a.iter().position(|s| s == "--kick").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0)).unwrap();
     let q = a.iter().any(|s| s == "--quad");
     QUAD.set(q).unwrap();
@@ -450,10 +467,13 @@ fn main() {
     res.sort_by_key(|r| r.0);
     let (best, p, ..) = &res[0];
     let check = Chain::new(p.clone()).energy(); // independent rebuild: legal fold + recount
+    // v0+8: say plainly when the leg handed back its own start
+    let moved = *p != start;
+    if !moved { eprintln!("NO MOVEMENT: the best fold is the start fold, bead for bead"); }
     assert_eq!(*best, check, "best fold failed its own recount");
     let coords: Vec<String> = p.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
-    fs::write(&out, format!("{{\"chain\":\"{}\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"coords\":[{}]}}\n",
-        name, best, secs, seed, threads, coords.join(","))).unwrap();
+    fs::write(&out, format!("{{\"chain\":\"{}\",\"energy\":{},\"seconds\":{},\"seed\":{},\"threads\":{},\"moved\":{},\"coords\":[{}]}}\n",
+        name, best, secs, seed, threads, moved, coords.join(","))).unwrap();
     // the archivist's entry line: packed cells p = x*128*128 + y*128 + z, ready to append to a volume
     let packed: Vec<String> = if tl() > 0 {
         p.iter().map(|q| (q[0] * tl() * tl() + q[1] * tl() + q[2]).to_string()).collect() // the torus referee's packing
