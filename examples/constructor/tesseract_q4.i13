@@ -1,0 +1,99 @@
+// I-13 constructor: Jacobi diagonalisation of a torus Laplacian (16 nodes)
+I LAP <- [4.0, -1.0, -1.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 4.0, 0.0, -1.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 4.0, -1.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -1.0, 4.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 4.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, -1.0, 4.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, -1.0, 0.0, 4.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, -1.0, -1.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, -1.0, -1.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 4.0, 0.0, -1.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 4.0, -1.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -1.0, 4.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 4.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, -1.0, 4.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, -1.0, 0.0, 4.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 0.0, -1.0, -1.0, 4.0]
+I N <- 16
+I SWEEPS <- 8
+I CLAIM <- 2.0
+
+def abs_i(I v) {
+    if v < 0 { -> 0 - v }
+    -> v
+}
+def newton(I x, I g, I k) {
+    if k == 0 { -> g }
+    -> newton(x, (g + x / g) / 2, k - 1)
+}
+def sqrt(I x) {
+    if x <= 0 { -> 0 }
+    -> newton(x, x / 2 + 0.5, 60)
+}
+def cols(I M, I n, I p, I q, I c, I s, I k) {
+    if k >= n { -> M }
+    if k != p {
+        if k != q {
+            I akp <- M[k * n + p]
+            I akq <- M[k * n + q]
+            I np <- c * akp - s * akq
+            I nq <- s * akp + c * akq
+            M[k * n + p] <- np
+            M[p * n + k] <- np
+            M[k * n + q] <- nq
+            M[q * n + k] <- nq
+        }
+    }
+    -> cols(M, n, p, q, c, s, k + 1)
+}
+def rot(I M, I n, I p, I q) {
+    I apq <- M[p * n + q]
+    if abs_i(apq) < 0.000000000001 { -> M }
+    I app <- M[p * n + p]
+    I aqq <- M[q * n + q]
+    I theta <- (aqq - app) / (2 * apq)
+    I t <- 1 / (abs_i(theta) + sqrt(theta * theta + 1))
+    if theta < 0 { t <- 0 - t }
+    I c <- 1 / sqrt(t * t + 1)
+    I s <- t * c
+    I R <- cols(M, n, p, q, c, s, 0)
+    R[p * n + p] <- app - t * apq
+    R[q * n + q] <- aqq + t * apq
+    R[p * n + q] <- 0
+    R[q * n + p] <- 0
+    -> R
+}
+def sweep_q(I M, I n, I p, I q) {
+    if q >= n { -> M }
+    -> sweep_q(rot(M, n, p, q), n, p, q + 1)
+}
+def sweep_p(I M, I n, I p) {
+    if p >= n - 1 { -> M }
+    -> sweep_p(sweep_q(M, n, p, p + 1), n, p + 1)
+}
+def sweeps(I M, I n, I k) {
+    if k == 0 { -> M }
+    -> sweeps(sweep_p(M, n, 0), n, k - 1)
+}
+def off(I M, I n, I i) {
+    if i >= n * n { -> 0 }
+    I r <- i % n
+    I c <- (i - r) / n
+    I v <- 0
+    if r != c { v <- M[i] * M[i] }
+    -> v + off(M, n, i + 1)
+}
+def gap(I M, I n, I i, I best) {
+    if i >= n { -> best }
+    I d <- M[i * n + i]
+    if d > 0.000001 {
+        if d < best { best <- d }
+    }
+    -> gap(M, n, i + 1, best)
+}
+def zeros(I M, I n, I i) {
+    if i >= n { -> 0 }
+    I z <- 0
+    if abs_i(M[i * n + i]) <= 0.000001 { z <- 1 }
+    -> z + zeros(M, n, i + 1)
+}
+def top(I M, I n, I i, I best) {
+    if i >= n { -> best }
+    if M[i * n + i] > best { best <- M[i * n + i] }
+    -> top(M, n, i + 1, best)
+}
+I D <- sweeps(LAP, N, SWEEPS)
+I OFFDIAG <- off(D, N, 0)
+I GAP <- gap(D, N, 0, 1000000)
+I ZERO_MODES <- zeros(D, N, 0)
+I LAMBDA_MAX <- top(D, N, 0, 0)
+I CONNECTED <- 0
+if ZERO_MODES == 1 { CONNECTED <- 1 }
+I CLAIM_OK <- 0
+if abs_i(GAP - CLAIM) < 0.000001 { CLAIM_OK <- 1 }
