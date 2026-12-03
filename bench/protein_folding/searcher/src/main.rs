@@ -140,7 +140,7 @@ impl Chain {
             if !self.h[i] { continue; }
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
-                    if j > i + 1 && self.h[j] { c += 1; }
+                    if j > i + 1 && self.h[j] && unlike(i, j) { c += 1; }
                 }
             }
         }
@@ -153,7 +153,7 @@ impl Chain {
             if !self.h[i] { continue; }
             for d in DIRS {
                 if let Some(j) = self.at(add(self.p[i], d)) {
-                    if (j as isize - i as isize).abs() > 1 && self.h[j] {
+                    if (j as isize - i as isize).abs() > 1 && self.h[j] && unlike(i, j) {
                         c2 += if self.mark[j] { 1 } else { 2 };
                     }
                 }
@@ -270,6 +270,10 @@ static BIG: OnceLock<bool> = OnceLock::new();
 /// v0+7 (2026-12-02): --kick k forces k random 12-bead re-threads before annealing, accepted whatever they cost.
 /// The leg's best still starts as the unkicked start fold, so a kick can never make the claim worse.
 static KICK: OnceLock<usize> = OnceLock::new();
+/// v0+10 (2026-12-03): --colors STRING gives every sticky bead a colour charge (R, G or B; P for plain beads).
+/// A contact then counts only between UNLIKE colours: colour wants to be neutral. Without it, every H-H contact counts.
+static COL: OnceLock<Vec<u8>> = OnceLock::new();
+fn unlike(i: usize, j: usize) -> bool { match COL.get() { Some(c) => c[i] != c[j], None => true } }
 /// v0+8 (2026-12-02): --snap k dir : thread 0 writes its CURRENT fold k times, evenly through the leg, to dir/snapNN.json
 static SNAP: OnceLock<(usize, String)> = OnceLock::new();
 /// v0+8: --thi x sets the hottest temperature of each cycle (default 1.6). The default melts a 300-bead record within the
@@ -429,6 +433,11 @@ fn main() {
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     TORUS.set(t).unwrap();
     BIG.set(a.iter().any(|s| s == "--bigloops")).unwrap();
+    if let Some(i) = a.iter().position(|s| s == "--colors") {
+        let c: Vec<u8> = a[i + 1].bytes().collect();
+        assert!(c.iter().all(|b| b"RGBP".contains(b)), "--colors takes R, G, B and P");
+        COL.set(c).unwrap();
+    }
     TLO.set(a.iter().position(|s| s == "--tlo").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.28)).unwrap();
     THI.set(a.iter().position(|s| s == "--thi").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(1.6)).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--snap") { SNAP.set((a[i + 1].parse().unwrap(), a[i + 2].clone())).unwrap(); }

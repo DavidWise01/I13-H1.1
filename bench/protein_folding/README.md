@@ -1324,3 +1324,22 @@ The 5 is a 14-bead chain with 8 sticky beads: true best 6, ceiling 11. With true
 - **A shadow is a shade:** black laid over a colour at alpha a equals mixing that colour toward black by a (three alphas checked).
 - **Warm/cool (convention [AMBER]):** red and yellow warm; green and blue cool.
 - **Known-bads:** swapping two channels is not a 120° turn (0); a red overlay is not a shade (0).
+
+## v0+57 (2026-12-03): the necklace in colour
+**The rule (Claude's derivation of "folding with added colour"):** each sticky bead carries a colour charge R, G or B (seeded: `colourhelp.py`, seed 42 → 56 R, 44 G, 52 B; 148 plain). **A contact counts only between unlike colours.** Colour "wants to be neutral", the QCD idea of v0+55 written as a folding rule.
+
+**Runner v0+10 `--colors`:** one letter per bead, R/G/B/P. Both the full count and the running count apply the unlike-colour rule; the running-total self-checks hold.
+
+**`colour_referee.i13` (hand-written) + `colour_judge.sh`:** checks every cell used once and every bond one step with wrap. Counts plain contacts, the colour score, like-colour contacts, and the split by pair (RG, GB, BR). 138k steps. **Known-bad:** a bead moved into another's cell → collisions 1, broken bonds 2, LEGAL 0.
+
+**Results (judged by I-13; Python agrees):**
+
+| fold | plain contacts | colour score | like-colour | RG / GB / BR |
+|---|---|---|---|---|
+| sealed −254, recoloured | 254 | 164 | 90 (35%) | 48 / 55 / 61 |
+| coloured fresh, seed 304, 60 s | 228 | **216** | 12 (5%) | 66 / 64 / 86 |
+| coloured gentle from −254, seed 312 | 225 | 215 | 10 | 74 / 59 / 82 |
+
+- **Fresh coloured runs (60 s):** −214, −210, −211, −216. **Gentle from the −254 fold:** −211, −215, −210, −205.
+- **The trade [LIT]:** the colour-sorted fold gives up 26 plain contacts to cut like-colour contacts from 90 to 12. The −254 fold is colour-blind: 164 is close to the two-thirds a random colouring would give (169).
+- **Not sealed [AMBER]:** the archivist and seal pipeline score plain contacts. The coloured best is judged by I-13 but has no ledger of its own yet. Files: `archive/torus/colour/`.
