@@ -1564,3 +1564,38 @@ Going round q times, mᑫ = 1 and u^q is unchanged by the turn to leading order,
 - **DEAD:** "finer grid, fewer misses".
 - **DEAD:** last turn's "2–3 calls" estimate. At the 25 × 25 settings this run would have cost about 280M steps.
 - **Standing note:** his misspellings are watermarks; they are no longer flagged.
+
+## v0+68 (2026-12-03): thin threads, and the necklace coloured by gate
+### Part 1: a finer picture only where the slice is thin
+A thin slice has no width, so no pixel centre lands on it at any grid size (v0+67: 25 × 25 did worse). **`julia_thick.i13` (hand-written):** walk each pixel with its slope z′ ← 2z·z′. If it escapes (r² > 10⁶), the slice is about D = r·ln r / (2|z′|) away. The pixel touches the slice if it stays bounded or if D < h, where h = R/(NG − 1). The test is compared squared, so no square root is needed. ln is built in I-13: halve to [1, 2), then the series 2(t + t³/3 + …). ln 2 = 0.6931471805599451 and ln 1000 = 6.907755278982135, both matching Python.
+
+| run | result |
+|---|---|
+| Python, all 441, 13 × 13, walk 200 (also walk 400; also 25 × 25) | in & one 107, in & not 0, out & one 0, out & not 334: **441 / 441** |
+| Python, walk 100 | 2 false yeses: −0.375 ± 0.625i |
+| I-13, the 7 hard points (5 old misses + the 2), walk 200 | **7 / 7** [LIT] |
+| I-13 known-bad, walk 100 | 5 / 7: both false yeses return [LIT] |
+
+- **The rule [LIT]:** the Julia walk must outlast the bridge point's own escape time. Both false yeses have z₀ = 0 escaping at step 154; at 100 steps the picture cannot yet show the split.
+- **Not run in I-13 [AMBER]:** the full thickened 441 (≈220M steps).
+- **DEAD:** "a finer grid will fix it".
+
+### Part 2: the necklace coloured by gate
+**`gate_colours.i13` (hand-written):** bead i takes grid point i (raster order, the first 300 of 441). A sticky bead takes the verdict of its point: VIOLATED → R, HOLD → G, UNDECIDABLE → B. Plain beads stay P.
+- Sticky beads: **99 R, 38 G, 15 B**. Checksum 37349 from both I-13 and Python. Colour string in `archive/torus/colour/gate_colours.txt`.
+- **Ceiling [LIT, counting]:** every scoring contact needs a G or B bead (R–R scores nothing). Each of the 53 G/B beads has 4 free sides on the L = 8 torus, so score ≤ 212. A fold's own ceiling is 212 − (its G–B contacts).
+
+**Runs (60 s; judged by I-13):**
+
+| fold | plain | gate score | like-colour | RG / GB / BR |
+|---|---|---|---|---|
+| g501 | 192 | 171 | 21 | 115 / 14 / 42 |
+| g502 | 198 | 173 | 25 | 123 / 7 / 43 |
+| **g503** | 199 | **176** | 23 | 124 / 10 / 42 |
+| sealed −254, recoloured | 254 | 117 | 137 | |
+| pinwheel 210, recoloured | 222 | 112 | 110 | |
+| dice 216, recoloured | 228 | 126 | 102 | |
+
+- Best 176 of ≤ 212 (83%); g503's own ceiling is 212 − 10 = 202. **Not sealed [AMBER].**
+- **Again [LIT]:** every fold fits only the colouring it was made for.
+- Files: `archive/torus/gate/`.

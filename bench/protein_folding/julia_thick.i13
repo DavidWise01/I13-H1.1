@@ -1,0 +1,95 @@
+// JULIA THICK v0 (2026-12-03): hand-written I-13. Finer picture only where the slice is thin.
+// A thin slice (a thread) has no width, so no pixel centre lands on it, at any grid size. Instead ask how CLOSE each pixel
+// is: walk z with its slope z' (z' <- 2 z z', z'_0 = 1). If the walk escapes (r^2 > 10^6) the slice is about
+// D = r ln r / (2 |z'|) away. The pixel touches the slice if it stays bounded, or if D < h (h = half the pixel spacing ...
+// here the spacing / 2 * 2 = R / (NG - 1)). Compared squared, so no square root: r^2 (ln r)^2 < 4 h^2 |z'|^2.
+// ln is built here: ln x = m ln 2 + 2 (t + t^3/3 + t^5/5 + ...), x = 2^m y, y in [1, 2), t = (y - 1) / (y + 1).
+// Header supplies NC, CR[], CI[], IT (Julia walk length), BLANK[169].
+I NG <- 13
+I RNG <- 1.6
+I H <- RNG / (NG - 1)
+def series(I t, I t2, I p, I k, I s) {
+    if k > 41 { -> s }
+    -> series(t, t2, p * t2, k + 2, s + p / k)
+}
+def lnr(I x, I m) {
+    if x >= 2 { -> lnr(x / 2, m + 1) }
+    I t <- (x - 1) / (x + 1)
+    -> m * LN2 + 2 * series(t, t * t, t, 1, 0)
+}
+I LN2 <- 2 * series(1 / 3, 1 / 9, 1 / 3, 1, 0)
+// returns 1 if the pixel touches the slice
+def touch(I x, I y, I dx, I dy, I cx, I cy, I n) {
+    I r2 <- x * x + y * y
+    if r2 > 1000000 {
+        I lr <- lnr(r2, 0) / 2
+        if r2 * lr * lr < 4 * H * H * (dx * dx + dy * dy) { -> 1 }
+        -> 0
+    }
+    if n >= IT {
+        if r2 <= 4 { -> 1 }
+        -> 0
+    }
+    -> touch(x * x - y * y + cx, 2 * x * y + cy, 2 * (x * dx - y * dy), 2 * (x * dy + y * dx), cx, cy, n + 1)
+}
+// a bounded-at-the-end walk that left the disc of radius 2 but not 1000 counts as not touching (it is leaving)
+def picture(I k, I cx, I cy, I B) {
+    if k >= NG * NG { -> B }
+    I i <- k % NG
+    I j <- (k - i) / NG
+    B[k] <- touch(0 - RNG + 2 * RNG * i / (NG - 1), 0 - RNG + 2 * RNG * j / (NG - 1), 1, 0, cx, cy, 0)
+    -> picture(k + 1, cx, cy, B)
+}
+def px(I B, I i, I j) {
+    if i < 0 { -> 0 }
+    if j < 0 { -> 0 }
+    if i >= NG { -> 0 }
+    if j >= NG { -> 0 }
+    -> B[j * NG + i]
+}
+def quads(I B, I i, I j, I Q) {
+    if j >= NG { -> Q }
+    if i >= NG { -> quads(B, -1, j + 1, Q) }
+    I a <- px(B, i, j)
+    I b <- px(B, i + 1, j)
+    I c <- px(B, i, j + 1)
+    I d <- px(B, i + 1, j + 1)
+    I s <- a + b + c + d
+    if s == 1 { Q[0] <- Q[0] + 1 }
+    if s == 3 { Q[1] <- Q[1] + 1 }
+    if s == 2 { if a == d { Q[2] <- Q[2] + 1 } }
+    -> quads(B, i + 1, j, Q)
+}
+def chi(I B) {
+    I Q <- quads(B, -1, -1, [0, 0, 0])
+    -> (Q[0] - Q[1] - 2 * Q[2]) / 4
+}
+def mwalk(I x, I y, I cx, I cy, I n) {
+    if x * x + y * y > 4 { -> 0 }
+    if n >= 500 { -> 1 }
+    -> mwalk(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1)
+}
+// R: [right, wrong, then chi per point]
+def each(I k, I R) {
+    if k >= NC { -> R }
+    I m <- mwalk(0, 0, CR[k], CI[k], 0)
+    I c <- chi(picture(0, CR[k], CI[k], BLANK))
+    I one <- 0
+    if c == 1 { one <- 1 }
+    if m == one { R[0] <- R[0] + 1 }
+    if m != one { R[1] <- R[1] + 1 }
+    R[2 + k] <- c
+    -> each(k + 1, R)
+}
+I R <- each(0, [0, 0, 0, 0, 0, 0, 0, 0, 0])
+I RIGHT <- R[0]
+I WRONG <- R[1]
+I CHI_A <- R[2]
+I CHI_B <- R[3]
+I CHI_C <- R[4]
+I CHI_D <- R[5]
+I CHI_E <- R[6]
+I CHI_F <- R[7]
+I CHI_G <- R[8]
+I LN2_CHECK <- LN2
+I LN_1000_CHECK <- lnr(1000, 0)

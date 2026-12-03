@@ -1,0 +1,64 @@
+// GATE COLOURS v0 (2026-12-03): hand-written I-13. The necklace coloured by gate. Bead i takes grid point i of
+// mandel_gates.i13 (21 x 21, read row by row: re -2 + 0.125 (i mod 21), im -1.25 + 0.125 floor(i / 21)).
+// A sticky bead takes that point's verdict as its colour charge: VIOLATED -> 1 (R), HOLD -> 2 (G), UNDECIDABLE -> 3 (B).
+// Plain beads carry none (0). Header supplies N and H (1 sticky, 0 plain).
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def walk(I x, I y, I cx, I cy, I n) {
+    if x * x + y * y > 4 { -> [x, y, n + 1] }
+    if n >= 500 { -> [x, y, 0] }
+    -> walk(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1)
+}
+def stepx(I x, I y, I cx, I cy, I p) {
+    if p == 0 { -> x }
+    -> stepx(x * x - y * y + cx, 2 * x * y + cy, cx, cy, p - 1)
+}
+def stepy(I x, I y, I cx, I cy, I p) {
+    if p == 0 { -> y }
+    -> stepy(x * x - y * y + cx, 2 * x * y + cy, cx, cy, p - 1)
+}
+def period(I x, I y, I cx, I cy, I p) {
+    if p > 16 { -> 0 }
+    if ab(stepx(x, y, cx, cy, p) - x) + ab(stepy(x, y, cx, cy, p) - y) < 0.000000001 { -> p }
+    -> period(x, y, cx, cy, p + 1)
+}
+// the gate: escaped flag e (0/1) and cycle length p (0 = none) -> 1 HOLD, 2 VIOLATED, 3 UNDECIDABLE, 4 CONTRADICTION
+def gate(I e, I p) {
+    if e == 1 {
+        if p > 0 { -> 4 }
+        -> 2
+    }
+    if p > 0 { -> 1 }
+    -> 3
+}
+def charge(I i) {
+    if H[i] == 0 { -> 0 }
+    I a <- i % 21
+    I b <- (i - a) / 21
+    I cx <- -2 + a * 0.125
+    I cy <- -1.25 + b * 0.125
+    I w <- walk(0, 0, cx, cy, 0)
+    I e <- 0
+    I p <- 0
+    if w[2] > 0 { e <- 1 }
+    if e == 0 { p <- period(w[0], w[1], cx, cy, 1) }
+    I v <- gate(e, p)
+    if v == 2 { -> 1 }
+    if v == 1 { -> 2 }
+    -> 3
+}
+// T: [sum (i+1) * charge, R, G, B]
+def tally(I i, I T) {
+    if i >= N { -> T }
+    I c <- charge(i)
+    T[0] <- T[0] + (i + 1) * c
+    if c > 0 { T[c] <- T[c] + 1 }
+    -> tally(i + 1, T)
+}
+I T <- tally(0, [0, 0, 0, 0])
+I COLOUR_CHECKSUM <- T[0]
+I STICKY_R_VIOLATED <- T[1]
+I STICKY_G_HOLD <- T[2]
+I STICKY_B_UNDECIDABLE <- T[3]
