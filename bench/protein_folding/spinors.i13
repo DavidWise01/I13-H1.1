@@ -1,0 +1,72 @@
+// SPINORS v0 (2026-12-03): hand-written I-13. Spinors and entanglement in our cubits, from first principles, in real numbers.
+def sq(I x, I g, I k) {
+    if k >= 60 { -> g }
+    -> sq(x, (g + x / g) / 2, k + 1)
+}
+I R <- sq(0.5, 1, 0)
+// cos and sin of k x 45 degrees, exact up to R = sqrt(1/2)
+def c45(I k) {
+    I m <- (k % 8 + 8) % 8
+    if m == 0 { -> 1 }
+    if m == 1 { -> R }
+    if m == 2 { -> 0 }
+    if m == 3 { -> 0 - R }
+    if m == 4 { -> -1 }
+    if m == 5 { -> 0 - R }
+    if m == 6 { -> 0 }
+    -> R
+}
+def s45(I k) { -> c45(k - 2) }
+// 1. THE SIGN FLIP. Turning a cubit by k quarter turns about z multiplies its up-amplitude by e^(-i k 45 deg): the real part
+//    is cos(k 45). A vector (arrow) turns by the full angle: cos(k 90). At 360 deg (k = 4): spinor -1, arrow +1.
+I SPINOR_AT_360 <- c45(4)
+I SPINOR_AT_720 <- c45(8)
+I ARROW_AT_360 <- c45(8)
+// 2. OVERLAP. Spin-up along a direction at polar angle t (x-z plane): (cos t/2, sin t/2). |<a|b>|^2 = cos^2((ta - tb)/2).
+//    For lattice axes: same axis (0 deg apart) -> 1; perpendicular (90) -> 1/2; opposite (180) -> 0. Equals (1 + cos)/2.
+def ov(I ka, I kb) {
+    I v <- c45(ka) * c45(kb) + s45(ka) * s45(kb)
+    -> v * v
+}
+I OVERLAP_SAME <- ov(0, 0)
+I OVERLAP_PERP <- ov(0, 1)
+I OVERLAP_OPPOSITE <- ov(0, 2)
+// (half-angles: a 90-degree axis gap is a 45-degree spinor gap, so k counts 45-degree half-angle steps here)
+// 3. THE SINGLET (|01> - |10>)/sqrt 2, measured along x-z directions ta, tb. sigma(t) = [[cos t, sin t], [sin t, -cos t]].
+//    E = v (A (x) B) v with v = (0, 1, -1, 0) / sqrt 2: E = (A01 B10 ... ) worked out: E = -(cos ta cos tb + sin ta sin tb).
+//    Computed here entry by entry, not from the closed form.
+def ent(I ka, I kb) {
+    I ca <- c45(ka)
+    I sa <- s45(ka)
+    I cb <- c45(kb)
+    I sb <- s45(kb)
+    // (A (x) B)[r][c] with r, c in 0..3 = (A[r/2][c/2]) (B[r%2][c%2]); v nonzero only at 1 (+) and 2 (-), each 1/sqrt 2
+    I m11 <- ca * (0 - cb)
+    I m12 <- sa * sb
+    I m21 <- sa * sb
+    I m22 <- (0 - ca) * cb
+    -> (m11 - m12 - m21 + m22) / 2
+}
+// CHSH with a = 0, a' = 90, b = 45, b' = 135 degrees (k = 0, 2, 1, 3)
+I E_AB <- ent(0, 1)
+I E_ABP <- ent(0, 3)
+I E_APB <- ent(2, 1)
+I E_APBP <- ent(2, 3)
+I CHSH <- E_AB - E_ABP + E_APB + E_APBP
+I TWO_ROOT_TWO <- 2 * sq(2, 1, 0)
+// KNOWN-BAD 1: an UNENTANGLED pair, both up along z: E = <A><B> = cos ta cos tb. Must stay within 2.
+def prod(I ka, I kb) { -> c45(ka) * c45(kb) }
+I CHSH_PRODUCT <- prod(0, 1) - prod(0, 3) + prod(2, 1) + prod(2, 3)
+// KNOWN-BAD 2: the CLASSICAL LIMIT. Any pair of tops that carries ready answers +-1 for each setting: try all 16.
+def cl(I m, I best) {
+    if m >= 16 { -> best }
+    I a <- 1 - 2 * (m % 2)
+    I ap <- 1 - 2 * ((m - m % 2) / 2 % 2)
+    I b <- 1 - 2 * ((m - m % 4) / 4 % 2)
+    I bp <- 1 - 2 * ((m - m % 8) / 8 % 2)
+    I v <- a * b - a * bp + ap * b + ap * bp
+    if v < 0 { v <- 0 - v }
+    if v > best { -> cl(m + 1, v) }
+    -> cl(m + 1, best)
+}
+I CHSH_CLASSICAL_MAX <- cl(0, 0)

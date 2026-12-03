@@ -1944,3 +1944,35 @@ Codes: 0 agree, 53 differ (LINE), 54 home shorter.
 | BOOK.log vs its rack copy | 0 |
 
 **Poster v0+3:** text logs are judged by the I-13 text witness; the SHA-256 chain check stays as a second gate.
+
+## v0+79 (2026-12-03): error bars, a pivot that can't fit, SHA-256 in I-13, spinors and entanglement
+### Tilt curve with error bars (3 seeds: 960, 961, 962; 30 s each) [LIT]
+| tilt | 0° | 15° | 30° | 45° | 54.74° | 60° | 75° | 90° |
+|---|---|---|---|---|---|---|---|---|
+| mean vertical share | 0.096 | 0.102 | 0.109 | 0.179 | **0.339** | 0.421 | 0.521 | 0.548 |
+| sd | 0.017 | 0.016 | 0.008 | 0.024 | 0.038 | 0.019 | 0.003 | 0.029 |
+
+The mean curve crosses ⅓ at **54.4°** (linear interpolation); predicted 54.74°.
+
+### Pivot move (runner v0+17, `--pivot P`) [DEAD]
+- Four runs from −254 held at −254.
+- 20,000 random pivots on the −254 fold: 0.91% legal, and the legal ones are whole-fold rigid turns (298 of 300 beads).
+- Tombstone: `graveyard_pivot.md`.
+
+### SHA-256 in I-13 (`sha256.i13` + `sha256_check.sh`) [LIT]
+- **Arithmetic only:** words are whole numbers below 2³²; shifts and rotations by division; XOR and AND bit by bit.
+- **Constants derived in I-13:** the first 64 primes by trial division (the 64th is 311); K = fractional parts of their cube roots; H₀ = fractional parts of the square roots of the first 8, both by Newton. K[0] = 1116352408 = 0x428a2f98 and K[63] = 0xc67178f2.
+- **"abc":** `ba7816bf…f20015ad`, equal to Python (2.06M steps).
+- **Book line 1:** I-13 recomputes sha256(line 0's chain + " " + line 1) = `bd2b8c1eb3af9759…`. CHAIN_MATCH = 1.
+- **Known-bad:** score 254 → 255 gives CHAIN_MATCH = 0.
+- About 4M steps per line; a full book check = 15 one-line runs (not yet run).
+
+### Spinors and entanglement (`spinors.i13`), real arithmetic in the x–z plane [LIT]
+- **Sign flip:** a spinor turned 360° reads −1 and returns at 720°. An arrow is +1 at 360°.
+- **Overlap |⟨a|b⟩|² = (1 + cos)/2:** same axis 1, perpendicular 0.5, opposite 0.
+  - **Link:** same : perpendicular = 2 : 1, the same ratio as the precession weights. The sealed precession fold (2296) is also the spinor-overlap fold.
+- **Singlet (|01⟩ − |10⟩)/√2,** computed entry by entry: E(a, b) = −cos(a − b). CHSH (0°, 90° / 45°, 135°) = **−2.8284 = −2√2**; Python agrees.
+- **Known-bads:**
+  - unentangled pair (both up along z): CHSH 1.414;
+  - classical limit (all 16 ready-answer sets): **2**.
+- **For the fold [AMBER, measurement only]:** palindrome partners (i, 299 − i) that are both sticky: 35. Touching in the −254 fold: 0.

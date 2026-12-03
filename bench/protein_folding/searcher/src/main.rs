@@ -353,6 +353,35 @@ static TLO: OnceLock<f64> = OnceLock::new();
 fn tdist(a: [i32; 3], b: [i32; 3]) -> i32 { let d = sub(a, b); d[0].abs() + d[1].abs() + d[2].abs() }
 /// Cut beads s..s+len-1 out and re-thread them by a random self-avoiding walk that still meets its neighbours.
 /// Proposes only; Chain::apply judges collisions and bonds.
+/// v0+17 (2026-12-03): --pivot P. With probability P a move is a PIVOT: pick bead k and a side (head or tail); rebuild
+/// that whole side bond by bond with one of the cube's 47 non-identity symmetries (axis permutation x signs) applied to
+/// every bond step. One move can swing 150 beads: something cool patience cannot do. apply() vacates before placing.
+static PIVOT: OnceLock<f64> = OnceLock::new();
+fn pivot(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
+    out.clear();
+    let n = nn();
+    let k = 1 + rng.below(n - 2);
+    let perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    let (pm, sg) = loop {
+        let pm = perms[rng.below(6)];
+        let sg = [if rng.below(2) == 0 { 1 } else { -1 }, if rng.below(2) == 0 { 1 } else { -1 }, if rng.below(2) == 0 { 1 } else { -1 }];
+        if !(pm == [0, 1, 2] && sg == [1, 1, 1]) { break (pm, sg); }
+    };
+    let step = |a: [i32; 3], b: [i32; 3]| -> [i32; 3] {
+        let mut d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        for c in d.iter_mut() { if *c > 1 { *c = -1; } else if *c < -1 { *c = 1; } } // on the torus a bond reads 7 or -7 across the wrap
+        d
+    };
+    let turn = |d: [i32; 3]| -> [i32; 3] { [sg[0] * d[pm[0]], sg[1] * d[pm[1]], sg[2] * d[pm[2]]] };
+    let tail = rng.below(2) == 0;
+    let mut cur = ch.p[k];
+    if tail {
+        for j in k + 1..n { let d = turn(step(ch.p[j - 1], ch.p[j])); cur = add(cur, d); out.push((j, cur)); }
+    } else {
+        for j in (0..k).rev() { let d = turn(step(ch.p[j + 1], ch.p[j])); cur = add(cur, d); out.push((j, cur)); }
+    }
+    true
+}
 fn regrow(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, len: usize, sticky: bool) -> bool {
     out.clear();
     let n = nn();
@@ -449,12 +478,13 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let wh = (codon / 4) % 4; // v0+5: the second letter is WHERE for a pull (which quarter of the chain), HOW MUCH for a regrow
         stat[what][0] += 1;
         let quarter = |rng: &mut Rng| -> usize { let n = nn(); wh * n / 4 + rng.below(((wh + 1) * n / 4 - wh * n / 4).max(1)) };
-        let proposed = match what {
+        let piv = PIVOT.get().copied().unwrap_or(0.0);
+        let proposed = if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
             0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
             1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
             2 => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, false),
             _ => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, true),
-        };
+        } };
         // v0+5: a re-thread that puts every bead back where it was is refused and counted, not paid for
         if proposed && what >= 2 && mv.iter().all(|&(i, q)| ch.p[i] == q) { stat[what][3] += 1; if quad { continue; } }
         if !proposed { continue; }
@@ -530,6 +560,7 @@ fn main() {
         FW.set([v[0], v[1], v[2], v[3]]).unwrap();
     }
     PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
+    PIVOT.set(a.iter().position(|s| s == "--pivot").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--cone") {
         let v: Vec<i32> = a[i + 1].split(',').map(|x| x.parse().expect("--cone takes V,HIN,HQUAD")).collect();
         let j = a.iter().position(|s| s == "--cphase").expect("--cone needs --cphase");

@@ -1,0 +1,128 @@
+// SHA-256 v0 (2026-12-03): hand-written I-13. SHA-256 by plain arithmetic: no bit operators exist, so a 32-bit word is a whole
+// number below 2^32; shifts and rotations by division; XOR and AND bit by bit. Even the constants are derived here, as the
+// standard defines them: the first 64 primes by trial division; K[t] = first 32 bits of the fractional part of the cube root
+// of prime t; H0[i] = first 32 bits of the fractional part of the square root of prime i. Header: LEN, M[] (message bytes).
+I T32 <- 4294967296
+def pw2(I n) {
+    if n == 0 { -> 1 }
+    -> 2 * pw2(n - 1)
+}
+def shr(I x, I n) { -> (x - x % pw2(n)) / pw2(n) }
+def rotr(I x, I n) { -> shr(x, n) + (x % pw2(n)) * pw2(32 - n) }
+def bxor(I a, I b, I i, I s, I p) {
+    if i >= 32 { -> s }
+    I x <- a % 2
+    I y <- b % 2
+    I t <- 0
+    if x != y { t <- p }
+    -> bxor((a - x) / 2, (b - y) / 2, i + 1, s + t, p * 2)
+}
+def band(I a, I b, I i, I s, I p) {
+    if i >= 32 { -> s }
+    I x <- a % 2
+    I y <- b % 2
+    I t <- 0
+    if x == 1 { if y == 1 { t <- p } }
+    -> band((a - x) / 2, (b - y) / 2, i + 1, s + t, p * 2)
+}
+def xr(I a, I b) { -> bxor(a, b, 0, 0, 1) }
+def nd(I a, I b) { -> band(a, b, 0, 0, 1) }
+def ad(I a, I b) { -> (a + b) % T32 }
+// constants from first principles
+def isprime(I n, I d) {
+    if d * d > n { -> 1 }
+    if n % d == 0 { -> 0 }
+    -> isprime(n, d + 1)
+}
+def primes(I n, I k, I A) {
+    if k >= 64 { -> A }
+    if isprime(n, 2) == 1 {
+        A[k] <- n
+        -> primes(n + 1, k + 1, A)
+    }
+    -> primes(n + 1, k, A)
+}
+I PR <- primes(2, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+def cbrt(I p, I c, I k) {
+    if k >= 80 { -> c }
+    -> cbrt(p, c - (c * c * c - p) / (3 * c * c), k + 1)
+}
+def sqr(I p, I c, I k) {
+    if k >= 80 { -> c }
+    -> sqr(p, (c + p / c) / 2, k + 1)
+}
+def whole(I x, I n) {
+    if n + 1 > x { -> n }
+    -> whole(x, n + 1)
+}
+def frac32(I c) {
+    I w <- (c - whole(c, 0)) * T32
+    -> w - w % 1
+}
+def kfill(I t, I A) {
+    if t >= 64 { -> A }
+    A[t] <- frac32(cbrt(PR[t], PR[t] / 3 + 1, 0))
+    -> kfill(t + 1, A)
+}
+def hfill(I i, I A) {
+    if i >= 8 { -> A }
+    A[i] <- frac32(sqr(PR[i], PR[i] / 2 + 1, 0))
+    -> hfill(i + 1, A)
+}
+I K <- kfill(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I H0 <- hfill(0, [0, 0, 0, 0, 0, 0, 0, 0])
+// padding: message, then 0x80, then zeros, then the length in bits as 8 bytes, to a multiple of 64 bytes
+I TOT <- ((LEN + 8) - (LEN + 8) % 64) + 64
+def pw256(I e) {
+    if e == 0 { -> 1 }
+    -> 256 * pw256(e - 1)
+}
+def byte_at(I i) {
+    if i < LEN { -> M[i] }
+    if i == LEN { -> 128 }
+    if i >= TOT - 8 {
+        I e <- TOT - 1 - i
+        I v <- LEN * 8
+        -> (v - v % pw256(e)) / pw256(e) % 256
+    }
+    -> 0
+}
+def word(I base) { -> byte_at(base) * 16777216 + byte_at(base + 1) * 65536 + byte_at(base + 2) * 256 + byte_at(base + 3) }
+def s0(I x) { -> xr(xr(rotr(x, 7), rotr(x, 18)), shr(x, 3)) }
+def s1(I x) { -> xr(xr(rotr(x, 17), rotr(x, 19)), shr(x, 10)) }
+def S0(I x) { -> xr(xr(rotr(x, 2), rotr(x, 13)), rotr(x, 22)) }
+def S1(I x) { -> xr(xr(rotr(x, 6), rotr(x, 11)), rotr(x, 25)) }
+def sched(I b, I t, I W) {
+    if t >= 64 { -> W }
+    if t < 16 { W[t] <- word(64 * b + 4 * t) }
+    if t >= 16 { W[t] <- ad(ad(s1(W[t - 2]), W[t - 7]), ad(s0(W[t - 15]), W[t - 16])) }
+    -> sched(b, t + 1, W)
+}
+def rounds(I t, I S, I W) {
+    if t >= 64 { -> S }
+    I ch <- xr(nd(S[4], S[5]), nd(T32 - 1 - S[4], S[6]))
+    I mj <- xr(xr(nd(S[0], S[1]), nd(S[0], S[2])), nd(S[1], S[2]))
+    I t1 <- ad(ad(ad(S[7], S1(S[4])), ad(ch, K[t])), W[t])
+    I t2 <- ad(S0(S[0]), mj)
+    -> rounds(t + 1, [ad(t1, t2), S[0], S[1], S[2], ad(S[3], t1), S[4], S[5], S[6]], W)
+}
+def blocks(I b, I H) {
+    if b * 64 >= TOT { -> H }
+    I S <- rounds(0, H, sched(b, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))
+    -> blocks(b + 1, [ad(H[0], S[0]), ad(H[1], S[1]), ad(H[2], S[2]), ad(H[3], S[3]), ad(H[4], S[4]), ad(H[5], S[5]), ad(H[6], S[6]), ad(H[7], S[7])])
+}
+I D <- blocks(0, H0)
+I D0 <- D[0]
+I D1 <- D[1]
+I D2 <- D[2]
+I D3 <- D[3]
+I D4 <- D[4]
+I D5 <- D[5]
+I D6 <- D[6]
+I D7 <- D[7]
+I K0 <- K[0]
+I K63 <- K[63]
+I PRIME64 <- PR[63]
+// the book's chain keeps the first 16 hex digits = the first two words; header REC0, REC1 hold the recorded ones
+I CHAIN_MATCH <- 0
+if D0 == REC0 { if D1 == REC1 { CHAIN_MATCH <- 1 } }
