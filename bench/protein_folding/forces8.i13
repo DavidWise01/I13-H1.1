@@ -1,0 +1,49 @@
+// FORCES8 v0 (2026-12-03): hand-written I-13. Each bead: 4 force channels {{ 0w, 0x, 0y, 0z }} x (input, output) = 8 bits.
+// w weak, x medium (read: electromagnetism), y strong, z fission/fusion (read: the nuclear-process channel).
+// Code = 16 * (inputs w x y z as 4 bits) + (outputs w x y z as 4 bits), 0..255. Plain beads have no channels (0).
+// FAIR DEAL: sticky bead number s (0..151, in chain order). Channel k (0..7) is on iff (A_k * s + B_k) mod 152 < 76, with
+// A_k odd and not a multiple of 19 (so s -> A_k s + B_k is a shuffle of 0..151): every channel is on for exactly 76 beads.
+// BOND on force f between beads i and j: out_i[f] AND in_j[f], or out_j[f] AND in_i[f]; each direction counts 1. 0..8 per contact.
+// Header supplies N, H.
+def chan(I s, I k) {
+    I a <- 7
+    if k == 1 { a <- 11 }
+    if k == 2 { a <- 13 }
+    if k == 3 { a <- 17 }
+    if k == 4 { a <- 21 }
+    if k == 5 { a <- 23 }
+    if k == 6 { a <- 25 }
+    if k == 7 { a <- 27 }
+    if (a * s + 3 * k + 1) % 152 < 76 { -> 1 }
+    -> 0
+}
+def code(I s, I k, I c) {
+    if k > 7 { -> c }
+    -> code(s, k + 1, 2 * c + chan(s, k))
+}
+// D: [sticky seen, checksum, ones per channel at D[2..9]]
+def onesk(I s, I k, I D) {
+    if k > 7 { -> D }
+    D[2 + k] <- D[2 + k] + chan(s, k)
+    -> onesk(s, k + 1, D)
+}
+def deal(I i, I D) {
+    if i >= N { -> D }
+    if H[i] == 0 { -> deal(i + 1, D) }
+    I s <- D[0]
+    D[1] <- D[1] + (i + 1) * code(s, 0, 0)
+    D <- onesk(s, 0, D)
+    D[0] <- s + 1
+    -> deal(i + 1, D)
+}
+I D <- deal(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I STICKY <- D[0]
+I CHECKSUM <- D[1]
+I ON_IN_W <- D[2]
+I ON_IN_X <- D[3]
+I ON_IN_Y <- D[4]
+I ON_IN_Z <- D[5]
+I ON_OUT_W <- D[6]
+I ON_OUT_X <- D[7]
+I ON_OUT_Y <- D[8]
+I ON_OUT_Z <- D[9]

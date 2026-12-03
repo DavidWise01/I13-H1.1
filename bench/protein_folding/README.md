@@ -1690,3 +1690,35 @@ Base 8 and base 10 agree within about 5% at matching scales. The roughness belon
 - The runner's own energy (−507) and the I-13 judge agree. **LIT**
 - **Control [LIT]:** the colour-blind fold scores exactly the chance value for two random 3-bit codes (1.5 bits).
 - **Ceiling [AMBER, loose]:** ≤ 3 × 301 = 903.
+
+## v0+72 (2026-12-03): four forces, in and out
+**His line:** "each bead has 8 colors {{ 0w, 0x, 0y, 0z }} + input + output, each w,x,y,z is a foundational particle force of weak, medium, strong, and or fission fussion".
+
+**Concept flags:**
+- Physics lists four fundamental forces: gravity, electromagnetism, weak, strong.
+- "Medium" is not a named force. By strength it sits where electromagnetism does, so x is read as electromagnetism [AMBER].
+- Fission and fusion are processes (the strong force against electromagnetic repulsion; the weak force is needed in the sun's chain), so z is read as the nuclear-process channel [AMBER].
+
+**Reading [AMBER]:**
+- 8 = 4 forces × (input, output). Code = 16·(inputs w x y z) + (outputs w x y z).
+- A contact bonds on force f for each direction in which one bead's output meets the other's input: 0–8 per contact, a donor/acceptor rule.
+- Plain beads carry no channels (kept comparable with v0+57 onward; "each bead" could mean plain beads too).
+- Forces are unweighted.
+
+**`forces8.i13` (hand-written), the fair deal:** channel k of sticky bead s is on iff (A_k·s + 3k + 1) mod 152 < 76, with A = 7, 11, 13, 17, 21, 23, 25, 27 (odd, coprime to 152, so each is a shuffle). Every channel is on for exactly 76 of the 152 beads [LIT]. Checksum 2824426 in both I-13 and Python; 94 distinct codes. Hex string in `archive/torus/colour/forces8.txt`.
+
+**Runner v0+12:** `--forces HEX` (2 hex digits per bead). The weight is popcount(out_i & in_j) + popcount(out_j & in_i).
+
+**`force8_referee.i13` + `force8_judge.sh`:** bits are read by halving. Known-bads: all-in against all-out = 4; full against full = 8; in against in = 0.
+
+| fold | plain | bonds | w / x / y / z | per contact |
+|---|---|---|---|---|
+| **k901** (60 s) | 219 | **613** | 169 / 146 / 150 / 148 | 2.80 |
+| k902 | 214 | 601 | 158 / 153 / 145 / 145 | 2.81 |
+| k903 | 210 | 603 | 151 / 149 / 151 / 152 | 2.87 |
+| sealed −254 (blind) | 254 | 515 | 132 / 128 / 124 / 131 | **2.03** (chance 2.00) |
+| e801 (3-bit fold) | 212 | 445 | | 2.10 |
+
+- The runner's energy and the I-13 judge agree [LIT].
+- **Control [LIT]:** the blind fold sits at chance, 4 forces × 2 directions × ¼ = 2.
+- Not sealed.

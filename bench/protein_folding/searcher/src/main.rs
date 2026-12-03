@@ -277,7 +277,14 @@ fn unlike(i: usize, j: usize) -> bool { match COL.get() { Some(c) => c[i] != c[j
 /// v0+11 (2026-12-03): --colors8 DIGITS gives every bead a 3-bit colour 0..7 (2^3: each bit a colour on or off; 0 = lack of
 /// colour). A contact between sticky beads then weighs the number of bits that differ (0 to 3). --colors is the 1-bit case.
 static COL8: OnceLock<Vec<u8>> = OnceLock::new();
+/// v0+12 (2026-12-03): --forces HEX gives every bead 8 channels, 2 hex digits each: high nibble = inputs (w x y z),
+/// low nibble = outputs (w x y z). A contact bonds on force f when one bead's output meets the other's input, either way.
+static FORCES: OnceLock<Vec<u8>> = OnceLock::new();
 fn weight(i: usize, j: usize) -> i32 {
+    if let Some(f) = FORCES.get() {
+        let (a, b) = (f[i], f[j]);
+        return (((a & 15) & (b >> 4)).count_ones() + ((b & 15) & (a >> 4)).count_ones()) as i32;
+    }
     if let Some(c) = COL8.get() { return (c[i] ^ c[j]).count_ones() as i32; }
     if unlike(i, j) { 1 } else { 0 }
 }
@@ -449,6 +456,12 @@ fn main() {
         let c: Vec<u8> = a[i + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
         assert!(c.iter().all(|&b| b < 8), "--colors8 takes digits 0 to 7");
         COL8.set(c).unwrap();
+    }
+    if let Some(i) = a.iter().position(|s| s == "--forces") {
+        let h = a[i + 1].as_bytes();
+        assert!(h.len() % 2 == 0, "--forces takes 2 hex digits per bead");
+        let c: Vec<u8> = h.chunks(2).map(|p| u8::from_str_radix(std::str::from_utf8(p).unwrap(), 16).expect("--forces takes hex")).collect();
+        FORCES.set(c).unwrap();
     }
     TLO.set(a.iter().position(|s| s == "--tlo").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.28)).unwrap();
     THI.set(a.iter().position(|s| s == "--thi").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(1.6)).unwrap();
