@@ -1599,3 +1599,26 @@ A thin slice has no width, so no pixel centre lands on it at any grid size (v0+6
 - Best 176 of ≤ 212 (83%); g503's own ceiling is 212 − 10 = 202. **Not sealed [AMBER].**
 - **Again [LIT]:** every fold fits only the colouring it was made for.
 - Files: `archive/torus/gate/`.
+
+## v0+69 (2026-12-03): the generational grid
+**His line:** "its generational the grid should be 1^10 − 1^inf^10n × 1^10n − 1^inf^10n, thats the matrix primitive maybe".
+
+**Concept flags:**
+- 1^(anything) = 1 as plain arithmetic, but **1^∞ is an indeterminate form** in limits ((1 + 1/n)ⁿ → e).
+- A **primitive matrix** is a non-negative square matrix with some power entirely positive; it has one dominant growth rate.
+
+**Reading [AMBER]:** generation n has side 10ⁿ over the same window. The **10 × 10 split is the primitive**: every cell has 100 children. A cell is MIXED if its children disagree (some in, some out). The growth of mixed cells per generation, log₁₀(ratio), is the edge's box-counting dimension: its "growth rate".
+
+**`generations.i13` (hand-written):** generation 1 and its 10,000 generation-2 children, 200-step walks, in 10 batches (one parent row each), 23M steps. Two 5-row batches first hit the 8M cap.
+
+| | generation 1 (10 × 10) | generation 2 (100 × 100) | generation 3 (1000 × 1000) |
+|---|---|---|---|
+| in | 26 (I-13 = numpy) | 2446 (I-13 = numpy) | 244,278 (numpy) |
+| area | 1.625 | 1.529 | 1.527 |
+| mixed | **32** (I-13 = numpy) | 584 (numpy) | 13,706 (numpy, edge-refined) |
+
+- **Edge dimension [AMBER]:** log₁₀(584/32) = 1.261, then log₁₀(13706/584) = 1.370, still rising.
+- **Generation 3 is edge-refined [AMBER]:** only cells adjacent to a verdict change at 1000 × 1000 were split (17,172 candidates). Thin filaments whose neighbours all agree are missed, so 13,706 is a lower bound.
+- **Fine scale [AMBER]:** 200-step walks smooth the finest detail (v0+68's rule: the walk must outlast the escape time).
+- **Symmetry check [LIT]:** the I-13 counts for parent rows j and 9 − j are identical, as the set's up–down mirror requires.
+- **Known-bad:** the far-corner parent (−1.875 − 1.125i) has 0 of 100 children in, so it is not mixed. **Weak:** its good news is silence. A stronger known-bad is listed as a fix.

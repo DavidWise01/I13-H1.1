@@ -1,0 +1,38 @@
+// GENERATIONS v0 (2026-12-03): hand-written I-13. The grid is generational: generation n has side 10^n over the same window
+// (re -2 .. 0.5, im -1.25 .. 1.25), cell centres at -2 + 2.5 (i + 1/2) / side. The 10 x 10 block is the primitive: every
+// cell of generation n splits into 10 x 10 children in generation n + 1. "In" = the walk from 0 stays 200 steps.
+// A parent is MIXED if its children disagree (some in, some out): it straddles the edge. The growth of mixed cells per
+// generation is the edge's dimension: log10(mixed(n+1) / mixed(n)).
+// This run: generation 1 (parent rows P0..P1) and its generation-2 children. Header supplies P0, P1.
+def inb(I x, I y, I cx, I cy, I n) {
+    if x * x + y * y > 4 { -> 0 }
+    if n >= 200 { -> 1 }
+    -> inb(x * x - y * y + cx, 2 * x * y + cy, cx, cy, n + 1)
+}
+def inside(I i, I j, I side) {
+    -> inb(0, 0, -2 + 2.5 * (i + 0.5) / side, -1.25 + 2.5 * (j + 0.5) / side, 0)
+}
+// count of the 100 children of parent (pi, pj) that are in
+def kids(I pi, I pj, I k, I s) {
+    if k >= 100 { -> s }
+    I a <- k % 10
+    I b <- (k - a) / 10
+    -> kids(pi, pj, k + 1, s + inside(pi * 10 + a, pj * 10 + b, 100))
+}
+// T: [gen-1 in, gen-2 in, mixed gen-1 parents]
+def parents(I pi, I pj, I T) {
+    if pj > P1 { -> T }
+    if pi > 9 { -> parents(0, pj + 1, T) }
+    T[0] <- T[0] + inside(pi, pj, 10)
+    I c <- kids(pi, pj, 0, 0)
+    T[1] <- T[1] + c
+    if c > 0 { if c < 100 { T[2] <- T[2] + 1 } }
+    -> parents(pi + 1, pj, T)
+}
+I T <- parents(0, P0, [0, 0, 0])
+I IN_GEN1 <- T[0]
+I IN_GEN2 <- T[1]
+I MIXED_GEN1 <- T[2]
+// KNOWN-BAD: a parent whose children are all the same must not count as mixed. Parent (0, 0) sits at -1.875 - 1.125i,
+// far outside: all 100 children out -> count 0 -> not mixed.
+I KB_FAR_PARENT_KIDS_IN <- kids(0, 0, 0, 0)
