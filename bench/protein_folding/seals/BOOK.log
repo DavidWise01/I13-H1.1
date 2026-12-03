@@ -1,0 +1,16 @@
+0 GENESIS torus_tail=d7fa9e464953c7e0 colour_head=80ddb78e7c09dba0 a0dd8b6d8771217a
+1 torus_plain 254 0b8bb17166d3fabd judge=254 mirror=254 bd2b8c1eb3af9759
+2 forces 613 53ede874d2170823 judge=613 mirror=613 bd1cbb6f4f51319c
+3 forces_weighted 1556 b7b8cc6caf30698b judge=1556 mirror=1556 be8e66a70d4da4f1
+4 gyroscope 1116 513b8cc079207930 judge=1116 mirror=1116 467bdef1efb55b96
+5 precession 2292 32522d04ab875245 judge=2292 mirror=2292 0f8156f3a27f21f9
+6 dice_rgb 216 f8b72275469b9ed5 judge=216 mirror=216 56e1beab7aca04ce
+7 pinwheel_rgb 210 df2cef009cf0b41b judge=210 mirror=210 7e4b6306df97c7f0
+8 gate_lopsided 180 4ef5959f77b0670d judge=180 mirror=180 ba06a6ed9f7dae6f
+9 gate_fair 206 e7c83879cd66865d judge=206 mirror=206 75a913cdeac1f76e
+10 bits3 507 78690958b5a3d678 judge=507 mirror=507 770443f342c7505e
+11 precession_patience 2296 b044471996bae327 judge=2296 mirror=2296 f873cd09780172bb
+12 gate_fair_patience 209 834f0373d689f440 judge=209 mirror=209 31a0dc27a162e221
+13 cone_90 27378 ac64837cf142006d judge=27378 mirror=27378 5ee719b45b857671
+14 cone_magic 19772 b213ad0af5cd6b5a judge=19772 mirror=19772 299c0b75aa2386cc
+15 cone_45 9715 5032296ff58bd499 judge=9715 mirror=9715 749bd975cf28a996

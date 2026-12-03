@@ -1,0 +1,67 @@
+// CONE v0 (2026-12-03): hand-written I-13. A top's axis circles at angle theta from vertical (z): a(u) = (s cos u, s sin u, c),
+// s = sin theta. A contact along lattice axis e bonds by how much it lies in both beads' equators:
+// w = (1 - (a_i . e)^2)(1 - (a_j . e)^2), bead j a phase Delta ahead of bead i. Averaged over a turn:
+//   vertical (e = z):   s^4
+//   horizontal (e = x): 1 - s^2 + s^4 (1/4 + cos(2 Delta) / 8)
+// CHECK: the average is taken EXACTLY with 8 equally spaced phases (w is a trig polynomial of degree 4 < 8), using
+// cos k45 in {1, r, 0, -r, -1, ...} with r = sqrt(1/2) by Newton. Delta in steps of 45 degrees (D = 0..7).
+// MAGIC: horizontal (Delta-averaged: 1 - s^2 + s^4/4) = vertical (s^4) at s^2 = 2/3, theta = 54.74 deg, the cube diagonal.
+def sq(I x, I g, I k) {
+    if k >= 60 { -> g }
+    -> sq(x, (g + x / g) / 2, k + 1)
+}
+I R <- sq(0.5, 1, 0)
+def cs(I k) {
+    I m <- k % 8
+    if m == 0 { -> 1 }
+    if m == 1 { -> R }
+    if m == 2 { -> 0 }
+    if m == 3 { -> 0 - R }
+    if m == 4 { -> -1 }
+    if m == 5 { -> 0 - R }
+    if m == 6 { -> 0 }
+    -> R
+}
+def wh(I s2, I k, I D) {
+    I a <- s2 * cs(k) * cs(k)
+    I b <- s2 * cs(k + D) * cs(k + D)
+    -> (1 - a) * (1 - b)
+}
+def avg(I s2, I D, I k, I t) {
+    if k >= 8 { -> t / 8 }
+    -> avg(s2, D, k + 1, t + wh(s2, k, D))
+}
+def formula(I s2, I D) { -> 1 - s2 + s2 * s2 * (0.25 + cs(2 * D) / 8) }
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+// worst |sampled - formula| over s^2 in {1/4, 1/2, 2/3, 1} and D = 0..7
+def worst(I m, I w) {
+    if m >= 32 { -> w }
+    I D <- m % 8
+    I j <- (m - D) / 8
+    I s2 <- 0.25
+    if j == 1 { s2 <- 0.5 }
+    if j == 2 { s2 <- 2 / 3 }
+    if j == 3 { s2 <- 1 }
+    I e <- ab(avg(s2, D, 0, 0) - formula(s2, D))
+    if e > w { -> worst(m + 1, e) }
+    -> worst(m + 1, w)
+}
+I WORST_FORMULA_ERROR <- worst(0, 0)
+I MAGIC_S2 <- (0 - 1 + sq(4, 1, 0)) / 1.5
+I MAGIC_VERTICAL <- MAGIC_S2 * MAGIC_S2
+I MAGIC_HORIZONTAL_AVG <- 1 - MAGIC_S2 + MAGIC_S2 * MAGIC_S2 / 4
+// integer weights used by the runner (x72 at 90 and magic, x32 at 45): vertical, horizontal in phase (Delta 0/180), quadrature
+I W90_V <- 72 * 1
+I W90_H_IN <- 72 * formula(1, 0)
+I W90_H_QUAD <- 72 * formula(1, 2)
+I WMAG_V <- 72 * MAGIC_VERTICAL
+I WMAG_H_IN <- 72 * formula(2 / 3, 0)
+I WMAG_H_QUAD <- 72 * formula(2 / 3, 2)
+I W45_V <- 32 * 0.25
+I W45_H_IN <- 32 * formula(0.5, 0)
+I W45_H_QUAD <- 32 * formula(0.5, 2)
+// KNOWN-BAD: a wrong formula (dropping the cos 2 Delta term) must disagree with the exact 8-phase average at s^2 = 1, D = 0
+I KB_DROPPED_TERM_ERROR <- ab(avg(1, 0, 0, 0) - (1 - 1 + 0.25))

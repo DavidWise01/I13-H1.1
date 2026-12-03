@@ -314,7 +314,15 @@ fn axis_of(d: [i32; 3]) -> u8 { if d[0] != 0 { 0 } else if d[1] != 0 { 1 } else 
 /// contact passes the gate 2 times if the two beads share an axis, 1 time if not, whatever its direction (precess.i13).
 /// The weight is then (bonds) x (2 or 1): the score in thirds of a full precession.
 static PRECESS: OnceLock<bool> = OnceLock::new();
+/// v0+16 (2026-12-03): --cone V,HIN,HQUAD with --cphase DIGITS (0..3, quarter turns): every top's axis circles at a fixed angle
+/// about vertical (z). Turn-averaged weight (cone.i13): vertical contacts V; horizontal contacts HIN if the two beads' phases
+/// differ by 0 or a half turn, HQUAD if by a quarter turn. Bonds are multiplied by that weight.
+static CONE: OnceLock<([i32; 3], Vec<u8>)> = OnceLock::new();
 fn weightd(i: usize, j: usize, d: [i32; 3]) -> i32 {
+    if let Some((w, ph)) = CONE.get() {
+        let f = if axis_of(d) == 2 { w[0] } else if (ph[i] as i32 - ph[j] as i32).rem_euclid(2) == 0 { w[1] } else { w[2] };
+        return weight(i, j) * f;
+    }
     if let Some(sp) = SPINS.get() {
         if PRECESS.get().copied().unwrap_or(false) { return weight(i, j) * if sp[i] == sp[j] { 2 } else { 1 }; }
         let a = axis_of(d); if sp[i] == a || sp[j] == a { return 0; }
@@ -522,6 +530,12 @@ fn main() {
         FW.set([v[0], v[1], v[2], v[3]]).unwrap();
     }
     PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
+    if let Some(i) = a.iter().position(|s| s == "--cone") {
+        let v: Vec<i32> = a[i + 1].split(',').map(|x| x.parse().expect("--cone takes V,HIN,HQUAD")).collect();
+        let j = a.iter().position(|s| s == "--cphase").expect("--cone needs --cphase");
+        let ph: Vec<u8> = a[j + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
+        CONE.set(([v[0], v[1], v[2]], ph)).unwrap();
+    }
     if let Some(i) = a.iter().position(|s| s == "--spins") {
         let c: Vec<u8> = a[i + 1].bytes().map(|b| b.wrapping_sub(b'0')).collect();
         assert!(c.iter().all(|&b| b < 3), "--spins takes digits 0 to 2");

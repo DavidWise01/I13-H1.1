@@ -1849,3 +1849,51 @@ Chance for same-spin is 1/3. **Prediction confirmed [LIT]:** precessing folds pa
   - an illegal fold (bead moved onto another);
   - re-sealing the 613 fold.
 - **Tombstone `graveyard_ledger_reader.md`:** the first reader matched BONDS inside BROKEN_BONDS. It refused every colour record, the known-bad included, for the wrong reason. Caught by a person, not a control.
+
+## v0+76 (2026-12-03): the magic angle, patience, and one book
+### Cone precession (`cone.i13`, hand-written) [LIT]
+A top's axis circles at angle θ from vertical. A contact along e bonds by (1 − (a_i·e)²)(1 − (a_j·e)²). Averaged over a turn:
+- vertical contacts: sin⁴θ;
+- horizontal contacts: 1 − sin²θ + sin⁴θ(¼ + ⅛ cos 2Δ), where Δ is the phase gap between the two beads.
+
+Checks:
+- **Exact:** the 8-phase average (exact for these degree-4 trig polynomials) matches the formulas at four tilts and eight gaps, worst error 1.1e−16.
+- **Magic angle:** sin²θ = ⅔ (θ = 54.74°, the cube diagonal–edge angle), where vertical = horizontal (Δ-averaged) = 4/9.
+- **Known-bad:** dropping the cos 2Δ term is off by 0.125.
+
+**Runner v0+16, `--cone V,HIN,HQUAD --cphase DIGITS`:** sticky bead s takes phase s mod 4 (38 each). Integer weights:
+
+| tilt | V / HIN / HQUAD | heat scale (mean weight) |
+|---|---|---|
+| 90° | 72 / 27 / 9 | 36 |
+| magic | 32 / 36 / 28 | 32 |
+| 45° | 8 / 19 / 17 | 14.7 |
+
+**Vertical share of contacts (chance 1/3; uncone k901/k902: 0.31 / 0.32):**
+
+| tilt | contacts | bonds |
+|---|---|---|
+| 90° | **0.58 / 0.55** | 0.61 / 0.59 |
+| magic | **0.34 / 0.29** | 0.32 / 0.30 |
+| 45° | **0.17 / 0.20** | 0.15 / 0.19 |
+
+Prediction confirmed on both seeds [LIT].
+
+### Patience from the sealed records (60 s, cool heat)
+| record | result |
+|---|---|
+| forces | 613 → 613 |
+| precession | 2292 → **2296** |
+| bits3 | 507 → 507 |
+| fair gate | 206 → **209** |
+
+### One book (`book.sh`, `book_mirror.py`, `seals/BOOK.log`) [LIT]
+- **Genesis line:** anchored to the plain torus seal log's last line (sha d7fa9e46…) and the colour ledger's head (80ddb78e…).
+- **15 records:**
+  - plain −254 (re-judged: I-13 PLAIN_CONTACTS = mirror = 254);
+  - the 9 colour/force records, re-judged;
+  - precession 2296 and fair gate 209;
+  - cone_90 27378, cone_magic 19772, cone_45 9715 (`cone_referee.i13` + `cone_judge.sh`).
+- **The chain verifies from genesis.**
+- **Refusals:** plain claim 255; re-seal of the 613 fold.
+- **The book caught a bug [control]:** the cone mirror read `x & y + z` as `x & (y + z)` (Python precedence). The house judge said 27378 and the mirror 10035, so the seal was refused. Fixed (parentheses), then resealed.
