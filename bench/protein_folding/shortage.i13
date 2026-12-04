@@ -1,0 +1,39 @@
+// SHORTAGE v0 (2026-12-04): hand-written I-13. A lower bound on wasted faces from the SEQUENCE alone, before any search.
+// Bead i sits on colour i % 2. Binding colour = the one whose sticky beads have fewer free faces (4 each, 5 at a chain end).
+// A binding sticky bead's free face can only touch a sticky bead of the OTHER colour that is not its chain neighbour.
+// If the whole chain holds fewer such partners than the bead has free faces, the difference is wasted in every fold.
+// LB = sum over binding sticky beads of max(0, faces - partners). LB > 0 proves no perfect fold exists; LB > K proves no fold
+// wastes K or fewer. Header: N, H[N].
+def faces(I i) {
+    if i == 0 { -> 5 }
+    if i == N - 1 { -> 5 }
+    -> 4
+}
+def cap(I i, I k, I acc) {
+    if i >= N { -> acc }
+    I a <- 0
+    if H[i] == 1 { if i % 2 == k { a <- faces(i) } }
+    -> cap(i + 1, k, acc + a)
+}
+I CAP0 <- cap(0, 0, 0)
+I CAP1 <- cap(0, 1, 0)
+I B <- 0
+if CAP1 < CAP0 { B <- 1 }
+I CEILING <- CAP0
+if B == 1 { CEILING <- CAP1 }
+def partners(I i, I j, I acc) {
+    if j >= N { -> acc }
+    I a <- 0
+    if H[j] == 1 { if j % 2 != i % 2 { if j != i - 1 { if j != i + 1 { a <- 1 } } } }
+    -> partners(i, j + 1, acc + a)
+}
+def lb(I i, I acc) {
+    if i >= N { -> acc }
+    I d <- 0
+    if H[i] == 1 { if i % 2 == B {
+        I p <- partners(i, 0, 0)
+        if faces(i) > p { d <- faces(i) - p } } }
+    -> lb(i + 1, acc + d)
+}
+I SHORTAGE_LB <- lb(0, 0)
+I BEST_AT_MOST <- CEILING - SHORTAGE_LB

@@ -17,3 +17,4 @@
 16 entangled fold=44a6ef57a11c9b3b contacts=214 bind_waste=87 other_waste=95 bind_closed=5/20 closed=11/32 2493034f7d3e7fc3
 17 twins_dimer fold=d484d5aafcc6751f contacts=208 bind_waste=93 other_waste=101 bind_closed=5/20 closed=9/32 ad5a64c8ecd500b7
 18 twins_alternating fold=7cd1391173152fa1 contacts=244 bind_waste=57 other_waste=65 bind_closed=10/20 closed=24/32 0e4bcd33c2b6ce5e
+19 torus_plain_family2 fold=d7d8e3454c8420ef contacts=253 bind_waste=48 other_waste=56 bind_closed=12/20 closed=22/32 fd0b6feb86a64c83

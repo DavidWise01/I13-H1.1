@@ -2222,3 +2222,30 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - **Honest answer:** the 300-bead best is between **254** (a fold we hold) and **301** (the ceiling). Tombstone: `graveyard_surface_fit.md`.
 
 **LEDGER v0+87:** about 13 calls. Rust: 6 open chains × 2 directions × up to 1B folds; 50 ladders × 2 directions × 20M per K; 30 backward checks. I-13: 5 fit runs (~26k steps each). **Waste:** one driver crash (double read), restarted with no lost results.
+
+---
+## v0+88 (2026-12-04): the shortage counted first, the torus like with like, and a fresh hunt to −253
+
+### Shortage first (`shortage.i13` + `shortage.sh`; `shortage_flow.py`; `perfect` v0+1) [LIT]
+- **Sequence-only floor on waste:** a binding sticky bead with fewer other-colour sticky partners (not its chain neighbours) on the whole chain than free faces wastes the difference in every fold. I-13 sums it; a max-flow version in Python (each partner can share only its own faces, one contact per pair) is the cross-check.
+- I-13 = Python on 12 of 12. The flow bound is never stronger than the per-bead count on these chains (0 of 156).
+- **Never above a proven minimum waste:** 0 violations on 43 chains; exact on 6 of them.
+- **Explains 22 of the 154 NO verdicts from the sequence alone**; the other 132 need geometry. The 300-bead chain: floor 0 (the sequence alone forbids nothing).
+- `perfect` v0+1 answers NO with 0 folds tried when the floor exceeds K; both known-goods still YES at the same node counts.
+
+### Like with like: exact answers on a 4×4×4 torus (`perfect` v0+2, optional L) [LIT per chain]
+- Torus mode wraps every coordinate mod L (L even, ≥ 4; an odd L is refused). **Checked against torus brute force: 12 of 12.**
+| n | solved on torus | ceiling / best (torus) | same chains, open vs torus best |
+|---|---|---|---|
+| 12 | 12 of 12 | 2.856 | 4.17 vs 4.17 (never higher) |
+| 16 | 11 of 12 | 2.080 | 7.50 vs 8.00 (higher on 4 of 10) |
+| 20 | 5 of 12 | 1.752 | 6.80 vs 7.00 (1 of 5) |
+| 24 | 3 of 10 | 1.422 | 7.00 vs 7.33 (1 of 3) |
+- The torus helps by about half a contact, never hurts (0 of 30 pairs lower), and is harder to settle. Space matters far less than size: the forecast's failure (v0+87) stands.
+
+### A fresh hunt (seed 2001, the record's own recipe) [LIT · call partly met]
+- Called: below 254, around 245–252. Fresh 600 s: **−249**; cool continuation 120 s (`--quad --bigloops --thi 0.25`): **−251**; again: **−253**. Below 254 as called; one above the called range.
+- **A new family:** it shares 38 of the record's 254 contact pairs (15%). Two unrelated lineages now sit at 253 and 254.
+- I-13 torus referee 253 = Python mirror 253; threading readings: binding waste 48, closed 22 of 32 needed. **Sealed BOOK line 19** `torus_plain_family2 253` (judge `plain_judge.sh`, new: the I-13 torus referee for book.sh), read into READINGS_V0P1 line 19, link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
+
+**LEDGER v0+88:** about 18 calls. Runner: 840 s (one lineage). Rust: 36 + 10 torus ladders × 2 directions × 20M per K; 24 brute-force checks (12 open-equivalent on torus). I-13: shortage 15 runs, referee 2, readings 1, SHA 1. **Waste:** two builds run from the wrong folder (cargo picked the parent crate), rerun; a few calls to find how plain folds were judged before writing `plain_judge.sh`.
