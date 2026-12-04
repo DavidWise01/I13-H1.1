@@ -2337,3 +2337,36 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - **Flag on my own measure:** a core that wraps the box has no single ellipse; these axes describe each core as its chain lays it down, not the well.
 
 **LEDGER v0+91:** about 10 calls. Runner: 12 kick runs × 30 s + 60 s of snapshots. I-13: Jacobi ellipsoid 6 runs (≤ 30k steps). Python: PCA over 60 snapshots × 900 coordinates. **Waste:** none caught.
+
+---
+## v0+92 (2026-12-04): neighbouring wells, the floor at three heats, three 254 wells compared — and a correction
+
+**Correction to v0+91:** "cost grows like r^1.36" is **not robust**. 19 of the 60 snapshots sit at exactly 254 (no deficit). Clamping them to 0.5 to take logs gave 1.36; dropping them gives 0.49 (`well_tools.py` re-check). Caught by me when the new tool disagreed. Replaced by a **binned profile** (mean deficit per quarter of distance, nothing clamped or dropped). "Flatter than a bowl" stands; the number does not. Issue 125 corrected on the rack.
+
+Called before running: the flat floor holds at all three heats; the three 254 wells differ; most landings won't connect back.
+
+### The record's floor at three heats (60 snapshots each) [LIT]
+| heat | scores | beads off home | Jacobi axes (rms, top 4) | ax1/ax6 | profile r : mean deficit |
+|---|---|---|---|---|---|
+| 0.15 | 253–254 | 4–32 | 1.88 1.48 1.31 1.22 | 1.87 | 4.8:0.06 5.6:0 6.0:0 7.1:0.11 |
+| 0.25 | 249–254 | 9–40 | 3.57 3.32 2.01 1.83 | 2.38 | 5.3:0.12 7.2:1.00 9.7:1.87 12.6:2.13 |
+| 0.40 | 220–251 | 36–297 | 18.0 12.9 10.3 8.8 | 2.39 | 24.8:10.3 43.6:22.0 52.5:24.5 56.5:22.9 |
+- **0.15: truly flat. 0.25: a terrace about 2 deep that levels off. 0.40: out of the well** (up to 297 beads off home). The call "holds at all three heats" fails at 0.40: there is no floor there to measure. **The ellipse holds at every heat** (ax1/ax6 1.9–2.4).
+
+### Three 254 wells compared (heat 0.25) [LIT counts · AMBER reading]
+| well | scores | beads off home | axes (top 4) | ax1/ax2 | far-quarter deficit | 2 shoves (thread 1) | 4 shoves |
+|---|---|---|---|---|---|---|---|
+| record | 249–254 | 9–40 | 3.57 3.32 2.01 1.83 | **1.07** | 2.13 | 254, 254 | 254, 248 |
+| family 2 | 248–254 | 13–70 | 4.04 2.69 2.47 2.35 | 1.50 | 3.67 | 245, 252 | 249, 246 |
+| family 5 | 246–254 | 13–70 | 3.87 2.63 2.35 2.28 | 1.47 | 3.00 | 254, 248 | 251, 249 |
+- **Same depth, different shapes, as called.** The record's floor is the tightest, with two equal soft axes; families 2 and 5 have one dominant soft axis, wobble further and rise faster. The record is also the most forgiving under shoves. Earlier core ellipsoids (v0+91) also differ: long/short 2.46, 2.88, 2.47.
+
+### Neighbouring wells (8 and 16 shoves from the record, 3 seeds each) [LIT]
+| landing | contacts | shared with record | return (cool 60 s) | return shares with landing / record |
+|---|---|---|---|---|
+| 8 shoves | 246, 241, 237 | 63%, 56%, 54% | 247, 246, 244 | 91/63, 58/48, 63/44 |
+| 16 shoves | 235, 241, 235 | 37%, 36%, 20% | 240, 246, 242 | 71/34, 83/34, 71/22 |
+- **0 of 6 returns reach 254**: each settles in its own well (58–91% of its landing's contacts). At cool heat the neighbouring wells do not connect back. Landings share 10–47% with each other: distinct wells. 8-shove wells keep most of the record's contacts (a nearby valley); 16-shove wells keep a third.
+- I-13 torus referee: all 12 folds legal, counts match.
+
+**LEDGER v0+92:** about 11 calls. Runner: 6 kicks × 30 s, 4 snapshot runs × 60 s, 8 shove tests × 30 s, 6 returns × 60 s (≈ 17 min). I-13 referee 12 runs. **Waste:** none in runs; one published number (1.36) withdrawn.
