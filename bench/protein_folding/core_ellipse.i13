@@ -1,0 +1,111 @@
+// CORE ELLIPSE v0 (2026-12-04): hand-written I-13. The shape of a fold's sticky core as an ellipsoid, in Jacobi space.
+// Gyration tensor G[a][b] = mean over sticky cells of (r_a - c_a)(r_b - c_b): a symmetric 3x3 quadratic form. Jacobi rotations
+// zero its off-diagonal entries one pair at a time; what is left on the diagonal are its eigenvalues, the squared semi-axes of
+// the core's ellipsoid (principal axes = Jacobi space). Only square roots needed (Newton).
+// Header: K points X[K] Y[K] Z[K] (unwrapped along the chain), or K = 0 and M[6] = a00 a11 a22 a01 a02 a12 given directly.
+def sq(I x, I g, I k) {
+    if x <= 0 { -> 0 }
+    if k >= 60 { -> g }
+    -> sq(x, (g + x / g) / 2, k + 1)
+}
+def root(I x) { -> sq(x, x + 1, 0) }
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def sm(I A, I i, I acc) {
+    if i >= K { -> acc }
+    -> sm(A, i + 1, acc + A[i])
+}
+def sp(I A, I B, I ca, I cb, I i, I acc) {
+    if i >= K { -> acc }
+    -> sp(A, B, ca, cb, i + 1, acc + (A[i] - ca) * (B[i] - cb))
+}
+def tensor(I M) {
+    if K == 0 { -> M }
+    I cx <- sm(X, 0, 0) / K
+    I cy <- sm(Y, 0, 0) / K
+    I cz <- sm(Z, 0, 0) / K
+    M[0] <- sp(X, X, cx, cx, 0, 0) / K
+    M[1] <- sp(Y, Y, cy, cy, 0, 0) / K
+    M[2] <- sp(Z, Z, cz, cz, 0, 0) / K
+    M[3] <- sp(X, Y, cx, cy, 0, 0) / K
+    M[4] <- sp(X, Z, cx, cz, 0, 0) / K
+    M[5] <- sp(Y, Z, cy, cz, 0, 0) / K
+    -> M
+}
+def tof(I th) {
+    I t <- 1 / (ab(th) + root(th * th + 1))
+    if th < 0 { t <- 0 - t }
+    -> t
+}
+def r01(I M) {
+    I a <- M[3]
+    if ab(a) < 0.000000000000001 { -> M }
+    I t <- tof((M[1] - M[0]) / (2 * a))
+    I c <- 1 / root(t * t + 1)
+    I s <- t * c
+    M[0] <- M[0] - t * a
+    M[1] <- M[1] + t * a
+    M[3] <- 0
+    I u <- M[4]
+    I v <- M[5]
+    M[4] <- c * u - s * v
+    M[5] <- s * u + c * v
+    -> M
+}
+def r02(I M) {
+    I a <- M[4]
+    if ab(a) < 0.000000000000001 { -> M }
+    I t <- tof((M[2] - M[0]) / (2 * a))
+    I c <- 1 / root(t * t + 1)
+    I s <- t * c
+    M[0] <- M[0] - t * a
+    M[2] <- M[2] + t * a
+    M[4] <- 0
+    I u <- M[3]
+    I v <- M[5]
+    M[3] <- c * u - s * v
+    M[5] <- s * u + c * v
+    -> M
+}
+def r12(I M) {
+    I a <- M[5]
+    if ab(a) < 0.000000000000001 { -> M }
+    I t <- tof((M[2] - M[1]) / (2 * a))
+    I c <- 1 / root(t * t + 1)
+    I s <- t * c
+    M[1] <- M[1] - t * a
+    M[2] <- M[2] + t * a
+    M[5] <- 0
+    I u <- M[3]
+    I v <- M[4]
+    M[3] <- c * u - s * v
+    M[4] <- s * u + c * v
+    -> M
+}
+def sweep(I M, I k) {
+    if k >= 12 { -> M }
+    -> sweep(r12(r02(r01(M))), k + 1)
+}
+I D <- sweep(tensor(M), 0)
+I OFFDIAG <- ab(D[3]) + ab(D[4]) + ab(D[5])
+def mx3(I a, I b, I c) {
+    I m <- a
+    if b > m { m <- b }
+    if c > m { m <- c }
+    -> m
+}
+def mn3(I a, I b, I c) {
+    I m <- a
+    if b < m { m <- b }
+    if c < m { m <- c }
+    -> m
+}
+I L1 <- mx3(D[0], D[1], D[2])
+I L3 <- mn3(D[0], D[1], D[2])
+I L2 <- D[0] + D[1] + D[2] - L1 - L3
+I AXIS1 <- root(L1)
+I AXIS2 <- root(L2)
+I AXIS3 <- root(L3)
+I LONG_OVER_SHORT <- AXIS1 / AXIS3

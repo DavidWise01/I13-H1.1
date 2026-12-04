@@ -2296,3 +2296,44 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - **Sealed BOOK line 21** `torus_plain_family5_254` (I-13 referee 254 = mirror 254), READINGS_V0P1 line 21 (binding waste 47, closed 26 of 32), link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
 
 **LEDGER v0+90:** about 13 calls. Runner: 3 × 120 s + 2 × (600 + 2 × 120) s = 34 min. I-13: torus shadow 7 runs (largest 6.5M steps), referee, readings, SHA. **Waste:** my I-13 runs overlapped one patience leg (it ran with less CPU); my guess that the 300-bead case wouldn't fit in I-13 was wrong (it did, at 6.5M).
+
+---
+## v0+91 (2026-12-04): not higher, depth — the −254 well: its notation, its profile, its axes, its cores
+
+**His frame:** "it's elliptical and it's not higher, it's depth", with {{ x ; yz ; yz [ y ; xz ; xz ( z ; xy ; xy ) ] }}, the three zeros (Mandelbrot, Julia, the bridge), gravity, and homeostasis.
+- **The notation is the shadow ceiling (v0+89/90), written exactly:** each axis with the plane it projects onto, counted twice (a line along x crosses the skin going in and coming out; those lines are counted by the yz shadow). Skin ≥ 2(|yz| + |xz| + |xy|).
+- **"Depth" is right:** the score is an energy; −254 is a well's depth. Questions become: how deep, what shape, does it pull back.
+- **"Elliptical":** the accepted name is the **principal axes** of the well (Jacobi space: rotate until the quadratic form is diagonal; contours become ellipses).
+- **Homeostasis:** the well's **restoring pull** to its set point.
+- **Concept flag:** the accepted Planck length is **1.616255 × 10⁻³⁵ m** (√(ħG/c³)); the figure given was 1.61658. In this model the counterpart is the one-cell lattice step, the smallest move there is [AMBER: analogy, no physical link claimed].
+- **The three zeros:** c = 0, z = 0 is the super-attracting fixed point: everything inside the unit circle falls to 0, faster each step. The deepest well those maps have.
+
+### The well's profile: kick and return (runner `--kick k`, cool 30 s, 2 seeds) [LIT]
+| kicks (12-bead re-threads) | knocked to | best after |
+|---|---|---|
+| 1 | −237, −249 | **−254, −254** |
+| 2 | −231, −238 | **−254, −254** |
+| 4 | −185, −202 | −254, −248 |
+| 8 | −182, −181 | −238, −244 |
+| 16 | −143, −121 | −238, −236 |
+| 32 | −125, −97 | −239, −234 |
+- **Homeostasis, local:** 1–2 kicks always return to −254 (4 of 4); the rim sits near 4 kicks (1 of 2 returns); 8+ escape into neighbouring wells at −234…−244. Whether the return is the same fold is not recorded (the runner keeps the unkicked fold as its best); the depth is.
+
+### The shape at the bottom: 60 low-heat snapshots (thi = tlo = 0.25) [LIT counts · AMBER reading]
+- Contacts 249–254 (mean 252.7) while 9–40 beads sit off their record cells.
+- **Principal axes of the wobble (Jacobi space), rms:** 3.57, 3.32, 2.01, 1.83, 1.62, 1.50…: two soft, nearly equal directions, then stiffer ones (axis 1 / axis 6 = 2.38; axis 1 carries 23% of all wobble). **Elliptical, not round.**
+- **Bowl test:** deficit vs squared displacement, correlation 0.60; log-log exponent 0.68 on r² (1.0 = a parabola): the cost grows like r^1.36. **A flat-bottomed cup with a steep rim**, as the kick ladder says. AMBER: a lattice landscape is stepped, and this is one temperature.
+
+### The cores as ellipsoids (`core_ellipse.i13` + `core_ellipse.sh`) [LIT]
+- Gyration tensor of the sticky beads, unwrapped along the chain, diagonalised by **Jacobi rotations** in I-13 (square roots by Newton only). **Known-good:** a rotated diag(9, 4, 1) returns exactly 9, 4, 1 (off-diagonal 1.5e−16). numpy agrees on every fold.
+| fold | depth | semi-axes (rms) | long / short | unwrapped span x, y, z (box 8) |
+|---|---|---|---|---|
+| record | 254 | 5.68, 2.80, 2.31 | 2.46 | 17, 17, 12 |
+| family 2 | 254 | 5.05, 2.77, 1.75 | 2.88 | 13, 11, 17 |
+| family 5 | 254 | 4.83, 3.46, 1.96 | 2.47 | 15, 12, 14 |
+| family 3 | 251 | 6.26, 2.71, 2.24 | 2.79 | 21, 13, 13 |
+| family 4 | 249 | 6.18, 2.19, 2.03 | 3.04 | 12, 25, 12 |
+- **Every core is an ellipsoid (long axis 2.5–3× the short), and every core wraps the torus** (span > 8 on every axis). The two shallower families have one direction wrapping about three times (21, 25) and the longest long axes (6.2 vs 4.8–5.7 for the 254s) [AMBER: 5 folds].
+- **Flag on my own measure:** a core that wraps the box has no single ellipse; these axes describe each core as its chain lays it down, not the well.
+
+**LEDGER v0+91:** about 10 calls. Runner: 12 kick runs × 30 s + 60 s of snapshots. I-13: Jacobi ellipsoid 6 runs (≤ 30k steps). Python: PCA over 60 snapshots × 900 coordinates. **Waste:** none caught.
