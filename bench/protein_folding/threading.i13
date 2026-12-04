@@ -1,0 +1,94 @@
+// THREADING v0 (2026-12-04): hand-written I-13. What a 301 fold MUST satisfy, and how far a given fold is from it.
+// Free face = a face of a sticky bead that is not a chain link. WASTE = a free face against a plain bead or an empty cell.
+// Cells are checkerboard coloured (8-torus is even). The BINDING colour is the one whose sticky beads have 301 free faces.
+// Contacts = 301 - binding waste, exactly (every contact uses one binding free face). So 301 needs:
+//   (a) binding waste 0; (b) other-colour waste = its capacity - 301 = 8;
+//   (c) every binding sticky bead with no plain chain neighbour (closable) is CLOSED (no skin), and since each other-colour
+//       waste face opens at most one bead, closed >= closable - 8.
+// Identity check (known-bad target): other waste - binding waste = other capacity - binding capacity, for any legal fold.
+// Header: H[300], C[300] packed, G[512] blank.
+def fill(I i, I G) {
+    if i >= 300 { -> G }
+    G[C[i]] <- i + 1
+    -> fill(i + 1, G)
+}
+I GG <- fill(0, G)
+def nb(I c, I d) {
+    I x <- (c - c % 64) / 64
+    I y <- ((c - c % 8) / 8) % 8
+    I z <- c % 8
+    if d == 0 { x <- (x + 1) % 8 }
+    if d == 1 { x <- (x + 7) % 8 }
+    if d == 2 { y <- (y + 1) % 8 }
+    if d == 3 { y <- (y + 7) % 8 }
+    if d == 4 { z <- (z + 1) % 8 }
+    if d == 5 { z <- (z + 7) % 8 }
+    -> x * 64 + y * 8 + z
+}
+def col(I c) { -> ((c - c % 64) / 64 + ((c - c % 8) / 8) % 8 + c % 8) % 2 }
+def plainnb(I i) {
+    I f <- 0
+    if i > 0 { if H[i - 1] == 0 { f <- f + 1 } }
+    if i < 299 { if H[i + 1] == 0 { f <- f + 1 } }
+    -> f
+}
+def skin(I i, I d, I acc) {
+    if d >= 6 { -> acc }
+    I j <- GG[nb(C[i], d)] - 1
+    I a <- 0
+    if j < 0 { a <- 1 }
+    if j >= 0 { if H[j] == 0 { a <- 1 } }
+    -> skin(i, d + 1, acc + a)
+}
+// T: [0,1] capacity by colour, [2,3] waste by colour, [4,5] closable by colour, [6,7] closed-and-closable by colour, [8] closed
+def scan(I i, I T) {
+    if i >= 300 { -> T }
+    if H[i] == 0 { -> scan(i + 1, T) }
+    I k <- col(C[i])
+    I cap <- 4
+    if i == 0 { cap <- 5 }
+    if i == 299 { cap <- 5 }
+    T[k] <- T[k] + cap
+    I f <- plainnb(i)
+    I s <- skin(i, 0, 0)
+    T[2 + k] <- T[2 + k] + s - f
+    if f == 0 { T[4 + k] <- T[4 + k] + 1
+        if s == 0 { T[6 + k] <- T[6 + k] + 1 } }
+    if s == 0 { T[8] <- T[8] + 1 }
+    -> scan(i + 1, T)
+}
+I T <- scan(0, [0, 0, 0, 0, 0, 0, 0, 0, 0])
+I B <- 0
+if T[1] < T[0] { B <- 1 }
+I O <- 1 - B
+I BIND_CAP <- T[B]
+I OTHER_CAP <- T[O]
+I BIND_WASTE <- T[2 + B]
+I OTHER_WASTE <- T[2 + O]
+I CONTACTS <- BIND_CAP - BIND_WASTE
+I IDENTITY_HOLDS <- 0
+if OTHER_WASTE - BIND_WASTE == OTHER_CAP - BIND_CAP { IDENTITY_HOLDS <- 1 }
+I BIND_CLOSABLE <- T[4 + B]
+I BIND_CLOSED <- T[6 + B]
+I OTHER_CLOSABLE <- T[4 + O]
+I OTHER_CLOSED <- T[6 + O]
+I CLOSED <- T[8]
+I NEED_CLOSED_AT_LEAST <- T[4] + T[5] - (OTHER_CAP - BIND_CAP)
+I A_MET <- 0
+if BIND_WASTE == 0 { A_MET <- 1 }
+I C_MET <- 0
+if BIND_CLOSED == BIND_CLOSABLE { if CLOSED >= NEED_CLOSED_AT_LEAST { C_MET <- 1 } }
+// v0 check (same day): contacts counted DIRECTLY (sticky neighbour, not a chain partner) must equal capacity - waste. A torn
+// chain link cancels in the colour difference above (one face lost on each colour), so this is the check that hears it.
+def direct(I i, I d, I acc) {
+    if i >= 300 { -> acc }
+    if d >= 6 { -> direct(i + 1, 0, acc) }
+    if H[i] == 0 { -> direct(i + 1, 0, acc) }
+    I j <- GG[nb(C[i], d)] - 1
+    I a <- 0
+    if j >= 0 { if H[j] == 1 { if j != i - 1 { if j != i + 1 { a <- 1 } } } }
+    -> direct(i, d + 1, acc + a)
+}
+I DIRECT_CONTACTS <- direct(0, 0, 0) / 2
+I CONTACTS_AGREE <- 0
+if DIRECT_CONTACTS == CONTACTS { CONTACTS_AGREE <- 1 }

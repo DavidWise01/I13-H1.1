@@ -579,6 +579,24 @@ fn aim(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -
     true
 }
 
+/// v0+21 (2026-12-04): --noble W. A closed-shell sticky bead has all six neighbour cells holding sticky beads (no skin). Each
+/// one earns a bonus W (lower score). Counted locally: only beads next to a cell a move empties or fills can change.
+static NOBLE: OnceLock<f64> = OnceLock::new();
+fn closed(ch: &Chain, i: usize) -> bool {
+    if !ch.h[i] { return false; }
+    for d in DIRS.iter() { match ch.at(add(ch.p[i], *d)) { Some(j) if ch.h[j] => {}, _ => return false } }
+    true
+}
+fn noble_set(ch: &Chain, mv: &[(usize, [i32; 3])], set: &mut Vec<usize>) {
+    set.clear();
+    for &(i, q) in mv {
+        set.push(i);
+        for c in [ch.p[i], q] { for d in DIRS.iter() { if let Some(j) = ch.at(add(c, *d)) { set.push(j); } } }
+    }
+    set.sort_unstable(); set.dedup();
+}
+fn noble_count(ch: &Chain, set: &[usize]) -> i32 { set.iter().filter(|&&i| closed(ch, i)).count() as i32 }
+
 fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
     let mut ch = Chain::new(start);
     let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
@@ -614,6 +632,10 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let mut stat = [[0u64; 4]; 4]; // per first letter: tries, accepted, accepted-and-better, no-change re-threads
     let quad = QUAD.get().copied().unwrap_or(false);
     let big = BIG.get().copied().unwrap_or(false);
+    let mut nset: Vec<usize> = Vec::new();
+    let nobw0 = NOBLE.get().copied().unwrap_or(0.0);
+    let mut nobt: i32 = if nobw0 > 0.0 { (0..nn()).filter(|&i| closed(&ch, i)).count() as i32 } else { 0 };
+    let mut bestc = e as f64 - nobw0 * nobt as f64; let mut bestnob = nobt;
     let mut rst = [0u64; 5]; // v0+18 make-room: proposed, walked through, changed a bead, legal+accepted-and-changed, beads moved
     loop {
         tries += 1;
@@ -658,6 +680,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         // v0+3: tidy weight, fading linearly to 0 over the leg; touched cells = old and new places of the moved beads
         let w = if tidy > 0.0 { tidy * (1.0 - (t0.elapsed().as_secs_f64() / secs).min(1.0)) } else { 0.0 };
         if tidy > 0.0 { cells.clear(); for &(i, q) in &mv { cells.push(ch.p[i]); cells.push(q); } }
+        let nobw = NOBLE.get().copied().unwrap_or(0.0);
+        if nobw > 0.0 { noble_set(&ch, &mv, &mut nset); }
+        let nob_before = if nobw > 0.0 { noble_count(&ch, &nset) } else { 0 };
         let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
         let br_before = if bg > 0.0 { ch.breathe(&moved, ph, blam) } else { 0.0 };
         if !ch.apply(&mv, &mut old) {
@@ -668,7 +693,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let demp = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) - emp_before } else { 0 };
         let dbr = if bg > 0.0 { ch.breathe(&moved, ph, blam) - br_before } else { 0.0 };
         for &i in &moved { ch.mark[i] = false; }
-        let score = de as f64 + w * demp as f64 + bg * dbr;
+        let dnob = if nobw > 0.0 { noble_count(&ch, &nset) - nob_before } else { 0 };
+        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             if isroom { let c = mv.iter().filter(|&&(i, _)| old.iter().any(|&(j, q)| j == i && q != ch.p[i])).count(); if c > 0 { rst[3] += 1; rst[4] += c as u64; } }
             e += de;
@@ -676,7 +702,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             acc += 1;
             stat[what][1] += 1;
             if de < 0 { stat[what][2] += 1; }
-            if e < best { best = e; bestp = ch.p.clone(); }
+            nobt += dnob;
+            if nobw0 > 0.0 { let c = e as f64 - nobw0 * nobt as f64; if c < bestc { bestc = c; best = e; bestp = ch.p.clone(); bestnob = nobt; } }
+            else if e < best { best = e; bestp = ch.p.clone(); }
             if e < after_kick { after_kick = e; }
         } else {
             ch.revert(&old);
@@ -685,6 +713,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     assert_eq!(e, ch.energy(), "running energy drifted from a full recount");
     if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
     if kick > 0 { eprintln!("after kick, best reached {}", after_kick); }
+    if nobw0 > 0.0 { assert_eq!(nobt, (0..nn()).filter(|&i| closed(&ch, i)).count() as i32, "closed-shell count drifted"); eprintln!("noble: kept fold has {} closed-shell beads, energy {}", bestnob, best); }
     if rst[0] > 0 { eprintln!("room: {} proposed, {} walked through, {} changed a bead, {} accepted with change (mean {:.1} beads moved), final {}", rst[0], rst[1], rst[2], rst[3], rst[4] as f64 / rst[3].max(1) as f64, e); }
     if codons {
         let nm = ["U pull", "C pull@H", "A regrow", "G regrow@H"];
@@ -726,6 +755,7 @@ fn main() {
         FW.set([v[0], v[1], v[2], v[3]]).unwrap();
     }
     PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
+    NOBLE.set(a.iter().position(|s| s == "--noble").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     AIM.set(a.iter().position(|s| s == "--aim").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM2.set(a.iter().position(|s| s == "--room2").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM.set(a.iter().position(|s| s == "--room").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();

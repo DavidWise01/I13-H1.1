@@ -2095,3 +2095,36 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - Alternating fold: 24 closed.
 
 **LEDGER v0+83:** about 7 calls. I-13 shells ×3 runs (124k steps each). Python: 3 checks, 400-chain control. **Waste:** one I-13 run whose lists did not print (I-13 shows numbers, not lists); unpacked and rerun.
+
+---
+## v0+84 (2026-12-04): nobility is necessary, not sufficient; the threading conditions; the heat hint dies
+
+**Link derived first:** a 301 fold has zero waste on the binding colour and exactly 8 on the other; each waste face opens at most one bead, so a 301 fold must close **every closable binding-colour bead and at least 32 of the 40 closable overall.** Nobility is a necessary condition for the ceiling.
+
+### Threading conditions (`threading.i13` + `threading.sh`) [LIT counts · verdict UNDECIDABLE]
+- Measures any fold against (a) binding waste 0, (b) other waste 8, (c) binding closable all closed and closed ≥ 32. Also contacts two ways: capacity − waste, and direct.
+- **Known-bad:** tear sticky link 155–156. First check (colour-difference identity) was silent: the tear removes one face on each colour and cancels. Added the direct count: 253 derived vs 254 direct, CONTACTS_AGREE 0. Caught by me before shipping.
+
+| fold | contacts | binding waste (need 0) | other waste (need 8) | binding closed / 20 | closed (need ≥ 32) |
+|---|---|---|---|---|---|
+| record −254 | 254 | 47 | 55 | 12 | 26 |
+| nobility from −254 (1031) | 254 | 47 | 55 | 12 | 26 |
+| **nobility fresh (1033)** | 240 | 61 | 69 | **18** | **35** |
+| nobility fresh (1034) | 236 | 65 | 73 | 14 | 28 |
+
+- Python agrees on capacities, waste, closable and closed.
+- **Verdict on the threading question: UNDECIDABLE.** These conditions are necessary, not sufficient. No fold meets (a). A fold can meet the closed-count condition (35 ≥ 32) and still waste 61 faces: closing beads moves the skin onto others rather than removing it.
+
+### Nobility bonus (runner v0+21, `--noble W`) [LIT · as called]
+- +W per closed-shell sticky bead, counted locally (the beads next to every cell a move empties or fills); the kept fold is the best of contacts + bonus. A full recount at the end must agree (assert).
+- Called: closure up, contacts not. **From −254 (1031, 1032):** no change, 26 closed. **Fresh, half heat (1033, 1034):** 35 and 28 closed at 240 and 236 contacts. Plain fresh half-heat folds close 27, 15, 24 at 240–244.
+- Logging slip: for 1034 my batch printed the other thread's line (32 closed, −235); the saved fold is 28 closed, 236. Numbers above are from the saved files.
+
+### Heat test settled: 10 paired seeds [DEAD]
+| | 1021 | 1022 | 1023 | 1024 | 1025 | 1026 | 1027 | 1028 | 1029 | 1030 | mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | 241 | 242 | 240 | 237 | 238 | 240 | 245 | 241 | 241 | 240 | 240.5 |
+| half | 242 | 244 | 239 | 241 | 240 | 237 | 241 | 240 | 238 | 240 | 240.2 |
+- Difference −0.3 ± 2.6, t −0.37, p 0.72; half wins 4 of 10. Tombstone: `graveyard_half_heat.md`.
+
+**LEDGER v0+84:** about 11 calls. I-13: threading ×9 runs (137k steps each), shells ×3. Runner: 1 smoke test, 4 nobility runs, 10 heat runs (14 × 60 s). **Waste:** one silent known-bad (fixed with a direct count); one misprinted batch line (corrected from the files).
