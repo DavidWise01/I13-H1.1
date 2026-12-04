@@ -1,0 +1,127 @@
+// SHELLS v0 (2026-12-04): hand-written I-13. Where do shells close? Three first-principles counts, then our folds.
+// A. ELECTRONS (noble gases). An orbital (n, l) holds 2(2l+1) electrons (2 spins x 2l+1 orientations). Fill in order of n + l,
+//    ties by smaller n. A period ends just before a new s orbital (l = 0, n >= 2) starts: that total is a noble gas.
+// B. NUCLEONS, plain 3D harmonic well. Shell N holds (N+1)(N+2) (2 spins x (N+1)(N+2)/2 ways). Closures = running sums.
+// C. NUCLEONS with spin-orbit: the top level of shell N (j = N + 1/2, holding 2N + 2) drops into the shell below.
+//    Closures: 2, 8, 20, then closure_B(N-1) + 2N + 2.
+// Header: none needed for A-C. D (fold) needs H[300], C[300], G[512] blank.
+def madel(I s, I n, I tot, I k, I A) {
+    if k >= 9 { -> A }
+    if s > 20 { -> A }
+    if n < 1 { -> madel(s + 1, s + 1, tot, k, A) }
+    I l <- s - n
+    if l >= n { -> madel(s, n - 1, tot, k, A) }
+    if l < 0 { -> madel(s, n - 1, tot, k, A) }
+    if l == 0 { if n >= 2 {
+        A[k] <- tot
+        -> madel(s, n - 1, tot + 2, k + 1, A) } }
+    -> madel(s, n - 1, tot + 2 * (2 * l + 1), k, A)
+}
+// walk s = n + l upward; inside one s, n from high to low is wrong for ties (smaller n first), so we walk n from small:
+def madel2(I s, I n, I tot, I k, I A) {
+    if k >= 9 { -> A }
+    if n > s { -> madel2(s + 1, 1, tot, k, A) }
+    I l <- s - n
+    if l >= n { -> madel2(s, n + 1, tot, k, A) }
+    if l == 0 { if n >= 2 {
+        A[k] <- tot
+        -> madel2(s, n + 1, tot + 2, k + 1, A) } }
+    -> madel2(s, n + 1, tot + 2 * (2 * l + 1), k, A)
+}
+I NOBLE <- madel2(1, 1, 0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0])
+def ho(I N) { -> (N + 1) * (N + 2) * (N + 3) / 3 }
+def hol(I N, I A) {
+    if N >= 8 { -> A }
+    A[N] <- ho(N)
+    -> hol(N + 1, A)
+}
+I WELL <- hol(0, [0, 0, 0, 0, 0, 0, 0, 0])
+def sol(I N, I A) {
+    if N >= 8 { -> A }
+    if N < 3 { A[N] <- ho(N) }
+    if N >= 3 { A[N] <- ho(N - 1) + 2 * N + 2 }
+    -> sol(N + 1, A)
+}
+I SPINORBIT <- sol(0, [0, 0, 0, 0, 0, 0, 0, 0])
+I N168_IN_NOBLE <- 0
+I N168_IN_WELL <- 0
+def has(I A, I i, I m, I v) {
+    if i >= m { -> 0 }
+    if A[i] == v { -> 1 }
+    -> has(A, i + 1, m, v)
+}
+N168_IN_NOBLE <- has(NOBLE, 0, 9, 168)
+N168_IN_WELL <- has(WELL, 0, 8, 168)
+I N164_ANYWHERE <- has(NOBLE, 0, 9, 164) + has(WELL, 0, 8, 164) + has(SPINORBIT, 0, 8, 164)
+I HELIUM_MAGIC_IN_ALL_THREE <- has(NOBLE, 0, 9, 2) * has(WELL, 0, 8, 2) * has(SPINORBIT, 0, 8, 2)
+// D. THE FOLD'S NOBLE BEADS: a sticky bead with zero skin (all six faces a contact or a sticky chain link) is a closed shell:
+//    nothing left to bond. Count sticky beads by skin 0..6.
+def fill(I i, I G) {
+    if i >= 300 { -> G }
+    G[C[i]] <- i + 1
+    -> fill(i + 1, G)
+}
+I GG <- fill(0, G)
+def nb(I c, I d) {
+    I x <- (c - c % 64) / 64
+    I y <- ((c - c % 8) / 8) % 8
+    I z <- c % 8
+    if d == 0 { x <- (x + 1) % 8 }
+    if d == 1 { x <- (x + 7) % 8 }
+    if d == 2 { y <- (y + 1) % 8 }
+    if d == 3 { y <- (y + 7) % 8 }
+    if d == 4 { z <- (z + 1) % 8 }
+    if d == 5 { z <- (z + 7) % 8 }
+    -> x * 64 + y * 8 + z
+}
+def skin(I i, I d, I acc) {
+    if d >= 6 { -> acc }
+    I j <- GG[nb(C[i], d)] - 1
+    I a <- 0
+    if j < 0 { a <- 1 }
+    if j >= 0 { if H[j] == 0 { a <- 1 } }
+    -> skin(i, d + 1, acc + a)
+}
+def hist(I i, I A) {
+    if i >= 300 { -> A }
+    if H[i] == 1 {
+        I s <- skin(i, 0, 0)
+        A[s] <- A[s] + 1
+    }
+    -> hist(i + 1, A)
+}
+I SKIN_HIST <- hist(0, [0, 0, 0, 0, 0, 0, 0])
+I NOBLE_BEADS <- SKIN_HIST[0]
+// unpack for printing (the runner shows scalars only)
+I NOBLE_1 <- NOBLE[0]
+I NOBLE_2 <- NOBLE[1]
+I NOBLE_3 <- NOBLE[2]
+I NOBLE_4 <- NOBLE[3]
+I NOBLE_5 <- NOBLE[4]
+I NOBLE_6 <- NOBLE[5]
+I NOBLE_7 <- NOBLE[6]
+I NOBLE_8 <- NOBLE[7]
+I NOBLE_9 <- NOBLE[8]
+I WELL_0 <- WELL[0]
+I WELL_1 <- WELL[1]
+I WELL_2 <- WELL[2]
+I WELL_3 <- WELL[3]
+I WELL_4 <- WELL[4]
+I WELL_5 <- WELL[5]
+I WELL_6 <- WELL[6]
+I WELL_7 <- WELL[7]
+I SPINORBIT_0 <- SPINORBIT[0]
+I SPINORBIT_1 <- SPINORBIT[1]
+I SPINORBIT_2 <- SPINORBIT[2]
+I SPINORBIT_3 <- SPINORBIT[3]
+I SPINORBIT_4 <- SPINORBIT[4]
+I SPINORBIT_5 <- SPINORBIT[5]
+I SPINORBIT_6 <- SPINORBIT[6]
+I SPINORBIT_7 <- SPINORBIT[7]
+I SKIN_0 <- SKIN_HIST[0]
+I SKIN_1 <- SKIN_HIST[1]
+I SKIN_2 <- SKIN_HIST[2]
+I SKIN_3 <- SKIN_HIST[3]
+I SKIN_4 <- SKIN_HIST[4]
+I SKIN_5 <- SKIN_HIST[5]
+I SKIN_6 <- SKIN_HIST[6]

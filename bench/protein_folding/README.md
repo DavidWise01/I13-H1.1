@@ -2071,3 +2071,27 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - **Three moves of three kinds have now bounced off −254.**
 
 **LEDGER v0+82:** about 12 calls. I-13: surface identity ×4 runs (266k steps each). Runner: 2 probes, 4 aimed runs, 10 heat runs (14 × 60 s). **Waste:** one known-bad that could not make noise (a plain bead moved), rerun on a sticky bead.
+
+---
+## v0+83 (2026-12-04): shells — noble gases from helium, the 168 closure, the island, and the fold's closed-shell beads
+
+**Concept flags.** (1) Noble gases close ELECTRON shells. (2) The island of stability is NUCLEAR: proton and neutron shells; its neutron number is 184, not 168. (3) 168 is real, on two other ladders (below). (4) 164 = 168 − 4 is tested as a coincidence, by control.
+
+### Three shell ladders from first principles (`shells.i13` + `shells.sh`) [LIT]
+- **Electrons (noble gases):** orbital (n, l) holds 2(2l + 1); fill by n + l, ties by smaller n; a period closes just before each new s orbital. **2, 10, 18, 36, 54, 86, 118, 168, 218** (He, Ne, Ar, Kr, Xe, Rn, Og, then the next two by the same rule).
+- **Nucleons in a plain 3D well (harmonic):** shell N holds (N+1)(N+2). Closures **2, 8, 20, 40, 70, 112, 168, 240**.
+- **Nucleons with spin-orbit:** the top level of shell N (2N + 2 places) drops into the shell below: **2, 8, 20, 28, 50, 82, 126, 184**.
+- Python agrees on all three. **Helium is a closure on all three ladders** (HELIUM_MAGIC_IN_ALL_THREE = 1): two electrons close the first shell; two protons and two neutrons both close the first nuclear shell.
+- **168 is on two ladders:** the electron rule and the plain well. Up to 20,000 those two ladders share only **2 and 168**. No mechanism ties them (one is a filling order, the other a well's degeneracy) [AMBER on meaning].
+- **The island:** spin-orbit moves the plain well's 168 closure up by the shell-7 top level, 2·7 + 2 = **16**, to **184**. That 16 is 2N + 2 at N = 7; that it equals 2⁴ is coincidence.
+
+### 164: control across 400 random chains [correlation DEAD]
+- 164 = skin a perfect fold of OUR chain needs: 2(3n − bHH − 301). Over 400 random 300-bead chains it ranges 134–270 (mean 179.6); 19 chains land on exactly 164, 13 on 168, 58 in 164–168. It is a property of the sequence, hit by about 1 chain in 20. `N164_ANYWHERE = 0`: on no shell ladder.
+
+### What does correlate: closed-shell beads [counts LIT · analogy AMBER]
+- A sticky bead with zero skin has no face left to bond: a **closed shell** (the fold's noble gas). Plain chain neighbours are skin no fold can remove: the bead's fixed **valence**.
+- Sticky beads by fixed skin 0 / 1 / 2: **40 / 68 / 44** (sum 156 = the forced skin).
+- **Record:** skin histogram 0..6 = **26, 46, 42, 26, 10, 2, 0**. Closed: 26, all from the 40 that can close (65%). Excess skin beyond fixed: **102**; a perfect fold allows 8.
+- Alternating fold: 24 closed.
+
+**LEDGER v0+83:** about 7 calls. I-13 shells ×3 runs (124k steps each). Python: 3 checks, 400-chain control. **Waste:** one I-13 run whose lists did not print (I-13 shows numbers, not lists); unpacked and rerun.
