@@ -1,0 +1,23 @@
+one period 0.02 s
+KB b=0 at centre: extremes {k:v.str(5,radius=False) for k,v in E.items()}  range no extrema in window
+b=0.001: bracket [0.836633296346045204446018050959,0.836633296346045204452956944863]  extremes at mid: {k:v.str(5,radius=False) for k,v in E.items()}
+   max-edge iter 0: idc=0.83663329634604520445275160337810257  G_max=4.561e-21
+   max-edge iter 1: idc=0.83663329634604520445274542330925406  G_max=8.808e-23
+   max-edge iter 2: idc=0.83663329634604520445274530159868912  G_max=2.281e-28
+   max-edge iter 3: idc=0.83663329634604520445274530159837389  G_max=1.141e-35
+   max-edge iter 4: idc=0.83663329634604520445274530159837389  G_max=4.520e-44
+   min-edge iter 0: idc=0.83663329634604520445275149278930685  G_min=-1.464e-20
+   min-edge iter 1: idc=0.83663329634604520445277149350713913  G_min=-1.552e-23
+   min-edge iter 2: idc=0.83663329634604520445277151472313750  G_min=-1.342e-28
+   min-edge iter 3: idc=0.83663329634604520445277151472332095  G_min=-1.229e-36
+   min-edge iter 4: idc=0.83663329634604520445277151472332095  G_min=3.722e-44
+b=0.001: WIDTH 2.62131249471e-23
+b=0.0001: bracket [0.836632778341227791167600269517,0.836632778341227791174539163421]  extremes at mid: {k:v.str(5,radius=False) for k,v in E.items()}
+Traceback (most recent call last):
+  File "/home/claude/blind/meas.py", line 72, in <module>
+    out[str(b)]=run(b,P,log); json.dump(out,open('meas.json','w'),indent=1)
+                ~~~^^^^^^^^^
+  File "/home/claude/blind/meas.py", line 56, in run
+    i0=arb(idc); i1=i0+sgn*arb('2e-23'); f0=extremes(i0.str(45,radius=False),b,P)[kind]; f1=extremes(i1.str(45,radius=False),b,P)[kind]
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'max'

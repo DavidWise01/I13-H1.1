@@ -1,0 +1,15 @@
+one period 0.02 s
+KB b=0 at centre: extremes {k:v.str(5,radius=False) for k,v in E.items()}  range no extrema in window
+b=0.0001: bracket [0.836632778341227791171977735789,0.836632778341227791171984512052]  extremes at mid: {k:v.str(5,radius=False) for k,v in E.items()}
+   max-edge iter 0: idc=0.83663277834122779117198051105972034  G_max=-2.494e-27
+   max-edge iter 1: idc=0.83663277834122779117198051106315506  G_max=1.398e-32
+   max-edge iter 2: idc=0.83663277834122779117198051106315504  G_max=-8.115e-44
+   max-edge iter 3: idc=0.83663277834122779117198051106315504  G_max=-8.115e-44
+Traceback (most recent call last):
+  File "/home/claude/blind/meas.py", line 72, in <module>
+    out[str(b)]=run(b,P,log); json.dump(out,open(f'meas_{sys.argv[2]}.json','w'),indent=1)
+                ~~~^^^^^^^^^
+  File "/home/claude/blind/meas.py", line 58, in run
+    i2=(i1-f1*(i1-i0)/(f1-f0)).mid(); f2=extremes(i2.str(45,radius=False),b,P)[kind]
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'max'
