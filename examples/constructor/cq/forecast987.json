@@ -1,0 +1,11 @@
+{
+ "model_inv_ln": {
+  "Cinf_above": 9.338331834104093,
+  "pred987": 5.450712539075501
+ },
+ "model_ln": {
+  "pred987": 5.694993603286842
+ },
+ "Cinf_below": 8.27958103179933,
+ "written_before_computing": true
+}
