@@ -6,7 +6,7 @@ import json, sys, time
 from flint import arb, acb, acb_poly, ctx
 from multiprocessing import Pool
 import os
-ctx.prec=320; PI=arb.pi(); N=1024; p,q=int(os.environ['P']),int(os.environ['Q']); beta=2*PI*p/q; I=acb(0,1); NMAX=560
+ctx.prec=int(os.environ.get('PREC',320)); PI=arb.pi(); N=int(os.environ.get('NPTS',1024)); p,q=int(os.environ['P']),int(os.environ['Q']); beta=2*PI*p/q; I=acb(0,1); NMAX=q+170
 R=json.load(open(os.environ['SAMP']))
 def four(f,ns):
     E=[acb((2*PI*(arb(k)+arb('0.5'))/N).cos(),-(2*PI*(arb(k)+arb('0.5'))/N).sin()) for k in range(N)]

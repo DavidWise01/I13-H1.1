@@ -6,7 +6,7 @@
  (f_s = f(.+beta)).  Lock: A ~ R1_q + b R2_q + b^2 R3_q, so c_NF = Re(R3_q/R1_q) + Im(R2_q/R1_q)^2/2   (Re R2_q/R1_q = 0)."""
 import os, sys, json, time
 from flint import arb, acb, ctx
-ctx.prec=320; PI=arb.pi(); N=1024; I=acb(0,1)
+ctx.prec=int(os.environ.get('PREC',320)); PI=arb.pi(); N=int(os.environ.get('NPTS',1024)); I=acb(0,1)
 p,q=int(os.environ["P"]),int(os.environ["Q"]); beta=2*PI*p/q; L=q+150
 R=json.load(open(os.environ['SAMP']))['0']
 def four(f,K):
