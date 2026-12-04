@@ -2529,3 +2529,25 @@ Called before running: no 256; the jump to 254+ happens mainly from 251–252, r
 - **Read [AMBER]:** three against three; the 255s may share compactness because all three descend from the record's neighbourhood. A wider test needs 255s from other families.
 
 **LEDGER v0+98:** about 10 calls. Runner: 3 × 120 s, 6 nudges, 22 jump nudges × 30 s (≈ 20 min). I-13: threading 6, core ellipse 6 (alongside the runs: mild CPU sharing). **Waste:** none caught.
+
+---
+## v0+99 (2026-12-04): a new record, −256 — from a gentle shove off the first 255 plateau
+
+Called before running: a 255 from family 2 or 5's road at most 254; gentle shoves give some 251–252 bottoms; steering by closed beads does not make 256. **The third call held; the record came from the second experiment instead.**
+
+### A 255 from another family? (the road that worked, from family 2 and family 5: 15 shoves of 8 kicks → cold slide → nudge the 2 best bottoms) [LIT · no]
+- Family-road bottoms 250 and below (best six: 250, 248, 246, 245, 245, 244). Family 2's nudges: 243–249. Family 5's best bottom (f5_12): **254** in 4 of 8 threads, never 255. **No 255 outside the record's family: the "tighter" test stays open** (AMBER).
+
+### Bottoms at 251–252 (24 gentle shoves of 4 kicks from the first 255, cold slide, nudge every bottom ≥ 251 with 2 kicks) [LIT]
+- Bottoms: 255, 255, 254, 253, 253, 252, 252, 251, 251, 250 ×3 … 237. Gentle shoves mostly don't escape the plateau.
+- Nudges, 2 seeds × 2 threads: from **252**: 254 254 · 248 243 | 253 253 · 252 247 — best 254; from **251**: 252 244 · 253 252 | 250 251 · 251 252 — best 253; from 253: 255 once in 8; from 254: 255 in 2 of 4. **The jump to 255 needs a start of 253 or more; from 251–252 the best is 254.**
+- **And the record:** gentle shove #22 (4 kicks, 10 s, from the first 255) settled at **−256**. Runner −256 = I-13 torus referee (legal, 256) = Python mirror 256 = I-13 threading (binding waste 45 = 301 − 256; derived and direct counts agree). It shares 94–95% of its contacts with the first 255 plateau: **that plateau's edge, one deeper.**
+- **Sealed BOOK line 25** `torus_plain_256` (readings: closed 28 of 32), link re-derived by I-13 SHA-256: CHAIN_MATCH 1. `archive/torus/best_256.json`.
+- Next door, a first look: a 120 s cool leg from 256 holds at 256; 6 gentle shoves reach 256 once, nothing deeper.
+- Core: axes 3.87, 2.78, 1.48; unwrapped span 17, 9, 12: the same compact, barely-wrapping shape as the 255s.
+
+### Steering by closed beads (`--noble 0.5`, 120 s from the first 255, the local stand-in for compactness) [LIT · as called]
+- Both runs keep 255 with 29 closed beads; their folds share 95% with the first plateau. No 256.
+- **Flag:** on the torus, less skin *is* the score (C = 383 − S/2); the 255s' real difference (unwrapped span) is not local, so it cannot be rewarded move by move.
+
+**LEDGER v0+99:** about 13 calls. Runner: 30 family shoves + slides, 16 family nudges, 24 gentle shoves + slides, 18 near nudges, 2 noble × 120 s, then 120 s + 6 shoves from 256 (≈ 45 min). I-13: referee, threading, readings, SHA, core ellipse. **Waste:** my scripts' bottom lists went to a log they never reached (twice); depths recomputed from the files. **The bracket is now 256–301.**
