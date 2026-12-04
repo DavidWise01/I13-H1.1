@@ -18,18 +18,19 @@ def crit(z,idc,iac,ws,sgn):
         if abs(st)<1e-11: return z,theta_t0(z,idc,iac,ws,sgn)
         if abs(z)>20: return None
     return None
-out={}
-for iac,gold in ((1.2,0.8366259),(1.0,0.9195794)):
-    T.IAC=iac; M,ws,lam=T.straighten(gold); found=[]
-    for sgn in (1,-1):
-        for re in np.linspace(0.2,6.2,13):
-            for im in (-5,-3.5,-2,-1,1,2,3.5,5):
-                r=crit(complex(re,im),gold,iac,ws,sgn)
-                if r is None: continue
-                z,th=r; th=complex((th.real+np.pi)%(2*np.pi)-np.pi,th.imag)
-                if not any(abs(z-f[1])<1e-6 and f[0]==sgn for f in found): found.append((sgn,z,th))
-    found.sort(key=lambda f:abs(f[2].imag))
-    print(f'iac {iac}: {len(found)} critical points; nearest six (sign, t0, theta):')
-    for sgn,z,th in found[:6]: print(f'   w={"+i" if sgn>0 else "-i"}  t0={z.real:.4f}{z.imag:+.4f}i  theta={th.real:+.5f}{th.imag:+.5f}i  |Im|={abs(th.imag):.5f}')
-    out[str(iac)]=[dict(sgn=s,t0=[z.real,z.imag],theta=[th.real,th.imag]) for s,z,th in found]
-json.dump(out,open('pinches.json','w'),indent=1)
+if __name__=='__main__':
+    out={}
+    for iac,gold in ((1.2,0.8366259),(1.0,0.9195794)):
+        T.IAC=iac; M,ws,lam=T.straighten(gold); found=[]
+        for sgn in (1,-1):
+            for re in np.linspace(0.2,6.2,13):
+                for im in (-5,-3.5,-2,-1,1,2,3.5,5):
+                    r=crit(complex(re,im),gold,iac,ws,sgn)
+                    if r is None: continue
+                    z,th=r; th=complex((th.real+np.pi)%(2*np.pi)-np.pi,th.imag)
+                    if not any(abs(z-f[1])<1e-6 and f[0]==sgn for f in found): found.append((sgn,z,th))
+        found.sort(key=lambda f:abs(f[2].imag))
+        print(f'iac {iac}: {len(found)} critical points; nearest six (sign, t0, theta):')
+        for sgn,z,th in found[:6]: print(f'   w={"+i" if sgn>0 else "-i"}  t0={z.real:.4f}{z.imag:+.4f}i  theta={th.real:+.5f}{th.imag:+.5f}i  |Im|={abs(th.imag):.5f}')
+        out[str(iac)]=[dict(sgn=s,t0=[z.real,z.imag],theta=[th.real,th.imag]) for s,z,th in found]
+    json.dump(out,open('pinches.json','w'),indent=1)
