@@ -96,3 +96,17 @@ Stamped sheet. LIT = verified, AMBER = constructed, DEAD = disproven.
 
 Superseded: "C∞ ≈ 6.2–6.3 ± 0.15" (side-by-side extrapolation, Issue 134). The derived 6.116 lies inside that band's error.
 Correction: the rational-q combination values in Issues 131–134 were sums cut off at n = q + 150. Untruncated, q = 1597 reads 6.279 (not 6.197). The conclusions there stand; the numbers carried a truncation bias.
+
+---
+## v0+2 — 2026-12-04 — the gap closed (appended; v0 and v0+1 above unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| Closed-form c_NF in the θ*-frame vs 720-bit Arb at q = 1597 | 5.350245 = 5.350245; X/q 2.292188 = 2.292188 | LIT |
+| c_NF untruncated | identical at cutoffs 4q, 8q, 16q; the q+150 cutoff never affected c itself, only the pointwise pieces at θ* | LIT |
+| c_NF/q at q = 2584 … 46368 | 5.36992, 5.55017, 5.56612, 5.65626, 5.66548, 5.70815, 5.71272 | LIT (push at the q = 1597 current) |
+| Gap to the derived limit 5.7519 | 0.0392 at q = 46368; falls like (ln q)²/q, coefficient ≈ 12 (below the golden mean) and ≈ 16 (above) | LIT |
+| Free-limit fits, each side | 5.7556–5.7600, vs derived 5.7519 | LIT |
+| **C∞ = 6.116** (= 5.7519 + 0.3643) | independent free-limit check 6.120–6.124 | **LIT** (lifted from AMBER) |
+| "The gap falls like ~3/ln q" (v0+1) | the gap falls like (ln q)²/q; a 1/ln q fit gives limits 6.66/7.01 with residuals 3e-2/6e-2 | DEAD |
+| Coefficient of (ln q)²/q from the lock wave's prefactor | measured ≈ 14–24 by fit form and side; not derived | AMBER |
