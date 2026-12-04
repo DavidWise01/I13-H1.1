@@ -1,0 +1,38 @@
+// TORUS SHADOW v0 (2026-12-04): hand-written I-13. Skin floor for K sticky cells on an L-torus (small L: the search over line
+// counts is past the step ceiling at L = 8, K = 152; Python carries that case). Header: K, L.
+// Along each axis: f full lines, p partial lines. A partial line crosses the skin at least twice: S >= 2(px + py + pz).
+// Cells: L f + p <= K <= L f + (L-1) p, f + p <= L*L. Shadows: K^2 <= (fx+px)(fy+py)(fz+pz). Minimise; axes ordered px <= py <= pz.
+def ok(I f, I p) {
+    if L * f + p > K { -> 0 }
+    if K > L * f + (L - 1) * p { -> 0 }
+    if f + p > L * L { -> 0 }
+    -> 1
+}
+def zmin(I pz, I need) {
+    if pz > L * L { -> 999999 }
+    I fz <- (K - pz - (K - pz) % L) / L
+    if L * L - pz < fz { fz <- L * L - pz }
+    if fz >= 0 { if ok(fz, pz) == 1 { if fz + pz >= need { -> pz } } }
+    -> zmin(pz + 1, need)
+}
+def ceild(I a, I b) { -> (a + b - 1 - (a + b - 1) % b) / b }
+def ylp(I fx, I px, I fy, I py, I best) {
+    if fy > K / L + 1 { -> best }
+    if py > L * L { -> ylp(fx, px, fy + 1, px, best) }
+    if 2 * (px + 2 * py) >= best { -> ylp(fx, px, fy + 1, px, best) }
+    I b <- best
+    if ok(fy, py) == 1 {
+        I pz <- zmin(py, ceild(K * K, (fx + px) * (fy + py)))
+        if pz < 999999 { if 2 * (px + py + pz) < b { b <- 2 * (px + py + pz) } }
+    }
+    -> ylp(fx, px, fy, py + 1, b)
+}
+def xlp(I fx, I px, I best) {
+    if fx > K / L + 1 { -> best }
+    if px > L * L { -> xlp(fx + 1, 0, best) }
+    if 6 * px >= best { -> xlp(fx + 1, 0, best) }
+    I b <- best
+    if ok(fx, px) == 1 { b <- ylp(fx, px, 0, px, best) }
+    -> xlp(fx, px + 1, b)
+}
+I SKIN_FLOOR <- xlp(0, 0, 999999)

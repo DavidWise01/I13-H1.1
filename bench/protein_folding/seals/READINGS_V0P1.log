@@ -19,3 +19,4 @@
 18 twins_alternating fold=7cd1391173152fa1 contacts=244 bind_waste=57 other_waste=65 bind_closed=10/20 closed=24/32 0e4bcd33c2b6ce5e
 19 torus_plain_family2 fold=d7d8e3454c8420ef contacts=253 bind_waste=48 other_waste=56 bind_closed=12/20 closed=22/32 fd0b6feb86a64c83
 20 torus_plain_family2_254 fold=688bd2cf71597329 contacts=254 bind_waste=47 other_waste=55 bind_closed=12/20 closed=22/32 17ad25d1ca2a48ce
+21 torus_plain_family5_254 fold=1e4e2b4b3c19161c contacts=254 bind_waste=47 other_waste=55 bind_closed=11/20 closed=26/32 3541611340f85031

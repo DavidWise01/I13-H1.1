@@ -2272,3 +2272,27 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - **Two unrelated families now tie at 254**, a third stops at 251.
 
 **LEDGER v0+89:** about 15 calls. Runner: 840 s (third lineage) + 3 × 120 s cool legs. Python: splice over 3 pairs (48 × 6 alignments each), geometry ceiling on 156 chains. I-13: geometry ceiling 13 runs, referee 2, readings 1, SHA 1. **Waste:** none caught.
+
+---
+## v0+90 (2026-12-04): a torus shadow ceiling, the third family's patience, and two more lineages — three summits at 254
+
+### Torus shadow ceiling (`torus_shadow.i13`, `torus_shadow.py`) [LIT on small tori · DEAD for 301]
+- **Called before computing:** the 8-torus holds a 152-cell slab with skin 144, so no shape-only bound can push the 300-bead ceiling below 311; the tool cannot touch 301.
+- **Derivation:** along each axis, f full and p partial wrapping lines; a partial line crosses skin ≥ 2 times, full/empty 0: S ≥ 2(px + py + pz). L·f + p ≤ k ≤ L·f + (L−1)·p, f + p ≤ L². Shadows: k² ≤ Π(f + p) (holds on any product of sets). Minimise.
+- **I-13 = Python on 7 of 7** (k = 1, 10, 16, 20, 64 on L = 4; 30 on L = 6; 152 on L = 8 in 6.5M steps). Sanity: 1 cell → 6; a full box → 0.
+- **4-torus proven bests:** never undercut (0 of 31); beats parity on 22 of 31; combined ceiling exact on 3.
+- **300 beads:** skin floor 68 → ceiling 349. Tombstone: `graveyard_torus_shadow_301.md`.
+
+### Patience for the third family [LIT]
+- Three more cool legs (3004–3006, 120 s each): **−251, −251, −251.** It does not reach 254. (Leg 3004 shared the cores with my I-13 runs for a few minutes: it got less search than the others.)
+
+### Two more lineages (the record's recipe) [LIT]
+| seed | fresh 600 s | cool 1 | cool 2 |
+|---|---|---|---|
+| 5001 | −246 | −249 | −249 |
+| 6001 | −250 | −253 | **−254** |
+- **Contact overlap, all five families:** 8–15% between any two.
+- **Five independent lineages: three stop at exactly 254 (record, family 2, family 5), the others at 251 and 249. None above.** Read [AMBER]: 254 is either the true best or the wall this search recipe hits; the bracket stays 254–301.
+- **Sealed BOOK line 21** `torus_plain_family5_254` (I-13 referee 254 = mirror 254), READINGS_V0P1 line 21 (binding waste 47, closed 26 of 32), link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
+
+**LEDGER v0+90:** about 13 calls. Runner: 3 × 120 s + 2 × (600 + 2 × 120) s = 34 min. I-13: torus shadow 7 runs (largest 6.5M steps), referee, readings, SHA. **Waste:** my I-13 runs overlapped one patience leg (it ran with less CPU); my guess that the 300-bead case wouldn't fit in I-13 was wrong (it did, at 6.5M).
