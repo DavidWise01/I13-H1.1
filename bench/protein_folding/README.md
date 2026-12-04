@@ -2128,3 +2128,33 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - Difference −0.3 ± 2.6, t −0.37, p 0.72; half wins 4 of 10. Tombstone: `graveyard_half_heat.md`.
 
 **LEDGER v0+84:** about 11 calls. I-13: threading ×9 runs (137k steps each), shells ×3. Runner: 1 smoke test, 4 nobility runs, 10 heat runs (14 × 60 s). **Waste:** one silent known-bad (fixed with a direct count); one misprinted batch line (corrected from the files).
+
+---
+## v0+85 (2026-12-04): the first condition IS the score; perfect folds on small chains; readings sealed for every record
+
+### "Pay for the first condition" = pay for the score [LIT, by identity]
+- **Concept flag:** every contact uses exactly one binding-colour free face, so **contacts = binding capacity − binding waste**, always; and **other waste = binding waste + (other capacity − binding capacity)**, always. Rewarding conditions (a) or (b) is rewarding contacts. Only (c), closing beads, was ever a separate lever (paid for in v0+84).
+- **Checked on every archived legal 300-bead fold: 182 of 182.** No fold run needed.
+
+### Perfect folds on small chains (`perfect_search.py`, exhaustive, data side) [LIT per chain · AMBER for 300]
+- **Question:** does a chain have a fold wasting NO binding-colour face (contacts = checkerboard ceiling exactly)? Exhaustive search with two prunes; the answer per chain is a proof: YES, NO, or UNDECIDED (node cap). Open cubic lattice. Data side: exhaustive search does not fit under I-13's 8M-step ceiling.
+- **Known-good:** a 27-bead 3×3×3 serpentine with the centre bead sticky and its four off-chain neighbours sticky: **YES**, recount 4 = ceiling 4 (906 nodes).
+
+| n | chains | YES | NO | UNDECIDED |
+|---|---|---|---|---|
+| 12, 16, 20 | 12 each | 0 | 36 | 0 |
+| 24 | 30 | 0 | 27 | 3 |
+| 28 | 30 | 0 | 23 | 7 |
+| 30 | 30 | **1** | 23 | 6 |
+| 30, 70% sticky | 30 | 0 | 29 | 1 |
+
+- **By ceiling:** 4 → YES 1, NO 3, UNDECIDED 1; 5–8 → NO 4; 9–16 → NO 18, UNDECIDED 6; 17+ → NO 84, UNDECIDED 9.
+- **The only YES** (`PHHHPHPHPHPPPPPHPHPPPHPPPPPPPP`, ceiling 4) has ONE sticky bead on its binding colour: perfection means burying a single bead. Every decided chain with ceiling 5 or more is NO (106, plus 29 sticky-rich).
+- **Read [AMBER]:** perfect folds exist only in the trivial case at these sizes. At 300 beads with ceiling 301, a perfect fold is very likely impossible, so the true best sits below 301 by an unknown margin, consistent with −254 being near the top.
+
+### Readings sealed for every record (`readings.sh`, `seals/READINGS.log`) [LIT]
+- Each BOOK line's fold is found by its hash, measured by I-13's threading meter, refused unless the derived and direct contact counts agree, and sealed in its own hash chain (genesis names the BOOK head).
+- All 18 lines read. Refusals checked: a missing line (99), a line read twice (1). Chain verified in Python; the last link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
+- What the readings show: the record (line 1) has the least waste of any fold in the book (47); the spin, force and cone folds waste 57–123, because their scores reward other things.
+
+**LEDGER v0+85:** about 12 calls. I-13: threading ×18 (137k steps each), 1 SHA line (3.9M). Python: identity on 182 folds; 177 exhaustive searches (largest batch about 4.6 min). **Waste:** a dead line in the known-good builder, removed before the batches; one batch outran the call's wait and finished in the background.

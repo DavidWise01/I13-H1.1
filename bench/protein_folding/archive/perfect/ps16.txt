@@ -1,0 +1,13 @@
+PPHHHHPPHHHPHPHH ceiling 17 NO        nodes 27
+PHPPHHPPHHHHHHPH ceiling 16 NO        nodes 2106
+HHPHHPHHPPHPHPHH ceiling 17 NO        nodes 3
+PPHPHHHPHPPHPPHP ceiling  8 NO        nodes 42
+HHPHHPPPHHPHHHHH ceiling 21 NO        nodes 4
+PHPPHHHPHHHHHHHH ceiling 24 NO        nodes 123
+PPPPHPPPPPPHHPHH ceiling  9 NO        nodes 236746
+HHHHHHHPHHPPPPPH ceiling 21 NO        nodes 1
+PPPHPPHPPPPPPPPH ceiling  4 NO        nodes 123
+PHHHPHHHHHHPHPHP ceiling 20 NO        nodes 3
+HPHPPHHPHPPHPHHH ceiling 17 NO        nodes 254
+PHHPPHHHHPHHPHPP ceiling 16 NO        nodes 44
+SUMMARY n=16: {'YES': 0, 'NO': 12, 'UNDECIDED': 0}
