@@ -1,0 +1,41 @@
+// GEOMETRY FLOOR v0 (2026-12-04): hand-written I-13. A ceiling from the SHAPE a sticky cluster must have (open lattice only).
+// Faces: 6 nH = 2 C + 2 bHH + S, so C = 3 nH - bHH - S/2 (S = sticky skin, chain links to plain beads included).
+// Skin floor: a set of k unit cells casts three shadows with areas a, b, c and abc >= k^2 (each cell is fixed by its three
+// shadows' coordinates); every line through the set crosses its skin at least twice, so S >= 2(a + b + c) >= 6 (abc)^(1/3)
+// >= 6 k^(2/3). In whole numbers: S >= the smallest even S with S^3 >= 216 k^2 (no roots, no rounding).
+// On a torus a full line has no skin, so this floor does NOT hold there.
+// Header: N, H[N]. Outputs the parity ceiling, the geometry ceiling, and the smaller.
+def cnt(I i, I acc) {
+    if i >= N { -> acc }
+    -> cnt(i + 1, acc + H[i])
+}
+def links(I i, I acc) {
+    if i >= N - 1 { -> acc }
+    I a <- 0
+    if H[i] == 1 { if H[i + 1] == 1 { a <- 1 } }
+    -> links(i + 1, acc + a)
+}
+def faces(I i) {
+    if i == 0 { -> 5 }
+    if i == N - 1 { -> 5 }
+    -> 4
+}
+def cap(I i, I k, I acc) {
+    if i >= N { -> acc }
+    I a <- 0
+    if H[i] == 1 { if i % 2 == k { a <- faces(i) } }
+    -> cap(i + 1, k, acc + a)
+}
+def sfloor(I s, I k) {
+    if s * s * s >= 216 * k * k { -> s }
+    -> sfloor(s + 2, k)
+}
+I NH <- cnt(0, 0)
+I BHH <- links(0, 0)
+I PARITY_CEILING <- cap(0, 0, 0)
+I C1 <- cap(0, 1, 0)
+if C1 < PARITY_CEILING { PARITY_CEILING <- C1 }
+I SKIN_FLOOR <- sfloor(0, NH)
+I GEOMETRY_CEILING <- 3 * NH - BHH - SKIN_FLOOR / 2
+I BEST_AT_MOST <- PARITY_CEILING
+if GEOMETRY_CEILING < BEST_AT_MOST { BEST_AT_MOST <- GEOMETRY_CEILING }

@@ -2249,3 +2249,26 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - I-13 torus referee 253 = Python mirror 253; threading readings: binding waste 48, closed 22 of 32 needed. **Sealed BOOK line 19** `torus_plain_family2 253` (judge `plain_judge.sh`, new: the I-13 torus referee for book.sh), read into READINGS_V0P1 line 19, link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
 
 **LEDGER v0+88:** about 18 calls. Runner: 840 s (one lineage). Rust: 36 + 10 torus ladders × 2 directions × 20M per K; 24 brute-force checks (12 open-equivalent on torus). I-13: shortage 15 runs, referee 2, readings 1, SHA 1. **Waste:** two builds run from the wrong folder (cargo picked the parent crate), rerun; a few calls to find how plain folds were judged before writing `plain_judge.sh`.
+
+---
+## v0+89 (2026-12-04): a geometry ceiling, a third lineage, splicing (dead), and a second family at 254
+
+### Geometry ceiling (`geometry_floor.i13` + `geometry_floor.sh`) [LIT, open lattice only]
+- **Derivation:** contacts = 3·nH − bHH − S/2 (face count). A set of k unit cells casts three shadows with areas a, b, c, and abc ≥ k² (each cell is fixed by its shadows' coordinates); every line through the set crosses its skin at least twice, so S ≥ 2(a + b + c) ≥ 6(abc)^(1/3) ≥ 6k^(2/3). In whole numbers: the smallest even S with S³ ≥ 216k². **Not valid on a torus**: a full line there has no skin (a 152-cell slab on the 8-torus has 144).
+- **Checks:** an 8-bead all-sticky chain → ceiling 5, exactly the 2×2×2 cube's 12 edges less 7 chain links. A chain proven at 15: parity ceiling 29 → geometry ceiling 16.
+- **Never below a proven best: 0 of 43.** Combined ceiling = proven best on 5 of 43. Mean overshoot of the ceiling: **2.12× (parity) → 1.29× (parity and geometry)**.
+- **Rules out a perfect fold on 144 of 156 chains with no search** (146 together with the shortage count). The one chain with a perfect fold, the known-good and the open chain are not ruled out (geometry ceilings 12, 6, 20 against parity 4, 4, 13). I-13 = Python on 10 of 10.
+- The 300-bead chain read on an open lattice: 297 (S ≥ 172); on the record's torus the bound says nothing.
+
+### Third lineage (seed 3001, the record's recipe) [LIT]
+- Fresh 600 s **−250** → cool **−251** → cool **−251**. A third family: shares 24 contacts with the record (10%), 31 with the newcomer (12%); 11 shared by all three.
+
+### Splicing [DEAD] — tombstone `graveyard_splice.md`
+- Families align on at most 12 of 300 beads. Legal children: 52 / 70 / 88 per pair, inside the chain 6 / 16 / 9; none above its better parent.
+- Best inside-cut child (newcomer × third, 242) annealed cool to 254; **control: the unspliced newcomer, same anneal, same seed → the same 254 fold** (254 of 254 contacts shared); second seed 253.
+
+### A second family at 254 [LIT]
+- The newcomer's family, one more cool leg: **254**, sharing only 40 contacts (16%) with the original record. **Sealed BOOK line 20** `torus_plain_family2_254` (I-13 referee 254 = mirror 254), read into READINGS_V0P1 line 20 (binding waste 47, closed 22 of 32 needed), link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
+- **Two unrelated families now tie at 254**, a third stops at 251.
+
+**LEDGER v0+89:** about 15 calls. Runner: 840 s (third lineage) + 3 × 120 s cool legs. Python: splice over 3 pairs (48 × 6 alignments each), geometry ceiling on 156 chains. I-13: geometry ceiling 13 runs, referee 2, readings 1, SHA 1. **Waste:** none caught.
