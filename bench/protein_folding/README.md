@@ -2047,3 +2047,27 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - Four 60 s runs (1001–1004): all end at −254. Tombstone: `graveyard_room2.md`.
 
 **LEDGER v0+81:** about 14 calls. I-13: twins+slack ×2 (188k steps each), 2 SHA line checks (7.9M), 3 force judges. Runner: 2 probes, 4 room2 runs, 3 twin folds (7 × 60 s). **Waste:** none caught; the alternating fold ran at half the heat its weight rule asks (kept, flagged).
+
+---
+## v0+82 (2026-12-04): aimed moves, the heat test, the ceiling as a surface
+
+### The ceiling is a surface (`ceiling_surface.i13` + `ceiling_surface.sh`) [identity LIT · tightening DEAD]
+- **Every sticky face is one of three things:** a contact, a sticky–sticky chain link, or surface (against plain or empty). So **6n = 2C + 2·bHH + S**, i.e. **C = 3n − bHH − S/2 = 383 − S/2** for this chain (n = 152, bHH = 73).
+- **Checked in I-13 on two folds:** −254 fold S = 258 → 254 ✓; alternating fold S = 278 → 244 ✓. Python agrees.
+- **Known-bad:** move sticky bead 155 (chain-linked to sticky 156) to an empty cell: identity fails (predicted 253, counted 254). The first known-bad moved bead 150, a plain bead, which cannot touch the count: it was silent. Caught by me before shipping; fixed.
+- **What 301 means:** S = 164. Floors on S by counting: 156 (forced sticky–plain chain links), 164 (colour imbalance: the same ceiling). By shape: a 152-cell slab (two full layers + a 3-row band) has S = **144**, so shape cannot forbid 164.
+- **So 301 cannot come down by counting or shape alone.** Tombstone: `graveyard_ceiling_count.md`. To gain one contact, the record must lose 2 surface faces from its whole cluster.
+
+### Heat test: half heat (thi 0.8, tlo 0.14) vs full (1.6, 0.28), from scratch, 60 s, seeds 1021–1025 [AMBER]
+| seed | 1021 | 1022 | 1023 | 1024 | 1025 | mean | sd |
+|---|---|---|---|---|---|---|---|
+| full | 241 | 242 | 240 | 237 | 238 | 239.6 | 2.07 |
+| half | 242 | 244 | 239 | 241 | 240 | 241.2 | 1.92 |
+- Half wins 4 of 5; paired difference +1.6 ± 1.8, t = 1.97, two-sided p = 0.12 (4 df). The hint survives, unproven. All counts re-done by the Python mirror.
+
+### Aimed make-room move (runner v0+20, `--aim P`) [move LIT · claim DEAD]
+- 6 s probes from −254: 51% walk through; at 0.25 heat 5.7% of changed moves kept (random cut 0.6%), 2.3 beads per kept move; hot, 8.5 beads.
+- Four 60 s runs (1011–1014): all end at −254. Tombstone: `graveyard_aim.md`.
+- **Three moves of three kinds have now bounced off −254.**
+
+**LEDGER v0+82:** about 12 calls. I-13: surface identity ×4 runs (266k steps each). Runner: 2 probes, 4 aimed runs, 10 heat runs (14 × 60 s). **Waste:** one known-bad that could not make noise (a plain bead moved), rerun on a sticky bead.

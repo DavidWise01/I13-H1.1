@@ -524,6 +524,61 @@ fn room2(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64)
     true
 }
 
+/// v0+20 (2026-12-04): --aim P. An AIMED make-room move: pick a sticky bead with at least one BAD free face (a face against a plain
+/// bead or an empty cell: one of the 47 the record wastes), cut 6 to 16 beads around it and grow them back leaning to contacts,
+/// exactly as --room does. Same move, different target: the stretch is chosen where a contact is missing, not at random.
+static AIM: OnceLock<f64> = OnceLock::new();
+fn bad_face(ch: &Chain, i: usize) -> bool {
+    if !ch.h[i] { return false; }
+    for d in DIRS.iter() {
+        match ch.at(add(ch.p[i], *d)) {
+            None => return true,
+            Some(j) => { if (j as isize - i as isize).abs() > 1 && !ch.h[j] { return true; } }
+        }
+    }
+    false
+}
+fn aim(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -> bool {
+    out.clear();
+    let n = nn();
+    let mut h = n;
+    for _ in 0..256 { let k = rng.below(n); if bad_face(ch, k) { h = k; break; } }
+    if h == n { return false; }
+    let len = 6 + rng.below(11);
+    let back = rng.below(len);
+    let s = if h < back + 1 { 1 } else { (h - back).min(n - len - 1) };
+    let e = s + len;
+    let mut cur = ch.p[s - 1];
+    let mut used: Vec<([i32; 3], usize)> = Vec::with_capacity(len);
+    for b in s..e {
+        let left = (e - 1 - b) as i32;
+        let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
+        for d in DIRS.iter() {
+            let q = add(cur, *d);
+            if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
+            if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
+            let dt = tdist(q, ch.p[e]);
+            if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
+            let mut g = 0;
+            if ch.h[b] {
+                for d2 in DIRS.iter() {
+                    let r = add(q, *d2);
+                    let who = match ch.at(r) { Some(o) if o < s || o >= e => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
+                    if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
+                }
+            }
+            let w = (g as f64 / temp.max(1e-6)).min(60.0).exp();
+            cand[nc] = q; wt[nc] = w; tot += w; nc += 1;
+        }
+        if nc == 0 { return false; }
+        let mut x = rng.unit() * tot; let mut k = 0;
+        while k + 1 < nc && x >= wt[k] { x -= wt[k]; k += 1; }
+        let q = cand[k];
+        out.push((b, q)); used.push((q, b)); cur = q;
+    }
+    true
+}
+
 fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
     let mut ch = Chain::new(start);
     let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
@@ -585,8 +640,10 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let rm = ROOM.get().copied().unwrap_or(0.0);
         let rm2 = ROOM2.get().copied().unwrap_or(0.0);
         let isroom2 = rm2 > 0.0 && rng.unit() < rm2;
-        let isroom = isroom2 || (rm > 0.0 && rng.unit() < rm);
-        let proposed = if isroom { let ok = if isroom2 { room2(&ch, &mut rng, &mut mv, temp) } else { room(&ch, &mut rng, &mut mv, temp) }; rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
+        let am = AIM.get().copied().unwrap_or(0.0);
+        let isaim = !isroom2 && am > 0.0 && rng.unit() < am;
+        let isroom = isroom2 || isaim || (rm > 0.0 && rng.unit() < rm);
+        let proposed = if isroom { let ok = if isroom2 { room2(&ch, &mut rng, &mut mv, temp) } else if isaim { aim(&ch, &mut rng, &mut mv, temp) } else { room(&ch, &mut rng, &mut mv, temp) }; rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
             0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
             1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
             2 => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, false),
@@ -669,6 +726,7 @@ fn main() {
         FW.set([v[0], v[1], v[2], v[3]]).unwrap();
     }
     PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
+    AIM.set(a.iter().position(|s| s == "--aim").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM2.set(a.iter().position(|s| s == "--room2").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM.set(a.iter().position(|s| s == "--room").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     PIVOT.set(a.iter().position(|s| s == "--pivot").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
