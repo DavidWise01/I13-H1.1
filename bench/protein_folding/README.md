@@ -2451,3 +2451,27 @@ Called before running: gentler pulls lower the pass but arrive less often; a rep
 - **All crossings so far: 1 of 108 routes** (1 of 12 at 60 s; 0 of 16 at 120 s; 0 of 80 at 15 s). The one measured pass (≤ 32 below 254) stays a single sample. Short walks do not substitute for long ones.
 
 **LEDGER v0+95:** about 9 calls. Runner: 59 quenches × 10 s + 40 pulls × 15 s (≈ 20 min). I-13: referee 3, recapture 1. Python: new-contact overlaps, basin comparison. **Waste:** none caught.
+
+---
+## v0+96 (2026-12-04): a new record, −255 — found by nudging a 253 basin
+
+Called before running: the 253s rarely drop to 254; long walks find a second pass more often; nothing deeper than 254. **The first and third calls were wrong.**
+
+### Nudging the two 253 bottoms (kick 1 or 2, cool 30 s, 3 seeds; then a 60 s patient leg) [LIT]
+| bottom | 1 kick (thread 1, thread 2) | 2 kicks | patient leg |
+|---|---|---|---|
+| 10 (253) | 252 255 · **255** 247 · **255 255** | 242 **255** · **255** 252 · 244 **255** | **255** |
+| 11 (253) | 253 246 · 253 254 · 253 253 | 253 253 · 242 253 · **255** 253 | 253 |
+- **−255, a new record, one deeper than the −254 that stood since v0+51.** Runner −255 = I-13 torus referee (legal, 255) = Python mirror 255, on every 255 file checked.
+- **From bottom 10:** 7 saved 255 folds, 6 distinct, all sharing ≥ 91% with each other: a 255 plateau. The sealed one shares 91% with bottom 10 and 70% with the old record: **a relative of the record, not a new family.**
+- **From bottom 11:** a second, different 255 (69% shared with bottom 10's, 75% with the old record, 81% with its own bottom).
+- **Sealed:** BOOK line 22 `torus_plain_255` (readings: binding waste 46 = 301 − 255, closed 28 of 32), line 23 `torus_plain_255_b`; both links re-derived by I-13 SHA-256 (CHAIN_MATCH 1). `archive/torus/best_255.json` = line 22's fold.
+- **How it was found:** shoves (v0+92) → cold slides to basin bottoms (v0+95) → two bottoms at 253 → one or two kicks from them. Nudging a *near-relative's* basin went where five fresh lineages, three new moves, splicing and patience from −254 itself never did.
+
+### Long walks home (pull W = 3, 300 s, from the 246 valley) [LIT · nothing arrived]
+- Shared at the end: 228, 195, 215, 168 of 254. **0 of 4 arrived.** Overall: 1 crossing in 112 routes. No second pass.
+
+### Shoving further (30 shoves of 16 kicks, each slid cold to its bottom) [LIT]
+- Bottoms 224–243 (mean 232.8); **none at 254 or deeper**; 17–72% shared with the record; no two the same (highest 48%): at least 145 more valleys (I-13). Deep valleys sit near the record, not far out.
+
+**LEDGER v0+96:** about 12 calls. Runner: 12 nudges × 30 s, 2 patient × 60 s, 2 long walks × 300 s, 30 × (10 + 10) s (≈ 30 min). I-13: referee 4, readings 2, SHA 2, recapture 1. **Waste:** none caught. **The bracket is now 255–301.**
