@@ -2399,3 +2399,35 @@ Called before running: the flat floor holds at all three heats; the three 254 we
 - **No valley was found twice, so the total cannot be estimated, only bounded: far more than 22.** The country around 254 is rugged: almost every shove finds a new valley, and only an explicit pull has walked one back.
 
 **LEDGER v0+93:** about 14 calls. Runner: 6 pulls × 60 s, 6 shakes × 60 s, 16 shoves × 30 s (≈ 20 min). I-13 referee 7 runs. **Waste:** one ~14 MB test output from the misplaced report (5 s run), and a build that would have crashed on the first real pull (caught in the smoke test).
+
+---
+## v0+94 (2026-12-04): lowering the pass, longer walks, and counting the valleys by recapture
+
+Called before running: gentler pulls lower the pass but arrive less often; a repeat or two turns up.
+
+### Lowering the pass (re-cross from the 246 valley, 120 s, 2 routes each) [LIT · nothing arrived]
+| W | peak, final, shared /254 (thread 1) | thread 2 |
+|---|---|---|
+| 1.5 | −224, −234, 172 | −231, −238, 153 |
+| 2 | −222, −229, 163 | −220, −234, 185 |
+| 3 (new seed) | −221, −230, 180 | −223, −239, 163 |
+- **0 of 6 routes arrived**, at any strength, with twice last turn's time. Last turn's one crossing (peak −222) looks lucky; its pass (≤ 32 below 254) stands as the only measured one. Gentler pulls did not produce lower peaks on routes that arrive, because none arrived. The call is untested, not confirmed.
+
+### The other walks, given 120 s (W = 3) [LIT · nothing arrived]
+- 16-shove #1: 186, 213 shared · #2: 194, 193 · #3: 128, 115 · 8-shove #1: 210, 217 · #3: 191, 155. **0 of 10 arrived.** No new passes. Peaks −194 to −227 are not passes (routes unfinished).
+
+### Counting the valleys (`recapture.i13`; 59 landings of 8 kicks: 48 new × 10 s + 11 earlier) [counts LIT · total AMBER]
+- **The count, derived:** n landings make n(n−1)/2 pairs; with N equally likely valleys a pair repeats with chance 1/N; seen R repeats, N ≈ n(n−1)/(2R); seen none, N ≥ n(n−1)/(2 ln 20) at 95% (unequal valleys only make repeats commoner, so it stays a lower bound). ln by its series in I-13 (ln 20 = 2.995732…, = Python).
+- **Known-good (simulation, 2000 draws each):** true N = 50, 200, 800 → median estimates 50, 214, 856.
+- **Correction:** last turn's reply said 22 shoves with no repeat meant "well above 200"; the bound is **N ≥ 77**.
+- **The answer depends on the definition of "same valley":**
+| same valley = sharing ≥ | repeated pairs (of 1711) | N |
+|---|---|---|
+| 80% | 0 | ≥ 571 (95%) |
+| 70% | 1 | ≈ 1711 (95%: about 300 to 68,000) |
+| 60% | 34 | ≈ 50 |
+| 50% | 200 | ≈ 9 |
+- **Why the loose cutoffs mislead:** every landing starts from the record and keeps about half its contacts, so two landings share contacts *through the record* even in different valleys. At the strict cutoffs the valleys number in the hundreds or more. Landing depths 228–253.
+- **Read [AMBER]:** "how many valleys" needs a definition stronger than contact overlap, e.g. "a cool walk from one ends in the other".
+
+**LEDGER v0+94:** about 11 calls. Runner: 8 pulled walks × 120 s, 48 shoves × 10 s (≈ 24 min). I-13: recapture 4 runs. Python: estimator simulation (6,000 draws), overlap counting. **Waste:** none in runs; one wrong bound in last turn's reply (corrected).

@@ -1,0 +1,18 @@
+// RECAPTURE v0 (2026-12-04): hand-written I-13. How many valleys, from how often shoves land in the same one (birthday count).
+// n landings make n(n-1)/2 pairs; if there are N equally likely valleys, each pair repeats with chance 1/N, so the expected number
+// of repeated pairs is n(n-1)/(2N). Seen R repeats: N ~ n(n-1)/(2R). Seen none: a 95% lower bound from P(no repeat) ~ exp(-n(n-1)/(2N))
+// <= 0.05, i.e. N >= n(n-1) / (2 ln 20). Unequal valleys only make repeats commoner, so the bound stays a lower bound.
+// Header: NS (landings), RS (repeated pairs). ln by its series: ln x = 2 atanh((x-1)/(x+1)).
+def at(I u, I k, I term, I acc) {
+    if k >= 400 { -> acc }
+    -> at(u, k + 1, term * u * u, acc + term / (2 * k + 1))
+}
+def ln(I x) {
+    I u <- (x - 1) / (x + 1)
+    -> 2 * at(u, 0, u, 0)
+}
+I PAIRS <- NS * (NS - 1) / 2
+I LN20 <- ln(20)
+I N_ESTIMATE <- 0
+if RS > 0 { N_ESTIMATE <- PAIRS / RS }
+I N_LOWER_95_IF_NONE <- PAIRS / LN20
