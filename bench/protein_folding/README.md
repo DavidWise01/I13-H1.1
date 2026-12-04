@@ -2497,3 +2497,35 @@ Called before running: the plateau holds tens of 255s; lower bottoms rarely or n
 - So the 250 → 255 jump happened once in 8 threads here, against 0 of 8 for the 250 control: nudges are usually small but not always.
 
 **LEDGER v0+97:** about 11 calls. Runner: 2 × 60 s snapshots, 12 control nudges, 30 × 20 s road, 8 road nudges (≈ 22 min). I-13: threading 5, referee 1, readings 1, SHA 1. **Waste:** the road's top-5 bottom list went to stderr and was never printed; recomputed from the files.
+
+---
+## v0+98 (2026-12-04): patience on the 255 plateaus, how rare the jump is, and what makes a 255
+
+Called before running: no 256; the jump to 254+ happens mainly from 251–252, rarely from 247–249.
+
+### Patience on the three 255 plateaus (120 s cool leg + two 1-kick nudges each) [LIT]
+- Patience: 255, 255, 255. Nudges (2 threads each): 255 250 · 255 255 | 254 244 · 245 255 | 254 255 · 250 255. **No 256.** Each plateau returns to 255; none drops further.
+
+### How common the five-point jump is (every bottom on file at 247–252: 11 bottoms, 247–250; 2 kicks, 2 seeds × 2 threads) [LIT]
+| start | tries | best | 254+ | mean gain |
+|---|---|---|---|---|
+| 250 | 8 | 253 | 0 | +0.2 |
+| 249 | 12 | 250 | 0 | −3.4 |
+| 248 | 8 | 253 | 0 | +0.1 |
+| 247 | 16 | 250 | 0 | −0.9 |
+- **0 of 44.** With v0+97: **1 try in 60 from a bottom at 250 or below has reached 255** (under 2%). The call is half met: rare from 247–249 (none); untested from 251–252 (no bottoms on file there).
+
+### What makes a 255 (3 sealed 255s vs 3 sealed 254s) [LIT counts · AMBER reading]
+| fold | binding waste | closed | core axes (rms) | unwrapped span x, y, z |
+|---|---|---|---|---|
+| 255 line 22 | 46 | 28 | 3.88, 2.79, 1.49 | 17, **9**, 12 |
+| 255 line 23 | 46 | 27 | 3.90, 2.79, 1.34 | 14, **9**, 12 |
+| 255 line 24 | 46 | 27 | 3.87, 2.83, 1.50 | 17, **9**, 12 |
+| 254 record | 47 | 26 | 5.68, 2.80, 2.31 | 17, 17, 12 |
+| 254 family 2 | 47 | 22 | 5.05, 2.77, 1.75 | 13, 11, 17 |
+| 254 family 5 | 47 | 26 | 4.83, 3.46, 1.96 | 15, 12, 14 |
+- **All three 255 cores are more compact:** long axis 3.87–3.90 against 4.83–5.68, and in one direction they span only 9 cells, barely past the 8-cell box: **they hardly wrap that way.** Every 254 core spans 11–17 in all three. They also close a little more (27–28 against 22–26).
+- 141 contacts appear in all 30 known 255s; 134 of them are in the old record (its heritage), 29 in family 2, 20 in family 5. Chain gaps of that shared core: 47 short (< 20), 42 mid, 52 long (≥ 100).
+- **Read [AMBER]:** three against three; the 255s may share compactness because all three descend from the record's neighbourhood. A wider test needs 255s from other families.
+
+**LEDGER v0+98:** about 10 calls. Runner: 3 × 120 s, 6 nudges, 22 jump nudges × 30 s (≈ 20 min). I-13: threading 6, core ellipse 6 (alongside the runs: mild CPU sharing). **Waste:** none caught.
