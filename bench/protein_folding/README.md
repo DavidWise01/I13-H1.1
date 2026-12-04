@@ -2160,3 +2160,29 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 **LEDGER v0+85:** about 12 calls. I-13: threading ×18 (137k steps each), 1 SHA line (3.9M). Python: identity on 182 folds; 177 exhaustive searches (largest batch about 4.6 min). **Waste:** a dead line in the known-good builder, removed before the batches; one batch outran the call's wait and finished in the background.
 
 **Correction to v0+85 (2026-12-04):** the batches searched **156** chains (36 + 90 random, 30 sticky-rich), 157 with the known-good, not 177 as the ledger line says. Caught by me after the ad posted; ad corrected on the rack.
+
+---
+## v0+86 (2026-12-04): a waste budget — open chains settled, one step past perfect, the exact gap below perfect
+
+**One search for all three:** `searcher/src/bin/perfect.rs` (Rust; exhaustive search doesn't fit I-13's 8M-step ceiling). "Is there a fold wasting at most K binding-colour faces?" Contacts = ceiling − waste, so K = 0 is perfect, K = 1 is one step past, and the smallest K that answers YES gives the **exact best fold**. About 3.7M folds a second, against Python's ~40k.
+- **Port check:** both known YES chains give the same node counts as Python (906, 104).
+- **Exactness check:** 12 random 10-bead chains, exact best by smallest K vs plain brute force (every fold, no pruning): **12 of 12 agree**.
+
+### Open chains settled (K = 0, 500M folds each) [LIT per chain]
+- **Count correction:** last turn's "22 undecided" was my error; the files hold **17** (16 random + 1 sticky-rich).
+- 11 of the 16 random became proofs of NO; 5 stay open. The sticky-rich one stays open (its 29 siblings: NO).
+- **Perfect-fold tally, all 156 chains: 149 NO, 1 YES, 6 open.** The YES is still the single-buried-bead chain.
+
+### One step past perfect (K = 1, 50M folds) [LIT per chain]
+- 140 NO, 2 YES, 14 open. Both YES chains have ceiling 4 (one binding sticky bead). No chain with ceiling 5 or more comes within one face of perfect.
+
+### The exact gap below perfect (smallest K, 50M folds per K) [LIT per chain · trend AMBER]
+| n | solved | mean ceiling | mean exact best | mean waste | ceiling / best | best per sticky |
+|---|---|---|---|---|---|---|
+| 12 | 12 of 12 | 10.8 | 4.2 | 6.7 | 2.86 | 0.61 |
+| 16 | 11 of 12 | 16.5 | 7.5 | 8.9 | 2.15 | 0.80 |
+| 20 | 8 of 12 | 16.0 | 8.6 | 7.4 | 1.86 | 0.88 |
+- Unsettled (budget ran out at K = 4, 8, 10, 11, 13): those values are floors on their waste. The n = 20 row is biased to the easier chains.
+- **Read:** the ceiling's overshoot falls as chains grow (2.86 → 2.15 → 1.86 exact; about 1.3 at 30–120 beads from earlier searches; 1.19 for the 300-bead record). Perfect stays out of reach at every size measured; the ceiling just gets less loose.
+
+**LEDGER v0+86:** about 11 calls. Rust: 16 chains × up to 500M folds, 156 × up to 50M, 36 exact-best ladders, 30 sticky × up to 500M. Python: 12 brute-force checks. **Waste:** one parser index error (the fold read as the contact count), fixed before any result; the "22" count error from last turn, corrected above.
