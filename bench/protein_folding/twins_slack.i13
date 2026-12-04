@@ -1,0 +1,73 @@
+// TWINS + SLACK v0 (2026-12-04): hand-written I-13. Header: H[300] (1 sticky), C[300] (packed cell x*64+y*8+z on the 8-torus),
+// G[512] (blank zeros), SPB[300] (a known-bad spin deal: alternating, but flipped from bead 150 on).
+// PART 1, the twins theorem: on a lattice of checkerboard cells (8 is even, so the torus keeps the colouring), every step of
+// the chain changes cell colour, so bead i sits on colour (i + c0) mod 2. Two beads touching sit on different colours, so i - j
+// is ODD. Entangle every i with i + 1 (opposite spins) and spins alternate: every contact is up-against-down. Score = 2 x contacts.
+// PART 2, the slack: for every sticky bead, where do its faces go? sticky, plain, empty or chain. Split by cell colour.
+def fill(I i, I G) {
+    if i >= 300 { -> G }
+    G[C[i]] <- i + 1
+    -> fill(i + 1, G)
+}
+I GG <- fill(0, G)
+def nb(I c, I d) {
+    I x <- (c - c % 64) / 64
+    I y <- ((c - c % 8) / 8) % 8
+    I z <- c % 8
+    if d == 0 { x <- (x + 1) % 8 }
+    if d == 1 { x <- (x + 7) % 8 }
+    if d == 2 { y <- (y + 1) % 8 }
+    if d == 3 { y <- (y + 7) % 8 }
+    if d == 4 { z <- (z + 1) % 8 }
+    if d == 5 { z <- (z + 7) % 8 }
+    -> x * 64 + y * 8 + z
+}
+def col(I c) { -> ((c - c % 64) / 64 + ((c - c % 8) / 8) % 8 + c % 8) % 2 }
+// tally T: [0] HH faces, [1] HP faces, [2] empty faces, [3] HH faces with i - j even, [4] HH faces opposite under SPB,
+// [5] colour-0 HH faces, [6] colour-1 HH faces, [7] colour-0 capacity, [8] colour-1 capacity, [9] colour-0 empty, [10] colour-1 empty,
+// [11] colour-0 HP, [12] colour-1 HP
+def faces(I i, I d, I T) {
+    if i >= 300 { -> T }
+    if d >= 6 { -> faces(i + 1, 0, T) }
+    if H[i] == 0 { -> faces(i + 1, 0, T) }
+    I k <- col(C[i])
+    if d == 0 {
+        I cap <- 4
+        if i == 0 { cap <- 5 }
+        if i == 299 { cap <- 5 }
+        T[7 + k] <- T[7 + k] + cap
+    }
+    I j <- GG[nb(C[i], d)] - 1
+    if j == i - 1 { -> faces(i, d + 1, T) }
+    if j == i + 1 { -> faces(i, d + 1, T) }
+    if j < 0 {
+        T[2] <- T[2] + 1
+        T[9 + k] <- T[9 + k] + 1
+        -> faces(i, d + 1, T)
+    }
+    if H[j] == 0 {
+        T[1] <- T[1] + 1
+        T[11 + k] <- T[11 + k] + 1
+        -> faces(i, d + 1, T)
+    }
+    T[0] <- T[0] + 1
+    T[5 + k] <- T[5 + k] + 1
+    if (i - j) % 2 == 0 { T[3] <- T[3] + 1 }
+    if SPB[i] != SPB[j] { T[4] <- T[4] + 1 }
+    -> faces(i, d + 1, T)
+}
+I T <- faces(0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I CONTACTS <- T[0] / 2
+I EVEN_GAP_CONTACTS <- T[3] / 2
+I ALT_SCORE <- 2 * CONTACTS
+I BROKEN_ALT_SCORE <- T[4]
+I CAP0 <- T[7]
+I CAP1 <- T[8]
+I CEILING <- CAP0
+if CAP1 < CAP0 { CEILING <- CAP1 }
+I USED0 <- T[5]
+I USED1 <- T[6]
+I EMPTY0 <- T[9]
+I EMPTY1 <- T[10]
+I PLAIN0 <- T[11]
+I PLAIN1 <- T[12]

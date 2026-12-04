@@ -2020,3 +2020,30 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - Tombstone: `graveyard_room.md`.
 
 **LEDGER v0+80:** about 20 calls. 16 I-13 SHA runs (63M steps) + 1 for line 16; 5 I-13 entangle runs (135k steps); 4 entangled folds + 4 I-13 judges; 4 room runs from −254, 3 room probes, 2 from-scratch runs. **Waste:** 2 mirror calls with missing arguments; one from-scratch run killed by an environment restart and rerun (60 s).
+
+---
+## v0+81 (2026-12-04): neighbour twins (a theorem), the ceiling's slack, a double make-room move
+
+**Concept flag:** beads i and i + 1 always touch, but that touch is the chain link, never a scoring contact. Entangling every i with i + 1 forces spins to **alternate** along the chain. Called before running (first principles): the 8-torus is a checkerboard (8 is even), every chain step changes colour, so touching beads are an ODD number apart and so carry opposite spins under alternation: **every contact bonds, score = exactly 2 × contacts; the −254 fold → 508.** The looser reading, pairs (0,1), (2,3), … entangled, called at chance.
+
+### Neighbour twins (`twins_slack.i13` + `twins_slack.sh`) [LIT]
+- **The −254 fold in I-13:** 254 contacts, **0** joining beads an even distance apart. Alternating score **508** exactly. Python agrees on every field.
+- **Known-bad:** alternation flipped from bead 150 on: 254 on the −254 fold (half its contacts cross the break), 298 on the alt fold.
+- **Folded (seed 971, 60 s):** alternating **488 = 2 × 244**: the spin rule disappears and the problem becomes plain folding (the heat was left at ×1, half what the weight rule asks: a cooler anneal). Pairs-only: **394, 386**, against independent spins 386, 388 last turn: chance, as called. I-13 judge = Python mirror on all three.
+- **Sealed:** BOOK line 17 `twins_dimer 394`, line 18 `twins_alternating 488`. Both re-hashed in I-13 SHA-256: CHAIN_MATCH 1.
+
+### The ceiling's slack on the −254 fold [LIT counts · AMBER reading]
+| cell colour | sticky faces (capacity) | touching sticky | touching plain | touching empty |
+|---|---|---|---|---|
+| 0 | 309 | 254 | 31 | 24 |
+| **1 (binds the ceiling)** | **301** | **254** | **30** | **17** |
+
+- For 301, every one of colour 1's 301 free sticky faces must touch a sticky bead: none may face plain or empty. The record misses by 47 = 30 plain + 17 empty.
+- The alternating fold (244) misses by 57 = 39 plain + 18 empty. A better fold mostly hides fewer plain beads against sticky ones.
+- Ceiling gauge (earlier): where exact answers are known, this ceiling runs about a third above them. 301 / 254 = 1.19: **−254 is likely closer to the true top than the 47-contact gap suggests.** AMBER: no proof.
+
+### Double make-room move (runner v0+19, `--room2 P`) [move LIT · claim DEAD]
+- 6 s probes from −254: 14% walk through; hot, 22.4 beads moved per move; at 0.25 heat, 1% kept, 2 beads moved.
+- Four 60 s runs (1001–1004): all end at −254. Tombstone: `graveyard_room2.md`.
+
+**LEDGER v0+81:** about 14 calls. I-13: twins+slack ×2 (188k steps each), 2 SHA line checks (7.9M), 3 force judges. Runner: 2 probes, 4 room2 runs, 3 twin folds (7 × 60 s). **Waste:** none caught; the alternating fold ran at half the heat its weight rule asks (kept, flagged).
