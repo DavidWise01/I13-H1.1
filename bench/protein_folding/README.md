@@ -2431,3 +2431,23 @@ Called before running: gentler pulls lower the pass but arrive less often; a rep
 - **Read [AMBER]:** "how many valleys" needs a definition stronger than contact overlap, e.g. "a cool walk from one ends in the other".
 
 **LEDGER v0+94:** about 11 calls. Runner: 8 pulled walks × 120 s, 48 shoves × 10 s (≈ 24 min). I-13: recapture 4 runs. Python: estimator simulation (6,000 draws), overlap counting. **Waste:** none in runs; one wrong bound in last turn's reply (corrected).
+
+---
+## v0+95 (2026-12-04): what a valley is — two definitions agree; short crossings never arrive
+
+### Family resemblance removed (compare only contacts the record doesn't have) [LIT]
+- Each landing's new contacts: 44–159 (about 44% of it). Overlap on new contacts only: **median 8%, highest 34%.**
+- Repeats in 1,711 pairs: 1 at a 30% cutoff, **0 at 50% or stricter → at least 571 valleys (95%).** v0+94's "about 9" at 50% was entirely shared parentage: DEAD.
+
+### Valleys as basins (`perfect`-free; runner quench) [LIT]
+- **Definition:** a valley is a basin, where a cold walk ends. Each of the 59 landings cooled at heat 0.1 for 10 s; its best fold is its bottom; two landings share a valley if their bottoms are the same fold.
+- Bottoms: 230–253 (mean 240.4); each gained only 1.5 contacts on average and kept 95% of its landing (landings were already near their bottoms).
+- **No two bottoms are the same:** bottom-to-bottom overlap median 33%, highest 73%; 0 pairs at ≥ 90%. **At least 571 basins (95%)**, by `recapture.i13` (I-13 = 571.15).
+- **The two definitions agree: at least 571 valleys lie within eight shoves of the record.**
+- Deepest bottoms: two at **253** (sharing 69% and 81% with the record; 15% with family 2, 10–12% with family 5): close relatives of the record in separate basins one contact shallower. One at 250. I-13 referee: all legal, counts match. None of 59 bottoms is the record.
+
+### A hundred short crossings, scaled to 40 walks × 2 routes (pull W = 3, 15 s, from the 246 valley) [LIT · DEAD as a method]
+- **0 of 80 routes arrived**; best 237 of 254 shared; route peaks −210 to −227 (unfinished routes, not passes).
+- **All crossings so far: 1 of 108 routes** (1 of 12 at 60 s; 0 of 16 at 120 s; 0 of 80 at 15 s). The one measured pass (≤ 32 below 254) stays a single sample. Short walks do not substitute for long ones.
+
+**LEDGER v0+95:** about 9 calls. Runner: 59 quenches × 10 s + 40 pulls × 15 s (≈ 20 min). I-13: referee 3, recapture 1. Python: new-contact overlaps, basin comparison. **Waste:** none caught.
