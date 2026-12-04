@@ -82,3 +82,17 @@ Stamped sheet. LIT = verified, AMBER = constructed, DEAD = disproven.
 - Derive the combination's limit, one Cassini side at a time, as a regularised sum at θ*.
 - Derive c₄ (b⁴).
 - q = 2584 to pin the above side (~1 hour).
+
+---
+## v0+1 — 2026-12-04 — the ceiling, derived (appended; v0 above unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| Golden-limit combination K∞ = −Im v(θ*) − Re φ₁·Im u′(θ*) | 6.35640 ± 0.001 (Aitken, both Fibonacci-cutoff sides agree to 6e-5) | LIT |
+| Pure phase in the limit: Im u(θ*) → Im s₁ | −0.77621 at cutoff 121393, vs −0.776232 | LIT |
+| Shift term per q | 0.3643 ± 0.0002 (0.36181 … 0.36414, q = 144 … 1597) | LIT |
+| **C∞ = Im s₂ + K∞ + shift/q** | **6.116 ± 0.002** | AMBER (conditional on the gap c_NF/q − Im φ₂ → 0; observed falling ~3/ln q) |
+| Method | θ*-frame: aₙ = ĝₙe^(inθ*) ≈ 4i·L(n), double-precision FFT sums to n = 121393; validated against 720-bit Arb at q = 1597 to all printed digits | LIT |
+
+Superseded: "C∞ ≈ 6.2–6.3 ± 0.15" (side-by-side extrapolation, Issue 134). The derived 6.116 lies inside that band's error.
+Correction: the rational-q combination values in Issues 131–134 were sums cut off at n = q + 150. Untruncated, q = 1597 reads 6.279 (not 6.197). The conclusions there stand; the numbers carried a truncation bias.
