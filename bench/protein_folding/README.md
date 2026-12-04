@@ -2370,3 +2370,32 @@ Called before running: the flat floor holds at all three heats; the three 254 we
 - I-13 torus referee: all 12 folds legal, counts match.
 
 **LEDGER v0+92:** about 11 calls. Runner: 6 kicks × 30 s, 4 snapshot runs × 60 s, 8 shove tests × 30 s, 6 returns × 60 s (≈ 17 min). I-13 referee 12 runs. **Waste:** none in runs; one published number (1.36) withdrawn.
+
+---
+## v0+93 (2026-12-04): the passes, the shaken neighbours, and a count of valleys
+
+### A pulled walk (runner v0+22, `--pull TARGET W`) [LIT]
+- A bonus W per contact shared with a target fold steers a walk between valleys; energy (plain contacts) is unchanged. The run reports the route's **peak** (its worst point) and the target contacts it ends with; a full recount at the end must agree (assert).
+- **Flag:** one route's peak is an upper bound on the pass, not the pass itself.
+- Build slips, both caught before any real run: the setup first read the sequence before the runner had set it (moved after); the report first printed every cycle (~14 MB in a 5 s test; moved to the end of the run). W = 1 barely moves (a lost contact cancels a shared one): W = 3 used.
+
+### The passes (pull to the record, W = 3, 60 s, heat 0.25, 6 landings × 2 threads) [LIT for the completed route]
+| landing | thread 1: peak, final, shared /254 | thread 2: peak, final, shared /254 |
+|---|---|---|
+| 16 shoves #1 (240) | −202, −240, 224 | −196, −220, 186 |
+| 16 shoves #2 (246) | −200, −221, 180 | −201, −217, 185 |
+| 16 shoves #3 (242) | −207, −221, 98 | −201, −207, 111 |
+| 8 shoves #1 (247) | −221, −244, 218 | −226, −244, 218 |
+| 8 shoves #2 (246) | −221, −227, 190 | **−222, −254, 254** |
+| 8 shoves #3 (244) | −225, −235, 158 | −215, −224, 184 |
+- **One route crossed all the way:** from the 246 valley to the record itself (254 contacts, every one of them the record's; I-13 referee: legal, 254). **That pass costs at most 32 contacts below the record (24 below the landing).** The other 11 routes did not arrive in 60 s; their peaks are not passes.
+
+### Shaking the neighbours (warm-to-cool cycles, heat 0.5 → 0.1, 60 s) [LIT]
+- **0 of 6 reached 254:** 241, 246, 243, 247, 246, 244, each still sharing 12–63% with the record (as before). I-13 referee: all legal, counts match.
+
+### Counting the valleys (16 new shoves of 8 or 16 kicks + the 6 earlier landings) [LIT counts · AMBER total]
+- **22 landings, 22 distinct valleys** (same valley = ≥ 70% shared contacts). Robust to the cutoff: 21 at 60%, 18 at 50%. The most any two landings share is 61% (median 19%).
+- Depths 229–248; none at 254; their overlap with the record 12–82%.
+- **No valley was found twice, so the total cannot be estimated, only bounded: far more than 22.** The country around 254 is rugged: almost every shove finds a new valley, and only an explicit pull has walked one back.
+
+**LEDGER v0+93:** about 14 calls. Runner: 6 pulls × 60 s, 6 shakes × 60 s, 16 shoves × 30 s (≈ 20 min). I-13 referee 7 runs. **Waste:** one ~14 MB test output from the misplaced report (5 s run), and a build that would have crashed on the first real pull (caught in the smoke test).

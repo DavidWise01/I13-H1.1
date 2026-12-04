@@ -597,6 +597,20 @@ fn noble_set(ch: &Chain, mv: &[(usize, [i32; 3])], set: &mut Vec<usize>) {
 }
 fn noble_count(ch: &Chain, set: &[usize]) -> i32 { set.iter().filter(|&&i| closed(ch, i)).count() as i32 }
 
+/// v0+22 (2026-12-04): --pull TARGET W. A bonus W for every contact the fold shares with TARGET (same two beads touching), so a
+/// walk can be steered from one valley toward another. Energy (plain contacts) is unchanged; the run reports the route's PEAK
+/// energy (its worst point: one route's saddle, an upper bound on the true pass) and how many target contacts it ends with.
+static PULL: OnceLock<(std::collections::HashSet<u64>, f64)> = OnceLock::new();
+fn shared_moved(ch: &Chain, moved: &[usize], tgt: &std::collections::HashSet<u64>, buf: &mut Vec<u64>) -> i32 {
+    buf.clear();
+    for &i in moved {
+        if !ch.h[i] { continue; }
+        for d in DIRS.iter() { if let Some(j) = ch.at(add(ch.p[i], *d)) {
+            if ch.h[j] && (i as isize - j as isize).abs() > 1 { let k = (i.min(j) * 1000 + i.max(j)) as u64; if tgt.contains(&k) { buf.push(k); } } } }
+    }
+    buf.sort_unstable(); buf.dedup(); buf.len() as i32
+}
+
 fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
     let mut ch = Chain::new(start);
     let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
@@ -633,6 +647,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let quad = QUAD.get().copied().unwrap_or(false);
     let big = BIG.get().copied().unwrap_or(false);
     let mut nset: Vec<usize> = Vec::new();
+    let mut pbuf: Vec<u64> = Vec::new();
+    let mut sht: i32 = if let Some(p) = PULL.get() { let all: Vec<usize> = (0..nn()).collect(); let mut b = Vec::new(); let c = shared_moved(&ch, &all, &p.0, &mut b); c } else { 0 };
+    let mut peak = e;
     let nobw0 = NOBLE.get().copied().unwrap_or(0.0);
     let mut nobt: i32 = if nobw0 > 0.0 { (0..nn()).filter(|&i| closed(&ch, i)).count() as i32 } else { 0 };
     let mut bestc = e as f64 - nobw0 * nobt as f64; let mut bestnob = nobt;
@@ -683,6 +700,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let nobw = NOBLE.get().copied().unwrap_or(0.0);
         if nobw > 0.0 { noble_set(&ch, &mv, &mut nset); }
         let nob_before = if nobw > 0.0 { noble_count(&ch, &nset) } else { 0 };
+        let pullw = PULL.get().map(|p| p.1).unwrap_or(0.0);
+        let sh_before = if pullw > 0.0 { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) } else { 0 };
         let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
         let br_before = if bg > 0.0 { ch.breathe(&moved, ph, blam) } else { 0.0 };
         if !ch.apply(&mv, &mut old) {
@@ -694,10 +713,11 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let dbr = if bg > 0.0 { ch.breathe(&moved, ph, blam) - br_before } else { 0.0 };
         for &i in &moved { ch.mark[i] = false; }
         let dnob = if nobw > 0.0 { noble_count(&ch, &nset) - nob_before } else { 0 };
-        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64;
+        let dsh = if pullw > 0.0 { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) - sh_before } else { 0 };
+        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64 - pullw * dsh as f64;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             if isroom { let c = mv.iter().filter(|&&(i, _)| old.iter().any(|&(j, q)| j == i && q != ch.p[i])).count(); if c > 0 { rst[3] += 1; rst[4] += c as u64; } }
-            e += de;
+            e += de; sht += dsh; if e > peak { peak = e; }
             emp += demp;
             acc += 1;
             stat[what][1] += 1;
@@ -714,6 +734,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     if tidy > 0.0 { assert_eq!(emp, ch.empties_all(), "running empty-face count drifted from a full recount"); }
     if kick > 0 { eprintln!("after kick, best reached {}", after_kick); }
     if nobw0 > 0.0 { assert_eq!(nobt, (0..nn()).filter(|&i| closed(&ch, i)).count() as i32, "closed-shell count drifted"); eprintln!("noble: kept fold has {} closed-shell beads, energy {}", bestnob, best); }
+    if let Some(p) = PULL.get() { let all: Vec<usize> = (0..nn()).collect(); let mut b = Vec::new();
+        assert_eq!(sht, shared_moved(&ch, &all, &p.0, &mut b), "shared-contact count drifted");
+        eprintln!("pull: route peak energy {}, final energy {}, shared {} of {} target contacts", peak, e, sht, p.0.len()); }
     if rst[0] > 0 { eprintln!("room: {} proposed, {} walked through, {} changed a bead, {} accepted with change (mean {:.1} beads moved), final {}", rst[0], rst[1], rst[2], rst[3], rst[4] as f64 / rst[3].max(1) as f64, e); }
     if codons {
         let nm = ["U pull", "C pull@H", "A regrow", "G regrow@H"];
@@ -794,6 +817,15 @@ fn main() {
         }
         None => { SEQ.set((0..731).map(hydro).collect()).unwrap(); "N1-731".to_string() }
     };
+    if let Some(i) = a.iter().position(|s| s == "--pull") {
+        let txt = fs::read_to_string(&a[i + 1]).expect("read pull target");
+        let nums: Vec<i32> = txt[txt.find("\"coords\"").unwrap()..].split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect();
+        let t: Vec<[i32; 3]> = nums.chunks(3).take(nn()).map(|c| [c[0], c[1], c[2]]).collect();
+        let ht: Vec<bool> = SEQ.get().expect("seq before pull").clone(); let l = tl().max(1); let mut set = std::collections::HashSet::new();
+        for i in 0..nn() { if !ht[i] { continue; } for j in (i + 2)..nn() { if !ht[j] { continue; }
+            let dd: i32 = (0..3).map(|k| { let x = (t[i][k] - t[j][k]).rem_euclid(l); x.min(l - x) }).sum(); if dd == 1 { set.insert((i * 1000 + j) as u64); } } }
+        PULL.set((set, a[i + 2].parse().unwrap())).unwrap();
+    }
     let start: Vec<[i32; 3]> = match a.iter().position(|s| s == "--from").and_then(|i| a.get(i + 1)) {
         Some(f) if f != "serpentine" => {
             let txt = fs::read_to_string(f).expect("read start fold");
