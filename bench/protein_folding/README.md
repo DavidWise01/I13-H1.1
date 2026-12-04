@@ -2158,3 +2158,5 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - What the readings show: the record (line 1) has the least waste of any fold in the book (47); the spin, force and cone folds waste 57–123, because their scores reward other things.
 
 **LEDGER v0+85:** about 12 calls. I-13: threading ×18 (137k steps each), 1 SHA line (3.9M). Python: identity on 182 folds; 177 exhaustive searches (largest batch about 4.6 min). **Waste:** a dead line in the known-good builder, removed before the batches; one batch outran the call's wait and finished in the background.
+
+**Correction to v0+85 (2026-12-04):** the batches searched **156** chains (36 + 90 random, 30 sticky-rich), 157 with the known-good, not 177 as the ledger line says. Caught by me after the ad posted; ad corrected on the rack.
