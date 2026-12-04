@@ -1,0 +1,74 @@
+import json, html
+LAW=[
+ ("System","dφ/dt = i_dc + i_ac·sin t − sin φ − b·sin 2φ  (i_ac = 1.2 unless noted). A p/q lock is a current window where the q-fold map has a fixed point."),
+ ("The law","width(p/q, b) = 4b·|ĝ_q| / (dα/di_dc) · (1 + c(q)·b² + c₄·b⁴ + …)"),
+ ("The wave","|ĝ_q| = 4·e^(−κq)·∫₀^∞ Im θ′(t₀(s))·e^(−qs) ds  →  4π·q⁻²·e^(−κq)"),
+ ("Where it comes from","g jumps across a cut by Δg = −4πi·dθ/dt₀; two mirror singular moments, t₀ and π − t̄₀, land on each cut point; their growing parts cancel and leave 2i·Im."),
+ ("The b² term","c(q) = Re(R₃,q/R₁,q) + ½·Im(R₂,q/R₁,q)² + ⟨u′²⟩ − (d m₂/d i_dc)/(qα′) + shift + curvature, all as Fourier sums from a second-order normal form."),
+]
+CONST=[
+ ("κ = |Im θ_c|","0.24746 (i_ac 1.2), 0.28102 (i_ac 1.0)","LIT"),
+ ("θ_c","−0.18467 + 0.24746i (escape of the singular moment to −i∞)","LIT"),
+ ("Escape rate and coefficient","1, and (i_ac/2)·sin x₀: 0.58514 predicted vs 0.58508 fitted","LIT"),
+ ("Jump of the push","Δg = −4πi·dθ/dt₀, to 5e-11","LIT"),
+ ("Waves, zero parameters","predicted/measured = 1 to 1e-8 (q 110–460)","LIT"),
+ ("Ceiling of F","h∞ = Im c − i_dc·π/2 = π (3.14159265396); F∞ = 4π; π again at i_ac 1.0","LIT"),
+ ("Mean push ĝ₀","0 (1.7e-12): no first-order centre shift","LIT"),
+ ("Centre shift","−b²·m₂/(qα′), m₂ = −1489.51 at q = 144; 7e-7 against measurement","LIT"),
+ ("First-order lock wave","A₂/A₁ purely imaginary: 105.71i, 187.25i, 305.42i at q = 55, 89, 144","LIT"),
+ ("c(q)","148.90, 365.64, 568.06, 1137.20, 1817.12, 3288.61, 5314.53, 9118.14 (q = 55 … 1597)","LIT"),
+ ("Closed form vs lock edges","agree to 2e-7 at q = 55, 89, 144","LIT"),
+ ("Jacobian ⟨u′²⟩","8.41 at every lock","LIT"),
+ ("Singular point motion","s₁ = −0.477930 − 0.776232i; s₂ = −5.92399 − 0.60447i (from the escape)","LIT"),
+ ("Higher pushes","ĝ₂/ĝ₁ ≈ 0.92q, ĝ₃/ĝ₁ ≈ 0.42q²: same singular point, one more power of q each order","LIT"),
+ ("Cassini zigzag","modes n ≡ ±q_(k−1) mod q: switched off, the zigzag is gone; flipped, it reverses","LIT"),
+ ("c₄","≈ 5e4 (q 55, 89), ≈ 6e5 (q 233); read off, not derived","AMBER"),
+ ("Ceiling of c/q","C∞ ≈ 6.2–6.3 ± 0.15; side-by-side extrapolation, not derived","AMBER"),
+]
+CALLS=[
+ ("34/55, b = 0.01","first-order law","6.14310e-12","6.23779e-12","1.5e-2","blind (first-order era)"),
+ ("89/144, b = 1e-3","first-order law","2.61982e-23","2.62131e-23","5.7e-4","blind, committed 7717976"),
+ ("89/144, b = 1e-4","first-order law","2.619824e-24","2.619839e-24","5.7e-6","blind, committed 7717976"),
+ ("89/144, both b","with c = 568.06","2.62131211e-23 / 2.6198388e-24","same","1.5e-7 / 1.3e-8","retro"),
+ ("55/89, b = 0.006","with c = 365.64","3.27605e-16","3.27626e-16","6.5e-5","blind, committed 9ea5b04"),
+ ("34/55, b = 0.01","with c = 148.90","6.23457e-12","6.23779e-12","5.2e-4","retro"),
+ ("144/233, b = 0.002","with c = 1137.20","5.64078e-33","5.64083e-33","9.4e-6","blind, committed 20352a4"),
+]
+FORE=[
+ ("c/q at 377 below 233's 4.88","4.82","held"),
+ ("c/q at 987: ceiling model 5.451 vs growth model 5.695 (bcb0661)","5.385","ceiling model nearer"),
+ ("c/q at 1597 in (5.385, 5.76) (f545653)","5.709","held"),
+ ("Im s₂ at scale q = 1597 in (−1.46, −0.60)","−1.22","held"),
+ ("Combination at 1597 = 6.00 ± 0.03","6.20","failed"),
+]
+DEAD=[
+ ("F = Y^r with r ≈ 0.75 as the law","r → 0; F climbs to 4π","derivation","115–118"),
+ ("One mirror root alone","misses the waves by 3.6%","control","120"),
+ ("Centre shift linear in b","ĝ₀ = 0; the shift is b²","derivation","122"),
+ ("|q-th wave| of the iterated map as the lock size","−18,000: coordinates smear it at (qb)²","sign and size","123/124"),
+ ("Third-order truncated map near q·b ≈ ½","+0.48%, worse than the b² law","measurement","126"),
+ ("“The series sums, so the law reaches b ~ 1/q”","the summed factor is a phase","derivation","126"),
+ ("Singular point moves by +b·J","it moves by −b·J","escape integration","126 → 131"),
+ ("Split c into fold and push","pieces ~q², non-separable","closed form","128"),
+ ("c/q → about 5","5.39 at 610 and 987, still climbing","measurement","129"),
+ ("C∞ ≈ 9","the fit assumed a pure 1/ln q approach","derivation","129 → 131"),
+ ("q = 377 row at 1024 samples","aliased modes, amplified at θ*","check","131"),
+ ("Combination settled at 6.00; C∞ ≈ 5.76","read across the Cassini zigzag; 6.20 at 1597","forecast","131 → 134"),
+]
+RULES=["Never read a limit across the Cassini zigzag: compare same-side locks only.",
+ "Commit the forecast before the run; give it a margin.",
+ "Lock edges are coordinate-free; wave sizes are not, past first order.",
+ "In φ the lobes are ~4× narrower than in θ: at least 7 samples per lobe.",
+ "Debug with the harness's own numbers (binary double, not decimal).",
+ "Sampling points must exceed twice the highest Fourier mode used, more when evaluating at θ*."]
+OPEN=["Derive the combination's limit, one Cassini side at a time, as a regularised sum at θ*.",
+ "Derive c₄ (b⁴).","q = 2584 to pin the above side (~1 hour)."]
+json.dump(dict(LAW=LAW,CONST=CONST,CALLS=CALLS,FORE=FORE,DEAD=DEAD,RULES=RULES,OPEN=OPEN),open('sheet.json','w'),ensure_ascii=False,indent=1)
+md=["# The lock-width law — banked","","Stamped sheet. LIT = verified, AMBER = constructed, DEAD = disproven.","","## The law"]
+md+= [f"- **{a}:** {b}" for a,b in LAW]
+md+=["","## Derived constants","","| Quantity | Value | Stamp |","|---|---|---|"]+[f"| {a} | {b} | {c} |" for a,b,c in CONST]
+md+=["","## Blind and retro calls","","| Lock | Law used | Predicted | Measured | Miss | Status |","|---|---|---|---|---|---|"]+[f"| {' | '.join(r)} |" for r in CALLS]
+md+=["","## Forecasts","","| Forecast | Result | Outcome |","|---|---|---|"]+[f"| {a} | {b} | {c} |" for a,b,c in FORE]
+md+=["","## Retractions (DEAD)","","| Claim | Why it died | Caught by | Issue |","|---|---|---|---|"]+[f"| {' | '.join(r)} |" for r in DEAD]
+md+=["","## Rules learned"]+[f"- {r}" for r in RULES]+["","## Open"]+[f"- {r}" for r in OPEN]
+open('LAW.md','w').write('\n'.join(md)+'\n'); print('\n'.join(md)[:600])
