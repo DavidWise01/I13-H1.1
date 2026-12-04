@@ -110,3 +110,17 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | **C∞ = 6.116** (= 5.7519 + 0.3643) | independent free-limit check 6.120–6.124 | **LIT** (lifted from AMBER) |
 | "The gap falls like ~3/ln q" (v0+1) | the gap falls like (ln q)²/q; a 1/ln q fit gives limits 6.66/7.01 with residuals 3e-2/6e-2 | DEAD |
 | Coefficient of (ln q)²/q from the lock wave's prefactor | measured ≈ 14–24 by fit form and side; not derived | AMBER |
+
+---
+## v0+3 — 2026-12-04 — the gap's coefficient, narrowed (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| Free-limit fits of c_NF/q to q = 317811 | 5.7514–5.7536 vs derived 5.7519 (0.03%) | LIT |
+| gap·q/(ln q)², q = 1597 … 317811 | 11.8–12.1 (below the golden mean), 15.7–16.2 (above); flat to 3% | LIT (as effective values) |
+| Asymptotic coefficient of (ln q)²/q | fits with an ln q/q or 1/q term leave it at 9–15 (below), 12–17 (above): degenerate | AMBER |
+| Mechanism "gap = k·(Re u′(θ*))²/q" (Re u′ grows like 2π ln q via the climb) | k drifts 38% while gap·q/(ln q)² is flat to 3% | DEAD |
+| Re u′(θ*) slope in ln N tracks the climb 2n²L(n) | 4.47/4.47 (n = 10³) … 5.28/5.30 (n = 10⁶), heading for 2π | LIT |
+| Side difference of the gap comes from the Cassini modes | modes off: below 12 → 17–19; above 16 → 15–16 | LIT |
+| "12 below, 16 above" as constants | base piece (Cassini off) drifts down (18.7 → 17.2; 16.1 → 14.7); flatness is a cancellation of drifts | DEAD as asymptotic coefficients |
+| above/below ratio of effective coefficients | 1.32–1.36 | AMBER |
