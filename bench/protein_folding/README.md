@@ -2475,3 +2475,25 @@ Called before running: the 253s rarely drop to 254; long walks find a second pas
 - Bottoms 224–243 (mean 232.8); **none at 254 or deeper**; 17–72% shared with the record; no two the same (highest 48%): at least 145 more valleys (I-13). Deep valleys sit near the record, not far out.
 
 **LEDGER v0+96:** about 12 calls. Runner: 12 nudges × 30 s, 2 patient × 60 s, 2 long walks × 300 s, 30 × (10 + 10) s (≈ 30 min). I-13: referee 4, readings 2, SHA 2, recapture 1. **Waste:** none caught. **The bracket is now 255–301.**
+
+---
+## v0+97 (2026-12-04): the 255 plateaus, why the nudge worked, and the road again from 255
+
+Called before running: the plateau holds tens of 255s; lower bottoms rarely or never reach 255; 256 possible but unlikely.
+
+### The 255 plateaus (60 snapshots at heat 0.15 from each sealed 255) [LIT]
+- From line 22's fold: 51 of 60 at 255, **21 distinct contact sets**, none above 255 (range 254–255). From line 23's: 48 at 255, **5 distinct**, range 252–255. With v0+96's: **29 distinct 255s.**
+- Within a plateau every pair shares ≥ 95%; across them at most 71%: **two separate plateaus.**
+
+### Why nudging the 253s worked [LIT counts · AMBER reading]
+- **Controls,** same protocol (1 or 2 kicks, cool 30 s, 2 seeds × 2 threads) on three lower bottoms of the same 59: **250 → best 251; 246 → 248; 240 → 243. None reached 254.**
+- Static: the two winners ranked 1st and 2nd of 59 by depth; by overlap with the old record only 14th (70%) and 2nd (82%); the most record-like bottom (#56, 82%) sat at 248. I-13 readings: winner bottom 10 had the most closed beads (30; bottom 11: 25; controls 21–24) and the least binding waste (48 vs 51–61).
+- **Read:** a nudge usually buys one or two contacts, so it breaks the record from bottoms already within about two of it. But see the road below: once, a 250 bottom reached 255.
+
+### The road again, from 255 (30 shoves of 8 kicks → cold slide → nudge the 2 best bottoms) [LIT]
+- Bottoms 231–250 (best five: 250, 248, 247, 247, 247); no 253s this time.
+- Nudging the 250 (road bottom 15): 253, 247 · 249, 246 · 253, **255** · 251, 253; the 248 (bottom 20): 246–251. **No 256.**
+- **The 255 it found is a third distinct 255:** at most 77% like any of the 29 known (74% / 60% with lines 22 / 23). Runner = I-13 referee = mirror = 255. **Sealed BOOK line 24** `torus_plain_255_c`, read into READINGS_V0P1, link re-derived by I-13 SHA-256: CHAIN_MATCH 1.
+- So the 250 → 255 jump happened once in 8 threads here, against 0 of 8 for the 250 control: nudges are usually small but not always.
+
+**LEDGER v0+97:** about 11 calls. Runner: 2 × 60 s snapshots, 12 control nudges, 30 × 20 s road, 8 road nudges (≈ 22 min). I-13: threading 5, referee 1, readings 1, SHA 1. **Waste:** the road's top-5 bottom list went to stderr and was never printed; recomputed from the files.

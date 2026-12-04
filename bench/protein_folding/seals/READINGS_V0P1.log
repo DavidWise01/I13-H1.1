@@ -22,3 +22,4 @@
 21 torus_plain_family5_254 fold=1e4e2b4b3c19161c contacts=254 bind_waste=47 other_waste=55 bind_closed=11/20 closed=26/32 3541611340f85031
 22 torus_plain_255 fold=8356688b11092ed4 contacts=255 bind_waste=46 other_waste=54 bind_closed=13/20 closed=28/32 b578a4384c93d4a9
 23 torus_plain_255_b fold=c360a0d383b2476a contacts=255 bind_waste=46 other_waste=54 bind_closed=13/20 closed=27/32 3a2e311d77bed99a
+24 torus_plain_255_c fold=ab7c37744803f3d6 contacts=255 bind_waste=46 other_waste=54 bind_closed=11/20 closed=27/32 9842598657533542
