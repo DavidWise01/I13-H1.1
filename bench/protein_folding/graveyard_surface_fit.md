@@ -1,0 +1,6 @@
+# TOMBSTONE: predicting the 300-bead best from small exact chains with a surface law (2026-12-04)
+- WHAT IT WAS: first-principles shape. The sticky core's skin grows like a surface (n^(2/3)) while the ceiling grows like n, so the overshoot should shrink like n^(-1/3). Fitted in I-13 (`overshoot_fit.i13`) to the exact means at 12, 16, 20, 24 beads, two forms: r = 1 + a n^(-1/3), and (rethought) wasted fraction f = 1 - 1/r = c n^(-1/3).
+- KILLED BY: our own record. Form 1 predicts 209 at 300 beads, form 2 predicts 242; a sealed fold of 254 exists, so the truth is at least 254. MODEL_FALSIFIED_BY_RECORD = 1 (the flag reads 0 on a gentle synthetic curve, so it can say no).
+- CAUSE: f·n^(1/3) is not constant on the data (1.49, 1.35, 1.25, 1.07): waste falls faster than a surface law at 12–24 beads (fitted exponent 0.79). Chains this small are not yet in the surface regime; the 20- and 24-bead means are also biased to the easier chains (8 of 12, 10 of 30 settled), and they are open-lattice while the record is on a torus.
+- REPLACED BY: a bracket, not a prediction: truth between 254 (a fold we hold) and 301 (the ceiling). Free-exponent fits land at 285 and 298, i.e. they say nothing firm.
+- WHY IT'S KEPT: a first-principles shape, a clean fit, a known-good passed, and still wrong, because the regime was wrong. The record falsified it in one line.

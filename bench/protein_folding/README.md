@@ -2192,3 +2192,33 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - It had reached the rack unwitnessed on its first post: the poster only witnessed logs it had seen before. **Poster v0+4:** a text log's first post must now verify its chain from genesis. Known-bad (a broken-chain log) refused, code 3; the old v0 would now be refused too.
 - **Fix:** v0 tombstoned (`graveyard_readings_v0.md`, log kept at `archive/graveyard_readings_v0.log`); `readings_v0p1.sh` re-read all 18 lines into `seals/READINGS_V0P1.log` under the house rule; Python verifies the chain on all 19 lines. The v0 copy stays on the rack, superseded.
 - **Scoreboard:** caught by a control, not a person.
+
+---
+## v0+87 (2026-12-04): open chains settled backwards, proofs pushed to 24 beads, the overshoot fit falsified by the record
+
+**Concept flag:** a warm start ("start each budget from the last fold found") speeds up finding a YES but cannot shorten a NO: a NO proof covers every fold. What helps for free: **a chain read backwards is the same problem**, and the search prunes very differently from the other end. Each chain now races forwards against backwards; the first decided answer wins.
+- **Check:** backwards agrees with forwards on 30 of 30 proven chains (K = 1).
+- **Why it can be dramatic:** chain `PPPHPHPPPHPPPPPPPPHPPPPP` has one binding sticky bead needing 4 sticky partners and only 3 exist on the whole chain. Backwards, that bead is placed 6th and the shortage shows at once (NO in 31 folds); forwards it comes 19th and 2B folds are not enough. **Fix (recommended):** a static lower bound on waste (partners available per binding bead, counted from the sequence) before any search.
+
+### Open chains (K = 0, race, 1B folds each direction) [LIT per chain]
+- 5 of 6 settled, all NO (31, 7, 15,722, 9,466,645, 6,257 folds; four of them backwards; the sticky-rich one included). 1 stays open (`PPHPHHHPPPHPHHPPHPHPHPHPHPPPHH`).
+- **Perfect-fold tally, all 156 chains: 154 NO, 1 YES, 1 open.**
+- Driver bug: the first race read one finished search's output twice (empty the second time) and crashed after 4 chains; fixed to read each once, restarted from the 5th; the 4 results kept.
+
+### Exact best pushed out (race, 20M folds per K per direction)
+| n | solved | unsettled | mean ceiling / best |
+|---|---|---|---|
+| 12 | 12 | 0 | 2.856 |
+| 16 | 11 | 0 | 2.149 |
+| 20 | 8 | 0 | 1.856 |
+| 24 | 10 | 20 | 1.587 |
+| 28, 30 | 1 each | 9 each | too few to use |
+- Past 20 beads most ladders run out of budget; the 24-bead mean is the easier third.
+
+### Fit and predict [DEAD as a prediction · AMBER bracket]
+- `overshoot_fit.i13`: shape from first principles (skin ∝ n^(2/3), ceiling ∝ n ⇒ overshoot ∝ n^(−1/3)), scale by least squares, cube roots by Newton. Known-goods: synthetic a = 2 recovered (1.99999…), synthetic c = 1.5 recovered; the falsified flag reads 1 or 0 as it should.
+- **Form 1** r = 1 + a·n^(−1/3): a = 2.95 → **209** at 300. **Form 2 (rethought)** f = 1 − 1/r = c·n^(−1/3): c = 1.31 → **242**. **Both below the sealed 254: falsified by the record.** Python agrees.
+- **Why:** f·n^(1/3) = 1.49, 1.35, 1.25, 1.07, not constant: at 12–24 beads waste falls faster than a surface law (exponent 0.79). Free-exponent fits say 285 (on f) and 298 (on r): no firm number.
+- **Honest answer:** the 300-bead best is between **254** (a fold we hold) and **301** (the ceiling). Tombstone: `graveyard_surface_fit.md`.
+
+**LEDGER v0+87:** about 13 calls. Rust: 6 open chains × 2 directions × up to 1B folds; 50 ladders × 2 directions × 20M per K; 30 backward checks. I-13: 5 fit runs (~26k steps each). **Waste:** one driver crash (double read), restarted with no lost results.
