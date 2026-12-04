@@ -1,0 +1,19 @@
+0 GENESIS book_head=e852f6d7413bc6f9 330497277294dee9
+1 torus_plain fold=0b8bb17166d3fabd contacts=254 bind_waste=47 other_waste=55 bind_closed=12/20 closed=26/32 9f306d61130cb61b
+2 forces fold=53ede874d2170823 contacts=219 bind_waste=82 other_waste=90 bind_closed=11/20 closed=21/32 23ca6f11cb5af108
+3 forces_weighted fold=b7b8cc6caf30698b contacts=209 bind_waste=92 other_waste=100 bind_closed=8/20 closed=16/32 1e6d63a18ec39c46
+4 gyroscope fold=513b8cc079207930 contacts=178 bind_waste=123 other_waste=131 bind_closed=3/20 closed=5/32 3ddcaa7e5598def8
+5 precession fold=32522d04ab875245 contacts=199 bind_waste=102 other_waste=110 bind_closed=6/20 closed=11/32 379a4f62f0958353
+6 dice_rgb fold=f8b72275469b9ed5 contacts=228 bind_waste=73 other_waste=81 bind_closed=9/20 closed=17/32 72c0619b22834470
+7 pinwheel_rgb fold=df2cef009cf0b41b contacts=222 bind_waste=79 other_waste=87 bind_closed=12/20 closed=18/32 04cdbf7afdf40f7b
+8 gate_lopsided fold=4ef5959f77b0670d contacts=206 bind_waste=95 other_waste=103 bind_closed=8/20 closed=14/32 a22ee7476a32d4ef
+9 gate_fair fold=e7c83879cd66865d contacts=217 bind_waste=84 other_waste=92 bind_closed=8/20 closed=13/32 78d978e0fbeb75de
+10 bits3 fold=78690958b5a3d678 contacts=212 bind_waste=89 other_waste=97 bind_closed=6/20 closed=11/32 d0af11b069b226d8
+11 precession_patience fold=b044471996bae327 contacts=201 bind_waste=100 other_waste=108 bind_closed=6/20 closed=11/32 8574b6422da99e41
+12 gate_fair_patience fold=834f0373d689f440 contacts=220 bind_waste=81 other_waste=89 bind_closed=10/20 closed=14/32 63eac254b94499a7
+13 cone_90 fold=ac64837cf142006d contacts=190 bind_waste=111 other_waste=119 bind_closed=2/20 closed=5/32 f47669fe262497ec
+14 cone_magic fold=b213ad0af5cd6b5a contacts=212 bind_waste=89 other_waste=97 bind_closed=10/20 closed=17/32 156c4e06302509e4
+15 cone_45 fold=5032296ff58bd499 contacts=214 bind_waste=87 other_waste=95 bind_closed=8/20 closed=16/32 f7d0a682029b9ab5
+16 entangled fold=44a6ef57a11c9b3b contacts=214 bind_waste=87 other_waste=95 bind_closed=5/20 closed=11/32 2493034f7d3e7fc3
+17 twins_dimer fold=d484d5aafcc6751f contacts=208 bind_waste=93 other_waste=101 bind_closed=5/20 closed=9/32 ad5a64c8ecd500b7
+18 twins_alternating fold=7cd1391173152fa1 contacts=244 bind_waste=57 other_waste=65 bind_closed=10/20 closed=24/32 0e4bcd33c2b6ce5e

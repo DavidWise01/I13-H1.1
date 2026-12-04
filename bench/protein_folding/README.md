@@ -2186,3 +2186,9 @@ Called before running: entangled and independent spins within 5%; blind −254 f
 - **Read:** the ceiling's overshoot falls as chains grow (2.86 → 2.15 → 1.86 exact; about 1.3 at 30–120 beads from earlier searches; 1.19 for the 300-bead record). Perfect stays out of reach at every size measured; the ceiling just gets less loose.
 
 **LEDGER v0+86:** about 11 calls. Rust: 16 chains × up to 500M folds, 156 × up to 50M, 36 exact-best ladders, 30 sticky × up to 500M. Python: 12 brute-force checks. **Waste:** one parser index error (the fold read as the contact count), fixed before any result; the "22" count error from last turn, corrected above.
+
+### v0+86 addendum (2026-12-04): the rack's chain gate refused READINGS v0 [control caught it]
+- Posting the next ad, the rack's second witness gate refused `seals/READINGS.log` (code 3): the house rule chains a text log's first line from the word "genesis", and v0 hashed its genesis line alone. The I-13 prefix witness had passed it.
+- It had reached the rack unwitnessed on its first post: the poster only witnessed logs it had seen before. **Poster v0+4:** a text log's first post must now verify its chain from genesis. Known-bad (a broken-chain log) refused, code 3; the old v0 would now be refused too.
+- **Fix:** v0 tombstoned (`graveyard_readings_v0.md`, log kept at `archive/graveyard_readings_v0.log`); `readings_v0p1.sh` re-read all 18 lines into `seals/READINGS_V0P1.log` under the house rule; Python verifies the chain on all 19 lines. The v0 copy stays on the rack, superseded.
+- **Scoreboard:** caught by a control, not a person.
