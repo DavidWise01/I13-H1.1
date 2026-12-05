@@ -1,0 +1,39 @@
+// HOLES v0 (2026-12-05): hand-written I-13. The empty cells: how many are sealed, and what lines the empty space?
+// A sealed hole is an empty cell whose six neighbours are all balls. Every face of an empty cell touches another empty cell or a ball;
+// the faces touching sticky balls are exactly the sticky faces open to air, so they must equal the face meter's 37 for the record.
+// Header: OCC[512] (0 empty, 1 plain, 2 sticky), N0..N5. Out: EMPTY, SEALED, LINED_PLAIN, LINED_STICKY.
+// Known-good: EMPTY = 212, LINED_STICKY = 37 (face room v0's S_EMPTY).
+def nb(I k, I c) {
+    if k == 0 { -> N0[c] }
+    if k == 1 { -> N1[c] }
+    if k == 2 { -> N2[c] }
+    if k == 3 { -> N3[c] }
+    if k == 4 { -> N4[c] }
+    -> N5[c]
+}
+def around(I c, I k, I a) {
+    if k >= 6 { -> a }
+    I o <- OCC[nb(k, c)]
+    I u <- a
+    if o == 0 { u[0] <- u[0] + 1 }
+    if o == 1 { u[1] <- u[1] + 1 }
+    if o == 2 { u[2] <- u[2] + 1 }
+    -> around(c, k + 1, u)
+}
+def cells(I c, I t) {
+    if c >= 512 { -> t }
+    I u <- t
+    if OCC[c] == 0 {
+        I f <- around(c, 0, [0, 0, 0])
+        u[0] <- u[0] + 1
+        if f[0] == 0 { u[1] <- u[1] + 1 }
+        u[2] <- u[2] + f[1]
+        u[3] <- u[3] + f[2]
+    }
+    -> cells(c + 1, u)
+}
+I T <- cells(0, [0, 0, 0, 0])
+I EMPTY <- T[0]
+I SEALED <- T[1]
+I LINED_PLAIN <- T[2]
+I LINED_STICKY <- T[3]

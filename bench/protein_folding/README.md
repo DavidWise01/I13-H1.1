@@ -2988,3 +2988,31 @@ New I-13 meter `ledger512.i13` + `ledger512.sh FOLD CLAIM` (Python agrees on eve
 - **Wall shadows** (cells covered when the fold is projected along each axis): 51, 64 and 56 of 64; 171 of 192 in all. Not 512.
 
 **LEDGER v0+117:** about 4 calls. I-13: ledger ×2 (record, known-bad). Python: the edge mirror and wall shadows. No search runs.
+
+---
+## v0+118 (2026-12-05): the empty space is one network with one sealed hole; the best fresh starts are already at their local tops; polishing alone has a narrow bowl, and cooling is what brings a fold home
+
+Called before running: (A) the empty space is mostly one connected network that wraps the box, few sealed holes, ~70%; (B) polished fresh-start folds stop between 246 and 252, ~70%; (C) light damage polishes home to the record, heat ≥ 0.8 lands elsewhere, ~60%. **(A) held. (B) held only trivially: none moved at all. (C) missed: even the lightest damage did not come home.** Archive: `archive/torus/well25/`.
+
+### (A) The shape of the empty space (the record) [LIT]
+- **212 empty cells in 2 pieces: one of 211 cells, and one sealed single hole.** The big piece wraps around the box along x and z (not y): a continuous sheet of empty space between periodic images of the fold.
+- The sealed hole is lined by 2 sticky and 4 plain balls.
+- Empty-cell faces touch **275 plain balls and 37 sticky**: plain balls line the void. 37 = v0+104's sticky faces to air, counted from the empty side.
+- New I-13 meter `holes.i13`: EMPTY = 212, SEALED = 1, LINED_PLAIN = 275, LINED_STICKY = 37 (Python agrees; the component and wrap test are Python).
+
+### (B) Polishing the best fresh starts (windows ≤ 8, pairs ≤ 4) [LIT · no climb]
+- 251, 248, 248, 247, 246, 245 and the 248 climber: **no gain on any.** Each region's best fold is already at its local top; another bowl, if higher, is not reached by polishing what we have.
+
+### (C) How wide is the record's bowl, for exact polishing alone? (10 s held at one heat, the fold taken as it is, then polished with windows ≤ 8 and pairs ≤ 4) [LIT · missed]
+
+| heat held | damaged to | polished to | steps |
+|---|---|---|---|
+| 0.4 | 241, 239 | 243, 242 | 2, 3 |
+| 0.6 | 188, 187 | 209, 206 | 11, 12 |
+| 0.8 | 142, 155 | 188, 192 | 24, 16 |
+| 1.0 | 149, 133 | 189, 188 | 25, 21 |
+
+- **Nothing comes home, not even from 241.** I-13 referee: the 0.6 polish legal at 209, the 0.4 polish legal at 243.
+- Compare v0+116: melted to 248 **and cooled**, the fold polished back to the record three times out of three. Read [AMBER]: polishing alone has a narrow bowl; a hot snapshot is disordered in many places at once, which windows of 8 beads and pairs of 4 cannot undo. **Cooling does the coarse work; polishing only finishes it.**
+
+**LEDGER v0+118:** about 8 calls. Runner: 8 × 10 s holds. Exact search: 140 polish steps (windows ≤ 8, pairs ≤ 4). I-13: holes ×1, referee ×2. Python: components, wrap test, polish bookkeeping.
