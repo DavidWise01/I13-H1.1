@@ -84,3 +84,51 @@ mirror. 766,139,110 and 670,365,674 VM steps.
   "a zero-temperature object" survives. Only the number moved, by four decades.
 - **Caveat on the criterion.** "1 slip per 100 periods" depends on the observation length: slips are a rate. A longer
   window would lower every gamma*. The exponent is the more robust quantity.
+
+## v0+2 (2026-12-05): melting a fractional lock directly
+
+The golden locks are fractional: they exist only because of the second harmonic, `- b sin 2phi`. So the 1/2 step was
+melted on its own mechanism. `noise.py` now carries the b term (in I-13 and in the mirror). At b = 0 it reproduces the
+v0 result exactly; the regression check is a b = 0 seed 11 run at gamma 0.1.
+
+**The step.** At i_ac = 1.2 the 1/2 step has zero width at b = 0, and grows with b (`width_half.py`):
+b = 0.1: 0.0223 · b = 0.2: 0.0478 · b = 0.4: 0.1020.
+
+**Predictions and corrections were written before each run** (`half_prediction.txt`):
+- A first I-13 pass started its gamma ladder too high: everything from 0.005 up was already melted. Its b = 0.1 run also
+  crashed, because two parallel runs wrote the same temporary program file. The other two runs of that pass still
+  matched their mirrors 160 / 160, so the collision touched only b = 0.1. That pass is superseded. The file is now
+  per process.
+- A numpy rehearsal (64 realisations, `rehearse_half.py`) found the fractional lock moves in **half slips**: its two
+  period-2 sub-states differ by pi. Counts therefore come in steps of 0.5.
+
+**Final runs in I-13:** gamma 0 to 0.01, **8 seeds**, 100 periods (10 programs of 10). **1,440 / 1,440 programs
+bit-identical**, 5.47 billion VM steps.
+
+| gamma | 0.0005 | 0.001 | 0.002 | 0.005 | 0.01 |
+|---|---|---|---|---|---|
+| b 0.1 (width 0.022) | 0.05 | 0.39 | 0.40 | 1.50 | 2.15 |
+| b 0.2 (width 0.048) | 0.00 | 0.09 | 0.41 | 1.00 | 2.49 |
+| b 0.4 (width 0.102) | 0.00 | 0.07 | 0.38 | 1.04 | 1.12 |
+
+(mean |slips| per 100 periods)
+
+**Against the integer law, at two thresholds** (`scaling_half.txt`):
+
+| threshold | 1/2 step gamma* (b .4 / .2 / .1) | integer law at the same widths | fractional more fragile by |
+|---|---|---|---|
+| 1 slip / 100 periods | 0.0048 / 0.0050 / 0.0036 | 0.044 / 0.028 / 0.017 | 4.7x to 9.2x |
+| 0.25 slips / 100 periods | 0.0016 / 0.0015 / 0.0008 | 0.014 / 0.007 / 0.0036 | 4.5x to 8.7x |
+
+- **LIT:** at the same width, the fractional lock melts 5 to 9 times sooner than an integer step. The integer law does
+  not carry over (DEAD for fractional locks).
+- **The fractional melting point hardly depends on width.** The exponent is 0.19 at one threshold and 0.45 at the other.
+  Doubling b barely moves gamma*, so something other than width sets it, most likely the barrier between the two
+  half-slip sub-states.
+- **The golden-lock estimate cannot be made from these data.** Extrapolated to 34/55 (width 6.2e-12), the four fits give
+  3.5e-10 K, 5e-7 K, 1.1e-6 K and 1.5e-3 K at 1 uA: seven decades of disagreement, decided by which law and which
+  threshold you pick. The 1.5e-3 K end is within reach of a dilution refrigerator. **"The golden locks are a
+  zero-temperature object" is downgraded from AMBER to unsupported.** Both earlier numbers (3e-11 K, then 5e-7 K) are
+  withdrawn.
+- What would settle it: melt locks of higher order (q = 3, 5, 8, ... at fixed b) and follow gamma* up the Fibonacci
+  ladder in q, not in width.

@@ -1,0 +1,8 @@
+--- threshold 0.25 slips / 100 periods
+integer steps  : widths [0.757 0.176 0.072] gamma* [0.0894 0.0161 0.0122] law 0.101*w^0.878
+1/2 step (b .4,.2,.1): widths [0.102   0.04775 0.02225] gamma* [0.00157 0.00149 0.0008 ] integer law predicts [0.0136 0.007  0.0036] ratio [8.7 4.7 4.5] | own law 0.0048*w^0.447
+   34/55 (w 6.2e-12): integer law 3.5e-10 K, fractional law 1.1e-06 K  (at 1 uA, 23.837 K per unit)
+--- threshold 1.0 slips / 100 periods
+integer steps  : widths [0.757 0.176 0.072] gamma* [0.1569 0.0583 0.0371] law 0.182*w^0.619
+1/2 step (b .4,.2,.1): widths [0.102   0.04775 0.02225] gamma* [0.00484 0.00501 0.00363] integer law predicts [0.0443 0.0277 0.0173] ratio [9.2 5.5 4.7] | own law 0.0079*w^0.188
+   34/55 (w 6.2e-12): integer law 5.0e-07 K, fractional law 1.5e-03 K  (at 1 uA, 23.837 K per unit)

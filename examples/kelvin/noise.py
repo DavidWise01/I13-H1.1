@@ -9,7 +9,8 @@ sys.path.insert(0,'/home/claude/infer'); from gen import lit
 sys.path.insert(0,'/home/claude/soa'); from gen_adam import _sqrtz
 I13='/home/claude/i13-h1.1/target/release/i13'
 import os
-IAC,IDC,NS,PER=float(os.environ.get('IAC','1.2')),float(os.environ.get('IDC','1.30')),200,20
+IAC,IDC,NS,PER=float(os.environ.get('IAC','1.2')),float(os.environ.get('IDC','1.30')),200,int(os.environ.get('PER','20'))
+BB=float(os.environ.get('B','0'))
 PI=3.141592653589793; TPI=2*PI; DT=TPI/NS
 LIB='''
 I PI <- 3.141592653589793
@@ -32,17 +33,17 @@ def step(I W, I ST, I j) {
   I W2 <- W
   W2[2] <- 0
   I W3 <- g12(W2, 0)
-  W3[0] <- W[0] + DT * (IDC + IAC * ST[j] - sinr(W[0])) + SQ * W3[2]
+  W3[0] <- W[0] + DT * (IDC + IAC * ST[j] - sinr(W[0]) - BB * sinr(2 * W[0])) + SQ * W3[2]
   -> W3
 }
 def per(I W, I ST, I j) { if j >= NS { -> W } -> per(step(W, ST, j), ST, j + 1) }
 def run(I W, I ST, I p) { if p >= PER { -> W } -> run(per(W, ST, 0), ST, p + 1) }
 '''
 def program(gamma,W):
-    head=f'I NS <- {NS}\nI PER <- {PER}\nI DT <- TPI / NS\nI IDC <- {lit(IDC)}\nI IAC <- {lit(IAC)}\nI GAM <- {lit(gamma)}\n'
+    head=f'I BB <- {lit(BB)}\nI NS <- {NS}\nI PER <- {PER}\nI DT <- TPI / NS\nI IDC <- {lit(IDC)}\nI IAC <- {lit(IAC)}\nI GAM <- {lit(gamma)}\n'
     body=f'I SQ <- sqrtz(2 * GAM * DT)\nI ST <- stab([{", ".join(["0"]*NS)}], 0)\nI R <- run([{lit(W[0])}, {lit(W[1])}, 0], ST, 0)\nI PH <- R[0]\nI SEED <- R[1]\n'
     src=LIB.split('def stab')[0]+head+'def stab'+LIB.split('def stab')[1]+body
-    open('/tmp/claude-0/kel.i13','w').write(src); r=subprocess.run([I13,'run','/tmp/claude-0/kel.i13'],capture_output=True,text=True)
+    open(f'/tmp/claude-0/kel_{os.getpid()}.i13','w').write(src); r=subprocess.run([I13,'run',f'/tmp/claude-0/kel_{os.getpid()}.i13'],capture_output=True,text=True)
     if 'RUN OK' not in r.stdout: raise RuntimeError(r.stdout[-400:]+r.stderr[-400:])
     v=dict(re.findall(r'^(PH|SEED) = (\S+)$',r.stdout,re.M)); return [float(v['PH']),float(v['SEED'])],int(re.search(r'(\d+) step',r.stdout).group(1))
 # ---- mirror, same order
@@ -57,14 +58,14 @@ def mirror(gamma,W):
         for j in range(NS):
             g=0
             for k in range(12): s=math.fmod(16807*s,2147483647); g=g+s/2147483647
-            g=g-6; ph=ph+DTm*(IDC+IAC*ST[j]-m_sinr(ph))+SQ*g
+            g=g-6; ph=ph+DTm*(IDC+IAC*ST[j]-m_sinr(ph)-BB*m_sinr(2*ph))+SQ*g
     return [ph,s]
 if __name__=='__main__':
-    GAMMAS=[float(g) for g in os.environ.get('GAMMAS','0,0.03,0.1,0.2,0.3,0.5,1.0').split(',')]; SEEDS=[11,23,37,41]; out=[]; vm=0; ok=0; n=0
+    GAMMAS=[float(g) for g in os.environ.get('GAMMAS','0,0.03,0.1,0.2,0.3,0.5,1.0').split(',')]; SEEDS=[int(x) for x in os.environ.get('SEEDS','11,23,37,41').split(',')]; out=[]; vm=0; ok=0; n=0
     for gm in GAMMAS:
         for sd in SEEDS:
             W=[0.0,float(sd)]
-            for half in range(5):
+            for half in range(100//PER):
                 W2,s=program(gm,W); vm+=s; M=mirror(gm,W); n+=1; ok+=(W2==M); W=W2
             out.append(dict(gamma=gm,seed=sd,phi=W[0])); print(f'gamma {gm:4}: seed {sd:2d}  phi_end {W[0]:.6f}',flush=True)
     ref={o['seed']:o['phi'] for o in out if o['gamma']==0}

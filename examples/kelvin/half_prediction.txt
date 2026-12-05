@@ -1,0 +1,14 @@
+Written before the fractional runs. The 1/2 step at i_ac = 1.2 exists only with b (width 0 at b = 0, LIT from the scan):
+ b = 0.1: width 0.02225, centre 0.80238;  b = 0.2: 0.04775, 0.81188;  b = 0.4: 0.10200, 0.85125.
+If the integer-step law gamma* = 0.182 * width^0.619 carries over to the fractional mechanism, gamma* =
+ 0.018 (b 0.1), 0.028 (b 0.2), 0.044 (b 0.4).
+
+v0+1, after the first I-13 pass and a numpy rehearsal (64 realisations; rehearse_half.py), before the final I-13 runs:
+ the first pass's ladder started too high (every gamma >= 0.005 was already melted), and the b = 0.1 run hit the
+ 8M-step ceiling at gamma 0.1 (the b term costs a second sine). The fractional lock moves in HALF slips (the two
+ period-2 sub-states differ by pi), so counts come in steps of 0.5. Rehearsal says onset (mean |slips| = 0.25) near
+ gamma ~ 0.001 for all three b, i.e. 10-60x below the integer law's prediction for the same width.
+ Final runs: gamma 0, 0.0005, 0.001, 0.002, 0.005, 0.01; 8 seeds; 10 periods per program.
+ Correction: the first pass's b = 0.1 crash was not the step ceiling. Two runs in parallel wrote the same temporary
+ program file. The b = 0.2 and b = 0.4 runs of that pass still matched their mirrors 160/160, so the collision touched
+ only b = 0.1. The temporary file is now per process; that pass is superseded.
