@@ -1,0 +1,40 @@
+# ring_tilt: can anything in the flow tell b from c? (I-13)
+
+The quads, as in issue 197 (cut plane y = 0, the ring centred in it):
+- a = (+x, top)
+- b = (−x, top)
+- c = (−x, bottom)
+- d = (+x, bottom)
+
+The map under test puts a and d in sector 1, b in sector 2, and c in sector 3.
+
+`tilt.py` tilts the exact swirling Hill vortex (K = 3) by θ about y (the axis leans inside the cut) and takes 24 × 24 quad averages at 11 tilts from 0° to 90°. `melted.py` does the same for the melted, lopsided ring from issue 200 (narrow tube, t = 0.8), whose velocities come from the I-13 solver with bilinear interpolation. It also has an option to slide the cut disc sideways by an offset. Finally it re-runs the energy-books control on a two-ring start.
+
+## Two symmetries tie b to c
+| finding | measured | stamp |
+|---|---|---|
+| Any tilt of the steady ring: c = a and b = d with the swirl reversed (the ring is fore–aft symmetric) | difference 0.0 at all 11 tilts | LIT |
+| Untilted melted ring: b = mirror(a) and c = mirror(d) (axisymmetry) | difference 0.0 | LIT |
+| The melt breaks fore–aft symmetry | a vs c differ by 0.051 | LIT |
+| Check: the 90° tilt equals the 0° picture turned a quarter-turn | 3.9e-15 | LIT |
+| Known-bad: velocities left unrotated | 0.54 | LIT (noise) |
+
+So with either symmetry intact, whatever separates b from c also separates a from d. A tilt alone can't settle b against c, and neither can a melt (or a second coaxial ring) alone.
+
+Past 45° of tilt the swirl pairing swaps from sides (a–d, b–c) to top/bottom (a–b, c–d). In the steady ring both swaps happen at exactly 45°. In the melted ring they still coincide at 45°, because the mirror of the cut maps θ onto 90° − θ.
+
+## Break every symmetry
+Take the melted ring, tilt it 40–50°, and slide the cut disc 0.15 to the +x side. The swirl signs become a +, b −, c +, d +:
+- a and d stay together,
+- b and c are separated (LIT),
+- but c lands with a and d. The flow gives two groups, {a, c, d} and {b}, not three sectors (AMBER: the three-sector map is not a reading of the swirl alone).
+- Sliding the disc to the −x side instead gives a −, b −, c −, d +.
+
+## The control on a lopsided start
+Two rings (plain, a = 0.45 at z = 0.55; swirling, a = 0.40 at z = 1.45) in the narrow tube at t = 0:
+- the energy-books gap is 4.4e-16 with the good scheme;
+- the J++ known-bad gives 1.4e-4 and fires at once.
+
+On a lopsided start the control needs no run-in.
+
+Cost: about 208M VM steps for the tilt scans and the melted ring, plus about 12M for the two-ring check.
