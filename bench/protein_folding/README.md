@@ -2759,3 +2759,28 @@ Called before running: (A) no window of ≤ 8 consecutive beads beats 256, ~80%;
 - Melted to ~127 at the hottest; rebuilt to **231, 232 (lower half kept) and 227, 228 (upper half kept)**, sharing 79–90 contacts with the record. No 256 met. Five minutes rebuilds about 100 contacts out of the 190 freed.
 
 **LEDGER v0+107:** about 15 calls. Runner: 4 × 300 s (1,200 runner-s). Python exact search: ≈ 6 minutes for L ≤ 12, plus the two-window runs. I-13: referee ×3 (both known-goods and the hot control). **Waste:** two known-goods that did not test anything (one crashed on a bead with no empty neighbour, one picked a crowded bead); the third did. **Silent control noted:** the cold 253 known-bad.
+
+---
+## v0+108 (2026-12-05): no group move beats the record (14-bead windows: 258.5M; pairs of 7-bead windows: 228M; pairs of 8: 2.18 billion); an hour of rebuilding half the fold reaches 243; the runner's anneal is four cycles (correction)
+
+Called before running: (A) no pair of short windows beats 256, ~80%; (B) an hour gets the half-melted fold to 245–252, ~70%; (C) 14-bead windows find nothing better, ~85%. **(A) and (C) held. (B) missed: 243.** Archive: `archive/torus/well18/`.
+
+### CORRECTION to the descriptions of v0+104, v0+106 and v0+107 [the numbers stand; the words were wrong]
+- `searcher/src/main.rs` line 691: the anneal runs in **four equal cycles** (cycle = secs / 4), each from --thi down to --tlo. So v0+107's "5-minute rebuild" was **four 75-second melt-and-cool rounds**, v0+104 and v0+106's "10-minute fresh starts" were four 150-second rounds, and this turn's hour is four 15-minute rounds. Each round re-melts what the last one built; the reported best is the best over all four.
+
+### (C) Windows of up to 14 beads: new Rust tool `searcher/src/bin/windows.rs` (`windows FOLD SEQ single LMAX`) [LIT]
+- A port of `window_search.py`. Mirrors it to the unit: Python counted the unchanged path once per window and Rust skips it, so Rust = Python − windows: 84,640 − 2,058 = **82,582** (L ≤ 8); 15,898,352 − 3,212 = **15,895,140** (L ≤ 12); ties 621 and 1,588 identical. About 70× faster.
+- **L ≤ 14: 3,783 windows, 258,525,584 re-threadings, best gain 0, 2,306 ties.**
+- Known-bad: the hot 249 snapshot gives +1; I-13's referee confirms the result legal at 250.
+- L ≤ 15 was **killed for memory**: the port collects every path of a window before testing it. Streaming the paths is the fix.
+
+### (A) Two windows at once: `windows FOLD SEQ pair L2` [LIT]
+- Every pair of disjoint windows (1 to L2 beads each, at least one fixed bead between them along the chain) whose beads start within L1 + L2 + 1 lattice steps of each other, re-threaded jointly, **both moving**. Farther apart they cannot touch, so their gains add, and each alone is already known to gain nothing; that makes the distance filter exact, not a guess.
+- Record: L2 = 2: 5,483 joint re-threadings; 3: 75,316; 4: 614,199; 5: 4,258,670; 6: 28,759,538; 7: **228,142,152**; 8: **2,182,721,497** (1,387,311 window pairs). **Best gain 0 every time.** Ties at 256 on L2 = 8: 97,988.
+- Known-bad: the hot 249 snapshot gives +1 in pair mode too; I-13 referee: legal, 250.
+- **The record is a local optimum for every move of up to 14 consecutive beads, and for every move of two separate runs of up to 8 beads each.**
+
+### (B) Half the fold rebuilt over an hour (record's 66 contacts within beads 0–149 frozen; 3,600 s, heat 1.2 → 0.1, four 15-minute rounds) [LIT · missed]
+- Lowest after melting: ~120. Best of the rounds: 239, 242, then 243 in the last. **243**, sharing 85 contacts with the record. Four 75-second rounds had reached 232; four 15-minute rounds reach 243.
+
+**LEDGER v0+108:** about 16 calls. Rust: one new tool (built once). Exact search: ≈ 15 minutes of CPU in all (2.18 billion pair re-threadings in 11 minutes). Runner: one 3,600 s run on the second core. I-13: referee ×2 (both known-bads). **Waste:** the L ≤ 15 run (killed for memory after 3.4 minutes); the snapshot list first read in the wrong order (snap100 sorts before snap11). **Caught by a person (me):** four cycles per run, not one cool.
