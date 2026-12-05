@@ -1,0 +1,64 @@
+// FACE ROOM v0 (2026-12-05): hand-written I-13. Where do a fold's open sticky faces point, and is there a pocket to fill?
+// Header: OCC[512] (0 empty, 1 plain, 2 sticky) on the 8-torus, FL[512] (1 = cell holds a bead of the corner that shuffles),
+// and the six neighbour tables N0..N5 (cell index of each face's neighbour; written by the hands so I-13 needs no modulo).
+// Face identity: every sticky face touches empty, plain, or sticky. Sticky-to-sticky faces are 2C + 2bHH, so the open faces
+// S_EMPTY + S_PLAIN must equal 6nH - 2C - 2bHH (IDENTITY_HOLDS). A pocket is an empty cell with K sticky neighbours:
+// a sticky bead moved into it can make at most K contacts, so only pockets with K >= 3 can pay for a move that breaks two.
+def nb(I k, I c) {
+    if k == 0 { -> N0[c] }
+    if k == 1 { -> N1[c] }
+    if k == 2 { -> N2[c] }
+    if k == 3 { -> N3[c] }
+    if k == 4 { -> N4[c] }
+    -> N5[c]
+}
+def faces(I c, I k, I acc) {
+    if k >= 6 { -> acc }
+    I o <- OCC[nb(k, c)]
+    I a <- acc
+    if OCC[c] == 2 {
+        if o == 0 { a[0] <- a[0] + 1 }
+        if o == 1 { a[1] <- a[1] + 1 }
+        if FL[c] == 1 {
+            if o == 0 { a[2] <- a[2] + 1 }
+            if o == 1 { a[3] <- a[3] + 1 }
+        }
+    }
+    if OCC[c] == 0 {
+        if o == 2 { a[4] <- a[4] + 1 }
+        if FL[nb(k, c)] == 1 { a[5] <- a[5] + 1 }
+    }
+    -> faces(c, k + 1, a)
+}
+def cells(I c, I t) {
+    if c >= 512 { -> t }
+    I f <- faces(c, 0, [0, 0, 0, 0, 0, 0])
+    I u <- t
+    u[0] <- u[0] + f[0]
+    u[1] <- u[1] + f[1]
+    u[2] <- u[2] + f[2]
+    u[3] <- u[3] + f[3]
+    if OCC[c] == 0 {
+        if f[4] >= 3 { u[4] <- u[4] + 1 }
+        if f[4] > u[5] { u[5] <- f[4] }
+        if f[5] > 0 {
+            if f[4] >= 3 { u[6] <- u[6] + 1 }
+            if f[4] > u[7] { u[7] <- f[4] }
+        }
+        u[8] <- u[8] + 1
+    }
+    -> cells(c + 1, u)
+}
+I T <- cells(0, [0, 0, 0, 0, 0, 0, 0, 0, 0])
+I S_EMPTY <- T[0]
+I S_PLAIN <- T[1]
+I OPEN <- T[0] + T[1]
+I IDENTITY_HOLDS <- 0
+if OPEN == 6 * NH - 2 * CC - 2 * BHH { IDENTITY_HOLDS <- 1 }
+I CORNER_EMPTY <- T[2]
+I CORNER_PLAIN <- T[3]
+I POCKETS_3UP <- T[4]
+I POCKET_MAX <- T[5]
+I CORNER_POCKETS_3UP <- T[6]
+I CORNER_POCKET_MAX <- T[7]
+I EMPTIES <- T[8]

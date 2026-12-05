@@ -1,0 +1,29 @@
+// ZECKENDORF v0 (2026-12-05): hand-written I-13. Is X a Fibonacci number, and what is it as a sum of them?
+// Every whole number is exactly one sum of non-neighbouring Fibonacci numbers (take the largest that fits, repeat).
+// Header: X. Out: IS_FIB (1 if X itself is one), T1..T5 (the terms, largest first; 0 = unused), TERMS (how many).
+def fbig(I x, I a, I b) {
+    if b > x { -> a }
+    -> fbig(x, b, a + b)
+}
+def fibq(I x, I a, I b) {
+    if a == x { -> 1 }
+    if a > x { -> 0 }
+    -> fibq(x, b, a + b)
+}
+def tk(I x) {
+    if x <= 0 { -> 0 }
+    -> fbig(x, 1, 2)
+}
+I IS_FIB <- fibq(X, 1, 2)
+I T1 <- tk(X)
+I T2 <- tk(X - T1)
+I T3 <- tk(X - T1 - T2)
+I T4 <- tk(X - T1 - T2 - T3)
+I T5 <- tk(X - T1 - T2 - T3 - T4)
+I TERMS <- 0
+if T1 > 0 { TERMS <- TERMS + 1 }
+if T2 > 0 { TERMS <- TERMS + 1 }
+if T3 > 0 { TERMS <- TERMS + 1 }
+if T4 > 0 { TERMS <- TERMS + 1 }
+if T5 > 0 { TERMS <- TERMS + 1 }
+I REST <- X - T1 - T2 - T3 - T4 - T5

@@ -2656,3 +2656,37 @@ Called before running: (A) warm walks will not saturate; the unseen-count estima
 - Read: 60 s from scratch is far too short to say whether a separate 256 family exists. This only shows where the fresh runs land, not what lies there [AMBER].
 
 **LEDGER v0+103:** about 15 calls. Rust: one flag (built once). Runner: 16 warm × 60 s, 13 frozen × 60 s, 12 fresh × 70 s (2,620 runner-s) on 2 cores. I-13: unseen meter ×3, edge meter. **Waste:** one analysis call ran past its 120 s window and had to be collected. **Caught by a person (me) and a control:** the W = 0 printout that looked like a control and was not.
+
+---
+## v0+104 (2026-12-05): the core cannot be opened and refilled; the surface is buried in plain beads; fresh starts reach 251 elsewhere; 256 is not a Fibonacci number
+
+Called before running: (A) releasing the slice nearest the shuffling region allows movement but no 257, ~75%; (B) 10-minute fresh starts reach 252–255, not 256, sharing under 40% with the record, ~70%; (C) no empty cell anywhere touches 3 or more sticky beads, ~60%. **(A) held but tested less than meant (see below); (B) missed low (251); (C) held for the record and fails for some other plateau folds.** Archive: `archive/torus/well14/`.
+
+### Runner v0+24: the pull is counted whenever a target is set [LIT]
+- Was: the shared count moved only when W > 0, so v0+103's W = 0 control printed a constant. Now a W = 0 run counts without steering (control from the record at heat 0.3: 226 and 228 of 229, honest), and W < 0 pushes the target contacts apart. The end-of-run recount assert passes in every run.
+
+### (A) Releasing and breaking the core, one slice at a time [LIT · no 257]
+- The 229 core contacts, ordered by distance from the shuffling region's centre on the torus, cut into 6 slices of 38–39 (`core_minus_sN.keys`, `slice_sN.keys`).
+- **Released** (the other ~191 frozen; 2 × 60 s per slice, heat 0.3 → 0.15): every run ends 255–256, 7 new-or-old 256 folds per slice, 1 new 256 overall. **But the released contacts never broke** (38 of 38 held, one snapshot 37): released is not opened, so this tested nothing new.
+- **Broken** (15 s with the slice pushed apart, W = −2, then 45 s free refold): the slice opens fully (0–1 of 38 left), the fold drops to **227–239**, and refolding reaches **235–249, never back to 256**. Slices 0–1 (nearest the shuffling region) recover best (249, 249); far slices 235–246. Two runs per slice: a hint, not a trend [AMBER].
+- Read: the core is a deep commitment. Opening any 38 of it costs 17–29 contacts that a minute of refolding cannot win back.
+
+### (C) Where the open faces point: new I-13 meter `face_room.i13` + `face_room.sh FOLD [CLAIM]` [LIT]
+- The record's 254 open sticky faces (the face identity's S, so C = 383 − 254/2 = 256; IDENTITY_HOLDS = 1): **37 face empty cells, 217 face plain beads.** The open surface is 85% buried under plain beads.
+- The 30 shuffling beads carry 50 of the 254 (5 to empty, 45 to plain): their fair share, not more.
+- Empty cells by sticky neighbours: 181 with none, 25 with one, 6 with two, **none with three or more**. A sticky bead dropped into any empty cell can make at most 2 contacts. I-13 = Python cell for cell.
+- Known-bad: claiming 257 for the same fold breaks the identity (IDENTITY_HOLDS = 0).
+- Other plateau folds: F05 has 36 faces to empty (pockets ≤ 2); N04 has 42 (one pocket of 3); M00 has 38 (a **pocket of 4, beside the shuffling region**); N10 has 40 (a pocket of 3). They are still 256: a pocket only pays if a sticky bead can reach it without losing as much. **Why 256 caps it [AMBER]:** gaining a contact needs plain beads to move out of the way: many-bead moves, not single-bead ones.
+
+### (B) Long fresh starts (4 × 600 s from the straight chain, then 20 s cold) [LIT · 251]
+- Bottoms **251**, 244, 243, 242. They share 23–32 contacts with the record, 20–33 with family 2 and family 5, and **29–42 with each other**: four different regions, none near the known ones, none at 256 yet.
+
+### The question asked: "is the 256 a Fibonacci sequence of a box 1131 with a toroid 1121 inside?" [256 = Fibonacci: DEAD; arithmetic: LIT]
+- **Flag (concept):** in this model the torus is not inside a box. It *is* the box, an 8 × 8 × 8 box whose opposite faces are glued together, so a bead leaving one face comes back in on the other.
+- New I-13 meter `zeckendorf.i13` (any whole number is exactly one sum of non-neighbouring Fibonacci numbers). I-13 = Python:
+  - 256 is **not** a Fibonacci number (233 and 377 are its neighbours); 256 = 233 + 21 + 2.
+  - 1131 = 987 + 144 (two terms). 1121 = 987 + 89 + 34 + 8 + 3 (five). 383 = 377 + 5 + 1. 127 = 89 + 34 + 3 + 1.
+  - 512 needs six terms, more than the meter holds; it says so with REST = 1 instead of answering wrong.
+- What does hold: the box side, 8, is a Fibonacci number, and 256 is exactly half of the box's 512 cells. **That half is a coincidence:** the count comes from the face identity, 256 = 383 − 254/2, and the record's 254 open faces have nothing to do with 512. Change the bead count and the half disappears while the identity still holds.
+
+**LEDGER v0+104:** about 22 calls. Rust: one fix (built once). Runner: 12 released × 60 s, 12 broken × 60 s, 4 long × 620 s (4,000 runner-s) on 2 cores, with the two batches overlapping for part of the time. I-13: face room ×6 (incl. the known-bad), Zeckendorf ×8 (after one name clash with a built-in, `big`). **Waste:** the released-slice runs answered a question I had not meant to ask; one I-13 name clash.

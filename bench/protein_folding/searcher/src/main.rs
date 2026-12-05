@@ -597,7 +597,7 @@ fn noble_set(ch: &Chain, mv: &[(usize, [i32; 3])], set: &mut Vec<usize>) {
 }
 fn noble_count(ch: &Chain, set: &[usize]) -> i32 { set.iter().filter(|&&i| closed(ch, i)).count() as i32 }
 
-/// v0+22 (2026-12-04): --pull TARGET W. A bonus W for every contact the fold shares with TARGET (same two beads touching), so a
+/// v0+24 (2026-12-05): the shared count is now kept whenever a target is set, at any W (W = 0 counts without steering; W < 0 pushes the target contacts apart). Was: v0+22 (2026-12-04): --pull TARGET W. A bonus W for every contact the fold shares with TARGET (same two beads touching), so a
 /// walk can be steered from one valley toward another. Energy (plain contacts) is unchanged; the run reports the route's PEAK
 /// energy (its worst point: one route's saddle, an upper bound on the true pass) and how many target contacts it ends with.
 static PULL: OnceLock<(std::collections::HashSet<u64>, f64)> = OnceLock::new();
@@ -701,7 +701,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         if nobw > 0.0 { noble_set(&ch, &mv, &mut nset); }
         let nob_before = if nobw > 0.0 { noble_count(&ch, &nset) } else { 0 };
         let pullw = PULL.get().map(|p| p.1).unwrap_or(0.0);
-        let sh_before = if pullw > 0.0 { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) } else { 0 };
+        let sh_before = if PULL.get().is_some() { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) } else { 0 };
         let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
         let br_before = if bg > 0.0 { ch.breathe(&moved, ph, blam) } else { 0.0 };
         if !ch.apply(&mv, &mut old) {
@@ -713,7 +713,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let dbr = if bg > 0.0 { ch.breathe(&moved, ph, blam) - br_before } else { 0.0 };
         for &i in &moved { ch.mark[i] = false; }
         let dnob = if nobw > 0.0 { noble_count(&ch, &nset) - nob_before } else { 0 };
-        let dsh = if pullw > 0.0 { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) - sh_before } else { 0 };
+        let dsh = if PULL.get().is_some() { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) - sh_before } else { 0 };
         let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64 - pullw * dsh as f64;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             if isroom { let c = mv.iter().filter(|&&(i, _)| old.iter().any(|&(j, q)| j == i && q != ch.p[i])).count(); if c > 0 { rst[3] += 1; rst[4] += c as u64; } }
