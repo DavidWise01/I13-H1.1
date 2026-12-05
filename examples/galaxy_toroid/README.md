@@ -1,0 +1,42 @@
+# galaxy_toroid: the toroid as a Milky Way analog, merged with the four forces (I-13)
+
+## A. The toroid read as a galaxy
+The swirling ring from issue 197 (K = 3) has two flows:
+- its swirl u_φ along the midplane plays the part of a disk's rotation;
+- its poloidal flow (up the core, down the outside) plays the part of a galactic fountain.
+
+Rotation along the midplane, s = 0.05 to 0.95 of the ring's radius:
+- 0.11 0.22 0.33 0.43 0.52 0.59 0.66 0.71 0.75 0.77 **0.77** 0.75 0.72 0.67 0.60 0.51 0.40 0.28 0.15
+- It rises almost linearly (like a solid body), peaks at s ≈ 0.5, and falls to 0.15 at the edge.
+
+Control: at K = 0.05 the rotation is ≤ 0.014 everywhere (it scales with K) (LIT).
+
+## B. Gravity on a Milky-Way-like visible mass
+This is the fourth force, left out last issue. Inputs (stated, not derived):
+- disk 5×10¹⁰ M☉ with scale length 2.6 kpc, plus a bulge of 10¹⁰ M☉;
+- enclosed mass treated as spherical, v² = GM(<r)/r (AMBER: an exact thin disk differs by about 10–15%).
+
+| r (kpc) | 1 | 2 | 4 | 8.2 | 15 | 20 | 30 |
+|---|---|---|---|---|---|---|---|
+| v from visible mass (km/s) | 177 | **182** | 182 | 162 | 129 | 113 | 92 |
+| share of mass that must be unseen to hold 230 km/s | 0.41 | 0.37 | 0.38 | **0.50** | 0.68 | 0.76 | **0.84** |
+
+- LIT: visible mass alone gives a curve that peaks and then falls.
+- LIT: holding the curve flat needs unseen mass, half of it at the Sun's radius and 84% by 30 kpc.
+
+## C. The forces sorted by scale: the lightest star that can light
+A hydrogen ball of mass M is held up by thermal pressure plus electron degeneracy (Pauli, the same rule as the nucleus's Fermi seas). Its centre reaches at most kT_max = (GMm_p/10)²/(4·E_F R²/5) as it shrinks. Ignition uses T = 3×10⁶ K (an input).
+- LIT: the lightest star is M_min = **0.26 M☉** (measured ≈ 0.075–0.08). The answer is right within the order-unity factors of a uniform-ball balance; the number itself is AMBER.
+- For the Sun this limit is T_max = 1.77×10⁷ K, against a measured core of 1.57×10⁷.
+- LIT, known-bad: remove degeneracy and every mass ignites (M_min hits the search floor of 10⁻⁶ M☉).
+
+## The merge
+| scale | force in charge | in the analog |
+|---|---|---|
+| the whole galaxy | gravity (visible plus unseen mass) | the toroid's swirl: rises, peaks, falls without a halo |
+| gas and plasma | --@-- | the toroidal plasma and its fountain |
+| stars | --#-- binds nuclei, --~-- fusion releases energy, --&-- turns p into n | only balls above M_min light up |
+
+AMBER: the analog's shape. The ring peaks at half its radius; visible Milky Way mass peaks at about 0.07 of 30 kpc. Neither stays flat, and only unseen mass does.
+
+Cost: about 3M VM steps.
