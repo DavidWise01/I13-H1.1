@@ -1,0 +1,20 @@
+incumbent 51 on the new split: train 396 /396, held-out 133 /133
+  -> 50 kept (swap)  gate programs 13
+  -> 49 kept (swap)  gate programs 24
+  -> 48 kept (swap)  gate programs 35
+  -> 47 kept (swap)  gate programs 46
+  -> 46 kept (swap)  gate programs 57
+  -> 45 kept (swap)  gate programs 68
+  -> 44 kept (swap)  gate programs 79
+  -> 43 kept (swap)  gate programs 90
+  -> 42 kept (swap)  gate programs 101
+  -> 41 kept (swap)  gate programs 112
+stop at 41 | last generation: [('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx....x....', -1, None), ('xx.........', -1, None), ('x.x........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None), ('xx.........', -1, None)]
+frozen end 41: train 396/396, held-out 130/133 | FINAL -1 (arch 1, hold -1)
+Traceback (most recent call last):
+  File "/home/claude/flay/walk_flay.py", line 68, in <module>
+    kc=sorted(inc,key=lambda k:-contrib[k]); out=[x for x in range(H) if x not in inc]; bad=sorted(kc[2:]+[min(out,key=lambda k:contrib[k])])
+  File "/home/claude/flay/walk_flay.py", line 68, in <lambda>
+    kc=sorted(inc,key=lambda k:-contrib[k]); out=[x for x in range(H) if x not in inc]; bad=sorted(kc[2:]+[min(out,key=lambda k:contrib[k])])
+                                ^^^^^^^
+NameError: name 'contrib' is not defined

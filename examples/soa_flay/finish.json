@@ -1,0 +1,180 @@
+{
+ "known_bad": {
+  "pattern": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1
+  ],
+  "verdict": -1
+ },
+ "walk_sizes": [
+  50,
+  49,
+  48,
+  47,
+  46,
+  45,
+  44,
+  43,
+  42,
+  41
+ ],
+ "walk43": [
+  8,
+  9,
+  12,
+  13,
+  14,
+  17,
+  20,
+  28,
+  32,
+  33,
+  41,
+  46,
+  47,
+  48,
+  49,
+  50,
+  53,
+  58,
+  65,
+  66,
+  68,
+  69,
+  75,
+  81,
+  82,
+  83,
+  85,
+  86,
+  90,
+  94,
+  97,
+  98,
+  102,
+  103,
+  108,
+  112,
+  113,
+  117,
+  118,
+  121,
+  124,
+  125,
+  126
+ ],
+ "walk43_all529": 529,
+ "repairs": [
+  {
+   "repair_margin": -0.21981559334470546,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.18916163065489222,
+   "pattern": "x..........",
+   "verdict": 0
+  },
+  {
+   "repair_margin": -0.13742225263151298,
+   "pattern": "x..........",
+   "verdict": 0
+  },
+  {
+   "repair_margin": -0.23314108861320193,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.3685984534651361,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320904,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320904,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.3066682759489989,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.6765732776657813,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.23314108861320548,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.7436039963867032,
+   "pattern": "xx.........",
+   "verdict": -1
+  },
+  {
+   "repair_margin": -0.5308405218011458,
+   "pattern": "xx.........",
+   "verdict": -1
+  }
+ ],
+ "gate_programs": 232,
+ "vm": 260135231
+}
