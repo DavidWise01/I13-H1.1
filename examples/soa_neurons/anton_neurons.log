@@ -1,0 +1,19 @@
+  MARGIN: 120 kept, I-13 scorings so far 8, VM 183,951,887
+  MARGIN: 110 kept, I-13 scorings so far 18, VM 397,313,618
+  MARGIN: 100 kept, I-13 scorings so far 28, VM 592,255,579
+  MARGIN: 90 kept, I-13 scorings so far 38, VM 768,778,828
+  MARGIN: 80 kept, I-13 scorings so far 48, VM 926,879,325
+  MARGIN: 70 kept, I-13 scorings so far 58, VM 1,066,558,083
+  MARGIN: 60 kept, I-13 scorings so far 68, VM 1,187,818,388
+MARGIN: stopped at 51 neurons | stop certified: 263 best of 264 over 51 removals | holdout 265/265 | all 529/529 | FINAL 1 (train 1, hold 1)
+  CONTRIB: 120 kept, I-13 scorings so far 138, VM 1,976,344,884
+  CONTRIB: 110 kept, I-13 scorings so far 148, VM 2,189,700,886
+  CONTRIB: 100 kept, I-13 scorings so far 158, VM 2,384,635,136
+  CONTRIB: 90 kept, I-13 scorings so far 168, VM 2,561,147,384
+  CONTRIB: 80 kept, I-13 scorings so far 178, VM 2,719,238,670
+  CONTRIB: 70 kept, I-13 scorings so far 188, VM 2,858,909,493
+  CONTRIB: 60 kept, I-13 scorings so far 198, VM 2,980,162,098
+CONTRIB: stopped at 51 neurons | stop certified: None best of 264 over 51 removals | holdout 261/265 | all 525/529 | FINAL -1 (train 1, hold -1)
+known-bad (64 largest contributors removed): training 55 of 264 STEP -1
+adverse shift, MARGIN winner on the other position pairs (of 529): {'02': 529, '03': 529, '04': 529, '05': 529, '12': 529, '13': 529, '14': 529, '15': 529, '23': 529, '24': 529, '25': 529, '34': 529, '35': 529, '45': 529}
+VM steps 3,384,968,354 scorings 224
