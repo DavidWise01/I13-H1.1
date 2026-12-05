@@ -2601,3 +2601,5 @@ Called before running: (A) the twin has no 257 either, ~75%; (B) cool walks find
 - **Leaving the hole made things worse:** nothing came back above 249. Family 5's 254 is a narrow pit, and the land around it is low.
 
 **LEDGER v0+101:** about 12 calls. Runner: 24 + 12 + 24 shoves with slides (1,200 runner-s), 16 walks × 30 s (480), 12 nudges × 30 s (360), on 2 cores. I-13: recapture, edge meter ×2. **Waste:** none caught. **The bracket stays 256–301; the floor is a tableland of at least 14 folds.**
+
+- **Addendum v0+101 (same day):** 234 of the record's 256 contacts are held by all 14 plateau folds; the remaining 22 are the ones that shuffle as you cross the tableland. [LIT]
