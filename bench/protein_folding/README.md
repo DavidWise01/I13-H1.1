@@ -2848,3 +2848,29 @@ Called before running: (A) the fix keeps every thread's departed best, LIT on te
 - With the 20 long fresh starts, 60 runs from scratch have found 60 regions. Best from scratch is still 251.
 
 **LEDGER v0+111:** about 17 calls. Rust: one fix, built twice (the margin). Runner: 6 × 300 s + 40 × 70 s (4,600 runner-s) on 2 cores. I-13: referee ×4 (the test folds), unseen ×1. **Waste:** the first AWAY rule (caught on its first test: one saved fold was 2 beads from the start).
+
+---
+## v0+112 (2026-12-05): what the regions agree on is short loops; the best short run climbs to 248; a gentle melt of the record, polished by exact windows, walks back onto the 256 plateau, not past it
+
+Called before running: (A) climbing the best short runs reaches 247–250, ~70%; (B) contacts shared across regions are mostly short loops and the record has most of them, ~70%; (C) a gentle melt rebuilds to 252–256, a hard melt to 240–245, none past 256, ~75%. **(A) held (248). (B) held. (C) held for the gentle melt (252–255) and ran higher than called for the hard melt (246–249).** Archive: `archive/torus/well22/`.
+
+### (B) What the 60 regions agree on [LIT]
+- 60 fresh-start bottoms (40 short, 12 cooler, 8 long): 14,432 contacts, 4,906 distinct.
+- **Every contact found in 30 or more regions joins beads exactly 3 apart along the chain** (19 contacts; the record has 17). In 40+ regions: 4 contacts; in 50+: 1. All of them 3 apart, the tightest loop the lattice allows (beads an even number apart are always the same colour and can never touch; 3 is the least odd gap).
+- Long-range contacts (9 or more apart) are 80% of all contacts and are specific to each region.
+- **The record's contacts are 2.4 times as common across regions as other regions' contacts** (6.46 regions each, against 2.73); 22 of the record's contacts appear in no other region.
+- New I-13 meter `short_loops.i13`: the sequence offers **81** sticky pairs 3 apart (Python agrees; known-good: 10 sticky beads give 7). The record uses **36**; regions use 19–36 (mean 27.4). The record ties the best region on short loops; its lead is in the long-range contacts.
+
+### (A) Climbing the four best short runs (245, 244, 244, 243): 8 gentle shoves each, slides, nudges [LIT]
+- One climb: **244 → 248** (short run 23, one shove). The other three: no gain. Nudges: 238–244.
+- The exact window search (up to 12 beads) finds no gain on the 248: it is locally optimal too.
+
+### (C) Melt and rebuild from the record, every thread's departed best now kept (300 s, one round) [LIT]
+- Heat 1.2 → 0.1: threads' bests 246, 249, 247, 249. Heat 0.5 → 0.1: **252, 252, 254, 255**. All four gentle-melt folds refereed legal by I-13 at their counts.
+- **Polishing with the exact search:** the 255 and one 254 are locally optimal (no gain in 16.4 million single-window re-threadings each; the 255 none in 28.1 million pair re-threadings either). The 252 was not:
+  - single windows: 252 → 253 → 254; then single windows stuck;
+  - pairs of windows (up to 6 each): 254 → 255, then 255 → **256**; then single windows (up to 12) and pairs (up to 6) both stuck.
+  - Every step refereed legal by I-13 (253, 254, 255, 256).
+- **The 256 it reached is one of the 49 known plateau folds** (all 229 floor contacts held, 250 of the record's). **Melt gently, then polish exactly: a new, deterministic way back onto the plateau. It does not lead past it.**
+
+**LEDGER v0+112:** about 16 calls. Runner: 32 shoves with slides, 8 nudges, 4 × 300 s melts (≈ 2,200 runner-s) on 2 cores. Exact search: ≈ 10 single and 4 pair runs (≈ 220 million re-threadings). I-13: short loops ×2, referee ×10. **Waste:** a stale result file copied by the first polish loop (deleted; caught because its fold had shown no gain); a wrong file name in one call; a broken pipe from my own `head -1` (harmless: the result was already written).

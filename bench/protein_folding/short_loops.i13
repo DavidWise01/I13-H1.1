@@ -1,0 +1,9 @@
+// SHORT LOOPS v0 (2026-12-05): hand-written I-13. How many tightest loops does the sequence offer?
+// On the cubic lattice the closest two beads along the chain can touch is 3 apart (i to i+3: a U-turn of three bonds).
+// Beads 2 apart are always the same colour of the chessboard, so they can never touch; odd gaps only, and 3 is the least.
+// Header: N and H[N] (1 = sticky). Out: LOOPS3 = pairs (i, i+3) both sticky. Known-good: all sticky gives N - 3.
+def walk(I i, I acc) {
+    if i + 3 >= N { -> acc }
+    -> walk(i + 1, acc + H[i] * H[i + 3])
+}
+I LOOPS3 <- walk(0, 0)
