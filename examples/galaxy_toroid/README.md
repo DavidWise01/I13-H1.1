@@ -39,4 +39,4 @@ A hydrogen ball of mass M is held up by thermal pressure plus electron degenerac
 
 AMBER: the analog's shape. The ring peaks at half its radius; visible Milky Way mass peaks at about 0.07 of 30 kpc. Neither stays flat, and only unseen mass does.
 
-Cost: about 3M VM steps.
+Cost: about 0.4M VM steps.
