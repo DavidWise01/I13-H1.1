@@ -149,3 +149,17 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | |c₊/c₋| heading toward φ | 1.556 → 1.345 from q = 4181 to 317811: falling, away from 1.618 | DEAD |
 | c₊, c₋ as constants | c₊ drifts 4.15 → 3.40, c₋ 2.67 → 2.53 (Issue 143 sign convention flipped here) | DEAD as constants |
 | Closed form for each mode's share of c (after the cancellation between Im v and Re φ₁·Im u′) | not derived | AMBER |
+
+---
+## v0+6 — 2026-12-05 — the v-side of one mode (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| Mode coefficient ũₙ = 2qL(n)/(πs); δu′ = in·ũₙ | exact at four modes, two locks | LIT |
+| Lock-wave phase shift from the pair (n, q − n): δX = Im[i(q−n)·a_(q−n)·ũₙ/a_q] | exact (17.4146 = 17.4146, −10.7628 = −10.7628, …) | LIT |
+| First guess δv(θ*) ≈ ũₙ·u′(θ*) | 0.007 vs actual 9.606i | DEAD |
+| v-side identity: vₙ = −in·φ₁·ũₙ, so δv(θ*) = −φ₁·δu′ (from N₂,ₙ ≈ −in·aₙ·(s₁ − u(θ*))) | δv/δu′ vs −φ₁: miss 1.3e-3 … 7e-3 at eight modes, shrinking with n | LIT |
+| The O(q/n) parts cancel in −Im v − Re φ₁·Im u′ | follows from the identity | LIT |
+| Size of the cancellation in c | ½X² and Re y each move by ~25–40 per mode; the net is 0.006–0.016 (1 part in 2,500–5,400) | LIT |
+| Per-mode share of the combination = −D·Re(miss), with δu′ = iD | — | LIT (bookkeeping) |
+| The miss from the push's own ln n/n corrections, i(B ln n + C)/(nφ₁) | right order and real-part sign; 1.5–1.7× short (q/n = φ), 2.4–2.6× (q/n = φ²): a q/n-dependent term is missing | AMBER |
