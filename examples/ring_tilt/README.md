@@ -149,3 +149,23 @@ Stamps:
 - New: a second lobe at low tilt.
 
 Cost: 970M VM steps.
+
+## v0+4 (2026-12-05): wall or ring? (`PREDICTION3.md` in commit b715d00, before the scan; `wallscan.py`)
+These are the same 25 left-edge cells (tilt 57.5–77.5°, slide −0.3875 to −0.2875), read on issue 200's wide-tube swirling ring (32 × 64, wall at s = 2). The pressure is in scan-B form; its residual is 2.4e-8 against a source of 13.4.
+
+Validity controls: the map holds at 45°/−0.15 (margin 0.071) and at 57.5°/−0.2375 (margin 0.078), so the wedge exists on the wide ring and the test is valid.
+
+```
+tilt   narrow  wide     (slides −0.3875 −0.3625 −0.3375 −0.3125 −0.2875)
+57.5   ...##   ..###
+62.5   ...##   ..###
+67.5   ...##   ..###
+72.5   ...##   ..###
+77.5   ...##   ..###
+```
+- Count error in the call: PREDICTION3 said 12 narrow-miss cells, but 11 of the 25 are. Rule W's left edge passes inside this block only from 62.5° up.
+- 4 of the 11 flip to holds on the wide ring. By the rule fixed in advance (WALL ≥ 10, RING ≤ 2), the verdict is **MIXED**. My call of WALL is **DEAD**.
+- What happened: the edge moved out by exactly one grid step (0.025) at every tilt. It is still a vertical line, the same at every tilt. Beyond it, the closest pair is b–c, and the margins on the edge cells are 0.000–0.002.
+- Reading: the plateau belongs to the ring. At a slide of about −0.34 the b–c pair overtakes a–d whatever the tilt. The wall (or the wide ring's different shape) moves it by at most one step. Rule W's outward-moving left edge is wrong in either tube.
+
+Cost: 94M VM steps.
