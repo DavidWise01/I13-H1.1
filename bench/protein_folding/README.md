@@ -2551,3 +2551,31 @@ Called before running: a 255 from family 2 or 5's road at most 254; gentle shove
 - **Flag:** on the torus, less skin *is* the score (C = 383 − S/2); the 255s' real difference (unwrapped span) is not local, so it cannot be rewarded move by move.
 
 **LEDGER v0+99:** about 13 calls. Runner: 30 family shoves + slides, 16 family nudges, 24 gentle shoves + slides, 18 near nudges, 2 noble × 120 s, then 120 s + 6 shoves from 256 (≈ 45 min). I-13: referee, threading, readings, SHA, core ellipse. **Waste:** my scripts' bottom lists went to a log they never reached (twice); depths recomputed from the files. **The bracket is now 256–301.**
+
+---
+## v0+100 (2026-12-05): no 257; a second 256 on the same plateau; the other plateaus and family 5 have no deeper edge
+
+Called before running: (A) no 257 from 24 gentle shoves of the 256, ~70% sure; (B) the 255b and 255c plateaus give 256 at most once between them; (C) family 5 holds at 254, no 255. **All three held.**
+
+Same recipe for all three: gentle shove (4 kicks, 10 s, `--thi 0.25`), cold slide to the bottom (10 s at 0.1), then nudge the 3 best bottoms with 2 kicks, 2 seeds × 30 s. Archive: `archive/torus/well10/`.
+
+### (A) Gentle shoves from 256 (24) [LIT · no 257]
+- Bottoms: **256**, 254, 253, 252, 250, 249, 248, 247 ×2 … 232. Nudges from 256: 256, 248; from 254: 248, 254; from 253: 253, 253.
+- **The 256 that came back is a different fold:** 246 of its 256 contacts are the record's. Runner = I-13 referee (legal, 256) = mirror 256. **Sealed BOOK line 26** `torus_plain_256_b`; READINGS line 26 identical to line 25 (binding waste 45, closed 28 of 32). Core axes 3.87, 2.79, 1.48: the record's shape. `archive/torus/best_256b.json`.
+- With v0+99's 6 shoves: **0 deeper in 30.** I-13 edge meter: a deeper edge here is below **9.5%** per shove (95%).
+
+### (B) Gentle shoves on the 255b and 255c plateaus (12 each) [LIT · no deeper edge]
+- 255b: bottoms 255, 254, 251, 250 ×2 … 240; the 255 shares 251 of 255 contacts with 255b (the same plateau, back where it began). Nudges: 255, 250, 254, 254, 251, 250.
+- 255c: bottoms 254, 249, 248 ×2 … 234; nudges 254, 255, 249, 244, 247, 249.
+- **0 of 24 went deeper.** Across all three 255 plateaus: 1 deeper in 48 shoves (rate 2.1%; I-13: below 6.1% if it were zero). **Only the first plateau has shown a deeper edge so far** (AMBER: 12 shoves each cannot tell a 4% plateau from a 0% one; the bound at 12 is 22%).
+
+### (C) Gentle shoves around family 5's 254 (24, from `hunt/cool6003.json`) [LIT · no 255]
+- Bottoms: 253, 253, 252, 251 ×3, 250 ×3 … 234. **None came back to 254.** The 255-family plateaus gave back their own level 1–2 times in 12–24 shoves; family 5 gave it back 0 times in 24.
+- Nudges from the 253s: 251, 251, 254, 250; from 252: 243, 252. Best 254.
+- **Read [AMBER]:** family 5's 254 sits in a narrower well than the 255/256 plateaus: a 4-kick shove usually cannot find its way back. That fits "tight waist" as narrow, not just compact; it does not test whether family 5 can go deeper.
+
+### New I-13 instrument: `edge_rate.i13` + `edge_rate.sh NS HS` [LIT]
+- Deeper landings HS out of NS shoves: rate HS/NS, and if none, the 95% ceiling 1 − exp(ln 0.05 / NS) (ln by the atanh series, exp by its series). It matches Python at NS = 24: 0.1173461561549.
+- Known-bad: HS = 5, NS = 3 must and does raise SANE = 0.
+
+**LEDGER v0+100:** about 22 calls. Runner: 72 shoves + slides (1,440 runner-s), 24 nudges (720 runner-s), on 2 cores. I-13: edge meter ×7, referee, threading, readings, core ellipse. **Waste:** my first launch ran under `sh` (no shebang; `export -f` failed) and I waited on it for one full poll before checking. **The bracket stays 256–301; there are now two 256 folds.**

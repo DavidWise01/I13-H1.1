@@ -1,0 +1,22 @@
+// EDGE RATE v0 (2026-12-05): hand-written I-13. How often does a gentle shove off a plateau find a deeper edge?
+// Each shove is a coin with unknown chance p of landing deeper. Seen HS deeper out of NS shoves:
+// the plain estimate is HS/NS. Seen none, every p with (1-p)^NS < 0.05 is ruled out at 95%, so
+// p_upper = 1 - exp(ln(0.05)/NS), close to ln(20)/NS (the "rule of three": 3/NS).
+// Header: NS (shoves), HS (deeper landings). Known-bad: HS > NS is impossible and must raise SANE = 0.
+def at(I u, I k, I term, I acc) {
+    if k >= 400 { -> acc }
+    -> at(u, k + 1, term * u * u, acc + term / (2 * k + 1))
+}
+def ln(I x) {
+    I u <- (x - 1) / (x + 1)
+    -> 2 * at(u, 0, u, 0)
+}
+def ex(I x, I k, I term, I acc) {
+    if k >= 60 { -> acc }
+    -> ex(x, k + 1, term * x / (k + 1), acc + term * x / (k + 1))
+}
+I SANE <- 1
+if HS > NS { SANE <- 0 }
+I RATE <- HS / NS
+I P_UPPER_95_IF_NONE <- 1 - ex(0 - ln(20) / NS, 0, 1, 1)
+I RULE_OF_THREE <- 3 / NS
