@@ -40,3 +40,32 @@ A hydrogen ball of mass M is held up by thermal pressure plus electron degenerac
 AMBER: the analog's shape. The ring peaks at half its radius; visible Milky Way mass peaks at about 0.07 of 30 kpc. Neither stays flat, and only unseen mass does.
 
 Cost: about 0.4M VM steps.
+
+## v0+1 (2026-12-05): the scale {{ plank [[ earth (( sag a )) ]] }}, three bodies, and a halo for the toroid (`scale.py`)
+**Three bodies on one ladder.** Built from G, ħ and c, plus each body's mass and size.
+
+| body | log₁₀ mass (kg) | Schwarzschild radius | compactness r_s / size |
+|---|---|---|---|
+| Planck body | −7.66 | 2 l_P (and Compton wavelength = 1 l_P) | ~1: gravity and quantum meet |
+| Earth | 24.78 | 8.87 mm | 1.4e-9 |
+| Sgr A* (4.3×10⁶ M☉) | 36.93 | 0.085 AU | 1 (a black hole) |
+
+- The two ends of the scale both sit at the gravity edge, and Earth sits in the valley between them (LIT).
+- Distance rungs:
+  - Earth's radius is 10^25.2 Planck lengths;
+  - Sgr A*'s horizon is 10^3.3 Earth radii;
+  - Earth's galactic orbit is 10^10.3 Sgr A* horizons.
+- Check that made noise on our own code: the first run gave r_s/l_P = 7e-17 instead of 2. The square root wasn't converging for tiny numbers. After the fix: exactly 2 and 1 (LIT, control).
+
+**The three bodies in the galaxy.**
+- Sgr A* rules the rotation only inside its sphere of influence, 0.35 pc. That is the toroid's innermost core.
+- The halo density computed from the unseen mass approaches the flat-curve law v₀²/(4πG r²). It reaches 0.78 of it at 8.2 kpc, 0.97 at 15, 0.999 at 30 and 0.9998 at 60 kpc (LIT).
+- Galactic year at the Sun: 219 Myr with the halo. Without it, the Sun would move at 162 km/s and take 311 Myr.
+- Earth around the Sun: 365.25 days at 29.8 km/s, so one galactic year is 2.19×10⁸ Earth years.
+
+**The toroid's halo.** Outside the ring, add a swirl that holds the rim speed (0.148). Any swirl u_φ(s) with no poloidal flow is steady, because pressure balances it.
+- Flat halo: the circulation s·u_φ doubles from s = 2 to s = 4. The galaxy's enclosed mass also doubles from r to 2r (LIT: circulation plays the role of enclosed mass).
+- Known-bad: a free vortex (constant circulation). Its speed halves from s = 2 to s = 4, 0.074 → 0.037. It cannot hold the rim (LIT, noise).
+- The unseen part of the toroid is a sea of spin: vorticity ω_z = u_rim / s spread outside the ring (AMBER: an analog, not a mechanism).
+
+Cost: 32k VM steps (plus a 28k-step run with the square-root bug).
