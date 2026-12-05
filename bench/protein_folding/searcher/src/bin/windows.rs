@@ -5,6 +5,9 @@
 // within L1 + L2 + 1 lattice steps of each other (farther apart they cannot interact, so their gains just add, and each
 // alone is already known to gain nothing), re-threaded jointly every legal way.
 // usage: windows FOLD.json SEQ single LMAX | windows FOLD.json SEQ pair L2
+// v0+1 (2026-12-05): `stream LMIN LMAX` tests each route as it is generated (no route list kept), so long windows fit in memory;
+// `triple L3` moves three disjoint windows (1..=L3 beads each) together, all three moving, kept only when the three are joined
+// by "near" links (a window that cannot touch the other two just adds its own gain, already known to be zero).
 use std::fs;
 const LB: i32 = 8;
 fn cell(x: i32, y: i32, z: i32) -> usize { (((x % LB + LB) % LB) * 64 + ((y % LB + LB) % LB) * 8 + ((z % LB + LB) % LB)) as usize }
@@ -35,6 +38,14 @@ impl W {
         for i in s..e { grid[pos[i]] = i as i32; }
     }
 }
+fn sdfs(w: &W, grid: &mut Vec<i32>, cur: usize, b: usize, e: usize, pb: usize, path: &mut Vec<usize>, f: &mut dyn FnMut(&Vec<i32>, &Vec<usize>)) {
+    if b == e { if td(cur, pb) == 1 { f(grid, path); } return; }
+    for &q in w.nb[cur].iter() { if grid[q] >= 0 { continue; } if td(q, pb) as usize > e - b { continue; }
+        grid[q] = b as i32; path.push(q); sdfs(w, grid, q, b + 1, e, pb, path, f); path.pop(); grid[q] = -1; }
+}
+fn near(pos: &[usize], a: (usize, usize), b: (usize, usize)) -> bool {
+    (a.0..a.1).any(|i| (b.0..b.1).any(|j| td(pos[i], pos[j]) as usize <= (a.1 - a.0) + (b.1 - b.0) + 1))
+}
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let txt = fs::read_to_string(&a[1]).unwrap(); let k = txt.find("coords").unwrap();
@@ -60,6 +71,50 @@ fn main() {
                 if g == 0 { ties += 1; } if g > best { best = g; if g > 0 { bestpos = Some(pos.clone()); } }
                 for &i in &beads { grid[pos[i]] = -1; } for (kk, &i) in beads.iter().enumerate() { pos[i] = orig[kk]; grid[orig[kk]] = i as i32; } }
             for &i in &beads { inw[i] = false; } } }
+    } else if a[3] == "stream" {
+        let (lmin, lmax): (usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap());
+        for l in lmin..=lmax { for s in 1..n - l { let e = s + l; nwin += 1;
+            let beads: Vec<usize> = (s..e).collect(); for &i in &beads { inw[i] = true; }
+            let old = w.local(&grid, &pos, &inw, &beads);
+            let orig: Vec<usize> = beads.iter().map(|&i| pos[i]).collect();
+            for &i in &beads { grid[pos[i]] = -1; }
+            let mut p2 = pos.clone(); let mut path = Vec::new(); let (pa, pb) = (pos[s - 1], pos[e]);
+            let (mut bl, mut tl, mut tr, mut bp): (i32, u64, u64, Option<Vec<usize>>) = (i32::MIN, 0, 0, None);
+            { let inw2 = &inw; let wr = &w; let beads2 = &beads; let orig2 = &orig;
+              let mut f = |g: &Vec<i32>, th: &Vec<usize>| { if th == orig2 { return; } tr += 1;
+                for (kk, &i) in beads2.iter().enumerate() { p2[i] = th[kk]; }
+                let gn = wr.local(g, &p2, inw2, beads2) - old;
+                if gn == 0 { tl += 1; } if gn > bl { bl = gn; if gn > 0 { bp = Some(p2.clone()); } } };
+              sdfs(&w, &mut grid, pa, s, e, pb, &mut path, &mut f); }
+            for (kk, &i) in beads.iter().enumerate() { grid[orig[kk]] = i as i32; }
+            tried += tr; ties += tl; if tr > 0 && bl > best { best = bl; if bl > 0 { bestpos = bp; } }
+            for &i in &beads { inw[i] = false; } } }
+    } else if a[3] == "triple" {
+        let l3: usize = a[4].parse().unwrap();
+        let mut ws = Vec::new(); for l in 1..=l3 { for s in 1..n - l { ws.push((s, s + l)); } }
+        for x in 0..ws.len() { for y in x + 1..ws.len() { let (w1, w2) = (ws[x], ws[y]); if w2.0 <= w1.1 { continue; }
+            let n12 = near(&pos, w1, w2);
+            for z in y + 1..ws.len() { let w3 = ws[z]; if w3.0 <= w2.1 { continue; }
+                let (n13, n23) = (near(&pos, w1, w3), near(&pos, w2, w3));
+                if (n12 as u8 + n13 as u8 + n23 as u8) < 2 { continue; } // three windows joined needs at least two links
+                nwin += 1;
+                let beads: Vec<usize> = (w1.0..w1.1).chain(w2.0..w2.1).chain(w3.0..w3.1).collect(); for &i in &beads { inw[i] = true; }
+                let old = w.local(&grid, &pos, &inw, &beads);
+                let o: Vec<Vec<usize>> = [w1, w2, w3].iter().map(|&(s, e)| (s..e).map(|i| pos[i]).collect()).collect();
+                let put = |grid: &mut Vec<i32>, pos: &mut Vec<usize>, (s, e): (usize, usize), th: &Vec<usize>| {
+                    for i in s..e { grid[pos[i]] = -1; } for (kk, i) in (s..e).enumerate() { pos[i] = th[kk]; grid[th[kk]] = i as i32; } };
+                let mut t1 = Vec::new(); w.threads(&mut grid, &mut pos, w1.0, w1.1, &mut t1);
+                for th1 in t1 { if th1 == o[0] { continue; } put(&mut grid, &mut pos, w1, &th1);
+                    let mut t2 = Vec::new(); w.threads(&mut grid, &mut pos, w2.0, w2.1, &mut t2);
+                    for th2 in t2 { if th2 == o[1] { continue; } put(&mut grid, &mut pos, w2, &th2);
+                        let mut t3 = Vec::new(); w.threads(&mut grid, &mut pos, w3.0, w3.1, &mut t3);
+                        for th3 in t3 { if th3 == o[2] { continue; } tried += 1; put(&mut grid, &mut pos, w3, &th3);
+                            let g = w.local(&grid, &pos, &inw, &beads) - old;
+                            if g == 0 { ties += 1; } if g > best { best = g; if g > 0 { bestpos = Some(pos.clone()); } }
+                            put(&mut grid, &mut pos, w3, &o[2]); }
+                        put(&mut grid, &mut pos, w2, &o[1]); }
+                    put(&mut grid, &mut pos, w1, &o[0]); }
+                for &i in &beads { inw[i] = false; } } } }
     } else {
         let l2: usize = a[4].parse().unwrap();
         let mut ws = Vec::new(); for l in 1..=l2 { for s in 1..n - l { ws.push((s, s + l)); } }

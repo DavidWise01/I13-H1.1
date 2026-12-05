@@ -2784,3 +2784,20 @@ Called before running: (A) no pair of short windows beats 256, ~80%; (B) an hour
 - Lowest after melting: ~120. Best of the rounds: 239, 242, then 243 in the last. **243**, sharing 85 contacts with the record. Four 75-second rounds had reached 232; four 15-minute rounds reach 243.
 
 **LEDGER v0+108:** about 16 calls. Rust: one new tool (built once). Exact search: ≈ 15 minutes of CPU in all (2.18 billion pair re-threadings in 11 minutes). Runner: one 3,600 s run on the second core. I-13: referee ×2 (both known-bads). **Waste:** the L ≤ 15 run (killed for memory after 3.4 minutes); the snapshot list first read in the wrong order (snap100 sorts before snap11). **Caught by a person (me):** four cycles per run, not one cool.
+
+---
+## v0+109 (2026-12-05): no group move beats the record: 16 beads in a row (2.88 billion), three runs at once up to 5 beads each (2.93 billion); an overnight rebuild is running
+
+Called before running: (A) 15–16-bead windows find nothing better, ~85%; (B) no triple of short runs beats 256, ~85%; (C) the overnight rebuild, read next turn, beats 243 but stays below 252, ~65%. **(A) and (B) held. (C) is still running.** Archive: `archive/torus/well19/`.
+
+### Rust `windows` v0+1: `stream LMIN LMAX` and `triple L3` [LIT]
+- **stream** tests each route the moment it is generated, so no route list is held in memory. It reproduces the stored-route mode exactly: 2..12 beads, **15,895,140** re-threadings, 1,588 ties. Known-bad: the hot 249 snapshot gives +1; I-13's referee confirms the result legal at 250.
+- **15 beads: 781,632,487 re-threadings, best gain 0** (428 ties). **16 beads: 2,876,916,655, best gain 0** (479 ties). Last turn's 14 stands: every window of up to 16 consecutive beads is now covered.
+- **triple** moves three disjoint runs together, all three moving, kept only when the runs are joined by at least two "near" links (a run that cannot touch the other two just adds its own gain, already known to be zero; the near test is the same exact distance bound as the pair mode). Known-bad: hot 249 gives +1, legal at 250 by the I-13 referee.
+- Record: 1 bead each: 409 joint moves; 2: 218,300; 3: 9,062,218; 4: 172,030,966; **5: 2,925,006,373 (120,101,680 window triples). Best gain 0 every time.** Ties at 256 with three 5-bead runs: 430,232.
+- **The record is locally optimal for every move of up to 16 consecutive beads, of two runs of up to 8 beads, and of three runs of up to 5 beads.** About 6.8 billion exact re-threadings this turn and 2.5 billion last turn, none better.
+
+### (C) Half the fold, overnight (record's 66 contacts within beads 0–149 frozen; 21,600 s, heat 1.2 → 0.1, four 90-minute rounds) [running]
+- Started this turn in the background, snapshots every 72 s to `archive/torus/well19/night_lo/`. When this was written it was still in its first, hot round. Read next turn; the workspace may stop it after this reply, in which case the snapshots show how far it got.
+
+**LEDGER v0+109:** about 12 calls. Rust: two modes (built once). Exact search: ≈ 47 minutes of CPU (2.88 B + 2.93 B + 0.78 B + 0.17 B + smaller), sharing two cores with the overnight run. I-13: referee ×3 (the three known-bads). **Waste:** none caught.
