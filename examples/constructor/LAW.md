@@ -124,3 +124,16 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | Side difference of the gap comes from the Cassini modes | modes off: below 12 → 17–19; above 16 → 15–16 | LIT |
 | "12 below, 16 above" as constants | base piece (Cassini off) drifts down (18.7 → 17.2; 16.1 → 14.7); flatness is a cancellation of drifts | DEAD as asymptotic coefficients |
 | above/below ratio of effective coefficients | 1.32–1.36 | AMBER |
+
+---
+## v0+4 — 2026-12-05 — the near-resonant modes, one at a time (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| The d = 1 (Cassini) share of the gap coefficient lives in the first period | switching off its copies at |n| ≥ q changes it by 0.00 | LIT |
+| It is four modes, n = ±q_(k−1), ±q_(k−2), and additive | single-pair contributions sum to the class total within 0.04 | LIT |
+| Per-mode law: contribution ≈ c_s·q/n, s = residue of n·p mod q | c₊ ≈ −3.8 (−4.00, −3.84, −3.69, −3.55), c₋ ≈ +2.6 (+2.70, +2.61, +2.66, +2.57); same constant whichever mode carries the sign | LIT (constants measured, drifting slowly) |
+| Side totals from φ and φ² | below: c₊φ² + c₋φ ≈ −5.6; above: c₋φ² + c₊φ ≈ +0.7 (measured −5.4…−6.1 and +0.6…+1.0) | LIT |
+| Why the above side is "almost nothing" | it would cancel exactly if c₊/c₋ were φ; the measured ratio is ≈ 1.46 | LIT (mechanism); constants AMBER |
+| Other near-resonant classes (d = 2, 3, 4–10) | switching each off shifts the coefficient by −3 … +19, with signs that alternate by side: the gap is the whole ladder, nearly cancelling | LIT |
+| c₊, c₋ and the ladder's sum in closed form | not derived | AMBER |
