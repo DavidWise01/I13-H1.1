@@ -2690,3 +2690,25 @@ Called before running: (A) releasing the slice nearest the shuffling region allo
 - What does hold: the box side, 8, is a Fibonacci number, and 256 is exactly half of the box's 512 cells. **That half is a coincidence:** the count comes from the face identity, 256 = 383 − 254/2, and the record's 254 open faces have nothing to do with 512. Change the bead count and the half disappears while the identity still holds.
 
 **LEDGER v0+104:** about 22 calls. Rust: one fix (built once). Runner: 12 released × 60 s, 12 broken × 60 s, 4 long × 620 s (4,000 runner-s) on 2 cores, with the two batches overlapping for part of the time. I-13: face room ×6 (incl. the known-bad), Zeckendorf ×8 (after one name clash with a built-in, `big`). **Waste:** the released-slice runs answered a question I had not meant to ask; one I-13 name clash.
+
+---
+## v0+105 (2026-12-05): lifting the blanket fails like aim; the blanket was smaller than we said (correction); a 10-minute refold reaches 253; the 251 region holds at 251
+
+Called before running: (A) lift reaches no 257, same wall as aim, ~80%; (B) a 10-minute refold gets a pried slice back to 253–255, not 256, ~60%; (C) the 251 region climbs to 253–254, not 256, ~70%. **(A) and (B) held; (C) missed (251).** Archive: `archive/torus/well15/`.
+
+### CORRECTION to v0+104 and rack Issue 153 [DEAD]
+- "217 of 254 open faces pressed on plain beads: 85% buried; one bead at a time will not do it" overstated the blanket. **156 of those 217 are the chain's own sticky–plain links**: the plain bead is the sticky bead's chain neighbour, and no fold can move it away. I-13 `face_room_v0p1` counts them directly: 156, equal to the sequence's 156 sticky–plain links. **Liftable: 61. Avoidable open faces in all: 98 (37 to air, 61 liftable).**
+- This is fixed by the identity, not by the fold: open faces S = 2(383 − C), forced = 156, so **avoidable = 610 − 2C**. At 256: 98. **A 301 fold needs avoidable = 8.**
+
+### (A) Runner v0+25 `--lift P` [DEAD · tombstone `graveyard_lift.md`]
+- Six 120 s runs (record at 0.25 ×2 and 0.35 ×2, F05 at 0.25 ×2): every best 256. Live: ~7M proposed, 1 in 5 walks through, all of those move a bead, ~4% kept, 1.5 beads per kept move.
+- **Waste caught by a control:** the first six "lift" runs passed `--lift 0.3` as one quoted word that split in transit; the runner saw `--lift` with no value and ran without it. Caught because a live room-type move prints a `room:` line, and none appeared. Those six are plain controls (all 256); rerun properly.
+
+### (B) A pried slice given 10 minutes (15 s pushed apart, then 600 s free, heat 0.25 → 0.1) [LIT]
+- Slice 0 (nearest the shuffling region): back to **253**, rebuilding only 13 of its 38 contacts. Slice 5 (farthest): **248**, 11 of 39.
+- With 45 s these slices reached 249 and 245: ten minutes buys 3–4 contacts, and the fold rebuilds a *different* slice, not the old one.
+
+### (C) The 251 region (fresh start long_4: 12 shoves of 8 kicks + 12 of 4, cold slides, nudge the 4 best) [LIT · no climb]
+- Bottoms: 251, 251 (back home), 247, 246, 245 … 228. Nudges: 251, 250, 249, 248, 247, 245, 244, 238. **The road that took 253 → 256 finds nothing from 251.**
+
+**LEDGER v0+105:** about 18 calls. Rust: one move (built once). Runner: 2 × 615 s pry, 6 lift × 120 s (+ 6 wasted × 120 s), 24 shoves with slides, 8 nudges (≈ 3,600 runner-s) on 2 cores. I-13: face room v0+1 (the forced/liftable split). **Waste:** the six lift runs without lift (720 runner-s). **Caught by a person (me):** my own overstated blanket.

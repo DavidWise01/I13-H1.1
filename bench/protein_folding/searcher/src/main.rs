@@ -579,6 +579,61 @@ fn aim(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -
     true
 }
 
+/// v0+25 (2026-12-05): --lift P. LIFT THE BLANKET: 217 of the record's 254 open sticky faces press on plain beads. Pick a plain bead
+/// that covers sticky faces (two or more preferred), cut 6 to 16 beads around it and grow them back leaning to contacts, as --aim
+/// does; but the plain bead's old cell is closed to every plain bead of the stretch, so the blanket must move: the cell is left
+/// open or taken by a sticky bead. Aim cut around the sticky bead; lift cuts around the plain one. Proposes only; Metropolis judges.
+static LIFT: OnceLock<f64> = OnceLock::new();
+fn covers(ch: &Chain, k: usize) -> usize {
+    if ch.h[k] { return 0; }
+    let mut c = 0;
+    for d in DIRS.iter() { if let Some(j) = ch.at(add(ch.p[k], *d)) { if ch.h[j] && (j as isize - k as isize).abs() > 1 { c += 1; } } }
+    c
+}
+fn lift(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -> bool {
+    out.clear();
+    let n = nn();
+    let mut h = n; let mut h1 = n;
+    for _ in 0..256 { let k = rng.below(n); let c = covers(ch, k); if c >= 2 { h = k; break; } if c == 1 && h1 == n { h1 = k; } }
+    if h == n { h = h1; }
+    if h == n || h < 1 || h + 1 >= n { return false; }
+    let lifted = ch.p[h];
+    let len = 6 + rng.below(11);
+    let back = rng.below(len);
+    let s = if h < back + 1 { 1 } else { (h - back).min(n - len - 1) };
+    let e = s + len;
+    let mut cur = ch.p[s - 1];
+    let mut used: Vec<([i32; 3], usize)> = Vec::with_capacity(len);
+    for b in s..e {
+        let left = (e - 1 - b) as i32;
+        let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
+        for d in DIRS.iter() {
+            let q = add(cur, *d);
+            if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
+            if q == lifted && !ch.h[b] { continue; }
+            if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
+            let dt = tdist(q, ch.p[e]);
+            if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
+            let mut g = 0;
+            if ch.h[b] {
+                for d2 in DIRS.iter() {
+                    let r = add(q, *d2);
+                    let who = match ch.at(r) { Some(o) if o < s || o >= e => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
+                    if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
+                }
+            }
+            let w = (g as f64 / temp.max(1e-6)).min(60.0).exp();
+            cand[nc] = q; wt[nc] = w; tot += w; nc += 1;
+        }
+        if nc == 0 { return false; }
+        let mut x = rng.unit() * tot; let mut k = 0;
+        while k + 1 < nc && x >= wt[k] { x -= wt[k]; k += 1; }
+        let q = cand[k];
+        out.push((b, q)); used.push((q, b)); cur = q;
+    }
+    true
+}
+
 /// v0+21 (2026-12-04): --noble W. A closed-shell sticky bead has all six neighbour cells holding sticky beads (no skin). Each
 /// one earns a bonus W (lower score). Counted locally: only beads next to a cell a move empties or fills can change.
 static NOBLE: OnceLock<f64> = OnceLock::new();
@@ -681,8 +736,10 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let isroom2 = rm2 > 0.0 && rng.unit() < rm2;
         let am = AIM.get().copied().unwrap_or(0.0);
         let isaim = !isroom2 && am > 0.0 && rng.unit() < am;
-        let isroom = isroom2 || isaim || (rm > 0.0 && rng.unit() < rm);
-        let proposed = if isroom { let ok = if isroom2 { room2(&ch, &mut rng, &mut mv, temp) } else if isaim { aim(&ch, &mut rng, &mut mv, temp) } else { room(&ch, &mut rng, &mut mv, temp) }; rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
+        let lf = LIFT.get().copied().unwrap_or(0.0);
+        let islift = !isroom2 && !isaim && lf > 0.0 && rng.unit() < lf;
+        let isroom = isroom2 || isaim || islift || (rm > 0.0 && rng.unit() < rm);
+        let proposed = if isroom { let ok = if isroom2 { room2(&ch, &mut rng, &mut mv, temp) } else if isaim { aim(&ch, &mut rng, &mut mv, temp) } else if islift { lift(&ch, &mut rng, &mut mv, temp) } else { room(&ch, &mut rng, &mut mv, temp) }; rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
             0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
             1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
             2 => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, false),
@@ -779,6 +836,7 @@ fn main() {
     }
     PRECESS.set(a.iter().any(|s| s == "--precess")).unwrap();
     NOBLE.set(a.iter().position(|s| s == "--noble").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
+    LIFT.set(a.iter().position(|s| s == "--lift").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     AIM.set(a.iter().position(|s| s == "--aim").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM2.set(a.iter().position(|s| s == "--room2").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM.set(a.iter().position(|s| s == "--room").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();

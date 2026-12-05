@@ -1,0 +1,6 @@
+# TOMBSTONE: lifting the blanket (2026-12-05)
+- WHAT IT WAS: runner v0+25 `--lift P`. Pick a plain bead that covers sticky faces (two or more preferred), cut 6–16 beads around it and re-thread them leaning to contacts, with the plain bead's old cell closed to every plain bead of the stretch: the blanket must move. Built because 217 of the record's 254 open sticky faces press on plain beads.
+- KILLED BY: six 120 s runs at P = 0.3 (record at heat 0.25 ×2 and 0.35 ×2; twin F05 at 0.25 ×2): every best is 256. About 7 million proposals per run, 1 in 5 walks through, every walk-through moves a bead (the closed cell forces it), 4% of those are kept, and a kept move shifts 1.5 beads.
+- CAUSE: two. (1) The blanket was smaller than claimed: 156 of the 217 plain-facing faces belong to the chain's own sticky–plain links, which no fold can lift (I-13 face room v0+1: 156 = the sequence's 156 links exactly). Only 61 can be lifted. (2) The same wall as room, room2 and aim: at a heat where 256 holds, the kept re-threads are 1–2 bead shuffles that trade one open face for another.
+- REPLACED BY: nothing yet. Every local re-thread tried (room, room2, aim, lift) fails the same way. A deeper fold, if one exists, is reached by rebuilding, not repairing.
+- WHY IT'S KEPT: it is the fourth local move to die the same death. Four is a pattern.
