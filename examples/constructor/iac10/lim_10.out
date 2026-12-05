@@ -1,0 +1,43 @@
+cutoff     34: K = 7.910528   Im u* = -0.811730 (-> Im s1 -0.923618)
+cutoff     55: K = 6.540462   Im u* = -0.852153 (-> Im s1 -0.923618)
+cutoff     89: K = 7.985367   Im u* = -0.877969 (-> Im s1 -0.923618)
+cutoff    144: K = 7.387653   Im u* = -0.894562 (-> Im s1 -0.923618)
+cutoff    233: K = 8.103300   Im u* = -0.905183 (-> Im s1 -0.923618)
+cutoff    377: K = 7.832410   Im u* = -0.911953 (-> Im s1 -0.923618)
+cutoff    610: K = 8.174780   Im u* = -0.916255 (-> Im s1 -0.923618)
+cutoff    987: K = 8.053944   Im u* = -0.918980 (-> Im s1 -0.923618)
+cutoff   1597: K = 8.213205   Im u* = -0.920702 (-> Im s1 -0.923618)
+cutoff   2584: K = 8.160596   Im u* = -0.921788 (-> Im s1 -0.923618)
+cutoff   4181: K = 8.232934   Im u* = -0.922471 (-> Im s1 -0.923618)
+cutoff   6765: K = 8.210607   Im u* = -0.922900 (-> Im s1 -0.923618)
+cutoff  10946: K = 8.242873   Im u* = -0.923170 (-> Im s1 -0.923618)
+cutoff  17711: K = 8.233571   Im u* = -0.923339 (-> Im s1 -0.923618)
+cutoff  28657: K = 8.247741   Im u* = -0.923444 (-> Im s1 -0.923618)
+cutoff  46368: K = 8.243921   Im u* = -0.923510 (-> Im s1 -0.923618)
+cutoff  75025: K = 8.250064   Im u* = -0.923552 (-> Im s1 -0.923618)
+cutoff 121393: K = 8.248514   Im u* = -0.923577 (-> Im s1 -0.923618)
+Aitken side A [8.25296495 8.25241312 8.2521838 ]  side B [8.25306917 8.25241412 8.25217853]
+K_inf 8.252181165120822  spread 5.260576564580788e-06   lim c_NF/q = Im s2 + K_inf = 6.836635165120822
+q=    55 above: c_NF/q = 3.557870  (8q 3.557870)   gap 3.27877   gap q/(ln q)^2 11.230
+q=    89 below: c_NF/q = 4.954707  (8q 4.954707)   gap 1.88193   gap q/(ln q)^2 8.313
+q=   144 above: c_NF/q = 4.754376  (8q 4.754376)   gap 2.08226   gap q/(ln q)^2 12.140
+q=   233 below: c_NF/q = 5.661364  (8q 5.661364)   gap 1.17527   gap q/(ln q)^2 9.216
+q=   377 above: c_NF/q = 5.588900  (8q 5.588900)   gap 1.24774   gap q/(ln q)^2 13.367
+q=   610 below: c_NF/q = 6.141593  (8q 6.141593)   gap 0.69504   gap q/(ln q)^2 10.308
+q=   987 above: c_NF/q = 6.130647  (8q 6.130647)   gap 0.70599   gap q/(ln q)^2 14.658
+q=  1597 below: c_NF/q = 6.439796  (8q 6.439796)   gap 0.39684   gap q/(ln q)^2 11.649
+q=  2584 above: c_NF/q = 6.466390  (8q 6.466390)   gap 0.37025   gap q/(ln q)^2 15.497
+q=  4181 below: c_NF/q = 6.642092  (8q 6.642092)   gap 0.19454   gap q/(ln q)^2 11.699
+q=  6765 above: c_NF/q = 6.657585  (8q 6.657585)   gap 0.17905   gap q/(ln q)^2 15.572
+q= 10946 below: c_NF/q = 6.745236  (8q 6.745236)   gap 0.09140   gap q/(ln q)^2 11.566
+q= 17711 above: c_NF/q = 6.754077  (8q 6.754077)   gap 0.08256   gap q/(ln q)^2 15.281
+q= 28657 below: c_NF/q = 6.795487  (8q 6.795487)   gap 0.04115   gap q/(ln q)^2 11.195
+q= 46368 above: c_NF/q = 6.799825   gap 0.03681   gap q/(ln q)^2 14.785
+q= 75025 below: c_NF/q = 6.818640   gap 0.01800   gap q/(ln q)^2 10.714
+q=121393 above: c_NF/q = 6.820590   gap 0.01605   gap q/(ln q)^2 14.213
+above free fit L2: limit 6.83808  coef -15.58   max resid 1.3e-03
+above free fit L2+L: limit 6.83920  coef -16.90   max resid 5.8e-04
+above free fit L2+1: limit 6.83914  coef -16.29   max resid 5.7e-04
+below free fit L2: limit 6.83797  coef -11.71   max resid 1.2e-03
+below free fit L2+L: limit 6.83926  coef -12.70   max resid 3.6e-04
+below free fit L2+1: limit 6.83917  coef -12.24   max resid 3.5e-04

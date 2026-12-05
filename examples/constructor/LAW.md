@@ -187,3 +187,28 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | Remainder ∝ the mode's phase shift δX | remainder·q/δX drifts 16 → 39 | DEAD |
 | Remainder in the gap's (ln q)²/n form | R·n/(ln q)² = +1.21, −1.58, −0.93, +1.95 | DEAD |
 | c₊, c₋ as formulas | the prefactor's per-mode share is not one of the known pieces | AMBER — thread parked here |
+
+---
+## v0+9 — 2026-12-05 — the other drive, i_ac = 1.0 (appended; earlier blocks unchanged)
+
+| Quantity | i_ac = 1.2 | i_ac = 1.0 | Stamp |
+|---|---|---|---|
+| Golden current (rotation number 1/φ) | 0.8366259184 | 0.9195793614 | LIT |
+| 987/1597 current (frame built here, 720 bits, 8192 samples, 3 tags) | 0.8366258627 | 0.9195793027 | LIT |
+| κ = Im θ_c | 0.24746 | 0.28102 | LIT (v0) |
+| Frame waves aₙ / 4i·L(n), n = 300 … end of data | 1 − 5e-7 | 1 − 4e-7 (to n = 1600) | LIT |
+| Fast-DFT frame vs the old power-loop frame (1.2 data) | identical to 1.6e-16 | — | LIT |
+| s₁ (escape, first order) | −0.477933 − 0.776254i | −0.443599 − 0.923618i | LIT |
+| s₂ (escape, second order) | −5.924106 − 0.604559i | −6.158485 − 1.415546i | LIT |
+| Im u(θ*) at golden cutoff 121393 → Im s₁ | −0.77621 → −0.776232 | −0.923577 → −0.923618 | LIT (frame sum meets the escape independently) |
+| K∞ (Aitken, two Fibonacci sides) | 6.35640 | 8.252181 (sides agree to 5e-6) | LIT |
+| lim c_NF/q = Im s₂ + K∞ | 5.7519 | 6.836635 | LIT |
+| Free-limit fits of c_NF/q, q = 1597 … 121393, three forms, each side | 5.7514–5.7536 | 6.8380–6.8393 (all above, by 2–4e-4 relative) | LIT at 4e-4 |
+| shift/q | 0.36414 at q = 1597 → 0.3643 | 0.334582 at q = 1597 → ≈ 0.3347 (1.2's 1597→∞ correction borrowed) | LIT at 1597; limit AMBER |
+| Shift-piece code vs the banked 1.2 ctot_1597 | 581.537533241 = 581.537533241 | — | LIT |
+| **C∞ = Im s₂ + K∞ + shift/q** | **6.116** | **7.171 ± 0.003** | LIT in structure; value AMBER until shift/q has a second lock |
+| Gap coefficient gap·q/(ln q)², q ≥ 1597 | 11.8–12.1 below, 15.7–16.2 above | 10.7–11.7 below, 14.2–15.6 above | LIT (effective) |
+| Above/below ratio of gap coefficients | 1.32–1.36 | 1.32–1.33 | LIT (observed); drive-independent ratio AMBER |
+| Known-bad: 1.0 frame with 1.2's s₁, s₂ in the tails | — | c_NF/q 240 and 1220 (not 6.80, 6.82); K 10.63 | LIT (control made noise) |
+| C∞ ∝ κ | — | ceiling ratio 1.173 vs κ ratio 1.136 | DEAD |
+| c(q) at 1.0 against measured lock edges | — | not run | AMBER |
