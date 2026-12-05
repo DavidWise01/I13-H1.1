@@ -1,0 +1,7 @@
+final.txt archive/torus/well27/final.txt/m.json
+rec_0.5_1 archive/torus/well27/rec_0.5_1/m.json
+rec_0.5_2 archive/torus/well27/rec_0.5_2/m.json
+rec_0.6_1 archive/torus/well27/rec_0.6_1/m.json
+rec_0.6_2 archive/torus/well27/rec_0.6_2/m.json
+rec_0.7_1 archive/torus/well27/rec_0.7_1/m.json
+rec_0.7_2 archive/torus/well27/rec_0.7_2/m.json

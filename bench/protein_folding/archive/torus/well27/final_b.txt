@@ -1,0 +1,10 @@
+o248_0.6 archive/torus/well27/o248_0.6/m.json
+o248_0.8 archive/torus/well27/o248_0.8/m.json
+o251_0.6 archive/torus/well27/o251_0.6/m.json
+o251_0.8 archive/torus/well27/o251_0.8/m.json
+fresh_1 archive/torus/well27/fresh_1/m.json
+fresh_2 archive/torus/well27/fresh_2/m.json
+fresh_3 archive/torus/well27/fresh_3/m.json
+fresh_4 archive/torus/well27/fresh_4/m.json
+fresh_5 archive/torus/well27/fresh_5/m.json
+fresh_6 archive/torus/well27/fresh_6/m.json

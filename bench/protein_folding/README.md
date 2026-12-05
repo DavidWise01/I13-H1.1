@@ -3061,3 +3061,24 @@ Called before running: (A) held at heat and cooled, the record comes home from h
 **LEDGER v0+120:** about 7 calls. Runner: 8 × (10 + 120) s + 7 × 120 s on 2 cores. Exact search: 15 polish attempts (no gains). I-13: winding ×3 (incl. known-good and known-bad), referee ×2.
 
 - **Correction to v0+120 (same day):** "The 244 shares only 74 contacts with the record" is wrong: the measured count is **29**. I wrote the line before the measurement returned. The 244 is an unrelated region, not a near miss. [LIT]
+
+---
+## v0+121 (2026-12-05): CORRECTION — the record was never melted and brought home; at heat 0.5 it dissolves in seconds and nothing brings it back; every bowl measured is that narrow
+
+Called before running: (A) the rim lies between heats 0.6 and 0.8, ~60%; (B) other regions' bowls are as narrow or narrower, ~55%; (C) slow fresh starts reach 245–252, no 256, ~80%. **(A) missed: even 0.5 does not come home. (B) held: equally narrow. (C) held at the low end (239–245).** Archive: `archive/torus/well27/`.
+
+### CORRECTION to v0+112, v0+115, v0+116 and v0+118 [DEAD · tombstone `graveyard_attractor.md`]
+- The folds "melted to 248–255 and polished home" were each thread's best **after leaving the start**, caught in the first instants of the run. They still held **215–254 of the record's 256 contacts** (32 folds measured; most 241–254). They were nicks, not melts.
+- So "the record is an attractor", "melted to 248, polished back to itself" and "cooling does the coarse work" are withdrawn. What stands: **polishing repairs a fold that is still about 95% the record.**
+
+### (A) Traced: what heat 0.5 does to the record (120 s, 0.5 → 0.1, snapshot every 10 s) [LIT]
+- Contacts / shared with the record: **222/24** at 10 s, then 233/26, 238/22, 242/27 … 244/26 at 120 s. **The record dissolves within the first 10 s** (24 shared is the level two unrelated folds share) and the cool builds an unrelated 244.
+- Held 10 s at heat 0.5, 0.6, 0.7 (falling to 207, 205; 183, 193; 161, 169), then cooled and polished: **233–242, sharing 19–34 contacts with the record.** None home. Holds at 0.8–1.0 were dropped as answered (and their first launch had failed on a seed typed as "08"; see ledger).
+
+### (B) The other regions' bowls (the 251 and the 248; held 10 s at 0.6 and 0.8, cooled, polished) [LIT]
+- 251: fell to 195 / 145, rebuilt 246 / 237, sharing 31 / 36 with its start. 248: fell to 186 / 146, rebuilt 243 / 243, sharing 24 / 27. **None home; every bowl measured is that narrow.**
+
+### (C) Six slow fresh starts (300 s, one round 0.6 → 0.1) [LIT]
+- **244, 241, 241, 239, 241, 245** (I-13 referee: the 244 legal). Long single cools from scratch do no better than earlier methods; best from scratch is still 251.
+
+**LEDGER v0+121:** about 14 calls. Runner: 6 + 4 held-and-cooled runs (130 s each), 6 × 300 s fresh, 1 traced 120 s run. Polishing: 16 folds, no gains. I-13: referee ×1. **Waste:** a seed computed as `$((…+08))`, which bash reads as a bad octal number, killed the job list after heat 0.7 (6 of 22 jobs ran); the follow-up script then lacked run permission and the waiter failed silently. **Caught by a person (me):** the attractor misreading, by measuring shared contacts for the first time.
