@@ -212,3 +212,20 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | Known-bad: 1.0 frame with 1.2's s₁, s₂ in the tails | — | c_NF/q 240 and 1220 (not 6.80, 6.82); K 10.63 | LIT (control made noise) |
 | C∞ ∝ κ | — | ceiling ratio 1.173 vs κ ratio 1.136 | DEAD |
 | c(q) at 1.0 against measured lock edges | — | not run | AMBER |
+
+---
+## v0+10 — 2026-12-05 — second lock at 1.0, and the first blind call off the 1.2 drive (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| 610/987 current at i_ac = 1.0 (600 bits, 4096 samples, 3 tags) | 0.919579514829791 | LIT |
+| shift/q at 1.0 | 0.3344855 (q = 987), 0.3345820 (q = 1597) | LIT |
+| shift/q limit at 1.0, 1/q extrapolation from its own two locks | 0.33474 ± 0.00005 (the same method at 1.2 gives 0.36431, banked 0.3643; method error 4e-5) | LIT |
+| Shift code control at 1.2, q = 987 | 359.3100555124 = banked 359.310055512 | LIT |
+| **C∞ at i_ac = 1.0 = Im s₂ + K∞ + shift/q** | **−1.415546 + 8.252181 + 0.33474 = 7.1714 ± 0.0001** (derived) | **LIT** (lifted from AMBER) |
+| c(55) at 1.0, closed form (c_NF 195.775, jacobian 7.787, drift −14.404, shift 19.215, curvature −0.729) | 207.6452 | LIT (same code gives banked 148.8994 at 1.2) |
+| Blind 34/55 at 1.0, b = 0.005 (forecast committed e0a6c9b) | predicted 5.08951257e-13, measured 5.08956352e-13, miss 1.00e-5 | LIT |
+| Blind 34/55 at 1.0, b = 0.01 | predicted 1.03367284e-12, measured 1.03383647e-12, miss 1.58e-4 | LIT |
+| Misses scale as b⁴: implied c₄(55) at 1.0 | 1.60e4 (b = 0.005), 1.58e4 (b = 0.01) | LIT (read off, not derived) |
+| Centre shift b²·(−m₂/(qα′)) = 0.51335·b² | residual −0.4784·b⁴ and −0.4779·b⁴ (clean b⁴) | LIT |
+| Known-bad b = 0 at the centre | no lock (no extrema in window) | LIT |

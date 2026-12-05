@@ -1,0 +1,5 @@
+KB b=0 at centre: extremes {k:v.str(5,radius=False) for k,v in E.items()}  range no extrema in window
+b=0.01: bracket [0.919680112917150147617602348328,0.919680112917159684360742568970]  extremes at mid: {k:v.str(5,radius=False) for k,v in E.items()}
+   max-edge iter 0: idc=0.91968011291678058523160345745404012  G_max=-7.463e-17
+   min-edge iter 0: idc=0.91968011291781442170087622779497859  G_min=1.322e-16
+b=0.01: WIDTH 1.03383646927e-12

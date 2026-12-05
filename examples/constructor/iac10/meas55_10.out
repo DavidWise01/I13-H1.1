@@ -1,0 +1,13 @@
+KB b=0 at centre: extremes {k:v.str(5,radius=False) for k,v in E.items()}  range no extrema in window
+b=0.005: bracket [0.919641616192913869824218750000,0.919641616192917684521484375000]  extremes at mid: {k:v.str(5,radius=False) for k,v in E.items()}
+   max-edge iter 0: idc=0.91964161619282211727073709211688190  G_max=-2.323e-19
+   min-edge iter 0: idc=0.91964161619333107362304906933666510  G_min=5.266e-18
+b=0.005: WIDTH 5.08956352312e-13
+Traceback (most recent call last):
+  File "/home/claude/iac10/meas10.py", line 74, in <module>
+    out[str(b)]=run(b,P,log); json.dump(out,open(f'meas_{QQ}.json','w'),indent=1)
+                ~~~^^^^^^^^^
+  File "/home/claude/iac10/meas10.py", line 49, in run
+    slo=sg(lo); assert slo!=sg(hi)
+                       ^^^^^^^^^^^
+AssertionError
