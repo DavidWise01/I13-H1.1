@@ -1,0 +1,62 @@
+// POCKET COLOUR v0 (2026-12-05): hand-written I-13. Where do the avoidable open faces point, colour by colour?
+// The 8-torus is bipartite: a cell's six neighbours all have the other parity. So every face pointing into a cell q comes from
+// beads of ONE colour (the parity opposite q's), and a contact always joins the two colours. A wasted face closes only when a
+// sticky bead of the other colour comes to sit in the cell it points at; one such bead closes every face pointing into that cell.
+// Avoidable face: a sticky bead's face into an empty cell, or into a plain bead that is not its chain neighbour.
+// Header: OCC[512] (0 empty, 1 plain, 2 sticky), IDX[512] (bead index, -1 empty), PAR[512] (parity of x+y+z), N0..N5 tables.
+// Out, per colour of the FACES (A = faces into odd cells, B = faces into even cells): total avoidable faces, the number of cells
+// they point into, and how many of those cells collect 1, 2, 3+ faces. Known-good: FACES_A + FACES_B = 610 - 2C (AVOID_HOLDS).
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def nb(I k, I c) {
+    if k == 0 { -> N0[c] }
+    if k == 1 { -> N1[c] }
+    if k == 2 { -> N2[c] }
+    if k == 3 { -> N3[c] }
+    if k == 4 { -> N4[c] }
+    -> N5[c]
+}
+def into(I q, I k, I acc) {
+    if k >= 6 { -> acc }
+    I b <- nb(k, q)
+    I a <- acc
+    if OCC[b] == 2 {
+        if OCC[q] == 0 { a <- a + 1 }
+        if OCC[q] == 1 {
+            if ab(IDX[q] - IDX[b]) > 1 { a <- a + 1 }
+        }
+    }
+    -> into(q, k + 1, a)
+}
+def cells(I q, I t) {
+    if q >= 512 { -> t }
+    I u <- t
+    if OCC[q] < 2 {
+        I f <- into(q, 0, 0)
+        I o <- 0
+        if PAR[q] == 0 { o <- 5 }
+        if f > 0 {
+            u[o] <- u[o] + f
+            u[o + 1] <- u[o + 1] + 1
+            if f == 1 { u[o + 2] <- u[o + 2] + 1 }
+            if f == 2 { u[o + 3] <- u[o + 3] + 1 }
+            if f >= 3 { u[o + 4] <- u[o + 4] + 1 }
+        }
+    }
+    -> cells(q + 1, u)
+}
+I T <- cells(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+I FACES_A <- T[0]
+I CELLS_A <- T[1]
+I A1 <- T[2]
+I A2 <- T[3]
+I A3UP <- T[4]
+I FACES_B <- T[5]
+I CELLS_B <- T[6]
+I B1 <- T[7]
+I B2 <- T[8]
+I B3UP <- T[9]
+I AVOID_HOLDS <- 0
+if FACES_A + FACES_B == 610 - 2 * CC { AVOID_HOLDS <- 1 }

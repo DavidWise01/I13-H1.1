@@ -2712,3 +2712,25 @@ Called before running: (A) lift reaches no 257, same wall as aim, ~80%; (B) a 10
 - Bottoms: 251, 251 (back home), 247, 246, 245 … 228. Nudges: 251, 250, 249, 248, 247, 245, 244, 238. **The road that took 253 → 256 finds nothing from 251.**
 
 **LEDGER v0+105:** about 18 calls. Rust: one move (built once). Runner: 2 × 615 s pry, 6 lift × 120 s (+ 6 wasted × 120 s), 24 shoves with slides, 8 nudges (≈ 3,600 runner-s) on 2 cores. I-13: face room v0+1 (the forced/liftable split). **Waste:** the six lift runs without lift (720 runner-s). **Caught by a person (me):** my own overstated blanket.
+
+---
+## v0+106 (2026-12-05): moving single beads can add at most 3 contacts; rebuilt from scratch, the shuffling region comes back to 256; four more distant regions, none deep
+
+Called before running: (A) rebuilding the shuffling region from scratch gives 255–256, not 257, ~75%; (B) the binding colour's wasted faces mostly sit alone, no cell collects 3+, ~55%; (C) 10-minute fresh starts reach 248–252, each in a new region, ~70%. **(A) held. (B) half held: mostly alone (32 of 38 cells), but one cell does collect 3. (C) held on new regions, but the depths ran low (248, 248, 247, 243).** Archive: `archive/torus/well16/`; 2 new 256 folds `plateau256/R00–R01.json` (49 known).
+
+### (B) Counting the 98, by colour: new I-13 meters `pocket_colour.i13` and `single_room.i13` [LIT · the bound AMBER]
+- **First principles:** the 8-torus can be coloured like a chessboard, and a cell's six neighbours all have the other colour. So every face pointing into a cell comes from one colour, and a contact always joins the two colours. **A wasted face closes only when a sticky bead of the other colour comes to sit in the cell it points at.**
+- `pocket_colour` on the record: binding colour **45** wasted faces into **38 cells** (32 with one face, 5 with two, 1 with three); other colour 53 into 43 (35/6/2). **45 and 53 match the threading meter's binding and other waste exactly**, by a separate route. 45 + 53 = 98 = 610 − 2·256 (AVOID_HOLDS = 1; a false claim of 257 gives 0). I-13 = Python cell for cell.
+- **Fillers:** the sticky beads that could fill the binding cells (the other colour) hold 1 contact (2 beads), 2 (9), 3 (29), 4 (36), 5 (1). None holds 0.
+- A filler moved into a cell of k faces closes k and breaks its own c: net **k − c**. `single_room` pairs the richest cells with the poorest fillers (an exchange argument shows that's best) and keeps the positive gains: **at most +3 (to 259) by moving single beads**, even ignoring the chain and any plain bead in the way. Known-good: one free filler beside a 3-face cell gives +3. Known-bad: a negative count raises SANE = 0.
+- **32 of the 45 binding faces sit alone in their cell, and no single filler can close one at a profit** (k = 1, every c ≥ 1). Reaching 301 means closing all 38 cells together. It is a collective rebuild or nothing.
+
+### (A) Rebuild, not repair (core frozen at W = 1000; 300 s from the record, heat 1.2 → 0.1) [LIT · no 257]
+- The heat really erased the region: the record's 27 non-core contacts fell to **4, 5, 6 and 12** at their lowest. Route lows 244.
+- **All four rebuilt to 256 and no further.** 2 new 256 folds turned up along the way.
+- The saved "best" of a run that starts at 256 is the start (best only moves on a strict improvement), so new folds were counted from snapshots.
+
+### (C) Four more 10-minute fresh starts [LIT · far, not deep]
+- Bottoms **248, 248, 247, 243**. They share at most 48 contacts with any earlier fresh start, family 2, family 5 or the record, and 26–40 with each other: four new regions. With v0+104's: **8 long fresh starts, 8 different regions, best 251.**
+
+**LEDGER v0+106:** about 17 calls. Runner: 4 rebuilds × 300 s, 4 fresh × 620 s (3,680 runner-s) on 2 cores. I-13: pocket colour ×2 (incl. the known-bad), single room ×3. **Waste:** two polls that ran out before the last fresh starts finished (they started late in the queue).

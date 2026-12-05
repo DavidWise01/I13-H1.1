@@ -1,0 +1,25 @@
+// SINGLE ROOM v0 (2026-12-05): hand-written I-13. How much can moving single beads gain, at the very most?
+// A wasted binding face closes only when a sticky bead of the other colour sits in the cell it points at. A filler moved into a
+// cell with k such faces closes k; it breaks the c contacts it held. Net gain k - c. Pair the richest cells with the poorest
+// fillers (swapping any two pairs never helps: an exchange argument), keep only the positive gains, add them up.
+// Optimistic on purpose: it ignores the chain (a real bead drags its neighbours) and any plain bead already in the cell.
+// Header: cells with 1, 2, 3 faces (K1, K2, K3) and other-colour sticky fillers with 0, 1, 2 contacts (F0, F1, F2).
+// Fillers with 3 or more contacts can never gain (k is at most 3 here). Known-bad: a negative count raises SANE = 0.
+def take(I k, I n, I f0, I f1, I f2, I acc) {
+    if n <= 0 { -> [f0, f1, f2, acc] }
+    if f0 > 0 { -> take(k, n - 1, f0 - 1, f1, f2, acc + k) }
+    if f1 > 0 { if k > 1 { -> take(k, n - 1, f0, f1 - 1, f2, acc + k - 1) } }
+    if f2 > 0 { if k > 2 { -> take(k, n - 1, f0, f1, f2 - 1, acc + k - 2) } }
+    -> [f0, f1, f2, acc]
+}
+I SANE <- 1
+if K1 < 0 { SANE <- 0 }
+if K2 < 0 { SANE <- 0 }
+if K3 < 0 { SANE <- 0 }
+if F0 < 0 { SANE <- 0 }
+I R3 <- take(3, K3, F0, F1, F2, 0)
+I R2 <- take(2, K2, R3[0], R3[1], R3[2], R3[3])
+I R1 <- take(1, K1, R2[0], R2[1], R2[2], R2[3])
+I MAX_GAIN <- R1[3]
+I CEILING_BY_SINGLE_MOVES <- C + MAX_GAIN
+I FACES_NEVER_PAY_ALONE <- K1
