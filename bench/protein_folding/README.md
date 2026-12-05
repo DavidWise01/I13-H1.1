@@ -2827,3 +2827,24 @@ Called before running: (A) 17-bead windows find nothing better, ~90%; (B) cooler
 - Four 15-minute rounds reached 243; one 45-minute round, 243. **Round length is not what limits the rebuild.**
 
 **LEDGER v0+110:** about 17 calls. Rust: one option (built once). Exact search: 3,139 CPU-s (17 beads). Runner: 12 × 170 s + one 2,700 s run, sharing the two cores with the exact search. **Waste:** the overnight run (stopped by the workspace, as warned); the 243 fold from (C), not saved.
+
+---
+## v0+111 (2026-12-05): the runner keeps each thread's best after it leaves the start; pulling toward the record's floor from scratch hurts (215–219); forty short fresh starts land in forty different regions
+
+Called before running: (A) the fix keeps every thread's departed best, LIT on test, ~95%; (B) floor-seeded fresh starts reach 248–254, keep much of the 229, none past 256, ~75%; (C) forty short fresh starts land in about forty regions, best ≤ 246, ~70%. **(A) and (C) held; (B) missed badly (215–219, 96–115 of 229).** Archive: `archive/torus/well21/`.
+
+### Runner v0+27: AWAY folds [LIT]
+- Each thread also keeps the best fold it reached after it first fell **8 or more contacts** below its start, and main writes it to `OUT.tN.json` (recounted by the runner before writing). A run that starts on the record and melts no longer loses what it rebuilt (v0+110's 243 was lost that way).
+- First version counted any uphill step as leaving, so a thread that stepped off and straight back handed in a fold 2 beads from the start (256). Fixed with the 8-contact margin. Test (6 s from the record, one round from heat 1.2): threads saved **246 and 250**; I-13's referee: both legal at those counts.
+
+### (B) Fresh starts pulled toward the record's floor (6 × 300 s from the straight chain, one round 0.6 → 0.1, reward 2 per held contact of the 229) [LIT · missed]
+- Best **215–219**; the 229 floor contacts held at the end: **96–115**. Unpulled fresh starts reach 240–246 in half the time.
+- Read [AMBER]: the floor's contacts only fit together inside the record's whole shape; rewarding them before that shape exists drags the chain into knots. The floor is a consequence of the fold, not a way into it.
+
+### (C) Forty short fresh starts (60 s, one round 0.6 → 0.1, then 10 s cold) [LIT]
+- Bottoms 232–**245** (median 238.5). Pairs share at most **40** contacts (mean 21.9); with the record, at most 36.
+- Grouped as one region when two share ≥ 150 contacts (plateau folds share ≥ 229; different fresh regions ≤ 48): **40 regions from 40 runs**, no region met twice.
+- I-13 `unseen` (M = 40, SOBS = 40, Q1 = 40, Q2 = 0): with no repeats it falls back to Q1(Q1 − 1)/2 and gives **total ≥ 800**. That number is a floor and a weak one, since it grows with every new singleton. Read [AMBER]: **at least hundreds of regions**; one-minute searches have not met the same one twice.
+- With the 20 long fresh starts, 60 runs from scratch have found 60 regions. Best from scratch is still 251.
+
+**LEDGER v0+111:** about 17 calls. Rust: one fix, built twice (the margin). Runner: 6 × 300 s + 40 × 70 s (4,600 runner-s) on 2 cores. I-13: referee ×4 (the test folds), unseen ×1. **Waste:** the first AWAY rule (caught on its first test: one saved fold was 2 beads from the start).

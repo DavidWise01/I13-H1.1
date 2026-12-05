@@ -666,12 +666,16 @@ fn shared_moved(ch: &Chain, moved: &[usize], tgt: &std::collections::HashSet<u64
     buf.sort_unstable(); buf.dedup(); buf.len() as i32
 }
 
+/// v0+27 (2026-12-05): each thread also keeps AWAY, the best fold it reached after it first fell 8 or more contacts below its start (a run that
+/// starts on a record and melts would otherwise only ever hand back the start). main writes each thread's AWAY fold to OUT.tN.json.
+static AWAY: std::sync::Mutex<Vec<(usize, i32, Vec<[i32; 3]>)>> = std::sync::Mutex::new(Vec::new());
 fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, u64, i32) {
     let mut ch = Chain::new(start);
     let mut rng = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1);
     let mut e = ch.energy();
     let e0 = e;
     let (mut best, mut bestp) = (e, ch.p.clone());
+    let e_start = e; let (mut left, mut away, mut awayp) = (false, i32::MAX, Vec::new());
     let kick = KICK.get().copied().unwrap_or(0);
     if kick > 0 {
         let (mut done, mut tries_k) = (0usize, 0u64);
@@ -784,6 +788,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
             nobt += dnob;
             if nobw0 > 0.0 { let c = e as f64 - nobw0 * nobt as f64; if c < bestc { bestc = c; best = e; bestp = ch.p.clone(); bestnob = nobt; } }
             else if e < best { best = e; bestp = ch.p.clone(); }
+            if !left && e >= e_start + 8 { left = true; } // "left" = at least 8 contacts below the start, a real departure
+            if left && e < away { away = e; awayp = ch.p.clone(); }
             if e < after_kick { after_kick = e; }
         } else {
             ch.revert(&old);
@@ -802,6 +808,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let parts: Vec<String> = (0..4).map(|w| format!("{} {}/{}/{}/{}", nm[w], stat[w][0], stat[w][1], stat[w][2], stat[w][3])).collect();
         eprintln!("codons (tries/accepted/better/no-change): {}", parts.join(" | "));
     }
+    if left { AWAY.lock().unwrap().push(((seed % 1000) as usize, away, awayp)); }
     (best, bestp, tries, acc, e0)
 }
 
@@ -916,6 +923,13 @@ fn main() {
     }
     res.sort_by_key(|r| r.0);
     let (best, p, ..) = &res[0];
+    for (t, ea, pa) in AWAY.lock().unwrap().iter() {
+        assert_eq!(*ea, Chain::new(pa.clone()).energy(), "away fold failed its own recount");
+        let cs: Vec<String> = pa.iter().map(|q| format!("[{},{},{}]", q[0], q[1], q[2])).collect();
+        let o = format!("{}.t{}.json", out.trim_end_matches(".json"), t);
+        fs::write(&o, format!("{{\"energy\":{},\"thread\":{},\"away\":true,\"coords\":[{}]}}\n", ea, t, cs.join(","))).unwrap();
+        eprintln!("thread {}: best after leaving the start {} -> {}", t, ea, o);
+    }
     let check = Chain::new(p.clone()).energy(); // independent rebuild: legal fold + recount
     // v0+8: say plainly when the leg handed back its own start
     let moved = *p != start;
