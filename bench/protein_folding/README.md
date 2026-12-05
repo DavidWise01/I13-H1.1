@@ -3082,3 +3082,35 @@ Called before running: (A) the rim lies between heats 0.6 and 0.8, ~60%; (B) oth
 - **244, 241, 241, 239, 241, 245** (I-13 referee: the 244 legal). Long single cools from scratch do no better than earlier methods; best from scratch is still 251.
 
 **LEDGER v0+121:** about 14 calls. Runner: 6 + 4 held-and-cooled runs (130 s each), 6 × 300 s fresh, 1 traced 120 s run. Polishing: 16 folds, no gains. I-13: referee ×1. **Waste:** a seed computed as `$((…+08))`, which bash reads as a bad octal number, killed the job list after heat 0.7 (6 of 22 jobs ran); the follow-up script then lacked run permission and the waiter failed silently. **Caught by a person (me):** the attractor misreading, by measuring shared contacts for the first time.
+
+---
+## v0+122 (2026-12-05): the record melts between heat 0.35 and 0.4; polishing repairs a dent of at most ~20 contacts; cool-and-polish from scratch stays low
+
+Called before running: (A) polishing repairs dents keeping ≥ ~235 shared contacts, ~55%; (B) the record bends without dissolving only below heat 0.3, ~65%; (C) cool-and-polish cycles from scratch reach 246–252, no 256, ~80%. **(A) held (236 is the lowest that came home). (B) missed: it holds up to 0.35. (C) missed low (239–243).** Archive: `archive/torus/well28/`. Every number below was measured before it was written.
+
+### (B) The melting point [LIT]
+Held at one heat for 60 s, snapshot every 10 s (contacts / shared with the record):
+
+| heat | 10 s | 20 s | 30 s | 40 s | 50 s | 60 s |
+|---|---|---|---|---|---|---|
+| 0.15 | 256/250 | 256/247 | 256/250 | 256/250 | 256/250 | 256/252 |
+| 0.20 | 256/246 | 255/244 | 255/246 | 255/255 | 255/243 | 256/247 |
+| 0.25 | 255/246 | 254/245 | **256/256** | 254/242 | 254/242 | 255/249 |
+| 0.30 | 253/250 | 255/250 | 255/238 | 251/239 | 253/246 | 255/245 |
+| 0.35 | 252/243 | 255/244 | 246/218 | 245/215 | 253/245 | 254/245 |
+| 0.40 | 252/245 | 239/144 | 227/81 | 219/55 | 222/43 | 215/32 |
+
+- **Up to 0.35 the record bends and holds** (215–256 of its own contacts); at 0.25 it passes back through itself exactly. **At 0.40 it dissolves** within a minute; at 0.5 (v0+121) within 10 s. **The melting point lies between 0.35 and 0.40.**
+- While bending, nothing went above 256.
+
+### (A) How big a dent can polishing repair? (1–8 random 12-bead re-threads, a 0.05 s quench, then polish with windows ≤ 10 and pairs ≤ 5) [LIT]
+- Dents measured by contacts shared with the record. **Came home:** 256 → record, 255 → record, **236 → a known 256 fold** (I-13 referee: legal, 256).
+- **Did not:** 235 (stuck at 252), 228, 225, 221, 220, 213, 213, 206, 203, 202, 198, 184, 159, 155, 138 shared. The deeper dents gained a few contacts and stopped.
+- **Polishing's reach is a dent of about 20 contacts.** The record's bowl, for exact polishing, is about that wide.
+
+### (C) Cool and polish from scratch (60 s cool 0.6 → 0.1, polish; then twice: 40 s at 0.3 → 0.1, polish) [LIT · low]
+- 240 → 243, 236 → 240, 238 → 239, 239 → 241. **No better than other methods;** best from scratch is still 251.
+
+**Read [AMBER]:** heat 0.30–0.35 is the window where the record moves without breaking. A long walk there is the most promising place left to look for a 257 next door; every walk so far near the record was at 0.1–0.25.
+
+**LEDGER v0+122:** about 7 calls. Runner: 6 × 60 s traces, 18 dents, 4 × (60 + 2 × 40) s cycles. Polishing: 18 dents + 12 cycle polishes. I-13: referee ×1.
