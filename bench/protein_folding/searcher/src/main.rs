@@ -688,7 +688,9 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let (mut cells, mut seen): (Vec<[i32; 3]>, Vec<usize>) = (Vec::new(), Vec::new());
     let tidy: f64 = TIDY.get().copied().unwrap_or(0.0);
     let mut emp = if tidy > 0.0 { ch.empties_all() } else { 0 };
-    let (t_hi, t_lo, cycle) = (THI.get().copied().unwrap_or(1.6f64), TLO.get().copied().unwrap_or(0.28f64), secs / 4.0);
+    // v0+26 (2026-12-05): --cycles N splits the run into N melt-and-cool rounds (default 4, as before). One long round is --cycles 1.
+    let ncyc: f64 = std::env::args().collect::<Vec<_>>().windows(2).find(|w| w[0] == "--cycles").and_then(|w| w[1].parse().ok()).unwrap_or(4.0);
+    let (t_hi, t_lo, cycle) = (THI.get().copied().unwrap_or(1.6f64), TLO.get().copied().unwrap_or(0.28f64), secs / ncyc);
     let t_lo = t_lo.min(t_hi);
     let t0 = Instant::now();
     let (mut tries, mut acc) = (0u64, 0u64);

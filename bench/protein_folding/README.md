@@ -2801,3 +2801,29 @@ Called before running: (A) 15–16-bead windows find nothing better, ~85%; (B) n
 - Started this turn in the background, snapshots every 72 s to `archive/torus/well19/night_lo/`. When this was written it was still in its first, hot round. Read next turn; the workspace may stop it after this reply, in which case the snapshots show how far it got.
 
 **LEDGER v0+109:** about 12 calls. Rust: two modes (built once). Exact search: ≈ 47 minutes of CPU (2.88 B + 2.93 B + 0.78 B + 0.17 B + smaller), sharing two cores with the overnight run. I-13: referee ×3 (the three known-bads). **Waste:** none caught.
+
+---
+## v0+110 (2026-12-05): 17 beads in a row (10.5 billion), none better; the overnight run was stopped (tombstone); twelve cooler fresh starts reach 240–246 in twelve new regions; one long round is no better than four short ones
+
+Called before running: (A) 17-bead windows find nothing better, ~90%; (B) cooler fresh starts reach 248–252, none 256, ~75%; (C) one 45-minute round rebuilds the half fold to 240–248, ~60%. **(A) held; (B) missed low (246); (C) held (243).** Archive: `archive/torus/well20/`.
+
+### The overnight run [DEAD · tombstone `graveyard_overnight.md`]
+- The workspace stopped it soon after the last reply: 28 of 300 snapshots (≈ 34 minutes, inside the first 90-minute round), best 234. Background runs do not outlast a reply.
+
+### Runner v0+26 `--cycles N` [LIT]
+- N melt-and-cool rounds per run (default 4, unchanged). Checked on an 8 s run from the record: `--cycles 1` melts once and cools once (139 → 232); the default shows four saw-teeth (181 → 227, 156 → 228, 163 → 216, 141 → 220).
+
+### (A) 17 beads in a row (`windows … stream 17 17`) [LIT]
+- **282 windows, 10,507,686,428 re-threadings, best gain 0**, 538 ties. 3,139 CPU-seconds.
+- **Every window of up to 17 consecutive beads is now covered** (≈ 14.2 billion re-threadings for lengths 15–17 alone).
+
+### (B) Another peak? Twelve cooler fresh starts (150 s, one round, heat 0.6 → 0.1, then 20 s cold) [LIT · missed low]
+- Bottoms 240, 241 ×3, 242 ×2, 243, 244 ×4, **246**. They share 22–42 contacts with the record, 26–39 with any earlier fresh start, and at most 33 with each other: **twelve new regions, none deep.**
+- Compared with v0+104 and v0+106 (four 150 s rounds at the default heat 1.6 → 0.28): 242–251. One cooler round is not better per run.
+- With these, 20 long fresh starts have landed in 20 different regions; the best is still 251, and nothing found from scratch has come near 256.
+
+### (C) Half the fold, one 45-minute round (`--cycles 1`, 2,700 s, heat 1.2 → 0.1, record's 66 contacts within beads 0–149 frozen) [LIT]
+- Snapshot thread: 161 → 238, flat at 238 for its last third. The runner's two threads ended at **238 and 243**; the run's saved best is the 256 start (a best only moves on a strict improvement), so the 243 fold is not kept.
+- Four 15-minute rounds reached 243; one 45-minute round, 243. **Round length is not what limits the rebuild.**
+
+**LEDGER v0+110:** about 17 calls. Rust: one option (built once). Exact search: 3,139 CPU-s (17 beads). Runner: 12 × 170 s + one 2,700 s run, sharing the two cores with the exact search. **Waste:** the overnight run (stopped by the workspace, as warned); the 243 fold from (C), not saved.

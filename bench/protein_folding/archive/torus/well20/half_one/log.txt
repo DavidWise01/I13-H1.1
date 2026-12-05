@@ -1,0 +1,8 @@
+pull: route peak energy -124, final energy -238, shared 66 of 66 target contacts
+codons (tries/accepted/better/no-change): U pull 268819801/4768830/381751/0 | C pull@H 268839156/1667397/418200/0 | A regrow 268840386/9530893/1029834/21126083 | G regrow@H 268823536/7560742/913848/23325885
+pull: route peak energy -124, final energy -243, shared 66 of 66 target contacts
+codons (tries/accepted/better/no-change): U pull 282326495/5031487/384353/0 | C pull@H 282322200/1830183/426241/0 | A regrow 282344100/9711626/1045050/17890696 | G regrow@H 282315364/7309694/924410/20316342
+thread 0: start -256 best -256 | 1075322880 tries, 23527862 accepted
+thread 1: start -256 best -256 | 1129308160 tries, 23882990 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -256 (claimed; not believed until the archivist re-referees it) -> archive/torus/well20/half_one/best.json + archive/torus/well20/half_one/best.line
