@@ -3114,3 +3114,35 @@ Held at one heat for 60 s, snapshot every 10 s (contacts / shared with the recor
 **Read [AMBER]:** heat 0.30–0.35 is the window where the record moves without breaking. A long walk there is the most promising place left to look for a 257 next door; every walk so far near the record was at 0.1–0.25.
 
 **LEDGER v0+122:** about 7 calls. Runner: 6 × 60 s traces, 18 dents, 4 × (60 + 2 × 40) s cycles. Polishing: 18 dents + 12 cycle polishes. I-13: referee ×1.
+
+---
+## v0+123 (2026-12-05): "instead of a 256 box make it a 256 torroid, in {{ quad a 64 bits, sector 1 [[ quad b 64 bits, sector 2 (( quad c, 64 bits, sector 3 {{ quad d, 64 bits, sector 1 }} )) ]] }}"
+
+**Flag (constraint):** a 256-cell toroid cannot hold our chain: 300 balls need 300 cells. **Reading committed to:** four quads of 64 cells (4 × 4 × 4 each) joined in a ring a → b → c → d → a, a **16 × 4 × 4 wrap-around box** of 256 cells, sectors 1, 2, 3, 1 around it (d's sector 1 meets a's across the wrap). All sides even, so the chessboard and the ceiling argument hold. **Chain:** the first 150 balls of our sequence (76 sticky): 150 of 256 cells is 59%, the same packing as 300 in 512. Archive: `archive/ring/`.
+
+### Runner v0+28: `--torus3 X Y Z` [LIT]
+- A wrap-around box with three even sides (4–40). `dims()` feeds the cell index, the wrap step, the wrap distance, the starting snake, the size check and the packed output. With plain `--torus L` it is [L, L, L] and everything behaves as before: regression, the record at heat 0.1 for 3 s: legal, 256 (I-13 referee).
+- Not yet generalised: `--pull` from a coordinates file still measures distance in a cube.
+
+### New I-13 meter `ring_referee.i13` + `ring_judge.sh FOLD LX LY LZ N` [LIT]
+- Legal = every bond one wrapped step, no shared cells; contacts = sticky pairs one step apart, not chain neighbours. Agrees with the runner (120 on a 5 s test; 125 on the best). Known-bad: one ball moved onto another's cell gives LEGAL = 0.
+
+### The ceiling for 150 balls (I-13 `arrows.i13`, N = 150) [LIT]
+- Free sticky arrows: even places 157, **odd places 148**. **Ceiling 148.**
+
+### Four runs of 120 s in the ring, four in an 8 × 8 × 4 slab (also 256 cells) [LIT]
+- Ring: 124, 121, **125**, 124. Slab: 120, 124, 123, 123. **Shape barely matters at this size; best 125, 23 under the ceiling.** I-13 referee: the 125 legal.
+
+### The best ring fold, quad by quad (occupancy as one 64-bit word per quad; bit = 16·(x mod 4) + 4y + z) [LIT]
+
+| quad | sector | occupancy word | balls | sticky | contacts inside |
+|---|---|---|---|---|---|
+| a | 1 | 0xFFFFFFFFFBFF997C | 56 | 37 | 60 |
+| b | 2 | 0xFFFFFFFBFFFFFFFF | 63 | 31 | 46 |
+| c | 3 | 0x00000000CC79FFFF | 25 | 8 | 9 |
+| d | 1 | 0x9360000000000000 | 6 | 0 | 0 |
+
+- Across the seams: a|b 4, b|c 6, c|d 0, **d|a 0**. The four words hold 150 set bits, one per ball.
+- **The fold does not use the ring as a ring.** It packs into a and b as a dense plug. Read [LIT by arithmetic]: the 4 × 4 cross-section wraps on both of its axes, so a plug that fills it has **no surface on four of its six sides**; only its two ends are exposed. That is the cheapest shape the box allows, so the far sector (d) stays empty and the sector-1 seam carries nothing.
+
+**LEDGER v0+123:** about 8 calls. Rust: one option (built once; cube regression passed). Runner: 8 × 120 s + one 5 s test. I-13: ring referee ×3 (incl. known-bad), arrows ×1, cube referee ×1.

@@ -22,6 +22,10 @@ static CODONS: OnceLock<bool> = OnceLock::new();
 static QUAD: OnceLock<bool> = OnceLock::new();
 #[inline]
 fn tl() -> i32 { *TORUS.get().unwrap() }
+/// v0+28 (2026-12-05): --torus3 X Y Z, a wrap-around box that need not be a cube (all three even, so the chessboard still holds).
+/// dims() is the box; with plain --torus L it is [L, L, L] and every path below behaves exactly as before.
+static TD: OnceLock<[i32; 3]> = OnceLock::new();
+fn dims() -> [i32; 3] { if let Some(d) = TD.get() { *d } else { let t = tl(); [t, t, t] } }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
 const DIRS: [[i32; 3]; 6] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
@@ -52,12 +56,12 @@ fn flat_snake(i: usize) -> [i32; 3] {
 
 /// fills an L-torus row by row; the row direction follows a global row counter, so it stays connected for any L
 fn torus_snake(i: usize) -> [i32; 3] {
-    let l = tl() as usize;
-    let z = i / (l * l);
-    let r = (i / l) % l;
-    let y = if z % 2 == 0 { r } else { l - 1 - r };
-    let c = i % l;
-    let x = if (z * l + r) % 2 == 0 { c } else { l - 1 - c };
+    let d = dims(); let (lx, ly) = (d[0] as usize, d[1] as usize);
+    let z = i / (lx * ly);
+    let r = (i / lx) % ly;
+    let y = if z % 2 == 0 { r } else { ly - 1 - r };
+    let c = i % lx;
+    let x = if (z * ly + r) % 2 == 0 { c } else { lx - 1 - c };
     [x as i32, y as i32, z as i32]
 }
 
@@ -81,8 +85,8 @@ impl Rng {
 
 #[inline]
 fn gi(q: [i32; 3]) -> usize {
-    let w = if tl() > 0 { tl() } else { S };
-    ((q[0] * w + q[1]) * w + q[2]) as usize
+    if tl() > 0 { let d = dims(); return ((q[0] * d[1] + q[1]) * d[2] + q[2]) as usize; }
+    ((q[0] * S + q[1]) * S + q[2]) as usize
 }
 #[inline]
 fn inb(q: [i32; 3]) -> bool {
@@ -92,14 +96,16 @@ fn inb(q: [i32; 3]) -> bool {
 #[inline]
 fn add(a: [i32; 3], b: [i32; 3]) -> [i32; 3] {
     let t = tl();
-    if t > 0 { return [(a[0] + b[0] + t) % t, (a[1] + b[1] + t) % t, (a[2] + b[2] + t) % t]; }
+    if t > 0 { let d = dims(); return [(a[0] + b[0] + d[0]) % d[0], (a[1] + b[1] + d[1]) % d[1], (a[2] + b[2] + d[2]) % d[2]]; }
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 }
 #[inline]
 fn sub(a: [i32; 3], b: [i32; 3]) -> [i32; 3] {
     let t = tl();
-    let w = |d: i32| -> i32 { if t > 0 { let r = ((d % t) + t) % t; if r > t / 2 { r - t } else { r } } else { d } };
-    [w(a[0] - b[0]), w(a[1] - b[1]), w(a[2] - b[2])]
+    let dm = dims();
+    let w = |d: i32, t: i32| -> i32 { if t > 0 { let r = ((d % t) + t) % t; if r > t / 2 { r - t } else { r } } else { d } };
+    if t > 0 { return [w(a[0] - b[0], dm[0]), w(a[1] - b[1], dm[1]), w(a[2] - b[2], dm[2])]; }
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 }
 #[inline]
 fn adj(a: [i32; 3], b: [i32; 3]) -> bool {
@@ -116,8 +122,8 @@ struct Chain {
 
 impl Chain {
     fn new(p: Vec<[i32; 3]>) -> Self {
-        let w = if tl() > 0 { tl() } else { S };
-        let mut grid = vec![0u16; (w * w * w) as usize];
+        let cells = if tl() > 0 { let d = dims(); d[0] * d[1] * d[2] } else { S * S * S };
+        let mut grid = vec![0u16; cells as usize];
         for (i, &q) in p.iter().enumerate() {
             assert!(inb(q), "start bead {} out of range", i);
             assert!(grid[gi(q)] == 0, "start fold collides at bead {}", i);
@@ -819,6 +825,11 @@ fn main() {
     let out = a.get(3).cloned().unwrap_or("best_fold.json".into());
     let t: i32 = a.iter().position(|s| s == "--torus").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0);
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
+    let t = if let Some(i) = a.iter().position(|s| s == "--torus3") {
+        let d: Vec<i32> = (1..4).map(|k| a[i + k].parse().unwrap()).collect();
+        assert!(d.iter().all(|&x| x >= 4 && x % 2 == 0 && x <= 40), "--torus3 takes three even sides from 4 to 40");
+        TD.set([d[0], d[1], d[2]]).unwrap(); d[0]
+    } else { t };
     TORUS.set(t).unwrap();
     BIG.set(a.iter().any(|s| s == "--bigloops")).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--colors") {
@@ -912,7 +923,7 @@ fn main() {
         _ if custom.is_some() => (0..nn()).map(flat_snake).collect(),
         _ => (0..nn()).map(serpentine).collect(),
     };
-    assert!(tl() == 0 || nn() <= (tl() * tl() * tl()) as usize, "the chain is longer than the torus has cells");
+    assert!(tl() == 0 || nn() <= { let d = dims(); (d[0] * d[1] * d[2]) as usize }, "the chain is longer than the torus has cells");
     let threads = thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     let hs: Vec<_> = (0..threads)
         .map(|t| { let s = start.clone(); thread::spawn(move || run(s, secs, seed * 1000 + t as u64)) })
@@ -940,7 +951,7 @@ fn main() {
         name, best, secs, seed, threads, moved, coords.join(","))).unwrap();
     // the archivist's entry line: packed cells p = x*128*128 + y*128 + z, ready to append to a volume
     let packed: Vec<String> = if tl() > 0 {
-        p.iter().map(|q| (q[0] * tl() * tl() + q[1] * tl() + q[2]).to_string()).collect() // the torus referee's packing
+        p.iter().map(|q| { let d = dims(); (q[0] * d[1] * d[2] + q[1] * d[2] + q[2]).to_string() }).collect() // the torus referee's packing (cube: unchanged)
     } else {
         p.iter().map(|q| (q[0] * 16384 + q[1] * 128 + q[2]).to_string()).collect()
     };

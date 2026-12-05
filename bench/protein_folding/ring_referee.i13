@@ -1,0 +1,36 @@
+// RING REFEREE v0 (2026-12-05): hand-written I-13. Judge a fold in any wrap-around box LX x LY x LZ (not only a cube).
+// Legal: every bond joins cells one step apart (wrapping on each axis by its own side), and no two balls share a cell.
+// Contacts: sticky pairs one step apart that are not chain neighbours. Header: N, LX, LY, LZ, X[N], Y[N], Z[N], H[N].
+// Known-bad: move one ball onto another's cell and LEGAL must fall to 0.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def wd(I d, I l) {
+    I a <- ab(d)
+    if a + a > l { -> l - a }
+    -> a
+}
+def dist(I i, I j) {
+    -> wd(X[i] - X[j], LX) + wd(Y[i] - Y[j], LY) + wd(Z[i] - Z[j], LZ)
+}
+def inner(I i, I j, I acc) {
+    if j >= N { -> acc }
+    I a <- acc
+    I d <- dist(i, j)
+    if d == 0 { a[0] <- 0 }
+    if d == 1 {
+        if j > i + 1 { a[1] <- a[1] + H[i] * H[j] }
+    }
+    -> inner(i, j + 1, a)
+}
+def outer(I i, I acc) {
+    if i >= N { -> acc }
+    I a <- inner(i, i + 1, acc)
+    if i + 1 < N { if dist(i, i + 1) != 1 { a[0] <- 0 } }
+    -> outer(i + 1, a)
+}
+I T <- outer(0, [1, 0])
+I LEGAL <- T[0]
+I CONTACTS <- T[1]
+I CELLS <- LX * LY * LZ
