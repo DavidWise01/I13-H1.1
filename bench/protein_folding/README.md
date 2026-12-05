@@ -2874,3 +2874,18 @@ Called before running: (A) climbing the best short runs reaches 247–250, ~70%;
 - **The 256 it reached is one of the 49 known plateau folds** (all 229 floor contacts held, 250 of the record's). **Melt gently, then polish exactly: a new, deterministic way back onto the plateau. It does not lead past it.**
 
 **LEDGER v0+112:** about 16 calls. Runner: 32 shoves with slides, 8 nudges, 4 × 300 s melts (≈ 2,200 runner-s) on 2 cores. Exact search: ≈ 10 single and 4 pair runs (≈ 220 million re-threadings). I-13: short loops ×2, referee ×10. **Waste:** a stale result file copied by the first polish loop (deleted; caught because its fold had shown no gain); a wrong file name in one call; a broken pipe from my own `head -1` (harmless: the result was already written).
+
+---
+## v0+113 (2026-12-05): "take one ball, how many arrows inside of that ball where another ball can connect to it, and are all the balls the same size"
+
+**Flag (concept):** his "arrows" are the lattice directions, and their number per site is the **coordination number**, z. On the cubic lattice z = 6.
+
+New I-13 meter `arrows.i13` (Python agrees on every number) [LIT]:
+- **One ball: 6 arrows.** A middle ball spends 2 on its chain neighbours and has **4 free**; an end ball spends 1 and has **5 free**. Both ends of this chain are sticky.
+- **All 152 sticky balls: 610 free arrows** (= 6·152 − 2·73 − 156, the face identity's 610).
+- **By colour:** a ball's chessboard colour is fixed by its place on the chain (each step changes colour). Sticky balls at even places: 77, with **309** free arrows; at odd places: 75, with **301**. Every contact joins an even-place ball to an odd-place ball, so contacts ≤ min(309, 301) = **301**. The parity ceiling, derived from the arrows alone. Counting arrows without colour gives only 610/2 = 305.
+- **The record uses 512 of the 610** (256 contacts × 2). By how many free arrows touch another sticky ball: 74 balls use all 4, 56 use 3, 18 use 2, 2 use 1, and **both end balls use all 5**.
+
+**Are all the balls the same size?** **Yes, in this model** [LIT, by construction]: every ball fills exactly one cell of the 8 × 8 × 8 wrap-around box (512 cells, 300 balls, 212 empty). Sticky and plain balls differ only in whether they attract. **In a real protein they do not**: the building blocks differ in size and shape, and that is one of the things this model leaves out on purpose.
+
+**LEDGER v0+113:** about 4 calls. I-13: arrows ×1. Python: the mirror and the record's per-ball count. No search runs.

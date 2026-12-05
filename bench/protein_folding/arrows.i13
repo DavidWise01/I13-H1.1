@@ -1,0 +1,41 @@
+// ARROWS v0 (2026-12-05): hand-written I-13. One ball, how many arrows; and all the balls, how many arrows left to touch?
+// Every ball sits in one cell of the cubic lattice and has the same 6 arrows (the coordination number, z = 6): +-x, +-y, +-z.
+// Two of a middle ball's arrows are spent on its chain neighbours; an end ball spends one. The rest are free to touch.
+// The lattice is a 3D chessboard: every arrow points to a cell of the other colour, and the ball's colour is fixed by its
+// place on the chain (each step changes colour), so a ball at an even place only ever touches balls at odd places.
+// Header: N, H[N] (1 = sticky). Out: per-ball arrows, free arrows for a middle and an end ball, total free sticky arrows that
+// are not spent on chain neighbours (FREE_STICKY = 6 nH - 2 bHH - HP), and the same split by colour (even / odd place).
+// Known-good: the face identity's 610 for this sequence.
+def walk(I i, I acc) {
+    if i >= N { -> acc }
+    I a <- acc
+    if H[i] == 1 {
+        I spent <- 0
+        if i > 0 { spent <- spent + 1 }
+        if i < N - 1 { spent <- spent + 1 }
+        I sticky_nb <- 0
+        if i > 0 { sticky_nb <- sticky_nb + H[i - 1] }
+        if i < N - 1 { sticky_nb <- sticky_nb + H[i + 1] }
+        I free <- 6 - spent
+        a[0] <- a[0] + 1
+        a[1] <- a[1] + free
+        if PAR[i] == 0 { a[2] <- a[2] + free }
+        if PAR[i] == 1 { a[3] <- a[3] + free }
+        if PAR[i] == 0 { a[4] <- a[4] + 1 }
+        if PAR[i] == 1 { a[5] <- a[5] + 1 }
+    }
+    -> walk(i + 1, a)
+}
+I ARROWS_PER_BALL <- 6
+I FREE_MIDDLE_BALL <- 4
+I FREE_END_BALL <- 5
+I T <- walk(0, [0, 0, 0, 0, 0, 0])
+I STICKY_BALLS <- T[0]
+I FREE_STICKY <- T[1]
+I STICKY_EVEN <- T[4]
+I STICKY_ODD <- T[5]
+I FREE_EVEN <- T[2]
+I FREE_ODD <- T[3]
+I MOST_CONTACTS_BY_ARROWS <- FREE_STICKY / 2
+I MOST_CONTACTS_BY_COLOUR <- FREE_EVEN
+if FREE_ODD < FREE_EVEN { MOST_CONTACTS_BY_COLOUR <- FREE_ODD }
