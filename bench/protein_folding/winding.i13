@@ -1,0 +1,32 @@
+// WINDING v0 (2026-12-05): hand-written I-13. How far does the chain stretch around the wrap-around box?
+// Follow the chain bond by bond without wrapping: each bond moves one cell along one axis (DX, DY, DZ in -1, 0, +1).
+// The stretch along an axis is (largest - smallest position reached) + 1 cells; divided by 8 it says how many times around.
+// Header: M bonds, DX[M], DY[M], DZ[M]. Out: SPAN_X, SPAN_Y, SPAN_Z, END_X, END_Y, END_Z. Known-good: a straight run of M bonds
+// along x gives SPAN_X = M + 1, SPAN_Y = SPAN_Z = 1. Known-bad: a bond longer than one cell gives SANE = 0.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def walk(I i, I s) {
+    if i >= M { -> s }
+    I t <- s
+    t[0] <- t[0] + DX[i]
+    t[1] <- t[1] + DY[i]
+    t[2] <- t[2] + DZ[i]
+    if t[0] < t[3] { t[3] <- t[0] }
+    if t[0] > t[4] { t[4] <- t[0] }
+    if t[1] < t[5] { t[5] <- t[1] }
+    if t[1] > t[6] { t[6] <- t[1] }
+    if t[2] < t[7] { t[7] <- t[2] }
+    if t[2] > t[8] { t[8] <- t[2] }
+    if ab(DX[i]) + ab(DY[i]) + ab(DZ[i]) != 1 { t[9] <- 0 }
+    -> walk(i + 1, t)
+}
+I T <- walk(0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 1])
+I SPAN_X <- T[4] - T[3] + 1
+I SPAN_Y <- T[6] - T[5] + 1
+I SPAN_Z <- T[8] - T[7] + 1
+I END_X <- T[0]
+I END_Y <- T[1]
+I END_Z <- T[2]
+I SANE <- T[9]

@@ -3032,3 +3032,30 @@ New I-13 meter `fulcrum.i13` (remainder by repeated subtraction, primality by tr
 - No measured quantity in this model is an angle, so "one degree or arcsecond" has no counterpart here [AMBER].
 
 **LEDGER v0+119:** about 3 calls. I-13: fulcrum ×3 (257, 256, 301). Python: the chain unwrap for three folds. No search runs.
+
+---
+## v0+120 (2026-12-05): the record's bowl has a rim above 150 contacts; the other regions don't climb under melt, cool and polish; winding does not track score
+
+Called before running: (A) held at heat and cooled, the record comes home from heat 1.2 but not from 3.0, ~60%; (B) at least one other region climbs past 251, ~35%; (C) winding has no clear link to score, ~65%. **(C) held; (A) and (B) missed.** Archive: `archive/torus/well26/`.
+
+### (A) The bowl's rim: held 10 s at one heat, then cooled 120 s (0.5 → 0.1, one round), then polished (windows ≤ 10, pairs ≤ 5) [LIT · missed]
+
+| heat held | fell to | cooled to | polished to |
+|---|---|---|---|
+| 1.2 | 124, 149 | 239, 244 | no gain |
+| 1.6 | 107, 106 | 242, 240 | no gain |
+| 2.0 | 96, 94 | 241, 242 | no gain |
+| 3.0 | 91, 93 | 240, 242 | no gain |
+
+- **None comes home.** The 244 shares only 74 contacts with the record. I-13 referee: legal at 244.
+- Compare v0+116: cooled straight down from heat 1.2 without a hold, the fold bottomed out near 248–251 on the way and polished home every time. **The rim of the bowl lies between those falls and 150: once the record falls below about 150 it is lost.** Also v0+118: hot snapshots at 239–241 polished only to 243. The bowl is narrow in count and narrower still in order.
+
+### (B) Melt, cool and polish the seven best other-region folds (120 s, 0.5 → 0.1, then polish) [LIT · no climb]
+- 251, 248, 248, 247, 246, 245, 248: **each returned to exactly its start's score**, and polishing added nothing. The best (251) returned to its own start fold (I-13 referee: legal at 251). Each region's best fold is its own small attractor.
+
+### (C) Winding: new I-13 meter `winding.i13` [LIT]
+- Follows the chain bond by bond without wrapping; reports the stretch along each axis. Record: **17, 10, 13** (Python agrees). Known-good: 5 straight bonds give a stretch of 6. Known-bad: a 2-cell bond gives SANE = 0.
+- 49 plateau folds: longest stretch 13–17 (median 17), total of the three 36–40: compact.
+- 60 regions: longest 14–42 (median 22), total 36–76. **Correlation with score: −0.11 (total), −0.07 (longest).** How far the chain winds does not predict how good the fold is.
+
+**LEDGER v0+120:** about 7 calls. Runner: 8 × (10 + 120) s + 7 × 120 s on 2 cores. Exact search: 15 polish attempts (no gains). I-13: winding ×3 (incl. known-good and known-bad), referee ×2.
