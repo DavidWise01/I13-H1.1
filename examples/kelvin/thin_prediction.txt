@@ -1,0 +1,4 @@
+Written before the thin-step run: the 1/1 step at i_ac = 3.92 is 0.0720 wide (centre 0.99275), 10.5x thinner than at
+i_ac = 1.2 (0.757). If the melting gamma scales with width, the first full slips (>= 1 per 100 periods) appear between
+gamma 0.01 and 0.02 (the wide step: between 0.1 and 0.2).
+Third point, also written before its run: i_ac = 3.80, width 0.176, centre 0.9885. Power law through the first two points (exponent 0.61) predicts gamma* ~ 0.157*(0.176/0.757)^0.61 = 0.065.

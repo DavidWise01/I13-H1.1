@@ -44,3 +44,43 @@ The lock law's p/q locks need the second harmonic b (at b = 0 the overdamped jun
 tiny: 34/55 at b = 0.01 is about 6e-12 wide. If the melting gamma scales with lock width (an assumption, not tested
 here: this step melts near gamma 0.15 at width 0.74), 34/55 at 1 uA melts near **3e-11 K**. The golden-ladder locks
 would then be a zero-temperature object.
+
+## v0+1 (2026-12-05): does the melting point scale with step width?
+
+The estimate above assumed the melting gamma is proportional to the step width. Here it is tested directly. `noise.py`
+now takes i_ac, i_dc and the gamma ladder from the environment; the I-13 program is unchanged.
+
+**Thinner steps.** The 1/1 step narrows toward a zero near i_ac ≈ 4 (`width.py`, noiseless RK4 scan):
+
+| i_ac | 1.2 | 1.6 | 2.0 | 2.4 | 2.8 | 3.2 | 3.6 | 3.80 | 3.92 | 4.0 | 4.4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| width | 0.757 | 0.915 | 1.005 | 0.995 | 0.86 | 0.625 | 0.33 | 0.176 | **0.072** | none | 0.245 |
+
+**Predictions, written before each run** (`thin_prediction.txt`). At i_ac = 3.92 (width 0.072, 10.5x thinner),
+proportional scaling puts the first full slips between gamma 0.01 and 0.02. Then a third point at i_ac = 3.80
+(width 0.176), predicted from the power law through the first two: gamma* ≈ 0.065.
+
+**Runs in I-13.** Same seeds (11, 23, 37, 41) and 100 periods. **160 / 160 and 140 / 140 programs bit-identical** to the
+mirror. 766,139,110 and 670,365,674 VM steps.
+
+| gamma | 0.003 | 0.01 | 0.02 | 0.03 | 0.05 | 0.07 | 0.1 | 0.2 |
+|---|---|---|---|---|---|---|---|---|
+| width 0.072, slips / 100 | 0.06 | 0.12 | 0.71 | 0.80 | 1.37 | | 2.25 | 3.50 |
+| width 0.176, slips / 100 | | 0.05 | | 0.71 | 0.73 | 1.38 | 2.38 | 3.55 |
+
+**gamma\***, where the mean reaches 1 slip per 100 periods (linear interpolation, `scaling.txt`):
+
+| width | 0.757 | 0.176 | 0.072 |
+|---|---|---|---|
+| gamma* | 0.157 | 0.058 | 0.037 |
+
+- **Proportional scaling is DEAD.** It predicted 0.015 for the thin step; the measurement is 0.037. A 10.5x thinner step
+  melts only 4.2x sooner.
+- **Power law: gamma\* ≈ 0.18 · width^0.62.** The third point, predicted from the first two before its run (0.065),
+  came in at 0.058, 10% off. That is the only out-of-sample check, with 4 seeds per point. AMBER.
+- **The golden locks, re-estimated.** 34/55 at b = 0.01 (width 6.2e-12) gives gamma* ≈ 2e-8, about **5e-7 K** at 1 uA,
+  not 3e-11 K. That is an extrapolation over 11 decades of width, from integer steps to a fractional lock that comes
+  from a different mechanism (the b sin 2phi harmonic). AMBER, and weak. Either way it sits far below any cryostat, so
+  "a zero-temperature object" survives. Only the number moved, by four decades.
+- **Caveat on the criterion.** "1 slip per 100 periods" depends on the observation length: slips are a rate. A longer
+  window would lower every gamma*. The exponent is the more robust quantity.

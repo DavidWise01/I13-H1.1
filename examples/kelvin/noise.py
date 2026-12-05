@@ -8,7 +8,8 @@ import subprocess,re,sys,math,json
 sys.path.insert(0,'/home/claude/infer'); from gen import lit
 sys.path.insert(0,'/home/claude/soa'); from gen_adam import _sqrtz
 I13='/home/claude/i13-h1.1/target/release/i13'
-IAC,IDC,NS,PER=1.2,1.30,200,20
+import os
+IAC,IDC,NS,PER=float(os.environ.get('IAC','1.2')),float(os.environ.get('IDC','1.30')),200,20
 PI=3.141592653589793; TPI=2*PI; DT=TPI/NS
 LIB='''
 I PI <- 3.141592653589793
@@ -59,7 +60,7 @@ def mirror(gamma,W):
             g=g-6; ph=ph+DTm*(IDC+IAC*ST[j]-m_sinr(ph))+SQ*g
     return [ph,s]
 if __name__=='__main__':
-    GAMMAS=[0,0.03,0.1,0.2,0.3,0.5,1.0]; SEEDS=[11,23,37,41]; out=[]; vm=0; ok=0; n=0
+    GAMMAS=[float(g) for g in os.environ.get('GAMMAS','0,0.03,0.1,0.2,0.3,0.5,1.0').split(',')]; SEEDS=[11,23,37,41]; out=[]; vm=0; ok=0; n=0
     for gm in GAMMAS:
         for sd in SEEDS:
             W=[0.0,float(sd)]
@@ -73,4 +74,4 @@ if __name__=='__main__':
         sl=[o['slips'] for o in out if o['gamma']==gm]; summ[gm]=dict(mean_abs=sum(abs(x) for x in sl)/len(sl),net=sum(sl)/len(sl))
         print(f'gamma {gm:4}: slips per 100 periods |mean| {summ[gm]["mean_abs"]:.3f}  net {summ[gm]["net"]:+.3f}')
     print('mirror bit-identical programs:',ok,'of',n,'| VM steps',vm)
-    json.dump(dict(runs=out,summary=summ,mirror=[ok,n],vm=vm,idc=IDC,iac=IAC,steps_per_period=NS,periods=2*PER),open('noise.json','w'),indent=1)
+    json.dump(dict(runs=out,summary=summ,mirror=[ok,n],vm=vm,idc=IDC,iac=IAC,steps_per_period=NS,periods=2*PER),open(os.environ.get('OUT','noise.json'),'w'),indent=1)
