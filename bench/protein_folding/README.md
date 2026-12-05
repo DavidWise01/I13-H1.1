@@ -2734,3 +2734,28 @@ Called before running: (A) rebuilding the shuffling region from scratch gives 25
 - Bottoms **248, 248, 247, 243**. They share at most 48 contacts with any earlier fresh start, family 2, family 5 or the record, and 26–40 with each other: four new regions. With v0+104's: **8 long fresh starts, 8 different regions, best 251.**
 
 **LEDGER v0+106:** about 17 calls. Runner: 4 rebuilds × 300 s, 4 fresh × 620 s (3,680 runner-s) on 2 cores. I-13: pocket colour ×2 (incl. the known-bad), single room ×3. **Waste:** two polls that ran out before the last fresh starts finished (they started late in the queue).
+
+---
+## v0+107 (2026-12-05): the record is 12-window optimal (15.9 million re-threadings, none better); none of the +3 survives with the chain attached; half the fold cannot be rebuilt in 5 minutes
+
+Called before running: (A) no window of ≤ 8 consecutive beads beats 256, ~80%; (B) with the chain attached none of the +3 survives, best net 0, ~65%; (C) half-fold rebuilds return 254–256, ~75%. **(A) held, out to 12. (B) held, worse than called: every move that is possible at all loses 6 or more. (C) missed: 228–232.** Archive: `archive/torus/well17/`.
+
+### (A) Group moves of consecutive beads: new exact tool `window_search.py FOLD LMAX` [LIT]
+- Every window of L consecutive beads (2 ≤ L ≤ 12, at every position) re-threaded in every legal way, ends anchored to the beads outside it, through empty cells and its own cells. Contacts recounted for each.
+- **Record: 3,212 windows, 15,898,352 re-threadings, best gain 0.** 1,588 re-threadings tie at 256 (more plateau neighbours). L ≤ 8: 84,640 tried; L ≤ 10: 1,066,845; L ≤ 12: 15.9M. **No group move of up to 12 consecutive beads improves the record.**
+- Controls: a cold-quenched 253 also shows no gain (cold bottoms are window-optimal; a silent known-bad, so not trusted alone). A hot, unquenched 249 snapshot does: +1 in window 198–199, and I-13's referee confirms the result legal at **250**.
+
+### (B) The +3, with the chain attached: new exact tool `group_move.py FOLD O F CELL L1 L2` [LIT · none survives]
+- The single-move count's best cells: (6,1,1) with 3 waiting faces, but **holding plain bead 56**; (5,1,0) with 2, holding plain bead 70; and empty cells (7,0,3) and (5,7,6) with 2 each. Best fillers: bead 176 (1 contact), bead 124 (1), bead 72 (2).
+- Two-window move: window 1 re-threads the occupant out of the cell, window 2 brings the filler in.
+  - 176 → (6,1,1): **impossible** (windows up to 9 and 6). 72 → (6,1,1): possible, best **−6**.
+  - 176 → (5,1,0): possible, best **−9**.
+  - 176 or 124 → (7,0,3) or (5,7,6): **impossible** with any window up to 11 beads.
+- Known-good: forcing bead 198 into its improved cell on the hot snapshot recovers the +1 (I-13 referee: legal, 250). The first known-good tried (bead 6 into an empty neighbour) found no move; a crowded spot, not a fault, as the second shows.
+- **The +3 was optimistic, as stated: with the chain attached, the moves it counted cannot be made or lose 6–9.**
+
+### (C) Half the fold rebuilt (the record's contacts inside one chain half frozen, 66 or 61 of them; everything else melted at 1.2 and cooled to 0.1 over 300 s) [LIT · missed]
+- Halves: 66 contacts within beads 0–149, 61 within 150–299, **129 across**: freezing one half frees about 3/4 of the contacts.
+- Melted to ~127 at the hottest; rebuilt to **231, 232 (lower half kept) and 227, 228 (upper half kept)**, sharing 79–90 contacts with the record. No 256 met. Five minutes rebuilds about 100 contacts out of the 190 freed.
+
+**LEDGER v0+107:** about 15 calls. Runner: 4 × 300 s (1,200 runner-s). Python exact search: ≈ 6 minutes for L ≤ 12, plus the two-window runs. I-13: referee ×3 (both known-goods and the hot control). **Waste:** two known-goods that did not test anything (one crashed on a bead with no empty neighbour, one picked a crowded bead); the third did. **Silent control noted:** the cold 253 known-bad.
