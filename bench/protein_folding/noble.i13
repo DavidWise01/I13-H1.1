@@ -1,0 +1,17 @@
+// NOBLE v0 (2026-12-05): hand-written I-13. Which balls are full?
+// A sticky ball is NOBLE (saturated) when every free arrow touches another sticky ball: 4 of 4 in the middle of the chain,
+// 5 of 5 at an end. Like a noble gas with a full shell, it has nothing left to offer: no other ball can connect to it.
+// Header: K sticky balls, U[K] arrows used on contacts, F[K] free arrows. Out: NOBLE count, CONTACTS = sum(U) / 2 (each contact
+// uses one arrow on each ball). Known-bad: a ball claiming more used arrows than it has free makes SANE = 0.
+def walk(I i, I acc) {
+    if i >= K { -> acc }
+    I a <- acc
+    if U[i] == F[i] { a[0] <- a[0] + 1 }
+    if U[i] > F[i] { a[2] <- 0 }
+    a[1] <- a[1] + U[i]
+    -> walk(i + 1, a)
+}
+I T <- walk(0, [0, 0, 1])
+I NOBLE <- T[0]
+I CONTACTS <- T[1] / 2
+I SANE <- T[2]

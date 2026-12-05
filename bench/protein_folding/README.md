@@ -2889,3 +2889,27 @@ New I-13 meter `arrows.i13` (Python agrees on every number) [LIT]:
 **Are all the balls the same size?** **Yes, in this model** [LIT, by construction]: every ball fills exactly one cell of the 8 × 8 × 8 wrap-around box (512 cells, 300 balls, 212 empty). Sticky and plain balls differ only in whether they attract. **In a real protein they do not**: the building blocks differ in size and shape, and that is one of the things this model leaves out on purpose.
 
 **LEDGER v0+113:** about 4 calls. I-13: arrows ×1. Python: the mirror and the record's per-ball count. No search runs.
+
+---
+## v0+114 (2026-12-05): "and there is never a time it becomes noble for stability for other balls" — it does: half the record's sticky balls are full, and the contacts around them are the ones that hold
+
+**Flag (concept):** his "noble" is half right. A noble gas is full because its shell is closed and it makes no bonds. Here a ball is full because every free arrow is already bonded: the accepted term is **saturated** (fully coordinated), like a carbon with all four bonds used. Both share the key property: a full ball has no arrow left to offer, so no new ball can connect to it.
+
+Two definitions, both measured (Python; the saturated count and the contact sum also in I-13) [LIT]:
+- **Saturated:** every free arrow touches a sticky ball (4 of 4 in the middle, 5 of 5 at an end). Record: **76 of 152**. New I-13 meter `noble.i13`: NOBLE = 76, CONTACTS = 256 (= sum of used arrows / 2). Known-bad: a ball using 5 of 4 arrows gives SANE = 0.
+- **Enclosed (the runner's `closed`, used by `--noble`):** all 6 neighbours sticky, chain neighbours included. Record: **28**, the same 28 the readings have carried.
+- 49 plateau folds: saturated 76–78 (mean 76.6), enclosed mean 28.5. 60 fresh regions: saturated 48–75 (mean 63.0), enclosed mean 19.7; **saturation tracks contacts across the regions, correlation 0.85.**
+- Saturated balls cluster: 65% of their contact partners are saturated too (50% of sticky balls are). Their contacts sit in the 229 core 92% of the time (all contacts: 89%).
+
+**Stability for other balls [LIT, cause AMBER]:** record contacts, and how often each survives the v0+112 melt-and-rebuild runs (8 rebuilt folds):
+
+| contact between | count | survive, gentle melt | survive, hard melt |
+|---|---|---|---|
+| two saturated balls | 100 | 99% | 98% |
+| one saturated ball | 106 | 97% | 96% |
+| neither | 50 | 90% | 91% |
+
+- Contacts touching a full ball are lost about **one-tenth as often** (1–2% against 9–10%). Read [AMBER]: full balls sit in the dense middle of the fold, so being buried may be the cause and fullness the sign of it; this table cannot separate the two.
+- Rewarding fullness directly was tried (v0+21, `--noble`: held 255, no 256). Fullness comes with a good fold; asking for it first does not make one, the same lesson as the 229 floor (v0+111).
+
+**LEDGER v0+114:** about 4 calls. I-13: noble ×2 (record and known-bad). Python: the counts across 110 folds and the survival table. No search runs.
