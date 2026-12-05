@@ -2579,3 +2579,25 @@ Same recipe for all three: gentle shove (4 kicks, 10 s, `--thi 0.25`), cold slid
 - Known-bad: HS = 5, NS = 3 must and does raise SANE = 0.
 
 **LEDGER v0+100:** about 22 calls. Runner: 72 shoves + slides (1,440 runner-s), 24 nudges (720 runner-s), on 2 cores. I-13: edge meter ×7, referee, threading, readings, core ellipse. **Waste:** my first launch ran under `sh` (no shebang; `export -f` failed) and I waited on it for one full poll before checking. **The bracket stays 256–301; there are now two 256 folds.**
+
+---
+## v0+101 (2026-12-05): the 256 plateau mapped: at least 14 folds, one connected tableland, no way down from it yet
+
+Called before running: (A) the twin has no 257 either, ~75%; (B) cool walks find at least 5 distinct 256 folds; (C) family 5 still tops out at 254. **All three held.** Archive: `archive/torus/well11/`; one copy of each distinct 256 in `archive/torus/plateau256/F00–F13.json`.
+
+### (B) Census by cool walks (8 × 30 s from each 256, `--thi 0.1 --tlo 0.1`, 6 snapshots each) [LIT]
+- **All 96 snapshots are at exactly 256**, and every walk's best is 256: at this heat the walks never leave the plateau, and never go deeper.
+- **13 distinct 256 folds** (distinct by contact set, so a fold slid around the torus counts once). The record is F0 and the twin is F5, and walks from **either** start visit **both**: one connected tableland, not two.
+- Every census fold shares ≥ 242 of its 256 contacts with the record.
+- **I-13 recapture** on the 16 walk endings (9 repeated pairs out of 120): N ≈ **13.3**, against 13 seen. Visits are uneven (F0, F2 and F3 are common), which makes this estimate run low; the twin's shoves found a **14th** (below). Read: about 14 or a few more [AMBER]. `plateau_census.py SCORE DIRS…` is the new Python tool.
+
+### (A) Gentle shoves of the twin (24 × 4 kicks, slide, nudge the 3 best) [LIT · no 257]
+- Bottoms: **256 ×7**, 252, 251 ×4, 249 … 236. The seven 256s are census folds F3 ×2, F12, F4, F1, F7, and **one new (F13)**. Nudges: 256, 255, 253, 250, 244, 245.
+- **The twin comes home 7 times in 24; the record came home 1 time in 30.** Read [AMBER]: the twin sits nearer the middle of the tableland, the record nearer its rim.
+- With the record's 30: **0 deeper in 54 shoves of the plateau.** I-13 edge meter: a deeper edge is below **5.4%** per shove (95%).
+
+### (C) Family 5: strong shoves out, then gentle ones (12 × 8 kicks; the 4 best bottoms × 6 gentle shoves; nudge the 3 best) [LIT · no]
+- Strong-shove bottoms: 249, 247, 246, 244 … 234. Gentle-stage bottoms: 248, 246, 245, 244 ×3 … 232. Nudges: 237–249.
+- **Leaving the hole made things worse:** nothing came back above 249. Family 5's 254 is a narrow pit, and the land around it is low.
+
+**LEDGER v0+101:** about 12 calls. Runner: 24 + 12 + 24 shoves with slides (1,200 runner-s), 16 walks × 30 s (480), 12 nudges × 30 s (360), on 2 cores. I-13: recapture, edge meter ×2. **Waste:** none caught. **The bracket stays 256–301; the floor is a tableland of at least 14 folds.**
