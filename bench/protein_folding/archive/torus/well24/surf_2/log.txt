@@ -1,0 +1,1 @@
+pull: route peak energy -225, final energy -256, shared 128 of 128 target contacts pull: route peak energy -221, final energy -256, shared 128 of 128 target contacts thread 1: best after leaving the start -256 -> archive/torus/well24/surf_2/m.t1.json thread 0: best after leaving the start -256 -> archive/torus/well24/surf_2/m.t0.json 

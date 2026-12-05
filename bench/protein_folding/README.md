@@ -2941,3 +2941,23 @@ Called before running: (A) fullness still holds contacts better with depth held 
 - Read [AMBER]: a gentle melt is too gentle to leave the record's own patch, and the polish is exact, so it walks back down the same slope. The loop is a strong way home and a weak way out.
 
 **LEDGER v0+115:** about 9 calls. Runner: 8 × 120 s melts. Exact search: the polishing steps (each window ≤ 10: ~1M re-threadings; pairs ≤ 5: ~4M). I-13: noble ×1, referee ×5. Python: the depth table and the missing-arrow map. **Waste:** one awk pattern that failed (the referee checks were redone).
+
+---
+## v0+116 (2026-12-05): every 256 fold leaves the same balls short; the record is an attractor (melted to 248, polished back to itself); surface-only search stays on the plateau
+
+Called before running: (A) surface-only search reaches 256 at best, ~80%; (B) harder melts polish back to 254–256 with at least one new 256, ~50%; (C) plateau folds mostly leave the same balls short, ~65%. **(A) held. (B) half: three of four back to 256, but no new fold. (C) held, more strongly than called.** Archive: `archive/torus/well24/`.
+
+### (C) The plateau's missing contacts are the same everywhere [LIT]
+- **All 49 known 256 folds leave exactly 45 odd-place arrows unused** (asserted per fold; it must, since 301 − 256 = 45), on 35–36 balls each.
+- **32 balls are short in every one of the 49 folds.** Any two folds share 94% of their short balls (overlap over union; least 87%). Only 38 of the 75 odd-place sticky balls are ever short anywhere on the plateau.
+- In the 60 fresh regions, those 32 balls are short 61% of the time, hardly above the 57% for any odd-place ball. **The shortage belongs to this plateau's shape, not to the sequence.** A 257 needs an arrangement where these balls are not short, which no fold on this plateau has.
+
+### (A) Surface-only search (the record's 128 deep contacts frozen, both balls with ≤ median empty cells around them; 4 × 180 s, heat 0.6 → 0.1) [LIT · no 257]
+- Freeze held (128 of 128); route lows 220–222. Every thread's departed best: **256**; no polish gain. Distinct folds: the record and three known plateau folds (sharing 249–252 with it). No new 256.
+
+### (B) Harder melts, then polish (120 s, one round, heat 0.8 and 1.2, two each) [LIT]
+- Melts: 250, 252 (0.8); 248, 251 (1.2). Polish (windows ≤ 10, pairs ≤ 5): 250 → 252 → 254 → 256; 252 → 253 (stuck); 248 → 252 → 254 → 256; 251 → 254 → 256. Pair moves gained 2 at a time.
+- **All three that reached 256 reached the record itself**, contact for contact, refereed legal by I-13.
+- **The record is an attractor:** melted down to 248 and polished exactly, it walks straight back to itself. With v0+115 (rounds 1–2 also returned to the record), 5 of 8 polished 256s are the record.
+
+**LEDGER v0+116:** about 9 calls. Runner: 4 × 180 s + 4 × 120 s. Exact search: the polishing steps. I-13: referee ×7. Python: the 49-fold comparison. **Caught by a person (me):** a fragile argument pipeline for the job list, replaced before it ran.

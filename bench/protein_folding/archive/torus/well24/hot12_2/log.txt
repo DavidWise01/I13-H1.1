@@ -1,0 +1,1 @@
+thread 0: best after leaving the start -248 -> archive/torus/well24/hot12_2/m.t0.json thread 1: best after leaving the start -251 -> archive/torus/well24/hot12_2/m.t1.json 
