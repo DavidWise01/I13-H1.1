@@ -132,3 +132,29 @@ bit-identical**, 5.47 billion VM steps.
   withdrawn.
 - What would settle it: melt locks of higher order (q = 3, 5, 8, ... at fixed b) and follow gamma* up the Fibonacci
   ladder in q, not in width.
+
+## v0+3 (2026-12-05): up the golden ladder at fixed b
+
+i_ac = 1.2, b = 0.4, and the golden convergents 1/2, 2/3, 3/5, 5/8. Each lock was melted at its centre in I-13 with
+8 seeds and 100 periods (`ladder_prediction.txt` was written first). **1,840 / 1,840 programs bit-identical**,
+6.99 billion VM steps. The 1/2 rung is the v0+2 run at b = 0.4.
+
+| rung | q | width (RK4 scan) | onset gamma* (0.25 slips / 100 periods, log-interpolated) | drop from the rung before |
+|---|---|---|---|---|
+| 1/2 | 2 | 0.102 | 1.5e-3 | |
+| 2/3 | 3 | 0.0184 | 9.9e-5 | x15.0 |
+| 3/5 | 5 | 0.0029 | 7.0e-6 | x14.3 |
+| 5/8 | 8 | 5.4e-4 | (7.5e-6, invalid; see below) | |
+
+- **LIT, three rungs:** each step up the ladder makes the lock about 5.5 to 6.3 times thinner and **about 15 times easier to
+  melt**. Per unit of width that is an exponent near 1.5, steeper than proportional: up the ladder, high-order locks
+  lose to noise faster than their width shrinks. AMBER as a law (two ratios).
+- **DEAD, the 5/8 run.** It came out no easier to melt than 3/5, so it was checked. In the scheme I-13 actually
+  integrates (Euler, 200 steps per period), the 5/8 lock is not at the RK4 position. It sits at i_dc 0.916472 and is
+  **5e-6 wide, 100 times thinner than in RK4 (5.4e-4)**. The run at 0.915229 was off the lock, and 8/13 does not appear
+  at all. The lower rungs survive the discretisation: 2/3 is 0.0189 wide in that scheme (RK4: 0.0184), 3/5 is 0.00305
+  (RK4: 0.0029), and both runs sat inside their locks.
+- **What that means:** the stochastic integrator, not the physics, is the limit on climbing further. 5/8 and above need a
+  better scheme (stochastic Heun, or many more steps per period) before their melting points mean anything.
+- The golden lock's temperature stays unestimated. What the ladder now gives is a rate, about 15x per rung at b = 0.4,
+  measured on three rungs.

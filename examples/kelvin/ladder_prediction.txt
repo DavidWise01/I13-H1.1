@@ -1,0 +1,6 @@
+Written before the ladder runs. i_ac = 1.2, b = 0.4 fixed. The golden convergents 1/2, 2/3, 3/5, 5/8 (noiseless scan):
+ 1/2: 0.80010-0.90230, width 0.1022, centre 0.8512 | 2/3: 0.9180-0.9364, width 0.0184, centre 0.9272
+ 3/5: 0.9099-0.9128, width 0.0029, centre 0.91135 | 5/8: ~0.91496-0.91550, width ~5.4e-4 (edges ragged at this
+ averaging), centre 0.915229 | 8/13 seen at 0.914306-0.914316, width ~1e-5 (not melted).
+Widths fall ~5.5x per rung. Onset threshold (mean |slips| = 0.25 per 100 periods); 1/2 at b = 0.4 is 0.00157.
+Predictions for 5/8: fractional width exponent 0.45 -> gamma* ~ 1.5e-4; exponent 1 -> ~8e-6.

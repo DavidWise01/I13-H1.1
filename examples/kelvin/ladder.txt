@@ -1,0 +1,5 @@
+1/2: q 2  width 1.02e-01  onset gamma* (0.25 slips/100, log-interp) 1.48e-03
+2/3: q 3  width 1.84e-02  onset gamma* (0.25 slips/100, log-interp) 9.91e-05  drop from previous rung x15.0
+3/5: q 5  width 2.90e-03  onset gamma* (0.25 slips/100, log-interp) 6.95e-06  drop from previous rung x14.3
+5/8: q 8  width 5.40e-04  onset gamma* (0.25 slips/100, log-interp) 7.54e-06  drop from previous rung x0.9
+1/2 -> 2/3 -> 3/5: width falls 5.5x, 6.3x; onset falls ~15x per rung. 5/8: onset does not fall (see caveats).
