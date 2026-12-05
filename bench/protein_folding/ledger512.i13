@@ -1,0 +1,59 @@
+// LEDGER 512 v0 (2026-12-05): hand-written I-13. Account for every cell and every edge of the 8 x 8 x 8 wrap-around box.
+// Cells: 8^3 = 512 = balls + empty cells (the shadows the balls leave). Edges: each cell owns its +x, +y, +z edge, so the box
+// has 3 x 512 = 1536 edges, and every one joins two cells of opposite colour. Each edge is exactly one of:
+//   empty-empty, empty-ball, chain bond (balls next on the chain), sticky contact (two sticky balls, not chain neighbours),
+//   sticky-plain touch, plain-plain touch.
+// A contact has two ends, one on each ball: 2 x 256 = 512 arrow-ends for the record. That is the second 512.
+// Header: OCC[512] (0 empty, 1 plain, 2 sticky), IDX[512] (ball index, -1 empty), P0..P2 (cell index of the +x, +y, +z neighbour).
+// Known-good: EDGES = 1536, CELLS = 512, CHAIN = 299. Known-bad: a claimed contact count that is not the counted one gives CLAIM_OK = 0.
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def pk(I k, I c) {
+    if k == 0 { -> P0[c] }
+    if k == 1 { -> P1[c] }
+    -> P2[c]
+}
+def edges(I c, I k, I a) {
+    if k >= 3 { -> a }
+    I q <- pk(k, c)
+    I u <- a
+    I x <- OCC[c]
+    I y <- OCC[q]
+    if x == 0 { if y == 0 { u[0] <- u[0] + 1 } }
+    if x == 0 { if y > 0 { u[1] <- u[1] + 1 } }
+    if x > 0 { if y == 0 { u[1] <- u[1] + 1 } }
+    if x > 0 {
+        if y > 0 {
+            if ab(IDX[c] - IDX[q]) == 1 { u[2] <- u[2] + 1 }
+            if ab(IDX[c] - IDX[q]) > 1 {
+                if x + y == 4 { u[3] <- u[3] + 1 }
+                if x + y == 3 { u[4] <- u[4] + 1 }
+                if x + y == 2 { u[5] <- u[5] + 1 }
+            }
+        }
+    }
+    -> edges(c, k + 1, u)
+}
+def cells(I c, I t) {
+    if c >= 512 { -> t }
+    I u <- edges(c, 0, t)
+    if OCC[c] > 0 { u[6] <- u[6] + 1 }
+    if OCC[c] == 0 { u[7] <- u[7] + 1 }
+    -> cells(c + 1, u)
+}
+I T <- cells(0, [0, 0, 0, 0, 0, 0, 0, 0])
+I EMPTY_EMPTY <- T[0]
+I EMPTY_BALL <- T[1]
+I CHAIN <- T[2]
+I CONTACTS <- T[3]
+I STICKY_PLAIN_TOUCH <- T[4]
+I PLAIN_PLAIN_TOUCH <- T[5]
+I BALLS <- T[6]
+I EMPTY_CELLS <- T[7]
+I CELLS <- T[6] + T[7]
+I EDGES <- T[0] + T[1] + T[2] + T[3] + T[4] + T[5]
+I CONTACT_ENDS <- 2 * T[3]
+I CLAIM_OK <- 0
+if CLAIM == T[3] { CLAIM_OK <- 1 }

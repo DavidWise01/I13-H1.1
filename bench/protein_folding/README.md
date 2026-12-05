@@ -2961,3 +2961,30 @@ Called before running: (A) surface-only search reaches 256 at best, ~80%; (B) ha
 - **The record is an attractor:** melted down to 248 and polished exactly, it walks straight back to itself. With v0+115 (rounds 1–2 also returned to the record), 5 of 8 polished 256s are the record.
 
 **LEDGER v0+116:** about 9 calls. Runner: 4 × 180 s + 4 × 120 s. Exact search: the polishing steps. I-13: referee ×7. Python: the 49-fold comparison. **Caught by a person (me):** a fragile argument pipeline for the job list, replaced before it ran.
+
+---
+## v0+117 (2026-12-05): "now add in the $hadows please should be 512 right" — yes: 512 cells, and 512 contact ends; the whole box accounted edge by edge
+
+**Flag (reading):** "shadows" can mean three things here, so all three were counted: the empty cells the balls leave, each contact's other end, and the fold's shadow on the walls. The first two give 512; the walls do not.
+
+New I-13 meter `ledger512.i13` + `ledger512.sh FOLD CLAIM` (Python agrees on every number) [LIT]:
+- **Cells: 512 = 300 balls + 212 empty.** The box is 8 × 8 × 8.
+- **Contact ends: 512 = 2 × 256.** Each contact is one arrow on each of its two balls.
+- **Edges: 1,536 = 3 × 512** (each cell owns its +x, +y, +z edge), every one exactly one kind:
+
+| edge joins | count |
+|---|---|
+| empty – empty | 480 |
+| empty – ball | 312 |
+| chain bond | 299 |
+| sticky contact | **256** |
+| sticky – plain touch (not chain neighbours) | 61 |
+| plain – plain touch | 128 |
+| **total** | **1,536** |
+
+- The 61 sticky–plain touches are v0+105's **61 liftable blanket faces**, counted from the other side. The 312 empty–ball edges include v0+105's 37 sticky faces to air.
+- Known-good: CELLS = 512, EDGES = 1536, CHAIN = 299. Known-bad: claiming 257 for the record gives CLAIM_OK = 0.
+- **The two 512s are not the same thing.** Cells are fixed at 512 by the box; contact ends are 2 × contacts and would be 514 for a 257. They meet only at 256 (the same half-the-box coincidence flagged in v0+104).
+- **Wall shadows** (cells covered when the fold is projected along each axis): 51, 64 and 56 of 64; 171 of 192 in all. Not 512.
+
+**LEDGER v0+117:** about 4 calls. I-13: ledger ×2 (record, known-bad). Python: the edge mirror and wall shadows. No search runs.
