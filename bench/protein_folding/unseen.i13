@@ -1,0 +1,14 @@
+// UNSEEN v0 (2026-12-05): hand-written I-13. How many folds have the walks not met yet?
+// M walks; each fold is "seen by" some number of walks. Q1 = folds seen by exactly one walk, Q2 = by exactly two, SOBS = all seen.
+// First principles: if a rare fold is met by a walk with small chance p, the number of walks meeting it is about Poisson(Mp).
+// Folds met 0, 1, 2 times stand in the ratio 1 : x : x^2/2 for small x = Mp, so (count met 0) ~ Q1^2 / (2 Q2).
+// The factor (M-1)/M corrects for a finite number of walks. With Q2 = 0 the same reasoning gives Q1 (Q1 - 1) / 2.
+// It only counts what rare folds imply: a floor on the total, not a ceiling.
+// Known-bad: Q1 + Q2 > SOBS is impossible and must raise SANE = 0.
+I SANE <- 1
+if Q1 + Q2 > SOBS { SANE <- 0 }
+I UNSEEN <- 0
+if Q2 > 0 { UNSEEN <- (M - 1) / M * Q1 * Q1 / (2 * Q2) }
+if Q2 == 0 { UNSEEN <- (M - 1) / M * Q1 * (Q1 - 1) / 2 }
+I TOTAL_AT_LEAST <- SOBS + UNSEEN
+I SINGLETON_SHARE <- Q1 / SOBS

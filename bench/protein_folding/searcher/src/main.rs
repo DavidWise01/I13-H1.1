@@ -819,12 +819,19 @@ fn main() {
     };
     if let Some(i) = a.iter().position(|s| s == "--pull") {
         let txt = fs::read_to_string(&a[i + 1]).expect("read pull target");
+        // v0+23 (2026-12-05): a TARGET ending in .keys is a plain list of contact keys (i*1000+j, i<j), used as-is: with a large W
+        // the pull becomes a freeze on exactly those contacts (breaking one costs W).
+        if a[i + 1].ends_with(".keys") {
+            let set: std::collections::HashSet<u64> = txt.split_whitespace().map(|s| s.parse().unwrap()).collect();
+            PULL.set((set, a[i + 2].parse().unwrap())).unwrap();
+        } else {
         let nums: Vec<i32> = txt[txt.find("\"coords\"").unwrap()..].split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect();
         let t: Vec<[i32; 3]> = nums.chunks(3).take(nn()).map(|c| [c[0], c[1], c[2]]).collect();
         let ht: Vec<bool> = SEQ.get().expect("seq before pull").clone(); let l = tl().max(1); let mut set = std::collections::HashSet::new();
         for i in 0..nn() { if !ht[i] { continue; } for j in (i + 2)..nn() { if !ht[j] { continue; }
             let dd: i32 = (0..3).map(|k| { let x = (t[i][k] - t[j][k]).rem_euclid(l); x.min(l - x) }).sum(); if dd == 1 { set.insert((i * 1000 + j) as u64); } } }
         PULL.set((set, a[i + 2].parse().unwrap())).unwrap();
+        }
     }
     let start: Vec<[i32; 3]> = match a.iter().position(|s| s == "--from").and_then(|i| a.get(i + 1)) {
         Some(f) if f != "serpentine" => {

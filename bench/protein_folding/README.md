@@ -2630,3 +2630,29 @@ Called before running: (A) warm walks leave the plateau, mostly stepping to 255,
 - Fix along the way: the first version ran 60 square-root steps per pair and hit the VM's 8-million-step cap; 8 steps from (x+1)/2 is exact enough for distances ≤ 7.
 
 **LEDGER v0+102:** about 16 calls. Runner: 16 warm walks × 30 s (480 runner-s), 24 shoves with slides (480), 6 nudges × 30 s (180), on 2 cores. I-13: shuffle meter ×3 (after one step-cap failure), edge meter. Python: 2 null tests × 2,000 draws. **Waste:** the step-cap run. **Caught by a control:** the bead-pair null, which tightened the comparison from "below all 2,000" to "1 in 2,000".
+
+---
+## v0+103 (2026-12-05): the plateau counted again (at least 47, warm walks near saturation); freezing the core gives 256, never 257; fresh starts land far away
+
+Called before running: (A) warm walks will not saturate; the unseen-count estimate ≥ 60, ~60%; (B) freezing the 229 core contacts gives no 257 but new 256 folds, ~85%; (C) fresh starts do not reach 256 and share under 60% of the record's contacts, ~80%. **(A) missed. (B) and (C) held.** Archive: `archive/torus/well13/`; new folds `plateau256/M00–M12.json`.
+
+### Runner v0+23: `--pull FILE.keys W` [LIT]
+- A pull target ending in `.keys` is read as a plain list of contact keys (i·1000 + j). With W = 1000, breaking one costs 1000: a freeze. `archive/torus/core229.keys` holds the 229 contacts shared by all 34 folds.
+- The runner's own end-of-run recount held: 229 of 229 in all 12 frozen runs.
+- **A control that was silent, caught:** the W = 0 control also printed "229 of 229". That number is never updated when W = 0, so it proves nothing. A recount in Python of the control's snapshots found **224**: unfrozen, the core does break. The freeze is real; the runner's printout at W = 0 is not a control. [LIT]
+
+### (A) Warm walks until they repeat (16 more × 60 s at heat 0.25, 20 snapshots, from 8 different plateau folds) [DEAD as called]
+- With v0+102's 16 walks: 32 walks saw **36** distinct 256 folds. Seen by 1 walk: 10; by 2: 8; by 3: 7; by 4: 4; up to 9 walks. No walk went above 256.
+- **New I-13 meter `unseen.i13`** (`unseen.sh M SOBS Q1 Q2`): rare folds met 0, 1 and 2 times stand roughly 1 : x : x²/2, so unseen ≈ (M−1)/M · Q1²/(2·Q2). Here: **unseen ≈ 6.05, total ≥ 42.05**. Known-bad: Q1 + Q2 > SOBS raises SANE = 0 (it does). I-13 = Python.
+- **The estimate is a floor, and it is already beaten:** with the frozen-core walks, **47 distinct 256 folds are known**. Warm walks reach one part of the plateau well (singletons only 28%); other parts need other moves. The prediction of ≥ 60 was wrong for the warm-walk part, and the true total is still open [AMBER].
+- **All 47 hold the same 229 contacts**, including the warm-walk folds that were never forced to.
+
+### (B) Search inside the shuffling region (core frozen; 3 × 60 s from each of F00, F05, N04, N10; heat 0.3 → 0.15) [LIT · no 257]
+- Every run ends at 256; route lows 250–253. **31 distinct 256 folds, 8 of them new. Nothing above 256.**
+- Read [AMBER]: with the 229 fixed, the ~70 contacts' worth of room left over cannot be arranged past 256 by these moves. A 257, if one exists, has to break the core.
+
+### (C) Fresh starts (12 × 60 s from the straight chain, then a 10 s cold slide) [LIT · far away, not deep]
+- Bottoms 243 at best (243, 240, 239 …). They share **20–33** contacts with the record and keep 19–32 of the core. **Different folds entirely, but 13+ below the plateau.**
+- Read: 60 s from scratch is far too short to say whether a separate 256 family exists. This only shows where the fresh runs land, not what lies there [AMBER].
+
+**LEDGER v0+103:** about 15 calls. Rust: one flag (built once). Runner: 16 warm × 60 s, 13 frozen × 60 s, 12 fresh × 70 s (2,620 runner-s) on 2 cores. I-13: unseen meter ×3, edge meter. **Waste:** one analysis call ran past its 120 s window and had to be collected. **Caught by a person (me) and a control:** the W = 0 printout that looked like a control and was not.
