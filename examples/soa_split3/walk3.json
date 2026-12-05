@@ -1,0 +1,431 @@
+{
+ "split": [
+  352,
+  88,
+  89
+ ],
+ "walk": [
+  {
+   "size": 51,
+   "stop": 88
+  },
+  {
+   "size": 50,
+   "stop": 88
+  },
+  {
+   "size": 49,
+   "stop": 88
+  },
+  {
+   "size": 48,
+   "stop": 88
+  },
+  {
+   "size": 47,
+   "stop": 88
+  },
+  {
+   "size": 46,
+   "stop": 85
+  },
+  {
+   "size": 45,
+   "stop": 85
+  },
+  {
+   "size": 44,
+   "stop": 88
+  },
+  {
+   "size": 43,
+   "stop": 88
+  },
+  {
+   "size": 42,
+   "stop": 87
+  },
+  {
+   "size": 41,
+   "stop": 87
+  },
+  {
+   "size": 40,
+   "stop": 87
+  },
+  {
+   "size": 39,
+   "stop": 87
+  }
+ ],
+ "chosen": 43,
+ "chosen_net": [
+  2,
+  8,
+  9,
+  13,
+  14,
+  17,
+  20,
+  26,
+  28,
+  41,
+  47,
+  49,
+  50,
+  53,
+  58,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  72,
+  75,
+  81,
+  82,
+  83,
+  85,
+  86,
+  90,
+  94,
+  98,
+  102,
+  103,
+  105,
+  108,
+  112,
+  113,
+  117,
+  121,
+  124,
+  125,
+  126,
+  127
+ ],
+ "final_set": 89,
+ "all529": 529,
+ "final": {
+  "ARCH": 1,
+  "STEP": 1,
+  "FINAL": 1,
+  "HOLD_TRIT": 1
+ },
+ "known_bad": {
+  "pattern": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "verdict": -1
+ },
+ "log": [
+  {
+   "parent": 51,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.8430797971961113,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 50,
+   "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+   "receipt": "fc5dbf5bdbb457373aaf119f93cf5501417e8857d27f5b4be47ea638fe45ad18"
+  },
+  {
+   "parent": 50,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.9512268425660668,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 49,
+   "previous": "fc5dbf5bdbb457373aaf119f93cf5501417e8857d27f5b4be47ea638fe45ad18",
+   "receipt": "b0709efb1961be345eb681b952215f7390298ae06e1ec2d0cac642de6a32b859"
+  },
+  {
+   "parent": 49,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.6836046721627653,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 48,
+   "previous": "b0709efb1961be345eb681b952215f7390298ae06e1ec2d0cac642de6a32b859",
+   "receipt": "3dd4fe5375267957ae462b3ff91f22f78b1b5fc42f5bc9d11fcb09498f4a8f71"
+  },
+  {
+   "parent": 48,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 1.0468227286228888,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 47,
+   "previous": "3dd4fe5375267957ae462b3ff91f22f78b1b5fc42f5bc9d11fcb09498f4a8f71",
+   "receipt": "50170df521e9deb56c7c3b9f02a0a0c0f420517dbb5754e9a09a43a1bc26d382"
+  },
+  {
+   "parent": 47,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 1.1072402459004493,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 46,
+   "previous": "50170df521e9deb56c7c3b9f02a0a0c0f420517dbb5754e9a09a43a1bc26d382",
+   "receipt": "41c181d87392e49383afc331f44cd35515a125e852973a3b7456600743acd627"
+  },
+  {
+   "parent": 46,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.9670643354565733,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 45,
+   "previous": "41c181d87392e49383afc331f44cd35515a125e852973a3b7456600743acd627",
+   "receipt": "da4536157993c750ec05cec3e254beecc8c470484bbc2fb3b0cd273897c9f38e"
+  },
+  {
+   "parent": 45,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.9476772534431781,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 44,
+   "previous": "da4536157993c750ec05cec3e254beecc8c470484bbc2fb3b0cd273897c9f38e",
+   "receipt": "2fd2e8fc697075291bd3c9be4849ef4ac386991a4a0c3a4e7669946c5625fcd4"
+  },
+  {
+   "parent": 44,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.8238420158871893,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 43,
+   "previous": "2fd2e8fc697075291bd3c9be4849ef4ac386991a4a0c3a4e7669946c5625fcd4",
+   "receipt": "d5884d8ba30ead53982df159baaf485eca65912f5742887793a3a771461b1c1a"
+  },
+  {
+   "parent": 43,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.8157407327438477,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 42,
+   "previous": "d5884d8ba30ead53982df159baaf485eca65912f5742887793a3a771461b1c1a",
+   "receipt": "68f63d23fe8b18b3589384d89631b31832500c757194e0543e92f450962d7b60"
+  },
+  {
+   "parent": 42,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.3463989911943397,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 41,
+   "previous": "68f63d23fe8b18b3589384d89631b31832500c757194e0543e92f450962d7b60",
+   "receipt": "7665669c784397101a1627d37e4c570beb3cdc2c51fa2f576f42ca97b7d49770"
+  },
+  {
+   "parent": 41,
+   "tried": [
+    {
+     "kind": "drop",
+     "margin": 0.34639899119433704,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 40,
+   "previous": "7665669c784397101a1627d37e4c570beb3cdc2c51fa2f576f42ca97b7d49770",
+   "receipt": "58629449c9a298259a538504bbf173467db2478c5132a1cc8cd8d53f9d742c69"
+  },
+  {
+   "parent": 40,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": 0.1907559453189691,
+     "pattern": "...........",
+     "verdict": 1
+    }
+   ],
+   "admitted": 39,
+   "previous": "58629449c9a298259a538504bbf173467db2478c5132a1cc8cd8d53f9d742c69",
+   "receipt": "7b6256780691b2abe3e075f42cd66116e0f99d1d4241a779a5d47f84b1d792b8"
+  },
+  {
+   "parent": 39,
+   "tried": [
+    {
+     "kind": "swap",
+     "margin": -0.1656172402502918,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.29544831988538256,
+     "pattern": "..x........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.30544026379561906,
+     "pattern": "xxx........",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.31339431226593106,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.38057291777998703,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.39000559482983377,
+     "pattern": "xxx........",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.4461141771035493,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.4672243655905248,
+     "pattern": "xxx........",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.4961384658556325,
+     "pattern": "xx.........",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.4961384658556325,
+     "pattern": "xx.........",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.49805857728166814,
+     "pattern": "x.x........",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.5024238655749578,
+     "pattern": "x..x.......",
+     "verdict": -1
+    },
+    {
+     "kind": "swap",
+     "margin": -0.5100124692390748,
+     "pattern": "x..........",
+     "verdict": 0
+    },
+    {
+     "kind": "swap",
+     "margin": -0.5148536103701975,
+     "pattern": "x..........",
+     "verdict": 0
+    }
+   ],
+   "admitted": null,
+   "previous": "7b6256780691b2abe3e075f42cd66116e0f99d1d4241a779a5d47f84b1d792b8",
+   "receipt": "f0a1767babc250af1f06a48f7fdb9ce85f271bdce9e590992ddcf47db0e567dc"
+  }
+ ],
+ "gate_programs": 379,
+ "vm": 412014400
+}

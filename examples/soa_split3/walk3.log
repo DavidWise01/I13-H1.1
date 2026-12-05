@@ -1,0 +1,18 @@
+incumbent 51: train 352 /352 stop 88 /88
+  -> 50 kept (swap) | STOP 88/88 | gate programs 14
+  -> 49 kept (swap) | STOP 88/88 | gate programs 26
+  -> 48 kept (swap) | STOP 88/88 | gate programs 38
+  -> 47 kept (swap) | STOP 88/88 | gate programs 50
+  -> 46 kept (swap) | STOP 85/88 | gate programs 62
+  -> 45 kept (swap) | STOP 85/88 | gate programs 74
+  -> 44 kept (swap) | STOP 88/88 | gate programs 86
+  -> 43 kept (swap) | STOP 88/88 | gate programs 98
+  -> 42 kept (swap) | STOP 87/88 | gate programs 110
+  -> 41 kept (swap) | STOP 87/88 | gate programs 122
+  -> 40 kept (drop) | STOP 87/88 | gate programs 134
+  -> 39 kept (swap) | STOP 87/88 | gate programs 146
+walk end 39 | stop generation verdicts [-1, 0]
+stopping rule: best STOP 88 /88 -> chosen size 43
+FINAL set (touched once): 89/89 | all 529: 529 | FINAL 1 (arch 1, final-set 1) -> ADMITTED, incumbent replaced
+known-bad swap: xxxxxxxxxxx verdict -1
+gate programs 379 VM 412,014,400
