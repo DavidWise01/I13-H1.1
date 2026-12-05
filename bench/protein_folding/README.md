@@ -3146,3 +3146,24 @@ Held at one heat for 60 s, snapshot every 10 s (contacts / shared with the recor
 - **The fold does not use the ring as a ring.** It packs into a and b as a dense plug. Read [LIT by arithmetic]: the 4 × 4 cross-section wraps on both of its axes, so a plug that fills it has **no surface on four of its six sides**; only its two ends are exposed. That is the cheapest shape the box allows, so the far sector (d) stays empty and the sector-1 seam carries nothing.
 
 **LEDGER v0+123:** about 8 calls. Rust: one option (built once; cube regression passed). Runner: 8 × 120 s + one 5 s test. I-13: ring referee ×3 (incl. known-bad), arrows ×1, cube referee ×1.
+
+---
+## v0+124 (2026-12-05): no width makes the fold loop the ring: thin rings get a plug, wider ones a lump; 300 balls in a 32 × 4 × 4 ring plug up but don't beat the cube; 150 balls reach 128
+
+Called before running: (A) 16 × 8 × 8 gives a plug, 16 × 12 × 12 a blob, neither loops, ~70%; (B) 300 balls in a 32 × 4 × 4 ring score above the cube's 256, ~60%; (C) 600 s runs push the 150 balls to 127–132, ~60%. **(A) half: 8 × 8 made a lump, not a plug; nothing looped. (B) missed (248 best in 120 s). (C) held (128).** Archive: `archive/ring/`.
+
+### When does a plug win? New I-13 meter `plug.i13` [LIT · the rule AMBER]
+- A plug filling a cross-section of A cells exposes 2A faces; a cube-shaped blob of N balls exposes 6·N^(2/3). The plug wins while **A < 3·N^(2/3)**: 84.69 for 150 balls, 134.44 for 300 (cube root by Newton; Python agrees to the last digit).
+- It counts faces of the whole cluster, sticky or plain, so it is a guide, not a law: see 16 × 8 × 8 below.
+- In the 8 × 8 × 8 cube each cross-section is 64 < 134, so for 300 balls a slab beats a blob there too: **the record is a slab**, which is why its empty space is one sheet wrapping two directions (v0+118).
+
+### Shapes, layer by layer along the ring (balls per layer) [LIT]
+- **16 × 8 × 8, 150 balls:** 117 and 114 contacts. A lump about 7 layers deep (peak 41 of 64 per layer), **no full layer**. The rule said plug; a plug of 150 would be about 2.3 layers thick, too thin to keep the plain balls outside, so the lump wins.
+- **16 × 12 × 12, 150 balls:** 115 and 117. A lump, as predicted.
+- **32 × 4 × 4, 300 balls:** 238, 244, 241, **248** (I-13 ring referee: legal, 248). **A plug:** a continuous band of 18–21 layers, 11–16 of them nearly full (16 cells each). As predicted, but not better than the cube: the same 120 s in a 16 × 8 × 4 slab of 512 cells gave 242 and 241, and fresh starts in the 8 × 8 × 8 cube reach about 240–251.
+- **No fold in any ring used the ring as a loop.** Thin: a plug. Wide: a lump. The wrap that matters is the one across, not the one around.
+
+### 150 balls in the 16 × 4 × 4 ring, 600 s (four 150 s rounds) [LIT]
+- **125 and 128** (I-13 ring referee: both legal). Best now 128, 20 under the ceiling of 148.
+
+**LEDGER v0+124:** about 6 calls. Runner: 10 × 120 s + 2 × 600 s on 2 cores. I-13: plug ×5, ring referee ×3. Python: layer profiles. **Waste:** one analysis crashed on a run still in progress (rerun after it finished).
