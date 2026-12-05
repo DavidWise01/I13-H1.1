@@ -1,0 +1,40 @@
+// SHUFFLE CLUSTER v0 (2026-12-05): hand-written I-13. Do the flagged beads bunch up in space, or spread like the rest?
+// Header: K sticky beads with torus coords X, Y, Z (side 8) and a flag F (1 = takes part in a contact that shuffles).
+// Distance on the torus: per axis min(|d|, 8 - |d|), then Euclid. MEAN_FLAGGED = mean distance over flagged pairs,
+// MEAN_ALL = over all pairs. RATIO = MEAN_FLAGGED / MEAN_ALL: about 1 = spread like everything else, well below 1 = a cluster.
+// Known-bad: a flag scattered at random must give RATIO near 1; a flag on one tight block must give RATIO well below 1.
+def sq(I x, I g, I k) {
+    if x <= 0 { -> 0 }
+    if k >= 8 { -> g }
+    -> sq(x, (g + x / g) / 2, k + 1)
+}
+def ab(I x) {
+    if x < 0 { -> 0 - x }
+    -> x
+}
+def wd(I d) {
+    I a <- ab(d)
+    if a > 4 { -> 8 - a }
+    -> a
+}
+def dist(I i, I j) {
+    I dx <- wd(X[i] - X[j])
+    I dy <- wd(Y[i] - Y[j])
+    I dz <- wd(Z[i] - Z[j])
+    -> sq(dx * dx + dy * dy + dz * dz, (dx * dx + dy * dy + dz * dz + 1) / 2, 0)
+}
+def inner(I i, I j, I sa, I na, I sf, I nf) {
+    if j >= K { -> [sa, na, sf, nf] }
+    I d <- dist(i, j)
+    I f <- F[i] * F[j]
+    -> inner(i, j + 1, sa + d, na + 1, sf + d * f, nf + f)
+}
+def outer(I i, I acc) {
+    if i >= K { -> acc }
+    -> outer(i + 1, inner(i, i + 1, acc[0], acc[1], acc[2], acc[3]))
+}
+I T <- outer(0, [0, 0, 0, 0])
+I MEAN_ALL <- T[0] / T[1]
+I NFLAG_PAIRS <- T[3]
+I MEAN_FLAGGED <- T[2] / T[3]
+I RATIO <- MEAN_FLAGGED / MEAN_ALL

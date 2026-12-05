@@ -2603,3 +2603,30 @@ Called before running: (A) the twin has no 257 either, ~75%; (B) cool walks find
 **LEDGER v0+101:** about 12 calls. Runner: 24 + 12 + 24 shoves with slides (1,200 runner-s), 16 walks × 30 s (480), 12 nudges × 30 s (360), on 2 cores. I-13: recapture, edge meter ×2. **Waste:** none caught. **The bracket stays 256–301; the floor is a tableland of at least 14 folds.**
 
 - **Addendum v0+101 (same day):** 234 of the record's 256 contacts are held by all 14 plateau folds; the remaining 22 are the ones that shuffle as you cross the tableland. [LIT]
+
+---
+## v0+102 (2026-12-05): the plateau is bigger than we said (correction); its edges slope down through one region of the fold; still no 257
+
+Called before running: (A) warm walks leave the plateau, mostly stepping to 255, and break contacts from the shuffling set, ~60%; (B) no 257 from the folds nearest the record, ~80%; (C) the shuffling contacts cluster in one region, ~65%. **All three held. One published claim did not (correction below).**
+
+### CORRECTION to v0+101 and rack Issue 146 [DEAD]
+- "About 14 folds" and "surveyed end to end" were wrong. Warm walks found **20 more 256 folds**, none among the 14: **at least 34**. The cool walks never left 256, so they and the repeat count only saw one patch. Tombstone: `graveyard_cool_census.md`. The 20 are archived as `plateau256/N00–N19.json`.
+- All 34 still share **229** contacts (the 14 shared 234). The new folds share 238–251 contacts with the record.
+
+### (A) Warm walks (4 × 30 s from each 256 at heat 0.18 and at 0.25, 10 snapshots each) [LIT]
+- All 16 walks dip below 256 and come back to 256; every walk's best is 256. **None went deeper.**
+- First step down off 256 (15 walks seen stepping): to **255 ten times, 254 five times**.
+- **Which contacts break first** (lost since the walk's last 256 snapshot): 84 from the shuffling set (45 contacts across the 14 folds), 32 from the shared core (234), 3 from outside both. **Per contact, shuffling contacts break about 14 times as often as core ones** (1.87 against 0.14). The plateau's edges slope down through the same region where it shuffles.
+- At heat 0.25 one walk (a4) went through 9 new 256 folds in a row: a separate patch.
+
+### (B) Gentle shoves from the folds nearest the record (F11, F01, F07: 8 each, 4 kicks) [LIT · no 257]
+- Bottoms: 256 ×4 (F5, F3, F2 and a new N4), 255, 254, 252 ×2 … 240. Nudges: 256, 256, 256, 250, 248, 241.
+- **0 deeper in 78 shoves of the plateau.** I-13 edge meter: below **3.8%** per shove (95%).
+
+### (C) Where the shuffle lives: new I-13 meter `shuffle_cluster.i13` + `shuffle_cluster.sh FOLD "beads"` [LIT]
+- The record's 22 shuffling contacts involve **30 sticky beads**, from **10 separate stretches of the chain** (12–17, 38, 112–119, 130–144, 158–166, 219–228, 254–258, 266, 276–279, 289–293).
+- Mean torus distance between those beads, over the mean for all sticky beads: **RATIO 0.859** (I-13 = Python to 13 digits). Controls: random beads 1.002, one tight block 0.714.
+- Fair null (the beads of 22 random contacts from the same fold, because contacts come in touching pairs): 1 in 2,000 as tight (p ≈ 0.0005). **The shuffle sits in one region of space, gathered from all along the chain.**
+- Fix along the way: the first version ran 60 square-root steps per pair and hit the VM's 8-million-step cap; 8 steps from (x+1)/2 is exact enough for distances ≤ 7.
+
+**LEDGER v0+102:** about 16 calls. Runner: 16 warm walks × 30 s (480 runner-s), 24 shoves with slides (480), 6 nudges × 30 s (180), on 2 cores. I-13: shuffle meter ×3 (after one step-cap failure), edge meter. Python: 2 null tests × 2,000 draws. **Waste:** the step-cap run. **Caught by a control:** the bead-pair null, which tightened the comparison from "below all 2,000" to "1 in 2,000".
