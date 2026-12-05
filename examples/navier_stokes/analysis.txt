@@ -1,0 +1,6 @@
+TG N=8: I-13 A(t=1) 0.8270208558277 | discrete prediction 0.8270208558277 (miss 2.2e-16) | exact continuous 0.8187307530780 (error 8.290e-03) | VM 10,151,623
+TG N=16: I-13 A(t=1) 0.8208296062656 | discrete prediction 0.8208296062656 (miss 1.0e-15) | exact continuous 0.8187307530780 (error 2.099e-03) | VM 76,947,565
+error ratio N=8 / N=16: 3.9498249800118987 (second order -> 4)
+inv_ar: energy 10.938013550 -> 10.938094498 (rel drift +7.40e-06) | enstrophy 30.842513753 -> 30.843532137 (+3.30e-05) | VM 152,490,779
+inv_j1: energy 10.938013550 -> 11.123906923 (rel drift +1.70e-02) | enstrophy 30.842513753 -> 33.822264987 (+9.66e-02) | VM 139,957,047
+visc_nl: energy budget dE/dt = -2 nu Z over 20 intervals: worst relative miss 8.78e-05 | E 10.9380 -> 6.8359 | VM 152,491,177
