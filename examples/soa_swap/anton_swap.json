@@ -1,0 +1,466 @@
+{
+ "arch": "meet(G1, meet(G2, meet(G3, meet(G4, meet(G5, meet(G6, meet(G7, meet(G8, meet(G9, meet(G10, G11))))))))))",
+ "depth": {
+  "1": 3,
+  "2": 4,
+  "3": 5,
+  "4": 6,
+  "5": 6,
+  "6": 8,
+  "7": 7,
+  "8": 8,
+  "9": 9,
+  "10": 9,
+  "11": 10
+ },
+ "log": [
+  {
+   "parent": 51,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 50,
+     "margin": 0.8430797971961113,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    50
+   ],
+   "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+   "receipt": "c4c97272f7fd99c39e1ba8a2a4d02ab27524f862df6c68cbaa6861f32ba78cba"
+  },
+  {
+   "parent": 50,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 49,
+     "margin": 0.9512268425660668,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    49
+   ],
+   "previous": "c4c97272f7fd99c39e1ba8a2a4d02ab27524f862df6c68cbaa6861f32ba78cba",
+   "receipt": "52e66a99212178648890ea00cec90feb3ffd0b4749288db3ea25c64e3799cdc7"
+  },
+  {
+   "parent": 49,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 48,
+     "margin": 0.6890901680052117,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    48
+   ],
+   "previous": "52e66a99212178648890ea00cec90feb3ffd0b4749288db3ea25c64e3799cdc7",
+   "receipt": "85fcc20a623c0779cb26f68ca919443c35c3f788269b30271692b4fd300caed9"
+  },
+  {
+   "parent": 48,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 47,
+     "margin": 0.6890901680052117,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    47
+   ],
+   "previous": "85fcc20a623c0779cb26f68ca919443c35c3f788269b30271692b4fd300caed9",
+   "receipt": "ae9f3e610784fe9045feabeb191aa22062ba51a6e4357ee724eca155a76a224d"
+  },
+  {
+   "parent": 47,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 46,
+     "margin": 0.5813894448317338,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    46
+   ],
+   "previous": "ae9f3e610784fe9045feabeb191aa22062ba51a6e4357ee724eca155a76a224d",
+   "receipt": "ae743b96833b479050f9684294dc09e1a36b828d0bb2561daf92a10a70e61e00"
+  },
+  {
+   "parent": 46,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 45,
+     "margin": 0.8715067961665071,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    45
+   ],
+   "previous": "ae743b96833b479050f9684294dc09e1a36b828d0bb2561daf92a10a70e61e00",
+   "receipt": "7714f8d906986bf4ac20fd7e3a4107c906a438f4bacd414450e63ad7adb0c66d"
+  },
+  {
+   "parent": 45,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 44,
+     "margin": 0.7946275431654044,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    44
+   ],
+   "previous": "7714f8d906986bf4ac20fd7e3a4107c906a438f4bacd414450e63ad7adb0c66d",
+   "receipt": "30e01d757f4fed9a25347eb77da3341efcffc22d84537eec24210cfd971f33f0"
+  },
+  {
+   "parent": 44,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 43,
+     "margin": 0.3587338011813941,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    43
+   ],
+   "previous": "30e01d757f4fed9a25347eb77da3341efcffc22d84537eec24210cfd971f33f0",
+   "receipt": "2bc8fe4b7a8349fcd20853bfa4ad17f606986cad4832ad0e558747b97db76c4a"
+  },
+  {
+   "parent": 43,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 42,
+     "margin": 0.4259180247234928,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    42
+   ],
+   "previous": "2bc8fe4b7a8349fcd20853bfa4ad17f606986cad4832ad0e558747b97db76c4a",
+   "receipt": "dd3c50eeabbcba9ec2a152cf3e2b917f92b99fe34c4229c742112c2dcec5829a"
+  },
+  {
+   "parent": 42,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 41,
+     "margin": 0.30673118597883686,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    41
+   ],
+   "previous": "dd3c50eeabbcba9ec2a152cf3e2b917f92b99fe34c4229c742112c2dcec5829a",
+   "receipt": "dabd9549c070a7097dd742c8f4194e0efc308a6042097e429335112187faf336"
+  },
+  {
+   "parent": 41,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 40,
+     "margin": 0.4114230222294939,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    40
+   ],
+   "previous": "dabd9549c070a7097dd742c8f4194e0efc308a6042097e429335112187faf336",
+   "receipt": "b0fe5e5deeb7d0779d19f8569589128ec43fa03dd92e5ab1f74cea617d479c66"
+  },
+  {
+   "parent": 40,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 39,
+     "margin": 0.2724798234458454,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    39
+   ],
+   "previous": "b0fe5e5deeb7d0779d19f8569589128ec43fa03dd92e5ab1f74cea617d479c66",
+   "receipt": "690f9843c99221058a59ff7606f9e5b6b7c3d79a8beb7d5a319872398ed05dae"
+  },
+  {
+   "parent": 39,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 38,
+     "margin": 0.1628553605978098,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    38
+   ],
+   "previous": "690f9843c99221058a59ff7606f9e5b6b7c3d79a8beb7d5a319872398ed05dae",
+   "receipt": "f729a7603d4659d4138db947a4d69621c4e1f19f1bc62ca692a30f2c2eb41b87"
+  },
+  {
+   "parent": 38,
+   "tried": [
+    {
+     "kind": "swap",
+     "size": 37,
+     "margin": 0.3188210992414575,
+     "gates_passed": 11,
+     "reached": 11,
+     "step": 1
+    }
+   ],
+   "admitted": [
+    "swap",
+    37
+   ],
+   "previous": "f729a7603d4659d4138db947a4d69621c4e1f19f1bc62ca692a30f2c2eb41b87",
+   "receipt": "fc05d479e2124f54afc76b302ca4445036b1000f17ef5ee911bd58a1bd010654"
+  },
+  {
+   "parent": 37,
+   "tried": [],
+   "admitted": null,
+   "previous": "fc05d479e2124f54afc76b302ca4445036b1000f17ef5ee911bd58a1bd010654",
+   "receipt": "973a096613ac8c5646f5bc18fc8e234a5d63a23136b7fc4609909b3fce17565e"
+  }
+ ],
+ "walk_end": [
+  2,
+  8,
+  9,
+  13,
+  14,
+  18,
+  26,
+  28,
+  32,
+  46,
+  47,
+  50,
+  58,
+  65,
+  66,
+  68,
+  69,
+  70,
+  75,
+  76,
+  81,
+  82,
+  83,
+  85,
+  90,
+  94,
+  98,
+  102,
+  103,
+  105,
+  108,
+  112,
+  117,
+  122,
+  124,
+  125,
+  126
+ ],
+ "stop_checks": [
+  {
+   "kind": "drop",
+   "margin": -0.10927512083888224,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.10927512083888224,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.13289916491384623,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.15683599148668392,
+   "reached": 6,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.24809539384290957,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "drop",
+   "margin": -0.2667580328655603,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.2667580328655603,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.32911576320597913,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.5104821192997644,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.5384028119434294,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.5899723105262957,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.592025184907178,
+   "reached": 3,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.6032835267497241,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.6677361360396272,
+   "reached": 3,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.7063967144980339,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.7424704589547506,
+   "reached": 3,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.7471409422084818,
+   "reached": 2,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.8032930492829617,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.8211283363060105,
+   "reached": 1,
+   "step": -1
+  },
+  {
+   "kind": "swap",
+   "margin": -0.8211283363060105,
+   "reached": 1,
+   "step": -1
+  }
+ ],
+ "hold": 262,
+ "all": 526,
+ "final": {
+  "ARCH": 1,
+  "STEP": 1,
+  "FINAL": -1,
+  "HOLD_TRIT": -1
+ },
+ "known_bad": {
+  "reached": 1,
+  "step": -1
+ },
+ "gate_programs": 189,
+ "vm_steps": 159130118
+}

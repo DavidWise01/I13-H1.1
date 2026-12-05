@@ -1,0 +1,4 @@
+plain Adam after 25 steps: train 86  holdout 97  VM 279,562,639  [80s]
+plain Adam after 50 steps: train 114  holdout 120  VM 540,489,052  [160s]
+plain Adam after 75 steps: train 125  holdout 135  VM 799,705,661  [238s]
+plain Adam after 100 steps: train 139  holdout 158  VM 1,059,041,334  [318s]
