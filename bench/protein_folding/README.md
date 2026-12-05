@@ -3198,3 +3198,27 @@ Called before running: (A) the long ring passes 250 but not 256, ~70%; (B) a plu
 - The record itself, layer by layer along y: 59, 64, 57, 37, 16, 8, 15, 44: a slab, confirmed.
 
 **LEDGER v0+125:** about 8 calls. Runner: 2 × 600 s, 12 shoves (10 + 10 s), 8 × 120 s, 4 × 300 s on 2 cores. I-13: ring referee ×4 (incl. known-bad). Python: counts and layer profiles. **Waste:** one analysis read runs still in progress (rerun).
+
+---
+## v0+126 (2026-12-05): the 257 holds; the record book seals folds from any box (BOOK line 27); 16 × 8 × 4 makes 243–244
+
+**Slip first:** no predictions were written down before this turn's runs were launched. Nothing below is scored as a call [AMBER].
+
+### (1) Pushing the 32 × 4 × 4 ring's 257 [LIT · no gain]
+- Two 480 s warm runs from the 257 (heat 0.3 → 0.08): best **257**, the very same fold (coordinates identical).
+- Six shoves (kick 4, 10 s, then 10 s cold): came back to 257, 254, 250, 253, 249, 257. None above.
+- The 257 is locally steady under the moves we have, like the cube's 256.
+
+### (2) Other 512-cell boxes [LIT, partial]
+- Only three boxes of 512 cells have every side at least 4: 8 × 8 × 8, 16 × 8 × 4, 32 × 4 × 4.
+- **16 × 8 × 4, two 300 s runs from the straight chain: 244, 243.** That is about where the cube's fresh starts land (240–251), below the long ring's 251/257 (600 s, so not equal effort).
+- **64 × 4 × 2 was refused by the runner** ("--torus3 takes three even sides from 4 to 40"). Both the 2-wide side and the 64-long side are out of range. A 2-wide side meets itself (a step up and a step down land on the same cell), so each cell has 5 neighbours, not 6. Running it needs a runner change; not done [the guard: LIT, caught by a control].
+- Best by box so far: **ring 32 × 4 × 4: 257 · cube: 256 · 16 × 8 × 4: 244.** Unequal search time; not a ranking yet [AMBER].
+
+### (3) The record book seals folds from any box [LIT]
+- `book_mirror_v0p1.py`: the frozen mirror plus a `ring` scheme (LX LY LZ N). It counts unordered pairs, so a 2-wide side cannot double-count. Old schemes pass through unchanged (the cube 256 still mirrors as 256).
+- `book_v0p1.sh`: the frozen book.sh, pointed at the new mirror. The judge is the I-13 ring referee (`ring_judge.sh`).
+- **Sealed: BOOK line 27, `ring32x4x4_257 257 86b080bfc5ca84b7 judge=257 mirror=257 chain=5cf3b21e01aea10c`.** The box is in the name; it is not a cube record.
+- Known-bads, all refused: an illegal fold (two balls in one cell): "illegal fold (LEGAL=0)"; a claim of 258: "judge says 257, claim 258"; sealing the 257 twice: "already in the book".
+
+**LEDGER v0+126:** about 9 calls. Runner: 2 × 480 s, 6 shoves (10 + 10 s), 2 × 300 s, 2 refused at start. I-13: ring referee ×4 through the book (seal + 3 known-bads). Python: mirror counts on every fold. **Waste:** two refused runs (cheap); predictions not called.

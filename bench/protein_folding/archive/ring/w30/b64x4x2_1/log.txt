@@ -1,0 +1,8 @@
+
+thread 'main' (490) panicked at src/main.rs:830:9:
+--torus3 takes three even sides from 4 to 40
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: hp_searcher::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.

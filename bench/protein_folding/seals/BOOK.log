@@ -25,3 +25,4 @@
 24 torus_plain_255_c 255 ab7c37744803f3d6 judge=255 mirror=255 2169cd0028fcba4f
 25 torus_plain_256 256 8b2105161f177cc2 judge=256 mirror=256 a05ceb0e8ca4ef44
 26 torus_plain_256_b 256 379d6760e5981e25 judge=256 mirror=256 331aa23db83b04ff
+27 ring32x4x4_257 257 86b080bfc5ca84b7 judge=257 mirror=257 5cf3b21e01aea10c
