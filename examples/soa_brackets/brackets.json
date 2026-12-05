@@ -1,0 +1,74 @@
+{
+ "control_all_meet": {
+  "expr": "meet(G[0], meet(G[1], meet(meet(G[2], G[3]), meet(meet(G[4], G[5]), meet(G[6], meet(meet(G[7], G[8]), meet(G[9], G[10])))))))",
+  "ADMITTED": 1,
+  "ALLPASS": 1,
+  "SINGLE": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "UNSAFE": 0,
+  "FLAY": 0,
+  "MONO_VIOL": 0,
+  "FAILS_IN_ADMITTED": 0,
+  "ONE_FAIL_ADMITTED": 0,
+  "steps": 17095802
+ },
+ "stated_toroid_box_brace": {
+  "expr": "tor(G[0], meet(G[1], tor(tor(G[2], G[3]), tor(tor(G[4], G[5]), tor(G[6], meet(meet(G[7], G[8]), meet(G[9], G[10])))))))",
+  "ADMITTED": 849,
+  "ALLPASS": 1,
+  "SINGLE": [
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "UNSAFE": 848,
+  "FLAY": 848,
+  "MONO_VIOL": 3222,
+  "FAILS_IN_ADMITTED": 4966,
+  "ONE_FAIL_ADMITTED": 0,
+  "steps": 13093133
+ },
+ "safe_toroid_consensus": {
+  "expr": "con(G[0], meet(G[1], con(con(G[2], G[3]), con(con(G[4], G[5]), con(G[6], meet(meet(G[7], G[8]), meet(G[9], G[10])))))))",
+  "ADMITTED": 1,
+  "ALLPASS": 1,
+  "SINGLE": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "UNSAFE": 0,
+  "FLAY": 1024,
+  "MONO_VIOL": 0,
+  "FAILS_IN_ADMITTED": 0,
+  "ONE_FAIL_ADMITTED": 0,
+  "steps": 11987992
+ }
+}
