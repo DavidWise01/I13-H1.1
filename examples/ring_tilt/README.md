@@ -67,3 +67,35 @@ Example, tilt 45° with the cut slid −0.15: pressure a −0.237, d −0.205, b
 - AMBER: that window (the −x side) was found after looking at the first results, and the pressure boundary conditions are first order. The reading is real but it isn't unique: flux gives a different three-way split ({a}, {c}, {b, d}).
 
 Cost: 49.7M VM steps (second.py) plus the scan below.
+
+## v0+2 (2026-12-05): the window, predicted first (`PREDICTION.md` in commit cf25e23, before any scan; `window.py`)
+The scan covers tilt 30–60° in steps of 5° and cut slide −0.25 to +0.05 in steps of 0.025: 91 cells. Each was run twice: scan A with the issue-204 pressure, and scan B with second-order edges (central differences, ghost values from one-sided second-order formulas, axis regularity, and the wall condition p′(1) = 0, which is exact here).
+
+The scan B solve has residual 1.1e-6 against a source of 12.5. Precision is lost to the mode-0 pin, but that is still about 1e-7 relative.
+
+Map per tilt (`#` = a–d is the closest pair; columns are slides −0.250 → +0.050):
+```
+tilt   scan A          scan B          predicted
+30     .......###...   .......####..   .............
+35     .............   .............   .............
+40     ....###......   ....###......   ....#####....
+45     ..#####......   ..#####......   ..#######....
+50     #######......   #######......   ..#######....
+55     ########.....   ########.....   ..#######....
+60     ########.....   ########.....   ..#######....
+```
+- Score: 74 of 91 (81%). On the 76 cells not measured in issue 204: 59 of 76 (78%).
+- Misses:
+  - Right edge (9 cells): the window ends at slide −0.10, not −0.05. I put it too far right.
+  - Left edge (6 cells): at tilt ≥ 50° the window runs past −0.20, all the way to −0.25, the end of the grid.
+  - Island (3 cells): at 30°, from −0.075 to −0.025, with margins of 0.004–0.012. 35° is empty because there b–d is the closest pair, so the island is cut off.
+- Scan B vs scan A: one cell differs out of 91 (30°, slide 0.0, a near-tie: 0.0405 vs 0.0410). The window doesn't move, as predicted (at most one grid step). The 45°/−0.15 call is unchanged, as predicted.
+
+Stamps:
+- LIT: the prediction scored 78% on new cells.
+- LIT: second-order edges leave the window in place.
+- LIT: the map is a property of the pressure on a wedge of tilt ≥ 40° with slide ≤ −0.10, which widens with tilt.
+- AMBER: the 30° island (small margins, cut off from the main window).
+- AMBER: the left edge beyond −0.25 is unscanned.
+
+Cost: 619M VM steps for both scans.
