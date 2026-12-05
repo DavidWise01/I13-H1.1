@@ -176,3 +176,14 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | "The push's log corrections are 1.5–2.6× short" (v0+6) | an extra division by φ₁ in my formula; taken exactly, they are the dominant term | DEAD |
 | A mode's change in c/q = its change in the combination −Im v − Re φ₁·Im u′ | ratio 1.6–2.7 by mode: the prefactor also moves per mode | DEAD |
 | c₊, c₋ as formulas | the combination's share is derived; the prefactor's share is not | AMBER |
+
+---
+## v0+8 — 2026-12-05 — the prefactor's per-mode share (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| One mode's change in c/q vs its change in the full pointwise Im φ₂ = Im(s₂ − v − u′φ₁) (dropped terms restored) | Im φ₂ accounts for 41–68% of each mode's share | LIT |
+| Remainder (the prefactor's per-mode share) | ≈ ⅓ of the share for the larger mode (q/n = φ²), > ½ for the smaller (q/n = φ); 8 modes, 4 locks | LIT |
+| Remainder ∝ the mode's phase shift δX | remainder·q/δX drifts 16 → 39 | DEAD |
+| Remainder in the gap's (ln q)²/n form | R·n/(ln q)² = +1.21, −1.58, −0.93, +1.95 | DEAD |
+| c₊, c₋ as formulas | the prefactor's per-mode share is not one of the known pieces | AMBER — thread parked here |
