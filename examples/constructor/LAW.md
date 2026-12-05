@@ -137,3 +137,15 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | Why the above side is "almost nothing" | it would cancel exactly if c₊/c₋ were φ; the measured ratio is ≈ 1.46 | LIT (mechanism); constants AMBER |
 | Other near-resonant classes (d = 2, 3, 4–10) | switching each off shifts the coefficient by −3 … +19, with signs that alternate by side: the gap is the whole ladder, nearly cancelling | LIT |
 | c₊, c₋ and the ladder's sum in closed form | not derived | AMBER |
+
+---
+## v0+5 — 2026-12-05 — one near-resonant mode, derived; c₊/c₋ followed out (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| One near-resonant mode's share of Im u′(θ*): s·(q/n)·2n²L(n)/π (rational lock, residue s = ±1) | derived from the small denominator e^(2πis/q) − 1 ≈ 2πis/q | LIT |
+| Golden version: ±2√5·n²L(n)/π per Fibonacci mode, → ±2√5 = ±4.472 | matches the golden sums to 1e-5 at every Fibonacci n from 233 to 121393 | LIT |
+| This explains the q/n law and the residue-sign dependence of the per-mode contributions | — | LIT |
+| |c₊/c₋| heading toward φ | 1.556 → 1.345 from q = 4181 to 317811: falling, away from 1.618 | DEAD |
+| c₊, c₋ as constants | c₊ drifts 4.15 → 3.40, c₋ 2.67 → 2.53 (Issue 143 sign convention flipped here) | DEAD as constants |
+| Closed form for each mode's share of c (after the cancellation between Im v and Re φ₁·Im u′) | not derived | AMBER |
