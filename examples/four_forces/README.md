@@ -58,4 +58,4 @@ Stamps:
   - Z at A = 238 is 100 instead of 92, because the window for a_p is wide.
 - --&-- has no term in the binding. It enters ~ elsewhere: it is the only force that turns a proton into a neutron, which is the first step of hydrogen fusion in a star. Not modelled here.
 
-Cost: about 16M VM steps in total.
+Cost: about 33M VM steps in total.
