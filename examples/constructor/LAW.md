@@ -163,3 +163,16 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | Size of the cancellation in c | ½X² and Re y each move by ~25–40 per mode; the net is 0.006–0.016 (1 part in 2,500–5,400) | LIT |
 | Per-mode share of the combination = −D·Re(miss), with δu′ = iD | — | LIT (bookkeeping) |
 | The miss from the push's own ln n/n corrections, i(B ln n + C)/(nφ₁) | right order and real-part sign; 1.5–1.7× short (q/n = φ), 2.4–2.6× (q/n = φ²): a q/n-dependent term is missing | AMBER |
+
+---
+## v0+7 — 2026-12-05 — the miss, decomposed exactly (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| miss = T_g₂ + T_conv + cross, computed exactly in the frame | sums to the measured miss within 1e-8 at eight modes | LIT |
+| T_g₂ = s₁ − s₁,eff(n): the push's singular-point shift at scale n vs its limit | carries 65–110% of Re(miss) | LIT |
+| T_conv, the (n·aₙ)′·u′ term | Re part −0.00001 … +0.0007; Taylor estimate gets its Im part low by exactly ×2.02 (modes above n count as much as below) | LIT |
+| Cross term, partner included | Re part −0.0003 … +0.0006 | LIT |
+| "The push's log corrections are 1.5–2.6× short" (v0+6) | an extra division by φ₁ in my formula; taken exactly, they are the dominant term | DEAD |
+| A mode's change in c/q = its change in the combination −Im v − Re φ₁·Im u′ | ratio 1.6–2.7 by mode: the prefactor also moves per mode | DEAD |
+| c₊, c₋ as formulas | the combination's share is derived; the prefactor's share is not | AMBER |
