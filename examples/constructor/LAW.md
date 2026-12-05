@@ -229,3 +229,24 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | Misses scale as b⁴: implied c₄(55) at 1.0 | 1.60e4 (b = 0.005), 1.58e4 (b = 0.01) | LIT (read off, not derived) |
 | Centre shift b²·(−m₂/(qα′)) = 0.51335·b² | residual −0.4784·b⁴ and −0.4779·b⁴ (clean b⁴) | LIT |
 | Known-bad b = 0 at the centre | no lock (no extrema in window) | LIT |
+
+---
+## v0+11 — 2026-12-05 — c₄ computed, and a bent tooth in the ruler (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| Pushes g₁…g₅ by Taylor-mode RK4 (truncated power series in b), same integrator and straightening | g₁–g₃ equal the variational-equation pushes to 1e-95 | LIT |
+| Width series of the order-5 straightened map: exact edges at 14 values of b in [5e-5, 7e-4], 288 bits, polynomial QR fit degree 7–10 | c = 207.6451723 (1.0), 148.8994436 (1.2): equals the closed form to 1e-9 | LIT (control) |
+| **c₄(34/55), i_ac = 1.0** | **16011.2 ± 0.3** | **LIT** |
+| **c₄(34/55), i_ac = 1.2** | **7338.4 ± 0.5** | **LIT** |
+| Order-by-order anatomy of c₄ (map truncated at K = 3, 4, 5) | 1.0: 385270 → 70663 → 16011; 1.2: 524282 → −191656 → 7338 (heavy cancellation; coordinate-dependent split) | LIT |
+| Map orders needed | width to relative b⁴ needs the map through b⁵; truncating at b⁵ leaves odd b⁵ terms only | LIT |
+| Blind forecast at 1.2 (committed 41541d9 before measuring) | W(0.005) 3.08299582680e-12 vs 3.08299580976e-12 (−5.5e-9); W(0.01) 6.23501773033e-12 vs 6.23501769284e-12 (−6.0e-9) | LIT |
+| Measured implied c₄ at 1.2 (b = 0.0025, 0.005, 0.01) | 7344.8, 7341.4, 7349.6 | LIT |
+| Measured implied c₄ at 1.0 (b = 0.005, 0.01) | 16021.0, 16063.0 (the drift is the b⁶ term, c₆ ≈ 4–5e5) | LIT |
+| Centre's b⁴ coefficient from the map | −0.47821 (1.0), −0.35540 (1.2); measured −0.4780/−0.4779 and −0.3559/−0.3555/−0.3553 | LIT at 0.1% |
+| c₄ in closed form (θ*-frame, fifth-order normal form) | not derived; the pushes g₄, g₅ it needs now exist | AMBER |
+| "c₄ ≈ 5e4 at q = 55, i_ac = 1.2" (v0 sheet) | it is 7338; the old b = 0.01 width (6.23779e-12) is off by 4.5e-4 from today's 6.23501769e-12 | DEAD |
+| "c₄ ≈ 6e5 at q = 233" (v0 sheet) | same read-off method, not rechecked | AMBER (suspect) |
+| Edge-finder bug (meas10.py, inherited from reach/measq.py): the secant loop compared the new point with itself after the swap and stopped after one step | edges off by up to 1e-5 relative at 1.2, 1e-6 at 1.0; caught because the computed c₄ disagreed with the first 1.2 measurement | fixed; DEAD for any number measured with it |
+| Corrected Issue-154 blind numbers (1.0, 34/55) | widths 5.08956327e-13 and 1.03383550e-12 (were …352e-13 and …647e-12); misses 1.001e-5 and 1.606e-4; conclusions unchanged | LIT (corrected) |
