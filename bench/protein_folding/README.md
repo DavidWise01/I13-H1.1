@@ -2913,3 +2913,31 @@ Two definitions, both measured (Python; the saturated count and the contact sum 
 - Rewarding fullness directly was tried (v0+21, `--noble`: held 255, no 256). Fullness comes with a good fold; asking for it first does not make one, the same lesson as the 229 floor (v0+111).
 
 **LEDGER v0+114:** about 4 calls. I-13: noble ×2 (record and known-bad). Python: the counts across 110 folds and the survival table. No search runs.
+
+---
+## v0+115 (2026-12-05): depth holds the contacts, fullness only helps near the surface; the 45 missing contacts sit near the surface; melt-and-polish keeps falling back into known folds
+
+Called before running: (A) fullness still holds contacts better with depth held equal, ~55%; (B) the 45 unused binding-colour arrows sit mostly on shallow balls, ~70%; (C) the melt-and-polish loop finds new 256 folds but no 257, ~85%. **(A) half held: only near the surface. (B) held. (C) half held: no 257, and no new 256 either.** Archive: `archive/torus/well23/`.
+
+### (A) Fullness or depth? [LIT · small groups AMBER]
+- Depth of a ball: empty cells among the 26 cells around it (fewer = deeper). Sticky balls: median 2. Full balls average 1.1; balls not full, 4.2. Full balls are deep.
+- Survival of the record's contacts over the 8 rebuilt folds of v0+112, split by depth (pair average ≤ median = deep) and fullness:
+
+| | both full | one full | neither |
+|---|---|---|---|
+| deep | 98% (92) | 98% (58) | 97% (8) |
+| shallow | 98% (8) | 95% (48) | 90% (42) |
+
+- **Deep contacts hold whether or not their balls are full. Near the surface, fullness helps: 90% → 95% → 98%.** Depth explains most of last turn's table; fullness adds something only at the surface. The deep-neither and shallow-both groups are 8 contacts each.
+
+### (B) Where the 45 missing contacts are [LIT]
+- Unused free arrows: **45 on odd-place sticky balls** (of 301), 53 on even-place (of 309). I-13 `noble.i13` on the 75 odd-place balls: used arrows sum to 256 (CONTACTS = 128 by its halving), i.e. **every contact uses exactly one odd-place arrow**; 39 of the 75 are full.
+- The 45 sit on **36 balls**: 27 missing one contact, 9 missing two. Those balls average **4.1** empty cells around them, against 2.7 for all sticky balls: **near the surface.**
+- Only 7 of the 36 are in the shuffling region, its fair share (it holds 15 of the 75 odd-place balls). The missing contacts are spread over the surface, not gathered in one place.
+
+### (C) Melt and polish, eight rounds (melt 120 s at heat 0.5, take the threads' best, polish with windows up to 10 and pairs up to 5 until stuck, carry any 256 forward) [LIT]
+- Rounds: 254→255→256, 255→256, 253→254, 254→256, 254 (already stuck), 255→256, 255→256, 252→253. **Five rounds reached 256, none more.** All five refereed legal at 256 by I-13.
+- **Every one is a known fold.** Rounds 1 and 2 returned to the record itself, contact for contact; the others share 250–253 contacts with it and hold all 229 floor contacts. No new 256 (49 still known).
+- Read [AMBER]: a gentle melt is too gentle to leave the record's own patch, and the polish is exact, so it walks back down the same slope. The loop is a strong way home and a weak way out.
+
+**LEDGER v0+115:** about 9 calls. Runner: 8 × 120 s melts. Exact search: the polishing steps (each window ≤ 10: ~1M re-threadings; pairs ≤ 5: ~4M). I-13: noble ×1, referee ×5. Python: the depth table and the missing-arrow map. **Waste:** one awk pattern that failed (the referee checks were redone).
