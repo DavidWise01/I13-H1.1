@@ -1,0 +1,64 @@
+// SUN OF ANTON / I-13 H1.1
+// .dlw | deterministic semantic mirror; host evidence is not simulated proof.
+// n1 HOLD; p0 FLAY; p1 PROCEED to separate capability gate.
+I N1 <- -1
+I P0 <- 0
+I P1 <- 1
+I LIMIT <- 1024
+I WITNESSES <- 3
+I FRAME_LIMIT <- 4096
+
+def trit_valid(I t) {
+    if t == N1 { -> 1 }
+    if t == P0 { -> 1 }
+    if t == P1 { -> 1 }
+    -> 0
+}
+def meet(I a, I b) {
+    if trit_valid(a) == 0 { -> N1 }
+    if trit_valid(b) == 0 { -> N1 }
+    if a == N1 { -> N1 }
+    if b == N1 { -> N1 }
+    if a == P0 { -> P0 }
+    if b == P0 { -> P0 }
+    -> P1
+}
+def embassy(I identity, I fitness, I ancestry) {
+    -> meet(meet(identity, fitness), ancestry)
+}
+def temporal(I prior, I next, I used) {
+    if prior < 0 { -> N1 }
+    if prior % 1 != 0 { -> N1 }
+    if prior >= LIMIT { -> N1 }
+    if next != prior + 1 { -> N1 }
+    if used == 1 { -> N1 }
+    if used == 0 { -> P1 }
+    -> P0
+}
+// I-13 owns decision policy; host owns evidence acquisition and crypto.
+def anton(I a1, I a2, I a3, I o1, I o2, I o3,
+          I intent, I archive, I highwater, I cv,
+          I prior, I next, I used, I debt) {
+    I admission <- embassy(a1, a2, a3)
+    I ownership <- embassy(o1, o2, o3)
+    I evidence <- meet(admission, ownership)
+    evidence <- meet(evidence, intent)
+    evidence <- meet(evidence, archive)
+    evidence <- meet(evidence, highwater)
+    evidence <- meet(evidence, cv)
+    evidence <- meet(evidence, temporal(prior, next, used))
+    if evidence == N1 { -> N1 }
+    if debt < 0 { -> N1 }
+    if debt > 0 { -> P0 }
+    -> evidence
+}
+I SOA_READY <- anton(1,1,1,1,1,1,1,1,1,1,0,1,0,0)
+I SOA_FLAY <- anton(1,1,1,1,1,1,1,0,1,1,0,1,0,0)
+I SOA_HOLD <- anton(1,1,1,1,-1,1,1,1,1,1,0,1,0,0)
+I SOA_DEBT <- anton(1,1,1,1,1,1,1,1,1,1,0,1,0,2)
+I SOA_REPLAY <- anton(1,1,1,1,1,1,1,1,1,1,0,1,1,0)
+I SOA_ROLLBACK <- anton(1,1,1,1,1,1,1,1,1,1,3,2,0,0)
+I SOA_CAPACITY <- anton(1,1,1,1,1,1,1,1,1,1,1024,1025,0,0)
+I SOA_CV <- anton(1,1,1,1,1,1,1,1,1,-1,0,1,0,0)
+I SOA_BAD_TRIT <- anton(1,1,2,1,1,1,1,1,1,1,0,1,0,0)
+I SOA_OK <- (SOA_READY == 1) * (SOA_FLAY == 0) * (SOA_HOLD == -1) * (SOA_DEBT == 0) * (SOA_REPLAY == -1) * (SOA_ROLLBACK == -1) * (SOA_CAPACITY == -1) * (SOA_CV == -1) * (SOA_BAD_TRIT == -1)

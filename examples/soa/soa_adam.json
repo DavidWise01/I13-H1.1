@@ -1,0 +1,229 @@
+{
+ "start": {
+  "train": 58,
+  "hold": 61
+ },
+ "neval": 200,
+ "receipts": [
+  {
+   "generation": 1,
+   "K": 25,
+   "candidates": [
+    {
+     "lr": 0.0003333333333333333,
+     "train": 67,
+     "hold": 75,
+     "digest": "7a8b79c8933a3659a0c78b093c0e9b085688c92011741bcb4703635f5ec79549"
+    },
+    {
+     "lr": 0.001,
+     "train": 86,
+     "hold": 97,
+     "digest": "654162a8ddf2a9ea23e6cc3ba06182dd7035e0bab85c1ca4594d48f3a77a8b85"
+    },
+    {
+     "lr": 0.003,
+     "train": 72,
+     "hold": 89,
+     "digest": "603132f3bb4f00c79c8eb5d3be4a070f90a55b0f570b165d33dd856030950bb4"
+    },
+    {
+     "lr": 0.1,
+     "train": 12,
+     "hold": 5,
+     "digest": "3aabf27d835949bea4b31f66e45ea2722f3d07a43341df1d1fee444559c8312f"
+    }
+   ],
+   "decisions": [
+    {
+     "lr": 0.0003333333333333333,
+     "train": 67,
+     "hold": 75,
+     "train_trit": -1,
+     "hold_trit": -1,
+     "decision": -1,
+     "winner": false
+    },
+    {
+     "lr": 0.003,
+     "train": 72,
+     "hold": 89,
+     "train_trit": -1,
+     "hold_trit": -1,
+     "decision": -1,
+     "winner": false
+    },
+    {
+     "lr": 0.1,
+     "train": 12,
+     "hold": 5,
+     "train_trit": -1,
+     "hold_trit": -1,
+     "decision": -1,
+     "winner": false
+    }
+   ],
+   "admitted": false,
+   "incumbent_lr": 0.001,
+   "incumbent_digest": "654162a8ddf2a9ea23e6cc3ba06182dd7035e0bab85c1ca4594d48f3a77a8b85",
+   "train": 86,
+   "hold": 97,
+   "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+   "receipt": "882f1fe7695299a3c50c6b9f4c8f44046817927d01b7672ed5f79660f09830c9"
+  },
+  {
+   "generation": 2,
+   "K": 25,
+   "candidates": [
+    {
+     "lr": 0.0003333333333333333,
+     "train": 97,
+     "hold": 116,
+     "digest": "44cd6a69d6cd09ab12b04b74a60ba769138e9f98933dac737517c52497b28b96"
+    },
+    {
+     "lr": 0.001,
+     "train": 114,
+     "hold": 120,
+     "digest": "96d4ad7ba4ebe5ccf232757bd7ca1cb8877f8c8427eabaaa8bf9b105bda72c46"
+    },
+    {
+     "lr": 0.003,
+     "train": 120,
+     "hold": 133,
+     "digest": "3e56c8c2f630580db7e4cb3661872396e7419233d4a29944497146fa76ffbdf5"
+    }
+   ],
+   "decisions": [
+    {
+     "lr": 0.0003333333333333333,
+     "train": 97,
+     "hold": 116,
+     "train_trit": -1,
+     "hold_trit": -1,
+     "decision": -1,
+     "winner": false
+    },
+    {
+     "lr": 0.003,
+     "train": 120,
+     "hold": 133,
+     "train_trit": 1,
+     "hold_trit": 1,
+     "decision": 1,
+     "winner": true
+    }
+   ],
+   "admitted": true,
+   "incumbent_lr": 0.003,
+   "incumbent_digest": "3e56c8c2f630580db7e4cb3661872396e7419233d4a29944497146fa76ffbdf5",
+   "train": 120,
+   "hold": 133,
+   "previous": "882f1fe7695299a3c50c6b9f4c8f44046817927d01b7672ed5f79660f09830c9",
+   "receipt": "94a722c1841bd3c700f08b6d022e40817b8edb7802edecb47bfb3bbc30bb9008"
+  },
+  {
+   "generation": 3,
+   "K": 25,
+   "candidates": [
+    {
+     "lr": 0.001,
+     "train": 128,
+     "hold": 140,
+     "digest": "4bf8bb43b7a794384dddaef2be589da927f5e4ba8d194de01111f6f10168a31c"
+    },
+    {
+     "lr": 0.003,
+     "train": 133,
+     "hold": 138,
+     "digest": "7583245c1f58d3d94e8cc77775136d977333dfbc117830c249e0362253382c20"
+    },
+    {
+     "lr": 0.009000000000000001,
+     "train": 86,
+     "hold": 93,
+     "digest": "7f363dec3953b77e12e2f74dd45e9cb6ca6873f902ce48e88ff47722447736fa"
+    }
+   ],
+   "decisions": [
+    {
+     "lr": 0.001,
+     "train": 128,
+     "hold": 140,
+     "train_trit": -1,
+     "hold_trit": 1,
+     "decision": -1,
+     "winner": false
+    },
+    {
+     "lr": 0.009000000000000001,
+     "train": 86,
+     "hold": 93,
+     "train_trit": -1,
+     "hold_trit": -1,
+     "decision": -1,
+     "winner": false
+    }
+   ],
+   "admitted": false,
+   "incumbent_lr": 0.003,
+   "incumbent_digest": "7583245c1f58d3d94e8cc77775136d977333dfbc117830c249e0362253382c20",
+   "train": 133,
+   "hold": 138,
+   "previous": "94a722c1841bd3c700f08b6d022e40817b8edb7802edecb47bfb3bbc30bb9008",
+   "receipt": "042c5a368112ad482de04099f896da9d8b68e5c3cd4be16bc3dfa453eaacc481"
+  },
+  {
+   "generation": 4,
+   "K": 25,
+   "candidates": [
+    {
+     "lr": 0.001,
+     "train": 141,
+     "hold": 157,
+     "digest": "99c8e345afb9fd0226098b17ed4c473055a5f5c55efa9e4382124eb7cbc28b26"
+    },
+    {
+     "lr": 0.003,
+     "train": 144,
+     "hold": 155,
+     "digest": "be5d90d191a03d2201ff84446e526cf48c0f8f788c166db6d757ecd329e5e752"
+    },
+    {
+     "lr": 0.009000000000000001,
+     "train": 83,
+     "hold": 92,
+     "digest": "6915def3f618f5b7e6459b4ad5c473875f7bc3b11f87cf2de343f3a5336e0c22"
+    }
+   ],
+   "decisions": [
+    {
+     "lr": 0.001,
+     "train": 141,
+     "hold": 157,
+     "train_trit": -1,
+     "hold_trit": 1,
+     "decision": -1,
+     "winner": false
+    },
+    {
+     "lr": 0.009000000000000001,
+     "train": 83,
+     "hold": 92,
+     "train_trit": -1,
+     "hold_trit": -1,
+     "decision": -1,
+     "winner": false
+    }
+   ],
+   "admitted": false,
+   "incumbent_lr": 0.003,
+   "incumbent_digest": "be5d90d191a03d2201ff84446e526cf48c0f8f788c166db6d757ecd329e5e752",
+   "train": 144,
+   "hold": 155,
+   "previous": "042c5a368112ad482de04099f896da9d8b68e5c3cd4be16bc3dfa453eaacc481",
+   "receipt": "332d5ed91f7f26b169606f845c6147c88ae3b807bac9ea5580d28dd6bd0fb757"
+  }
+ ],
+ "vm_steps": 7380205510
+}

@@ -1,0 +1,27 @@
+generation 0: train 58 holdout 61 of 200
+  gen 1 candidate lr=3.33e-04: train 67  holdout 75
+  gen 1 candidate lr=1.00e-03: train 86  holdout 97
+  gen 1 candidate lr=3.00e-03: train 72  holdout 89
+  gen 1 candidate lr=1.00e-01: train 12  holdout 5
+  Anton on lr=3.33e-04: train trit -1, holdout trit -1, ancestry +1 -> decision -1
+  Anton on lr=3.00e-03: train trit -1, holdout trit -1, ancestry +1 -> decision -1
+  Anton on lr=1.00e-01: train trit -1, holdout trit -1, ancestry +1 -> decision -1
+gen 1: parent retained lr=1.00e-03  train 86 holdout 97  [422s]
+  gen 2 candidate lr=3.33e-04: train 97  holdout 116
+  gen 2 candidate lr=1.00e-03: train 114  holdout 120
+  gen 2 candidate lr=3.00e-03: train 120  holdout 133
+  Anton on lr=3.33e-04: train trit -1, holdout trit -1, ancestry +1 -> decision -1
+  Anton on lr=3.00e-03: train trit +1, holdout trit +1, ancestry +1 -> decision +1
+gen 2: ADMITTED lr=3.00e-03  train 120 holdout 133  [690s]
+  gen 3 candidate lr=1.00e-03: train 128  holdout 140
+  gen 3 candidate lr=3.00e-03: train 133  holdout 138
+  gen 3 candidate lr=9.00e-03: train 86  holdout 93
+  Anton on lr=1.00e-03: train trit -1, holdout trit +1, ancestry +1 -> decision -1
+  Anton on lr=9.00e-03: train trit -1, holdout trit -1, ancestry +1 -> decision -1
+gen 3: parent retained lr=3.00e-03  train 133 holdout 138  [952s]
+  gen 4 candidate lr=1.00e-03: train 141  holdout 157
+  gen 4 candidate lr=3.00e-03: train 144  holdout 155
+  gen 4 candidate lr=9.00e-03: train 83  holdout 92
+  Anton on lr=1.00e-03: train trit -1, holdout trit +1, ancestry +1 -> decision -1
+  Anton on lr=9.00e-03: train trit -1, holdout trit -1, ancestry +1 -> decision -1
+gen 4: parent retained lr=3.00e-03  train 144 holdout 155  [1214s]
