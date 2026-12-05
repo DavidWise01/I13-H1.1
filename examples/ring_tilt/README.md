@@ -38,3 +38,32 @@ Two rings (plain, a = 0.45 at z = 0.55; swirling, a = 0.40 at z = 1.45) in the n
 On a lopsided start the control needs no run-in.
 
 Cost: about 208M VM steps for the tilt scans and the melted ring, plus about 12M for the two-ring check.
+
+## v0+1 (2026-12-05): a second quantity, pressure and flux (`second.py`, `scan.py`)
+**Pressure.** Solved in I-13 from ∇²p = −tr((∇u)²) on the melted ring (DFT in z, Thomas in s, finite-volume form).
+- The Laplacian residual is 2.9e-12 against a source of 12.6 (LIT).
+- Known-bad: solving with the stream-function operator E² instead gives a residual of 20.9 (LIT, noise).
+- The boundary conditions are approximations: zero flux at the wall face and at the first face off the axis (first-order regularity) (AMBER).
+
+**Poloidal flux out of each quad**, computed two ways:
+- the area integral of the in-cut divergence (−u_s/s);
+- the boundary integral of u·n.
+
+These agree to about 2–3%, the pixelation of a 40 × 40 midpoint grid (LIT). Known-bad: leaving out the arc changes the answer by a factor of 2–3 (LIT, noise).
+
+**Untilted**, both readings pair top with bottom: a = b and c = d, exactly. Pressure is lower on the top (light) half (−0.195) than on the bottom (dark) half (−0.099).
+
+**The map {a, d}, {b}, {c}** is tested by asking whether a–d is the closest pair among the four quad values.
+
+| reading | where the map holds |
+|---|---|
+| pressure | tilt 45–55° at every cut offset tried (−0.1, −0.15, −0.2), and tilt 40° at −0.1 and −0.15: 11 of the 15 scanned settings. Not at 35°, not with the cut slid to +x (+0.15), not untilted. |
+| flux | never: its closest pair is b–d or c–d |
+
+Example, tilt 45° with the cut slid −0.15: pressure a −0.237, d −0.205, b −0.142, c +0.043. a and d sit together, b is in the middle, and c sits high on its own.
+
+**Stamps**
+- LIT: pressure reproduces the three-sector map in a contiguous window of tilt and offset.
+- AMBER: that window (the −x side) was found after looking at the first results, and the pressure boundary conditions are first order. The reading is real but it isn't unique: flux gives a different three-way split ({a}, {c}, {b, d}).
+
+Cost: 49.7M VM steps (second.py) plus the scan below.
