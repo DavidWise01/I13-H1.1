@@ -1,0 +1,5 @@
+codons (tries/accepted/better/no-change): U pull 29762957/215874/1240/0 | C pull@H 29765018/28507/1477/0 | A regrow 29753874/400924/3460/1772529 | G regrow@H 29760198/288454/2696/1864778
+codons (tries/accepted/better/no-change): U pull 29482088/272919/1834/0 | C pull@H 29489266/16027/2480/0 | A regrow 29488360/555292/4886/2002047 | G regrow@H 29488701/404743/4100/2313536
+thread 0: start -137 best -235 | 117948416 tries, 1248981 accepted
+thread 1: start -137 best -238 | 119042048 tries, 933759 accepted
+best -238 (claimed; not believed until the archivist re-referees it) -> archive/ring/w29/cubeslab_3/b.json + archive/ring/w29/cubeslab_3/b.line

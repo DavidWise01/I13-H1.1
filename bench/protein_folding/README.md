@@ -3167,3 +3167,34 @@ Called before running: (A) 16 × 8 × 8 gives a plug, 16 × 12 × 12 a blob, nei
 - **125 and 128** (I-13 ring referee: both legal). Best now 128, 20 under the ceiling of 148.
 
 **LEDGER v0+124:** about 6 calls. Runner: 10 × 120 s + 2 × 600 s on 2 cores. I-13: plug ×5, ring referee ×3. Python: layer profiles. **Waste:** one analysis crashed on a run still in progress (rerun after it finished).
+
+---
+## v0+125 (2026-12-05): 257 contacts — in the 32 × 4 × 4 ring, not the cube; the plug gives way to the lump near 40 cells across; slab starts in the cube do no better
+
+Called before running: (A) the long ring passes 250 but not 256, ~70%; (B) a plug up to a cross-section of about 32 cells, a lump above, ~55%; (C) slab-preserving cube starts beat ordinary fresh starts but don't reach 256, ~50%. **(A) missed — upward: 257. (B) held (crossover between 36 and 48). (C) missed (237–246).** Archive: `archive/ring/w29/`.
+
+### (A) 300 balls in the 32 × 4 × 4 ring (512 cells, the same as the cube) [LIT]
+- Two 600 s runs from the straight chain (four 150 s rounds): **251 and 257**. The 257 is thread 1 of run 2 (294 million tries).
+- **I-13 ring referee: LEGAL = 1, CONTACTS = 257** (and Python's independent count agrees). Known-bad (two balls in one cell): LEGAL = 0. Archived: `archive/ring/best_ring32_257.json`.
+- Its shape: **a plug about 20 layers long** (layers 26–13 around the wrap, 11–16 balls of 16 in each), layers 15–25 empty.
+- **This is not a record for the 8 × 8 × 8 cube problem**, which stands at 256: it is the same chain in a different box. The ceiling is the same 301 (it comes from the arrows, not the box), and the face identity still gives 257 = 383 − 252/2: 96 avoidable faces instead of 98.
+- **The box shape matters:** in a ring 4 × 4 across, a plug shows only 32 faces of skin; the 8 × 8 × 8 cube's best is a slab showing far more. Twelve gentle shoves from the earlier 248 plug reached 249 at most; the 257 came from a fresh long run.
+- Not sealed in BOOK.log: the book's referee is cube-only. Sealing ring folds needs the book to accept the ring referee [AMBER].
+
+### (B) Where the plug gives way (150 balls, rings 16 long, 2 × 120 s each) [LIT]
+
+| cross-section | cells | contacts | full layers | shape |
+|---|---|---|---|---|
+| 4 × 6 | 24 | 124, 121 | 4, 3 | plug |
+| 4 × 8 | 32 | 126, 123 | 3, 3 | plug |
+| 6 × 6 | 36 | 123, 121 | 2, 1 | in between |
+| 6 × 8 | 48 | 121, 119 | 0, 0 | lump |
+
+- The crossover is **near 40 cells**, about half the face-count rule's 85 (v0+124). The rule counts all faces alike; a real plug must also keep its plain balls outside, which a thin plug cannot. The rule is retired as a predictor of shape [the 85: DEAD; the observed 40: LIT for these runs].
+- 126 in a 16 × 4 × 8 ring is 150 balls' best at 120 s (the 16 × 4 × 4 ring reached 128 in 600 s).
+
+### (C) The cube, from a slab, below the melting point (300 s, heat 0.35 → 0.1, from the starting snake, which is a slab) [LIT · missed]
+- **246, 237, 238, 244.** All stayed slabs (thinnest-axis layers down to 8–15 balls), none better than ordinary fresh starts (240–251). Keeping the shape is not enough; the record's slab is sorted in a way these are not.
+- The record itself, layer by layer along y: 59, 64, 57, 37, 16, 8, 15, 44: a slab, confirmed.
+
+**LEDGER v0+125:** about 8 calls. Runner: 2 × 600 s, 12 shoves (10 + 10 s), 8 × 120 s, 4 × 300 s on 2 cores. I-13: ring referee ×4 (incl. known-bad). Python: counts and layer profiles. **Waste:** one analysis read runs still in progress (rerun).

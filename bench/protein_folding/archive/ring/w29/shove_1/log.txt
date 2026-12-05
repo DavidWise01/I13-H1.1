@@ -1,0 +1,18 @@
+kick: 4 re-threads of 12 beads, energy -248 -> -232
+kick: 4 re-threads of 12 beads, energy -248 -> -224
+after kick, best reached -248
+codons (tries/accepted/better/no-change): U pull 1296687/11411/44/0 | C pull@H 1296203/404/51/0 | A regrow 1297274/39602/338/168923 | G regrow@H 1295371/30997/232/188811
+after kick, best reached -248
+codons (tries/accepted/better/no-change): U pull 1219469/9296/38/0 | C pull@H 1218645/393/34/0 | A regrow 1218302/31480/279/190679 | G regrow@H 1217823/24648/186/211838
+thread 0: start -248 best -248 | 5185536 tries, 82414 accepted
+thread 1: start -248 best -248 | 4874240 tries, 65817 accepted
+thread 0: best after leaving the start -248 -> archive/ring/w29/shove_1/b.t0.json
+thread 1: best after leaving the start -248 -> archive/ring/w29/shove_1/b.t1.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -248 (claimed; not believed until the archivist re-referees it) -> archive/ring/w29/shove_1/b.json + archive/ring/w29/shove_1/b.line
+codons (tries/accepted/better/no-change): U pull 1296659/10258/0/0 | C pull@H 1296408/0/0/0 | A regrow 1296336/31516/0/154013 | G regrow@H 1296132/25191/0/172452
+codons (tries/accepted/better/no-change): U pull 1298479/10195/1/0 | C pull@H 1298020/2/0/0 | A regrow 1299132/31213/1/154531 | G regrow@H 1298096/25352/1/172675
+thread 0: start -248 best -248 | 5185536 tries, 66965 accepted
+thread 1: start -248 best -248 | 5193728 tries, 66762 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -248 (claimed; not believed until the archivist re-referees it) -> archive/ring/w29/shove_1/bot.json + archive/ring/w29/shove_1/bot.line
