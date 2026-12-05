@@ -3059,3 +3059,5 @@ Called before running: (A) held at heat and cooled, the record comes home from h
 - 60 regions: longest 14–42 (median 22), total 36–76. **Correlation with score: −0.11 (total), −0.07 (longest).** How far the chain winds does not predict how good the fold is.
 
 **LEDGER v0+120:** about 7 calls. Runner: 8 × (10 + 120) s + 7 × 120 s on 2 cores. Exact search: 15 polish attempts (no gains). I-13: winding ×3 (incl. known-good and known-bad), referee ×2.
+
+- **Correction to v0+120 (same day):** "The 244 shares only 74 contacts with the record" is wrong: the measured count is **29**. I wrote the line before the measurement returned. The 244 is an unrelated region, not a near miss. [LIT]
