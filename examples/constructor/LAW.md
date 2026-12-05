@@ -250,3 +250,22 @@ Correction: the rational-q combination values in Issues 131–134 were sums cut 
 | "c₄ ≈ 6e5 at q = 233" (v0 sheet) | same read-off method, not rechecked | AMBER (suspect) |
 | Edge-finder bug (meas10.py, inherited from reach/measq.py): the secant loop compared the new point with itself after the swap and stopped after one step | edges off by up to 1e-5 relative at 1.2, 1e-6 at 1.0; caught because the computed c₄ disagreed with the first 1.2 measurement | fixed; DEAD for any number measured with it |
 | Corrected Issue-154 blind numbers (1.0, 34/55) | widths 5.08956327e-13 and 1.03383550e-12 (were …352e-13 and …647e-12); misses 1.001e-5 and 1.606e-4; conclusions unchanged | LIT (corrected) |
+
+---
+## v0+12 — 2026-12-05 — c₄ as a formula: the fifth-order normal form (appended; earlier blocks unchanged)
+
+| Quantity | Value | Stamp |
+|---|---|---|
+| Method | Normal form T∘H = H∘N solved weight by weight on the grid (b weight 1, δ = α − β weight 2, through weight 6); pushes g₁…g₅ and their current-dependence from the Taylor-mode samples; lock exactly where R₀ + 2\|R_q\|cos(·) has a zero, so W = 4\|R_q(b, δ_c)\| / ∂_δR₀(b, δ_c) · x′(δ_c) with R₀(b, δ_c) = 0 | LIT |
+| Precision device | the whole normal form run on the contour Im θ = −Y (every step is holomorphic), with inputs continued spectrally in Arb; Y = κ − 0.08 at N = 1024, κ − 0.05 at N = 2048 | LIT |
+| c(55) by pieces, both drives | c_NF 195.775445 / 137.333521, shift 19.215171 / 19.304524, Jacobian + drift −6.616711 / −6.624886, curvature −0.728732 / −1.113715: every banked piece reproduced | LIT |
+| **c₄(55) from the normal form** | **16011.22 (1.0), 7338.41 (1.2)**; the series method gave 16011.2 ± 0.3 and 7338.4 ± 0.5 | **LIT** |
+| Odd terms | c₁ = −2.82e-8 (1.0), +2.38e-8 (1.2); c₃ ≈ 0. The same in the series fit, so c₁ is real, not noise | LIT |
+| Anatomy of c₄(55) | resonant amplitude at exact resonance +722140 / +775753, centre-shift part −708352 / −769898 (98% cancellation), Jacobian/drift +48 / +51, curvature −12 / −14, cross terms of the b² pieces +2187 / +1446 | LIT |
+| Centre, δ-series | δ_c = 9.648 b² − 5.472 b⁴ (1.0), 10.339 b² − 1.269 b⁴ (1.2) | LIT |
+| Ladder at 1.2: c₄(q) | 7338 (55), 50378 (89), 144340 (144), 5.874e5 (233; N = 2048) | LIT for 55–144; 233 at ~1% (narrow contour window) |
+| c(q) on the same ladder vs banked | 365.6440, 568.0627, 1137.2044 vs 365.64, 568.06, 1137.20 | LIT (control) |
+| "c₄ ≈ 6e5 at q = 233" (v0) | 5.87e5: it was right | LIT (lifted from AMBER-suspect) |
+| c₄/q⁴ has a ceiling | 8.0e-4, 8.0e-4, 3.4e-4, 2.0e-4: falling. c₄ grows like q², not q⁴ | DEAD (the scaling in the recommendation was wrong) |
+| c₄/(c²/2) | 0.662, 0.754, 0.895, 0.908: c₄ is mostly the square of the b² term, i.e. the width factor exponentiates | LIT (observed); limit 1 AMBER |
+| κ₄ = c₄ − c²/2 (the b⁴ term of ln W) | −3747, −16470, −17008, −59216; κ₄/q² = −1.24, −2.08, −0.82, −1.09 (zigzags by Cassini side) | LIT (values); law AMBER |
