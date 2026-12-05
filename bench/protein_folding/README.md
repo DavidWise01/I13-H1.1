@@ -3016,3 +3016,19 @@ Called before running: (A) the empty space is mostly one connected network that 
 - Compare v0+116: melted to 248 **and cooled**, the fold polished back to the record three times out of three. Read [AMBER]: polishing alone has a narrow bowl; a hot snapshot is disordered in many places at once, which windows of 8 beads and pairs of 4 cannot undo. **Cooling does the coarse work; polishing only finishes it.**
 
 **LEDGER v0+118:** about 8 calls. Runner: 8 × 10 s holds. Exact search: 140 polish steps (windows ≤ 8, pairs ≤ 4). I-13: holes ×1, referee ×2. Python: components, wrap test, polish bookkeeping.
+
+---
+## v0+119 (2026-12-05): "ball 257 is a {{ : : }} fulcrum, it circles back to 1 + one degree or arcsecond lol"
+
+**Flag (concept), and pushback:** "circles back to 1" is **wraparound** (modular arithmetic): 257 mod 256 = 1. That holds in a counter that wraps at 256 (an 8-bit byte). **Contact counts do not wrap:** a 257 fold is one more than 256, not back at 1. What does wrap in this model is position: the box is a ring of 8 cells on each axis.
+
+New I-13 meter `fulcrum.i13` (remainder by repeated subtraction, primality by trial division) [LIT]:
+- **257: remainder by 256 = 1, prime, and = 2^8 + 1.** It is the number one past a full 8-bit turn, and it is prime.
+- 256: remainder 0, not prime. 301: remainder 45 (= 301 − 256 = the record's binding waste; that is subtraction, not a cycle).
+
+**Where "around once, plus one" does live: the chain's stretch around the ring** [LIT · reading AMBER]
+- Unwrapping the chain step by step (each bond one cell), the record stretches across **17 cells in x (twice around an 8-cell ring, plus one)**, 10 in y (once, plus two), 13 in z (once, plus five). End to end it moves (−7, 1, −1). The twin is identical.
+- The best fresh start (251) stretches 23, 9, 12. "Plus one" is a fact of this fold's x stretch, not a rule of good folds.
+- No measured quantity in this model is an angle, so "one degree or arcsecond" has no counterpart here [AMBER].
+
+**LEDGER v0+119:** about 3 calls. I-13: fulcrum ×3 (257, 256, 301). Python: the chain unwrap for three folds. No search runs.

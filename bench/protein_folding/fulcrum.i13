@@ -1,0 +1,20 @@
+// FULCRUM v0 (2026-12-05): hand-written I-13. What is 257, as a number?
+// 257 = 2^8 + 1. Divided by 256 it leaves 1: in a counter that wraps at 256 (an 8-bit byte) it reads 1 again.
+// Is it prime? Try every divisor d with d * d <= X. Header: X. Out: REMAINDER_256, IS_PRIME, POWER_2_PLUS_1.
+def rem(I x, I m) {
+    if x < m { -> x }
+    -> rem(x - m, m)
+}
+def trial(I x, I d) {
+    if d * d > x { -> 1 }
+    if rem(x, d) == 0 { -> 0 }
+    -> trial(x, d + 1)
+}
+def pw(I k) {
+    if k == 0 { -> 1 }
+    -> 2 * pw(k - 1)
+}
+I REMAINDER_256 <- rem(X, 256)
+I IS_PRIME <- trial(X, 2)
+I POWER_2_PLUS_1 <- 0
+if X == pw(8) + 1 { POWER_2_PLUS_1 <- 1 }
