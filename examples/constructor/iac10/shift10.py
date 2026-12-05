@@ -2,8 +2,8 @@
  usage: P=987 Q=1597 python3 shift10.py samples.json out.json"""
 import os, sys, json
 from flint import arb, acb, ctx
-ctx.prec=720; PI=arb.pi(); N=8192; I=acb(0,1); p,q=int(os.environ['P']),int(os.environ['Q']); beta=2*PI*p/q; NMAX=q+170
-R=json.load(open(sys.argv[1]))
+ctx.prec=int(os.environ.get('PREC',720)); PI=arb.pi(); I=acb(0,1); p,q=int(os.environ['P']),int(os.environ['Q']); beta=2*PI*p/q; NMAX=q+170
+R=json.load(open(sys.argv[1])); N=len(R['0']['g1'])
 def four(f):
     X=acb.dft([acb(arb(x)) for x in f]); w=(-I*PI/N).exp(); out=[]; t=acb(1)
     for n in range(NMAX+1): out.append((X[n]*t/N).mid()); t=(t*w).mid()
