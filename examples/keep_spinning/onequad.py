@@ -35,9 +35,11 @@ def sim(kap,which,nsteps,tag):
                'def hs(I k, I lt, I dk) { if k >= MN { -> [lt, dk] } I s <- sv((k - k % NZ) / NZ)  I e <- P[k] * s * X[k] + X[MN + k] * X[MN + k] / s  if MK[k] > 0 { -> hs(k + 1, lt + e, dk) } -> hs(k + 1, lt, dk + e) }\n'
                'I HH <- hs(0, 0, 0)\nI EL <- PI * HH[0] * H * H\nI ED <- PI * HH[1] * H * H\n')
         halves.append((float(v['EL']),float(v['ED'])))
-    return dict(h=hist,halves=halves,vm=S.vm,tag=tag)
+    return dict(h=hist,halves=halves,vm=S.vm,tag=tag,X0=X0,X=X)
 if __name__=='__main__':
     job=sys.argv[1]
+    if job=='free':
+        out=sim(0,'both',40,job); json.dump(out,open('q_free.json','w')); print('free done',out['vm']); sys.exit()
     if job.startswith('bk'):
         k=float(job[2:]); out=sim(k,'both',60,job); json.dump(out,open(f'q_{job}.json','w')); h=out['h']
         print(job,'kept',h[-1][1]/h[0][1],'dEdt',h[-1][3],'D',h[-1][2],'vm',out['vm']); sys.exit()

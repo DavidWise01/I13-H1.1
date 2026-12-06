@@ -123,3 +123,27 @@ Cost: about 81M VM steps.
 **Test B (blind, new):** a law of this shape can come from relaxing the fields themselves. A fitted to the amplitude, (κ/(κ + a))², the four driven runs give a = 0.414–0.438 (mean 0.43). That spread is tighter than the energy form's, whose c ran 0.86–0.97.
 - Call: in a fresh drive-off run (coarse, t = 1.6), the ring's overlap with its starting shape, A(t) = ⟨X(t), X₀⟩_E / ⟨X₀, X₀⟩_E in the energy inner product, falls to e^(−1.6 × 0.43) = **0.50 ± 0.05**.
 - If B holds and A fails, the law's constant is a decay of the ring's shape relative to its fixed starting position, including its drift, not a decay of energy alone.
+
+## v0+5 result (2026-12-06)
+Fresh drive-off run (coarse, t = 1.6, 55M VM steps), with every rate and overlap computed in I-13.
+
+| check | measured | called | stamp |
+|---|---|---|---|
+| A: free energy run-down rate (D/E) | 0.67 at the start → 0.47 at the end; mean 0.54 | 0.9 ± 10% | **DEAD** |
+| B: overlap with the starting shape at t = 1.6 | **0.303** (decay rate 0.75) | 0.50 ± 0.05 | **DEAD** |
+| control: the overlap is symmetric, ⟨X, X₀⟩ = ⟨X₀, X⟩ | agrees to 2e-16 | — | LIT |
+
+**Both calls missed. The law's constant is not a property of the free toroid.**
+
+Ladder of rates, all in amplitude units (energy rates halved):
+- friction alone: 0.24–0.33;
+- the driven law's fitted a: 0.43;
+- the free ring's loss of shape-at-its-starting-place: 0.75 (it drifts 0.31 and spreads).
+
+The driven value sits between the friction-only rate and the free shape-loss rate (LIT, measured).
+
+Reading (AMBER): under the drive, the ring is held near home (centre 1.11, against 1.31 free), so only part of the drift-and-spread loss happens. The law's constant is an **effective** rate of the driven state: friction plus the share of shape the flow still carries away against the push.
+
+The law stays earned as a predictive rule (v0+4). Its constant is now known not to be an intrinsic rate, so it can't be read off a free run.
+
+Cost: about 55M VM steps.
