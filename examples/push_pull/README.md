@@ -30,4 +30,4 @@ Integrated in the Sun's frame: 200 steps per year, in 10 programs of 10 years ea
 - With and without the tide and push, the final positions agree to every printed digit. At this resolution Earth's year cannot feel the galaxy or the void at all (LIT).
 - Earth's loop rides on the Sun's galactic orbit unchanged. The three scales separate cleanly.
 
-Cost: about 33M VM steps, plus one run that hit the step ceiling (square root at 50 iterations) and one with an exponent literal.
+Cost: about 41M VM steps (including the saved orbit paths), plus one run that hit the step ceiling (square root at 50 iterations) and one with an exponent literal.
