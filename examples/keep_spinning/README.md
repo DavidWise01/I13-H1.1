@@ -545,3 +545,25 @@ The quadrant sum matches E to 3 digits.
 4. The steady flow gives closed loops in the cut: each crossing lands within 0.02 of the previous one.
 
 **Known-bad control:** the same trace with the swirl zeroed (G = 0). The toroidal angle must stay exactly 0.
+
+## v0+16 result (2026-12-06)
+- **The core** (extreme of ψ) sits at node s = 0.500, z = 1.125.
+- **Trace:** to t = 30, dt = 0.01.
+- **Counting:** a poloidal turn is counted between successive outer-side crossings of z = 1.125. q is toroidal turns divided by poloidal turns between the first and last crossing.
+
+| start, out from the core | poloidal turns | toroidal turns | q | largest gap between successive crossings |
+|---|---|---|---|---|
+| 0.05 | 9 | 2.98 | **0.332** | 0.0026 |
+| 0.10 | 8 | 2.57 | **0.321** | 0.0005 |
+| 0.15 | 8 | 2.51 | **0.314** | 0.0039 |
+| 0.10, swirl zeroed (known-bad) | 8 | **0 exactly** | 0 | 0.0005 |
+
+**Calls:**
+1. **LIT.** It is a toroidal flow. Every particle goes round the core in the cut and round the axis at the same time.
+2. **LIT.** q lies between 0.3 and 1.0, at 0.31–0.33. My estimate of 0.6 was about twice too high: about 3 poloidal turns for every toroidal turn.
+3. **DEAD.** "Shear over 10%." q changes by only 5.6% across the three starting radii, falling outward.
+4. **LIT.** The loops in the cut close: successive crossings land within 0.004.
+
+**Control LIT:** with the swirl zeroed, the toroidal angle stays exactly 0, and the poloidal loops are unchanged. The two motions are independent here: ψ sets the loop in the cut, and G sets the turn round the axis.
+
+**Cost:** about 14.5M VM steps (4 traces, each including its ψ solve; the path was resampled every 10 steps on a second pass of the same traces).
