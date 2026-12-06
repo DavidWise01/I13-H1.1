@@ -273,3 +273,36 @@ All five together make up the whole riding push of v0+7: 81.8%, steady.
 **Controls that must make noise:**
 - If the riding corner matches the static corner's 65.6%, the riding code did nothing.
 - Outer-outer must come last; if it doesn't, the shell masks are wrong.
+
+## v0+10 result (2026-12-06)
+All runs use strength 4 and ride with the ring. Coarse grid, t = 2.4, about 87M VM steps each.
+
+| push | cells | energy kept | dE/dt as a share of D | drive power at end | ring centre: peak → end | held? |
+|---|---|---|---|---|---|---|
+| dark inner corner, riding | 24 | 70.3% | −40% | 0.111 | 1.39 → 1.08 | no |
+| outer-outer shell | 74 | 18.4% | −159% (it takes energy out) | −0.029 | 1.46 → 1.46 | no |
+| outer-inner shell | 19 | 30.1% | +10% | 0.092 | 1.39 → 1.00 | no |
+| inner-outer shell | 10 | 86.2%, rising | +89% | 0.364 | 1.40 → 1.01 | no (overpumps) |
+| **inner-inner shell** | **7** | **129.4%, rising** | **+71%** | **0.501** | 1.41 → 1.00 | **no (overpumps)** |
+| core | 2 | 66.5% | −12% | 0.140 | 1.40 → 1.07 | no |
+| all five together (v0+7) | 112 | 81.8% | 0 | 0.252 | — | yes |
+
+Energy kept every 10 steps:
+- corner: 1.00, 0.85, 0.77, 0.73, 0.75, 0.76, 0.70
+- outer-outer: 1.00, 0.77, 0.59, 0.45, 0.33, 0.25, 0.18
+- outer-inner: 1.00, 0.76, 0.58, 0.45, 0.36, 0.31, 0.30
+- inner-outer: 1.00, 0.82, 0.72, 0.66, 0.65, 0.76, 0.86
+- inner-inner: 1.00, 0.86, 0.85, 0.88, 0.95, 1.14, 1.29
+- core: 1.00, 0.82, 0.73, 0.67, 0.64, 0.66, 0.67
+
+**Calls:**
+- **Call 1 DEAD.** The riding corner does not hold: 70.3%, still draining at 40% of friction.
+  - Control: the riding corner differs from the static corner (70.3% against 65.6%), so the riding code acted. It acted only a little, shifting by at most a few rows.
+- **Call 2 LIT.** No shell holds alone. The best is a middle shell (inner-inner), not the core. But "best" here means it overshoots: the 7-cell inner-inner shell at strength 4 pumps in 0.50, twice the whole push, and the energy climbs past where it started.
+- **Call 3 LIT.** Outer-outer comes last at 18.4% (the known-bad made noise). It is the only push that takes energy out, and the only one where the ring never comes back.
+
+**Finding (LIT on these runs):** the kept fraction by shell, from the outside in, is 18 → 30 → 86 → 129 → 67%. The lever is the shell just around the core, not the core itself.
+
+**Retraction to AMBER:** v0+9 read the corner's ring rising to 1.33 as "the ring swims away from a push that stays put". Here the ring rises to about 1.4 and comes back to about 1.0 under every mask except outer-outer. It is a rise-and-return of the driven ring, not an escape. So t = 2.4 is one moment in a swing, and steadiness at t = 2.4 is a weaker test than it looked.
+
+Cost: about 522M VM steps across six runs (the brief named 81M; the five shell runs were added to answer the shells question).
