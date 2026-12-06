@@ -357,3 +357,28 @@ Cost: about 606M VM steps (3 × 173M + 87M for the control).
 - It uses less mean drive power over the second half than 0.252.
 
 **Known-bad control:** the sign flipped, K = −3 × (1 − E/E*) with no floor, 60 steps. Above 82% this pushes forward (the shell is a source, so energy climbs and K grows); below 82% it pushes the wrong way and drains. It must run away from 82%.
+
+## v0+12 result (2026-12-06)
+Every 0.4 time units:
+
+| t | 0 | 0.4 | 0.8 | 1.2 | 1.6 | 2.0 | 2.4 | 2.8 | 3.2 | 3.6 | 4.0 | 4.4 | 4.8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| energy kept, governor | 1.00 | 0.78 | 0.65 | 0.59 | 0.56 | 0.55 | 0.55 | 0.54 | 0.55 | 0.55 | 0.56 | 0.57 | **0.58** |
+| strength K, governor | 0 | 0.07 | 0.59 | 0.84 | 0.94 | 0.97 | 1.00 | 1.01 | 1.00 | 0.98 | 0.95 | 0.92 | 0.90 |
+| energy kept, flipped (known-bad) | 1.00 | 0.79 | 0.61 | 0.40 | **0.17** | 0.27 | 0.50 (still climbing, dE/dt = 2.6 D) | | | | | | |
+| K, flipped | 0 | −0.05 | −0.71 | −1.46 | −2.33 | −2.08 | −1.33 | | | | | | |
+
+- Governor, second half: mean dE/dt ÷ mean D = **+5.5%**, mean drive power 0.118, lowest point 54.3%.
+- The push first switches on at step 9 (t = 0.36), when E drops below E*.
+
+**Calls:**
+- **DEAD:** "it holds". 5.5% is closer than fixed strength 1 (7.9%), but above 2%.
+- **DEAD:** "it ends at 79–85%". It ends at 57.6%.
+- **AMBER:** "less power than 0.252". 0.118 is true but empty: a push that doesn't hold has nothing to compare.
+- **Control LIT:** the flipped governor runs away from 82%. It dives to 17%, then its large negative K turns the shell into an amplifier and the energy shoots back up at 2.6 D.
+
+**Reading (LIT):**
+- The proportional governor sits far below its setpoint (**droop**). The ring falls while K is still small. K only reaches about 1, which needs E ≈ 0.55 (3 × (1 − 0.55/0.82) ≈ 1). That is about what holding the ring at 55–58% costs.
+- To hold near 82% with this gain law, the gain would have to be huge: E/E* = 1 − K/g, so g ≈ 60 for K ≈ 1.5. The cure is an integral term, which raises K for as long as E is short of target.
+
+Cost: about 260M VM steps (173M governor + 87M control).
