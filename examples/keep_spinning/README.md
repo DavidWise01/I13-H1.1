@@ -317,3 +317,32 @@ Cost: about 522M VM steps across six runs (the brief named 81M; the five shell r
 3. Strength 3 overshoots: dE/dt > 0 over the second half.
 
 **Known-bad control:** the same shell at strength −1 (pushing the wrong way), 60 steps. It must drain faster than every positive strength.
+
+## v0+11 result (2026-12-06)
+Inner-inner shell only, riding, coarse grid, t = 4.8. The second half is t = 2.4 to 4.8.
+
+| strength | energy kept at t = 2.4 | lowest | at t = 4.8 | mean dE/dt ÷ mean D, second half | mean drive power, second half | held? |
+|---|---|---|---|---|---|---|
+| 1 | 59.0% | 57.8% | 63.3%, rising | +7.9% | 0.128 | no |
+| 2 | 85.7% | 75% (near t = 1.2) | 106.8%, rising | +23.4% | 0.243 | no |
+| 3 | 109.2% | 81% | 142.7%, rising | +28.1% | 0.335 | no |
+| −1 (known-bad), 60 steps | 11.1% | — | — | — | — | no |
+
+Energy kept every 0.4 time units:
+- strength 1: 1.00, 0.81, 0.70, 0.65, 0.62, 0.60, 0.59, 0.58, 0.58, 0.59, 0.61, 0.62, 0.63
+- strength 2: 1.00, 0.83, 0.76, 0.75, 0.76, 0.81, 0.86, 0.90, 0.93, 0.96, 1.00, 1.03, 1.07
+- strength 3: 1.00, 0.84, 0.81, 0.82, 0.87, 0.99, 1.09, 1.17, 1.22, 1.27, 1.32, 1.37, 1.43
+
+Ring centre (all three are alike): 1.00 → 1.40 (t ≈ 1.2) → 0.93 (t ≈ 3.6) → 1.00 (t = 4.8). One full swing, damping.
+
+**Calls:**
+- **Call 1 DEAD.** None of the three holds. All three are still gaining energy over the second half.
+- **Call 2, split.** Strength 1 falls short (63%, under 80%): LIT. It does not drain, though: after bottoming out at 58% it climbs back. "Drains" is DEAD.
+- **Call 3 LIT.** Strength 3 overshoots. So do strengths 2 and 1: every positive strength gains energy in the second half.
+- **Control LIT.** Strength −1 drains fastest: 11% by t = 2.4, against 59%, 86% and 109%.
+
+**Reading (LIT on these runs):** the inner-inner shell is not a clamp but a **source**. It keeps feeding energy into the water around it, which piles up because friction is slow. In 4.8 time units, none of the three has levelled off.
+
+**DEAD, free (on disk):** a fit of dE/dt against E over the second half to predict where each strength levels off gives no usable answer. Strength 1 has no level, and strength 2 comes out above strength 3, so the swing contaminates the fit.
+
+Cost: about 606M VM steps (3 × 173M + 87M for the control).
