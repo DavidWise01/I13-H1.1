@@ -239,3 +239,16 @@ The push is confined to s ≤ 0.375 (the inner three rows) and the dark half (z 
 - Every one-sided push so far has let the ring ride out of its reach (v0+2), and this one covers even less.
 - Expected outcome: not steady by the v0+2 test, and less kept than 81.77%.
 - Also reported: the drive power per unit of energy kept, compared with the both-halves push.
+
+## v0+9 result (2026-12-06)
+| push (strength 4) | energy kept, t = 2.4 | dE/dt as a share of D | drive power at the end | ring centre, peak → end | held? |
+|---|---|---|---|---|---|
+| both halves (v0+4) | 81.8% | 0 (steady) | 0.253 | 1.11 | yes |
+| **dark inner corner only** | **65.6%**, still falling | −31% | 0.120 | 1.33 → 1.19 | **no** |
+| dark half only, strength 3 (v0+2), for scale | 86.8% | −22% | — | 1.30 → 1.28 | no |
+
+- **Call LIT:** the corner push does not hold. It drains at 31% of friction, ends below the both-halves level, and lets the ring ride up to 1.33 before the drift partly reverses.
+- The corner does more per unit of power while it lasts: 5.5 parts kept per unit of drive power, against 3.2 for both halves. But it isn't steady, so that efficiency is a passing state, not a working point (AMBER).
+- **Reading (LIT, three runs now):** the leak sits in the dark inner corner, but pushing only where the leak is doesn't hold the toroid, because the ring moves away from a fixed local push. Being local isn't enough; the push has to hold the ring's position as well. That still takes a push across both halves, or a corner push that rides with the ring.
+
+Cost: about 81M VM steps.

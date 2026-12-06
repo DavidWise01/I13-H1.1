@@ -13,7 +13,7 @@ def mask(which):
     for i in range(M):
         for j in range(NZ):
             top= 1.0 <= j*0.125 < 2.0
-            m.append(1.0 if (which=='both' or (which=='light' and top) or (which=='dark' and not top)) else 0.0)
+            m.append(1.0 if (which=='both' or (which=='light' and top) or (which=='dark' and not top) or (which=='darkinner' and not top and i<=2)) else 0.0)
     return m
 def sim(kap,which,nsteps,tag):
     base=(wide.lib(M,NZ,0.01,0.04)+wide.SQ).replace('I H <- 0.0625','I H <- 0.125')
@@ -38,6 +38,9 @@ def sim(kap,which,nsteps,tag):
     return dict(h=hist,halves=halves,vm=S.vm,tag=tag,X0=X0,X=X)
 if __name__=='__main__':
     job=sys.argv[1]
+    if job=='corner':
+        out=sim(4,'darkinner',60,job); json.dump(out,open('q_corner.json','w')); h=out['h']
+        print('corner kept',h[-1][1]/h[0][1],'dEdt/D',h[-1][3]/h[-1][2],'Pin',h[-1][3]+h[-1][2],'D',h[-1][2],'zc',h[-1][4],'vm',out['vm']); sys.exit()
     if job=='bk4f':
         out=sim(4,'both',60,job); json.dump(out,open('q_bk4f.json','w')); print('bk4f done',out['h'][-1][1]/out['h'][0][1],out['vm']); sys.exit()
     if job=='free':
