@@ -382,3 +382,23 @@ Every 0.4 time units:
 - To hold near 82% with this gain law, the gain would have to be huge: E/E* = 1 − K/g, so g ≈ 60 for K ≈ 1.5. The cure is an integral term, which raises K for as long as E is short of target.
 
 Cost: about 260M VM steps (173M governor + 87M control).
+
+## v0+13 call (written before the runs, 2026-12-06): first principles, a pinned core grown by Fibonacci
+**The brief, as written:** `{{ pinned x;0 , y;0 , x;{} }} x 360 / 4 / 3 / 2 /[ 1 / 1 ] <-- start fib --> 2 3 5 8 13 ]] emergence 21 34 ]] emergence + resource`
+
+**Reading (flagged, best guess):**
+- **Pinned at (0, 0):** the push does not ride. It clamps toward the starting ring, in place, at strength 4. This is the push that held when it covered everything: a clamp, not a source.
+- **360 / 4 / 3 / 2:** an angular ruler around the core in the cut, in sectors of 90° → 30° → 15°. It is used to order cells that sit at the same distance from the core.
+- **[1 / 1]:** the unit. It is the core cell alone, run once in full and once again for 10 steps, which must match exactly (a determinism check).
+- **Fibonacci:** the clamp covers the N cells nearest the core (s = 0.4, z = 1), for N = 1, 2, 3, 5, 8, 13, 21, 34. The farthest cell reached is r = 0.025, 0.100, 0.127, 0.150, 0.195, 0.257, 0.302 and 0.404. At N = 34 the footprint covers the ring's body.
+- **"emergence"** = holds (energy kept ≥ 80% at t = 2.4, and |dE/dt| < 2% of D). **"emergence + resource"** = keeps more than 100%: a surplus.
+
+**Calls:**
+- **His:** emergence at 13, surplus at 21 and 34.
+- **Mine:**
+  - kept rises with N;
+  - it crosses 80% earlier, by N = 8;
+  - it is over 100% by N = 13. Clamping the core and the inner-inner shell feeds the ring, as the v0+10/11 shell did;
+  - **no N passes the 2% steadiness test at t = 2.4**, because t = 2.4 sits mid-swing.
+
+**Known-bad control:** the 34 cells farthest from the core (r ≥ 0.76, all still water). It must keep the least and must not hold.
