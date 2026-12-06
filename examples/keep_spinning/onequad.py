@@ -38,6 +38,8 @@ def sim(kap,which,nsteps,tag):
     return dict(h=hist,halves=halves,vm=S.vm,tag=tag,X0=X0,X=X)
 if __name__=='__main__':
     job=sys.argv[1]
+    if job=='bk4f':
+        out=sim(4,'both',60,job); json.dump(out,open('q_bk4f.json','w')); print('bk4f done',out['h'][-1][1]/out['h'][0][1],out['vm']); sys.exit()
     if job=='free':
         out=sim(0,'both',40,job); json.dump(out,open('q_free.json','w')); print('free done',out['vm']); sys.exit()
     if job.startswith('bk'):

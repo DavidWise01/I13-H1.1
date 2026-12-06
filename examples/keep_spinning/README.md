@@ -158,3 +158,21 @@ A rerun of strength 4 (coarse grid, t = 2.4) saves the fields. The strength-4 ru
 **Call 1 (blind):** the steady overlap A_s = ⟨X_s, X₀⟩ / ⟨X₀, X₀⟩ equals the amplitude law's 4/(4 + 0.43) = **0.903 ± 0.02**.
 
 **Call 2:** r_fric + r_flow = κ(1/A_s − 1), the steady balance, to within 2%. Each side is computed separately. The share split itself is reported, not called.
+
+## v0+6 result (2026-12-06)
+Rerun of strength 4 (identical to v0+4: 81.77%), with each projection computed in I-13.
+
+| check | measured | called | stamp |
+|---|---|---|---|
+| Call 1: steady overlap A_s | **0.879** | 0.903 ± 0.02 | **DEAD** (by 0.004 past the band) |
+| Call 2: r_fric + r_flow vs κ(1/A_s − 1) | 0.55243 vs 0.55244 (mismatch 1.3e-5) | within 2% | **LIT** |
+| control: viscous + flow tendencies = total tendency | to 3e-16 | — | LIT |
+| friction projection vs energy-books friction D/(2E) | 0.312 vs 0.298 (5%) | — | LIT |
+
+**The split, in overlap units:** pushed loss = **0.552** = friction **0.312 (56%)** + drift-and-spread **0.241 (44%)**.
+
+- LIT: the reading "the law's rate is friction plus the share of shape the flow carries away" is earned. Two independently computed parts balance the steady state to 1e-5.
+- DEAD: the number is not 0.43 in this form. 0.43 came from fitting energy fractions as squares of an amplitude, and the overlap isn't the square root of the energy fraction, because the ring changes shape as well as size. In overlap form the pushed loss rate is 0.55.
+- Against the free toroid (v0+5): free shape loss 0.75 ≈ friction 0.3 + flow about 0.45. Under the push, the flow share drops to 0.24, about half, because the push holds the ring near home. The push costs friction at the same rate, but it suppresses about half of the drift-and-spread loss.
+
+Cost: about 83M VM steps.
