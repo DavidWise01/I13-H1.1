@@ -176,3 +176,12 @@ Rerun of strength 4 (identical to v0+4: 81.77%), with each projection computed i
 - Against the free toroid (v0+5): free shape loss 0.75 ≈ friction 0.3 + flow about 0.45. Under the push, the flow share drops to 0.24, about half, because the push holds the ring near home. AMBER: the free figures mix measures (energy-books friction against an overlap rate), so the halving is approximate. The push costs friction at the same rate, but it suppresses about half of the drift-and-spread loss.
 
 Cost: about 83M VM steps.
+
+## v0+7 call (written before the run, 2026-12-06): a push that rides with the ring
+Strength 4 on both halves, coarse grid, t = 2.4. The target is the starting ring shifted along z (whole rows, h = 1/8) so that it sits at the ring's current centre, measured each step. The fixed-target strength-4 run is the comparison (v0+4/v0+6: 81.77% kept; friction 0.312, flow 0.241).
+
+**Calls:**
+1. The flow (drift-and-spread) share falls below half its fixed-push value: r_flow < 0.12.
+2. More energy is kept than under the fixed push: > 81.8%.
+
+The split is measured as in v0+6, against the shifted target.
