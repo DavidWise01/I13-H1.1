@@ -114,3 +114,12 @@ Cost: about 245M VM steps (3 runs × ~81M).
 - It also passes the 80% bar, so the weakest both-halves strength that holds 80% is now pinned between 3 and 4.
 
 Cost: about 81M VM steps.
+
+## v0+5 call (written before the analysis, 2026-12-06): is the law's constant a real property of the toroid?
+**Test A (as asked):** with the push off, the free toroid's energy should run down at the law's rate, c = 0.9 (±10%).
+- Not blind: the drive-off energies were already printed during v0+1.
+- What is blind is the comparison. The rate is computed here for the first time, and the 0.9 was fitted only from driven runs.
+
+**Test B (blind, new):** a law of this shape can come from relaxing the fields themselves. A fitted to the amplitude, (κ/(κ + a))², the four driven runs give a = 0.414–0.438 (mean 0.43). That spread is tighter than the energy form's, whose c ran 0.86–0.97.
+- Call: in a fresh drive-off run (coarse, t = 1.6), the ring's overlap with its starting shape, A(t) = ⟨X(t), X₀⟩_E / ⟨X₀, X₀⟩_E in the energy inner product, falls to e^(−1.6 × 0.43) = **0.50 ± 0.05**.
+- If B holds and A fails, the law's constant is a decay of the ring's shape relative to its fixed starting position, including its drift, not a decay of energy alone.
