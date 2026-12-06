@@ -3283,3 +3283,26 @@ Calls committed before any run (`archive/ring/w32_calls.md`, be6fabf). **Scored:
 - **BOOK 29: `thin64x4x2_188 188 9c7f04b894c97710 judge=188 mirror=188 chain=fc652ad0fd687f1f`.**
 
 **LEDGER v0+128:** about 14 calls (9 of them waits). Runner: 12 × 900 s on 2 cores (10,800 core-seconds). Polisher: one 12-bead stream, three 9-bead passes. I-13 ring referee ×4 through the book. **Waste:** one result read made while the last two runs were still going (re-read).
+
+---
+## v0+129 (2026-12-06): six runs a box, every ring run beats every cube run (1 in 924); the ring's plug condenses, it does not grow; a cube held as a slab reaches 247 but not the ring
+
+Calls committed before any run (`archive/ring/w33_calls.md`, cf174ef). Ground arithmetic in the calls: 152 sticky balls as a 4 × 4 plug show 32 faces of skin, as an 8 × 8 slab 128, as a compact lump about 171. **Scored: (A) every ring run beats every cube run HELD; ring mean ahead by 3+ HELD (3.67). (B) "full layers rise in steps through the run" MISSED: they rise within each round and are wiped at every reheat; "the plug appears early and only tidies after" HELD. (C) "the slab start is no better than plain cube (≤ 246)" MISSED by one: two runs made 247; "it cannot learn the ring's trick" held (247 = the ring's worst run).**
+
+### (A) Six 900 s runs each [LIT]
+- Ring 32 × 4 × 4: 248, 249, 251 (v0+128) and 248, 247, 248 (new): mean **248.5**.
+- Cube 8 × 8 × 8: 245, 245, 245 (v0+128) and 246, 243, 245 (new): mean **244.8**.
+- **All six ring runs beat all six cube runs** (lowest ring 247 > highest cube 246). By chance, 1 in C(12,6) = 924. Exact permutation test on the difference of means (3.67): 1 of 924 arrangements as extreme, p = 0.0011.
+- At 900 s the box shape matters, and the ring is the better box for this chain [LIT for this runner and these moves]. Records still: ring 257, cube 256.
+
+### (B) Watching one ring run (30 snapshots of thread 0's current fold, every 29 s) [LIT]
+- The runner anneals in 4 rounds; each reheat (near 232, 465 and 697 s) melts the fold back to about 135–141 contacts.
+- **In every round the plug is there at once**: right after a reheat the balls already sit in one long, loose plug spanning 26–27 of the 32 layers. It does not start small and grow.
+- **Then it condenses**: the span shrinks to 21–22 layers while the nearly full layers (14+ of 16 balls) rise from 7–11 to 15–17, and contacts climb to 239–244 by the end of the round.
+- So my v0+128 read, "a plug grows a layer at a time", is wrong in its mechanism: it is a long loose plug squeezing shorter [DEAD]. The ring's advantage stays: it gives the melted chain a plug shape for free, and condensing a plug is a one-way, one-axis job.
+
+### (C) The cube started as a slab and held below melting (heat 0.35 → 0.1, one round) [LIT]
+- **242, 247, 247** (mean 245.3). Thinnest-axis layer profiles stayed slab-like (e.g. 25, 48, 63, 64, 57, 33, 4, 6).
+- Even with plain cube runs (mean 244.8, best 246), within noise; equal to the ring's worst run, below its mean. The slab's two 8 × 8 faces (128 faces of skin) cannot become the ring's two 4 × 4 ends (32): the trick belongs to the box.
+
+**LEDGER v0+129:** about 14 calls (8 waits). Runner: 9 × 900 s on 2 cores (8,100 core-seconds), 30 snapshots. Python: profiles, permutation test (924 arrangements, exact). **Waste:** one wait that overran its call because I misread a run's elapsed time.
