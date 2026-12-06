@@ -67,3 +67,20 @@ Cost: about 250M VM steps.
 Dark-half drive at strengths 0.5, 1, 2 and 3, on the coarse grid, t = 2.4 (60 steps).
 The toroid counts as **held** if, at the end, |dE/dt| < 2% of the friction D and the energy kept is ≥ 80% of the start. That is the level the full drive held in v0.
 The **weakest held strength** is the answer. If none is held, the answer is "above 3".
+
+## v0+2 result (2026-12-06)
+| dark-half drive | energy kept at t = 2.4 | dE/dt as a share of friction D | ring centre z (start 1.0, peak → end) | held? |
+|---|---|---|---|---|
+| 0.5 | 39% | −92% | 1.35 → 1.13 | no |
+| 1 | 50% | −65% | 1.33 → 1.18 | no |
+| 2 | 71% | −35% | 1.31 → 1.24 | no |
+| 3 | 87% | −22% | 1.30 → 1.28 | no (energy high, still draining) |
+
+- **By the criterion written first: none of 0.5–3 holds the toroid. The answer is "above 3"** (LIT).
+- The κ = 5 dark-only run from v0+1 had not settled either (117% and falling, ring centre drifting to 1.30).
+- **Why (LIT, from the ring centre):** a drive in one half cannot pin the ring's position. The ring drifts up about 0.3 into the light half, and the drive, pulling toward the ring's starting shape at z = 1, loses its grip and partly fights the flow.
+- The both-halves drive pins the ring (centre steady at 1.095) and holds 85% (v0+1).
+- AMBER: the stronger dark-only drives may still settle at a lower level after t = 2.4. That wasn't run.
+- Reading: a one-sided push gives the toroid a strong boost, but it cannot by itself keep the toroid both spinning and in place. Holding it steady needs a drive that reaches both halves.
+
+Cost: about 325M VM steps (4 runs × ~81M).
