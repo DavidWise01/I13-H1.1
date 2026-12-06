@@ -473,3 +473,18 @@ Second half: mean dE/dt ÷ mean D = **+18.3%**, mean drive power 0.251, mean D 0
 **Reading (LIT on all long runs so far, v0+11/12/14):** every clamp confined to the ring's body is still gaining energy at t = 4.8. A source alone has no balance point within the runs made; whether it levels off later is unknown.
 
 Cost: about 242M VM steps (161M + 81M).
+
+## v0+15 call (written before the runs, 2026-12-06): start at x0 y0 z0
+**The brief, as written:** `{{ x , y : z }}^2 + n/s/e/w , start at x0y0z0`
+
+**Reading (flagged, best guess):**
+- **{x, y : z}²:** the energy, the squared size of the flow. The two components in the cut (s, z) plus the swirl.
+- **n/s/e/w:** the four directions around the core: up, down, out, in.
+- **Start at x0 y0 z0:** start from still water (zero everywhere) and let the plain whole push, pinned at strength 4 toward the ring, build it up. That is the push that held at 81.8% when started from the full ring.
+
+**Calls:**
+1. From rest, the energy climbs to the **same level, 81.8% ± 2 points** of the ring's starting energy, by t = 4.8. The level belongs to the push, not to where it started (one attractor).
+2. It approaches from below, never above 85%.
+3. n/s/e/w at t = 4.8: the energy splits like the held ring of v0+4. Most is in the "in" side (inner, near the axis), because friction is 76% inner there.
+
+**Known-bad control:** rest with the push off (strength 0), 5 steps. It must stay exactly zero; anything else means the solver makes something from nothing.
