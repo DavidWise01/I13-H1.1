@@ -450,3 +450,26 @@ Cost: about 742M VM steps (9 × 81M + 14M for the repeat).
 - It uses less mean drive power over the second half than 0.252.
 
 **Known-bad control:** the 4 cells farthest from the core, 60 steps. It must drain.
+
+## v0+14 result (2026-12-06)
+Energy kept every 0.4 time units:
+
+| t | 0 | 0.4 | 0.8 | 1.2 | 1.6 | 2.0 | 2.4 | 2.8 | 3.2 | 3.6 | 4.0 | 4.4 | 4.8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 core cells | 1.000 | 0.857 | 0.845 | 0.855 | 0.863 | 0.870 | 0.879 | 0.895 | 0.919 | 0.949 | 0.984 | 1.021 | **1.059** |
+| ring centre | 1.00 | 1.19 | 1.32 | 1.35 | 1.27 | 1.15 | 1.06 | 1.01 | 0.99 | 0.99 | 1.00 | 1.01 | 1.02 |
+| 4 farthest cells (known-bad) | 1.000 | 0.782 | 0.628 | 0.511 | 0.416 | 0.338 | 0.273 | | | | | | |
+
+Second half: mean dE/dt ÷ mean D = **+18.3%**, mean drive power 0.251, mean D 0.212.
+
+**Calls:**
+- **DEAD:** "it holds". It climbs steadily, at 18% of friction.
+- **DEAD:** "it keeps 80–100%". It ends at 105.9% and is still rising. It did sit inside the band from t = 0.4 to about 4.2.
+- **AMBER:** "it uses less than 0.252". 0.251 is a hair under, but a push that doesn't hold has nothing to compare.
+- **Control LIT:** the 4 far cells drain, to 27% by t = 2.4.
+
+**Retraction to AMBER (v0+13):** "the balance sits between 3 and 5 cells" was read mid-swing, at t = 2.4. At t = 2.4, N = 4 was gaining slowly (88%). Past the swing it gains faster, so the t = 2.4 crossing was a phase reading, not a balance.
+
+**Reading (LIT on all long runs so far, v0+11/12/14):** every clamp confined to the ring's body is still gaining energy at t = 4.8. A source alone has no balance point within the runs made; whether it levels off later is unknown.
+
+Cost: about 242M VM steps (161M + 81M).
