@@ -107,3 +107,10 @@ Cost: about 245M VM steps (3 runs × ~81M).
 - Law under test: the steady energy fraction is κ/(κ + c), with c = 0.9.
 - Call: strength 4 (both halves, coarse grid, t = 2.4) settles steady at 4/4.9 = **81.6%**, above the 80% bar.
 - Earned if: the run is steady (|dE/dt| < 2% of D) and lands within ±2 points, i.e. 79.6–83.6%. Otherwise the law missed.
+
+## v0+4 result (2026-12-06)
+- Strength 4 settles at **81.77%**, steady (|dE/dt| = 0.0015% of D), with the ring centre at 1.114.
+- Called 81.6%, landed 81.77%: a miss of 0.17 points, inside the ±2 band. **LIT: the law κ/(κ + c), c = 0.9, is earned on this ring.**
+- It also passes the 80% bar, so the weakest both-halves strength that holds 80% is now pinned between 3 and 4.
+
+Cost: about 81M VM steps.
