@@ -252,3 +252,24 @@ The push is confined to s ≤ 0.375 (the inner three rows) and the dark half (z 
 - **Reading (LIT, three runs now):** the leak sits in the dark inner corner, but pushing only where the leak is doesn't hold the toroid, because the ring moves away from a fixed local push. Being local isn't enough; the push has to hold the ring's position as well. That still takes a push across both halves, or a corner push that rides with the ring.
 
 Cost: about 81M VM steps.
+
+## v0+10 call (written before the runs, 2026-12-06): the corner push rides with the ring, and the push is cut into shells around the core
+**Reading of the brief (flagged):** "outerouter outerinner innerouter innerinner core core core core" is read as nested shells around the ring's vortex core (s ≈ 0.4, z = the ring centre), from the outside in, with the four quads meeting at the core. Each shell is pushed alone, at strength 4, riding with the ring: the target and the mask are shifted together, by whole rows, to follow the ring's centre (the v0+7 method).
+
+The shells, by distance r from the core on the coarse grid (cells):
+- core: r < 0.1 (2 cells)
+- inner-inner: 0.1–0.2 (7)
+- inner-outer: 0.2–0.3 (10)
+- outer-inner: 0.3–0.45 (19)
+- outer-outer: everything beyond (74, mostly still water where the target is zero)
+
+All five together make up the whole riding push of v0+7: 81.8%, steady.
+
+**Calls:**
+1. The riding dark-inner corner **holds** (|dE/dt| < 2% of friction), keeps between 70% and 82%, and uses less drive power than 0.253.
+2. **No single shell holds on its own.** The best is a middle shell (inner-inner or inner-outer), not the core, because the core is only 2 cells.
+3. Outer-outer keeps the least of the five. It holds almost no energy, so it puts almost none back.
+
+**Controls that must make noise:**
+- If the riding corner matches the static corner's 65.6%, the riding code did nothing.
+- Outer-outer must come last; if it doesn't, the shell masks are wrong.
