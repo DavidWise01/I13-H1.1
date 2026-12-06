@@ -41,3 +41,24 @@ Readings (LIT):
 AMBER: n and s are flows per unit length in the cut, not volume flows, so they don't sum to zero around a quad. A volume budget would weight each by 2πs.
 
 Cost: about 2.04G VM steps: four runs at about 510M each, plus readings.
+
+## v0+1 (2026-12-06): drive only the light side (`onequad.py`)
+**Grid:** coarse, 8 × 16 (h = 1/8), with dt = 0.04 and 40 steps (t = 1.6), to keep the cost down.
+
+**Flag:** the solver is axisymmetric, so quads a and b are one field seen twice. Driving "only a" drives a and b together: the light (top) half, above the ring's centre. Driving a without b needs a 3D solver.
+
+| drive (κ = 5 unless noted) | energy kept | drive power vs friction at the end | light half (start 0.317) | dark half (start 0.202) |
+|---|---|---|---|---|
+| both halves (coarse twin of v0's run) | **85.3%** | 0.2692 vs 0.2692, steady | 0.327 | 0.116 |
+| **light half only** | **42.5%** | 0.155 vs 0.171, draining | 0.219 | **0.002** |
+| **dark half only** | **117%** | 0.244 vs 0.294, coming down from an overshoot | **0.477** | 0.134 |
+| off | 42.2% | 0 vs 0.103 | 0.189 | 0.030 |
+| known-bad: light half driven the wrong way (κ = −5) | runs away (×2×10⁶) | — | — | — |
+
+- LIT: the coarse "both halves" run matches the fine grid (85.3% against 85%). The coarse grid is good enough for this question.
+- **DEAD: "the light side is the place to drive."** Driving the intake alone does almost nothing: 42.5% against 42.2% with no drive. The dark half empties almost completely (0.002).
+- **LIT: drive the dark side.** Driving the outlet alone keeps the whole toroid spinning, and overfills the light half to 150% of its start.
+- My reading (AMBER): the roll carries fluid from dark to light up the core, and the ring drifts upward. Energy put into the dark half is carried into the light half. Energy put into the light half is carried up and out of the driven zone, while the dark half starves behind it.
+- AMBER: the dark-only run hasn't settled. It overshot to 117% and is still coming down, so its steady level is not yet known.
+
+Cost: about 250M VM steps.
