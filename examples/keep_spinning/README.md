@@ -306,3 +306,14 @@ Energy kept every 10 steps:
 **Retraction to AMBER:** v0+9 read the corner's ring rising to 1.33 as "the ring swims away from a push that stays put". Here the ring rises to about 1.4 and comes back to about 1.0 under every mask except outer-outer. It is a rise-and-return of the driven ring, not an escape. So t = 2.4 is one moment in a swing, and steadiness at t = 2.4 is a weaker test than it looked.
 
 Cost: about 522M VM steps across six runs (the brief named 81M; the five shell runs were added to answer the shells question).
+
+## v0+11 call (written before the runs, 2026-12-06): the inner-inner shell, gently, run past the swing
+- **Setup:** the inner-inner shell only (7 cells, 0.1 ≤ r < 0.2 from the core), riding with the ring, at strengths 1, 2 and 3. Coarse grid, run to t = 4.8 (120 steps).
+- **Held test, fixed before the runs:** over the second half (t = 2.4 to 4.8), the mean dE/dt divided by the mean friction D must satisfy |mean dE/dt| / mean D < 2%. Energy kept is read at t = 4.8.
+
+**Calls:**
+1. One of the three strengths holds, keeps at least 80%, and draws less mean drive power over the second half than the whole push's 0.252.
+2. Strength 1 falls short: it drains, and keeps less than 80%.
+3. Strength 3 overshoots: dE/dt > 0 over the second half.
+
+**Known-bad control:** the same shell at strength −1 (pushing the wrong way), 60 steps. It must drain faster than every positive strength.
