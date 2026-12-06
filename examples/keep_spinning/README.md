@@ -440,3 +440,13 @@ Pinned clamp at strength 4, coarse grid, t = 2.4. Energy kept every 0.4 time uni
 - Why 34 is less than 21: the 34-cell footprint reaches the ring's edge, where the target is small, and clamping there brakes.
 
 Cost: about 742M VM steps (9 × 81M + 14M for the repeat).
+
+## v0+14 call (written before the runs, 2026-12-06): four cells, pinned, past the swing
+- **Setup:** the 4 cells nearest the core, the same ordering as v0+13 (fib.py), pinned clamp at strength 4. Coarse grid, to t = 4.8 (120 steps).
+
+**Call:**
+- It holds: |mean dE/dt| / mean D < 2% over t = 2.4–4.8.
+- It keeps 80–100% at t = 4.8.
+- It uses less mean drive power over the second half than 0.252.
+
+**Known-bad control:** the 4 cells farthest from the core, 60 steps. It must drain.
