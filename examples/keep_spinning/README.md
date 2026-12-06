@@ -346,3 +346,14 @@ Ring centre (all three are alike): 1.00 → 1.40 (t ≈ 1.2) → 0.93 (t ≈ 3.6
 **DEAD, free (on disk):** a fit of dE/dt against E over the second half to predict where each strength levels off gives no usable answer. Strength 1 has no level, and strength 2 comes out above strength 3, so the swing contaminates the fit.
 
 Cost: about 606M VM steps (3 × 173M + 87M for the control).
+
+## v0+12 call (written before the runs, 2026-12-06): a governor on the inner-inner shell
+- **Setup:** inner-inner shell (7 cells), riding. The strength is reset every step from the energy measured at the previous step: K = 3 × (1 − E/E*), floored at 0, with E* = 0.82 E₀. Coarse grid, to t = 4.8.
+- **Expected behaviour:** the ring starts above E*, so K starts at 0 and the ring decays freely until it falls below 82%; then the push switches on.
+
+**Call:**
+- It holds: |mean dE/dt| / mean D < 2% over t = 2.4–4.8.
+- It ends within 79–85%.
+- It uses less mean drive power over the second half than 0.252.
+
+**Known-bad control:** the sign flipped, K = −3 × (1 − E/E*) with no floor, 60 steps. Above 82% this pushes forward (the shell is a source, so energy climbs and K grows); below 82% it pushes the wrong way and drains. It must run away from 82%.
