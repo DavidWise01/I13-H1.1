@@ -173,6 +173,6 @@ Rerun of strength 4 (identical to v0+4: 81.77%), with each projection computed i
 
 - LIT: the reading "the law's rate is friction plus the share of shape the flow carries away" is earned. Two independently computed parts balance the steady state to 1e-5.
 - DEAD: the number is not 0.43 in this form. 0.43 came from fitting energy fractions as squares of an amplitude, and the overlap isn't the square root of the energy fraction, because the ring changes shape as well as size. In overlap form the pushed loss rate is 0.55.
-- Against the free toroid (v0+5): free shape loss 0.75 ≈ friction 0.3 + flow about 0.45. Under the push, the flow share drops to 0.24, about half, because the push holds the ring near home. The push costs friction at the same rate, but it suppresses about half of the drift-and-spread loss.
+- Against the free toroid (v0+5): free shape loss 0.75 ≈ friction 0.3 + flow about 0.45. Under the push, the flow share drops to 0.24, about half, because the push holds the ring near home. AMBER: the free figures mix measures (energy-books friction against an overlap rate), so the halving is approximate. The push costs friction at the same rate, but it suppresses about half of the drift-and-spread loss.
 
 Cost: about 83M VM steps.
