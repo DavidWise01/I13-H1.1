@@ -231,3 +231,11 @@ Per-cell contributions to the flow and friction losses in the steady strength-4 
 - Friction, by comparison, is 76% inner and split about evenly between the two sides.
 
 Cost: about 1.4M VM steps.
+
+## v0+9 call (written before the run, 2026-12-06): push only the dark inner corner
+The push is confined to s ≤ 0.375 (the inner three rows) and the dark half (z < 1 or z ≥ 2 on the period-2 tube, the same convention as v0+1). It runs at strength 4 on the coarse grid to t = 2.4. The comparison is both halves at strength 4: 81.77%, steady.
+
+**My call:** it does **not** hold.
+- Every one-sided push so far has let the ring ride out of its reach (v0+2), and this one covers even less.
+- Expected outcome: not steady by the v0+2 test, and less kept than 81.77%.
+- Also reported: the drive power per unit of energy kept, compared with the both-halves push.
