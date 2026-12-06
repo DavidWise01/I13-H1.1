@@ -402,3 +402,41 @@ Cost: about 260M VM steps (173M governor + 87M control).
   - **no N passes the 2% steadiness test at t = 2.4**, because t = 2.4 sits mid-swing.
 
 **Known-bad control:** the 34 cells farthest from the core (r ≥ 0.76, all still water). It must keep the least and must not hold.
+
+## v0+13 result (2026-12-06)
+Pinned clamp at strength 4, coarse grid, t = 2.4. Energy kept every 0.4 time units:
+
+| N cells nearest the core | t = 0 → 2.4 | kept at t = 2.4 | dE/dt ÷ D at end | drive power |
+|---|---|---|---|---|
+| 1 | 1.00 0.80 0.68 0.59 0.52 0.46 0.42 | 41.6% | −52% | 0.051 |
+| 2 | 1.00 0.83 0.76 0.71 0.66 0.63 0.60 | 60.1% | −20% | 0.119 |
+| 3 | 1.00 0.83 0.79 0.77 0.75 0.74 0.72 | 72.5% | **−5.5%** | 0.172 |
+| 5 | 1.00 0.86 0.87 0.91 0.93 0.96 0.98 | 98.4% | **+14%** | 0.284 |
+| 8 | 1.00 0.91 1.01 1.15 1.27 1.39 1.50 | 150% | +43% | 0.501 |
+| 13 | 1.00 0.91 1.04 1.22 1.39 1.55 1.70 | 170% | +50% | 0.593 |
+| 21 | 1.00 0.95 1.14 1.40 1.67 1.94 2.19 | **219%** | +67% | 0.794 |
+| 34 | 1.00 0.91 1.00 1.16 1.34 1.51 1.68 | 168% | +51% | 0.598 |
+| 34 farthest (known-bad) | 1.00 0.78 0.61 0.45 0.30 0.20 0.13 | 12.9% | −198% | −0.034 |
+
+- **Determinism [1 / 1]:** the 10-step repeat of N = 1 matches the full run's first 11 rows exactly (largest difference 0). LIT.
+- **Balance:** dE/dt crosses zero between N = 3 and N = 5. Interpolating linearly gives N ≈ 3.6 (AMBER: two points).
+
+**Calls:**
+- **His:**
+  - "Emergence at 13" is **DEAD**: 13 is deep in surplus (170%). The balance point is 3–5 cells.
+  - "Surplus at 21 and 34" is **LIT**, but surplus starts at 8.
+  - "21 is the top" is **AMBER**: 21 is the peak of the ladder, at 219%. He didn't call a peak, but his bracket puts "+ resource" at 21.
+- **Mine:**
+  - "Kept rises with N" is DEAD: it rises up to 21, then 34 drops.
+  - "Crosses 80% by 8" is LIT: it crosses by 5.
+  - "Over 100% by 13" is LIT: already by 8.
+  - "None steady at t = 2.4" is LIT: the closest is N = 3, at −5.5%.
+- **Control LIT:** the 34 far cells keep 12.9%, below free decay. They are a brake.
+
+**Finding (LIT on these runs, first principles):**
+- A clamp on the ring's body is a **source**.
+- A clamp on the still water around it is a **brake**: it pins the outflow to zero.
+- Clamping everything (112 cells) holds at 81.8% only because the two cancel.
+- Why 34 is less than 21: the 34-cell footprint reaches the ring's edge, where the target is small, and clamping there brakes.
+
+Cost: about 742M VM steps (9 × 81M + 14M for the repeat).
