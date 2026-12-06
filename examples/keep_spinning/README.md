@@ -567,3 +567,26 @@ The quadrant sum matches E to 3 digits.
 **Control LIT:** with the swirl zeroed, the toroidal angle stays exactly 0, and the poloidal loops are unchanged. The two motions are independent here: ψ sets the loop in the cut, and G sets the turn round the axis.
 
 **Cost:** about 14.5M VM steps (4 traces, each including its ψ solve; the path was resampled every 10 steps on a second pass of the same traces).
+
+## v0+17 call (written before the runs, 2026-12-06): three bodies through the toroid
+**The brief:** "3 bodies through space in a toroid, so curvature and gravity".
+
+**Reading (flagged, best guess):**
+- **The space** is v0+16's held flow, the velocity everywhere from the 224-number state.
+- **Three point bodies** of equal mass start in a small triangle (side ≈ 0.05) at s = 0.6, z = 1.125, each moving with the local water.
+- **Each body feels two things:**
+  - the flow, as drag toward the local water velocity: (u − v)/τ, with τ = 0.05;
+  - the other two bodies, through Newtonian gravity: G m / (r² + ε²)^{3/2}, with softening ε = 0.01.
+- **Curvature** is the measured bending of each body's path, κ = |v × a| / |v|³.
+- **Gravity at level 0** is Newton's pull between the bodies. Gravity as curved spacetime is a later level and is held back. The ring's own pull on the bodies is not included this time.
+- **Run:** RK2, dt = 0.01, t = 30, all in the house language.
+
+**Calls:**
+1. With gravity off (G m = 0), the bodies ride like the specks did: about 8 poloidal turns each, q between 0.30 and 0.34.
+2. The mean path curvature is between 5 and 20, set by the poloidal loop (radius about 0.1 gives about 10).
+3. With gravity off, the trio drifts apart only slowly (weak shear): the largest pair distance at the end is under 3 times its start.
+4. With gravity on (G m = 0.01), the trio stays bound: the largest pair distance never goes above 1.5 times its start, while the bodies still ride the ring (q within 10% of the gravity-off value).
+
+**Controls that must make noise:**
+- **Known-bad:** repulsive gravity (G m = −0.003). The trio must end further apart than with gravity off.
+- **No flow and no gravity:** the bodies coast in straight lines, so the curvature must be exactly 0.
