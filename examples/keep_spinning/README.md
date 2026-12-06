@@ -147,3 +147,14 @@ Reading (AMBER): under the drive, the ring is held near home (centre 1.11, again
 The law stays earned as a predictive rule (v0+4). Its constant is now known not to be an intrinsic rate, so it can't be read off a free run.
 
 Cost: about 55M VM steps.
+
+## v0+6 call (written before the run, 2026-12-06): splitting the pushed loss
+**Flag:** "friction from the books, and the drift share is whatever is left of 0.43" adds up by construction, so it would test nothing. Both parts are therefore computed **independently**, from the steady pushed state, as projections onto the starting shape X₀ in the energy inner product:
+- r_fric = −⟨viscous tendency, X₀⟩ / ⟨X_s, X₀⟩
+- r_flow = −⟨advection + tilting tendency, X₀⟩ / ⟨X_s, X₀⟩
+
+A rerun of strength 4 (coarse grid, t = 2.4) saves the fields. The strength-4 run on disk did not save them.
+
+**Call 1 (blind):** the steady overlap A_s = ⟨X_s, X₀⟩ / ⟨X₀, X₀⟩ equals the amplitude law's 4/(4 + 0.43) = **0.903 ± 0.02**.
+
+**Call 2:** r_fric + r_flow = κ(1/A_s − 1), the steady balance, to within 2%. Each side is computed separately. The share split itself is reported, not called.
