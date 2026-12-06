@@ -84,3 +84,6 @@ The **weakest held strength** is the answer. If none is held, the answer is "abo
 - Reading: a one-sided push gives the toroid a strong boost, but it cannot by itself keep the toroid both spinning and in place. Holding it steady needs a drive that reaches both halves.
 
 Cost: about 325M VM steps (4 runs × ~81M).
+
+## v0+3 criterion (written before the scan, 2026-12-06)
+Both-halves drive at strengths 1, 2 and 3, on the coarse grid, t = 2.4 (60 steps). The test is the same as v0+2: **held** if, at the end, |dE/dt| < 2% of the friction D and the energy kept is ≥ 80%. The weakest held strength is the answer. If none is held, the answer is "between 3 and 5", because strength 5 held at 85.3% in v0+1.
