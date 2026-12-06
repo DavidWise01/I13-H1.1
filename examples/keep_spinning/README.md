@@ -590,3 +590,33 @@ The quadrant sum matches E to 3 digits.
 **Controls that must make noise:**
 - **Known-bad:** repulsive gravity (G m = −0.003). The trio must end further apart than with gravity off.
 - **No flow and no gravity:** the bodies coast in straight lines, so the curvature must be exactly 0.
+
+## v0+17 result (2026-12-06)
+All runs: τ = 0.05, dt = 0.01, t = 30. The pair distance at the start is 0.050.
+
+| run | largest pair distance | at the end | toroidal laps (body 1/2/3) | poloidal turns | q from crossings | mean curvature | trio's distance from the core, t = 0.1 / 10 / 20 / 30 |
+|---|---|---|---|---|---|---|---|
+| gravity off (G m = 0) | 0.978 | 0.226 | 1.58 / 1.58 / 1.58 | 4 / 4 / 3 | 0.317 / 0.317 / 0.314 | 2.99 / 3.01 / 2.97 | 0.10 / 0.25 / 0.33 / 0.44 |
+| **gravity on (G m = 0.01)** | **0.0495** | **0.0077** | 1.57 / 1.59 / 1.59 | 8 / 4 / 7 (unreliable) | — | **228 / 238 / 247** | 0.10 / 0.24 / 0.33 / 0.42 |
+| repulsive (G m = −0.003), known-bad | **1.783** | 1.764 | 1.62 / 1.58 / 1.23 | 4 / 4 / 3 | 0.33 / 0.32 / 0.31 | 3.00 / 2.99 / 2.76 | 0.10 / 0.38 / 0.37 / 0.22 |
+| no flow, no gravity (control) | 1.338 | 1.338 | — | 0 | — | **0 exactly** | 0.10 / 2.54 / 5.13 / 7.74 (straight out) |
+
+**Calls:**
+1. **Split.**
+   - "About 8 poloidal turns, like the specks" is **DEAD**: only 3–4. The bodies drift outward from the core, from 0.10 to 0.44, onto wider and slower loops.
+   - "q within 0.30–0.34" is **LIT**: 0.314–0.317.
+2. **DEAD.** "Mean curvature 5–20." It is 3.0, because the loops widened as the bodies moved out.
+3. **DEAD.** "With gravity off, the trio stays within 3× its starting size." It spread to 0.98 (20×) mid-run and ended at 0.23. The flow pulls them apart, then shuffles them partly back together.
+4. **LIT.** "With gravity on, the trio stays bound." Its largest size never went above the start (0.0495), and it fell together to 0.008. It still rides the ring exactly like the free trio: 1.57–1.59 laps against 1.58, and 0.42 from the core against 0.44.
+   - The poloidal crossing count breaks down for a tight trio, because bodies orbiting each other cross the level several times. q is not reported there.
+   - The curvature of about 230 is the bodies circling each other at radius ≈ 0.005, not the ring's loop.
+
+**Controls:**
+- **LIT:** the repulsive trio ends furthest apart (1.76).
+- **LIT:** with no flow and no gravity, the curvature is exactly 0 and the bodies coast straight out.
+
+**Reading:**
+- **AMBER:** bodies with even slight inertia are flung out of the core. This is consistent with an estimate (drift ≈ τ v²/r ≈ 0.014 per unit time), but no τ-scan has isolated it.
+- **LIT:** gravity holds the trio together, but the trio as a whole is still flung out, the same as the unbound one. The ring sets where the trio goes; gravity sets only its shape.
+
+**Cost:** about 373M VM steps (103M + 115M + 96M + 59M). Runs are split into 15 programs each to stay under the 8M ceiling.
