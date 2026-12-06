@@ -102,3 +102,8 @@ Both-halves drive at strengths 1, 2 and 3, on the coarse grid, t = 2.4 (60 steps
 - Reading: a weak both-halves drive is enough to keep it spinning at all (from strength 2), but holding 80% of its starting spin costs about strength 4.
 
 Cost: about 245M VM steps (3 runs × ~81M).
+
+## v0+4 call (written before the run, 2026-12-06)
+- Law under test: the steady energy fraction is κ/(κ + c), with c = 0.9.
+- Call: strength 4 (both halves, coarse grid, t = 2.4) settles steady at 4/4.9 = **81.6%**, above the 80% bar.
+- Earned if: the run is steady (|dE/dt| < 2% of D) and lands within ±2 points, i.e. 79.6–83.6%. Otherwise the law missed.
