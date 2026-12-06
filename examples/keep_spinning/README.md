@@ -523,3 +523,25 @@ The quadrant sum matches E to 3 digits.
 **Reading:** the simplest start is the cleanest test. The hold is a property of the push alone, not of the starting state. And starting from rest it reaches the level with no swing.
 
 **Cost:** about 168M VM steps (161M + 7.5M for the control). The quadrant split cost 0.7M.
+
+## v0+16 call (written before the runs, 2026-12-06): primitives as a state, then make it a space
+**The brief:** "start and continue a toroidal flow, primitives first, as a state, then make it a space".
+
+**Reading (flagged, best guess):**
+- **The state:** the two primitives per cell of the held flow built from rest (v0+15): η = ω_φ / s and G = s·u_φ, 224 numbers in all. It starts (from nothing) and continues (steady at 81.77%).
+- **The space:** turn those numbers into the velocity everywhere around the axis:
+  - u_s = −(1/s) ∂ψ/∂z
+  - u_z = (1/s) ∂ψ/∂s
+  - u_φ = G/s
+- **The test of the space:** follow fluid particles through it. A toroidal flow must carry a particle round the core in the cut (a **poloidal** turn) while it also goes round the axis (a **toroidal** turn).
+- (If "space" meant state space, the set of all states, then v0+15's single attractor is the first fact about it. That reading is kept for later.)
+
+**Method, all in the house language:** ψ from the state; nodal velocities by centred differences, with ψ = 0 on the axis and on the wall; bilinear interpolation; RK2 particle tracing with dt = 0.01 to t = 30. The core is the extreme of ψ. Particles start at 0.05, 0.10 and 0.15 out from the core, level with it. A poloidal turn is counted each time the particle crosses the core's level on the outer side.
+
+**Calls:**
+1. The particle starting 0.10 out completes at least 2 poloidal turns and at least 1 toroidal turn by t = 30. It is a toroidal flow.
+2. The winding q (toroidal turns per poloidal turn) lies between 0.3 and 1.0, with an estimate of about 0.6.
+3. q differs between the three starting radii by more than 10% (shear).
+4. The steady flow gives closed loops in the cut: each crossing lands within 0.02 of the previous one.
+
+**Known-bad control:** the same trace with the swirl zeroed (G = 0). The toroidal angle must stay exactly 0.
