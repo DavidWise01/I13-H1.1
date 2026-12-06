@@ -28,6 +28,12 @@ static TD: OnceLock<[i32; 3]> = OnceLock::new();
 fn dims() -> [i32; 3] { if let Some(d) = TD.get() { *d } else { let t = tl(); [t, t, t] } }
 const S: i32 = 128; // grid side; legal coordinates are 1..=126 (the referee checks the same range)
 const DIRS: [[i32; 3]; 6] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+/// v0+29 (2026-12-06): thin boxes. On a side of 2, a step up and a step down land in the same cell, so that axis gives one
+/// neighbour, not two. dirs() is DIRS with the duplicate dropped (5 directions per 2-wide side); on every other box it is DIRS.
+static DL: OnceLock<Vec<[i32; 3]>> = OnceLock::new();
+fn dirs() -> &'static [[i32; 3]] {
+    DL.get_or_init(|| { let d = dims(); DIRS.iter().copied().filter(|v| !(tl() > 0 && (0..3).any(|k| v[k] == -1 && d[k] == 2))).collect() })
+}
 
 /// N1's sequence rule, copied from n1_hydrophobic_oracle.i13 (the referee recomputes it in I-13).
 fn hydro(i: usize) -> bool {
@@ -144,7 +150,7 @@ impl Chain {
         let mut c = 0;
         for i in 0..nn() {
             if !self.h[i] { continue; }
-            for d in DIRS {
+            for d in dirs().iter().copied() {
                 if let Some(j) = self.at(add(self.p[i], d)) {
                     if j > i + 1 && self.h[j] { c += weightd(i, j, d); }
                 }
@@ -162,7 +168,7 @@ impl Chain {
         let sg = |i: usize| -> f64 { if plain_only && self.h[i] { 0.0 } else if (ph + i as f64 / lam).fract() < duty { 1.0 } else { -1.0 } };
         let mut c2 = 0.0;
         for &i in moved {
-            for d in DIRS {
+            for d in dirs().iter().copied() {
                 if let Some(j) = self.at(add(self.p[i], d)) {
                     if (j as isize - i as isize).abs() > 1 {
                         let (si, sj) = (sg(i), sg(j));
@@ -178,7 +184,7 @@ impl Chain {
         let mut c2 = 0;
         for &i in moved {
             if !self.h[i] { continue; }
-            for d in DIRS {
+            for d in dirs().iter().copied() {
                 if let Some(j) = self.at(add(self.p[i], d)) {
                     if (j as isize - i as isize).abs() > 1 && self.h[j] {
                         c2 += weightd(i, j, d) * if self.mark[j] { 1 } else { 2 };
@@ -196,16 +202,16 @@ impl Chain {
         let mut visit = |b: usize, ch: &Chain, seen: &mut Vec<usize>, n: &mut i32| {
             if !ch.h[b] || seen.contains(&b) { return; }
             seen.push(b);
-            for d in DIRS { if ch.at(add(ch.p[b], d)).is_none() { *n += 1; } }
+            for d in dirs().iter().copied() { if ch.at(add(ch.p[b], d)).is_none() { *n += 1; } }
         };
         for &b in moved { visit(b, self, seen, &mut n); }
-        for &c in cells { for d in DIRS { if let Some(b) = self.at(add(c, d)) { visit(b, self, seen, &mut n); } } }
+        for &c in cells { for d in dirs().iter().copied() { if let Some(b) = self.at(add(c, d)) { visit(b, self, seen, &mut n); } } }
         n
     }
     /// full count of H faces looking at empty cells, used only for checks
     fn empties_all(&self) -> i32 {
         let mut n = 0;
-        for i in 0..nn() { if self.h[i] { for d in DIRS { if self.at(add(self.p[i], d)).is_none() { n += 1; } } } }
+        for i in 0..nn() { if self.h[i] { for d in dirs().iter().copied() { if self.at(add(self.p[i], d)).is_none() { n += 1; } } } }
         n
     }
     /// move beads; on any collision or broken bond, undo and return false
@@ -253,14 +259,14 @@ fn pull(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, force: Opti
     let k = match force { Some(b) => (if fwd { b } else { nn() - 1 - b }) as isize, None => rng.below(nn()) as isize };
     if k == nn() as isize - 1 {
         // free end: hop to any empty neighbour of its bonded partner
-        let q = add(ch.p[m(k - 1)], DIRS[rng.below(6)]);
+        let q = add(ch.p[m(k - 1)], dirs()[rng.below(dirs().len())]);
         if !inb(q) || ch.at(q).is_some() { return false; }
         out.push((m(k), q));
         return true;
     }
     let pk = ch.p[m(k)];
     let pa = ch.p[m(k + 1)];
-    let u = DIRS[rng.below(6)];
+    let u = dirs()[rng.below(dirs().len())];
     let l = add(pa, u);
     let dl = sub(l, pk);
     if dl.iter().filter(|&&c| c != 0).count() != 2 || dl.iter().map(|c| c.abs()).sum::<i32>() != 2 { return false; }
@@ -410,7 +416,7 @@ fn regrow(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, len: usiz
         let left = (len - 1 - k) as i32; // beads still to place after this one
         let mut cand = [[0i32; 3]; 6];
         let mut nc = 0;
-        for d in DIRS.iter() {
+        for d in dirs().iter() {
             let q = add(cur, *d);
             if !inb(q) || used.contains(&q) { continue; }
             if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
@@ -448,7 +454,7 @@ fn room(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) 
     for b in s..e {
         let left = (e - 1 - b) as i32;
         let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
-        for d in DIRS.iter() {
+        for d in dirs().iter() {
             let q = add(cur, *d);
             if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
             if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
@@ -456,7 +462,7 @@ fn room(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) 
             if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
             let mut g = 0;
             if ch.h[b] {
-                for d2 in DIRS.iter() {
+                for d2 in dirs().iter() {
                     let r = add(q, *d2);
                     let who = match ch.at(r) { Some(o) if o < s || o >= e => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
                     if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
@@ -503,7 +509,7 @@ fn room2(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64)
         for b in s..e {
             let left = (e - 1 - b) as i32;
             let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
-            for d in DIRS.iter() {
+            for d in dirs().iter() {
                 let q = add(cur, *d);
                 if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
                 if let Some(o) = ch.at(q) { if !incut(o) { continue; } }
@@ -511,7 +517,7 @@ fn room2(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64)
                 if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
                 let mut g = 0;
                 if ch.h[b] {
-                    for d2 in DIRS.iter() {
+                    for d2 in dirs().iter() {
                         let r = add(q, *d2);
                         let who = match ch.at(r) { Some(o) if !incut(o) => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
                         if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
@@ -536,7 +542,7 @@ fn room2(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64)
 static AIM: OnceLock<f64> = OnceLock::new();
 fn bad_face(ch: &Chain, i: usize) -> bool {
     if !ch.h[i] { return false; }
-    for d in DIRS.iter() {
+    for d in dirs().iter() {
         match ch.at(add(ch.p[i], *d)) {
             None => return true,
             Some(j) => { if (j as isize - i as isize).abs() > 1 && !ch.h[j] { return true; } }
@@ -559,7 +565,7 @@ fn aim(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -
     for b in s..e {
         let left = (e - 1 - b) as i32;
         let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
-        for d in DIRS.iter() {
+        for d in dirs().iter() {
             let q = add(cur, *d);
             if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
             if let Some(o) = ch.at(q) { if o < s || o >= e { continue; } }
@@ -567,7 +573,7 @@ fn aim(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -
             if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
             let mut g = 0;
             if ch.h[b] {
-                for d2 in DIRS.iter() {
+                for d2 in dirs().iter() {
                     let r = add(q, *d2);
                     let who = match ch.at(r) { Some(o) if o < s || o >= e => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
                     if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
@@ -593,7 +599,7 @@ static LIFT: OnceLock<f64> = OnceLock::new();
 fn covers(ch: &Chain, k: usize) -> usize {
     if ch.h[k] { return 0; }
     let mut c = 0;
-    for d in DIRS.iter() { if let Some(j) = ch.at(add(ch.p[k], *d)) { if ch.h[j] && (j as isize - k as isize).abs() > 1 { c += 1; } } }
+    for d in dirs().iter() { if let Some(j) = ch.at(add(ch.p[k], *d)) { if ch.h[j] && (j as isize - k as isize).abs() > 1 { c += 1; } } }
     c
 }
 fn lift(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) -> bool {
@@ -613,7 +619,7 @@ fn lift(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) 
     for b in s..e {
         let left = (e - 1 - b) as i32;
         let mut cand = [[0i32; 3]; 6]; let mut wt = [0f64; 6]; let mut nc = 0; let mut tot = 0.0;
-        for d in DIRS.iter() {
+        for d in dirs().iter() {
             let q = add(cur, *d);
             if !inb(q) || used.iter().any(|u| u.0 == q) { continue; }
             if q == lifted && !ch.h[b] { continue; }
@@ -622,7 +628,7 @@ fn lift(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) 
             if dt == 0 || dt > left + 1 || (tl() % 2 == 0 && (left + 1 - dt) % 2 != 0) { continue; }
             let mut g = 0;
             if ch.h[b] {
-                for d2 in DIRS.iter() {
+                for d2 in dirs().iter() {
                     let r = add(q, *d2);
                     let who = match ch.at(r) { Some(o) if o < s || o >= e => Some(o), _ => used.iter().find(|u| u.0 == r).map(|u| u.1) };
                     if let Some(o) = who { if (o as isize - b as isize).abs() > 1 && ch.h[o] { g += weightd(b, o, *d2); } }
@@ -645,14 +651,14 @@ fn lift(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, temp: f64) 
 static NOBLE: OnceLock<f64> = OnceLock::new();
 fn closed(ch: &Chain, i: usize) -> bool {
     if !ch.h[i] { return false; }
-    for d in DIRS.iter() { match ch.at(add(ch.p[i], *d)) { Some(j) if ch.h[j] => {}, _ => return false } }
+    for d in dirs().iter() { match ch.at(add(ch.p[i], *d)) { Some(j) if ch.h[j] => {}, _ => return false } }
     true
 }
 fn noble_set(ch: &Chain, mv: &[(usize, [i32; 3])], set: &mut Vec<usize>) {
     set.clear();
     for &(i, q) in mv {
         set.push(i);
-        for c in [ch.p[i], q] { for d in DIRS.iter() { if let Some(j) = ch.at(add(c, *d)) { set.push(j); } } }
+        for c in [ch.p[i], q] { for d in dirs().iter() { if let Some(j) = ch.at(add(c, *d)) { set.push(j); } } }
     }
     set.sort_unstable(); set.dedup();
 }
@@ -666,7 +672,7 @@ fn shared_moved(ch: &Chain, moved: &[usize], tgt: &std::collections::HashSet<u64
     buf.clear();
     for &i in moved {
         if !ch.h[i] { continue; }
-        for d in DIRS.iter() { if let Some(j) = ch.at(add(ch.p[i], *d)) {
+        for d in dirs().iter() { if let Some(j) = ch.at(add(ch.p[i], *d)) {
             if ch.h[j] && (i as isize - j as isize).abs() > 1 { let k = (i.min(j) * 1000 + i.max(j)) as u64; if tgt.contains(&k) { buf.push(k); } } } }
     }
     buf.sort_unstable(); buf.dedup(); buf.len() as i32
@@ -827,7 +833,7 @@ fn main() {
     assert!(t == 0 || (t >= 3 && t <= 40), "--torus takes a side from 3 to 40");
     let t = if let Some(i) = a.iter().position(|s| s == "--torus3") {
         let d: Vec<i32> = (1..4).map(|k| a[i + k].parse().unwrap()).collect();
-        assert!(d.iter().all(|&x| x >= 4 && x % 2 == 0 && x <= 40), "--torus3 takes three even sides from 4 to 40");
+        assert!(d.iter().all(|&x| x >= 2 && x % 2 == 0 && x <= 64), "--torus3 takes three even sides from 2 to 64");
         TD.set([d[0], d[1], d[2]]).unwrap(); d[0]
     } else { t };
     TORUS.set(t).unwrap();

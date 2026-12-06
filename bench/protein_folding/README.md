@@ -3222,3 +3222,35 @@ Called before running: (A) the long ring passes 250 but not 256, ~70%; (B) a plu
 - Known-bads, all refused: an illegal fold (two balls in one cell): "illegal fold (LEGAL=0)"; a claim of 258: "judge says 257, claim 258"; sealing the 257 twice: "already in the book".
 
 **LEDGER v0+126:** about 9 calls. Runner: 2 × 480 s, 6 shoves (10 + 10 s), 2 × 300 s, 2 refused at start. I-13: ring referee ×4 through the book (seal + 3 known-bads). Python: mirror counts on every fold. **Waste:** two refused runs (cheap); predictions not called.
+
+---
+## v0+127 (2026-12-06): a fair race of four boxes; the runner learns thin boxes; the polisher learns any box, and the 257 survives it
+
+Calls were written and committed before any run (`archive/ring/w31_calls.md`, commit 8791bc6). **Scored: (A) order ring > cube > 16×8×4 held by best-of-three, but by one contact each, which is within noise [AMBER]; the ring passing 250 missed; no box above 257 held. (B) the thin box below all three held. (C) no polishing gain on the 257 held.**
+
+### (A) The fair race: 3 runs × 300 s per box, from the straight chain, same runner, same moves [LIT]
+
+| box | neighbours a cell | ceiling | three runs | best | mean |
+|---|---|---|---|---|---|
+| 32 × 4 × 4 ring | 6 | 301 | 245, 244, 243 | **245** | 244.0 |
+| 8 × 8 × 8 cube | 6 | 301 | 244, 243, 237 | 244 | 241.3 |
+| 16 × 8 × 4 | 6 | 301 | 243, 242, 242 | 243 | 242.3 |
+| 64 × 4 × 2 (thin) | 5 | 226 | 187, 184, 184 | 187 | 185.0 |
+
+- **The three thick boxes are a dead heat at 300 s.** The spread inside one box (cube: 237–244) is bigger than the gap between boxes. The 257 and 256 came from far longer searching. No ranking of the thick boxes stands [AMBER].
+- The thin box is a different game: its ceiling is **226** (each ball has 5 neighbours: one along the 2-wide side), and it reaches 187 of it (83%). The thick boxes reach 245 of 301 (81%) at the same time.
+
+### (B) Runner v0+29: thin boxes [LIT]
+- `dirs()`: the direction table built for the box. On a 2-wide side the step up and the step down are the same cell, so that side gives one direction, not two; elsewhere it is the old table in the old order. The guard now takes even sides from 2 to 64.
+- Check on a 3 s thin fold: runner 175 = Python mirror 175 = I-13 ring referee 175 (legal) = any-box polisher 175.
+- **Slip, caught by a person (me):** my find-and-replace also rewrote the table's own initialiser, so `dirs()` called itself and every run hung at 0% CPU. The first race launch was lost (about 600 s); fixed, smoke-tested, relaunched.
+
+### (C) The polisher for any box (`searcher/src/bin/windows_any.rs`, `--box X Y Z`, `--out FILE`) [LIT]
+- Regression: on the cube's 256 it reproduces the frozen polisher exactly (1475 windows, 9249 re-threadings, 332 ties, gain 0).
+- Known-bad 1 (wrong box): the ring 257 read as a cube counts 226, not 257.
+- Known-bad 2 (a dent): the 257 re-threaded at a 5-bead window to 255; the polisher finds **gain +2**, back to 257 (mirror 257, I-13 legal). A shoved-and-cooled 249 had **not** worked as a known-bad (gain 0: its cold finish already polished it).
+- **The 257, polished: every window of 2–14 beads (124.8 million re-threadings) and every pair of windows up to 6 beads each (5.4 million): gain 0.** It is locally steady, as the cube's 256 was.
+- The four race winners, every window up to 9 beads: gain 0 each.
+- `--out` ends the single shared /tmp file that once let a polish loop copy a stale result.
+
+**LEDGER v0+127:** about 16 calls. Runner: 12 × 300 s on 2 cores, plus 2 lost runs (~600 s each, the hang). Polisher: one 14-bead stream, one pair-6 pass, five 8–9-bead passes, two known-bads. I-13: ring referee ×2. **Waste:** the hung first launch (~600 s, two cores); one wait that overran its call.
