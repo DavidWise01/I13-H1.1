@@ -59,4 +59,4 @@ Speed lost at s = 1 over t = 0.8:
 - The free-vortex control isn't zero. Its 0.53% comes from the same tapers bending its profile, which confirms the taper is a real, separate cause (LIT).
 - Verdict: both suspects are guilty, the ring more than the taper. "If it still wears 2×" doesn't apply: alone, it wears 1.3× the ideal rate, and 1.1× with the narrower taper.
 
-Cost: about 79M VM steps.
+Cost: about 88M VM steps.
