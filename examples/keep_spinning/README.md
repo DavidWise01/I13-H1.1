@@ -185,3 +185,21 @@ Strength 4 on both halves, coarse grid, t = 2.4. The target is the starting ring
 2. More energy is kept than under the fixed push: > 81.8%.
 
 The split is measured as in v0+6, against the shifted target.
+
+## v0+7 result (2026-12-06)
+| | fixed push (v0+6) | push riding with the ring |
+|---|---|---|
+| energy kept | 81.77% | 81.81% |
+| ring centre at the end | 1.11 (held home) | 1.41 (travels; target shifted 3 rows) |
+| friction r_fric | 0.312 | 0.312 |
+| flow r_flow | 0.241 | **0.241** |
+| balance vs κ(1/A_s − 1) | 1.3e-5 | 0.2% (not quite steady, because the target keeps moving) |
+
+- **Call 1 DEAD:** the flow share did not fall. It is 0.241 either way.
+- **Call 2 passes trivially:** 81.81% against 81.8% is a difference of 0.04 points, within the run-to-run noise. Nothing was gained.
+
+**Rethink (LIT, from the two runs):** the 44% "drift and spread" share is not drift. Letting the target follow the ring removes the translation and leaves the flow share untouched. What it measures is the flow reshaping the ring: spreading and distorting it relative to its starting shape.
+- Translation itself costs nothing. With a riding push the ring travels 0.41 at no extra cost in energy or friction.
+- This retracts part of v0+6's AMBER line "the push halves the drift". The free run's extra shape loss is translation, which costs no energy, plus reshaping, which is the part that costs.
+
+Cost: about 85M VM steps.
