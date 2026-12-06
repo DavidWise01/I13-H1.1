@@ -3306,3 +3306,37 @@ Calls committed before any run (`archive/ring/w33_calls.md`, cf174ef). Ground ar
 - Even with plain cube runs (mean 244.8, best 246), within noise; equal to the ring's worst run, below its mean. The slab's two 8 × 8 faces (128 faces of skin) cannot become the ring's two 4 × 4 ends (32): the trick belongs to the box.
 
 **LEDGER v0+129:** about 14 calls (8 waits). Runner: 9 × 900 s on 2 cores (8,100 core-seconds), 30 snapshots. Python: profiles, permutation test (924 arrangements, exact). **Waste:** one wait that overran its call because I misread a run's elapsed time.
+
+---
+## v0+130 (2026-12-06): the ring reaches 263 (BOOK 30); the cube must break its symmetry before it can squeeze; a wider ring does as well as the 4 × 4
+
+Calls committed before any run (`archive/ring/w34_calls.md`, 2c5a81a). **Scored: (A) "16 × 4 × 8 below 248.5" MISSED (mean 250.0); "32 × 2 × 8 near 188" HELD (191); "above 195" correctly unlikely. (B) the cube film call HELD. (C) "neither run from the 257 beats it" MISSED, both did (263, 260); "at least one returns to 250+" held.**
+
+### (C) Two 900 s runs started from the 257, heated to 0.4 (just above melting) [LIT]
+- **263 and 260.** The 263: I-13 ring referee LEGAL = 1, CONTACTS = 263; mirror 263. 222 of 300 beads moved from the 257: a reworked fold, not a touch-up.
+- **Sealed: BOOK 30, `ring32x4x4_263 263 a82e1ad7b25f922c judge=263 mirror=263 chain=f49a9d14b91e6df0`.** Known-bad, a claim of 264: refused ("judge says 263").
+- Polished, every window of 2–12 beads (11.1 million re-threadings): gain 0.
+- Why heat 0.4 worked where v0+126's warm runs (0.3 → 0.08) came back to the very same 257: just above melting, the plug partly melts and re-squeezes, four times a run; below it, the fold only shuffles in place [AMBER: two runs].
+- **Not a record for the cube** (still 256). Ring best: 263 of a ceiling of 301.
+- [nobody asked] The 263's sticky core is split in two by a wall of plain balls: its layers 8 and 9 hold 12 and 10 balls, none sticky. The best 16 × 4 × 8 fold shows the same dip (7 and 6 sticky in its middle layers) [observed; why: AMBER].
+
+### (A) Ring widths, 3 × 900 s each, from the straight chain [LIT]
+
+| box | ends of the plug | neighbours | ceiling | runs | mean |
+|---|---|---|---|---|---|
+| 32 × 4 × 4 (v0+128/129) | 16 | 6 | 301 | 248, 249, 251, 248, 247, 248 | 248.5 |
+| 16 × 4 × 8 | 32 | 6 | 301 | 253, 249, 248 | 250.0 |
+| 32 × 2 × 8 | 16 | 5 | 226 | 190, 194, 189 | 191.0 |
+
+- 16 × 4 × 8 against 32 × 4 × 4: difference 1.5, permutation test p = 16/84 = 0.19. **Level, not better or worse** [AMBER]. Its best fold is a plug of 5 full layers (of 32).
+- **My skin rule (fewer end faces wins) is not enough** [DEAD as a predictor between these two]: 64 end faces did as well as 32.
+- 32 × 2 × 8 beats 64 × 4 × 2 (mean 191 against 186) at the same ceiling of 226: the best 5-neighbour box so far, 194 (86%).
+- Fairness note: the last 32 × 2 × 8 run ran alone for its final minutes, with both cores. It scored lowest (189).
+
+### (B) Filming the cube (30 snapshots of one 900 s run) [LIT]
+- After every reheat the cube is a cloud: every layer along every axis holds 20–50 of 64 balls.
+- **Late in each round it breaks the symmetry**: it picks one axis, empties one or two layers there (down to 3–6 balls) and fills others to 60–64 of 64, which is a slab. It picked y, then x, x, z in the four rounds. The slab appears only about 170 s into a 232 s round.
+- The ring's plug is there from the first snapshot after a reheat. **The ring box breaks the symmetry for the chain; the cube must spend its round doing it.** This replaces "a free plug" as the read of why the ring wins at equal time [AMBER, one film each].
+- The film's run reached 243.
+
+**LEDGER v0+130:** about 17 calls (9 waits). Runner: 9 × 900 s on 2 cores, 30 snapshots. Polisher: a 12-bead stream on the 263. I-13 ring referee ×3 (check, seal, known-bad). Python: profiles, one permutation test. **Waste:** none beyond waiting.
