@@ -488,3 +488,38 @@ Cost: about 242M VM steps (161M + 81M).
 3. n/s/e/w at t = 4.8: the energy splits like the held ring of v0+4. Most is in the "in" side (inner, near the axis), because friction is 76% inner there.
 
 **Known-bad control:** rest with the push off (strength 0), 5 steps. It must stay exactly zero; anything else means the solver makes something from nothing.
+
+## v0+15 result (2026-12-06)
+**Run:** from rest (zero everywhere), whole pinned push at strength 4, coarse grid, to t = 4.8. Energy is reported as a share of the starting ring's energy E₀.
+
+| t | 0 | 0.4 | 0.8 | 1.2 | 1.6 | 2.0 … 4.8 |
+|---|---|---|---|---|---|---|
+| E / E₀ | 0.000 | 0.575 | 0.785 | 0.815 | 0.818 | 0.818 (flat) |
+
+- **Maximum:** 81.78%. No overshoot and no swing.
+- **Second half:** mean dE/dt ÷ mean D = −4.5 × 10⁻⁶. Drive power at the end 0.25324, D 0.25324, ring centre 1.114.
+- **Compared with the hold that started from the full ring (bk4f, t = 2.4):**
+  - energy: 81.77% both times;
+  - final state: largest difference 2.4 × 10⁻⁴, relative difference 9.5 × 10⁻⁶.
+  - It is the same state, reached from opposite ends.
+
+**n/s/e/w split** of the energy around the core (s = 0.4, z = 1), in 90° quadrants (N up, S down, E out, W in toward the axis):
+
+| state | N | S | E | W |
+|---|---|---|---|---|
+| starting ring | 34% | 34% | 8% | 24% |
+| from rest, t = 0.4 | 41% | 26% | 9% | 23% |
+| from rest, t = 1.2 and t = 4.8 | **50%** | 21% | 8% | 21% |
+
+The quadrant sum matches E to 3 digits.
+
+**Calls:**
+1. **LIT.** The same level: 81.77% from rest and 81.77% from the full ring. One attractor.
+2. **LIT.** It comes up from below and never goes above 85%. It is monotone and reaches 81.5% by t = 1.2.
+3. **DEAD.** "Most of the energy sits in W (in)." Most sits in **N (up)**, at 50%. The held ring leans forward into the direction it travels, and its centre rides at 1.11.
+
+**Control LIT:** rest with the push off stays exactly 0 (largest |X| = 0) for 5 steps.
+
+**Reading:** the simplest start is the cleanest test. The hold is a property of the push alone, not of the starting state. And starting from rest it reaches the level with no swing.
+
+**Cost:** about 168M VM steps (161M + 7.5M for the control). The quadrant split cost 0.7M.
