@@ -203,3 +203,31 @@ The split is measured as in v0+6, against the shifted target.
 - This retracts part of v0+6's AMBER line "the push halves the drift". The free run's extra shape loss is translation, which costs no energy, plus reshaping, which is the part that costs.
 
 Cost: about 85M VM steps.
+
+## v0+8 (2026-12-06): where the flow eats the ring (`map.py`, `trmap.py`, `resid.py`)
+Per-cell contributions to the flow and friction losses in the steady strength-4 state (coarse grid, 7 × 16).
+- **Control (LIT):** the cell maps sum exactly to the v0+6 totals: flow 0.240818 and friction 0.311610, to every digit.
+
+**The flow map is a dipole.**
+- It eats shape below the ring's centre, on the dark side: +0.598, peaking at s = 0.5, z = 0.875.
+- It rebuilds shape above, on the light side: −0.357, peaking at s = 0.375, z = 1.375.
+- Net: 0.241.
+
+**The dipole is mostly the ring trying to move.**
+- Correlation with a pure upward shift of the starting shape: 0.80, at a fitted speed of 0.26.
+- A pure shift sums to zero in this projection (−1.4e-16), so the dipole costs nothing net (LIT).
+- This confirms v0+7, "travel is free", and explains the picture: the bulk of the map is the ring's self-propulsion, which the push holds back at zero net cost.
+
+**The real leak is the residual** after removing the shift pattern (LIT):
+
+| | inner (s ≤ 0.375) | outer |
+|---|---|---|
+| dark side (below centre) | **+0.181** | **+0.113** |
+| light side (above centre) | −0.041 | −0.012 |
+
+- The whole net loss is on the dark side: 0.294, with the light side regaining 0.053.
+- Inner beats outer, 0.18 against 0.11.
+- The flow reshapes the ring by eating its dark, inner part, the outlet near the core. This is the same side that driving alone worked on in v0+1 (LIT, consistent).
+- Friction, by comparison, is 76% inner and split about evenly between the two sides.
+
+Cost: about 1.4M VM steps.
