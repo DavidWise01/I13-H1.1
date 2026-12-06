@@ -671,3 +671,24 @@ The 9 bodies' mean distance from the core every 3 time units is printed with the
 **Unexpected (LIT on these runs):** held nearer the core, the bodies lap the axis about 35% faster (1.29 against 0.96). The swirl is stronger near the core.
 
 **Cost:** about 1.37B VM steps. That is 4 runs of about 342M each; one was an exact repeat made while cutting the I/O, and it reproduced every printed digit.
+
+## v0+19 call (written before the runs, 2026-12-06): 27 bodies, one full lap, then one arcsecond over
+**The brief, as written:** "{{ 1 body strong , 1 body medium , 1 body weak {{ x 3 }} ^ 3 = 27 , one full hamilton then move one arcsecond and repeat"
+
+**Reading (flagged, best guess):**
+- **27 bodies** = 3 sectors × 3 trios per sector × 3 bodies per trio.
+  - Sectors: centres 59.75°, 179.5° and 299.75°, as in v0+18.
+  - Trios sit at 0.05, 0.10 and 0.15 out from the core.
+  - Each trio has one **strong**, one **medium** and one **weak** body, with gravitational strengths G m = 0.01, 0.001 and 0.0001.
+- **Forces:** each body feels softened gravity from all 26 others, flow drag (τ = 0.05) and the singlet pull (K = 0.03).
+- **"One full hamilton"** is read as one full lap round the axis: t = 12, from v0+18's 1.29 laps per 15.
+- **"Move one arcsecond and repeat":** the whole start is turned one arcsecond (π/648000 rad) about the axis and run again.
+- **Sweeping all 1,296,000 arcseconds would cost about 10¹⁵ VM steps.** Before buying it, the first-principles point is this: the flow, gravity and singlet are all unchanged by turning about the axis, so every arcsecond run should be the first run turned. One repeat tests that. If it holds, the other 1,295,999 add nothing.
+
+**Calls:**
+1. **Symmetry:** the turned run, turned back, matches the first to better than 10⁻⁹ at every snapshot. Rounding is not amplified within one lap.
+2. Each trio pulls in around its strong body: every trio ends smaller than its starting size.
+3. The singlet holds the bodies at a mean distance of 0.15–0.25 from the core at the end.
+4. All 27 bodies' laps agree within 5%.
+
+**Control that must make noise:** the same comparison without turning back must show the arcsecond itself, ≈ s × 4.85 × 10⁻⁶ ≈ 3 × 10⁻⁶. That is at least 1000× above the symmetry residue, which proves the comparison can see one arcsecond.
