@@ -87,3 +87,18 @@ Cost: about 325M VM steps (4 runs × ~81M).
 
 ## v0+3 criterion (written before the scan, 2026-12-06)
 Both-halves drive at strengths 1, 2 and 3, on the coarse grid, t = 2.4 (60 steps). The test is the same as v0+2: **held** if, at the end, |dE/dt| < 2% of the friction D and the energy kept is ≥ 80%. The weakest held strength is the answer. If none is held, the answer is "between 3 and 5", because strength 5 held at 85.3% in v0+1.
+
+## v0+3 result (2026-12-06)
+| both-halves drive | energy kept at t = 2.4 | dE/dt as a share of friction D | ring centre z (end) | held? |
+|---|---|---|---|---|
+| 1 | 50.3% | −4.5% (still draining) | 1.21 | no |
+| 2 | 67.3% | −0.02% (steady) | 1.18 | no: steady but below 80% |
+| 3 | 76.4% | +0.01% (steady) | 1.14 | no: steady but below 80% |
+| 5 (v0+1) | 85.3% | steady | 1.095 | **yes** |
+
+- **By the criterion written first: none of 1–3 holds. The answer is "between 3 and 5"** (LIT).
+- From strength 2 up the toroid **is** steady: it spins forever, but at a lower energy. The 80% bar is what fails.
+- The steady energy kept fits f(κ) ≈ κ/(κ + c) with c ≈ 0.86–0.97, the toroid's own run-down rate. A drive at strength κ against a natural decay rate c settles at the fraction κ/(κ + c). On that fit, 80% needs κ ≈ 4c ≈ 3.6–3.9 (AMBER, fitted from three points).
+- Reading: a weak both-halves drive is enough to keep it spinning at all (from strength 2), but holding 80% of its starting spin costs about strength 4.
+
+Cost: about 245M VM steps (3 runs × ~81M).
