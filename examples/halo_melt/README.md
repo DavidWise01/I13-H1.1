@@ -36,3 +36,27 @@ Halo swirl speed far from the ring (z = 3), start → end, compared with the lev
 - LIT: the halo doesn't change how the ring travels. The centroid ends at z = 1.46074 with the halo and 1.46065 without.
 
 Cost: about 1.40G VM steps (1.36G for the run, 36M for readings and power checks), plus one failed launch (the halo taper called a function the solver library doesn't have).
+
+## v0+1 (2026-12-06): the halo alone, to find the extra wear (`alone.py`)
+With no ring, the halo is the same at every z. The tilting term and the stream function then stay exactly zero, and the solver reduces to G_t = νE²G down a single column.
+
+**Check:** the full wide-tube solver, run 2 steps on the halo alone, gives η = 0 exactly, zero spread in z, and a difference of 0.0 from the one-column run (LIT).
+
+Speed lost at s = 1 over t = 0.8:
+
+| run | lost | stamp |
+|---|---|---|
+| ideal flat swirl, 1 − e^(−νt/s²) | 0.80% | level 0 |
+| halo alone, axis taper 0.3 (as run in v0) | 1.04% | LIT |
+| halo alone, axis taper 0.15 | 0.88% | LIT |
+| free vortex alone, same tapers (control; ideal 0) | 0.53% | LIT |
+| known-bad: ordinary Laplacian instead of E² | −0.85% (the halo speeds up) | LIT (noise) |
+| halo with the ring (v0, far from the ring) | 1.59% | LIT |
+
+**The wear budget at s = 1:** 0.80 (ideal friction) + 0.24 (the axis taper) + 0.55 (the ring's flow rubbing the halo) = 1.59%.
+- About two-thirds of the excess is the ring, and one-third is the taper.
+- Narrowing the taper to 0.15 cuts its share from 0.24 to 0.08.
+- The free-vortex control isn't zero. Its 0.53% comes from the same tapers bending its profile, which confirms the taper is a real, separate cause (LIT).
+- Verdict: both suspects are guilty, the ring more than the taper. "If it still wears 2×" doesn't apply: alone, it wears 1.3× the ideal rate, and 1.1× with the narrower taper.
+
+Cost: about 79M VM steps.
