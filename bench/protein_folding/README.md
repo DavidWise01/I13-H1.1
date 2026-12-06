@@ -3254,3 +3254,32 @@ Calls were written and committed before any run (`archive/ring/w31_calls.md`, co
 - `--out` ends the single shared /tmp file that once let a polish loop copy a stale result.
 
 **LEDGER v0+127:** about 16 calls. Runner: 12 × 300 s on 2 cores, plus 2 lost runs (~600 s each, the hang). Polisher: one 14-bead stream, one pair-6 pass, five 8–9-bead passes, two known-bads. I-13: ring referee ×2. **Waste:** the hung first launch (~600 s, two cores); one wait that overran its call.
+
+---
+## v0+128 (2026-12-06): at 900 s the ring pulls clear of the cube and the block; the thin box reaches 188 and is sealed (BOOK 28, 29)
+
+Calls committed before any run (`archive/ring/w32_calls.md`, be6fabf). **Scored: (A) "still a dead heat" MISSED, the ring separated; "every thick box rises 3+" MISSED, the cube rose 1; "nothing beats 257" held. (B) "thin 189–195" MISSED (188); "reaches 200" correctly unlikely; "polishing gains nothing" held. (C) seal held, the 188 claim refused held (and then a real 188 appeared).**
+
+### (A) The longer fair race: 3 runs × 900 s per box, straight start, same runner and moves [LIT]
+
+| box | 300 s (v0+127) best | 900 s runs | best | mean |
+|---|---|---|---|---|
+| 32 × 4 × 4 ring | 245 | 248, 249, 251 | **251** | 249.3 |
+| 16 × 8 × 4 block | 243 | 247, 243, 246 | 247 | 245.3 |
+| 8 × 8 × 8 cube | 244 | 245, 245, 245 | 245 | 245.0 |
+| 64 × 4 × 2 thin (ceiling 226) | 187 | 184, 186, 188 | 188 | 186.0 |
+
+- **All three ring runs beat all six cube and block runs.** If box shape did not matter, the ring taking the top three of nine has a chance of 1 in 84 (C(9,3)). Not proof from three runs, but the dead heat at 300 s was a too-short race [ring ahead at 900 s: LIT for these runs; "box shape doesn't matter": DEAD at 900 s].
+- My read: in the ring a plug shows only two small end faces, and the search can grow it layer by layer; the cube and block have to build a compact shape with more skin. The gap opens with time because growing a plug is a long, steady job.
+- The cube's three 245s are three different folds (hashes 0f43…, 2e1c…, 55a7…): a plateau, like the 256 plateau.
+- Still below the long-searched records: ring 257, cube 256.
+
+### (B) The thin box's longer search [LIT]
+- 900 s runs gave 184, 186 and **188**, a new best (was 187); 83% of its ceiling of 226, the same share as at 300 s.
+- Polishing: the 188, every window of 2–12 beads (575,454 re-threadings): gain 0. The three thick winners, every window up to 9 beads: gain 0.
+
+### (C) Sealed in the record book [LIT]
+- **BOOK 28: `thin64x4x2_187 187 … judge=187 mirror=187`.** Known-bads refused: a claim of 188 for it ("judge says 187"); the same fold read in the 32 × 4 × 4 box ("illegal fold").
+- **BOOK 29: `thin64x4x2_188 188 9c7f04b894c97710 judge=188 mirror=188 chain=fc652ad0fd687f1f`.**
+
+**LEDGER v0+128:** about 14 calls (9 of them waits). Runner: 12 × 900 s on 2 cores (10,800 core-seconds). Polisher: one 12-bead stream, three 9-bead passes. I-13 ring referee ×4 through the book. **Waste:** one result read made while the last two runs were still going (re-read).
