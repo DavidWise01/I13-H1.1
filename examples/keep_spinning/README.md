@@ -620,3 +620,26 @@ All runs: τ = 0.05, dt = 0.01, t = 30. The pair distance at the start is 0.050.
 - **LIT:** gravity holds the trio together, but the trio as a whole is still flung out, the same as the unbound one. The ring sets where the trio goes; gravity sets only its shape.
 
 **Cost:** about 373M VM steps (103M + 115M + 96M + 59M). Runs are split into 15 programs each to stay under the 8M ceiling.
+
+## v0+18 call (written before the runs, 2026-12-06): nine bodies in three sectors, cardinal kicks, and a singlet
+**The brief, as written:** "9 bodies 3 x 3 x 3, starting at 0-119.50 119.50-239.5 239.5-360 + directions {{x,y:z}}^2 + cardinal u/d l/r, 16 foundational particles and 1 singlet"
+
+**Reading (flagged, best guess):**
+- **9 bodies** = three trios, one in each sector of the toroidal angle φ: 0–119.5°, 119.5–239.5° and 239.5–360°.
+  - Sector centres: 59.75°, 179.5° and 299.75°. The sectors are unequal by half a degree, kept as written.
+  - "3 × 3 × 3" is read as 3 sectors × 3 bodies × 3 coordinates.
+  - Each trio is the v0+17 triangle (side 0.05, s = 0.6, z = core level).
+- **Directions:** each body starts with the local flow velocity plus a cardinal kick of 0.1. The kick is up (+z), down (−z), left (in, −s) or right (out, +s), cycling u, d, l, r over the 9 bodies.
+- **Gravity:** softened Newtonian gravity between all 9 bodies (G m = 0.01), plus flow drag with τ = 0.05, as in v0+17.
+- **"16 foundational particles and 1 singlet":** this is the count of the standard particle table (12 matter particles + 4 force carriers + 1 scalar).
+  - The build has 9 bodies, so I can't map 16 onto it. The 16 is recorded, not modelled.
+  - The **singlet** is modelled as **one field that every body couples to the same way**: the ring's own pull toward its core circle (s = 0.5, z = 1.125), F = −K r̂ / r with K = 0.03. That strength matches the outward fling at r = 0.1. This is an analogy in role only (AMBER), not a claim about that particle.
+- **Run:** t = 15 (half of v0+17), to keep the spend down.
+
+**Calls:**
+1. Every trio stays bound: its largest size never goes above 1.5× its start.
+2. The trios stay separate: the smallest distance between bodies of different trios stays above 0.5.
+3. The kicks wash out: the three trios' laps round the axis agree within 5% by t = 15.
+4. Without the singlet, the bodies drift out to about 0.3 from the core by t = 15, as in v0+17. With the singlet, they stay within 0.15.
+
+**Known-bad control:** the singlet reversed (K = −0.03). The bodies must end further out than without it.
