@@ -643,3 +643,31 @@ All runs: τ = 0.05, dt = 0.01, t = 30. The pair distance at the start is 0.050.
 4. Without the singlet, the bodies drift out to about 0.3 from the core by t = 15, as in v0+17. With the singlet, they stay within 0.15.
 
 **Known-bad control:** the singlet reversed (K = −0.03). The bodies must end further out than without it.
+
+## v0+18 result (2026-12-06)
+Three runs, t = 15, about 342M VM steps each. The trios' starting size is 0.050.
+
+| run | largest trio size (trio 1/2/3) | closest bodies of different trios | laps round the axis (9 bodies) | distance from the core at t = 15 (9 bodies) |
+|---|---|---|---|---|
+| no singlet | 0.050 / 0.050 / 0.050 | 0.459 | 0.948–0.965 | 0.419–0.448 |
+| **singlet K = 0.03** | 0.050 / 0.050 / 0.050 | 0.542 | **1.277–1.299** | **0.188–0.216** |
+| singlet reversed, K = −0.03 (known-bad) | 0.050 / 0.050 / 0.050 | 0.393 | 0.949–0.969 | **0.454–0.498** |
+
+The 9 bodies' mean distance from the core every 3 time units is printed with the run log.
+
+**Calls:**
+1. **LIT.** Every trio stays bound: no trio ever grew beyond its starting size, in any run.
+2. **Split.**
+   - "Trios stay more than 0.5 apart" is **DEAD** without the singlet: they came within 0.459.
+   - It is **LIT** with the singlet: 0.542.
+3. **LIT.** The kicks wash out: all 9 bodies agree on their laps within 2% (0.948–0.965 without the singlet, 1.277–1.299 with it).
+4. **DEAD on both numbers.**
+   - Without the singlet, the bodies drifted to 0.42–0.45, not 0.3. The kicks speed up the fling.
+   - With the singlet, they reached 0.19–0.22, not within 0.15.
+   - The singlet does halve the drift.
+
+**Control LIT:** the reversed singlet ends furthest out (0.45–0.50).
+
+**Unexpected (LIT on these runs):** held nearer the core, the bodies lap the axis about 35% faster (1.29 against 0.96). The swirl is stronger near the core.
+
+**Cost:** about 1.37B VM steps. That is 4 runs of about 342M each; one was an exact repeat made while cutting the I/O, and it reproduced every printed digit.
