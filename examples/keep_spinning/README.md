@@ -62,3 +62,8 @@ Cost: about 2.04G VM steps: four runs at about 510M each, plus readings.
 - AMBER: the dark-only run hasn't settled. It overshot to 117% and is still coming down, so its steady level is not yet known.
 
 Cost: about 250M VM steps.
+
+## v0+2 criterion (written before the scan, 2026-12-06)
+Dark-half drive at strengths 0.5, 1, 2 and 3, on the coarse grid, t = 2.4 (60 steps).
+The toroid counts as **held** if, at the end, |dE/dt| < 2% of the friction D and the energy kept is ≥ 80% of the start. That is the level the full drive held in v0.
+The **weakest held strength** is the answer. If none is held, the answer is "above 3".

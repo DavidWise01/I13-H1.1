@@ -38,6 +38,9 @@ def sim(kap,which,nsteps,tag):
     return dict(h=hist,halves=halves,vm=S.vm,tag=tag)
 if __name__=='__main__':
     job=sys.argv[1]
+    if job.startswith('dk'):
+        k=float(job[2:]); out=sim(k,'dark',60,job); json.dump(out,open(f'q_{job}.json','w')); h=out['h']
+        print(job,'kept',h[-1][1]/h[0][1],'dEdt',h[-1][3],'D',h[-1][2],'halves',out['halves'],'vm',out['vm']); sys.exit()
     cfg={'light':(5,'light'),'dark':(5,'dark'),'both':(5,'both'),'off':(0,'both'),'bad':(-5,'light')}[job]
     out=sim(cfg[0],cfg[1],40,job); json.dump(out,open(f'q_{job}.json','w'))
     h=out['h']; print(job,'kept',h[-1][1]/h[0][1],'Pin',h[-1][3]+h[-1][2],'D',h[-1][2],'halves',out['halves'],'vm',out['vm'])
