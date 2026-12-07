@@ -3468,3 +3468,10 @@ Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored:
 - **In all ten 267s: exactly one stretch of chain crosses the stripe (beads 221–222), and 0 hugs join the two sticky blocks.** The two blocks are held together by one tie of 3 bonds. Beads 0–220 on one side, 223–299 on the other.
 - The tie is a straight rod along the ring: beads 218–226 run x = 5 … 12 at one place in the cross-section, sequence H H H P P H H (as bits 111 00 11). The "00" — the two plain beads — sit one in each stripe slice (8, 9).
 - Sticky split at the tie: 108 before, 44 after = 71 : 29, the same split the lamella share gave (v0+133). One cut, two measures, one number.
+
+---
+## v0+139 (2026-12-07): the tie, tested three ways
+- **(1) Cut test [LIT]:** a cut between beads 221 | 222 leaves **0 hugs** across, in all ten 267s. Known-bad cuts at bead 150 and 75 leave 45–58 and 45–53: the test can fail, and does where it should.
+- **(2) Ties in other folds [LIT]:** independent ring folds (245+) cross each stripe with **1–7 ties, mostly 2–3**; only one independent fold (w32 r1, 248) uses a single tie. Every descendant of the 257 uses the same single tie (beads 218–226, HHHPPHH or HHHPPHHH). One tie is this lineage's habit, not a rule. The single-tie lineage is the one that reached 257–267; multi-tie folds top out at 251 — a correlation tangled with lineage [AMBER].
+  - **Every tie in every fold crosses on a plain run of at least 2 (PP or longer); none on a single plain bead [LIT].**
+- **(3) The pattern [AMBER]:** HHHPPHH occurs 3 times in the chain (beads 92, 218, 288); the tie uses 218. The chain's bits offer three places; something else picks one. (HPPH: 26 times; PP: 70.)
