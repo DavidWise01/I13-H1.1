@@ -201,3 +201,14 @@
    - The one that moves sits at (N + 3)/2 in both runs: (105 + 3)/2 = 54 and (165 + 3)/2 = 84. That pattern rests on two cases only, so it is **AMBER**.
 
 **Control LIT:** with sides that share a factor, one pointer reaches only a third of the cells.
+
+## v0+5 call (written before the run, 2026-12-07): settle the moving bench
+**Setup:** the same three runners and rule as v0+3, on 3 × 5 × 13 (195 cells) and on 3 × 7 × 11 (231 cells). Every toroid so far has had 3 as a factor, and both new ones do too, so the speed-3 lane stays.
+
+**Calls:**
+- **195 cells:** beat 195, benches **0, 6 and 99** = (195 + 3)/2, and no slice leaks.
+- **231 cells (the other control for the rule):**
+  - The early benches 0 and 6 survive.
+  - If the moving bench depends on size alone, it lands at **(231 + 3)/2 = 117**.
+  - If it lands anywhere else, the rule depends on the 5-circle, and the (N + 3)/2 pattern is DEAD.
+- **Generic, both sizes:** the beat equals N, and exactly one speed-3 holder exists at every tick.
