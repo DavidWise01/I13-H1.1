@@ -36,3 +36,34 @@
      - sector 3 hosts a push and cools.
 
 **Control that must make noise:** flip quad b to push. The light half then nets two pushes, and ΔT_LD must jump to many times the largest Kelvin-only value.
+
+## v0 result (2026-12-07)
+- **Solver:** Gauss–Seidel, 200 sweeps per codon, one codon per program.
+- **Cost:** about 122M VM steps per mode, 367M for all three modes.
+- **Output:** each mode's rows are in `q_<mode>.json`. A row holds ΔT_LD, the sector spread, the largest residual, and T for nodes a, b, c, d, s1, s2, s3.
+
+| mode | largest \|ΔT_LD\| over 81 codons | largest residual | sector spread, 15 balanced codons | sector spread, 66 unbalanced codons |
+|---|---|---|---|---|
+| Peltier only (Π = S·T₀) | **3.4 × 10⁻¹¹** | 3.5 × 10⁻¹⁰ | (Joule only) | up to 0.308 |
+| **Kelvin + Peltier** (Π = S·T) | **6.3 × 10⁻⁷** (at the residual floor) | 7.0 × 10⁻⁶ | 0.0026–0.0051 | **0.215–0.612** |
+| control, quad b flipped to push | **0.89** | 1.3 × 10⁻⁴ | — | — |
+
+**The brief's codon (a→1, b→2, c→3, d→1), Kelvin + Peltier:**
+- Light quads: T_a = T_c (dark quad) = 1.589; T_b = T_d = 1.271.
+- Sectors: s1 = 1.409, **s2 = 1.525 (warm)**, **s3 = 1.307 (cool)**.
+- ΔT_LD = 0; ring spread = 0.218.
+
+**Calls:**
+1. **LIT.** With Peltier alone, ΔT_LD = 0 for all 81 codons (to 10⁻¹¹).
+   - With Kelvin added, ΔT_LD stays at the convergence floor (≤ 6 × 10⁻⁷, against residuals of 7 × 10⁻⁶). "Kelvin decides Q1" is therefore moot: **Q1 is "no" for every codon.**
+   - Kelvin does change the machine in another way: it warms the whole machine (codon 21's temperatures rise by about 0.3). With Π = S·T, the hot end gives out more than the cold end takes in, and that difference is the work the current does.
+2. **Split.**
+   - As written (gradient > 10⁻⁹), Q2 is "yes" for all 81, so the call is **DEAD**. I forgot that Joule heat alone sets up a small ring gradient wherever the legs land unevenly.
+   - The **15 / 66 split is exact** on the physics. The 15 codons whose sectors are Peltier-balanced sit at 0.003–0.005 (Joule only). The 66 unbalanced ones sit at 0.215–0.612, a gap of more than 40×. But that threshold was chosen after the run, so this part is **AMBER**.
+
+**Control LIT:** flipping quad b to push drives ΔT_LD up to 0.89 and turns Q1 to "yes" for all 81.
+
+**The answer to "→ {}":** the yes/yes set is **empty**, {}. The program moves heat round the ring (66 of 81 codons), but never toward the light or the dark. The reason:
+- Each half holds one push and one pull, and every quad touches every sector equally.
+- So where a couple lands never steers heat between the halves.
+- Moving heat toward the light needs a half with two pushes, which is exactly what the control did.
