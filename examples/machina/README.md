@@ -61,3 +61,28 @@
 4. **Speeding up forever** (V = 1, 2, 3, 4 …, so P runs through the triangular numbers): T mod 3 only ever hits {0, 1}, T mod 5 only {0, 1, 3}, and T mod 7 only {0, 1, 3, 6}. So the state reaches exactly 2 × 3 × 4 = **24** cells, never more, and repeats every 210 ticks.
 
 **Control that must make noise:** a 3 × 3 × 5 torus (two sides share the factor 3). There, diagonal motion at V = 1 can't fill it: it reaches only 15 of 45 cells.
+
+## v0+1 result (2026-12-07)
+`motion.i13`, one run: 536,628 VM steps. Output is in `motion.out`.
+
+| check | result |
+|---|---|
+| motion V = 1, 2, 3, 3 from 0: positions | 0, 1, 3, 6, 9 → (0,0,0), (1,1,1), (0,3,3), (0,1,6), (0,4,2) |
+| cruise at V = 3: ticks to home / cells visited / cells off the x = 0 slice | **35 / 35 / 0** |
+| cruise at V = 1: ticks to home / cells visited | **105 / 105** |
+| speeds 1–104 that fill all 105 cells | **48** |
+| speed up forever (triangular): cells ever reached / period | **24 / 210 ticks** |
+| control, 3 × 3 × 5 torus, diagonal walk: cells reached of 45 | **15** |
+
+**Calls:**
+1. **LIT.** The motion makes the brief's vectors. 0 and 1 land on the diagonal itself; from 3 on, the brace wraps them.
+2. **LIT.** Cruising at 3 locks the state into one 5 × 7 slice (x stays 0): 35 cells, home after 35 ticks. 3, 6 and 9 are all multiples of the 3-cell circle, so they never move x.
+3. **LIT.** 48 of the 104 speeds fill the torus.
+4. **LIT.** Speeding up forever reaches exactly 24 cells (2 × 3 × 4) and repeats every 210 ticks.
+
+**Control LIT:** sides that share a factor (3 × 3 × 5) let the diagonal reach only 15 of 45 cells.
+
+**Reading:**
+- One state and one rule are enough to make a stateful toroid.
+- The speed decides whether the motion fills the whole torus or locks into a slice of it. Speeds that share a factor with a side lock in.
+- The brief's 3-6-9 cruise is exactly such a lock: it rides one slice of the toroid forever.
