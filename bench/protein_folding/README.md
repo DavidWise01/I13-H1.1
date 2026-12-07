@@ -3340,3 +3340,26 @@ Calls committed before any run (`archive/ring/w34_calls.md`, 2c5a81a). **Scored:
 - The film's run reached 243.
 
 **LEDGER v0+130:** about 17 calls (9 waits). Runner: 9 × 900 s on 2 cores, 30 snapshots. Polisher: a 12-bead stream on the 263. I-13 ring referee ×3 (check, seal, known-bad). Python: profiles, one permutation test. **Waste:** none beyond waiting.
+
+---
+## v0+131 (2026-12-07): warm and settle again: the ring climbs 263 → 265 → 267 (BOOK 31, 32); the cube's 256 does not move; the "wall" is a lamella
+
+Calls committed before any run (`archive/ring/w35_calls.md`, 48b7412). **Scored: (A) "at least one beats 263" HELD (265, 267); "any reaches 270" correctly unlikely. (B) "at least one beats 256" MISSED; "all three come back to 250+" HELD. (C) "a wall in most good ring folds" HELD (43 of 46); "more common higher up" HELD (every fold from 252 up).**
+
+### (A) From the 263, three 900 s runs at heat 0.4 [LIT]
+- **265, 263, 267.** The 265 (122 beads moved): I-13 legal, **BOOK 31**; a claim of 266 refused. The 267 (142 beads moved from the 263, 124 from the 265): I-13 LEGAL = 1, CONTACTS = 267, **BOOK 32, `ring32x4x4_267 267 412f22f1dde5f81c judge=267 mirror=267 chain=49656defd777d32c`**; a claim of 268 refused.
+- The ladder so far: 257 → 263 → 265 → 267, each by melting the best a little and letting it settle. 34 short of the ceiling of 301. Ring folds; the cube record stays 256.
+- **Lost runs, caught by me:** the first third pair (ring and cube) was stopped while I was paused and wrote nothing (the runner writes only at the end). Both were rerun with new seeds (41106, 41107); the 267 came from the rerun.
+
+### (B) From the cube's 256, three 900 s runs at heat 0.4 [LIT · missed]
+- Best in all three: the 256 itself (never beaten). Their best folds after leaving the start: 254, 255, 256, 256, 255. The two away-256s are 30 and 32 beads from the record (see the check output in the commit for whether they were already among the known plateau folds).
+- The trick that lifted the ring did not lift the cube. My read: the cube must re-choose its slab axis after every partial melt (v0+130's film), the ring never has to [AMBER].
+
+### (C) The wall of plain beads is a lamella [LIT for the count, AMBER for the reason]
+- **Name, STOP-FLAG-INFORM on my own word:** "wall" → **lamella**; whole layers of one kind sorted between layers of the other is **lamellar microphase separation**, what chains of two bonded kinds of bead do when they cannot fully separate.
+- Lamella = a layer inside the plug with 8+ balls and no sticky ball, sticky layers on both sides. **43 of 46 distinct 32 × 4 × 4 folds scoring 248+ have one; every fold from 252 up does.** Many are relatives of the 257 lineage; across separate fresh runs, 6 of 8.
+- Not one long plain stretch parking: the 263's lamella holds beads 35–51, 79–80, 221–222, 252–265 and 291–296. The chain's longest plain run is 6 (192–197).
+- Why, from the faces: a 4 × 4 wrap-around cross-section has no "outside" beside the plug. Plain balls mixed into a layer meet sticky ones sideways (up to 4 in-layer faces); sorted into their own layer they meet them only along the ring. Measured: the 263 (with lamella) wastes 46 sticky faces sideways on plain balls and 16 along the ring; a 248 without one wastes 67 and 24 [one pair: AMBER].
+- The 265 and 267 keep it (layers 8, and 8–9).
+
+**LEDGER v0+131:** about 13 calls (6 waits). Runner: 6 × 900 s on 2 cores, plus 2 lost runs (~900 s each, both cores) rerun. I-13 ring referee ×5 (2 checks, 2 seals, 2 known-bads… one shared). Python: lamella census over 46 folds, face directions. **Waste:** the two lost runs.
