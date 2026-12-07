@@ -3447,3 +3447,9 @@ Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored:
 - **The 267: 18 of the 32 slices hold sticky beads; 7 are sticky-rich (12+ of 16); 1 is all sticky (16 of 16).** Per slice, around the ring: 6, 2, 1, 10, 11, 12, 12, 8, 0, 0, 7, 16, 15, 5, 1, then 12 empty slices (0 beads), then 12, 12, 12, 4, 6. (Slices 8–9 hold beads but none sticky: the stripe.)
 - Straight lines of 4 sticky beads inside a slice: 41 of 256 possible.
 - Across all ten 267s: 17–18 slices with sticky, 7 sticky-rich, 1 all-sticky in every one; 38–43 lines of 4. The count is a plateau trait, not one fold's accident.
+
+---
+## v0+136 (2026-12-07): the 267 cut into 17.5-bead chunks (his request) [LIT]
+- STOP-FLAG-INFORM: a bead cannot be split, so 17.5-bead chunks are chunks of 17 and 18 alternating, cut at floor(17.5·k) (a Beatty sequence): 0, 17, 35, 52, 70, … 297. That makes 17 chunks of 17–18 beads and a 3-bead stub (297–299). (First stated as a 2-bead stub in the reply; corrected before shipping.)
+- Each chunk lands in 2–7 neighbouring slices of the ring (most in 3–5): the chain lays itself down chunk by chunk, roughly in order around the ring. Chunks 1–5 fill slices 2–8; 6–11 cross the wrap (26–31 and 0–4); 12–13 cross the stripe (chunk 13, beads 210–226, spans slices 4–12, the main bridge over it); 14–18 fill slices 9–14.
+- Of the 267 hugs, 59 are inside a chunk and 208 between chunks (78%). Chunks 4, 5 and 13 make the most hugs with others (37 each); chunk 12 (only 4 sticky of 18) the fewest (10).
