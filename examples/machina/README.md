@@ -381,3 +381,29 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 4. The speed-4 holder never leaves its lane (p mod 4). The speed-7 holder leaves it every tick.
 
 **Control that must make noise:** all three at speed 4 must never meet.
+
+## v0+10 result (2026-12-07)
+`collide.i13`, one run: 162,879 VM steps. Output is in `collide.out`.
+
+| pair (by speeds held) | meetings in 240 ticks | benches | spacing |
+|---|---|---|---|
+| 7 with 1 (difference 6) | 12 | **17, 37, 57** | 20 |
+| 7 with 4 (difference 3) | 24 | **7, 27, 47** | 20 |
+| 4 with 1 (difference 3) | 12 | **7, 27, 47** | 20 |
+
+| check | result |
+|---|---|
+| beat (names ignored) | **60** |
+| speed-4 holder leaving its lane | **0** |
+| speed-7 holder changing lane | **240 of 240 ticks** |
+| control, all at speed 4 | **0 meetings** |
+
+**Calls:** all **LIT**.
+- The 7–1 benches are all ≡ 7 (mod 10). The 3-difference benches are all ≡ 7 (mod 20) for both pair types.
+- The beat is 60, the speed-4 lane holds, and speed 7 has no lane.
+
+**Unexpected (LIT):**
+- The 7–1 pair uses only **3 of its 6 allowed benches**, at spacing 20, not 10. The third runner's swaps thin it out.
+- All six benches together are **7, 17, 27, 37, 47, 57**, the same hexagon as v0+9's gap-6 run. Here they are split between pair types: the odd tens (17, 37, 57) for 7–1, and the even tens (7, 27, 47) for both 3-difference pairs.
+
+**Reading:** when the laws collide, the gcd law sets which cells can be benches. The swaps then choose which of them get used, and here they shared the hexagon out evenly.
