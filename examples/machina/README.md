@@ -264,3 +264,13 @@
 **Control LIT:** 3 × 5 × 7 still gives 0, 6, 54.
 
 **Reading:** the (N + 3)/2 bench is the speed-1 / speed-3 meeting point. It exists only when the size is odd, because only then can the parity of the gap between them change.
+
+## v0+7 call (written before the run, 2026-12-07): bring the bench back on the even track
+**Setup:** 30 cells. A (speed 3) starts at 0, B (speed 1) at 3, and C (speed 2) at 4. The A–B gap is now 3. Correction: that is still odd.
+
+**Flag, written before the run:** "start the speed-1 runner at cell 3" gives a gap of 3, which is odd, not even. The parity argument from v0+6 says that start must *also* never meet. Two runs, both called now:
+- **Run 1, B at 3 (as briefed):** the speed-1 and speed-3 holders never meet; no third bench.
+- **Run 2, B at 2 (even gap), C at 4:** they do meet, and a third bench appears. Every A–B meeting needs 2t ≡ 2 (mod 30), so t ∈ {1, 16}. With swaps involved the cell isn't fixed in advance, so it is called only as "appears".
+- Both runs: beat 30, the lane holds.
+
+**Control:** v0+6's start (gap 1), on disk: 0 speed-1/speed-3 meetings.
