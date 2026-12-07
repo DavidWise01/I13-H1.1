@@ -297,3 +297,14 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 - Odd gap: speed 1 and speed 3 never meet.
 - Even gap: they meet at **two** benches, opposite each other.
 - The odd-toroid bench at (N + 3)/2 is the case where those two collapse into one.
+
+## v0+8 call (written before the run, 2026-12-07): the gcd rule beyond 2
+**Setup:** a toroid of 60 cells (3 × 4 × 5, sides pairwise coprime). Two runners: A starts at 0 with speed 5, B starts at g with speed 1. They swap speeds when they land on the same cell. Every start gap g from 1 to 59 is run for 240 ticks. The speed-5 holder keeps p mod 5 fixed, because 5 divides 60.
+
+**Calls, from first principles:**
+1. The gap closes by 4 each tick, so the runners meet only when g is a multiple of 4. That holds for 14 of the 59 gaps.
+2. For those 14 gaps there are exactly **4 benches, 15 cells apart**. After each swap the gap opens by 4 per tick and closes again in 15 ticks, and both runners have then moved 15 cells (mod 60). 4 = gcd(4, 60).
+3. For the other 45 gaps: no meetings.
+4. The speed-5 holder never leaves its slice (p mod 5).
+
+**Control that must make noise:** gap 2 must give 0 meetings. It is one of the 45, and is singled out because last issue's rule would have let it meet.
