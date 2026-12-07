@@ -44,3 +44,20 @@
 - **The structure 0x00–0x0E is exactly right.** 15 = 3 × 5 with no shared factor, so a single register walking by ADD lives on a torus. Add one more cell (16 = 4 × 4) and that breaks.
 - **The brace is the wall.** With the wrap, the machine can't leave the torus; there is no fling. The flow's singlet (v0+18) was a soft brace: it halved the leak. Counting modulo 15 is a hard brace: the leak is zero by construction.
 - **Link to the flow (AMBER, by analogy):** the flow's measured winding was q ≈ 0.32, close to 1/3 but not equal. So a speck nearly closes after 3 loops round the tube, but not exactly, and over time it covers the whole surface. In the machine, the winding is exactly 3/5 and the walk closes after 15 steps, every time.
+
+## v0+1 call (written before the run, 2026-12-07): one stateful toroid, the motion makes the vectors
+**The brief:** "too many points. should be a stateful torroid right, motion makes the vectors".
+
+**Reading (flagged, best guess):**
+- **No pinned points.** One state moves on a 3-torus, and the vectors are where its motion takes it.
+- **The torus:** sides 3 × 5 × 7 = 105 cells. 3, 5 and 7 share no factor, so a single pointer P (counting mod 105) is a point (P mod 3, P mod 5, P mod 7) in x, y, z. That is v0's 3 × 5 machine with a third circle added.
+- **The state** is (P, V). Each tick: P ← P + V through the brace (mod 105), then V ← V + A.
+- **The brief's last vectors:** 0, 1, 3, 6, 9 means velocities 1, 2, 3, 3: speed up by 1 each tick until V = 3, then cruise. Moving by the same amount in x, y and z at once is the diagonal: neither horizontal nor vertical.
+
+**Calls:**
+1. The motion reproduces the brief's vectors as positions 0, 1, 3, 6, 9: in (x, y, z), (0,0,0), (1,1,1), then (0,3,3), (0,1,6), (0,4,2) once the brace wraps them.
+2. **Cruising at V = 3 can't fill the torus.** 3 divides the 3-cell circle, so x never changes. The state visits exactly **35** cells (one 5 × 7 slice) and is home after 35 ticks.
+3. Cruising at a speed sharing no factor with 105 fills all 105 cells and is home after 105 ticks. Of the speeds 1–104, exactly **48** do this (φ(105)).
+4. **Speeding up forever** (V = 1, 2, 3, 4 …, so P runs through the triangular numbers): T mod 3 only ever hits {0, 1}, T mod 5 only {0, 1, 3}, and T mod 7 only {0, 1, 3, 6}. So the state reaches exactly 2 × 3 × 4 = **24** cells, never more, and repeats every 210 ticks.
+
+**Control that must make noise:** a 3 × 3 × 5 torus (two sides share the factor 3). There, diagonal motion at V = 1 can't fill it: it reaches only 15 of 45 cells.
