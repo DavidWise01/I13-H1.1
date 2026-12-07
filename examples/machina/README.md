@@ -102,3 +102,34 @@
    - With names kept, the speeds only return after two swaps: **210 ticks**.
 
 **Control that must make noise:** both at speed 3, starting at 0 and 1 (different slices). The gap stays 1 forever, so they must never meet in 1000 ticks.
+
+## v0+2 result (2026-12-07)
+`two.i13`, one run: 192,072 VM steps. Output is in `two.out`.
+
+| check | result |
+|---|---|
+| first meeting | **tick 53**, at cell 54 = (0, 4, 5) |
+| second meeting | **tick 158** (105 later) |
+| meetings in 1000 ticks | 10 (every 105 ticks from 53; the last at 998) |
+| speeds just after the first swap | A = 1, B = 3 |
+| between meetings: cells A visits at speed 1 | **104** in the 104 ticks measured, plus the meeting cell on the 105th: all 105 |
+| between meetings: cells B visits at speed 3 / times B leaves its slice | **35 / 0** |
+| period, names kept | **210** |
+| period, names ignored | **105** |
+| control, both at speed 3: meetings in 1000 ticks | **0** |
+
+**Calls:**
+1. **LIT.** They first meet at tick 53, as worked out.
+2. **LIT.** After the swap, B (now at speed 3) never leaves its slice: 35 cells, 0 leaks. A (now at speed 1) covers the whole toroid before they meet again.
+   - The measuring window was one tick short (104 ticks). The 105th cell is the meeting cell itself.
+3. **LIT, with the refinement.**
+   - Ignoring which state is which, the motion repeats every 105 ticks.
+   - With names kept, it takes 210, because two swaps are needed to give each state its own speed back.
+   - They always meet at the same cell, 54.
+
+**Control LIT:** both at speed 3, they never meet in 1000 ticks. The gap between them never changes.
+
+**Reading:**
+- The two states pass the "lock" back and forth. Whoever holds speed 3 rides one slice; whoever holds speed 1 sweeps the whole toroid.
+- Every 105 ticks they meet at the same place and trade.
+- One meeting cell, one trade, one beat of 105.

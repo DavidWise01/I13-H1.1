@@ -1,0 +1,32 @@
+// machina v0+2: two states on the 3 x 5 x 7 toroid; when they land on the same cell they swap speeds.
+I NC <- 105
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def nz(I S, I k, I m, I c) { if k >= m { -> c } if S[k] > 0 { -> nz(S, k + 1, m, c + 1) } -> nz(S, k + 1, m, c) }
+// state array: [pa, va, pb, vb, meets, firstmeet, lastmeet, meetcell, secondmeet]
+def tick(I S, I t) { I pa <- brace(S[0] + S[1], NC)  I pb <- brace(S[2] + S[3], NC)  S[0] <- pa  S[2] <- pb
+  if pa == pb { I v <- S[1]  S[1] <- S[3]  S[3] <- v  S[4] <- S[4] + 1  if S[4] == 1 { S[5] <- t  S[7] <- pa } if S[4] == 2 { S[8] <- t } S[6] <- t } -> S }
+def run(I S, I t, I m) { if t > m { -> S } -> run(tick(S, t), t + 1, m) }
+I R1 <- run([0, 3, 1, 1, 0, 0, 0, 0, 0], 1, 1000)
+I MEETS <- R1[4]
+I FIRST <- R1[5]
+I SECOND <- R1[8]
+I LAST <- R1[6]
+I MEETCELL <- R1[7]
+// period: from the start, ticks until (pa, va, pb, vb) returns exactly (labelled), or as an unordered pair (unlabelled)
+def per(I S, I t, I lab) { S <- tick(S, t)  if lab > 0 { if S[0] == 0 { if S[1] == 3 { if S[2] == 1 { if S[3] == 1 { -> t } } } } }
+  if lab < 1 { if S[0] == 0 { if S[2] == 1 { if S[1] == 3 { if S[3] == 1 { -> t } } } } if S[0] == 1 { if S[2] == 0 { if S[1] == 1 { if S[3] == 3 { -> t } } } } } -> per(S, t + 1, lab) }
+I PERLAB <- per([0, 3, 1, 1, 0, 0, 0, 0, 0], 1, 1)
+I PERUNL <- per([0, 3, 1, 1, 0, 0, 0, 0, 0], 1, 0)
+// between the first and second meeting: cells visited by each state, and the speed-3 state's slices
+def cover(I S, I CA, I CB, I t, I m, I X) { if t > m { X[0] <- nz(CA, 0, 105, 0)  X[1] <- nz(CB, 0, 105, 0) -> X }
+  S <- tick(S, t)  CA[S[0]] <- 1  CB[S[2]] <- 1  if S[3] == 3 { if S[2] % 3 == X[3] { X[2] <- X[2] } if S[2] % 3 != X[3] { X[2] <- X[2] + 1 } } -> cover(S, CA, CB, t + 1, m, X) }
+I S53 <- run([0, 3, 1, 1, 0, 0, 0, 0, 0], 1, FIRST)
+I XC <- cover(S53, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], FIRST + 1, FIRST + 104, [0, 0, 0, S53[2] % 3])
+I CELLS_A_AT1 <- XC[0]
+I CELLS_B_AT3 <- XC[1]
+I B_SLICE_LEAKS <- XC[2]
+I VA_AFTER <- S53[1]
+I VB_AFTER <- S53[3]
+// control: both at speed 3, from 0 and 1
+I RC <- run([0, 3, 1, 3, 0, 0, 0, 0, 0], 1, 1000)
+I CTRL_MEETS <- RC[4]
