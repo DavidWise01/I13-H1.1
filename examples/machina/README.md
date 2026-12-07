@@ -337,3 +337,13 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 | odd N | 2 | 1 | N |
 | 30 | 2 | 2 | 15 |
 | 60 | 4 | 4 | 15 |
+
+## v0+9 call (written before the run, 2026-12-07): a fast speed that doesn't divide the ring
+**Setup:** the same as v0+8, but with speeds 7 and 1 on 60 cells, so the gap closes by 6 each tick. All 59 starting gaps are swept for 240 ticks. The slice check is the same as v0+8 (does the fast holder's p mod 5 change?), now as a known-bad probe.
+
+**Calls:**
+1. Only gaps divisible by 6 meet: **9** of them (6, 12, …, 54).
+2. Each meeting gap meets at **6 benches, 10 apart** (gcd(6, 60) = 6).
+3. 7 doesn't divide 60, so the fast runner has no slice to hold, and the slice check must report **leaks**.
+
+**Control:** gap 4, which met in v0+8, must never meet.
