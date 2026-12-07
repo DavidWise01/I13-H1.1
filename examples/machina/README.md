@@ -499,3 +499,23 @@ Ticks where three or more speeds share a cell: **2**.
 - **Conserved quantities held:** total speed 10 and centre rate 10/4, with 0 violations either way.
 
 **Known-bad control:** the full-swap run reproduced v0+11 exactly (0 mismatches, beat 60, benches {10, 20, 30, 50}). **The unequal run makes noise; the control stays silent, as required.**
+
+## v0+13 call (2026-12-07), written before any run — make the settling law stall
+**Setup:** 30 cells, speeds 1, 1, 5, 5 (total 12, so the most even set is {3, 3, 3, 3} with Σv² = 36), the v0+12 trade (fast gives 1 to slow), and 240 ticks (8 beats of 30).
+- **Stall case:** the 1-runners start at cells 0 and 2, the 5-runners at 1 and 3. Every 1-to-5 gap is odd.
+- **Control:** the 1-runners start at 0 and 10, the 5-runners at 2 and 20. Every 1-to-5 gap is even.
+
+**Why the stall case should stall:** speeds 1 and 5 differ by 4, and g = gcd(4, 30) = 2. By L3 they meet only across an even gap, and by L5 the gap's parity never changes. Equal speeds never close their gap. So no pair can ever meet.
+
+**Calls, stall case:**
+1. 0 meetings, 0 trades of any kind, 0 unequal trades.
+2. Σv² = 52 on every one of the 241 recorded ticks: a flat line, stuck 16 above the floor.
+3. L0 as written: 0 misses.
+4. Beat 30: speed 1 repeats every 30 ticks, speed 5 every 6, and the lcm is 30.
+5. Total speed 12 and centre rate 12/4 = 3 per tick, with 0 violations.
+
+**Calls, known-bad control:** unequal trades > 0, Σv² falls, L0 as written misses > 0, and the start never returns.
+- **Prediction:** it settles at {3, 3, 3, 3} with Σv² = 36.
+- **AMBER caveat:** in the control the speeds pass through mixed sets such as {2, 3, 3, 4}. A pair differing by 2 has g = gcd(2, 30) = 2 and can stall by parity too. So the control may stall above 36. If it does, that is a finding, and the control has still made its noise.
+
+**Upgrade:** Σv² is recorded on every tick inside the state array and printed as a series.
