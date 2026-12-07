@@ -438,3 +438,26 @@ Ticks where three or more speeds share a cell: **2**.
 **Wrong rulebook lines that must fail on this run (known-bad):**
 - **W1, "benches = difference":** predicts 2 benches for speeds 2 & 4. Truth (by L0): 1. On this case it fails only there, because the other differences all divide 60. The old L3 line fails in the same place.
 - **W2, "runners keep their own speed":** predicts runner A at 0 + 1·t. It must disagree with the simulation at some tick.
+
+## v0+11 result (2026-12-07)
+`sim4.i13`: 187,960 VM steps. Output is in `sim4.out`.
+
+| check | predicted | measured |
+|---|---|---|
+| L0: speed positions ≠ p0 + v·t | 0 | **0** (of 480) |
+| L2: beat | 60 | **60** |
+| L4: lane leaks | 0 | **0** |
+| 1 & 2 benches (meetings) | 50 (2) | **50 (2)** |
+| 1 & 3 | 20, 50 (4) | **20, 50 (4)** |
+| 1 & 4 | 10, 30, 50 (6) | **10, 30, 50 (6)** |
+| 2 & 3 | 50 (2) | **50 (2)** |
+| **2 & 4** | **50 only (4)** | **50 only (4)** |
+| 3 & 4 | 50 (2) | **50 (2)** |
+
+**Calls:** all **LIT**. Every bench and every meeting count the rulebook predicted was exact.
+
+**Known-bad lines:**
+- **W1** ("benches = difference") and the old L3 line both predicted 2 benches for speeds 2 & 4. Measured: 1. **They make noise, as required.**
+- **W2** ("runners keep their own speed") disagreed with the simulation on **87 of 120 ticks**. **Noise, as required.**
+
+**Rulebook status after this run:** L0 LIT (0 mismatches in 480); refined L3 LIT (6 of 6 pairs); L2 and L4 LIT on a fresh case.

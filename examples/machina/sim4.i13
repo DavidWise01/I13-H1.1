@@ -1,0 +1,68 @@
+// machina v0+11 run: four runners (speeds 1,2,3,4 at cells 0,10,20,30) on 60 cells, swap on contact, pairwise in fixed order.
+// Checks the rulebook: L0 (each speed at p0 + v t), L2 (beat), L4 (lanes), and the wrong line W2 (runners keep their speed).
+I NC <- 60
+I P0 <- [0, 10, 20, 30]
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def holder(I S, I v) { if S[1] == v { -> 0 } if S[3] == v { -> 2 } if S[5] == v { -> 4 } -> 6 }
+def sw(I S, I i, I j) { if S[2 * i] == S[2 * j] { I a <- S[2 * i + 1]  S[2 * i + 1] <- S[2 * j + 1]  S[2 * j + 1] <- a } -> S }
+def qi(I a, I b) { if a == 1 { -> b - 2 } if a == 2 { -> b + 0 } -> 5 }
+def marks(I S, I a, I b) { if a > 3 { -> S } if b > 4 { -> marks(S, a + 1, a + 2) } I pa <- S[holder(S, a)]  I pb <- S[holder(S, b)]
+  if pa == pb { I q <- qi(a, b)  S[12 + 60 * q + pa] <- 1  S[372 + q] <- S[372 + q] + 1 } -> marks(S, a, b + 1) }
+def lanes(I S, I B, I v) { if v > 4 { -> S } if S[holder(S, v)] % v != B[v - 1] { S[9] <- S[9] + 1 } -> lanes(S, B, v + 1) }
+def checks(I S, I t, I v) { if v > 4 { -> S } if S[holder(S, v)] != brace(P0[v - 1] + v * t, NC) { S[8] <- S[8] + 1 } -> checks(S, t, v + 1) }
+def tick(I S, I t) { I B <- [S[holder(S, 1)] % 1, S[holder(S, 2)] % 2, S[holder(S, 3)] % 3, S[holder(S, 4)] % 4]
+  S[0] <- brace(S[0] + S[1], NC)  S[2] <- brace(S[2] + S[3], NC)  S[4] <- brace(S[4] + S[5], NC)  S[6] <- brace(S[6] + S[7], NC)
+  S <- lanes(S, B, 1)
+  S <- sw(S, 0, 1)  S <- sw(S, 0, 2)  S <- sw(S, 0, 3)  S <- sw(S, 1, 2)  S <- sw(S, 1, 3)  S <- sw(S, 2, 3)
+  S <- checks(S, t, 1)  S <- marks(S, 1, 2)  if S[0] != brace(0 + t, NC) { S[10] <- S[10] + 1 } -> S }
+def has(I S, I p, I v) { if S[0] == p { if S[1] == v { -> 1 } } if S[2] == p { if S[3] == v { -> 1 } } if S[4] == p { if S[5] == v { -> 1 } } if S[6] == p { if S[7] == v { -> 1 } } -> 0 }
+def run(I S, I t, I m) { if t > m { -> S } I S2 <- tick(S, t)  if S2[11] < 1 { if has(S2, 0, 1) * has(S2, 10, 2) * has(S2, 20, 3) * has(S2, 30, 4) > 0 { S2[11] <- t } } -> run(S2, t + 1, m) }
+I R <- run([0, 1, 10, 2, 20, 3, 30, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1, 120)
+I L0_MISMATCHES <- R[8]
+I L4_LEAKS <- R[9]
+I W2_DISAGREE <- R[10]
+I BEAT <- R[11]
+def nzq(I S, I q, I j, I c) { if j >= 60 { -> c } if S[12 + 60 * q + j] > 0 { -> nzq(S, q, j + 1, c + 1) } -> nzq(S, q, j + 1, c) }
+def lst(I S, I q, I j, I O, I n) { if j >= 60 { -> O } if S[12 + 60 * q + j] > 0 { O[n] <- j -> lst(S, q, j + 1, O, n + 1) } -> lst(S, q, j + 1, O, n) }
+I S12_MEETS <- R[372]
+I S12_NBENCH <- nzq(R, 0, 0, 0)
+I S12_L <- lst(R, 0, 0, [0 - 1, 0 - 1, 0 - 1, 0 - 1], 0)
+I S12_B0 <- S12_L[0]
+I S12_B1 <- S12_L[1]
+I S12_B2 <- S12_L[2]
+I S12_B3 <- S12_L[3]
+I S13_MEETS <- R[373]
+I S13_NBENCH <- nzq(R, 1, 0, 0)
+I S13_L <- lst(R, 1, 0, [0 - 1, 0 - 1, 0 - 1, 0 - 1], 0)
+I S13_B0 <- S13_L[0]
+I S13_B1 <- S13_L[1]
+I S13_B2 <- S13_L[2]
+I S13_B3 <- S13_L[3]
+I S14_MEETS <- R[374]
+I S14_NBENCH <- nzq(R, 2, 0, 0)
+I S14_L <- lst(R, 2, 0, [0 - 1, 0 - 1, 0 - 1, 0 - 1], 0)
+I S14_B0 <- S14_L[0]
+I S14_B1 <- S14_L[1]
+I S14_B2 <- S14_L[2]
+I S14_B3 <- S14_L[3]
+I S23_MEETS <- R[375]
+I S23_NBENCH <- nzq(R, 3, 0, 0)
+I S23_L <- lst(R, 3, 0, [0 - 1, 0 - 1, 0 - 1, 0 - 1], 0)
+I S23_B0 <- S23_L[0]
+I S23_B1 <- S23_L[1]
+I S23_B2 <- S23_L[2]
+I S23_B3 <- S23_L[3]
+I S24_MEETS <- R[376]
+I S24_NBENCH <- nzq(R, 4, 0, 0)
+I S24_L <- lst(R, 4, 0, [0 - 1, 0 - 1, 0 - 1, 0 - 1], 0)
+I S24_B0 <- S24_L[0]
+I S24_B1 <- S24_L[1]
+I S24_B2 <- S24_L[2]
+I S24_B3 <- S24_L[3]
+I S34_MEETS <- R[377]
+I S34_NBENCH <- nzq(R, 5, 0, 0)
+I S34_L <- lst(R, 5, 0, [0 - 1, 0 - 1, 0 - 1, 0 - 1], 0)
+I S34_B0 <- S34_L[0]
+I S34_B1 <- S34_L[1]
+I S34_B2 <- S34_L[2]
+I S34_B3 <- S34_L[3]

@@ -54,3 +54,16 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - At 7, 27 and 47, speed 4 is there too, so it is a **triple meeting**.
 - The logger runs the swaps pair by pair, so those triples were recorded as 7–4 twice and 4–1 once, and never as 7–1.
 - It was a bookkeeping artifact, not a law.
+
+## v0+11 test (2026-12-07): the rulebook against a case it had not seen
+**Case:** four runners (speeds 1, 2, 3, 4 at cells 0, 10, 20, 30) on 60 cells. Predictions were computed from L0 before the run and committed first.
+
+**Results:**
+- **L0 LIT:** 0 mismatches in 480 speed positions.
+- **L2 LIT:** beat 60.
+- **L4 LIT:** 0 leaks.
+- **Refined L3 LIT:** all 6 pairs' benches and meeting counts exact, including speeds 2 & 4 at 1 bench.
+
+**Wrong lines made noise:**
+- "benches = difference" (2 benches for 2 & 4, measured 1).
+- "runners keep their own speed" (wrong on 87 of 120 ticks).
