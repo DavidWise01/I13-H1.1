@@ -1,0 +1,20 @@
+# machina: a toroid as one stateful machine, from first principles
+
+## v0 call (written before the run, 2026-12-07)
+**The brief, as written:** `{brace{n[box[n(torroid(n))]]}}`, bare metal `{{ pool || brace }}` + structure `[[ 0x00 - 0x0e ]]` + operants `(( 1 + 1 = 2 ))` = one full stateful machina.
+
+**Reading (flagged, best guess):**
+- **Pool:** 15 memory cells, addresses 0x00–0x0E.
+- **Brace:** the wrap, so an address past 0x0E comes back to 0x00 (counting modulo 15). The brace is what makes the machine closed: nothing can leave.
+- **Operant:** ADD (1 + 1 = 2). One register, the pointer, steps by adding.
+- **State:** the pointer plus the pool (a visit count per cell).
+- **Torus:** 15 = 3 × 5, and 3 and 5 share no factor. So address a ↔ (a mod 3, a mod 5) is one-to-one: the 15 cells *are* a 3 × 5 torus, with a mod 3 going round the tube (poloidal) and a mod 5 going round the ring (toroidal).
+- **The nesting {brace{n[box[n(torus(n))]]}}:** the same machine inside each cell of another. When the inner pointer wraps through the brace, the outer pointer adds 1, like an odometer. With n = 2 that gives 15 × 15 = 225 states.
+
+**Calls:**
+1. The 15 addresses map to 15 distinct (tube, ring) pairs: a true torus.
+2. ADD 1 returns home after exactly 15 steps, visiting every cell once: 5 turns round the tube and 3 round the ring, a winding of 3/5.
+3. Of the 14 non-zero step sizes, exactly 8 (those sharing no factor with 15: 1, 2, 4, 7, 8, 11, 13, 14) fill the whole torus. The other 6 close early, after 3 or 5 steps.
+4. Nested, n = 2: the machine returns home after exactly 225 steps, with all 225 states visited once.
+
+**Known-bad control:** 16 cells (0x00–0x0F) as a 4 × 4 torus. One ADD-1 pointer can't fill it: the pair (a mod 4, a mod 4) only ever lies on the diagonal, 4 of 16 cells. This must make noise.
