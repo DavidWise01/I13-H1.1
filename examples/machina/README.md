@@ -212,3 +212,21 @@
   - If the moving bench depends on size alone, it lands at **(231 + 3)/2 = 117**.
   - If it lands anywhere else, the rule depends on the 5-circle, and the (N + 3)/2 pattern is DEAD.
 - **Generic, both sizes:** the beat equals N, and exactly one speed-3 holder exists at every tick.
+
+## v0+5 result (2026-12-07)
+`three195.i13` and `three231.i13`: 878,563 + 880,195 VM steps. Outputs are in `three195.out` and `three231.out`.
+
+| toroid | N | beat | benches | (N + 3)/2 | leaks | one speed-3 holder at every tick |
+|---|---|---|---|---|---|---|
+| 3 × 5 × 7 (v0+3) | 105 | 105 | 0, 6, 54 | 54 | 0 | yes |
+| 3 × 5 × 11 (v0+4) | 165 | 165 | 0, 6, 84 | 84 | 0 | yes |
+| **3 × 5 × 13** | **195** | **195** | **0, 6, 99** | 99 | 0 | yes |
+| **3 × 7 × 11** | **231** | **231** | **0, 6, 117** | 117 | 0 | yes |
+
+**Calls:** **LIT on every line.**
+- The moving bench lands at (N + 3)/2 on all four toroids, including 3 × 7 × 11, which has no 5. So the rule depends on size alone, and the earlier AMBER becomes **LIT (4 of 4)**.
+
+**Why (N + 3)/2, from first principles:**
+- The third bench is where the speed-1 and speed-3 runners meet. Their gap closes by 2 each tick, so finding the meeting cell means **dividing by 2 modulo N**.
+- For odd N, dividing by 2 is the same as multiplying by (N + 1)/2. That is where the "half" comes from.
+- Every toroid so far has odd N (3 · odd · odd), so the half always exists. The prediction this makes: on an even toroid, dividing by 2 fails, and the pattern must break.
