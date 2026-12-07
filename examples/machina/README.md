@@ -145,3 +145,26 @@
 3. At every moment exactly one runner holds speed 3, and while it holds it, it never leaves its slice.
 
 **Control that must make noise:** all three at speed 3, from cells 0, 1 and 2. They must never meet.
+
+## v0+3 result (2026-12-07)
+`three.i13`, one run: 874,679 VM steps. Output is in `three.out`.
+
+| check | result |
+|---|---|
+| first meeting | **tick 2** |
+| cells where trades happen | **3: cells 0, 6 and 54** |
+| meetings in the first 500 ticks (the run checks in 500-tick chunks) | 14 |
+| triple meetings | 0 |
+| ticks where the number of speed-3 holders ≠ 1 | **0** |
+| times the speed-3 holder left its slice | **0** |
+| period, names ignored | **105** |
+| control, all at speed 3: meetings | **0** |
+
+**Calls:**
+1. **LIT.** Trades now happen at 3 cells (0, 6, 54), not 1.
+2. **LIT.** Ignoring names, the motion repeats in 105 ticks, well inside 315. The third runner did not lengthen the beat.
+3. **LIT.** Exactly one runner holds speed 3 at every tick, and it never leaves its slice while holding it.
+
+**Control LIT:** at equal speeds the gaps never change, so no meetings.
+
+**One fix during the run:** the meeting-cell tally was first kept in a separate array. The language passes arrays by value, so the marks were lost (the first readout said 0 cells for 14 meetings). The tally moved inside the state array and the run was repeated. Cost: one extra 0.87M run.
