@@ -347,3 +347,26 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 3. 7 doesn't divide 60, so the fast runner has no slice to hold, and the slice check must report **leaks**.
 
 **Control:** gap 4, which met in v0+8, must never meet.
+
+## v0+9 result (2026-12-07)
+`gcd60_7.i13`: 1,633,517 VM steps. Output is in `gcd60_7.out`.
+
+| check | result |
+|---|---|
+| starting gaps that ever meet | **9**, all of them multiples of 6 |
+| meeting gaps with exactly 6 benches | **9 of 9** |
+| gap 6 benches | 7, 17, 27, 37, 47, 57 |
+| gap 12 benches | 4, 14, 24, 34, 44, 54 |
+| gap 4 (control) | **0 meetings** |
+| fast holder leaving its p mod 5 slice | **14,160 = 59 × 240: every tick of every run** |
+
+**Calls:** all **LIT**.
+- Only the 9 gaps divisible by 6 meet, each at gcd(6, 60) = 6 benches, 10 apart.
+- The fast runner holds no slice: 7 doesn't divide 60, so every step at speed 7 changes p mod 5.
+
+**Control LIT:** gap 4 never meets.
+
+**Reading:** the two laws are independent.
+- The **bench law** depends on the *difference* of the speeds: benches = gcd(fast − slow, N).
+- The **lane law** depends on the fast speed *itself*: a lane exists only if the fast speed divides N.
+- Speeds 5/1 had both. Speeds 7/1 keep the benches and lose the lane.
