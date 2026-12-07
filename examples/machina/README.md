@@ -461,3 +461,18 @@ Ticks where three or more speeds share a cell: **2**.
 - **W2** ("runners keep their own speed") disagreed with the simulation on **87 of 120 ticks**. **Noise, as required.**
 
 **Rulebook status after this run:** L0 LIT (0 mismatches in 480); refined L3 LIT (6 of 6 pairs); L2 and L4 LIT on a fresh case.
+
+## v0+12 call (2026-12-07), written before any run — try to break L0
+**Change:** when two runners share a cell, the faster gives **1** unit of speed to the slower (4 & 1 → 3 & 2). A gap of 1 makes that trade the same as a swap. A gap of 0 makes it nothing. A gap of 2 or more makes it an **unequal trade**, which a pass-through cannot explain. Same race as v0+11: speeds 1, 2, 3, 4 at cells 0, 10, 20, 30, on 60 cells, run for 240 ticks.
+
+**Calls:**
+1. **L0 (as written, against speeds 1–4) fails:** mismatches > 0.
+2. **Beat:** the start state (0·1, 10·2, 20·3, 30·4) never comes back within 240 ticks.
+3. **Benches:** the set of meeting cells differs from v0+11's {10, 20, 30, 50}.
+4. **Total speed:** stays 10 on every tick, and the unwrapped sum of positions is 60 + 10t on every tick. So the centre moves at 10/4 per tick: 0 violations.
+5. **Added before the run (my own call):**
+   - **L0 holds piecewise.** Between unequal trades, swaps are still pass-throughs. If I re-base L0 at each unequal trade, the re-based check has **0 mismatches**.
+   - **The trades run out.** Each unequal trade lowers the sum of squared speeds by 2(gap − 1) ≥ 2. Starting from 30, the only total-10 set where no gap is 2 or more is {2, 2, 3, 3}, with a sum of squares of 26. So unequal trades are finite, the speeds settle at {2, 2, 3, 3}, and the sum of squares ends at 26.
+   - **Healed beat:** after settling, the state repeats with a period that divides lcm(60/2, 60/3) = 60.
+
+**Known-bad control:** the same program in full-swap mode. It must give 0 L0 mismatches, 0 unequal trades, a beat of 60, benches {10, 20, 30, 50}, and a sum of squares of 30.
