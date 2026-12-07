@@ -692,3 +692,35 @@ The 9 bodies' mean distance from the core every 3 time units is printed with the
 4. All 27 bodies' laps agree within 5%.
 
 **Control that must make noise:** the same comparison without turning back must show the arcsecond itself, ≈ s × 4.85 × 10⁻⁶ ≈ 3 × 10⁻⁶. That is at least 1000× above the symmetry residue, which proves the comparison can see one arcsecond.
+
+## v0+19 result (2026-12-07)
+- **Runs:** two, one at 0 and one turned one arcsecond, each about 518M VM steps, to t = 12.
+- **Comparison:** done in the house language (q_27_compare.json). It gives the largest body-to-body distance between the two runs, first with the turned run turned back, then raw.
+
+| t | turned back | raw (control: the arcsecond itself) |
+|---|---|---|
+| 0 | 4.4 × 10⁻¹⁶ | 3.15 × 10⁻⁶ |
+| 1.5 | 4.1 × 10⁻¹⁴ | 2.09 × 10⁻⁶ |
+| 3.0 | **1.4 × 10⁻¹¹** | 2.87 × 10⁻⁶ |
+| 6.0 | **9.6 × 10⁻⁵** | 9.5 × 10⁻⁵ |
+| 9.0 | **1.37 × 10⁻²** | 1.37 × 10⁻² |
+| 12.0 | 1.34 × 10⁻² (saturated) | 1.34 × 10⁻² |
+
+**Calls:**
+1. **DEAD.** "Symmetry holds to 10⁻⁹ for a lap."
+   - The rounding seed (4 × 10⁻¹⁶) grows about 1000× every 1.5 time units: a Lyapunov exponent λ ≈ 4.6–5.2 per unit time.
+   - The difference passes the size of the arcsecond itself by t ≈ 5.5, and saturates at the trio scale (≈ 0.013) by t ≈ 9.
+   - The physics is exactly symmetric under the turn; the computed outcome is not, because the 27-body system is **chaotic**.
+2. **LIT.** Every trio pulls in around its strong body: all 9 trios end at 0.008–0.015 (start 0.03), in both runs.
+3. **LIT.** The singlet holds the bodies 0.266–0.283 from the core: mean 0.274 at 0, 0.272 turned. That is just above the band's 0.25, so stamped AMBER on the edge.
+4. **LIT.** All 27 laps agree within 1.1% (1.014–1.025). The two runs' laps agree to 10⁻⁴.
+
+**Control LIT:** the raw comparison shows the arcsecond (2–3 × 10⁻⁶) from the start. It sits 10¹⁰× above the turned-back residue at t = 0, so the comparison can see one arcsecond.
+
+**Reading:**
+- **Bulk (lap rate, distance from the core, trio size):** repeats to 3–4 digits.
+- **Who sits where inside each trio:** forgotten after t ≈ 6. This is the true answer to "move one arcsecond and repeat":
+  - every arcsecond gives a different trajectory in detail, but the same statistics;
+  - the full sweep of 1,296,000 repeats would sample the chaos, not reveal any new physics.
+
+**Cost:** about 1.04B VM steps (2 × 518M) plus 2.4M for the test chunk and 0.5M for the comparison.
