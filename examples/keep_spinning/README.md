@@ -747,3 +747,30 @@ The invariants are computed in the house language from every step's state. They 
 3. In B, friction makes ∫G² dV fall by at least 10× more than A's drift.
 4. **Control C:** ∫G² dV drifts by at least 10× more than in A. Breaking Kelvin breaks the Casimir.
 5. **CMD:** the free ring travels along the axis. Its speed over the first 0.4 time units comes within a factor of 2 of Kelvin's thin-ring formula, U = Γ/(4πR) (ln(8R/a) − 1/4), using the measured Γ, R and a. This is AMBER at best: the ring is fat, not thin.
+
+## v0+20 result (2026-12-07)
+Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM steps; the Kelvin speed check cost 0.15M.
+
+**Largest relative drift from the start, over 60 steps:**
+
+| run | ∫G dV | ∫G² dV | ∫G⁴ dV | energy | ring circulation Γ = ∫ω dA |
+|---|---|---|---|---|---|
+| A, ν = 0, Arakawa swirl | 7.7 × 10⁻³ | **1.35 × 10⁻³** | 7.3 × 10⁻² | 1.47 × 10⁻³ | 2.226 → 2.174 |
+| B, ν = 0.01 | 2.1 × 10⁻² | **0.744** | 0.975 | 0.704 | 2.226 → 1.383 |
+| C, ν = 0, plain central swirl (known-bad) | **8 × 10⁻¹⁶** | **1.99 × 10⁻²** | 0.203 | 1.06 × 10⁻² | 2.226 → 2.173 |
+
+**Kelvin's ring speed** (house language, q_cas_kelvin.json):
+- Measured at the start: Γ = 2.226, ring radius R = 0.324, core size a = 0.394.
+- Kelvin thin-ring speed: U_K = **0.893**. Measured speed over the first 0.4 time units: U = **0.542**. Ratio 0.61.
+
+**Calls:**
+1. **Split.**
+   - "∫G dV exact to 10⁻⁹" is **DEAD**: it drifts 7.7 × 10⁻³ with the Arakawa swirl. The plain central form keeps it to round-off (8 × 10⁻¹⁶). So the energy-conserving Arakawa variant leaks the linear Casimir, most likely through the wall and axis rows (AMBER, not isolated).
+   - "∫G² dV within 10⁻³" is **DEAD, narrowly**: 1.35 × 10⁻³.
+   - "∫G⁴ drifts more than ∫G²" is **LIT**: 54× more. The grid holds the low members of the Casimir family far better than the high ones.
+2. **DEAD, narrowly.** "Energy within 10⁻³": 1.47 × 10⁻³ over 60 steps.
+3. **LIT.** Friction drains ∫G² dV by 0.744, 550× the frictionless drift.
+4. **Control LIT.** The plain central swirl drifts ∫G² dV 15× more than Arakawa, and the energy 7× more. But it keeps ∫G dV exactly. Each form keeps a different member of the family.
+5. **CMD, LIT within a factor of 2, stamped AMBER.** The ring travels at 0.61 of Kelvin's thin-ring speed. This ring is not thin (a/R = 1.2), so the formula is outside its range, and the agreement is rough.
+
+**Flag on earlier results:** the ring-centre measure (ZC = SZA/SZB) is a plain average over a z-range that is periodic with period 2. The free frictionless ring travels upward at about 0.54 and crosses z = 2. Its "centre" then reads 1.50 → 1.22 → 0.88 → 0.38 as the ring wraps round. So the "rise to 1.4 and return to 1.0" read as a swing in v0+10–v0+14 may be partly this wrap artifact. Those readings move to **AMBER until re-measured with a periodic (circular) centre**.
