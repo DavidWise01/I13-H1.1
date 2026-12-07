@@ -370,3 +370,14 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 - The **bench law** depends on the *difference* of the speeds: benches = gcd(fast − slow, N).
 - The **lane law** depends on the fast speed *itself*: a lane exists only if the fast speed divides N.
 - Speeds 5/1 had both. Speeds 7/1 keep the benches and lose the lane.
+
+## v0+10 call (written before the run, 2026-12-07): when the laws collide
+**Setup:** 60 cells. A starts at 0 with speed 7, B at 3 with speed 4, C at 6 with speed 1. Any pair landing on the same cell swaps speeds. The starting gaps (3, 6, 3) are each divisible by the gcd for their pair, so every pair is allowed to meet.
+
+**Calls:**
+1. Meetings between the speed-7 and speed-1 holders (difference 6) land only on cells in one class mod 10: at most 6 benches, all 10 apart.
+2. Meetings between pairs whose speeds differ by 3 (7 with 4, and 4 with 1) land on cells in one class mod 20 for each pair type: at most 3 benches per type, 20 apart.
+3. The beat, ignoring names, is 60.
+4. The speed-4 holder never leaves its lane (p mod 4). The speed-7 holder leaves it every tick.
+
+**Control that must make noise:** all three at speed 4 must never meet.
