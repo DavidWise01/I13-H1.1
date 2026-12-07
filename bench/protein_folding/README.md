@@ -3363,3 +3363,5 @@ Calls committed before any run (`archive/ring/w35_calls.md`, 48b7412). **Scored:
 - The 265 and 267 keep it (layers 8, and 8–9).
 
 **LEDGER v0+131:** about 13 calls (6 waits). Runner: 6 × 900 s on 2 cores, plus 2 lost runs (~900 s each, both cores) rerun. I-13 ring referee ×5 (2 checks, 2 seals, 2 known-bads… one shared). Python: lamella census over 46 folds, face directions. **Waste:** the two lost runs.
+
+**v0+131 addendum (same day):** the two away-256s from (B) are **new** plateau folds, not among the 50 on disk; saved as `plateau256/W35a.json` and `W35b.json` (52 known). The cube's 256 plateau keeps widening while its top does not move. Correction to the ledger line above: I-13 ring referee ×6 (2 direct checks of the 265 and 267, 2 seals, 2 refused claims).
