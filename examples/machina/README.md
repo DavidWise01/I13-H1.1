@@ -86,3 +86,19 @@
 - One state and one rule are enough to make a stateful toroid.
 - The speed decides whether the motion fills the whole torus or locks into a slice of it. Speeds that share a factor with a side lock in.
 - The brief's 3-6-9 cruise is exactly such a lock: it rides one slice of the toroid forever.
+
+## v0+2 call (written before the run, 2026-12-07): two states on one toroid, swapping speeds when they meet
+**Setup:** the 3 × 5 × 7 toroid of v0+1 (pointer mod 105).
+- State A starts at 0 with speed 3; state B starts at 1 with speed 1.
+- Each tick, both move.
+- **Interaction rule:** if they land on the same cell, they swap speeds.
+
+**Calls:**
+1. They meet within 105 ticks. From first principles, the gap between them changes by −2 each tick, starting at 1. Since 2 × 53 = 106 ≡ 1 (mod 105), the first meeting is at **tick 53**.
+2. After the first swap, the state now at speed 3 stays in its slice until the next meeting, and the state at speed 1 visits all 105 cells.
+3. The pair's combined motion repeats every 105 ticks.
+   - **Refinement written before the run:** the gap now changes by +2 per tick from 0, so they meet again every 105 ticks, at the same cell, swapping each time.
+   - So, ignoring which state is which, the motion repeats every 105 ticks.
+   - With names kept, the speeds only return after two swaps: **210 ticks**.
+
+**Control that must make noise:** both at speed 3, starting at 0 and 1 (different slices). The gap stays 1 forever, so they must never meet in 1000 ticks.
