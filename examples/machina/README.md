@@ -241,3 +241,26 @@
 4. The speed-3 holder still never leaves its slice, because 3 divides 30.
 
 **Control:** 3 × 5 × 7 again, from the same script. It must still give benches 0, 6, 54.
+
+## v0+6 result (2026-12-07)
+`three30.i13`: 875,052 VM steps. The control rerun of `three.i13` took about 0.87M. Output is in `three30.out`.
+
+| | 30 cells (even) | 105 cells (control) |
+|---|---|---|
+| beat | **30** | 105 |
+| benches | **0, 6** (two only) | 0, 6, 54 |
+| meetings between the speed-1 and speed-3 holders (first 500 ticks) | **0** | — |
+| speed 1 meets speed 2 / speed 2 meets speed 3 | 16 / 17 | — |
+| leaks out of the slice / ticks without exactly one speed-3 holder | 0 / 0 | 0 / 0 |
+
+**Calls:**
+1. **LIT, and stronger than called.** The speed-1 and speed-3 holders **never meet at all**.
+   - Their gap starts odd and changes by 2 each tick, so on an even toroid it stays odd for ever.
+   - Swaps can't rescue it: a swap only exchanges which runner carries which speed. The two runners stand on the same cell when they swap, so the speed-1 and speed-3 positions keep the same parity.
+2. **LIT.** The third bench vanishes. Only 0 and 6 remain.
+3. **LIT.** The beat is 30.
+4. **LIT.** No leaks, and exactly one speed-3 holder at every tick.
+
+**Control LIT:** 3 × 5 × 7 still gives 0, 6, 54.
+
+**Reading:** the (N + 3)/2 bench is the speed-1 / speed-3 meeting point. It exists only when the size is odd, because only then can the parity of the gap between them change.
