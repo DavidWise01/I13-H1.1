@@ -476,3 +476,26 @@ Ticks where three or more speeds share a cell: **2**.
    - **Healed beat:** after settling, the state repeats with a period that divides lcm(60/2, 60/3) = 60.
 
 **Known-bad control:** the same program in full-swap mode. It must give 0 L0 mismatches, 0 unequal trades, a beat of 60, benches {10, 20, 30, 50}, and a sum of squares of 30.
+
+## v0+12 result (2026-12-07)
+`unequal.i13` (MODE 1): 352,866 VM steps. `unequal_ctl.i13` (MODE 0, full swap): 320,714 steps. Output is in the `.out` files. An independent Python re-simulation matched every number.
+
+| check | call | unequal trade | full-swap control |
+|---|---|---|---|
+| L0 as written (speeds 1–4), mismatches | > 0 / 0 | **462** of 960 | **0** |
+| L0 re-based at each unequal trade | 0 / 0 | **0** | **0** |
+| unequal trades (last at tick) | finite | **1** (t = 10, at cell 10: 4 & 1 → 3 & 2) | 0 |
+| final speeds; sum of squares | {2,2,3,3}; 26 | **{3,2,3,2}; 26** | {1,2,3,4}; 30 |
+| return to the start state | never / 60 | **never** (240 ticks) | **60** |
+| period after settling | divides 60 | **60** | 60 |
+| total speed ≠ 10 (ticks) | 0 | **0** | 0 |
+| unwrapped sum ≠ 60 + 10t (ticks) | 0 | **0** | 0 |
+| meeting cells (meetings) | ≠ {10,20,30,50} | **{10, 50} (16)** | **{10,20,30,50} (40)** |
+
+**Calls:** all **LIT**.
+- **L0 as written breaks.** 462 = 2 lost speeds × 231 ticks (t = 10…240). Speeds 1 and 4 stop existing at tick 10.
+- **L0 does not break where it matters.** Re-based at the one unequal trade, the straight-line rule has 0 mismatches. So L0 is piecewise: it holds between unequal trades and breaks only at the instant of one.
+- **The trades ran out after one.** The 4 & 1 meeting at tick 10 dropped the sum of squares by exactly 4 = 2(gap − 1), from 30 to 26. That is the floor for a total of 10. After it, every remaining gap is 0 or 1, so every later trade is a plain swap.
+- **Conserved quantities held:** total speed 10 and centre rate 10/4, with 0 violations either way.
+
+**Known-bad control:** the full-swap run reproduced v0+11 exactly (0 mismatches, beat 60, benches {10, 20, 30, 50}). **The unequal run makes noise; the control stays silent, as required.**

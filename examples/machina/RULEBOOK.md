@@ -67,3 +67,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 **Wrong lines made noise:**
 - "benches = difference" (2 benches for 2 & 4, measured 1).
 - "runners keep their own speed" (wrong on 87 of 120 ticks).
+
+## v0+12 test: unequal trade (2026-12-07)
+- **L0, refined:** a trade that only *permutes* speeds is a pass-through. A trade that *changes* the set of speeds re-bases L0 at that instant. Between such trades, L0 holds exactly: 0 re-based mismatches in 960 checks. **LIT.**
+- **L6 (new): the settling law.** With "fast gives 1 to slow", each unequal trade lowers Σv² by 2(gap − 1) ≥ 2. Σv² is a whole number with a floor, so unequal trades are finite. The speeds settle at the most even set with the same total ({2, 2, 3, 3} for total 10), and after that L0–L5 apply to the new set. **LIT** on one case: 1 trade, Σv² 30 → 26.
+- **L7 (new): conservation.** The total speed is conserved under any trade that moves speed from one runner to the other, so the centre moves at total ÷ runners per tick. **LIT:** 0 violations in 240 ticks, in both modes.
+- **AMBER:** that settling always reaches the most even set. If two runners whose speeds differ by 2 or more never meet (L3 or L5 forbids it), the speeds can stall short of even. Not yet tested.
