@@ -1,0 +1,56 @@
+# The machine's rulebook (2026-12-07)
+
+**What the machine is:** runners on a ring of N cells, counting mod N. Each runner moves by its speed every tick. Any two runners on the same cell swap speeds.
+
+**How to read this page:** each law gives the issue that earned it, the control that made noise, and its stamp. Laws are added at the bottom (append-only).
+
+## L0, the master law: the swap is a pass-through
+Swapping speeds on contact is the same as the runners passing straight through each other.
+- Follow the *speeds* instead of the runners, and every speed simply travels: p_v(t) = p_v(0) + v·t (mod N).
+- A swap happens with both runners on one cell, so a speed never jumps.
+- **Status: derived on 2026-12-07, tested in v0+11.**
+- Every law below follows from L0 plus counting mod N.
+
+## L1: a torus needs coprime sides
+One pointer counting mod N walks an a × b × c torus cell by cell only if a, b and c share no factors (Chinese remainder theorem).
+- **Earned in:** v0 (3 × 5), v0+1 (3 × 5 × 7).
+- **Controls that made noise:**
+  - 4 × 4: only the diagonal reached, 4 of 16 cells;
+  - 3 × 3 × 5: 15 of 45;
+  - 3 × 5 × 6: 30 of 90.
+- **LIT.**
+
+## L2: the beat is the size
+With names ignored, the whole dance repeats every N ticks, because every speed returns after N ticks (v·N ≡ 0).
+- **Earned on these sizes:** 105 (v0+2, v0+3), 165 (v0+4), 195 and 231 (v0+5), 30 (v0+6, v0+7), 60 (v0+10).
+- **LIT.**
+
+## L3: where two speeds meet (benches)
+Speeds a and b (with d = b − a) meet when d·t ≡ p_a − p_b (mod N).
+1. They can meet only if g = gcd(d, N) divides their starting gap.
+   - **Control that made noise:** v0+6, gap 1 on 30 cells, never met.
+2. The meeting ticks repeat every N/g.
+3. **The number of distinct benches is g / gcd(g, a)** (refined 2026-12-07, before the v0+11 run).
+   - The old line, "benches = gcd(d, N)", is the special case gcd(g, a) = 1, which held in every earlier test: slow speed 1 in v0+5 to v0+9, and 7 with 4 in v0+10.
+   - L0 predicts the old line fails for speeds 2 and 4 on 60 cells: 1 bench, not 2.
+- **Earned in:** v0+5 (odd rings, 1 bench at (N + 3)/2), v0+7 (2 benches on 30), v0+8 (4 on 60), v0+9 (6 on 60).
+- **Status:** LIT for gcd(g, a) = 1. The refinement is tested in v0+11.
+
+## L4: lanes
+The holder of speed v keeps p mod v fixed if and only if v divides N.
+- **Earned in:** v0+1 (speed 3 on 105: 35 cells, one slice), v0+3 to v0+8 (0 leaks), v0+10 (speed 4: 0 leaks).
+- **Control that made noise:** v0+9, speed 7 on 60, changed lane on 14,160 of 14,160 ticks.
+- **LIT.**
+
+## L5: a gap's class is locked
+The gap between speeds a and b changes only by multiples of g = gcd(d, N). So its class mod g never changes, through any number of swaps.
+- On even rings with d = 2, that is parity.
+- **Earned in:** v0+6 (gap 1 on 30: 0 meetings), v0+7 (gap 3: 0; gap 2: 34).
+- **LIT.**
+
+## Correction (2026-12-07)
+v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
+- By L0, speeds 7 and 1 coincide at all six cells: 7, 17, 27, 37, 47, 57.
+- At 7, 27 and 47, speed 4 is there too, so it is a **triple meeting**.
+- The logger runs the swaps pair by pair, so those triples were recorded as 7–4 twice and 4–1 once, and never as 7–1.
+- It was a bookkeeping artifact, not a law.

@@ -407,3 +407,34 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 - All six benches together are **7, 17, 27, 37, 47, 57**, the same hexagon as v0+9's gap-6 run. Here they are split between pair types: the odd tens (17, 37, 57) for 7–1, and the even tens (7, 27, 47) for both 3-difference pairs.
 
 **Reading:** when the laws collide, the gcd law sets which cells can be benches. The swaps then choose which of them get used, and here they shared the hexagon out evenly.
+
+## v0+11 call (written before the run, 2026-12-07): the rulebook, and a case it has not seen
+**The rulebook is `RULEBOOK.md`.** It has a new master law, L0: the swap is a pass-through, so every *speed* moves freely.
+
+**Two corrections came out of writing it, both before any run:**
+- L3's bench count is refined to g / gcd(g, a).
+- v0+10's "3 of 6 benches" is retracted (DEAD): it was a triple-meeting logging artifact.
+
+**Fresh case:** four runners with speeds 1, 2, 3, 4, starting at 0, 10, 20, 30, on 60 cells, run for 120 ticks.
+
+**Predictions** from L0 alone, computed in the house language before the run (`predict4.i13` → `predict4.out`, 88,255 VM steps):
+
+| speeds | d | g | meetings in 120 ticks | benches |
+|---|---|---|---|---|
+| 1 & 2 | 1 | 1 | 2 | 50 |
+| 1 & 3 | 2 | 2 | 4 | 20, 50 |
+| 1 & 4 | 3 | 3 | 6 | 10, 30, 50 |
+| 2 & 3 | 1 | 1 | 2 | 50 |
+| 2 & 4 | 2 | 2 | 4 | **50 only** (old L3 line said 2 benches) |
+| 3 & 4 | 1 | 1 | 2 | 50 |
+
+Ticks where three or more speeds share a cell: **2**.
+
+**Calls:**
+1. **L0:** in the swap simulation, every speed's position equals p_v(0) + v·t at every tick: **0 mismatches** in 4 × 120.
+2. **L2:** the beat (names ignored) is 60.
+3. **L4:** all four speeds divide 60, so no holder ever leaves its lane: 0 leaks.
+
+**Wrong rulebook lines that must fail on this run (known-bad):**
+- **W1, "benches = difference":** predicts 2 benches for speeds 2 & 4. Truth (by L0): 1. On this case it fails only there, because the other differences all divide 60. The old L3 line fails in the same place.
+- **W2, "runners keep their own speed":** predicts runner A at 0 + 1·t. It must disagree with the simulation at some tick.

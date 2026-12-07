@@ -1,0 +1,86 @@
+// machina v0+11 prediction, made before the run, from the rulebook's master law alone:
+// "swap on contact = the runners pass through each other", so each SPEED travels freely: p_v(t) = p_v(0) + v t (mod 60).
+// Speeds 1, 2, 3, 4 start at 0, 10, 20, 30. For each speed pair, list every tick t in 1..120 when they coincide, and the cell.
+I NC <- 60
+I P0 <- [0, 10, 20, 30]
+I SP <- [1, 2, 3, 4]
+def pos(I k, I t) { -> (P0[k] + SP[k] * t) % NC }
+// O: for pair index q (0..5), O[q * 8 + n] = cell of its n-th distinct bench; C[q] = meetings; F[q] = first tick
+def pairi(I q) { if q < 3 { -> 0 } if q < 5 { -> 1 } -> 2 }
+def pairj(I q) { if q == 0 { -> 1 } if q == 1 { -> 2 } if q == 2 { -> 3 } if q == 3 { -> 2 } -> 3 }
+def seen(I O, I q, I n, I c, I k) { if k >= n { -> 0 } if O[q * 8 + k] == c { -> 1 } -> seen(O, q, n, c, k + 1) }
+def scan(I O, I q, I t) { if t > 120 { -> O } I i <- pairi(q)  I j <- pairj(q)
+  if pos(i, t) == pos(j, t) { O[48 + q] <- O[48 + q] + 1  if O[54 + q] < 1 { O[54 + q] <- t } I n <- O[60 + q]
+    if seen(O, q, n, pos(i, t), 0) < 1 { O[q * 8 + n] <- pos(i, t)  O[60 + q] <- n + 1 } } -> scan(O, q, t + 1) }
+def all(I O, I q) { if q >= 6 { -> O } -> all(scan(O, q, 1), q + 1) }
+I O <- all([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)
+// ticks when three or more speeds share a cell
+def multi(I t, I c) { if t > 120 { -> c } I a <- 0  if pos(0, t) == pos(1, t) { a <- a + 1 } if pos(0, t) == pos(2, t) { a <- a + 1 } if pos(0, t) == pos(3, t) { a <- a + 1 }
+  if pos(1, t) == pos(2, t) { a <- a + 1 } if pos(1, t) == pos(3, t) { a <- a + 1 } if pos(2, t) == pos(3, t) { a <- a + 1 } if a >= 3 { -> multi(t + 1, c + 1) } -> multi(t + 1, c) }
+I MULTI <- multi(1, 0)
+I S12_MEETS <- O[48]
+I S12_FIRST <- O[54]
+I S12_NBENCH <- O[60]
+I S12_B0 <- O[0]
+I S12_B1 <- O[1]
+I S12_B2 <- O[2]
+I S12_B3 <- O[3]
+I S12_B4 <- O[4]
+I S12_B5 <- O[5]
+I S12_B6 <- O[6]
+I S12_B7 <- O[7]
+I S13_MEETS <- O[49]
+I S13_FIRST <- O[55]
+I S13_NBENCH <- O[61]
+I S13_B0 <- O[8]
+I S13_B1 <- O[9]
+I S13_B2 <- O[10]
+I S13_B3 <- O[11]
+I S13_B4 <- O[12]
+I S13_B5 <- O[13]
+I S13_B6 <- O[14]
+I S13_B7 <- O[15]
+I S14_MEETS <- O[50]
+I S14_FIRST <- O[56]
+I S14_NBENCH <- O[62]
+I S14_B0 <- O[16]
+I S14_B1 <- O[17]
+I S14_B2 <- O[18]
+I S14_B3 <- O[19]
+I S14_B4 <- O[20]
+I S14_B5 <- O[21]
+I S14_B6 <- O[22]
+I S14_B7 <- O[23]
+I S23_MEETS <- O[51]
+I S23_FIRST <- O[57]
+I S23_NBENCH <- O[63]
+I S23_B0 <- O[24]
+I S23_B1 <- O[25]
+I S23_B2 <- O[26]
+I S23_B3 <- O[27]
+I S23_B4 <- O[28]
+I S23_B5 <- O[29]
+I S23_B6 <- O[30]
+I S23_B7 <- O[31]
+I S24_MEETS <- O[52]
+I S24_FIRST <- O[58]
+I S24_NBENCH <- O[64]
+I S24_B0 <- O[32]
+I S24_B1 <- O[33]
+I S24_B2 <- O[34]
+I S24_B3 <- O[35]
+I S24_B4 <- O[36]
+I S24_B5 <- O[37]
+I S24_B6 <- O[38]
+I S24_B7 <- O[39]
+I S34_MEETS <- O[53]
+I S34_FIRST <- O[59]
+I S34_NBENCH <- O[65]
+I S34_B0 <- O[40]
+I S34_B1 <- O[41]
+I S34_B2 <- O[42]
+I S34_B3 <- O[43]
+I S34_B4 <- O[44]
+I S34_B5 <- O[45]
+I S34_B6 <- O[46]
+I S34_B7 <- O[47]
