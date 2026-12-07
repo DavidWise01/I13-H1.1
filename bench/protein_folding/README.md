@@ -3440,3 +3440,10 @@ Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored:
 - **Two 900 s runs at W = 0.5: 250 and 248** (I-13: the 250 legal). Mean 249 against the six plain 900 s runs' 248.5: no difference at two runs [AMBER]. The wall layers still held a few sticky beads (2, 4 and 5, 1) by the end.
 
 **LEDGER v0+134:** about 12 calls. Runner: 10 shoves (60 s each), 3 × 8 s checks, 2 × 900 s. Python: stripe measures and the plateau map. I-13 ×1. **Waste:** none beyond waiting.
+
+---
+## v0+135 (2026-12-07): how many rows of sticky beads (his question) [LIT]
+- Read as: slices across the ring (each 4 × 4 = 16 cells), counted in the 267 record; straight lines of 4 inside a slice counted as a second reading.
+- **The 267: 18 of the 32 slices hold sticky beads; 7 are sticky-rich (12+ of 16); 1 is all sticky (16 of 16).** Per slice, around the ring: 6, 2, 1, 10, 11, 12, 12, 8, 0, 0, 7, 16, 15, 5, 1, then 12 empty slices (0 beads), then 12, 12, 12, 4, 6. (Slices 8–9 hold beads but none sticky: the stripe.)
+- Straight lines of 4 sticky beads inside a slice: 41 of 256 possible.
+- Across all ten 267s: 17–18 slices with sticky, 7 sticky-rich, 1 all-sticky in every one; 38–43 lines of 4. The count is a plateau trait, not one fold's accident.
