@@ -110,3 +110,24 @@ The top four codons tie at +0.0382 (15, 21, 34, 59). Their mirror images tie at 
 3. **LIT.** With Peltier alone (Π fixed), the tilt is still there (0.0287). The pinned network does the tipping; Kelvin's term adds about a third more (0.0382).
 
 **Control LIT:** v0's even-handed network gives {}, as before.
+
+## v0+2 call (written before the run, 2026-12-07): neither horizontal nor vertical, pinned on the diagonal
+**The brief, as written:** "should be horizontal nor vertical. so pin to vector a = 0,0,0 vector b = 1,1,1 vector c = 3,3,3 vector d = 6,6,6 vector e = 9,9,9"
+
+**Reading (flagged, best guess):**
+- The machine's axis is the body diagonal (1,1,1), so it is neither horizontal nor vertical. Five pins sit on it at a = 0, b = 1, c = 3, d = 6, e = 9 (each times (1,1,1)).
+- The gaps are 1, 2, 3, 3. 0, 1, 3, 6 are the triangular numbers, whose next member would be 10; the brief has 9, which keeps the last two gaps equal. Kept as written.
+- **Two parts:**
+  1. **Tilt test.** Turning the v0+1 machine so its axis lies on the diagonal can change nothing. Conductance is 1/distance, and a rigid turn keeps every distance. Checked on all 81 codons' conductance matrices in the house language.
+  2. **The diagonal chain.**
+     - Five nodes at those pins, every pair linked at conductance 1/distance, each leaking to space at 0.1.
+     - Each node is a Peltier site, push (+) or pull (−), with Kelvin's Π = S·T (S·I = 0.3) and Joule heat 0.005.
+     - 2⁵ = 32 sign patterns (binary yes/no). The brief's pattern is a +, b −, c +, d −, with e both ways.
+     - **The lean** is T_e − T_a along the diagonal, with e taken as the light end.
+
+**Calls:**
+1. **LIT by first principles:** every conductance of every codon is unchanged by the tilt, to 10⁻¹².
+2. The brief's pattern leans along the diagonal: T_e − T_a ≠ 0.
+3. **The uneven pins break the mirror.**
+   - With pins 0, 1, 3, 6, 9, the mean lean over the 32 patterns is not zero, and the light and dark counts differ.
+   - **Control:** with even pins 0, 1, 2, 3, 4, the chain reads the same from either end. The mean lean must be exactly 0 and the counts equal.
