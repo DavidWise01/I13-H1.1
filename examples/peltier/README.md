@@ -67,3 +67,24 @@
 - Each half holds one push and one pull, and every quad touches every sector equally.
 - So where a couple lands never steers heat between the halves.
 - Moving heat toward the light needs a half with two pushes, which is exactly what the control did.
+
+## v0+1 call (written before the run, 2026-12-07): pinned to {−+{x, y : z}}, each quad touching only its own sector
+**The brief:** break the symmetry that kept the answer empty: each quad touches only the sector it couples to, "at least pin to {-+{ x,y : z } }".
+
+**Reading (flagged, best guess):**
+- **Pin every node in space with signed coordinates.**
+  - The ring has radius R = 1 and tube radius r = 0.4. The sectors sit on the ring at φ = 59.75°, 179.5° and 299.75°.
+  - Each quad sits in the tube cross-section at its own sector's angle, at (±r out/in, ±r up/down): a = (+, +), b = (−, +), c = (+, −), d = (−, −). Up (+z) is the light half.
+- **Conductance is geometry:** 1/distance between pinned nodes. Only these links exist:
+  - the quad pairs a–b and c–d (within each half), and a–c and b–d (across the halves);
+  - each quad to its **own** sector;
+  - the sector ring.
+- Leak to space (0.1), S·I = 0.3 and Joule heat (0.005) are as in v0.
+- Because a quad now lives where its codon puts it, the network itself changes from codon to codon. That is what breaks v0's even-handedness.
+
+**Calls:**
+1. Some codons now tip heat toward the light. The yes/yes set is no longer empty, but holds fewer than half of the 81.
+2. The brief's codon (a→1, b→2, c→3, d→1) tips toward the light (ΔT_LD > 0).
+3. **Peltier only (Π fixed):** the tilt is also non-zero, so the pinned network alone tips heat. It is smaller than with Kelvin's term.
+
+**Control:** v0's even-handed network (already on disk) must still give {}.
