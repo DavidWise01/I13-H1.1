@@ -308,3 +308,32 @@ The bench-by-pair split is a cross-check by direct replay in Python; the house-l
 4. The speed-5 holder never leaves its slice (p mod 5).
 
 **Control that must make noise:** gap 2 must give 0 meetings. It is one of the 45, and is singled out because last issue's rule would have let it meet.
+
+## v0+8 result (2026-12-07)
+`gcd60.i13`: 1,502,817 VM steps. The first launch kept the bench marks outside the state, and the language passes arrays by value, so it read 0 benches (the v0+3 trap again). Cost: 1.49M wasted. Output is in `gcd60.out`.
+
+| check | result |
+|---|---|
+| start gaps (1–59) that ever meet | **14** |
+| …of which are multiples of 4 | **14** |
+| …of which have exactly 4 benches | **14** |
+| multiples of 4 that never meet | 0 |
+| gap 2 (control): meetings | **0** |
+| gap 4: meetings in 240 ticks / benches | 16 / **5, 20, 35, 50** |
+| gap 8: benches | **10, 25, 40, 55** |
+| times the speed-5 holder left its slice (all 59 sweeps) | **0** |
+
+**Calls:** all **LIT**. Meetings happen if and only if the gap is a multiple of 4. Every meeting gap gives exactly gcd(4, 60) = 4 benches, 15 apart. No slice leaks.
+
+**Control LIT:** gap 2 never meets.
+
+**Reading:** the bench law, measured on three rings:
+- benches = gcd(closing speed, N);
+- spacing = N / gcd;
+- a start can meet only if gcd divides its gap.
+
+| ring | closing speed | benches | spacing |
+|---|---|---|---|
+| odd N | 2 | 1 | N |
+| 30 | 2 | 2 | 15 |
+| 60 | 4 | 4 | 15 |
