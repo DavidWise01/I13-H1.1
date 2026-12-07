@@ -549,3 +549,29 @@ Each step lowered Σv² by exactly 2(gap − 1): 6, 4, 2, 2, 2.
 - **Control:** it settled all the way to 36. The 2&4 pairs (g = 2) happened to have even gaps, so the caveat in the call did not bite here.
 
 **Not called; observed after the run (AMBER):** after settling, the control ends as two clumps. Runners at cells 25, 25, 21 and 21 all have speed 3. Equal speeds on one cell ride together forever, and each clump counts as a meeting on every tick, which is why the control logged 447 contacts.
+
+## v0+14 call (2026-12-07), written before any run — a leak in the wall
+**Setup:** 30 cells and the v0+12 trade (fast gives 1 to slow), run for 240 ticks.
+- **Walled runners:** speeds 1, 1, 5, 5 at cells 0, 2, 1, 3.
+- **Fifth runner:** speed 3.
+  - **Main run:** it starts on cell 6, side A (even start, with the 1s).
+  - **Mirror run:** it starts on cell 7, side B (odd start, with the 5s).
+- **Total speed:** 15. The five-runner floor of Σv² is 45, for {3, 3, 3, 3, 3}. The start value is 61.
+
+**Two readings, both written now:**
+- **H1, the pasted call: the wall holds.**
+  - The fifth runner trades only on its own side.
+  - **Cross-side trades: 0.** The side-A speed total stays at its start every tick.
+  - **Σv² stops at 59 or above** (one side reaches its most even set, the other is frozen).
+- **H2, my counter-call: the wall leaks.**
+  - Why: every trade changes a speed by 1, so an odd speed becomes even. An even-speed runner does not change colour each tick, so the parity argument from v0+13 stops applying to it. For example, speed 2 against speed 5 closes by 3, with g = gcd(3, 30) = 3, so their meeting depends on the gap mod 3, not mod 2.
+  - **Cross-side trades: > 0.** The side-A total leaves its start value, and **Σv² goes below 59** within 240 ticks.
+  - I am betting on H2 for both the main and the mirror run.
+
+**Both readings agree:** total speed stays 15 on every tick (L7). 0 violations.
+
+**Known-bad controls for the cross-side counter** (same program, sides set by a label array):
+- **Must make noise:** the v0+13 even-gap control (cells 0, 10, 2, 20), with the 1s labelled A and the 5s labelled B. Its log showed 1-with-5 trades, so cross-side trades must be > 0.
+- **Must stay silent:** the v0+13 wall (cells 0, 2, 1, 3), labelled the same way. Cross-side contacts and trades must both be 0.
+
+**Upgrade:** every trade (a contact between unequal speeds) is logged as tick, cell, runner i, runner j, and both speeds going in. Σv² and the side-A total are printed for every tick.
