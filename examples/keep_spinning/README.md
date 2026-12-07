@@ -724,3 +724,26 @@ The 9 bodies' mean distance from the core every 3 time units is printed with the
   - the full sweep of 1,296,000 repeats would sample the chaos, not reveal any new physics.
 
 **Cost:** about 1.04B VM steps (2 × 518M) plus 2.4M for the test chunk and 0.5M for the comparison.
+
+## v0+20 call (written before the runs, 2026-12-07): how a toroidal fluid spins in space, through Navier–Stokes, Casimir and Kelvin
+**The brief:** "how a torroid fluid in space spins … navier stokes via cassimer + cmd + kelvin".
+
+**Reading (flagged, best guess):**
+- **Kelvin:** the circulation theorem. Take a material circle around the symmetry axis. Its circulation is 2πG, with G = s·u_φ. Kelvin says G rides with the fluid unchanged when there is no friction.
+- **Casimir:** because G rides with the fluid, every integral ∫F(G) dV is conserved, for any F. These are the **Casimir invariants** of the spinning ring. They hold whatever the flow does, and they are what fence the ring in.
+- **CMD:** read as the ring's centre-of-mass drift, i.e. how the free ring travels through space.
+- **Navier–Stokes:** the existing axisymmetric solver, run free (no push), on the coarse grid, from the swirling ring start (K = 3), for 60 steps (t = 2.4).
+
+**Runs:**
+- **A:** no friction (ν = 0).
+- **B:** ν = 0.01, as in all earlier runs.
+- **C, known-bad:** ν = 0, with the swirl carried by the plain central Jacobian instead of Arakawa's.
+
+The invariants are computed in the house language from every step's state. They are ∫G dV, ∫G² dV and ∫G⁴ dV, with dV = 2π s h², plus the energy.
+
+**Calls:**
+1. In A, ∫G dV is conserved to better than 10⁻⁹ relative, because every step conserves linear integrals exactly. ∫G² dV is conserved to better than 10⁻³: Arakawa's Jacobian conserves it in space, and only the time step leaks. ∫G⁴ dV drifts by more than ∫G² does: the grid keeps only the first two members of the Casimir family.
+2. In A, the energy is conserved to better than 10⁻³.
+3. In B, friction makes ∫G² dV fall by at least 10× more than A's drift.
+4. **Control C:** ∫G² dV drifts by at least 10× more than in A. Breaking Kelvin breaks the Casimir.
+5. **CMD:** the free ring travels along the axis. Its speed over the first 0.4 time units comes within a factor of 2 of Kelvin's thin-ring formula, U = Γ/(4πR) (ln(8R/a) − 1/4), using the measured Γ, R and a. This is AMBER at best: the ring is fat, not thin.
