@@ -668,6 +668,13 @@ fn noble_count(ch: &Chain, set: &[usize]) -> i32 { set.iter().filter(|&&i| close
 /// walk can be steered from one valley toward another. Energy (plain contacts) is unchanged; the run reports the route's PEAK
 /// energy (its worst point: one route's saddle, an upper bound on the true pass) and how many target contacts it ends with.
 static PULL: OnceLock<(std::collections::HashSet<u64>, f64)> = OnceLock::new();
+/// v0+30 (2026-12-07): --wall X1 X2 W. A bias, not a score: each plain bead in layers X1..=X2 (first axis) counts +1,
+/// each sticky bead there -1; the move's change in that count, times W, is subtracted from the acceptance score.
+/// The contact count e and the best fold are untouched, so a reported result cannot be inflated by the bias.
+static WALL: OnceLock<(i32, i32, f64)> = OnceLock::new();
+fn wall_count(ch: &Chain, moved: &[usize]) -> i32 {
+    match WALL.get() { None => 0, Some(&(a, b, _)) => moved.iter().map(|&i| { let x = ch.p[i][0]; if x >= a && x <= b { if ch.h[i] { -1 } else { 1 } } else { 0 } }).sum() }
+}
 fn shared_moved(ch: &Chain, moved: &[usize], tgt: &std::collections::HashSet<u64>, buf: &mut Vec<u64>) -> i32 {
     buf.clear();
     for &i in moved {
@@ -776,6 +783,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         if nobw > 0.0 { noble_set(&ch, &mv, &mut nset); }
         let nob_before = if nobw > 0.0 { noble_count(&ch, &nset) } else { 0 };
         let pullw = PULL.get().map(|p| p.1).unwrap_or(0.0);
+        let wallw = WALL.get().map(|w| w.2).unwrap_or(0.0);
+        let wall_before = if wallw > 0.0 { wall_count(&ch, &moved) } else { 0 };
         let sh_before = if PULL.get().is_some() { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) } else { 0 };
         let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
         let br_before = if bg > 0.0 { ch.breathe(&moved, ph, blam) } else { 0.0 };
@@ -789,7 +798,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         for &i in &moved { ch.mark[i] = false; }
         let dnob = if nobw > 0.0 { noble_count(&ch, &nset) - nob_before } else { 0 };
         let dsh = if PULL.get().is_some() { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) - sh_before } else { 0 };
-        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64 - pullw * dsh as f64;
+        let dwall = if wallw > 0.0 { wall_count(&ch, &moved) - wall_before } else { 0 };
+        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64 - pullw * dsh as f64 - wallw * dwall as f64;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             if isroom { let c = mv.iter().filter(|&&(i, _)| old.iter().any(|&(j, q)| j == i && q != ch.p[i])).count(); if c > 0 { rst[3] += 1; rst[4] += c as u64; } }
             e += de; sht += dsh; if e > peak { peak = e; }
@@ -901,6 +911,7 @@ fn main() {
         }
         None => { SEQ.set((0..731).map(hydro).collect()).unwrap(); "N1-731".to_string() }
     };
+    if let Some(i) = a.iter().position(|s| s == "--wall") { WALL.set((a[i + 1].parse().unwrap(), a[i + 2].parse().unwrap(), a[i + 3].parse().unwrap())).unwrap(); }
     if let Some(i) = a.iter().position(|s| s == "--pull") {
         let txt = fs::read_to_string(&a[i + 1]).expect("read pull target");
         // v0+23 (2026-12-05): a TARGET ending in .keys is a plain list of contact keys (i*1000+j, i<j), used as-is: with a large W

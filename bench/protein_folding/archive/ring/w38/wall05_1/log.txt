@@ -1,0 +1,7 @@
+codons (tries/accepted/better/no-change): U pull 126390846/3092518/459254/0 | C pull@H 126375814/2006789/553530/0 | A regrow 126388356/9263162/1954623/14679419 | G regrow@H 126410167/8015226/1858306/15461054
+codons (tries/accepted/better/no-change): U pull 119131645/2826411/429897/0 | C pull@H 119108824/1884933/519519/0 | A regrow 119148809/8603303/1824759/12588632 | G regrow@H 119143457/7530630/1745288/12931722
+thread 0: start -112 best -247 | 476532736 tries, 20845277 accepted
+thread 1: start -112 best -250 | 505565184 tries, 22377695 accepted
+thread 1: best after leaving the start -250 -> archive/ring/w38/wall05_1/b.t1.json
+thread 0: best after leaving the start -247 -> archive/ring/w38/wall05_1/b.t0.json
+best -250 (claimed; not believed until the archivist re-referees it) -> archive/ring/w38/wall05_1/b.json + archive/ring/w38/wall05_1/b.line

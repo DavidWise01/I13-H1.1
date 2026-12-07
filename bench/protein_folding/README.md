@@ -3415,3 +3415,28 @@ Calls committed before any run (`archive/ring/w37_calls.md`, 4d42b37). **Scored:
 - The honest next tool is a nudge inside the runner's own scoring (a small reward for plain beads in chosen layers), not a hand-built walk. No runs from built starts this round.
 
 **LEDGER v0+133:** about 20 calls (6 waits). Runner: 6 × 900 s on 2 cores. Builder: 3 versions + 1 debug, all quick. Python: 217-case shift test, lamella placement over 23 folds. I-13 ×1 (the slid copy). **Waste:** the three builder versions; two waits that overran.
+
+---
+## v0+134 (2026-12-07): the stripe is plain runs, not a zig-zag's shadow; the 267 plateau is 3 families; shoves don't climb; the runner learns a wall reward, and it doesn't help yet
+
+Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored: (Q) "lamella beads mostly from -s-s- sites" MISSED (0%); "bonds leave along the ring" held but is true by construction (see below); "both side layers sticky-rich" MISSED (one side ~50%, the other usually plain). (M) "one family" MISSED (3 families at ≤50 beads). (P) "a shove beats 267" correctly unlikely. (R) the reward was built and tested.**
+
+### (Q) His question: is the stripe "- - - - plus a -s-s-s- shadow", anisotropic? [LIT]
+- Reading taken: the lamella = the plain halves of alternating chain stretches, their sticky halves a "shadow" in the next layer, direction-dependent. STOP-FLAG-INFORM: his word "antistropiced" names **anisotropic** (different along different directions).
+- **Not zig-zag halves:** 25% of the chain's plain beads sit at -s-s-s- sites (37 of 148), but **0% of the lamella's beads** do, in all ten 267s. The lamella is built from plain *runs* (consecutive plain beads), not from alternating stretches.
+- **No shadow on both faces:** the layer on one side is 50% sticky; on the other side it is usually a thin second plain layer (0% sticky). The wall is about 1½ plain layers, sticky on one face only.
+- **My own flag:** "100% of chain bonds leaving the lamella run along the ring" is true by construction (leaving a whole layer can only go along x), so it is not evidence of anisotropy [that number: DEAD as evidence].
+- Real anisotropy: 41–42% of all chain bonds run along the ring, against 33% if no direction were favoured [LIT, mild].
+
+### (M) Map of the 267 plateau [LIT]
+- Ten folds, pairwise 13–116 beads apart (best slide around the ring). Linked at ≤ 30 beads: 7 families; at ≤ 50: **3 families**. Nearest twin per fold: 13, 13, 16, 16, 16, 34, 34, 36, 70, 90.
+
+### (P) Bigger push: one shove per 267 (kick 6, 10 s, then 50 s cool) [LIT · no climb]
+- Bottoms: 260, 262, 265, 264, 263, 261, 263, 258, 258, 258. None reached 267.
+
+### (R) Runner v0+30: `--wall X1 X2 W` [LIT for the tool; no gain yet]
+- A bias on acceptance only: plain beads in layers X1–X2 count +1, sticky −1, times W, over the moved beads (the same pattern as `--pull`). The contact count and best fold are untouched, so no score can be inflated by it.
+- 8 s checks from the straight chain: no reward 237 (layers 7–8 sticky 10, 8); W = 0.5: 235 (2, 0); W = 5: 228 (0, 1). The reward clears the layers; strong reward costs contacts. Runner = mirror in all three.
+- **Two 900 s runs at W = 0.5: 250 and 248** (I-13: the 250 legal). Mean 249 against the six plain 900 s runs' 248.5: no difference at two runs [AMBER]. The wall layers still held a few sticky beads (2, 4 and 5, 1) by the end.
+
+**LEDGER v0+134:** about 12 calls. Runner: 10 shoves (60 s each), 3 × 8 s checks, 2 × 900 s. Python: stripe measures and the plateau map. I-13 ×1. **Waste:** none beyond waiting.
