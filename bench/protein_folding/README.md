@@ -3453,3 +3453,10 @@ Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored:
 - STOP-FLAG-INFORM: a bead cannot be split, so 17.5-bead chunks are chunks of 17 and 18 alternating, cut at floor(17.5·k) (a Beatty sequence): 0, 17, 35, 52, 70, … 297. That makes 17 chunks of 17–18 beads and a 3-bead stub (297–299). (First stated as a 2-bead stub in the reply; corrected before shipping.)
 - Each chunk lands in 2–7 neighbouring slices of the ring (most in 3–5): the chain lays itself down chunk by chunk, roughly in order around the ring. Chunks 1–5 fill slices 2–8; 6–11 cross the wrap (26–31 and 0–4); 12–13 cross the stripe (chunk 13, beads 210–226, spans slices 4–12, the main bridge over it); 14–18 fill slices 9–14.
 - Of the 267 hugs, 59 are inside a chunk and 208 between chunks (78%). Chunks 4, 5 and 13 make the most hugs with others (37 each); chunk 12 (only 4 sticky of 18) the fewest (10).
+
+---
+## v0+137 (2026-12-07): 17.5 as an overflow (his framing: valence 9.8–10.2, a binary word of 16/32, "17.5 is an overflow")
+- STOP-FLAG-INFORM, concepts: chemical **valence** is the number of bonds an atom makes (carbon 4, at most ~6–7); 9.8–10.2 is not a valence. Ten is the **closed shell** (10 electrons, neon), the "noble" idea of earlier turns; the lattice's own number is the **coordination number** (6 neighbours, 4 free mid-chain). "Gray space bit" read as **Gray code** (a binary order where neighbours differ by one bit).
+- **The overflow, measured [LIT]:** a ring slice is a 16-cell word (4 × 4). 17.5 / 16 = 1.094, an overflow of 9.4%. **None of the 17 full chunks fits in one slice**; they touch 2–9 slices (min 2).
+- Nearest real number to his 10: beads of a chunk spilling outside its fullest slice, **mean 10.4** (7–14) [LIT, outside 9.8–10.2]. A chunk puts only ~7 beads in any one slice: chunks lie along the ring, not across it.
+- Nothing else measured lands in 9.8–10.2 (sticky per chunk 8.82, plain 8.65, hugs per sticky bead 3.51, beads per occupied slice 15.0). One listed candidate, "sticky per chunk + 1 = 9.82", was a forced fit (the +1 was invented) [DEAD as evidence].
