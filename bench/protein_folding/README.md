@@ -3460,3 +3460,11 @@ Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored:
 - **The overflow, measured [LIT]:** a ring slice is a 16-cell word (4 × 4). 17.5 / 16 = 1.094, an overflow of 9.4%. **None of the 17 full chunks fits in one slice**; they touch 2–9 slices (min 2).
 - Nearest real number to his 10: beads of a chunk spilling outside its fullest slice, **mean 10.4** (7–14) [LIT, outside 9.8–10.2]. A chunk puts only ~7 beads in any one slice: chunks lie along the ring, not across it.
 - Nothing else measured lands in 9.8–10.2 (sticky per chunk 8.82, plain 8.65, hugs per sticky bead 3.51, beads per occupied slice 15.0). One listed candidate, "sticky per chunk + 1 = 9.82", was a forced fit (the +1 was invented) [DEAD as evidence].
+
+---
+## v0+138 (2026-12-07): one tie joins the two sides (his "valence and bits to cross a nibble to join two sides") [LIT]
+- STOP-FLAG-INFORM: his "conglomerate" fits loosely; the exact term for a chain stretch running through a non-sticking layer to join two packed blocks is a **tie molecule** (tie chain). His "nibble" (4 bits): a 4 × 4 slice of 16 cells is addressed by exactly a nibble.
+- Joins are of two kinds: **bonds** (the chain, the "valence") and **hugs** (sticky contacts). Across a stripe 2 slices thick, no hug can reach.
+- **In all ten 267s: exactly one stretch of chain crosses the stripe (beads 221–222), and 0 hugs join the two sticky blocks.** The two blocks are held together by one tie of 3 bonds. Beads 0–220 on one side, 223–299 on the other.
+- The tie is a straight rod along the ring: beads 218–226 run x = 5 … 12 at one place in the cross-section, sequence H H H P P H H (as bits 111 00 11). The "00" — the two plain beads — sit one in each stripe slice (8, 9).
+- Sticky split at the tie: 108 before, 44 after = 71 : 29, the same split the lamella share gave (v0+133). One cut, two measures, one number.
