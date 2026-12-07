@@ -18,3 +18,29 @@
 4. Nested, n = 2: the machine returns home after exactly 225 steps, with all 225 states visited once.
 
 **Known-bad control:** 16 cells (0x00–0x0F) as a 4 × 4 torus. One ADD-1 pointer can't fill it: the pair (a mod 4, a mod 4) only ever lies on the diagonal, 4 of 16 cells. This must make noise.
+
+## v0 result (2026-12-07)
+`machina.i13` run once: 30,507 VM steps, peak call depth 226. Output is in `machina.out`.
+
+| check | result |
+|---|---|
+| 15 addresses → distinct (tube, ring) pairs | **15 of 15** |
+| ADD 1: steps to return home / cells visited | **15 / 15** |
+| ADD 1: turns round the tube / round the ring | **5 / 3** (winding 3/5) |
+| step sizes 1..14 that fill all 15 cells | **8**: 1, 2, 4, 7, 8, 11, 13, 14 |
+| step sizes that close early | 3, 6, 9, 12 → 5 cells; 5, 10 → 3 cells |
+| nested n = 2 (odometer): steps to return / states visited | **225 / 225** |
+| control, 16 cells as a 4 × 4 torus: pairs hit exactly once | **0 of 16** (4 cells touched, 4 times each) |
+
+**Calls:**
+1. **LIT.** The 15 cells are a 3 × 5 torus.
+2. **LIT.** ADD 1 visits every cell once in 15 steps, winding 5 tube turns against 3 ring turns.
+3. **LIT.** Exactly 8 of the 14 step sizes fill the torus. The rest trace a smaller circle on it.
+4. **LIT.** Nested twice, the odometer visits all 225 states and returns home.
+
+**Control LIT:** 0x00–0x0F (16 cells) does **not** make a torus that one ADD can walk. It only ever visits the diagonal: 4 cells, 4 times each.
+
+**Reading (first principles):**
+- **The structure 0x00–0x0E is exactly right.** 15 = 3 × 5 with no shared factor, so a single register walking by ADD lives on a torus. Add one more cell (16 = 4 × 4) and that breaks.
+- **The brace is the wall.** With the wrap, the machine can't leave the torus; there is no fling. The flow's singlet (v0+18) was a soft brace: it halved the leak. Counting modulo 15 is a hard brace: the leak is zero by construction.
+- **Link to the flow (AMBER, by analogy):** the flow's measured winding was q ≈ 0.32, close to 1/3 but not equal. So a speck nearly closes after 3 loops round the tube, but not exactly, and over time it covers the whole surface. In the machine, the winding is exactly 3/5 and the walk closes after 15 steps, every time.

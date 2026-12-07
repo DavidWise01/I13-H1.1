@@ -1,0 +1,65 @@
+// machina v0: pool (15 cells, 0x00-0x0E) + brace (wrap mod NC) + operant (ADD) = one stateful machine on a 3 x 5 torus.
+I NC <- 15
+I PA <- 3
+I PB <- 5
+def brace(I a, I n) { -> a % n }
+// 1. torus check: address -> (a mod PA, a mod PB); count how many of the PA*PB pairs are hit exactly once
+def mark(I S, I a, I n, I pa, I pb) { if a >= n { -> S } I key <- (a % pa) * pb + a % pb  S[key] <- S[key] + 1 -> mark(S, a + 1, n, pa, pb) }
+def ones(I S, I k, I m, I c) { if k >= m { -> c } if S[k] == 1 { -> ones(S, k + 1, m, c + 1) } -> ones(S, k + 1, m, c) }
+I S15 <- mark([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 15, 3, 5)
+I TORUS15 <- ones(S15, 0, 15, 0)
+I S16 <- mark([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 16, 4, 4)
+I TORUS16 <- ones(S16, 0, 16, 0)
+// 2. the stateful walk: state = pointer + pool of visit counts; one ADD of 'step' per tick, wrapped by the brace
+def walk(I P, I p, I step, I n) { P[p] <- P[p] + 1  I nx <- brace(p + step, NC) if nx == 0 { P[15] <- n + 1 -> P } -> walk(P, nx, step, n + 1) }
+def orbit(I step) { -> walk([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, step, 0) }
+I W1 <- orbit(1)
+I LEN1 <- W1[15]
+I COV1 <- ones(W1, 0, 15, 0)
+I TUBE1 <- LEN1 * (1 % PA) / PA
+I RING1 <- LEN1 * (1 % PB) / PB
+// 3. every step size 1..14: orbit length and how many cells it fills; count the steps that fill all 15
+def sweep(I O, I s) { if s >= 15 { -> O } I W <- orbit(s)  O[2 * s] <- W[15]  O[2 * s + 1] <- ones(W, 0, 15, 0) -> sweep(O, s + 1) }
+I SW <- sweep([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1)
+def fills(I O, I s, I c) { if s >= 15 { -> c } if O[2 * s + 1] == 15 { -> fills(O, s + 1, c + 1) } -> fills(O, s + 1, c) }
+I FILLERS <- fills(SW, 1, 0)
+// 4. nested n = 2: the inner machine wraps through its brace -> the outer pointer ADDs 1 (odometer)
+def zeros(I A, I k, I n) { if k >= n { -> A } A[k] <- 0 -> zeros(A, k + 1, n) }
+def nest(I V, I i, I o, I n) { V[o * 15 + i] <- V[o * 15 + i] + 1  I ni <- brace(i + 1, NC)  I no <- o  if ni == 0 { no <- brace(o + 1, NC) }
+  if ni == 0 { if no == 0 { V[225] <- n + 1 -> V } } -> nest(V, ni, no, n + 1) }
+I V2 <- nest([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 0, 0)
+I LEN2 <- V2[225]
+I COV2 <- ones(V2, 0, 225, 0)
+// steps 1..14: length, cells filled
+I L1 <- SW[2]
+I F1 <- SW[3]
+I L2 <- SW[4]
+I F2 <- SW[5]
+I L3 <- SW[6]
+I F3 <- SW[7]
+I L4 <- SW[8]
+I F4 <- SW[9]
+I L5 <- SW[10]
+I F5 <- SW[11]
+I L6 <- SW[12]
+I F6 <- SW[13]
+I L7 <- SW[14]
+I F7 <- SW[15]
+I L8 <- SW[16]
+I F8 <- SW[17]
+I L9 <- SW[18]
+I F9 <- SW[19]
+I L10 <- SW[20]
+I F10 <- SW[21]
+I L11 <- SW[22]
+I F11 <- SW[23]
+I L12 <- SW[24]
+I F12 <- SW[25]
+I L13 <- SW[26]
+I F13 <- SW[27]
+I L14 <- SW[28]
+I F14 <- SW[29]
+// control detail: how many of the 16 cells of the 4 x 4 torus are touched at all, and how often
+def nz(I S, I k, I m, I c) { if k >= m { -> c } if S[k] > 0 { -> nz(S, k + 1, m, c + 1) } -> nz(S, k + 1, m, c) }
+I TOUCH16 <- nz(S16, 0, 16, 0)
+I HITS_PER_TOUCHED16 <- S16[0]
