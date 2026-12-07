@@ -519,3 +519,33 @@ Ticks where three or more speeds share a cell: **2**.
 - **AMBER caveat:** in the control the speeds pass through mixed sets such as {2, 3, 3, 4}. A pair differing by 2 has g = gcd(2, 30) = 2 and can stall by parity too. So the control may stall above 36. If it does, that is a finding, and the control has still made its noise.
 
 **Upgrade:** Σv² is recorded on every tick inside the state array and printed as a series.
+
+## v0+13 result (2026-12-07)
+`stall.i13`: 338,311 VM steps. `stall_ctl.i13`: 404,906 steps. Σv² is printed for every tick as `SQ_SERIES` in each `.out`. An independent Python re-simulation matched every number, including the control's trade log.
+
+| check | call | stall (odd gaps) | control (even gaps) |
+|---|---|---|---|
+| contacts of any kind | 0 / > 0 | **0** | **447** |
+| unequal trades | 0 / > 0 | **0** | **5** (last at t = 25) |
+| Σv² series | flat 52 / falls | **52 on all 241 ticks** (0 changes) | **52 → 46 → 42 → 40 → 38 → 36** at t = 2, 6, 14, 21, 25 |
+| final speeds | {1,1,5,5} / {3,3,3,3} | **{1,1,5,5}** | **{3,3,3,3}** |
+| L0 as written, misses | 0 / > 0 | **0** | **940** |
+| L0 restarted at each unequal trade, misses | 0 / 0 | **0** | **0** |
+| return to the start | 30 / never | **30** | **never** |
+| total speed ≠ 12; centre off its pace | 0; 0 | **0; 0** | **0; 0** |
+
+**Control trade log** (tick, cell, speeds in → out):
+- (2, 12, 1&5 → 2&4)
+- (6, 20, 2&5 → 3&4)
+- (14, 14, 1&3 → 2&2)
+- (21, 28, 2&4 → 3&3)
+- (25, 6, 2&4 → 3&3)
+
+Each step lowered Σv² by exactly 2(gap − 1): 6, 4, 2, 2, 2.
+
+**Calls:** all **LIT**.
+- **The settling law stalls.** Behind a parity wall (L5), runners whose speeds differ by 4 never touch. Σv² sits at 52, 16 above the floor, for all 240 ticks.
+- **The AMBER line "settling always reaches the most even set" is DEAD** as a universal statement.
+- **Control:** it settled all the way to 36. The 2&4 pairs (g = 2) happened to have even gaps, so the caveat in the call did not bite here.
+
+**Not called; observed after the run (AMBER):** after settling, the control ends as two clumps. Runners at cells 25, 25, 21 and 21 all have speed 3. Equal speeds on one cell ride together forever, and each clump counts as a meeting on every tick, which is why the control logged 447 contacts.

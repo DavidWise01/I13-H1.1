@@ -73,3 +73,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **L6 (new): the settling law.** With "fast gives 1 to slow", each unequal trade lowers Σv² by 2(gap − 1) ≥ 2. Σv² is a whole number with a floor, so unequal trades are finite. The speeds settle at the most even set with the same total ({2, 2, 3, 3} for total 10), and after that L0–L5 apply to the new set. **LIT** on one case: 1 trade, Σv² 30 → 26.
 - **L7 (new): conservation.** The total speed is conserved under any trade that moves speed from one runner to the other, so the centre moves at total ÷ runners per tick. **LIT:** 0 violations in 240 ticks, in both modes.
 - **AMBER:** that settling always reaches the most even set. If two runners whose speeds differ by 2 or more never meet (L3 or L5 forbids it), the speeds can stall short of even. Not yet tested.
+
+## v0+13 test: stalling the settling law (2026-12-07)
+- **L6, refined:** unequal trades are finite (Σv² falls by 2(gap − 1) per trade and has a floor). The speeds reach the most even set **only if the meetings allow it**. If L3 and L5 forbid every unequal pair from ever meeting, Σv² freezes wherever it is. **LIT:** speeds {1, 1, 5, 5} with odd gaps on 30 cells froze at 52 for 240 ticks. The same speeds with even gaps fell to 36 in 5 trades.
+- **DEAD:** "settling always reaches the most even set" (the v0+12 AMBER line).
+- **AMBER (seen, not called):** after settling, equal speeds that share a cell clump and travel as one forever.
