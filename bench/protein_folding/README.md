@@ -3388,3 +3388,30 @@ Calls committed before any run (`archive/ring/w36_calls.md`, 3ac2f51). **Scored:
 - 900 s runs from the soft-aim start and the control: **251 and 250.** One run each, and the soft start had no real lamella, so this says nothing yet about a placed lamella.
 
 **LEDGER v0+132:** about 17 calls (9 waits). Runner: 8 × 900 s on 2 cores. Constructor: 4 modes, ~5,300 walks. I-13 ring referee ×4 (the built starts) plus 2 loud failures on missing files (my path slip). **Waste:** the path slip; the hard and box constructor modes (no usable start).
+
+---
+## v0+133 (2026-12-07): no twin climbs; the plateau grows to 10; "layer 8" was inheritance, not a place; the backtracking builder fails too
+
+Calls committed before any run (`archive/ring/w37_calls.md`, 4d42b37). **Scored: (A) "a twin beats 267" MISSED. (B) "the shift keeps every score" HELD (0 of 217 changed); "the twins' place is inheritance" HELD. (C) "the builder finds a legal start" MISSED; the rest could not be scored.**
+
+### Concept flag, on my own v0+132 claim [STOP-FLAG-INFORM]
+- The ring wraps, so sliding a whole fold along it changes nothing: a **translation symmetry**. "All seven 267s have the lamella at layer 8" says only that they share a frame, inherited from the 257 they all descend from. The meaningful measure is where the lamella sits **within the sticky core**, which survives any slide.
+
+### (B) The shift control and the lamella's place within the core [LIT]
+- All 7 twins slid by each of 1–31 layers: **score unchanged in all 217 cases**; I-13 on one slid copy (13 layers): LEGAL, 267. A known-good that must stay silent, and did.
+- Share of sticky beads on the smaller side of the lamella: **every twin 0.29**, the same as their ancestor, the long-run 257 (0.29). In independent runs: 0.20, 0.22, 0.24, 0.28, 0.36, 0.40, 0.43, 0.45, 0.50. **The lamella has no preferred place; the twins inherited theirs.** Its presence in good folds (v0+131) stands; v0+132's ad line about "the same spot" is withdrawn.
+
+### (A) Warming each of the 6 twins (heat 0.40, 900 s) [LIT · no climb]
+- All six: best 267, the start. Away bests: 267, 265, 266, 267, 264, 266, 266, 265, 266, 267, 265, 265.
+- 3 more distinct 267 folds found: **the 267 plateau now holds 10** (`archive/ring/plateau267/`).
+- Counting the earlier six runs from the record, 12 warm runs from the plateau have not climbed. The warm-and-settle ladder has stopped [LIT for 12 runs].
+
+### (C) The backtracking builder [DEAD as built]
+- `archive/ring/w37/build_bt.py`: depth-first, best-first ordering, backs up when stuck, node budget.
+  - v0: sticky beads confined to layers 0–6 and 9–15 (box) or 0–15 (control), plain to 19 layers. **No walk finished, in either mode.** My fault in part: 304 cells for 300 beads asks for a near-perfect packing.
+  - v0.1: plain beads anywhere. Still none finished.
+  - v0.2: a reach check (the next sticky bead must be able to get back to an allowed layer in time). Still none.
+  - Debug: with no zone rule at all it finishes instantly (164). **The hard zone rule is what traps it**: the walk packs tightly, drifts around the wrap, and backing up 20,000–50,000 steps cannot undo an early mistake.
+- The honest next tool is a nudge inside the runner's own scoring (a small reward for plain beads in chosen layers), not a hand-built walk. No runs from built starts this round.
+
+**LEDGER v0+133:** about 20 calls (6 waits). Runner: 6 × 900 s on 2 cores. Builder: 3 versions + 1 debug, all quick. Python: 217-case shift test, lamella placement over 23 folds. I-13 ×1 (the slid copy). **Waste:** the three builder versions; two waits that overran.
