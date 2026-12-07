@@ -274,3 +274,26 @@
 - Both runs: beat 30, the lane holds.
 
 **Control:** v0+6's start (gap 1), on disk: 0 speed-1/speed-3 meetings.
+
+## v0+7 result (2026-12-07)
+`three30_b3.i13` and `three30_b2.i13`: 875,398 + 879,163 VM steps. Outputs are in the matching `.out` files.
+
+| start (A, B, C) | A–B gap | speed-1/speed-3 meetings | benches | beat | leaks |
+|---|---|---|---|---|---|
+| 0, 1, 2 (v0+6, control on disk) | 1, odd | 0 | 0, 6 | 30 | 0 |
+| **0, 3, 4 (as briefed)** | **3, odd** | **0** | 2, 12 | 30 | 0 |
+| **0, 2, 4 (even gap)** | **2, even** | **34** | **3, 18** (speed 1 with 3), 12 (2 with 3), 0 (1 with 2) | 30 | 0 |
+
+The bench-by-pair split is a cross-check by direct replay in Python; the house-language run gives the same cells and counts.
+
+**Calls:**
+- **LIT.** As briefed (B at 3), the gap is still odd, so the two runners never meet and no speed-1/speed-3 bench appears. The parity argument was flagged before the run, and it held.
+- **LIT.** With an even gap (B at 2), the bench comes back, and there are **two** of them, cells 3 and 18, half the toroid apart.
+  - Why two: 2t ≡ c (mod 30) has two solutions when it has any, 15 ticks apart, because dividing by 2 on an even ring is two-valued.
+  - On odd toroids there was one solution, so one bench.
+- **LIT.** Beat 30 and no leaks in both runs.
+
+**Reading:** on an even toroid, the odd/even class of a starting gap is a conserved label.
+- Odd gap: speed 1 and speed 3 never meet.
+- Even gap: they meet at **two** benches, opposite each other.
+- The odd-toroid bench at (N + 3)/2 is the case where those two collapse into one.
