@@ -168,3 +168,13 @@
 **Control LIT:** at equal speeds the gaps never change, so no meetings.
 
 **One fix during the run:** the meeting-cell tally was first kept in a separate array. The language passes arrays by value, so the marks were lost (the first readout said 0 cells for 14 meetings). The tally moved inside the state array and the run was repeated. Cost: one extra 0.87M run.
+
+## v0+4 call (written before the run, 2026-12-07): does the beat belong to the toroid?
+**Setup:** the same three runners and rule as v0+3, on a 3 × 5 × 11 toroid (165 cells, pointer mod 165).
+
+**Calls:**
+1. The beat (period, names ignored) moves to **165**.
+2. The speed-3 holder still never leaves its slice. 3 divides 165, so speed 3 keeps x fixed.
+3. The trade cells change from {0, 6, 54}.
+
+**Control that must make noise:** a 3 × 5 × 6 shape. 3 and 6 share a factor, so one pointer can't address it as a single torus. A speed-1 walk of 90 steps (p mod 3, p mod 5, p mod 6) must reach only lcm(3, 5, 6) = 30 of the 90 cells.
