@@ -133,3 +133,15 @@
 - The two states pass the "lock" back and forth. Whoever holds speed 3 rides one slice; whoever holds speed 1 sweeps the whole toroid.
 - Every 105 ticks they meet at the same place and trade.
 - One meeting cell, one trade, one beat of 105.
+
+## v0+3 call (written before the run, 2026-12-07): three runners
+**Setup:** the toroid of v0+1, with runners A (cell 0, speed 3), B (cell 1, speed 1) and C (cell 2, speed 2).
+- Each tick all three move. Then each pair that shares a cell swaps speeds, checked in the order A–B, A–C, B–C.
+- If all three land together, the swaps run in that order. Such triple meetings are counted separately.
+
+**Calls:**
+1. The trades spread to more than one cell, because there are now three different gaps.
+2. Ignoring names, the combined motion repeats within 315 ticks.
+3. At every moment exactly one runner holds speed 3, and while it holds it, it never leaves its slice.
+
+**Control that must make noise:** all three at speed 3, from cells 0, 1 and 2. They must never meet.
