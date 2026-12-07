@@ -230,3 +230,14 @@
 - The third bench is where the speed-1 and speed-3 runners meet. Their gap closes by 2 each tick, so finding the meeting cell means **dividing by 2 modulo N**.
 - For odd N, dividing by 2 is the same as multiplying by (N + 1)/2. That is where the "half" comes from.
 - Every toroid so far has odd N (3 · odd · odd), so the half always exists. The prediction this makes: on an even toroid, dividing by 2 fails, and the pattern must break.
+
+## v0+6 call (written before the run, 2026-12-07): break the rule on purpose, on an even toroid
+**Setup:** the same three runners and rule as v0+3, on 2 × 3 × 5 = 30 cells (even).
+
+**Calls:**
+1. The speed-1 and speed-3 runners can only meet when the gap between them is even. On an even toroid the gap's parity never changes as they move (it closes by 2 each tick). It changes only through swaps with C.
+2. The (N + 3)/2 bench would be 16.5, which isn't a cell. So the third bench vanishes or lands somewhere else.
+3. The beat is still 30.
+4. The speed-3 holder still never leaves its slice, because 3 divides 30.
+
+**Control:** 3 × 5 × 7 again, from the same script. It must still give benches 0, 6, 54.
