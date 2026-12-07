@@ -624,3 +624,29 @@ The first pass of `leak` and `leak_mirror` (about 694K steps) was **wasted**: ou
 |---|---|---|---|---|---|---|
 | noisy | **4** | — | 447 | 52 → 36 | yes | **noise, as required** |
 | silent | **0** | **0** | — | flat 52 | yes | **silent, as required** |
+
+## v0+15 call (2026-12-07), written before any run — a leak-proof wall
+**Rule:** on contact, if two speeds differ by **4 or more**, the faster gives **2** to the slower. Otherwise nothing happens. Every speed therefore stays odd. Same five runners as v0+14: speeds 1, 1, 5, 5 at cells 0, 2, 1, 3, plus a speed 3 on cell 6 (main, side A) or cell 7 (mirror, side B). 30 cells, 240 ticks.
+
+**First-principles flag on the pasted call:** "the fifth runner trades only on its own side" predicts *some* trades. Under this rule it can trade with **nobody**: 3 differs from 1 and from 5 by 2, below the threshold of 4. The only tradeable pair is a 1 with a 5, and while all speeds stay odd, L5 and L8 keep every 1 walled from every 5.
+
+**Calls, main and mirror:**
+- 0 trades of any kind, so 0 crossings.
+- Σv² flat at **61** on every tick, above 45.
+- Ticks with any even speed: **0**.
+- Contacts > 0: the speed 3 still meets same-side runners and passes through.
+- Total speed 15: 0 violations.
+
+**Controls:**
+1. **Known-bad (must make noise):** the v0+14 one-unit trade on the main start. It must reproduce **4 crossings**, Σ 61 → 45, and even-speed ticks > 0.
+2. **The trade must fire (added, so that 0 trades can't come from a broken trade):** the 2-unit rule on the v0+13 even-gap start, speeds 1, 1, 5, 5 at cells 0, 10, 2, 20. Each 1 & 5 meeting gives 3 & 3. Expected:
+   - **2 trades;**
+   - Σv² **52 → 44 → 36;**
+   - **0** even-speed ticks.
+
+**Upgrade:** every output is a scalar from the start:
+- trades packed as tick·10⁶ + cell·10⁴ + i·10³ + j·10² + a·10 + b;
+- Σv² at ticks 0, 60, 120, 180 and 240, packed;
+- the minimum and maximum of Σv²;
+- the count of ticks with an even speed;
+- final speeds packed.
