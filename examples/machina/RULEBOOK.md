@@ -85,3 +85,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - **LIT:** with a fifth runner that can trade on its own side, both the main and the mirror run reached the full floor (Σv² = 45).
 - **DEAD:** "speed can drain or fill one side but never cross the wall" (H1, the pasted call for this issue).
 - **Consequence for L6:** a wall freezes settling only when no trade on either side can ever happen, as in v0+13. A single runner able to trade breaks the freeze.
+
+## v0+15 test: a leak-proof wall (2026-12-07)
+- **L8 confirmed from the other side:** if every trade moves an even amount, every speed keeps its parity. The parity wall is then permanent.
+  - **LIT:** 0 even-speed ticks, 0 cross-side contacts and 0 trades in 2 × 240 ticks, against 4 crossings for the 1-unit rule on the same start.
+- **L9 (new): threshold freeze.** A trade that needs a gap of at least THR can also freeze settling on one side. A runner whose speed is within THR of every speed it can meet never trades. **LIT:** the speed-3 runner touched same-side runners 32 times and traded 0 times.
+- **Corollary:** under the 2-unit rule, Σv² can only fall when a 1 meets a 5, and the wall forbids that. So the start Σv² = 61 is the end. With the 1-unit rule it fell to 45. **The trade's step size decides whether a wall is a wall.**

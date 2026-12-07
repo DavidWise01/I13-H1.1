@@ -650,3 +650,33 @@ The first pass of `leak` and `leak_mirror` (about 694K steps) was **wasted**: ou
 - the minimum and maximum of Σv²;
 - the count of ticks with an even speed;
 - final speeds packed.
+
+## v0+15 result (2026-12-07)
+**Programs and outputs:**
+
+| program | role | VM steps |
+|---|---|---|
+| `proof.i13` | main | 287,069 |
+| `proof_mirror.i13` | mirror | 287,037 |
+| `proof_noisy.i13` | known-bad | 333,022 |
+| `proof_fire.i13` | fire check | 242,066 |
+
+Total about 1.15M VM steps. Outputs are in the `.out` files. Every output printed as a scalar on the first pass, with no reruns. An independent Python re-simulation matched every number.
+
+| check | call | main | mirror | known-bad (1-unit) | fire check (2-unit, even gaps) |
+|---|---|---|---|---|---|
+| trades (cross-side) | 0 (0) / 11 (4) / 2 | **0 (0)** | **0 (0)** | **11 (4)** | **2** |
+| contacts (cross-side) | > 0 (0) | **32 (0)** | **32 (0)** | 876 (434) | 472 (471) |
+| Σv² over all ticks | flat 61 / → 45 / 52 → 44 → 36 | **61 only** | **61 only** | **61 → 45** | **{52, 44, 36}** |
+| ticks with an even speed | 0 / > 0 / 0 | **0** | **0** | **18** | **0** |
+| total-speed violations | 0 | **0** | **0** | **0** | **0** |
+| final speeds | — | 1, 1, 5, 5, 3 | 1, 1, 5, 5, 3 | 3, 3, 3, 3, 3 | 3, 3, 3, 3 |
+
+**Calls:** all **LIT**.
+- The leak-proof wall held completely. The fifth runner met same-side runners 32 times, but always with a gap of 2, so it never traded. Σv² stayed at 61, 16 above the floor.
+- **The pasted line "the fifth runner trades only on its own side" is AMBER/void, not DEAD:** it never traded at all, so the line's claim was never exercised. The first-principles call (0 trades) is the one that fits.
+
+**Controls:**
+- **Known-bad:** reproduced the v0+14 trade log entry for entry (4 crossings, 18 even-speed ticks). **Noise, as required.**
+- **Fire check:** the trades at (tick 2, cell 12, runners 1 & 2, 1 & 5) and (tick 10, cell 10, runners 0 & 3, 1 & 5) show the 2-unit trade works when a 1 and a 5 can meet. So "0 trades" in the main runs is the wall, not a broken trade.
+- **Side note on the fire check:** the 471 cross-side contacts are the clumps riding together at speed 3. The side labels there are by speed, not by parity.
