@@ -131,3 +131,34 @@ The top four codons tie at +0.0382 (15, 21, 34, 59). Their mirror images tie at 
 3. **The uneven pins break the mirror.**
    - With pins 0, 1, 3, 6, 9, the mean lean over the 32 patterns is not zero, and the light and dark counts differ.
    - **Control:** with even pins 0, 1, 2, 3, 4, the chain reads the same from either end. The mean lean must be exactly 0 and the counts equal.
+
+## v0+2 result (2026-12-07)
+**Changes made after the call, both forced by the first runs:**
+1. **Single sites ran away.** A push site alone, with no partner, creates heat from nothing, and the leak can't hold it. So each Peltier element became a **junction couple** between neighbouring pins (a–b, b–c, c–d, d–e), as in v0.
+   - Four junctions give 2⁴ = **16** patterns, not 32.
+   - The brief's a +, b −, c +, d − is pattern 5.
+2. **At S·I = 0.3, the couple chain on the wide pins still ran away.** The conduction (1/distance over gaps up to 9√3) is too weak to carry off what Kelvin's Π = S·T pumps, so the pumping feeds itself. S·I was lowered to **0.1** for both pin sets.
+
+**Convergence:** 150 and 250 sweeps agree to 1.3 × 10⁻¹³ (uneven) and 8 × 10⁻¹⁰ (even). **Cost:** about 26M VM steps (6.4M tilt + 2 × 9.7M chains). The failed launches added about 60M.
+
+| | value |
+|---|---|
+| tilt: largest change in any conductance, all 81 codons | **6.7 × 10⁻¹⁶** |
+| the old z-axis after the turn | (0.5774, 0.5774, 0.5774) |
+| uneven pins 0,1,3,6,9: mean lean over 16 patterns | **+0.0121** |
+| uneven: toward e / toward a | 8 / 8 |
+| uneven: the brief's pattern a+ b− c+ d− | **−0.1058** (toward a, the origin end) |
+| even pins 0,1,2,3,4 (control): mean lean | **2 × 10⁻¹⁵** |
+| even: toward e / toward a / level | 6 / 6 / 4; leans come in exact ± pairs |
+| even: the brief's pattern | **0 exactly** |
+
+**Calls:**
+1. **LIT.** Tilting onto the diagonal changes nothing: every conductance stays to 10⁻¹⁵. Direction alone carries no physics here; only distances do.
+2. **LIT.** The brief's pattern leans on the uneven diagonal, −0.106, toward the origin end a. On even pins it is exactly level.
+3. **Split.**
+   - "The mean lean is non-zero" is **LIT**: +0.0121, against 10⁻¹⁵ on even pins.
+   - "The light and dark counts differ" is **DEAD**: 8 / 8. The unevenness shifts every lean the same way, toward e, without moving any across zero.
+
+**Control LIT:** the even pins read the same from either end, so the leans pair up exactly and the mean vanishes.
+
+**Finding:** pin spacing sets a **runaway threshold** for Kelvin pumping. The same current that the compact v0 network carried safely ran away on the 0, 1, 3, 6, 9 diagonal.
