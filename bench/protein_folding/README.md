@@ -3367,3 +3367,24 @@ Calls committed before any run (`archive/ring/w35_calls.md`, 48b7412). **Scored:
 **v0+131 addendum (same day):** the two away-256s from (B) are **new** plateau folds, not among the 50 on disk; saved as `plateau256/W35a.json` and `W35b.json` (52 known). The cube's 256 plateau keeps widening while its top does not move. Correction to the ledger line above: I-13 ring referee ×6 (2 direct checks of the 265 and 267, 2 seals, 2 refused claims).
 
 **v0+131 correction (same day):** "The 265 and 267 keep it (layers 8, and 8–9)" is wrong under this block's own rule (8+ balls, none sticky, sticky on both sides). The 267's lamella is **layer 8 only** (10 balls, none sticky); its layer 9 holds 6 balls, none sticky, below the 8-ball line. The 265's is layer 8 (10 balls; its layer 9 has 1 sticky). Caught when drawing the ad, whose first draft also marked a plain end-cap layer as a lamella; both fixed.
+
+---
+## v0+132 (2026-12-07): the ladder stalls at 267 (no heat beats it); the 267 has at least 7 twins, all with the lamella at layer 8; a placed lamella could not be built yet
+
+Calls committed before any run (`archive/ring/w36_calls.md`, 3ac2f51). **Scored: (A) "at least one beats 267" MISSED; "0.38 mostly returns the 267" HELD, but so did every heat; "0.40 best" NO WINNER (no heat beat 267; 0.40 found 4 of the 6 new twins). (B) "the lamella start begins higher" held on paper (186 against 183), but the start had no real lamella; "ends higher" held on paper (251 against 250, one run each: noise).**
+
+### (A) From the 267: 2 × 900 s at heat 0.38, 0.40 and 0.42 [LIT]
+- **All six runs: best 267, the start itself.** The ladder 257 → 263 → 265 → 267 stalls here this round.
+- Best folds after leaving the start (beads moved from the 267): 0.38: 267 (47), 264 (33), 266 (29), 266 (47); 0.40: 267 (43), 267 (16), 267 (104), 267 (82); 0.42: 266 (113), 267 (19), 262 (56), 265 (50).
+- **The 267 is a plateau: 7 distinct 267 folds** (the record and 6 twins, 16 to 104 beads from it), saved in `archive/ring/plateau267/`. **Every one has the lamella at layer 8**; one (7bf48672) has it at layers 8–9. Like the cube's 256, the best has many equal neighbours, and no better one turned up within reach.
+- All heats wander about as far (16–113 beads); none climbs. Two runs a heat cannot rank them [AMBER].
+
+### (B) Starting with the lamella placed on purpose [DEAD as built; the question stays open]
+- `archive/ring/w36/build_start.py`: a greedy chain-laying walk (one-step lookahead), 400–3000 tries per mode.
+  - **soft aim** (sticky beads penalised in layers 7–8): legal start, 186 (I-13 legal). But no real lamella: layers 7–8 still held 6 and 2 sticky beads.
+  - **control** (no lamella aim): legal start, 183.
+  - **hard rule** (no sticky bead in 7–8): the walk built its plug around the other side of the ring, missing the zone: 183, no lamella.
+  - **box rule** (sticky only in layers 0–6 and 9–15, forcing both blocks): all 3000 walks dead-ended. Needs a walk that can back up.
+- 900 s runs from the soft-aim start and the control: **251 and 250.** One run each, and the soft start had no real lamella, so this says nothing yet about a placed lamella.
+
+**LEDGER v0+132:** about 17 calls (9 waits). Runner: 8 × 900 s on 2 cores. Constructor: 4 modes, ~5,300 walks. I-13 ring referee ×4 (the built starts) plus 2 loud failures on missing files (my path slip). **Waste:** the path slip; the hard and box constructor modes (no usable start).
