@@ -575,3 +575,52 @@ Each step lowered Σv² by exactly 2(gap − 1): 6, 4, 2, 2, 2.
 - **Must stay silent:** the v0+13 wall (cells 0, 2, 1, 3), labelled the same way. Cross-side contacts and trades must both be 0.
 
 **Upgrade:** every trade (a contact between unequal speeds) is logged as tick, cell, runner i, runner j, and both speeds going in. Σv² and the side-A total are printed for every tick.
+
+## v0+14 result (2026-12-07)
+**Runs and costs** (outputs in the `.out` files):
+
+| program | VM steps |
+|---|---|
+| `leak.i13` | 349,515 |
+| `leak_mirror.i13` | 345,245 |
+| `leak_noisy.i13` | 255,101 |
+| `leak_silent.i13` | 236,794 |
+
+The first pass of `leak` and `leak_mirror` (about 694K steps) was **wasted**: our house language prints only scalars, so the array outputs (series and log) were silently dropped. On the rerun, each trade is packed into one integer: `tick·10⁶ + cell·10⁴ + i·10³ + j·10² + a·10 + b`. An independent Python re-simulation matched both trade logs entry for entry. *(The unused `sqpk` helper left in the files is dead code, written after the controls ran.)*
+
+| check | H1 (holds) | H2 (leaks) | main (5th on 6, side A) | mirror (5th on 7, side B) |
+|---|---|---|---|---|
+| cross-side trades | 0 | > 0 | **4** | **4** |
+| side-A speed total | constant | moves | **5 → 9** (2 changes) | **2 → 6** (2 changes) |
+| Σv² | stops ≥ 59 | < 59 | **61 → 45**, below 59 at t = 15 | **61 → 45**, below 59 at t = 9 |
+| final speeds | — | — | **{3,3,3,3,3}**, the floor | **{3,3,3,3,3}**, the floor |
+| total ≠ 15 (ticks) | 0 | 0 | **0** | **0** |
+| trades (unequal), last at | — | — | 11 (6), t = 30 | 10 (6), t = 32 |
+
+**Main-run trade log** (tick, cell, runners i & j, speeds in):
+- (12, 12, 0 & 4, 1 & 3): runner 0 becomes speed **2**, an even speed.
+- (14, 16, 0 & 1, 2 & 1)
+- (14, 16, 0 & 4, 1 & 2)
+- (14, 16, 1 & 4, 2 & 1)
+- (15, 18, 0 & 3, **2 & 5**): **the first cross-side trade**, made by an even speed.
+- (15, 18, 0 & 4, 3 & 2)
+- (15, 18, 3 & 4, 4 & 3)
+- (16, 21, 2 & 3, 5 & 3)
+- (25, 27, 1 & 2, 1 & 4)
+- (25, 27, 1 & 3, 2 & 4)
+- (30, 18, 0 & 4, 2 & 4)
+
+**Calls:**
+- **H1 is DEAD:** the wall does not hold against a fifth runner.
+- **H2 is LIT:**
+  - 4 cross-side trades in each run.
+  - Σv² went past 59 and reached the five-runner floor of 45 in both.
+  - **All 8 of the 8 cross-side trades** have an even speed on at least one side, which is the mechanism H2 named.
+- **L7 is LIT:** 0 total violations.
+
+**Controls:**
+
+| control | cross-side trades | cross-side contacts | contacts | Σv² | reproduces v0+13 | verdict |
+|---|---|---|---|---|---|---|
+| noisy | **4** | — | 447 | 52 → 36 | yes | **noise, as required** |
+| silent | **0** | **0** | — | flat 52 | yes | **silent, as required** |

@@ -78,3 +78,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **L6, refined:** unequal trades are finite (Σv² falls by 2(gap − 1) per trade and has a floor). The speeds reach the most even set **only if the meetings allow it**. If L3 and L5 forbid every unequal pair from ever meeting, Σv² freezes wherever it is. **LIT:** speeds {1, 1, 5, 5} with odd gaps on 30 cells froze at 52 for 240 ticks. The same speeds with even gaps fell to 36 in 5 trades.
 - **DEAD:** "settling always reaches the most even set" (the v0+12 AMBER line).
 - **AMBER (seen, not called):** after settling, equal speeds that share a cell clump and travel as one forever.
+
+## v0+14 test: a leak in the wall (2026-12-07)
+- **L8 (new): the parity wall binds only odd speeds.** On an even ring, two runners whose speeds differ by an even amount keep their position parity offset, so they can be walled apart. A unit trade flips a speed's parity, and an even-speed runner stops changing colour each tick, so it can carry speed across the wall.
+  - **LIT:** 8 of 8 cross-side trades involved an even speed.
+  - **LIT:** with a fifth runner that can trade on its own side, both the main and the mirror run reached the full floor (Σv² = 45).
+- **DEAD:** "speed can drain or fill one side but never cross the wall" (H1, the pasted call for this issue).
+- **Consequence for L6:** a wall freezes settling only when no trade on either side can ever happen, as in v0+13. A single runner able to trade breaks the freeze.
