@@ -88,3 +88,25 @@
 3. **Peltier only (Π fixed):** the tilt is also non-zero, so the pinned network alone tips heat. It is smaller than with Kelvin's term.
 
 **Control:** v0's even-handed network (already on disk) must still give {}.
+
+## v0+1 result (2026-12-07)
+**Run:** `pinned.py`, 200 Gauss–Seidel sweeps per codon. Each node's position and the conductance matrix are built per codon in the house language. Cost: about 127M VM steps per mode, 254M in all.
+
+| mode | largest ΔT_LD | Q1 yes (as called, > 10⁻⁹) | toward light / toward dark / level (\|ΔT_LD\| > 10⁻⁴) | largest residual | the brief's codon 21: ΔT_LD, rank |
+|---|---|---|---|---|---|
+| **Kelvin + Peltier** | **0.0382** | **36** | **24 / 24 / 33** | 1.1 × 10⁻⁵ | **+0.0382, tied for the top** |
+| Peltier only (Π fixed) | 0.0287 | 36 | 24 / 24 / 33 | 5.7 × 10⁻⁷ | +0.0286, 2nd |
+| v0 network (control, on disk) | 6 × 10⁻⁷ | 0 | 0 / 0 / 81 | — | 0 |
+
+The top four codons tie at +0.0382 (15, 21, 34, 59). Their mirror images tie at −0.0382 (29, 55, 66 and one more).
+
+**Calls:**
+1. **LIT.** The yes/yes set is no longer empty, and holds fewer than half the codons. As called (> 10⁻⁹), it holds 36.
+   - 12 of those 36 sit at the solver's noise level (10⁻⁹ to 10⁻⁴), so the clean count is **24 toward the light**.
+   - Exactly 24 others go **toward the dark**: the pinned geometry is mirror-symmetric, so every codon that tips light has a twin that tips dark.
+   - The 10⁻⁴ cut was chosen after the run, so the 24 is AMBER.
+2. **LIT.** The brief's codon tips toward the light, and ties for the strongest tilt of all 81.
+   - Reason (AMBER): in a1 b2 c3 d1, quads a and d share sector 1. d dumps heat into sector 1 and a draws it out, so heat crosses dark → sector 1 → light by the shortest pinned path.
+3. **LIT.** With Peltier alone (Π fixed), the tilt is still there (0.0287). The pinned network does the tipping; Kelvin's term adds about a third more (0.0382).
+
+**Control LIT:** v0's even-handed network gives {}, as before.
