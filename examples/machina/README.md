@@ -178,3 +178,26 @@
 3. The trade cells change from {0, 6, 54}.
 
 **Control that must make noise:** a 3 × 5 × 6 shape. 3 and 6 share a factor, so one pointer can't address it as a single torus. A speed-1 walk of 90 steps (p mod 3, p mod 5, p mod 6) must reach only lcm(3, 5, 6) = 30 of the 90 cells.
+
+## v0+4 result (2026-12-07)
+`three165.i13`, one run: 882,477 VM steps. Output is in `three165.out`.
+
+| check | 3 × 5 × 7 (v0+3) | **3 × 5 × 11** |
+|---|---|---|
+| period, names ignored | 105 | **165** |
+| first meeting | tick 2 | tick 2 |
+| trade cells | 0, 6, 54 | **0, 6, 84** |
+| ticks without exactly one speed-3 holder | 0 | 0 |
+| times the speed-3 holder left its slice | 0 | 0 |
+| all at speed 3: meetings | 0 | 0 |
+
+**Control, 3 × 5 × 6:** a speed-1 walk reaches **30 of 90** cells.
+
+**Calls:**
+1. **LIT.** The beat moves with the toroid: 105 → 165. The beat belongs to the toroid, not to the runners.
+2. **LIT.** The speed-3 holder never leaves its slice.
+3. **LIT, partly.** Two trade cells stay (0 and 6), and one moves (54 → 84).
+   - The two that stay come from the early meetings (ticks 2 and so on), which happen before anyone has gone round the ring.
+   - The one that moves sits at (N + 3)/2 in both runs: (105 + 3)/2 = 54 and (165 + 3)/2 = 84. That pattern rests on two cases only, so it is **AMBER**.
+
+**Control LIT:** with sides that share a factor, one pointer reaches only a third of the cells.
