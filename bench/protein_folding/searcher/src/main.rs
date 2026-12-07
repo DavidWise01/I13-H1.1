@@ -672,6 +672,12 @@ static PULL: OnceLock<(std::collections::HashSet<u64>, f64)> = OnceLock::new();
 /// each sticky bead there -1; the move's change in that count, times W, is subtracted from the acceptance score.
 /// The contact count e and the best fold are untouched, so a reported result cannot be inflated by the bias.
 static WALL: OnceLock<(i32, i32, f64)> = OnceLock::new();
+/// v0+31 (2026-12-07): --split K W, used with --wall X1 X2. Beads before K count +1 when below the wall (layer < X1),
+/// beads from K on count +1 when above it (layer > X2). Bias only, like --wall: e and the best fold are untouched.
+static SPLIT: OnceLock<(usize, f64)> = OnceLock::new();
+fn split_count(ch: &Chain, moved: &[usize]) -> i32 {
+    match (SPLIT.get(), WALL.get()) { (Some(&(k, _)), Some(&(a, b, _))) => moved.iter().map(|&i| { let x = ch.p[i][0]; if (i < k && x < a) || (i >= k && x > b) { 1 } else { 0 } }).sum(), _ => 0 }
+}
 fn wall_count(ch: &Chain, moved: &[usize]) -> i32 {
     match WALL.get() { None => 0, Some(&(a, b, _)) => moved.iter().map(|&i| { let x = ch.p[i][0]; if x >= a && x <= b { if ch.h[i] { -1 } else { 1 } } else { 0 } }).sum() }
 }
@@ -785,6 +791,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let pullw = PULL.get().map(|p| p.1).unwrap_or(0.0);
         let wallw = WALL.get().map(|w| w.2).unwrap_or(0.0);
         let wall_before = if wallw > 0.0 { wall_count(&ch, &moved) } else { 0 };
+        let splitw = SPLIT.get().map(|s| s.1).unwrap_or(0.0);
+        let split_before = if splitw > 0.0 { split_count(&ch, &moved) } else { 0 };
         let sh_before = if PULL.get().is_some() { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) } else { 0 };
         let emp_before = if tidy > 0.0 { ch.empties(&moved, &cells, &mut seen) } else { 0 };
         let br_before = if bg > 0.0 { ch.breathe(&moved, ph, blam) } else { 0.0 };
@@ -799,7 +807,8 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let dnob = if nobw > 0.0 { noble_count(&ch, &nset) - nob_before } else { 0 };
         let dsh = if PULL.get().is_some() { shared_moved(&ch, &moved, &PULL.get().unwrap().0, &mut pbuf) - sh_before } else { 0 };
         let dwall = if wallw > 0.0 { wall_count(&ch, &moved) - wall_before } else { 0 };
-        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64 - pullw * dsh as f64 - wallw * dwall as f64;
+        let dsplit = if splitw > 0.0 { split_count(&ch, &moved) - split_before } else { 0 };
+        let score = de as f64 + w * demp as f64 + bg * dbr - nobw * dnob as f64 - pullw * dsh as f64 - wallw * dwall as f64 - splitw * dsplit as f64;
         if score <= 0.0 || rng.unit() < (-score / temp).exp() {
             if isroom { let c = mv.iter().filter(|&&(i, _)| old.iter().any(|&(j, q)| j == i && q != ch.p[i])).count(); if c > 0 { rst[3] += 1; rst[4] += c as u64; } }
             e += de; sht += dsh; if e > peak { peak = e; }
@@ -911,6 +920,7 @@ fn main() {
         }
         None => { SEQ.set((0..731).map(hydro).collect()).unwrap(); "N1-731".to_string() }
     };
+    if let Some(i) = a.iter().position(|s| s == "--split") { SPLIT.set((a[i + 1].parse().unwrap(), a[i + 2].parse().unwrap())).unwrap(); }
     if let Some(i) = a.iter().position(|s| s == "--wall") { WALL.set((a[i + 1].parse().unwrap(), a[i + 2].parse().unwrap(), a[i + 3].parse().unwrap())).unwrap(); }
     if let Some(i) = a.iter().position(|s| s == "--pull") {
         let txt = fs::read_to_string(&a[i + 1]).expect("read pull target");

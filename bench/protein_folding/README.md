@@ -3475,3 +3475,22 @@ Calls committed before any run (`archive/ring/w38_calls.md`, 4dfeec1). **Scored:
 - **(2) Ties in other folds [LIT]:** independent ring folds (245+) cross each stripe with **1–7 ties, mostly 2–3**; only one independent fold (w32 r1, 248) uses a single tie. Every descendant of the 257 uses the same single tie (beads 218–226, HHHPPHH or HHHPPHHH). One tie is this lineage's habit, not a rule. The single-tie lineage is the one that reached 257–267; multi-tie folds top out at 251 — a correlation tangled with lineage [AMBER].
   - **Every tie in every fold crosses on a plain run of at least 2 (PP or longer); none on a single plain bead [LIT].**
 - **(3) The pattern [AMBER]:** HHHPPHH occurs 3 times in the chain (beads 92, 218, 288); the tie uses 218. The chain's bits offer three places; something else picks one. (HPPH: 26 times; PP: 70.)
+
+---
+## v0+140 (2026-12-07): the tie, separated from the family; a law that is only geometry; the 92 copy refused
+
+Calls committed before any run (`archive/ring/w39_calls.md`, 9241688). **Scored: (A) "a warmed 251 passes 257" MISSED (256, 255); "they keep 2+ ties" HELD. (B) "a stripe tied near bead 95" MISSED; "within 5 of the control" not scorable (no stripe); the 288 copy ruled out by arithmetic, HELD. (C) "1-slice stripes still use 2+ plain beads" MISSED (31 of 42 use one).**
+
+### Correction to v0+139 [DEAD]
+- "Every tie crosses on a plain run of 2 or more" was measured on the beads *around* each crossing; the extra plain beads sat just outside the stripe. Counting beads *inside* the stripe, 31 of 42 crossings of 1-slice stripes use exactly one bead.
+- What holds, over 87 crossings in 51 folds: no crossing uses fewer beads than the stripe is thick (0 violations). This is geometry, not a finding: a stripe has no sticky beads and a chain step moves at most one slice [LIT as a passing known-good]. Minimal crossings are the common case: 31 of 42 (1-slice), 34 of 43 (2-slice).
+
+### (A) Warming the independent multi-tie 251s (heat 0.40, 900 s) [LIT]
+- race900 251 → **255** (2 ties, beads 34 and 253); long600 251 → **256** (2 ties, beads 126 and 192). Neither passed 257; both kept 2 ties.
+- **A 2-tie fold reached 256, one short of the single-tie 257.** One tie is not needed to get near the top; v0+139's "single tie goes with high scores" loses most of its weight [AMBER → weak].
+
+### (B) Steering the tie (runner v0+31: `--split K W` with `--wall X1 X2 W`) [LIT for the tool]
+- `--split`: beads before K rewarded below the wall, beads from K on above it. Bias only, like `--wall`; the contact count and the best fold are untouched.
+- **Arithmetic first:** a tie at the 288 copy would split the sticky beads 148 : 4 — no second block to tie. Ruled out without a run. The 92 copy: 48 : 104. The real tie (218): 107 : 44.
+- 8 s checks: K = 95 put 95/95 beads below and 171/205 above; K = 222 put 212/222 and 75/78.
+- **900 s: control K = 222 → 250, tie at bead 221 (the known tie reproduced). K = 95 → best 251 (I-13 legal) with no stripe at all; its other thread 248 with a stripe tied at bead 237, not 95.** The chain would not hold a tie at the 92 copy under this steering [one run each: AMBER].
