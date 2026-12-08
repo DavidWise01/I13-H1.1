@@ -949,3 +949,22 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 3. **The lone ring is not steady:** friction (ν = 0.01) and core spreading slow it 19% over the run. A "steady" control needs ν = 0, which costs the same.
 
 **What this means for "a toroidal fluid spinning in space":** the coarse solver models a ring in a **tube**. To test open-space behaviour, the radial wall must be much farther away: at least 4–5× the ring radius, so M ≈ 15–20 cells. On a 7-cell radius, confinement dominates.
+
+## v0+24 call (written before any run, 2026-12-08): measure the pipe's backflow
+**Quantities**, from the saved P (pair) and L (lone) snapshots, on NZ = 32:
+- The stream function ψ is solved per snapshot with the solver's own Poisson routine, E²ψ = −s²η.
+- Velocity uses the Stokes form, u_z = (1/s) ∂ψ/∂s, on **cell faces**: u_face = (ψ_{i+1} − ψ_i) / (H · s_face).
+- ψ = 0 on the axis (s = 0) and at the **wall, s = (M + 1) H = 1.0**.
+- **Wall flow:** the z-mean u_z on the outermost face (s = 0.9375). **Axis flow:** the z-mean u_z on the innermost face (s = 0.0625).
+- **Snapshots:** steps 0, 5, 10, 15, 20 of each run, so 10 Poisson solves. One solve is timed first.
+
+**Flags:**
+1. **Correction to v0+23:** the wall is at s = 1.0, not 0.875. 0.875 is the last interior row; ψ is pinned one cell further out. So the pipe radius is about **2.4** ring radii (ring radius ≈ 0.41), not 2.1.
+2. **"Net flow through each section is zero" cannot fail.** Summed face by face, the flux telescopes to 2π(ψ_wall − ψ_axis) = 0. That is a check of the analysis code, **not** of the physics, and it is stamped as a code check.
+
+**Calls:**
+- **C1:** wall flow < 0 (backward) at all 5 snapshots, in both runs.
+- **C2:** |wall flow| is larger for the pair than for the lone ring at every snapshot, with the ratio between **1.5 and 2.5** (two rings, roughly double the forward push to pay back).
+- **C3 (code check):** the net face flux at every z-section is 0 to rounding, |Q| < 10⁻¹² of the axis-face flux scale.
+- **Known-bad:** axis flow > 0 (forward, the way the rings travel) at all snapshots.
+  - If it comes out negative, the sign convention is wrong and C1 is void.
