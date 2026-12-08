@@ -746,3 +746,31 @@ Total about **3.94M**. The packed table is decoded in `table_decoded.txt`. An in
   - L3 predicted all four. I didn't apply it when writing the call.
 - **(3, 4) and (3, 5): 1 trade, 0 crossings.** The 3 traded with a same-side runner, leaving two runners at speed 2 on one cell, riding together. That pair can only trade onward with a 5, and the same mod-3 wall forbids it.
 - **AMBER, checked in Python only:** all six stay frozen at 600 ticks.
+
+## v0+17 call (2026-12-08), written before any run — the wall-finder, then a prime ring
+**Wall-finder (static, at the start):** for each pair (i, j) with |vᵢ − vⱼ| ≥ threshold, take g = gcd(|vᵢ − vⱼ|, N). The pair is **walled** if (pᵢ − pⱼ) mod g ≠ 0. The finder predicts "≥ 1 trade" if and only if some tradeable pair is unwalled.
+- **Why this is a theorem, not a guess:** an unwalled pair meets within N/g ticks if no one's speed changes, and speeds change only by trades. So either that pair trades, or someone trades first.
+
+**Call A, the finder on the v0+16 give-1 table (30 cells, threshold 2):**
+- It agrees with the measured trade / no-trade outcome in **30 of 30** races.
+- Against my v0+16 call, it corrects exactly the **4** zero-trade misses: (v, c) = (2, 5), (2, 8), (4, 4), (4, 7).
+- **Flag on the pasted control ("flags exactly the 6 misses"):** the other 2 misses, (3, 4) and (3, 5), traded once and then froze. A start-only finder cannot see a wall that appears after a trade. So the start-only finder flags **4**, not 6. The re-check after each trade is part B.
+
+**Call B, the finder re-run after each trade, at the end of each 30-cell race (60 ticks):** each race is classed as
+- **floor** (all speeds within 1),
+- **frozen above the floor** (every tradeable pair walled), or
+- **live** (some unwalled tradeable pair remains).
+
+(3, 4) and (3, 5) must class as **frozen**.
+
+**Call C, give-1 on 31 cells (prime), 30 races, v = 1…5, c = 4…9:**
+1. The finder reports **0 walls** in all 30. Every gcd is 1.
+2. **All 30 races trade:** the 1 & 5 pair is always tradeable and unwalled.
+3. **All 30 settle exactly at their floor** (35, 40, 45, 52, 59 for v = 1…5).
+   - **Proof sketch:** trades are finite (L6). After the last one, any pair 2 or more apart would meet within 31 ticks. So the final state has every gap ≤ 1, which is the floor.
+4. **Settle time ≤ 279 ticks**, sharper than 310. There are at most (Σ₀ − floor)/2 = 9 trades, and at most 31 ticks between trades.
+5. The total never slips.
+
+**Cost flag:** 30 × 310 ticks would be about 6M steps. Upgrade: each race stops the tick its speeds are all within 1 and records that tick. Expected total under 4M.
+
+**Known-bad control:** the same finder run on the 30-cell table (call A) must report walls in exactly the 4 zero-trade misses, and in no other race that traded.
