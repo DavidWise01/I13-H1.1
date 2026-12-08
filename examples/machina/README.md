@@ -995,3 +995,32 @@ Total about **2.72M** VM steps. An independent Python tick sim reproduced every 
 
 - **Chosen: s = 1**, speed k at (k² + k) mod 60. Per the hybrid, it trades 26 times and freezes at t = 56.
 - The tick sim known-bad cap is therefore **56 + 60 = 116** ticks.
+
+## v0+21 result (2026-12-08)
+| run | VM steps | trades | last trade | log hash | final Σv² | verdict | stopped at | jumps |
+|---|---|---|---|---|---|---|---|---|
+| `hybrid60` | **270,065** | 26 | t = 50 | 207440973 | 518 | **frozen** | t = 56 | 3 |
+| `clock60` | 342,023 | 26 | t = 50 | 207440973 | 518 | **frozen** | t = 50 | 15 |
+| `tick60` (known-bad, no finder) | 551,026 | 26 | t = 50 | 207440973 | 518 | frozen (finder applied afterwards) | **t = 116, the cap** | — |
+| `hybrid61` | **317,639** | 27 | t = 107 | **418631561** | 510 | floor | t = 107 | 3 |
+| v0+20 `clock12_61` (reused) | 371,611 | 27 | t = 107 | 418631561 | 510 | floor | t = 107 | 12 |
+| v0+20 `tick12_61` (reused) | 490,644 | 27 | t = 107 | 418631561 | 510 | floor | t = 107 | — |
+
+Total this issue: about **2.82M** VM steps, including the 1.64M search. An independent Python tick sim reproduced the 60-cell hash, count, last tick and Σv².
+
+| call | result | stamp |
+|---|---|---|
+| C1: the hybrid's trade log equals both pure methods' (60) and v0+20's (61) | hashes equal on both rings | **LIT** |
+| C2: frozen on 60, by the hybrid, the clock, and the finder applied to the tick sim's end state | final speeds {5, 5, 6⁴, 7⁴, 8, 8}, Σv² 518 > floor 510 | **LIT** |
+| H-rec: the hybrid is cheaper than the cheaper pure method, on both rings | 60: 270K < 342K (clock); 61: 318K < 372K (clock) | **LIT** |
+| H-mine: the hybrid costs more than the clock on 61 | it cost 15% **less** | **DEAD** |
+| Known-bad: the tick sim runs to its cap with no trades after the freeze | ran to t = 116; last trade t = 50 | **LIT (noise)** |
+
+**Why my cost bet died:** I assumed meetings on 61 were evenly spaced, about 9 ticks apart. They are not.
+- **The 61-cell trade ticks:** none until t = 39, then bursts. Five trades fall at t = 72 and six at t = 76.
+- **The hybrid's path:** it ticks 5 times, makes **one jump across the empty stretch to t = 39**, ticks through the bursts, and jumps the remaining gaps. That is 3 jumps in all, against the clock's 12.
+- **My mistake:** the average spacing hid the clustering.
+
+**A fairness note:**
+- **Pure ticking with a perfect stopwatch:** a tick sim told to stop exactly at the last trade (t = 50) would cost about 237K, less than the hybrid. Pure ticking cannot know it has frozen, though; that stopwatch is what the wall-finder supplies.
+- **The hybrid's own lag:** it spent 6 extra ticks after the last trade (t = 50 to 56) before its jump found "never".

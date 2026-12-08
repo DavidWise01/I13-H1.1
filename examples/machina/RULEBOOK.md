@@ -128,3 +128,11 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - Cost ratio ≈ (solve cost per pair) / (compare cost per pair × ticks per event). At 12 runners the solve costs about 4–5 ticks' worth of compares.
   - 60 cells, ~2 ticks per event: the clock costs **2.3×** the tick run. 61 cells, ~9 ticks per event: **0.76×**.
 - **A cheaper clock would be a hybrid:** tick while the race is crowded, switch to the clock in the sparse tail.
+
+## v0+21 test: the hybrid clock (2026-12-08)
+- **L13 (new): tick while it's busy, jump when it's quiet.**
+  - **Rule:** tick while the last trade was ≤ W ticks ago (W = 5); otherwise make one L12 jump, which also detects a freeze ("never").
+  - **LIT, same trade log:** the trade log matches pure ticking and the pure clock exactly, on 60 cells (frozen race) and on 61 cells (settled race).
+  - **LIT, cheaper on both:** it beat the cheaper pure method on both (270K vs 342K; 318K vs 372K).
+- **Why it wins:** real races are **bursty**. Trades cluster, with long empty stretches between clusters. The hybrid ticks through the clusters and jumps the stretches. An average spacing hides this, and my cost bet built on the average was **DEAD**.
+- **AMBER:** W = 5 is untuned, and only 2 races have been measured.
