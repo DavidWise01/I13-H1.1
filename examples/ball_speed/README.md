@@ -67,3 +67,25 @@ The object is the **swirling Hill's spherical vortex** `INIT_RING(K=3, a=0.6, z0
 - Nothing imposes a unit stream, so there is no sheet.
 - A U = 1 ball of the same shape exists: scale C by 1.5/1.0269 = 1.4607, i.e. C = 5.209.
 - The brightest-cell tape's fast start (0.757) is **not** explained by this. That item returns to open.
+
+## v1 call (2026-12-08): the speed the shape implies. Fit the frame in which the ball's surface is a streamline
+**Flags, first principles:**
+1. **The streamline constant is fixed at 0.** The axis is a streamline (ψ = 0 there in any frame, since a uniform stream adds (V/2)s², which is 0 on the axis), and the sphere touches the axis at its poles. So the surface streamline is ψ_frame = 0, i.e. **ψ_lab = (V/2)·s² on the surface**, a one-parameter least-squares fit: **V = 2·Σψs² / Σs⁴**.
+   - A free-constant fit (ψ_lab = (V/2)s² + k) is run alongside. Its k should be ≈ 0.
+2. **ψ on the sphere is interpolated, not read from cells.** Bilinear interpolation in (s, z), with the axis ghost ψ(s = 0) = 0, at 60 points θ ∈ (0, π) on s = a·sinθ, z = z0 + a·cosθ (a = 0.6, z0 = 1.0).
+3. **A free-space ball dropped into a pipe need not be steady there.** The fit finds the frame that comes closest; its residual measures how unsteady the confined start is.
+4. **The known-bad's band:** with the wall at 2 a plain Hill ball still feels a 9% area blockage ((a/R)² = 0.09), so V slightly under 1 is expected. Mine: **0.90–1.0** (brief: 0.95–1.0).
+5. **A cross-check that cancels the wall:** at the same wall, V(K = 3)/V(K = 0) should sit near the free-space ratio 0.685/1 if confinement acts on both alike.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| F1 (brief) | wall 2, K = 3: V in 0.62–0.69. Mine: **0.60–0.69** |
+| F2 (brief) | wall 1, K = 3: V in 0.48–0.60. Mine: **0.45–0.55** (blockage 36%) |
+| F3 (brief) | residual < 5% of ψ's range, both walls. Mine: wall 2 **< 5%**, wall 1 **5–15%** (F3 DEAD at wall 1) |
+| F4 | free-constant fit: \|k\| < 2% of ψ's range |
+| F5 | V(K = 3)/V(K = 0) at wall 2 within 5% of 0.685 |
+| KB (brief) | plain Hill (K = 0), wall 2: V in 0.95–1.0. Mine 0.90–1.0. If it fails, the fit can't read speeds. |
+
+**Cost:** the plain-Hill ψ solve at M = 15 costs what the K = 3 one did (**1.03M**, already priced last issue: that is the probe), plus fits ≈ 0.05M. **≈ 1.1M.**
