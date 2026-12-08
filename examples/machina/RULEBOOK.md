@@ -201,3 +201,13 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - Size alone predicts the back ring faster.
   - Size + circulation predicts it slower, by about half the observed split.
 - **Instrument rule:** any quantity that splits one field into "ring A" and "ring B" must be re-read with the boundary moved. Wake vorticity between the rings is assigned by the cut.
+
+## v0+31: two-ring thread closed, direction only (2026-12-08)
+- **P1, final:** unevenly spaced coaxial rings in the 2.4-radius pipe **drift toward even spacing**.
+  - **Direction AMBER→kept:** it holds under three cuts.
+  - **Size, growth and mechanism UNRESOLVED on the M = 7 grid.**
+- **P2 retracted at u = 1.2:** the "weaker back ring" was wake bookkeeping; the core says the back ring is stronger. At u = 0.5 it stays AMBER (−0.9%).
+- **Instrument rules:**
+  - (a) wake vorticity between rings decides any full-field split, so re-read with the boundary moved;
+  - (b) a half-peak core is boundary-proof but blinks: on a core ~2.4 cells wide its centroid noise is 50–200× the full centroid's. **A threshold trades a bias for noise; check both.**
+- **To reopen:** a finer grid (M = 14, about 8× cost per run), not a wider pipe.

@@ -1326,3 +1326,38 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 **Cost (re-estimated, flagged):**
 - Per pair: core tracks at 3 boundary positions (~1.4M each, since peaks are found every step); full tracks at the midpoint and +1 cell (~0.7M each); the lone ring in both modes.
 - **About 13M in total, over the brief's 8–10M.** The overrun is the per-step peak search.
+
+## v0+30 result (2026-12-08)
+**Runs:**
+
+| program | VM steps | notes |
+|---|---|---|
+| `core75` | 6.06M | |
+| `core12` | 5.14M | |
+| `reg12` | 3.00M | regression known-bad |
+| cost probes | 3.18M | |
+| two first attempts | **16M, waste** | hit the 8M VM cap with no output: my 16-accumulator sums cost 1.5–1.7M per track, not the ~0.7M I'd assumed |
+| **total** | **≈ 33.4M** | **3× the brief's 8–10M** |
+
+| # | call | u = 0.5 | u = 1.2 | stamp |
+|---|---|---|---|---|
+| KB | threshold 0 reproduces v0+29 (≥ 5σ) | — | **+9.43σ; drift and SE identical to v0+28 (difference 0)** | **LIT** |
+| D1a | ±1-cell boundary shift moves the core drift < 1 SE | **0.000 both ways, both halves** | **0.000** | **LIT**: no core cell is ever near a boundary, so v0+29's boundary sensitivity was **entirely wake cells** |
+| G6 | core-drift SE ≤ 3× full-centroid SE | **79×, 210×** | **48×, 203×** | **FAILED** at both u (I called u = 0.5 only), so D1a is LIT on the boundary but **hollow on size** |
+| D1b | core gap grows in both halves | 0.0022 ± 0.0044, 0.0045 ± 0.0127 (0.5σ, 0.4σ) | 0.046 ± 0.021, 0.057 ± 0.040 (2.2σ, 1.4σ) | **AMBER**: sign not resolved at u = 0.5, weak at u = 1.2 |
+| D2 | core \|1 − Γ_b/Γ_f\| < full split | 0.0091 vs 0.0090 (×1.01) | **1.0326**, sign flipped, vs 0.958 (×0.78) | **DEAD at u = 0.5; at u = 1.2 the core says the back ring is STRONGER** |
+| D3 | size + Γ + σ predicts ≥ 75% of the core speed split | −0.35% / −0.96% = **0.37** | −0.20% / −5.0% = **0.04** | **DEAD** (the core speeds themselves carry the blink noise) |
+
+**Core sizes (u = 0.5):**
+- Gaussian core σ = 0.304 → 0.286 over the run (back and front differ by < 0.001). The lone ring is the same.
+- Core R ≈ 0.40 (full centroid: 0.46).
+- k = 1/(ln(8R/σ) − 0.558) ≈ 0.54.
+- Check: lnf(e) = 1.
+
+**Reading:**
+1. **The boundary problem is solved and a noise problem replaces it.** A half-peak core about 2.4 cells wide on this grid gains and loses whole cells from step to step. Its centroid jumps by fractions of a cell, which is 50–200× the drift we're trying to size.
+2. **P2 (back ring weaker) is retracted at u = 1.2.** The full split's 4% Γ deficit was wake assigned to the back ring. Inside the cores the back ring holds 3% *more* circulation. At u = 0.5 core and full agree (−0.9%), but it's small.
+3. **The decision rule's two branches both half-apply:** the core is boundary-proof, but it can't size the drift. By the CONTINUANCE rule I take the honest branch: **on this grid the rings cannot be separated from their wake finely enough to size the drift. The two-ring thread closes as "direction only".**
+   - **Direction:** the full-centroid gap grows in every half, under the midpoint cut and with the line moved either way (v0+29).
+   - **Size, growth, mechanism:** unresolved on this grid.
+4. **What would resolve it** is a finer grid (M = 14 rather than 7), not a wider pipe. That means 4× the cells and half the time step: about **8× the cost, ~500M per pair run**. Not recommended unless the question becomes worth that.
