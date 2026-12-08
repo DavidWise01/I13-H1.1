@@ -1453,3 +1453,28 @@ All six are exactly as called. Rows L1a–L1f are added to `BOUND.md`, and **L1 
 - the 3 `agree` counts moved 30 → 29.
 
 **Total:** about **0.32M** VM steps, under the 0.5M brief.
+
+## v0+32 call (2026-12-08): bind the closed two-ring thread; one-digit tamper sweep
+**Flags, written first:**
+1. **The page's `ap` op (±0.01 absolute) is blind at ring scale.** Drifts are ~0.0006, and the retracted gap (1.7557) is 0.005 from its replacement (1.7506). Under `ap` a one-digit tamper would pass. v0+28's sweep moved `ap` values by **+1**, so it never saw this.
+   - **New op `dg` (agrees to the digits stated):** pass iff |x − c| ≤ ½·10^(−d), where d = the decimals written in the row. 10^(−d) is computed in the house language.
+   - A one-digit tamper (last digit ±1) moves c by 10^(−d), so it must fail.
+2. **Retractions are bound as retractions:** a RETRACTED row checks the retracted number against the file that printed it, next to a row with the value that replaced it.
+3. **The v0+29 dividing error** (`G_PAIR_20_VS_0` = 0.42) is fixed in a new program, `fix29.i13`. The bug was one extra /2, so the fix is ×2 on the saved value; `rad75/rad12.i13` stay frozen.
+4. **The generator stops writing exponents.** `bound_check2.py` (new file; `bound_check.py` stays frozen) writes every number in plain decimal form.
+5. **One-digit tamper by op:**
+   - `dg`/`ap`: last digit ±1;
+   - `eq`: last digit +1;
+   - `agree`: −1;
+   - **`lt`: excluded and stated.** A ceiling row binds a bound, not a value; tightening one digit can stay true. Those rows keep v0+28's tamper (1e-17).
+6. **Price first:** one probe with a single row before the full page.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| B1 | about 33 new rows, **all check** (33/33); old rows still 47/47 under `bound_check2.py` |
+| B2 | every new row **fails** under its one-digit tamper, exactly on its own row |
+| B3 | old `eq`/`agree` rows fail under one-digit tamper |
+| **B4 (mine)** | **R3 (`ap` 81.77) SURVIVES its one-digit tamper (81.78)**, a blind row found by the sweep; fixed by adding a `dg` twin |
+| cost | probe ≈ 10k steps; page ≈ 10k; sweep ≈ 80 × 10k ≈ **1M** |
