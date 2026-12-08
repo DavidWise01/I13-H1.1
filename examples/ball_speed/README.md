@@ -165,3 +165,35 @@ The known-bad **failed**: plain Hill at wall 2 reads **V = 0.845**, outside both
 | KB (brief) | sphere of radius a + H/2 counted: P must come out **above** exact. Mirror (mine): radius a − H/2 must come out **below** exact. If either fails, the count can't see the edge. |
 
 **Cost:** counting only, ~4 × 32·M cells + two 1-D Simpson integrals. Probe one count first; budget **0.05M**.
+
+## v2 result (2026-12-08)
+**Runs (I-13):** `count_run.i13` → `count_run.out` (**1,144,353** steps); diagnostic `count_shift.i13` → `count_shift.out` (**24,367**). Probe (plain Hill, one count at H): 24,280. **Total 1.19M** against the 0.05M brief and my 0.35M re-price. **Pricing miss:** I probed the cheap count (plain Hill, φ = 1) and not the costly one (the swirling ball evaluates φ, a sine series, in every cell); H/2 counts and the K = 3 Simpson integral did the rest. Rule restated: **probe the most expensive unit, not the first one.**
+
+Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.35716803 (closed 2πa³ = 1.35716803). Swirling: Γ = 2.348657, P = 0.929132.
+
+| field, grid | Γ vs exact | **P vs exact** | cells |
+|---|---|---|---|
+| plain Hill, H = 0.125 | −7.77% | **−13.17%** | 30 |
+| swirling (K = 3), H | −5.22% | **−8.72%** | 30 |
+| plain Hill, H/2 = 0.0625 | +1.56% | **+2.70%** | — |
+| swirling, H/2 | +0.82% | **+2.04%** | — |
+| **D1:** plain Hill, H, centre moved half a cell (z0 = 1.0625) | +0.37% | **−0.81%** | 32 |
+| KB out: rim a + H/2 | — | **+69.1%** (above exact) | — |
+| KB in: rim a − H/2 | — | **−34.4%** (below exact) | — |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| C1 (brief) | plain P 10–16% below exact | −13.17% | **LIT** |
+| C1 (mine) | \|shortfall\| < 6%; count does not explain the 13% | −13.17% | **DEAD** |
+| C2 (both) | swirling \|P shortfall\| smaller | 8.72% < 13.17% | **LIT** |
+| C3 (brief) | H/2 halves the shortfall (ratio 0.4–0.6) | ratio **−0.21** (sign flips, +2.7%) | **DEAD** |
+| C3 (mine) | ratio outside 0.4–0.6 | −0.21 | **LIT** |
+| C4 (mine) | Γ same signs, smaller size | all four rows | **LIT** |
+| KB out / in | above / below exact | +69.1% / −34.4% | **LIT / LIT** (the count sees the edge) |
+
+**Reading:**
+1. **The grid's 13% is in the field before any solve.** The staircase plain ball carries 13.17% too little impulse; the solved plain ball read 13.5% slow at wall 4 (0.865). For Hill's vortex P = 2πa³U, so a same-shape ball short of impulse is short of speed by the same fraction. The two numbers agree to 0.3 points. **LIT** for the count, **AMBER** for "count = cause" until a solve on a different alignment confirms (see 4).
+2. **F5's +5.2% is explained.** Grid speed ratio swirling/plain was 0.7205 vs built 0.685 (+5.2%). The impulse counts predict (1 − 0.0872)/(1 − 0.1317) = **1.0513 (+5.1%)**. The swirling ball's smaller rim jump (flag 1) is why.
+3. **Rethink of my DEAD C1:** I treated the rim miscount as random lattice-point noise. It isn't, here. The ball's centre sits exactly on row 8 and a/H = 4.8, so on the equatorial rows (which carry most of the s³ weight) the rim at 4.8 cells falls back to a cell edge at 4.5: every heavy row loses 0.3H. **The error is alignment-locked**, not random. D1 proves it: shift the centre half a cell and the shortfall drops from −13.2% to −0.8%. At H/2, a/h = 9.6 and the heavy rows gain instead (+2.7%). That's why the brief's "halves" died: the error doesn't shrink smoothly; it swings with the rim's fractional cell.
+4. **Prediction this sets up (not run):** the same plain-Hill solve with the centre at z0 = 1.0625 should read V ≈ 0.845 × (0.9919/0.8683) ≈ **0.965 at wall 2**, up from 0.845. That is the decisive test of "count = cause".
+5. Γ and swept volume share the Σs weight for plain Hill, so dΓ = dV exactly (−7.77% both): an identity, not a finding.
