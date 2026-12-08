@@ -1469,3 +1469,35 @@ Both rested on a law that explains only **43%** of one ring's own slowdown on th
 **Correction (v0+32, same day):** the brightest-cell figure 0.587 is that tape's **whole-run** speed (`peak75.out` V_LONE_PEAK). It was set beside p = 8's **first-half** speed (0.589), which is not like-for-like. p = 8's whole-run speed was not printed. "p = 8 collapses onto the brightest cell" is therefore **AMBER (suggestive)**, not shown. The p = 2–4 window and the shadow do not depend on it.
 
 **Correction 2 (v0+32, same day):** "by step 20 that centroid sits 0.087 behind the heart" measured the lag against the **p = 8** centroid (`LAG_P1_BEHIND_P8_AT_20`), which is the AMBER rung, not against p = 2–4. The p = 2–4 lag was not printed. The 0.087 figure is the lag behind the p = 8 point only.
+
+## v0+33 call (2026-12-08): the two-ring drift, re-measured with the heart ruler (p = 2/4)
+**Flags, written first:**
+1. **"Vanishes" needs a number.** It means: at p = 4, |drift| < 1 SE in **both halves at both spacings**. Anything in between is AMBER, not a burial.
+2. **The regressions are exact, not approximate.** The pair ruler at p = 1 uses the same weight (s²·ω, signed) and the same nearest-centre split as v0+28/29. So:
+   - p = 1 at the midpoint must reproduce v0+28's drifts **to the digit** (u = 0.5: 0.0006098, 0.0007782; u = 1.2: 0.004961, 0.009570);
+   - p = 1 with the line moved +1 cell must reproduce v0+29's **+9.43σ** (u = 1.2, 2nd half). That is the known-bad.
+3. **Built-in window check (upgrade):** every program prints `AGREE_P2_P4`. It is 1 if |p2 − p4| ≤ 2·√(SE₂² + SE₄²) for each quantity, else 0, plus a `WINDOW_REFUSED` count. A refused window means the p = 2/4 answer is not reported as the ring's.
+4. **Lone-ring upgrades, in a separate program (`soft2.i13`):**
+   - lag of the whole-ring centroid behind the **p = 2 and p = 4** points;
+   - p = 8's **whole-run** speed against the brightest-cell tape's 0.5871 (like-for-like at last);
+   - the same agreement check.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| R1 | p = 1 midpoint reproduces v0+28 drifts exactly (both pairs, both halves) |
+| KB | p = 1, +1 cell, u = 1.2 2nd half: **+9.43σ** reproduced |
+| D1 (brief) | p = 2 and p = 4: gap grows in both halves at both spacings; p2/p4 agree |
+| D2 (brief) | ±1-cell shift moves the p = 4 drift < 1 SE |
+| D3 (brief) | p = 4 drift < p = 1 drift |
+| grave | p = 4 drift < 1 SE everywhere → P1's direction goes to the graveyard |
+| **mine** | D2 **LIT** (wake carries little weight at p = 4). D1 **direction survives at u = 1.2, unresolved at u = 0.5** (its p = 1 drift is only 0.0006–0.0008, and the heart ruler's noise on a pair will likely be ≥ that) |
+| lone: lag | p = 2 and p = 4 lags at step 20 agree within 20% of each other; both ≥ 0.05 |
+| lone: p8 | whole-run speed within 0.01 of 0.5871 (if not, "p = 8 copies the brightest cell" goes DEAD) |
+
+**Cost:** price one pair track first. Expected:
+- u = 0.5: 5 tracks (~4M);
+- u = 1.2: 6 tracks (~4.8M);
+- lone: 4 tracks (~2.8M).
+- **About 11.6M**, ~3.6M above the brief's 8M because of the lone upgrades. Flagged.
