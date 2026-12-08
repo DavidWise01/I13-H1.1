@@ -1313,3 +1313,24 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **Mine:** same call, LIT-leaning. The 60-cell model was within 1.1% everywhere.
   - **AMBER caveat:** c_tick is timed on the first 5 ticks of the start. If the trade density there differs from the rest of the race, tick-heavy waits drift.
 - **Known-bad:** the 61-cell prices (c₀ = 16,878, c_tick = 4,568.6, nx = 1,884 + 580.2 · P, with no wall distinction), used unchanged on 70, must miss at least one of the 3 by more than 5%.
+
+### v0+26 predictions (committed before any hybrid run on 70)
+**70-cell prices** (`model/c70_*`):
+- c₀ = 15,438 and c_tick = (51,453 − 28,248) / 5 = 4,641.
+- The built-state timings are **identical to 60's** (a = 2,472.6, b_open = 430.9, b_wall = 249.6). They use speeds 1 and 3 only, so the inverse is trivial on either ring.
+- **AMBER:** the built states do not exercise deeper Euclid chains.
+
+**Recording** (`model/rec70`, 566,139 steps, not a measurement):
+- 25 trades on 16 trade ticks, **settling at the floor at t = 42**, log hash 809486285.
+- An independent Python tick sim gave the same count, hash and trade ticks.
+
+**Model** (`model/model70`, 29,529 steps):
+
+| W | −1 | 0 | 1 | 2 | 3 | 5 | 8 |
+|---|---|---|---|---|---|---|---|
+| 70-cell prices | 372,563 | 240,530 | 257,003 | 225,554 | **199,791** | 203,311 | 217,234 |
+| known-bad: 61-cell prices | 503,632 | 294,189 | 301,657 | 248,137 | 204,189 | 205,060 | 218,766 |
+
+- **Model's pick: W = 3.**
+- **Runs: W = 3, W = −1, W = 8.**
+- **Note:** W = 5 is predicted only 1.8% dearer than W = 3, so the pick is close but untested at 5.

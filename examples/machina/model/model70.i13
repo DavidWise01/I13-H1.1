@@ -1,0 +1,32 @@
+// machina v0+26: the cost model on 70 cells. 70-cell prices (model/c70_*): c0 = 15438, c_tick = 4641, nx = 2472.6 + 430.9 * open + 249.6 * walled.
+// KNOWN-BAD prices (61 cells, v0+24): c0 = 16878, c_tick = 4568.6, nx = 1884 + 580.2 * (open + walled).
+// Trace (model/rec70.out): entry = tick * 10000 + open * 100 + walled; start open 55, walled 0; the race ends at the floor (no final "never" jump).
+def idiv(I a, I b) { -> (a - a % b) / b }
+def nx(I o, I w, I K) { if K == 0 { -> 2472.6 + 430.9 * o + 249.6 * w } -> 1884 + 580.2 * (o + w) }
+def ct(I K) { if K == 0 { -> 4641 } -> 4568.6 }
+def c0(I K) { if K == 0 { -> 15438 } -> 16878 }
+def walk(I G, I k, I W, I last, I o, I w, I ticks, I jc, I K) {
+  if k >= 16 { -> [ticks, jc] }
+  I T <- idiv(G[k], 10000)  I r <- G[k] % 10000  I oa <- idiv(r, 100)  I wa <- r % 100  I gap <- T - last
+  if W < 0 { -> walk(G, k + 1, W, T, oa, wa, ticks, jc + nx(o, w, K) + ct(K), K) }
+  if gap <= W + 1 { -> walk(G, k + 1, W, T, oa, wa, ticks + gap, jc, K) }
+  -> walk(G, k + 1, W, T, oa, wa, ticks + W + 1, jc + nx(o, w, K) + ct(K), K) }
+def cost(I G, I W, I K) { I X <- walk(G, 0, W, 0, 55, 0, 0, 0, K) -> c0(K) + X[0] * ct(K) + X[1] }
+I WS <- [0 - 1, 0, 1, 2, 3, 5, 8]
+def best(I G, I i, I bw, I bc) { if i >= 7 { -> bw } I c <- cost(G, WS[i], 0) if c < bc { -> best(G, i + 1, WS[i], c) } -> best(G, i + 1, bw, bc) }
+I G <- [14706, 23815, 53716, 63320, 103517, 113119, 142819, 153118, 162624, 172118, 191722, 201616, 240509, 340308, 390902, 420000]
+I PRED_WM1 <- cost(G, 0 + (-1), 0)
+I BAD61_WM1 <- cost(G, 0 + (-1), 1)
+I PRED_W0 <- cost(G, 0 + (0), 0)
+I BAD61_W0 <- cost(G, 0 + (0), 1)
+I PRED_W1 <- cost(G, 0 + (1), 0)
+I BAD61_W1 <- cost(G, 0 + (1), 1)
+I PRED_W2 <- cost(G, 0 + (2), 0)
+I BAD61_W2 <- cost(G, 0 + (2), 1)
+I PRED_W3 <- cost(G, 0 + (3), 0)
+I BAD61_W3 <- cost(G, 0 + (3), 1)
+I PRED_W5 <- cost(G, 0 + (5), 0)
+I BAD61_W5 <- cost(G, 0 + (5), 1)
+I PRED_W8 <- cost(G, 0 + (8), 0)
+I BAD61_W8 <- cost(G, 0 + (8), 1)
+I MODEL_PICK <- best(G, 0, 99, 99999999)
