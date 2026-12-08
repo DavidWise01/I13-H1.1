@@ -1043,3 +1043,31 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **H-rec:** cost against W is U-shaped, and the cheapest W is in {2, 3, 5} on both rings.
 - **H-mine:** the cheapest W is the measured value nearest W*, which is **W = 5 on 60** and **W = 5 or 8 on 61**. The curve is shallow near its minimum: the cheapest W within 10% of the next-best.
 - **C2:** frozen on 60 and floor on 61 for every W.
+
+## v0+22 result (2026-12-08)
+14 programs in `wait/`, about **4.07M** VM steps in total. The table is in `wait/wait_table.txt`. Each program's step count is its run's cost.
+
+| W | −1 (= clock) | 0 | 1 | 2 | 3 | 5 | 8 |
+|---|---|---|---|---|---|---|---|
+| **60 cells** (frozen) steps | 342,277 | **216,454** | 218,467 | 226,354 | 249,472 | 270,161 | 300,046 |
+| jumps | 15 | 7 | 5 | 4 | 4 | 3 | 2 |
+| **61 cells** (settled) steps | 371,907 | 401,118 | 344,728 | 351,786 | 350,804 | **317,743** | 358,714 |
+| jumps | 12 | 11 | 8 | 7 | 6 | 3 | 3 |
+
+| call | result | stamp |
+|---|---|---|
+| C1: same trade log for every W | all 14 hashes equal their ring's pure methods | **LIT** |
+| C2: frozen on 60, floor on 61, for every W | 14 / 14 | **LIT** |
+| Calibration: W = −1 equals the clock within 5% | 342,277 vs 342,023 (+0.07%); 371,907 vs 371,611 (+0.08%) | **LIT** |
+| W = 5 reproduces v0+21 | +96 / +104 steps: the cost of the rewritten comparison `0 + (5)`, not a different run (jumps and hash identical) | **LIT**, explained |
+| H-rec: U-shaped; cheapest W in {2, 3, 5} on both | 60: cheapest **W = 0**, rising steadily with W; 61: cheapest W = 5, **bumpy, not U-shaped** | **DEAD** |
+| H-mine: cheapest W nearest the ski-rental W* (5 on 60, 5–8 on 61) | 61: W = 5 ✓; 60: W = 0, **not 5** | **DEAD** |
+| H-mine: shallow minimum (best within 10% of the next) | 60: 216K vs 218K; 61: 318K vs 345K (8.5%) | **LIT** |
+
+**Why the ski-rental bet failed on 60, after the run (AMBER):** I priced a jump as a constant (342K ÷ 15 jumps). It is not constant.
+- **What a jump costs:** a jump solves only the **tradeable** pairs (speeds 2 or more apart).
+- **Why the price falls:** as speeds converge, fewer pairs qualify, so jumps get cheaper as the race goes on.
+- **On 60:** the speeds converge fast (10 trades by tick 6), so the later jumps are cheap and jumping early (W = 0) wins.
+- **On 61:** the long 39-tick opening comes while all 12 speeds still differ, when a jump is at its most expensive, and only one jump is needed there whatever W is. So W = 5, which ticks through the dense bursts and jumps only the 3 big gaps, wins.
+
+**The rule that fits both, untested (AMBER):** price each jump at the moment of choosing. Count the tradeable pairs P, and jump when the quiet stretch so far exceeds (P × solve cost) / (tick cost).

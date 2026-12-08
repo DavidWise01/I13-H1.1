@@ -136,3 +136,11 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - **LIT, cheaper on both:** it beat the cheaper pure method on both (270K vs 342K; 318K vs 372K).
 - **Why it wins:** real races are **bursty**. Trades cluster, with long empty stretches between clusters. The hybrid ticks through the clusters and jumps the stretches. An average spacing hides this, and my cost bet built on the average was **DEAD**.
 - **AMBER:** W = 5 is untuned, and only 2 races have been measured.
+
+## v0+22 test: tuning the wait (2026-12-08)
+- **L13's trade log does not depend on W.** **LIT:** 14 of 14 runs, W from −1 to 8, give the same hash, and W = −1 is the pure clock to within 0.1%.
+- **No single best W.** 60 cells: best W = 0. 61 cells: best W = 5. The cost curve is not a clean U.
+- **DEAD:** "the cheapest W lies in 2…5 on both rings" (pasted).
+- **DEAD:** "the cheapest W is the fixed ski-rental ratio" (mine).
+- **Why:** the price of a jump falls as speeds converge (fewer tradeable pairs), so a fixed jump-to-tick ratio is the wrong model.
+- **AMBER, next to test:** an adaptive wait, W = (tradeable pairs × solve cost) / tick cost, recomputed at each quiet stretch.
