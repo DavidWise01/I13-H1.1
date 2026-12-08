@@ -139,3 +139,29 @@ The known-bad **failed**: plain Hill at wall 2 reads **V = 0.845**, outside both
    - → **≈ 0.49**, against the measured 0.49–0.52.
 4. **The area-blockage model V = U(1 − (a/R)²) is DEAD:** it predicts 0.438 at wall 1 (fit 0.512) and a 7% wall-2 → wall-4 gain (measured 2%).
 5. **Scope:** the plain-Hill field is built from a cell-centre inside test in Python; the solve and every fit run in I-13.
+
+## v2 call (2026-12-08): count the staircase ball's spin. Counting only, no solve.
+**Question:** is the grid's ~13% weak ψ already in the field (the staircase sphere carries too little spin), or is it made later by the solve?
+
+**What is counted, in I-13, on the solver's own cell centres** (s_i = (i+1)H, z_j = jH, ball centre z0 = 1.0 on row 8, a = 0.6, H = 0.125):
+- the field: η = (C/a²)·φ(r)/φ(1) inside r < a, 0 outside (plain Hill: η = 7.5/a²). Built in I-13 this time, by the same inside test the solver uses.
+- **circulation** Γ = H²·Σ η s (ω = η s);
+- **impulse** P = π H²·Σ η s³ (P = π∫ω s² ds dz).
+- **exact** values from 1-D integrals in r (Simpson): Γ = 2(C/a²φ(1))∫φ(r/a) r² dr, P = (4π/3)(C/a²φ(1))∫φ(r/a) r⁴ dr. Plain Hill closed form: Γ = 2Ca/3 = 3.0, P = 2πa³·(C/7.5) = 2πa³.
+
+**Flags (written before running):**
+1. **The swirling ball's vorticity does not fade to zero at its edge.** φ(1)/φ(0) = 3·j₁(3)/3 ÷ (1/3) ≈ 0.35, so η jumps to ~35% of its centre value and then to 0. The brief's "fades toward the edge" holds only partly: its edge jump is smaller relative to its mean than plain Hill's, not absent.
+2. **Counting cell centres inside a circle is lattice-point counting.** First principles: with a radius of 4.8 cells, the miscount is set by which centres happen to fall just inside or outside the rim. Its size is about (perimeter × H)/area ≈ a few %, and **its sign is not fixed**. I don't expect it to grow to 13%, and I don't expect it to shrink smoothly when H halves.
+3. **Impulse is not speed.** For Hill's vortex P = 2πa³U, so a P shortfall maps 1:1 to a U shortfall *only if the shape is kept*. A staircase with the right P but the wrong shape could still move at a different speed. The count can confirm the 13%; it can't fully rule it out.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| C1 (brief) | staircase plain Hill: P **10–16% below** exact. Mine: **\|shortfall\| < 6%**, so the count does **not** explain the 13% and the solve does. |
+| C2 (brief) | swirling ball's \|P shortfall\| smaller than plain Hill's. Mine: same (LIT expected; smaller relative edge jump). |
+| C3 (brief) | at H/2 = 0.0625 the shortfall **halves** (ratio 0.4–0.6). Mine: \|error\| falls, but the ratio lands **outside 0.4–0.6** (lattice counting isn't smooth). |
+| C4 (mine) | Γ shortfalls follow the same signs as P's, at smaller size (weight r² vs r⁴: the rim matters less). |
+| KB (brief) | sphere of radius a + H/2 counted: P must come out **above** exact. Mirror (mine): radius a − H/2 must come out **below** exact. If either fails, the count can't see the edge. |
+
+**Cost:** counting only, ~4 × 32·M cells + two 1-D Simpson integrals. Probe one count first; budget **0.05M**.
