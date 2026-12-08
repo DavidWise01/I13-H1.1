@@ -1567,3 +1567,5 @@ The guard runs dominate the total, because every run repeats the one-digit sweep
 - The seal raises a forgery of the record from 2 coordinated edits to 3.
 - It does not stop a forger who recomputes it, and it does not seal BOUND.md, SEAL.md, or the checkers themselves.
 - **The tamper-proof seal is the git commit hash of this commit, recorded outside the repository.**
+
+**Correction (v0+33, same day):** the hook did not install on the first try (`.git` here is a file pointing at the real git directory). It is now installed at `git rev-parse --git-path hooks`/pre-commit. It is local and not versioned, so a fresh clone needs it installed again.

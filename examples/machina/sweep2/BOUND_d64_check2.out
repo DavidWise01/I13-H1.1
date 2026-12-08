@@ -1,4 +1,4 @@
-RUN OK · 9174 step(s) · peak stack 30 · call depth 31
+RUN OK · 9131 step(s) · peak stack 30 · call depth 31
 X0 = 0
 OK_L0a = 1
 X1 = 0
@@ -161,8 +161,6 @@ X79 = 1
 OK_T33 = 1
 X80 = 81.77372762222952
 OK_R3d = 1
-X81 = 0.0006097696553086231
-OK_X9 = 1
-ROWS = 82
-CONFIRMED = 81
+ROWS = 81
+CONFIRMED = 80
 MISMATCHES = 1

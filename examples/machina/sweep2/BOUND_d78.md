@@ -142,7 +142,6 @@ T31 | RETRACTED: u=0.5 pair circulation 20/0, printed with an extra /2 | ../keep
 T32 | replaces T31: u=0.5 pair circulation 20/0, fixed | ../keep_spinning/fix29.out | G_PAIR_20_VS_0_FIXED_U05 | dg | 0.8429 | LIT | ring v0+31 fix29
 T33 | in-house log check: ln(e) = 1 | ../keep_spinning/core75.out | LN_CHECK | eq | 1 | LIT | ring v0+30
 R3d | dg twin of R3: pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | dg | 81.77 | LIT | ring v0+21 68c0ec3
-X9 | loose test row | ../keep_spinning/cen75.out | CGR1 | ap | 0.0006 | TEST | none
 <!-- /ROWS -->
 
 ## What the page can't see (v0+32 addendum)
