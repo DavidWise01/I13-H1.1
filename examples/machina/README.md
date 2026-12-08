@@ -933,3 +933,30 @@ Total kept: about 2.19M. An independent Python event clock, using Python's own m
 **Known-bad (must make noise):** `tick12_bad.i13`, the tick run with trading switched off, run on the same 60-cell start. Its log hash and trade count must **differ** from the clock's.
 
 **Caps** are written into every program before it runs: ticks ≤ 1,500, events ≤ 400.
+
+## v0+20 result (2026-12-08)
+| run | VM steps | trades | last trade | log hash | final Σv² | verdict | events |
+|---|---|---|---|---|---|---|---|
+| `clock12` (60) | **333,867** | 25 | t = 31 | 859085618 | 510 | floor | 16 |
+| `tick12` (60) | **144,381** | 25 | t = 31 | 859085618 | 510 | floor | — |
+| `clock12_61` | **371,611** | 27 | t = 107 | 418631561 | 510 | floor | 12 |
+| `tick12_61` | **490,644** | 27 | t = 107 | 418631561 | 510 | floor | — |
+| `tick12_bad` (60, trades off) | 1,379,898 | **0** | — | **0** | 650 | live | — |
+
+Total about **2.72M** VM steps. An independent Python tick sim reproduced every hash, count and Σv².
+
+| call | result | stamp |
+|---|---|---|
+| 1. Clock and ticks agree on every trade (60) | log hash, count, last tick, Σv² and speeds all equal | **LIT** |
+| 2. The wall-finder verdict at the end matches | both say floor | **LIT**, but weak: nothing froze, so the "frozen" branch was not exercised |
+| 3. H-rec: the clock uses < ⅓ of the tick run's steps | 60 cells: **2.31×** the tick run; 61 cells: 0.76× | **DEAD** |
+| 3. H-mine: the clock costs more than ticking | 60 cells: yes, 2.31×; **61 cells: no**, 0.76× | **AMBER**: right on 60, wrong on 61 |
+| 4. 61 cells: 0 walls, settles at 510, clock = ticks | 27 trades, floor at t = 107, hashes equal | **LIT** |
+| Known-bad: trades off must differ from the clock | 0 trades vs 25, hash 0 vs 859085618 | **LIT (noise)** |
+
+**What decides the cost (seen after the run, AMBER):** the number of ticks per event.
+- **60 cells:** 31 ticks over 16 events, about **2 ticks per event**. A clock event (66 pair solves) costs about 21K steps; a tick costs about 4.7K. **Ticking wins.**
+- **61 cells:** 107 ticks over 12 events, about **9 ticks per event**. **The clock wins.**
+- **Break-even:** about 4–5 ticks per event at this size. The clock pays off on sparse races (prime rings, the slow tail), not on crowded ones.
+
+**Waste:** the known-bad was capped at 300 ticks, but with trading off it can never reach the floor, so it ran the full 300 (1.38M steps). A cap of 60 would have said the same thing. About 1.1M steps wasted.

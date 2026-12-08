@@ -121,3 +121,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - Jumping from event to event reproduces the tick simulation exactly, and reports **frozen** when no pair can meet. **LIT:** 30 / 30 on 30 cells (walls) and 30 / 30 on 37 cells (prime).
 - **L11 is the prime case of L12** (g = 1 always).
 - **The wall-finder (v0+17) is L12's "never" branch**, evaluated once at the start.
+
+## v0+20 test: twelve runners (2026-12-08)
+- **L12 holds at 12 runners.** The clock and the tick sim produce the identical trade log (hash-equal), on 60 cells and on 61 cells. **LIT.**
+- **The clock's cost law (AMBER, two points only):** the clock wins only when events are sparse.
+  - Cost ratio ≈ (solve cost per pair) / (compare cost per pair × ticks per event). At 12 runners the solve costs about 4–5 ticks' worth of compares.
+  - 60 cells, ~2 ticks per event: the clock costs **2.3×** the tick run. 61 cells, ~9 ticks per event: **0.76×**.
+- **A cheaper clock would be a hybrid:** tick while the race is crowded, switch to the clock in the sparse tail.
