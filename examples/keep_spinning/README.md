@@ -819,3 +819,27 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
 - **L6 holds where friction acts:** energy is the falling quantity, every step.
 - **L7 (the total is conserved) holds for the linear Casimir ∫G only with the J++ swirl at ν = 0.** Arakawa trades ∫G for energy. With friction, ∫G leaves through the walls.
 - **The forced ring has its own attractor and climbs to it without overshoot.** That is the fluid's version of "the speeds settle".
+
+## v0+22 call (written before the runs, 2026-12-08): fix the ruler, using implicit midpoint
+**Stepper:** X_{n+1} = X_n + dt · F((X_n + X_{n+1}) / 2), solved by fixed-point passes.
+- The first pass is Y = X_n + dt · F(X_n), which is the solver's own stage A. It also gives E(X_n).
+- Each later pass is Y ← X_n + dt · F((X_n + Y) / 2).
+- Passes stop when max |ΔY| < 10⁻¹², or after 10 passes. F is `wide.py`'s right-hand side, unchanged (Arakawa swirl).
+- **Grid and start:** coarse grid, K = 3 ring, dt = 0.04, the same as v0+20.
+
+**Why it should hold energy:** the energy E is quadratic in the state, and the spatial scheme is built so that dE/dt = 0 when ν = 0. Implicit midpoint conserves every quadratic invariant that the continuous-time scheme conserves, up to how well the fixed point converges, plus round-off.
+
+**Runs:**
+- **M0:** ν = 0, 20 steps.
+- **M1:** ν = 0.01, 20 steps.
+
+**Flags:**
+1. **Cost:** a stage costs about 0.67M VM steps (v0+20: 82M ÷ 122 stages). With about 4–5 passes per step, 20 steps cost about **55–70M per run**, not the 25M I estimated.
+2. **The Heun known-bad is already on disk:** same start, same grid, same dt (`q_cas_A`, 60 of 60 rises). Its first 20 steps are read instead of re-run, saving about 27M.
+
+**Calls:**
+- **C1:** M0 energy drift over 20 steps **< 10⁻⁹ relative**, against Heun's first 20 steps (expected about 5 × 10⁻⁴).
+  - **AMBER:** this depends on the passes converging. I also record how many passes each step needs.
+- **C2:** M1 energy **falls on all 20 steps**.
+- **C3:** M0's energy change has **no fixed sign**. Round-off-sized changes should be about evenly up and down, unlike Heun's 20 of 20 rises.
+- **Known-bad, read from disk:** Heun at ν = 0 rises on **20 of 20** of its first steps.
