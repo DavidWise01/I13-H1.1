@@ -192,3 +192,12 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - the mechanism is unknown: on-axis induction is even, so it can't split the rings, and radial induction predicts the opposite sense; wake or wall is suspected;
   - the centroid's nearest-centre split boundary is an untested confound.
 - **Instrument rule:** gaps and drifts are measured on the **centroid tape**. The sub-cell peak tape carries a cell-crossing sawtooth (v0+28) as big as small signals.
+
+## v0+30: P1 back on the bench (2026-12-08)
+- **P1 (drift toward even spacing):**
+  - **sign AMBER**: it holds under a one-cell boundary shift;
+  - **size and growth UNRESOLVED**: the shift moves the second-half drift by 9–13σ, so v0+28's "not a transient" depended on where the field was cut.
+- **P2 (AMBER):** in the pair, the back ring ends **smaller** than the front (leapfrog-sense radial coupling) **and weaker** (Γ_back/Γ_front 0.991 at u = 0.5, 0.958 at u = 1.2).
+  - Size alone predicts the back ring faster.
+  - Size + circulation predicts it slower, by about half the observed split.
+- **Instrument rule:** any quantity that splits one field into "ring A" and "ring B" must be re-read with the boundary moved. Wake vorticity between the rings is assigned by the cut.

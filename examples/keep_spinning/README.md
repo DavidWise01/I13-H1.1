@@ -1273,3 +1273,32 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 | KB2 | boundary moved one cell toward the back ring | the centroid drift moves by **less than its own SE**, else P1 goes back to the bench |
 
 **Cost:** two programs (centroid at the midpoint, centroid with the shifted boundary, lone, brightest-cell pair), about **6–7M**. That is above the brief's 3–6M because of the Γ/impulse readout and the shifted-boundary run.
+
+## v0+29 result (2026-12-08)
+**Runs:** `rad75.i13` 3.66M + `rad12.i13` 3.66M = **7.3M VM steps**.
+- Each program tracks four tapes: the centroid pair at the midpoint, the centroid pair with the boundary moved, the lone ring, and the brightest-cell pair with sub-cell z and s.
+- The u = 1.2 midpoint radii reproduce v0+23 (back 0.4557, front 0.4730).
+
+| # | call | u = 0.5 | u = 1.2 | stamp |
+|---|---|---|---|---|
+| brief | back ring grows, front shrinks | back −0.0023, front +0.0013 vs lone | back −0.0109, front +0.0065 | **DEAD** (both pairs; leapfrog sense) |
+| C1 | S_20 in [−0.0035, −0.014] | **−0.0036** | −0.0173 | **LIT** (just inside) |
+| C2 | \|S\| grows faster in 2nd half | slope 0.0052 → 0.0036 | 0.0205 → 0.0207 | **DEAD**: the size split grows steadily or slows; it does not accelerate like the drift |
+| C3 | size can't explain speed | size predicts back +0.26% faster; observed −0.19% | +1.16% predicted; −1.79% observed | **LIT** (the call was "no") |
+| C4 | back ring's Γ falls behind the front's | Γ_b/Γ_f 1 → 0.9988 → **0.991** | 1.0014 → 0.976 → **0.958** | **LIT** |
+| KB1 | brightest-cell S noise ≥ 3× centroid | 4.5×, **2.8×** | 86×, 26× | **LIT** at u = 1.2; **AMBER** at u = 0.5 (2nd half just under the bar) |
+| KB2 | moving the boundary one cell changes the drift by < 1 SE | **−2.7σ, +13σ** | **−4.6σ, +9.4σ** | **FAILED → P1 back on the bench** |
+
+**Size + strength together (AMBER, crude: three-sample means, thin-ring law with a = 0.2):**
+- v ∝ Γ, so the circulation deficit alone gives about −0.34% at u = 0.5 and −2.15% at u = 1.2. The size effect adds +0.26% and +1.16%.
+- Net: about **−0.08%** (observed −0.19%) and **−1.0%** (observed −1.8%).
+- So the two together get **the sign right and about half the size.**
+
+**What the failed confound check means:**
+- Moving where the field is cut into "back ring" and "front ring" changes the second-half drift by **2×** (0.00078 → 0.00159 at u = 0.5).
+- It also moves the circulation split: Γ_b/Γ_f at step 20 goes 0.958 → 0.934 at u = 1.2.
+- So there is **vorticity lying between the rings** (wake), and how it is assigned sets much of the drift's **size and growth**.
+- **The sign survives the cut:** the gap grows in every half, with either boundary.
+- **v0+28's "it grows, so it's not a transient" rested on the midpoint cut. That is downgraded to AMBER, unresolved.**
+
+**Bookkeeping error (mine, ornament line):** `G_PAIR_20_VS_0` divides by 2 once too often. It reads 0.42; the true value is 0.84, the same as the lone ring's 0.842. Not used in any stamp.
