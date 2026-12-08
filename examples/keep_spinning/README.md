@@ -1208,3 +1208,42 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - The centroid gap grows in both halves at u = 0.5, with growth-rate ratio (2nd/1st) in **[0.7, 1.0]**, the same steady call as above.
 - Each half's gap slope is at least 3 SE from zero.
 - **Known-bad (must make noise):** the peak-tape gap SE must be **≥ 3×** the centroid-tape gap SE on the same pair. If it isn't, the centroid tape is not smoother and the rethink buys nothing.
+
+## v0+28 result (2026-12-08)
+**Runs:**
+- `split75.i13` + `split12.i13`: per-ring half slopes, then gap fits. 1.77M each.
+- `cen75.i13` + `cen12.i13`: centroid gap. 1.42M each.
+- `gapseries.py`: Python cross-check; it reproduced the I-13 gaps (1.7533, 1.7557, 1.4116, 1.4179).
+- **Total ≈ 6.4M VM steps.**
+
+**Meters:**
+
+| meter | known-bad | result | stamp |
+|---|---|---|---|
+| per-ring half slopes, peak tape | cell SE ≥ 10× peak SE | 4.7× | **DEAD (void)**: the peak tape's own slowdown inflates every slope SE to ~0.02 |
+| gap fit, peak tape | cell gap SE ≥ 10× | 17.8× at u = 1.2; **0 at u = 0.5** (the cell gap never moves) | **AMBER**: the tape has a cell-crossing sawtooth the size of the signal |
+| **gap fit, centroid tape** | peak-gap SE ≥ 3× centroid-gap SE | **21×, 44× (u = 0.5); 20×, 106× (u = 1.2)** | **LIT** |
+
+**Centroid gap growth rate** (gap units per unit time):
+
+| pair | steps 0–10 | steps 10–20 | ratio | significance | gap 0 → 10 → 20 |
+|---|---|---|---|---|---|
+| u = 0.5 | 0.000610 | 0.000778 | **1.28** | 11σ, 13σ | 1.75000 → 1.75024 → 1.75058 |
+| u = 1.2 | 0.00496 | 0.00957 | **1.93** | 11σ, 49σ | 1.38246 → 1.38442 → 1.38825 |
+
+**Lone ring (centroid):** 0.489 → 0.394 per unit time, **−19%**. The peak tape said −45%; most of that was its sawtooth.
+
+| call | result | stamp |
+|---|---|---|
+| Brief: steady if ratio in [0.7, 1.3], transient if < 0.5 | 1.28 and 1.93: the push **grows**, it does not fade | **transient DEAD; push real, LIT** |
+| Mine: ratio in [0.7, 1.0] (strength decay shrinks it) | it grew | **DEAD** |
+| Gap grows in both halves, ≥ 3σ | 11–49σ | **LIT** |
+| Lone ring slows 2–10% | 19% | **DEAD on size** (sign LIT) |
+| Brief's even-pair known-bad | vacuous (D ≡ 0 by construction), flagged before the run | **replaced** |
+
+**Retraction (v0+27):** the peak-tape gap growth at u = 0.5 (1.7500 → 1.7557) was mostly sawtooth. The centroid tape gives **1.7500 → 1.7506, 10× smaller**. The sign stands; the size does not. At u = 1.2 the centroid tape already agreed with v0+23 (1.3825 → 1.3882).
+
+**First-principles reading (AMBER):**
+1. **On-axis induction can't make the split.** A ring's axial velocity field is **even** in z (the same at distance d ahead as behind). So the two rings plus their periodic images give both rings the *same* axial push, whatever the spacing.
+2. **Radial induction is odd in z**, and it predicts the *leapfrog* sense. Behind a ring the flow converges, so the back ring should shrink and **speed up**. We see the back ring **slower**. Something else dominates.
+3. **The push grows with time while the rings weaken.** That points at something that grows as the run goes on: the **wake** each ring leaves (fore-aft asymmetric) or the **wall's** reaction. It is not the release.

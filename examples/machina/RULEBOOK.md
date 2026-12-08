@@ -181,3 +181,14 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+27: bound (2026-12-08)
 - Every law above, plus the ring's three results, is bound in `BOUND.md` as 41 rows re-checked against saved outputs by `BOUND_check.i13`. **41 / 41.**
 - **L1** was the one law with no saved numbers (AMBER) until v0+28, which added 6 rows. The page now has **47 rows, no amber**, and a tamper sweep caught all 47 single-row alterations.
+
+## v0+29: ring pair rule, AMBER (2026-12-08)
+- **P1 (AMBER):** two identical coaxial rings in the 2.4-radius pipe, unevenly spaced, **drift toward even spacing**.
+  - Centroid gap growth, 11–49σ, at two spacings.
+  - **It grows with time, so it is not a release transient.**
+- **Caveats, attached:**
+  - the size is small: 0.0006 of gap in 20 steps at u = 0.5;
+  - only one pipe width;
+  - the mechanism is unknown: on-axis induction is even, so it can't split the rings, and radial induction predicts the opposite sense; wake or wall is suspected;
+  - the centroid's nearest-centre split boundary is an untested confound.
+- **Instrument rule:** gaps and drifts are measured on the **centroid tape**. The sub-cell peak tape carries a cell-crossing sawtooth (v0+28) as big as small signals.
