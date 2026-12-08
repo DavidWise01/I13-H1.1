@@ -1071,3 +1071,27 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **On 61:** the long 39-tick opening comes while all 12 speeds still differ, when a jump is at its most expensive, and only one jump is needed there whatever W is. So W = 5, which ticks through the dense bursts and jumps only the 3 big gaps, wins.
 
 **The rule that fits both, untested (AMBER):** price each jump at the moment of choosing. Count the tradeable pairs P, and jump when the quiet stretch so far exceeds (P × solve cost) / (tick cost).
+
+## v0+23 call (2026-12-08), written before any run — the wait that sets itself
+**Rule (L13 + adaptive W):**
+- Tick while (now − last trade) ≤ W(P), where W(P) = ⌊P · c_solve / c_tick⌋.
+- P is the number of pairs still 2 or more apart. It is recomputed only at the start and after a step that traded, since P changes only on trades.
+- c_solve (steps per pair solve) and c_tick (steps per 12-runner tick) are measured first in `calib.i13`, and the ratio is committed before any race.
+
+**Races:** 12 runners, speeds 1…12.
+- **60 cells:** s = 1 start (frozen race).
+- **61 cells:** k² start.
+- **67 cells (new, prime):** k² mod 67.
+- On 67, the fixed waits W ∈ {−1, 0, 1, 2, 3, 5, 8} are also run, one program each.
+
+**Pre-run reasoning (written from the v0+22 curves):** with P = 55, a solve of a few hundred steps and a tick of about 4.6K steps give W ≈ 3–4.
+- On **61**, W = 3 cost 351K against the best 318K (W = 5), about 10% off.
+- On **60**, P falls toward 35–46, so W ≈ 2–3. W = 2 cost 226K against the best 216K, which is 4.6%, inside 5%, just.
+
+**Calls:**
+- **C1:** same trade record (log hash) on all three rings, for the adaptive run and for every fixed W on 67.
+- **C2, pasted:** the adaptive run is within 5% of the best fixed W on 60 **and** on 61.
+  - **My call:** **passes on 60, fails on 61** (about 10% over).
+- **C3, pasted:** on 67, the adaptive run beats every fixed W run there.
+  - **My call:** AMBER, no lean. A single fixed W was best on each earlier ring, and the formula lands near the middle of the range.
+- **Known-bad:** the formula with P frozen at its start value (55) on 60 must cost **more** than the adaptive run.
