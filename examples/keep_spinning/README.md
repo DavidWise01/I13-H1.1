@@ -1195,3 +1195,16 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - **Lone ring:** its second-half speed is *lower* than its first half (the ring decays), by 2–10%.
 
 **Cost estimate:** 2 trackers × ~1.8M steps, about 4M total.
+
+### v0+28 call addendum (2026-12-08), written after the first meter failed and before the centroid run
+**What failed:**
+- **Per-ring half slopes.** The whole-cell known-bad's SE was only 4.7× the peak tape's (bar: 10×), so by my rule that method is **void**.
+- **Gap-series fits on the peak tape.** They pass at u = 1.2 (cell/peak SE ratio 17.8×). At u = 0.5 the cell gap never moves (SE = 0), so the known-bad there is silent.
+- **The cause (Python cross-check, `gapseries.py`).** The peak-tape gap is a **sawtooth**: it rises smoothly, then drops at grid-cell crossings (steps 10→11 and 18→19). The sub-cell parabola has a position bias that resets when the peak changes cell. The sawtooth (~0.002–0.003 at u = 0.5) is the same size as the whole 20-step drift (+0.0057).
+
+**Rethink:** measure the gap on the **centroid tape** (weight η·s³ summed over the whole core, split between the rings by nearest centre), which has no cell-locking.
+
+**Call:**
+- The centroid gap grows in both halves at u = 0.5, with growth-rate ratio (2nd/1st) in **[0.7, 1.0]**, the same steady call as above.
+- Each half's gap slope is at least 3 SE from zero.
+- **Known-bad (must make noise):** the peak-tape gap SE must be **≥ 3×** the centroid-tape gap SE on the same pair. If it isn't, the centroid tape is not smoother and the rethink buys nothing.
