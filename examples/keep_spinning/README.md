@@ -843,3 +843,17 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
 - **C2:** M1 energy **falls on all 20 steps**.
 - **C3:** M0's energy change has **no fixed sign**. Round-off-sized changes should be about evenly up and down, unlike Heun's 20 of 20 rises.
 - **Known-bad, read from disk:** Heun at ν = 0 rises on **20 of 20** of its first steps.
+
+### v0+22 addendum (before the real runs, after a 1-step trial)
+**Trial** (`mid.py trial 0.0 1`, 7.2M VM steps): after the cap of 10 passes, max |ΔY| = **4.5 × 10⁻⁷**.
+- The fixed point shrinks the change only about 4× per pass, so 10⁻¹² needs about 19 passes, about 13M VM steps per step.
+- At that rate 20 steps would cost about 260M. **Not worth it.**
+
+**Revised plan:**
+- **M0:** ν = 0, **5 steps**, passes capped at **22**, stopping at max |ΔY| < 10⁻¹². About 65M VM steps.
+  - Change to C1: the comparison is now Heun's first **5** steps (from disk).
+  - C1 itself stands: drift < 10⁻⁹ relative.
+- **M1 dropped, C2 recorded as a theorem, not run.**
+  - With the midpoint solved exactly, E_{n+1} − E_n = dt · (dE/dt at X_m) = −dt · D(X_m) ≤ 0, because E is quadratic and the space scheme gives dE/dt = −D.
+  - So with friction the energy cannot rise on any step. It is stamped **LIT by proof, unmeasured**. Its caveat is the convergence error, which M0 measures.
+- **Recorded per step:** the passes used and the final max |ΔY|.
