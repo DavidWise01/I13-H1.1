@@ -26,3 +26,46 @@ Data: the saved lone-ring tape (`../keep_spinning/law.i13` carries it as `EL`: �
 | KB2 (mine) | drop the axis term: closure must fail by at least the axis share. If it doesn't, the budget can't tell the terms apart. |
 
 **Cost:** one pass of sums plus the flux per snapshot. Priced on a 5-step probe first; expected **~0.3M**.
+
+## v0 result (2026-12-08)
+**Runs:** probe 56,852 + `budget.i13` 435,002 = **0.49M** (estimate ~0.3M).
+
+**Correction to my own call, flag 3:**
+- I wrote the wall face as s(M−½) = 0.8125. The code's `cc(i)` puts it at (i + 1.5)H = **7.5H = 0.9375**.
+- The program uses 0.9375, matching the solver. The 0.8125 in the call text was my arithmetic slip; no number below depends on it.
+
+**Budget (Γ = Σ s·η over all cells, signed; discrete units):**
+
+| quantity | value |
+|---|---|
+| Γ step 0 → step 20 | 142.467 → 119.983 (**0.84218**, reproduces v0+31 exactly: difference 0) |
+| ΔΓ measured | −22.484 |
+| ΔΓ predicted from the two boundary fluxes (trapezoid) | −22.406 |
+| closure residual | **0.35%** of the loss |
+| axis-face flux | −22.364 (**99.5%** of the loss) |
+| wall-face flux | −0.042 (**0.19%**) |
+| positive part | 142.47 → 120.88 |
+| negative part | **0** → −0.89 |
+| \|ω\| total | −14.5% |
+| axis row (s = H) share of Γ | 16.9% → 16.1% |
+| wall row share of Γ | 0 → 0.2% |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| C0 (brief) | signed total changes < 2% | −15.8% (DEAD on disk before the run; reproduced) | **DEAD** |
+| C1 (mine) | budget closes within 10% | **0.35%** | **LIT** |
+| C2 (mine) | axis ≥ 60% of the loss | **99.5%** | **LIT** |
+| — | my continuum estimate: axis ≈ 3.7% of Γ, wall ≈ 1.3% | axis **15.7%**, wall **0.03%** | **DEAD on size** |
+| C3 (brief) | negative part covers ≥ 80% of the positive fall | **4.1%** | **DEAD** (as I called) |
+| C4 (brief) | boundary-adjacent cells < 1% of the total | axis row **17%** (wall row 0–0.2%) | **DEAD** (as I called) |
+| KB1 | \|ω\| total changes ≥ 10% | −14.5% | **LIT** |
+| KB2 | dropping the axis term breaks closure by ≥ the axis share | closure misses **99.8%** | **LIT** |
+
+**Reading:**
+1. **Where the circulation goes (LIT):** across the axis. The ring's azimuthal vorticity diffuses into the axis and annihilates with its mirror image, because ω_θ is odd across the axis. The solver does this through one flux term, and that term accounts for **99.5%** of the loss, with the budget closing to 0.35%.
+   - It is not a numerical leak: advection and the time-stepper conserve Γ exactly.
+   - It is not hidden opposite-sign vorticity (4%).
+   - It is not the wall (0.2%).
+2. **Why so fast:** this is not a thin ring. Its core (σ ≈ 0.30) is **0.7 of its radius** (R ≈ 0.42), and **17% of its circulation sits in the cells next to the axis**. A fat ring overlapping its own mirror loses circulation to it at a rate the brief's √(νt) ≈ 0.09 argument misses entirely.
+3. **The magnitude is grid-bound (AMBER).** The discrete axis flux reads η at the first cell (s = H) as η at the axis. That is a first-order stand-in, and it is 4× my continuum estimate. The mechanism and the budget are LIT; the rate on a finer grid is open.
+4. **Back-link:** the speed law's Γ term (v0+31) was real circulation loss. But it came from a fat ring overlapping its mirror, the regime (σ/R ≈ 0.7) where the thin-ring law does not apply. That is another reason the law stays withdrawn.
