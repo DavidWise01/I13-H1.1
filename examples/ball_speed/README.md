@@ -61,3 +61,9 @@ The object is the **swirling Hill's spherical vortex** `INIT_RING(K=3, a=0.6, z0
 
    The confinement step is real (w = 0.295 at the mid-plane, falling to 0.066 when the wall moves out), but **"speed = U − w" over-subtracts**: 0.685 − 0.295 = 0.39, below every measured speed. A single mid-plane backflow is not the right correction. **AMBER: the confinement step is measured, not explained.**
 3. **New question this opens:** what does a ball built to match its outer stream (C chosen so g′(1) = −3/2) do on this grid? That's a clean test of whether the 0.685 start explains the fast early transient.
+
+**Retraction (v0, same day):** reading 1's "vortex sheet the grid cannot hold, the ball starts slightly out of balance" is **DEAD**.
+- The interior equation E²ψ + K²ψ = −C·s², the swirl Γ = K·ψ and the boundary value ψ = 0 are all **linear in C**. So the code's ball is a **self-consistent steady swirling Hill vortex moving at U = 0.685**: its interior slope matches a 0.685 outer stream with no jump.
+- Nothing imposes a unit stream, so there is no sheet.
+- A U = 1 ball of the same shape exists: scale C by 1.5/1.0269 = 1.4607, i.e. C = 5.209.
+- The brightest-cell tape's fast start (0.757) is **not** explained by this. That item returns to open.
