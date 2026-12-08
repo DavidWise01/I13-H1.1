@@ -909,3 +909,10 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
 - **C2:** the back ring's radius shrinks and the front ring's grows, relative to the lone ring's change. Radius is the s³η-weighted mean s over each ring's half.
   - **AMBER:** the radial grid is only 7 cells, with a wall at s = 0.875.
 - **Known-bad L:** the lone ring's speed changes by **< 10%** between the first and second halves of the run.
+
+### v0+23 fit check and cost (committed before the long runs)
+**Fit check** (`fit.out`, 104,136 VM steps): one ring puts vorticity in **9 of 16** z-rows. I wrote 10; 9 is the count for |z − 1| < 0.6 on h = 1/8.
+- Two rings need ≥ 18 rows, so **NZ = 16 cannot hold them. Confirmed.** NZ = 32 it is.
+
+**Trial** (`pair.py Ptrial 1`): 3.28M VM steps for start-up + 1 full step + 1 extra stage. That is about **2.2M per step**, against 1.35M on NZ = 16.
+- So **20 steps ≈ 45M per run, ≈ 90M for P + L.** This is over the 30–60M brief; it is stated now and run anyway, since the comparison needs both.
