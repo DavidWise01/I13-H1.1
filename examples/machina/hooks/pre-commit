@@ -2,6 +2,7 @@
 # v0+34 versioned guard hook. Install once per clone, from the repository root:
 #   cp examples/machina/hooks/pre-commit "$(git rev-parse --git-path hooks)/pre-commit"
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" && pwd); export GIT_DIR   # hooks get a relative GIT_DIR; make it survive the cd below
+GIT_WORK_TREE=$(git rev-parse --show-toplevel); export GIT_WORK_TREE
 if git diff --cached --name-only | grep -qE '(^|/)examples/machina/(BOUND|SEAL|SEAL_META)\.md$'; then
   cd "$(git rev-parse --show-toplevel)/examples/machina" && python3 bound_guard2.py || { echo "bound_guard2 refused this commit"; exit 1; }
 fi

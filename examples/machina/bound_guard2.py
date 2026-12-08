@@ -7,8 +7,10 @@ All checksums and comparisons run in the house language (bound_check2.py, seal_c
 import re,subprocess,sys,os
 def sh(*a): return subprocess.run(a,capture_output=True,text=True).stdout
 def head(path):
-    r=subprocess.run(["git","show","HEAD:./"+path],capture_output=True,text=True)
+    pre=subprocess.run(["git","rev-parse","--show-prefix"],capture_output=True,text=True).stdout.strip()
+    r=subprocess.run(["git","show","HEAD:"+pre+path],capture_output=True,text=True)
     if r.returncode!=0 and "does not exist" not in r.stderr and "exists on disk, but not in" not in r.stderr: sys.exit("guard: cannot read HEAD ("+r.stderr.strip()+"); refusing rather than treating every row as new")
+    if r.returncode!=0 and path=="BOUND.md": sys.exit("guard: BOUND.md missing from HEAD ("+r.stderr.strip()+"); refusing")
     return r.stdout
 changed_files={os.path.normpath(os.path.relpath(os.path.join(sh("git","rev-parse","--show-toplevel").strip(),f))) for f in sh("git","diff","HEAD","--name-only").split()}
 fail=[];steps=0

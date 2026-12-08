@@ -1569,3 +1569,27 @@ The guard runs dominate the total, because every run repeats the one-digit sweep
 - **The tamper-proof seal is the git commit hash of this commit, recorded outside the repository.**
 
 **Correction (v0+33, same day):** the hook did not install on the first try (`.git` here is a file pointing at the real git directory). It is now installed at `git rev-parse --git-path hooks`/pre-commit. It is local and not versioned, so a fresh clone needs it installed again.
+
+## v0+34 (2026-12-08): incremental guard, the seal sealed, versioned hook
+- **`bound_guard2.py`** does four things against HEAD:
+  - checks BOUND.md in full (~9k steps);
+  - re-checks seal rows only where the row or its file changed;
+  - lints in full (no `ap` rows except frozen R3);
+  - forges only rows added or changed.
+- **SEAL_META.md** seals BOUND.md, SEAL.md and the six checker/guard scripts (8 rows, house-language checksums).
+  - **A page cannot hold its own checksum,** so SEAL_META itself is covered only by the git commit hash. The regress stops there by design.
+  - Any intended edit to a listed file needs `python3 reseal_meta.py` in the same commit. A forger can run it too: the stated limit of a checksum.
+- **Hook versioned** at `hooks/pre-commit`. Install once per clone, from the repo root:
+  `cp examples/machina/hooks/pre-commit "$(git rev-parse --git-path hooks)/pre-commit"`
+- **Tests:**
+
+| test | result |
+|---|---|
+| clean tree | passes |
+| planted loose row X9 (resealed) | **refused by lint and sweep** |
+| planted digit-exact row X8 (resealed) | **passes, 1 row forged** |
+| one character changed in `bound_check2.py` | **refused by its metadata seal row M03** |
+
+- **Two faults of mine, both caught by the guard refusing my own commit:**
+  1. A hook gets a relative `GIT_DIR`, so after its `cd` the guard couldn't read HEAD and treated all 81 rows as new. The hook now exports absolute `GIT_DIR` and `GIT_WORK_TREE`, and the guard **refuses** rather than assuming new when it can't read HEAD's BOUND.md.
+  2. Legacy R3 was being forged although it survives by design; it is now skipped like the ceiling row.
