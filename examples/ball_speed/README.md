@@ -28,3 +28,36 @@ The object is the **swirling Hill's spherical vortex** `INIT_RING(K=3, a=0.6, z0
 | KB2 | wall at s = 2: w drops by ≥ ½ |
 
 **Cost:** price one ψ solve first (M = 7). The M = 15 solve costs about 2× that or more; both are printed before the full run.
+
+## v0 result (2026-12-08)
+**Runs:** ψ solve at M = 7 (wall s = 1) 512,023 + ψ solve at M = 15 (wall s = 2, same η) 1,026,663 + analysis 12,233 = **1.55M** (call: 1–2M). Both solves use the solver's own `wide.Sim.psi`.
+
+| quantity | value |
+|---|---|
+| g′(1), K = 3: analytic (j₂) / central difference | **−1.026916** / −1.026916 (agree to 10⁻¹⁰); g(1) = 0 exactly |
+| free-space speed implied by slope matching, U = g′(1)/(−3/2) | **0.685** (plain Hill K = 0: g′(1) = −1.5, so U = 1) |
+| mid-plane ψ, cells i = 0..6 (wall s = 1) | 0.0155, 0.0541, 0.0944, **0.1107**, 0.0814, 0.0545, 0.0280 |
+| dividing radius s* (u_z changes sign) | 0.50 (cell resolution) |
+| mean gap backflow w = 2ψ_max/(1 − s*²) | **0.295** |
+| on-axis lab velocity at the centre | 1.99 (wall 1) / 2.08 (wall 2) |
+| wall at s = 2: ψ_max, w | 0.123, **0.0657** |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| S1 (brief) | free-space speed 1 within 1% | **0.685** | **DEAD**: the K = 3 ball is not built for speed 1 |
+| S2 (brief) | net flux zero | 4·10⁻¹⁷ (true by construction, as flagged) | **LIT** (vacuous) |
+| KB1 | planted stream W = 0.3 gives flux πW = 0.94248 | **0.94248**, exact | **LIT** |
+| S3 (brief) | 1 − w in [0.45, 0.60] | 0.705 | **DEAD** |
+| mine | w 0.4–0.55; s* 0.55–0.7; 1 − w within 0.1 of the heart's 0.515 | 0.295; 0.50; off by 0.19 | **DEAD** (all three) |
+| S4 (brief) | backflow outweighs viscosity's effect | w = 0.295 vs ~0.03 | **LIT** |
+| S4' (mine) | ≥ 10× | **9.8×** | **DEAD** (by 2%) |
+| KB2 | wall at s = 2 cuts w by ≥ ½ | **× 0.22** | **LIT** |
+
+**Reading:**
+1. **"Built for speed 1" was true only for plain Hill.** The code's C makes the K = 3 interior meet a unit outer stream with the wrong slope (g′(1) = −1.03, not −1.5). A ball with this interior matches an outer stream of **0.685**. The exact K = 3 field therefore has a **tangential-velocity jump (a vortex sheet) on the sphere** that the grid cannot hold: the ball starts slightly out of balance. That fits the brightest-cell tape's fast start (0.757) settling down (keep_spinning v0+31). **LIT** on g′(1); **AMBER** on the sheet's consequences.
+2. **The speed budget, as far as it goes:**
+   - construction: 1 → **0.685**;
+   - pipe plus viscosity: 0.685 → **0.49–0.59**, depending on the ruler.
+
+   The confinement step is real (w = 0.295 at the mid-plane, falling to 0.066 when the wall moves out), but **"speed = U − w" over-subtracts**: 0.685 − 0.295 = 0.39, below every measured speed. A single mid-plane backflow is not the right correction. **AMBER: the confinement step is measured, not explained.**
+3. **New question this opens:** what does a ball built to match its outer stream (C chosen so g′(1) = −3/2) do on this grid? That's a clean test of whether the 0.685 start explains the fast early transient.
