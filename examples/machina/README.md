@@ -1288,3 +1288,28 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - So the v0+24 mechanism was **half right for the wrong reason**. **Retracted:** "walled pairs at the start explain half the error." **Kept, now LIT:** walled pairs are cheaper (b_wall / b_open = 0.58), and they dominate the later jumps.
 
 **Cost:** about **0.83M** steps in total (calibrations 0.39M, extraction 0.39M, model 0.05M), against the 0.6M brief.
+
+## v0+26 call (2026-12-08), written before any run — the model, on a ring it has never seen
+**Race:** 12 runners, speeds 1…12, on **70 cells** (70 = 2·5·7). Start: speed k at **k² mod 70** (s = 0).
+
+**Order of work, each step committed before the next:**
+1. **Calibrate on 70** (`model/c70_*`, 5 repeats), as in v0+25: c₀, c_tick, a, b_open and b_wall from the three built states.
+2. **Record:** `model/rec70` runs the pure clock (L12), which is exact on every trade, adding open and walled counts at each trade tick.
+   - Its step count is **not** used as a measurement, since the recording adds overhead.
+   - It detects a freeze, which a blind tick pass would not (that would run to its cap, about 1.4M steps).
+3. **Model:** predict the cost of every W ∈ {−1, 0, 1, 2, 3, 5, 8}, pick the cheapest, and choose the three runs:
+   - the model's pick;
+   - **W = −1 and W = 8**, or W = 3 if the pick is −1 or 8.
+   - **These predictions are committed before any hybrid runs.**
+4. **Run** those three hybrid programs on 70.
+
+**Flags:**
+1. **The brief had no calibration step.** L14 requires constants measured on the ring they price, so step 1 is added.
+2. **The recording uses the clock, not ticking**, as above.
+3. **Cost:** about 1.75M steps, over the 1.5M brief.
+
+**Calls:**
+- **Pasted:** all 3 measured costs within 5% of the model's predictions, and the model's pick is the cheapest of the 3.
+- **Mine:** same call, LIT-leaning. The 60-cell model was within 1.1% everywhere.
+  - **AMBER caveat:** c_tick is timed on the first 5 ticks of the start. If the trade density there differs from the rest of the race, tick-heavy waits drift.
+- **Known-bad:** the 61-cell prices (c₀ = 16,878, c_tick = 4,568.6, nx = 1,884 + 580.2 · P, with no wall distinction), used unchanged on 70, must miss at least one of the 3 by more than 5%.
