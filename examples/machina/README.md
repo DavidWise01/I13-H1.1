@@ -1095,3 +1095,26 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **C3, pasted:** on 67, the adaptive run beats every fixed W run there.
   - **My call:** AMBER, no lean. A single fixed W was best on each earlier ring, and the formula lands near the middle of the range.
 - **Known-bad:** the formula with P frozen at its start value (55) on 60 must cost **more** than the adaptive run.
+
+### v0+23 calibration (committed before any race)
+**Measurements on the 61-cell start state:**
+
+| program | VM steps |
+|---|---|
+| `calib_base` | 824 |
+| `calib_nx` (50 jump-solves) | 1,646,783 |
+| `calib_tick` (50 ticks) | 186,219 |
+
+**Derived costs:**
+- One jump-solve over P = 55 pairs costs 32,919 steps, so **c_solve ≈ 598.5 steps per pair**.
+- **c_tick ≈ 3,708 steps.**
+- **Ratio c_solve / c_tick = 0.1614.** So W(P) = ⌊0.1614 · P⌋: W(55) = 8, W(46) = 7, W(35) = 5, W(20) = 3.
+
+**My pre-run estimate was wrong in its inputs.** I guessed "a few hundred steps" per solve and a 4.6K-step tick, which gave W ≈ 3–4. The measured inputs give W ≈ 8 at the start.
+
+**Added expectation (dated, before any race; the original calls stand):**
+- **61:** W stays near 8, which cost 359K in v0+22 (+13% over the best of 318K), so expect a **fail**.
+- **60:** W falls 8 → 3 as P drops. The fixed W in that range cost 249–300K against the best of 216K, so expect a **fail** too.
+- So my original "passes on 60" will likely die.
+
+**Waste:** 50 repetitions was far more than needed. 5 would have given the same ratio, so about 1.5M of the calibration's 1.65M steps was waste.
