@@ -208,3 +208,19 @@ The keep_spinning results stand as measurements of this object. Their *words* ("
 2. **The 16% over the run is physics for this vortex.** Exact t = 0 rate 0.220 per unit time; ×0.8 = 17.6% if it stayed constant. The run's 15.7% fits a rate that eases as the ball spreads.
 3. **Swirl matters:** the swirling ball's η is peaked at its centre (φ falls from 1/3 to 0.115 at the edge), which raises the axis flux per unit circulation by 32% over plain Hill's flat η.
 4. **Thread status:** "where does the circulation go" is answered (axis, 99.5%), its rate is checked against the exact formula at t = 0 (1.8%), and the object is named (swirling Hill's spherical vortex). **The thread can close.**
+
+## v3 call (2026-12-08): close the thread. Cached constants, then bind
+**Flags, written first:**
+1. **"To the last digit" rules out caching 1/a².** Caching a *rearranged* expression (C/a²/φ(1) as one factor) changes the order of floating-point operations and can move the last digit. To reproduce every output bit for bit, the cached program keeps **the same expression** `CC / (A * A) * phi(K, r) / P1` and only replaces the calls `cc(K)` → CC and `phi(K, 1)` → P1. The brief's 1/a² cache is dropped for that reason.
+2. **≤ 0.2M is dead by arithmetic.** Caching removes 2 of the 3 j₁ evaluations per η call, but φ(r) itself still needs j₁(3r): two 25-term series, ~450 steps per call. K = 3 makes ~614 calls (Simpson 200 × 2 integrands, 100 × 2, 4 × 2), so ≈ 0.28M, plus K = 0 and the tape (EL is parsed every run, ~0.05M). **My call: 0.3–0.4M** (still ~12× cheaper than 4.5M). Truncating the series would change digits, so flag 1 forbids it.
+3. **The tape check can't be `eq 0`.** `CELL_A_REL` is 5.4·10⁻¹⁶, not 0: round-off between the solver's evaluation order and mine. It is bound as **`dg` 0.000000000000** (12 decimals: |x| ≤ 5·10⁻¹³). That still fails loudly under the known-bad, which moves it by percent.
+4. **The known-bad's rate is "unchanged", not bit-identical.** With P1 = φ(0.99), the 1/P1 factor cancels in I0/I2 algebraically, but the rounding of the two sums can differ in the last place. Call: rate unchanged to **≤ 10⁻¹⁴ relative**; Γ and the axis flux shift by **φ(1)/φ(0.99)** (a few %); the tape check fails by the same factor.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| X1 | cached program reproduces every numeric output of `exact.i13` **bit for bit** |
+| X2 (brief) | ≤ 0.2M → **DEAD by arithmetic**; mine: 0.3–0.4M |
+| X3 | after binding 3 rows the page is **104/104**; the guard forges only those 3 |
+| KB | wrong P1 = φ(0.99): RATE_CONT moves ≤ 10⁻¹⁴ relative; GAMMA_CONT and AXFLUX_CONT move by φ(1)/φ(0.99); CELL_A_REL and CELL_B_REL ≫ 10⁻¹³ (the tape check fails) |
