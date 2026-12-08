@@ -968,3 +968,51 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - **C3 (code check):** the net face flux at every z-section is 0 to rounding, |Q| < 10⁻¹² of the axis-face flux scale.
 - **Known-bad:** axis flow > 0 (forward, the way the rings travel) at all snapshots.
   - If it comes out negative, the sign convention is wrong and C1 is void.
+
+## v0+24 result (2026-12-08)
+**Runs** (no physics runs):
+- `backflow.py`: 10 ψ solves, **5.12M** VM steps (0.51M each).
+- `backflow.i13`: 312,212 steps.
+- After the call: `backflow_profile.i13` (78,871) and `induced.i13` (7,006).
+- **Total about 5.5M, over the 2M brief** (one ψ solve is 0.51M on NZ = 32).
+
+| snapshot (step) | 0 | 5 | 10 | 15 | 20 |
+|---|---|---|---|---|---|
+| wall flow, pair | −0.1349 | −0.1348 | −0.1347 | −0.1346 | −0.1345 |
+| wall flow, lone | −0.0675 | −0.0675 | −0.0674 | −0.0673 | −0.0672 |
+| pair ÷ lone | 1.998 | 1.999 | 1.999 | 2.000 | 2.001 |
+| axis flow, pair / lone | +0.977 / +0.489 | +0.930 / +0.465 | +0.886 / +0.443 | +0.844 / +0.421 | +0.805 / +0.401 |
+| net flux, relative | ≤ 1.5 × 10⁻¹⁵ in all 10 | | | | |
+
+| call | result | stamp |
+|---|---|---|
+| C1: wall flow backward at all snapshots, both runs | 10 / 10 negative | **LIT** |
+| C2: pair backflow > lone, ratio 1.5–2.5 | **2.00** at every snapshot | **LIT** |
+| C3 (code check): zero net flux per section | ≤ 1.5 × 10⁻¹⁵ | **LIT, by construction** |
+| Known-bad: axis flow forward | 10 / 10 positive | **LIT** (sign convention confirmed) |
+
+**After the call (AMBER as findings, LIT as numbers):**
+- **Profile at step 0** (z-mean u_z by face; pair, lone, pair − lone):
+
+| face s | pair | lone | pair − lone |
+|---|---|---|---|
+| 0.0625 | +0.977 | +0.489 | +0.488 |
+| 0.3125 | +0.460 | +0.230 | +0.230 |
+| 0.4375 | +0.119 | +0.059 | **+0.059** |
+| 0.5625 – 0.9375 | **−0.135** | −0.0675 | −0.0674 (flat) |
+
+  - The backflow is a **uniform return flow outside the vortex region** (s ≥ 0.56, beyond the start sphere's radius 0.6).
+  - At the rings' radius (s ≈ 0.44), the z-averaged extra flow is **forward**.
+- **Local induction at step 0:**
+  - The field is linear in the rings there, so front-only = pair − lone and back-only = lone.
+  - The front ring induces **+0.0068** at the back ring's core (s = 0.4375, z = 1.0).
+  - The back ring induces **+0.0070** at the front ring's core (z = 2.375).
+  - Both are forward and both are ≈ 2% of a ring's own flow at its core (+0.298).
+
+**Verdict on v0+23's reading:** "the pipe's backflow at the other ring's core slows both rings" is **DEAD as stated**.
+- The backflow is real, doubles with two rings, and is unchanged over the run.
+- But at the cores each ring pushes the other **forward**.
+- **Why both rings ran 0.01–0.016 slower is now UNRESOLVED.**
+- **Next suspect:** the speed measure itself. The s³η-weighted centroid with a Voronoi split may count the other ring's vorticity tails (the tails meet near z ≈ 1.6–1.8).
+
+**Consequence:** a wider pipe was the proposed cure for a backflow at the cores that is not there. **Not buying it yet.**
