@@ -146,3 +146,32 @@ By snapshot: f = 1.041 (step 0), 1.054 (step 10), 1.056 (step 20).
 - Measured: 15.7% (solver), 16.5% (extrapolated). The swirl term and the evolving field account for the rest. **AMBER until computed.**
 
 The keep_spinning results stand as measurements of this object. Their *words* ("ring", "core", "radius R", "thin-ring law") applied ring language to a ball. The thin-ring law's withdrawal stands, now with a sharper reason: it was a law for a different object.
+
+## v2 call (2026-12-08): the ball's exact loss rate at t = 0, against the grid's step 0
+**Flags, from the formula first:**
+1. **The quadrature is one-dimensional.** From `INIT_RING`, η = (K²g(r) + C)/a², which depends on r only. For K = 3 it is **(C/a²)·φ(r)/φ(1)**, with φ(x) = j₁(3x)/(3x). In polar coordinates about the ball's centre (s = a·r·sinθ, z − z0 = a·r·cosθ, θ ∈ [0, π]):
+   - Γ₀ = 2a³ ∫₀¹ r²·η dr;
+   - axis flux = 2ν ∫η(0,z) dz = 4νa ∫₀¹ η dr;
+   - **rate = (2ν/a²) · ∫φ dr / ∫r²φ dr.** C and φ(1) cancel.
+
+   No 2-D sub-grid is needed; Simpson on smooth 1-D integrands converges fast.
+2. **The brief's known-bad can't fail.** Plain Hill (K = 0) has η constant, so the ratio is exactly 3 and 6ν/a² falls out of the algebra, to round-off. It stays, but it can't make noise. **Added known-bads that must make noise:**
+   - (a) drop the r² weight from Γ: the rate must change by ≥ 2×;
+   - (b) a coarse Simpson (4 intervals) must differ from the fine one (200) by more than the fine one's own error.
+3. **"Grid's step-0 rate."** It is (axis flux)/(Γ) on the tape at step 0, in matching units (continuum Γ = H²·Σsη; axis flux = 2ν·H·Ση(0,j)). Reported as **flux ratio, Γ ratio and rate ratio separately**, because the grid can miss both the axis value (v1: 4% low at step 0) and Γ itself (cells start at s = H/2; the ball's edge is a jump in η).
+4. **My hand estimate (Simpson, 2 intervals):**
+   - ∫φ ≈ 0.251 and ∫r²φ ≈ 0.0632, so **rate ≈ 0.22 per unit time** (plain Hill 0.167; the swirl raises it, since φ falls from the centre);
+   - Γ₀ ≈ 2.35 continuum against the grid's H²·142.47 = 2.226, so the grid Γ is ≈ 5% low.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| T1 (brief) | grid t = 0 rate within 10% of the continuum rate |
+| T2 (brief) | the swirling ball's rate > plain Hill's 0.1667 |
+| T3 (brief) | grid rate 3–6% below the continuum's |
+| **mine** | continuum rate **0.21–0.23**; grid Γ **3–8% low**; grid axis flux also low (v1: 4%); **the two lows partly cancel**, so grid rate within **±5%** of the continuum (T3's 3–6% below **at risk**) |
+| KB0 (brief) | K = 0 gives 6ν/a² = 0.16667 to 0.1% (cannot fail; kept) |
+| KBa / KBb | flag 2 |
+
+**Cost:** coarse probe first. Counting loops: 2 integrands × 201 Simpson points × a ~20-term sine/cosine series, plus one 32-term sum from the tape ≈ **0.1M**.
