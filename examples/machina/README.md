@@ -985,3 +985,13 @@ Total about **2.72M** VM steps. An independent Python tick sim reproduced every 
   - **H-mine:** on 61 the hybrid costs **more** than the clock (≈ 54K vs 31K per meeting), so H-rec fails there. On the frozen 60-cell race the hybrid beats the tick sim, which cannot stop; against the clock, no call.
   - The 61-cell pure costs are reused from v0+20 (tick 490,644; clock 371,611). They are not rerun.
 - **Known-bad:** the tick sim on the chosen race runs to its cap, with 0 trades after the freeze tick.
+
+### v0+21 start chosen (committed before any comparison run)
+`hsearch.i13`: 1,636,752 VM steps. Packed results are verdict·10⁶ + trades·10³ + end tick, with verdict 1 = floor and 2 = frozen.
+
+| s | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| result | **frozen, 26 trades, t = 56** | floor, 26, t = 37 | floor, 23, t = 48 | floor, 24, t = 47 | floor, 23, t = 49 | frozen, 18, t = 34 | floor, 29, t = 70 | frozen, 18, t = 34 |
+
+- **Chosen: s = 1**, speed k at (k² + k) mod 60. Per the hybrid, it trades 26 times and freezes at t = 56.
+- The tick sim known-bad cap is therefore **56 + 60 = 116** ticks.
