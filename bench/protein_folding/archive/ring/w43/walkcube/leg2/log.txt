@@ -1,0 +1,6 @@
+codons (tries/accepted/better/no-change): U pull 78205590/554572/0/0 | C pull@H 78220189/0/0/0 | A regrow 78201507/1173984/0/7085232 | G regrow@H 78200617/843521/0/7828672
+codons (tries/accepted/better/no-change): U pull 77979729/552026/0/0 | C pull@H 77977971/0/0/0 | A regrow 77987062/1168741/0/7067435 | G regrow@H 77990213/841060/0/7807101
+thread 0: start -256 best -256 | 312827904 tries, 2572077 accepted
+thread 1: start -256 best -256 | 311934976 tries, 2561827 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -256 (claimed; not believed until the archivist re-referees it) -> archive/ring/w43/walkcube/leg2/b.json + archive/ring/w43/walkcube/leg2/b.line

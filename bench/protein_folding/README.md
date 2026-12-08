@@ -3555,3 +3555,24 @@ Calls committed before any run (`archive/ring/w42_calls.md`, 4e88b3a). **Scored:
 
 ### (C) `archive/ring/WORKFLOW.ascii` + `WORKFLOW_reader.html` [LIT]
 - One page: six tracks (boxes, why the ring wins, the ladder, the stripe, tools, his frames), legend, scoreboard (control vs person), every retracted LIT stamp, and what the board cannot see. Reader at 60/100/150 columns.
+
+---
+## v0+144 (2026-12-08): the hour-long walk; a slice rebuilt whole; the cube's plateau counted
+
+Calls committed before any run (`archive/ring/w43_calls.md`, 0851186). **Scored: (A) "40+ new in the last 50 snapshots" HELD, barely (~42); "none above 267" HELD. (B) "90+ distinct cube 256s" HELD (99); "a warmed never-warmed 256 beats 256" correctly unlikely. (C) "a slice-rebuild gain" correctly unlikely (0); "a dented slice fully repaired" MISSED (+3 of 5: the dents span two slices).**
+
+### (A) The 267, walked cold for 3,600 s in six 600 s legs (heat 0.02, 198 snapshots) [LIT]
+- **198 of 198 snapshots at 267, 184 distinct folds, none above.** New folds per quarter: 49, 47, 46, 40 — the walk has begun to revisit, slowly. Distance from the start never passed 27 beads.
+- Read [AMBER]: the cold walk explores a large cloud of 267s close to the record and has not exhausted it; it is too cold to cross to the far families (the 3 families of v0+134 sit up to 116 beads apart). Not small enough to suggest a hidden higher fold; not exhausted enough to call the count.
+- **Restart-safe legs:** the machine restarted twice this turn and relaunched the first, single-run batch from scratch. The walks were rebuilt as 600 s legs, each from the previous leg's last snapshot, finished legs skipped on re-run. Slip, caught by me at once: leg seeds must be multiples of 1000 for the runner to write snapshots; relaunched with seeds stepping by 1000.
+
+### (B) The cube [LIT]
+- Cold walk from the 256, 1,800 s in three legs (99 snapshots): **99 of 99 at 256, all distinct, none above**, within 30 beads of the start.
+- The two never-warmed cube plateau folds (W35a, W35b), warmed at 0.40 for 900 s: both 256, no climb. (The record itself was warmed three times in v0+131.)
+- The cube's 256 is a wide plateau too, like the ring's 267.
+
+### (C) Rebuilding whole slices (`windows_any` v0.2–v0.3: `slice LMAX WIDTH`) [LIT]
+- Every chain piece passing through a band of WIDTH adjacent ring slices is re-threaded together, every combination (pieces up to 12 beads; a cap of 20 million combinations per band).
+- **Gain 0 on the 267 and the 261 at widths 1, 2 and 3** (up to ~40 million combinations a fold). At width 3 one band per fold hit the cap (not fully searched); at width 2 one band of the 261 did.
+- Known-bad: the 267 dented at two windows (262): **+3 at every width** (not the full +5: each dent spans two slices; the pair mode of v0+143 gets all 5).
+- Width 1 is small (~1,300 combinations): a single slice's pieces are short and pinned at both ends.

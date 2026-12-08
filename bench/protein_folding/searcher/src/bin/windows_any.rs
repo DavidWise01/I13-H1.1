@@ -102,6 +102,36 @@ fn main() {
             for (kk, &i) in beads.iter().enumerate() { grid[orig[kk]] = i as i32; }
             tried += tr; ties += tl; if tr > 0 && bl > best { best = bl; if bl > 0 { bestpos = bp; } }
             for &i in &beads { inw[i] = false; } } }
+    } else if a[3] == "slice" {
+        // v0.2 (2026-12-08): "slice LMAX [X]": for each first-axis slice X (or just the one given), take every maximal run of beads
+        // sitting in X (interior runs only, at most LMAX beads each), and re-thread all of them together, every combination.
+        let lmax: usize = a[4].parse().unwrap();
+        // v0.3 (same day): "slice LMAX WIDTH" rebuilds a band of WIDTH adjacent slices starting at each X.
+        let wid: i32 = if a.len() > 5 { a[5].parse().unwrap() } else { 1 };
+        let xs: Vec<i32> = (0..bx()[0]).collect(); let lx = bx()[0];
+        for &x in &xs {
+            let mut runs: Vec<(usize, usize)> = Vec::new(); let mut i = 1;
+            let inb = |c: usize| (xyz(c).0 - x).rem_euclid(lx) < wid;
+            while i < n - 1 { if inb(pos[i]) { let s = i; while i < n - 1 && inb(pos[i]) { i += 1; } if i - s <= lmax { runs.push((s, i)); } } else { i += 1; } }
+            if runs.is_empty() { continue; } nwin += 1;
+            let beads: Vec<usize> = runs.iter().flat_map(|&(s, e)| s..e).collect(); for &i in &beads { inw[i] = true; }
+            let old = w.local(&grid, &pos, &inw, &beads);
+            let orig: Vec<Vec<usize>> = runs.iter().map(|&(s, e)| (s..e).map(|i| pos[i]).collect()).collect();
+            fn rec(w: &W, grid: &mut Vec<i32>, pos: &mut Vec<usize>, runs: &[(usize, usize)], orig: &[Vec<usize>], k: usize, inw: &Vec<bool>, beads: &Vec<usize>, old: i32,
+                   best: &mut i32, tried: &mut u64, ties: &mut u64, bestpos: &mut Option<Vec<usize>>, changed: bool, cap: &mut u64) {
+                if *cap == 0 { return; }
+                if k == runs.len() { if !changed { return; } *tried += 1; *cap -= 1;
+                    let g = w.local(grid, pos, inw, beads) - old; if g == 0 { *ties += 1; } if g > *best { *best = g; if g > 0 { *bestpos = Some(pos.clone()); } } return; }
+                let (s, e) = runs[k]; let mut t = Vec::new(); w.threads(grid, pos, s, e, &mut t);
+                for th in t { let ch = changed || th != orig[k];
+                    for i in s..e { grid[pos[i]] = -1; } for (kk, i) in (s..e).enumerate() { pos[i] = th[kk]; grid[th[kk]] = i as i32; }
+                    rec(w, grid, pos, runs, orig, k + 1, inw, beads, old, best, tried, ties, bestpos, ch, cap);
+                    for i in s..e { grid[pos[i]] = -1; } for (kk, i) in (s..e).enumerate() { pos[i] = orig[k][kk]; grid[orig[k][kk]] = i as i32; } }
+            }
+            let mut cap: u64 = 20_000_000;
+            rec(&w, &mut grid, &mut pos, &runs, &orig, 0, &inw, &beads, old, &mut best, &mut tried, &mut ties, &mut bestpos, false, &mut cap);
+            if cap == 0 { eprintln!("slice {}: capped at 20 million combinations", x); }
+            for &i in &beads { inw[i] = false; } }
     } else if a[3] == "triple" {
         let l3: usize = a[4].parse().unwrap();
         let mut ws = Vec::new(); for l in 1..=l3 { for s in 1..n - l { ws.push((s, s + l)); } }
