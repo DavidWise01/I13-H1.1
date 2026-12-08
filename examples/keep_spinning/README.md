@@ -1032,3 +1032,38 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - **Outcome B ("it was the tape"):** peak method gives back > lone.
 - **My bet: A, AMBER.** The local push at the cores is +0.007 forward, which argues for B. But the radius changes (back contracting, front expanding) were measured by the same centroid weights, so the tape cannot be cleared in advance.
 - **N (noise check):** the whole-cell peak speeds differ from the sub-cell ones by more than 0.01 on at least one ring.
+
+## v0+25 result (2026-12-08)
+**Runs** (no physics runs):
+- `peak.i13`: **1,736,063 VM steps**.
+- After the call: `induced_peakrow.i13`, 7,394 steps.
+- An independent Python peak tracker gave identical speeds to 6 digits.
+
+**Speeds** (least-squares slope over 21 snapshots):
+
+| tape | back | front | lone | back − lone | front − lone |
+|---|---|---|---|---|---|
+| centroid (v0+23, end points) | 0.426 | 0.433 | 0.442 | −0.016 | −0.008 |
+| **peak, sub-cell** | **0.560** | **0.570** | **0.587** | **−0.027** | **−0.017** |
+| peak, whole cell (noise check) | 0.597 | 0.593 | 0.637 | −0.041 | −0.045 |
+
+| call | result | stamp |
+|---|---|---|
+| K: on the lone ring, peak within 5% of centroid | **+33%** (0.587 vs 0.442) | **DEAD**: the two tapes measure different things |
+| Outcome A: back < lone and front < lone on the peak tape | −0.027 and −0.017 | **LIT** |
+| Outcome B: back > lone | no | — |
+| My bet, A | yes | **LIT** |
+| N: whole-cell differs from sub-cell by more than 0.01 | up to 0.050, and it **reverses back vs front** | **LIT** |
+
+**Reading:**
+1. **Why K failed:** the peak is the core and moves at its own speed. The s³η centroid also weighs the diffused vorticity the ring leaves behind (its wake under ν = 0.01), so it **lags by a third**. "Ring speed" depends on the definition, and the K premise, that no partner tail means the same speed, ignored the ring's own wake. K is a premise that was wrong, not a tape fault.
+2. **The ordering is tape-independent:** lone > front > back on both tapes, with larger gaps on the peak tape. **The slowdown is real; it was not the tape.**
+3. **The whole-cell trap:** whole-cell peaks would have shown the back ring faster than the front, a false "leapfrog onset". This is exactly the ±0.16 quantisation the call flagged.
+
+**After the call:** is the peak sitting where the partner pushes backward?
+- At step 0 the back ring's peak is at **s = 0.375** (row 2), z = 1.0.
+- At step 0 the partner's push is **+0.0068 forward at s = 0.4375**. Averaged over the faces bounding row 4 (s = 0.625), it is ≈ 0 (−0.0001).
+- So the peak sits where the push is forward. **DEAD:** "the partner pushes the core backward at the start".
+
+**Still unresolved:** what slows both rings.
+- **Remaining candidate (AMBER, from first principles):** a collective effect of the periodic train. Two rings per period of 4 is twice the train density of the lone run. The effect builds up over time, not at t = 0, through the cores' shapes in the confined pipe.
