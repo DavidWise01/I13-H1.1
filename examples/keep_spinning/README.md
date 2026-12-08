@@ -1361,3 +1361,27 @@ An independent Python recompute of the three speeds agreed to 6 digits.
    - **Direction:** the full-centroid gap grows in every half, under the midpoint cut and with the line moved either way (v0+29).
    - **Size, growth, mechanism:** unresolved on this grid.
 4. **What would resolve it** is a finer grid (M = 14 rather than 7), not a wider pipe. That means 4× the cells and half the time step: about **8× the cost, ~500M per pair run**. Not recommended unless the question becomes worth that.
+
+## v0+31 call (2026-12-08): does the thin-ring speed law predict ONE lone ring's slowdown? Saved tapes only
+**Flags, written first:**
+1. **The brief's "core thickening adds the rest" is contradicted on disk.** The lone ring's core σ goes **0.3035 → 0.2859** (v0+30): it **thins**. In v ∝ (Γ/R)(ln(8R/σ) − 0.558), a thinner core makes the ring *faster*. So σ works **against** the slowdown here.
+2. **Compare like with like.** The measured −19% is a **half-window ratio** of fitted speeds (steps 0–10: 0.4888; steps 10–20: 0.3942; ratio 0.806), not v(20)/v(0). The law is averaged the same way: mean of law(t) over steps 10–20 ÷ mean over steps 0–10.
+3. **The law is for a ring in open space.** Our ring is in a periodic pipe with its wall at 2.4 ring radii. The wall's image vorticity slows a ring more as it grows toward the wall (R: 0.409 → 0.467). That is outside the law, so **I expect the law to under-predict the slowdown.**
+4. **Which R and Γ?** Two variants, both reported:
+   - **V1 (whole ring):** Γ = Σω, R = impulse-weighted mean radius, σ from the core;
+   - **V2 (dense core):** Γ, R and σ all from the half-peak core.
+
+**My arithmetic before the run** (half-means from the saved end-points, linear in t):
+- Γ ratio ≈ 0.917; 1/R ≈ 0.938 (whole-ring R); ln-term ratio ≈ +1.058 (R up, σ down).
+- **V1 ≈ 0.91, i.e. −9%** against −19% measured.
+
+| # | call |
+|---|---|
+| L1 (brief) | law within ±25% of the measured slowdown → **I call DEAD** |
+| L2 (mine) | law captures **35–55%** of the slowdown (V1); V2 less, about 30–45% |
+| L3 (brief) | if the law captures < 50%, split explanations built on it are withdrawn. **I expect this to trigger, at the margin.** |
+| L4 | of the slowdown the law does predict, the Γ loss is the largest share; R growth second; σ thinning **opposes** both |
+| KB1 (brief's, re-aimed) | σ frozen at its start value: the prediction must move by the σ term itself, **≥ 0.5 points, toward more slowdown** (because thinning was speeding it up). If it moves < 0.5 points, σ is invisible to this test. |
+| KB2 (added) | Γ frozen: the prediction must lose **≥ 5 points** of slowdown; Γ is the term the whole call rests on |
+
+**Cost:** price one lone track first; expect ~1.5M per track × 2 (core and whole), so **about 3M**. That's above the brief's 2M, because my track sums cost more than its estimate assumed.
