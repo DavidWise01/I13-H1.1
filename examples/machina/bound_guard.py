@@ -18,6 +18,8 @@ LEGACY={"R3"}
 twinned={r[0] for r in rows if r[4]=="ap" and r[0] in LEGACY and (r[2],r[3]) in dgs}
 for r in rows:
     if r[4]=="ap" and r[0] not in twinned: fail.append(f"lint: {r[0]} is ap (tolerance 0.01 not below one last digit) and is not frozen legacy with a dg twin")
+import glob,os
+for f in glob.glob("sweep2/BOUND_d*"): os.remove(f)   # v0+33: no leftovers from an earlier, longer page
 o=sh("python3","bound_sweep2.py")
 for l in o.splitlines():
     if l.startswith("SURVIVED:"):
