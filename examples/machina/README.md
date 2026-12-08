@@ -1024,3 +1024,22 @@ Total this issue: about **2.82M** VM steps, including the 1.64M search. An indep
 **A fairness note:**
 - **Pure ticking with a perfect stopwatch:** a tick sim told to stop exactly at the last trade (t = 50) would cost about 237K, less than the hybrid. Pure ticking cannot know it has frozen, though; that stopwatch is what the wall-finder supplies.
 - **The hybrid's own lag:** it spent 6 extra ticks after the last trade (t = 50 to 56) before its jump found "never".
+
+## v0+22 call (2026-12-08), written before any run — tune the wait
+**Runs:** the hybrid (L13) only, on the two committed races:
+- **60 cells**, s = 1, frozen;
+- **61 cells**, start k² mod 61, settled.
+
+Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring), each about 2M steps. **W = 5** must reproduce v0+21 exactly: 270,065 / 317,639 steps.
+
+**Flags:**
+1. **W = 0 is not the pure clock.** The rule ticks while (now − last trade) ≤ W, and that is true at the start and right after every trade, so W = 0 still takes one tick after each trade. **W = −1 never ticks, so it is the pure clock.** The calibration control is **W = −1**: its trade log must equal the clock's, and its cost must be within 5% of the pure clock's (342,023 / 371,611).
+2. **Concept:** choosing W is the **ski-rental problem**. For each quiet stretch the hybrid either keeps paying a tick (rent) or pays once for a jump (buy). The classic deterministic answer is W* ≈ (cost of a jump) / (cost of a tick).
+   - **60 cells:** ≈ 342K / 15 jumps ≈ 23K per jump, and ≈ 551K / 116 ticks ≈ 4.75K per tick, so **W* ≈ 4.8**.
+   - **61 cells:** ≈ 31K / 4.6K, so **W* ≈ 6.7**.
+
+**Calls:**
+- **C1:** all 14 runs give the same trade log hash as their ring's pure methods: 207440973 (60) and 418631561 (61).
+- **H-rec:** cost against W is U-shaped, and the cheapest W is in {2, 3, 5} on both rings.
+- **H-mine:** the cheapest W is the measured value nearest W*, which is **W = 5 on 60** and **W = 5 or 8 on 61**. The curve is shallow near its minimum: the cheapest W within 10% of the next-best.
+- **C2:** frozen on 60 and floor on 61 for every W.
