@@ -1,0 +1,40 @@
+WORKFLOW.ascii · THE RING THREAD · 300 beads (152 sticky) in a 512-cell box · v0+124 .. v0+142 · 2026-12-05..08
+LEGEND  [LIT] measured and checked   [AMBER] built or suggested, not settled   [DEAD] disproven   (C) caught by a control   (P) caught by a person
+
+TRACK 1 · BOXES ~~> same 512 cells, different shapes
+  32x4x4 ring 257 (I-13 legal) [LIT] ~~> fair race 3x300 s: dead heat 245/244/243 [LIT] ~~> 3x900 s: ring pulls clear [LIT]
+  ~~> 6x900 s: every ring run beats every cube run, 1 in 924 [LIT] ~~> 16x4x8 level with 32x4x4 (p 0.19) [AMBER]
+  ~~> thin 64x4x2 / 32x2x8: 5 neighbours, ceiling 226; best 188 / 194 [LIT] ~~> "fewer end faces always wins" [DEAD]
+
+TRACK 2 · WHY THE RING WINS ~~> film it
+  ring film: melts into one long loose plug, squeezes 27 -> 21 layers [LIT] ~~> "plug grows a layer at a time" [DEAD]
+  ~~> cube film: a cloud that must pick an axis late in each round [LIT] ~~> "the ring picks the axis for free" [AMBER]
+
+TRACK 3 · THE LADDER ~~> warm to 0.40, settle, repeat
+  single-tie family: 257 -> 263 -> 265 -> 267 (BOOK 30, 31, 32) [LIT] ~~> 18 warm runs from 267s: no climb [LIT]
+  two-tie family: 251 -> 256 -> 259 -> 261 (I-13 legal) [LIT] ~~> 4 warm runs from the 261: no climb [LIT]
+  cube 256 warmed x3: never moves [LIT] ~~> shoves (kick 6) from ten 267s: 258-265 [LIT]
+  plateaus: 11 + 30 walked 267s, 3 + 30 walked 261s; cold walks 30/30 at the top, none above [LIT]
+
+TRACK 4 · THE STRIPE ~~> a lamella of plain beads, held by ties
+  "wall" -> lamella (STOP-FLAG) [LIT] ~~> in 43/46 ring folds 248+ [LIT] ~~> "its spot matters" [DEAD] (P: translation symmetry)
+  ~~> "a -s-s-s- shadow" (his question) [DEAD: 0% of lamella beads] ~~> built from plain runs, one sticky face [LIT]
+  ~~> one tie (beads 221-222, 111 00 11) joins the two blocks; cut test 0 hugs vs 45-58 elsewhere (C) [LIT]
+  ~~> "one tie is a rule" [DEAD: 1-7 ties in other families] ~~> "one tie causes high scores" [DEAD: 2-tie family 261]
+  ~~> tie at bead 95: refused 3 runs, tombstoned [DEAD] ~~> tie at 288: 148:4, ruled out by sums [LIT]
+
+TRACK 5 · TOOLS ~~> each with a known-bad that must make noise
+  ring referee in I-13 + book v0.1 (bad claims refused every time) (C) ~~> runner thin boxes (hang caught by P, fixed)
+  ~~> windows_any (dent 255 -> +2) (C) ~~> --wall / --split rewards: bias only, true score untouched
+  ~~> stripe_tools inside/around counts (old mistake replayed: 35/35 caught) (C) ~~> pair --focus (double dent 262 -> +5) (C)
+
+TRACK 6 · HIS FRAMES [nobody asked for the checks]
+  rows: 18 slices with sticky, 7 rich, 1 solid [LIT] ~~> 17.5-bead chunks: Beatty cuts, 0/17 fit a 16-cell slice [LIT]
+  ~~> "9.8-10.2" no honest match; a +1 fit thrown out [DEAD] ~~> "antistropiced" = anisotropic: 41% of bonds along the ring [LIT]
+
+SCOREBOARD
+  caught by a control: bad book claims (10+), wrong-box reading, dent known-bads (3), old-count replay (35/35), rack collision check
+  caught by a person (me): runner self-call hang, 304-cell packing slip, "layer 8" frame, "PP around" count, "100% along the ring" tautology,
+                           lamella "8-9" misread, wrong-kind known-bad for pair mode, first known-bad sample too small
+RETRACTED LIT: "the spot of the lamella matters" (v0+132 ad line) · "every tie crosses on 2+ plain beads" (v0+139) · "8-9" for the 267's lamella
+WHAT THIS BOARD CANNOT SEE: whether a fold above 267 exists in this box. Every climb so far came from moves we already have.

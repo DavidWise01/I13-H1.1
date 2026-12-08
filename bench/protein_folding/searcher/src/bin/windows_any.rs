@@ -56,6 +56,10 @@ fn main() {
     let mut bxv = [8, 8, 8]; let mut outf = "/tmp/windows_best.json".to_string();
     if let Some(i) = a.iter().position(|s| s == "--box") { for k in 0..3 { bxv[k] = a[i + 1 + k].parse().unwrap(); } a.drain(i..i + 4); }
     if let Some(i) = a.iter().position(|s| s == "--out") { outf = a[i + 1].clone(); a.drain(i..i + 2); }
+    // v0.1 (2026-12-08): --focus "b1,b2,..." R — pair mode keeps only windows lying within R beads of a listed bead (both windows).
+    let mut focus: Vec<usize> = Vec::new(); let mut fr: usize = 0;
+    if let Some(i) = a.iter().position(|s| s == "--focus") { focus = a[i + 1].split(',').map(|x| x.parse().unwrap()).collect(); fr = a[i + 2].parse().unwrap(); a.drain(i..i + 3); }
+    let ok = |s: usize, e: usize| focus.is_empty() || focus.iter().any(|&f| f + fr >= s && f < e + fr);
     BX.set(bxv).unwrap(); let nc = (bxv[0] * bxv[1] * bxv[2]) as usize;
     let txt = fs::read_to_string(&a[1]).unwrap(); let k = txt.find("coords").unwrap();
     let nums: Vec<i32> = txt[k..].split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect();
@@ -126,7 +130,7 @@ fn main() {
                 for &i in &beads { inw[i] = false; } } } }
     } else {
         let l2: usize = a[4].parse().unwrap();
-        let mut ws = Vec::new(); for l in 1..=l2 { for s in 1..n - l { ws.push((s, s + l)); } }
+        let mut ws = Vec::new(); for l in 1..=l2 { for s in 1..n - l { if ok(s, s + l) { ws.push((s, s + l)); } } }
         for (x, &(s1, e1)) in ws.iter().enumerate() { for &(s2, e2) in ws[x + 1..].iter() {
             if s2 <= e1 { continue; } // disjoint with at least one fixed bead between them (else it is one window)
             let near = (s1..e1).any(|i| (s2..e2).any(|j| td(pos[i], pos[j]) as usize <= (e1 - s1) + (e2 - s2) + 1));

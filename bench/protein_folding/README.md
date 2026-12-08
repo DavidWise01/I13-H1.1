@@ -3537,3 +3537,21 @@ Calls committed before any run (`archive/ring/w41_calls.md`, 7152829). **Scored:
 
 ### Where this leaves the warm-and-settle ladder
 - It lifted the single-tie family 257 → 263 → 265 → 267 and the 2-tie family 256 → 259 → 261, then stopped both. 18 warm runs from the 267 plateau and 4 from the 261 have not climbed. Each family's top is a plateau the ladder can walk along but not up [LIT for these runs].
+
+---
+## v0+143 (2026-12-08): joints polished, plateaus walked, the ring thread banked
+
+Calls committed before any run (`archive/ring/w42_calls.md`, 4e88b3a). **Scored: (A) "a pair gain at the ties" MISSED (0). (B) "most snapshots at the top" HELD (30/30); "10+ distinct" HELD (30); "wanders 50+ beads" MISSED (26 and 45). (C) WORKFLOW written.**
+
+### (A) Pair re-threading focused on the joints (`windows_any` v0.1: `--focus "beads" R`) [LIT]
+- 261, both windows within 6 beads of its ties (127–129, 192–196), up to 8 beads each: **gain 0** over 21.4 million re-threadings (30,730 ties).
+- 267, within 4 beads of its tie and its stripe-face sticky beads (17 beads): **gain 0** over 11.8 million; every change cost 3+ (no ties): the stripe faces are packed solid.
+- Regression: no focus, pair 4 on the 261: gain 0, as before.
+- Known-bads: the single-window dent of the 257 could not be repaired by pair mode (a one-window repair is not a pair move — the wrong kind of known-bad, caught by me). Replaced by the 267 dented at two windows (beads 195–199 and 40–44, 262): **focused pair mode found +5, back to 267** [the method works].
+
+### (B) Cold plateau walks (600 s at heat 0.02, 30 snapshots each) [LIT]
+- From the 267: **30/30 snapshots at 267, all 30 distinct**, 6–26 beads from the start (widest pair 33). From the 261: **30/30 at 261, all distinct**, 15–45 beads from the start (widest pair 50). **None above the start.**
+- Both tops are wide plateaus; the 267's walk stays nearer home than the 261's. The machine restarted during the walks; both restarted from scratch and ran their full 600 s (the first 4 snapshots read were from the restart).
+
+### (C) `archive/ring/WORKFLOW.ascii` + `WORKFLOW_reader.html` [LIT]
+- One page: six tracks (boxes, why the ring wins, the ladder, the stripe, tools, his frames), legend, scoreboard (control vs person), every retracted LIT stamp, and what the board cannot see. Reader at 60/100/150 columns.
