@@ -1,3 +1,4 @@
+!!! WINDOW OK: ruler 2 and ruler 4 agree everywhere this program checks
 RUN OK · 2782537 step(s) · peak stack 4704 · call depth 254
 H = 0.125
 M = 7

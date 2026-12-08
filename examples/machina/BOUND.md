@@ -144,6 +144,30 @@ T33 | in-house log check: ln(e) = 1 | ../keep_spinning/core75.out | LN_CHECK | e
 R3d | dg twin of R3: pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | dg | 81.77 | LIT | ring v0+21 68c0ec3
 <!-- /ROWS -->
 
+
+## v0+35: P1 bound (2026-12-08)
+- **P1 direction LIT:** the gap grows in 11 of 12 ruler–half rates; H1214 is unsigned at −1.2σ.
+- **P1 size ruler-dependent:** HW1 records the refused ruler-2/ruler-4 window. Every row here names its ruler.
+
+<!-- ROWS -->
+H7511 | u=0.5 gap growth, half 1, ruler 1 | ../keep_spinning/heart75a.out | P1_D1 | dg | 0.0006098 | LIT (direction) | ring v0+33
+H7512 | u=0.5 gap growth, half 1, ruler 2 | ../keep_spinning/heart75a.out | P2_D1 | dg | 0.001922 | LIT (direction) | ring v0+33
+H7514 | u=0.5 gap growth, half 1, ruler 4 | ../keep_spinning/heart75b.out | P4_D1 | dg | 0.001974 | LIT (direction) | ring v0+33
+H7521 | u=0.5 gap growth, half 2, ruler 1 | ../keep_spinning/heart75a.out | P1_D2 | dg | 0.0007782 | LIT (direction) | ring v0+33
+H7522 | u=0.5 gap growth, half 2, ruler 2 | ../keep_spinning/heart75a.out | P2_D2 | dg | 0.003678 | LIT (direction) | ring v0+33
+H7524 | u=0.5 gap growth, half 2, ruler 4 | ../keep_spinning/heart75b.out | P4_D2 | dg | 0.005858 | LIT (direction) | ring v0+33
+H1211 | u=1.2 gap growth, half 1, ruler 1 | ../keep_spinning/heart12a.out | P1_D1 | dg | 0.004961 | LIT (direction) | ring v0+33
+H1212 | u=1.2 gap growth, half 1, ruler 2 | ../keep_spinning/heart12a.out | P2_D1 | dg | 0.006928 | LIT (direction) | ring v0+33
+H1214 | u=1.2 gap growth, half 1, ruler 4 | ../keep_spinning/heart12b.out | P4_D1 | dg | -0.002168 | unsigned (-1.2 sigma) | ring v0+33
+H1221 | u=1.2 gap growth, half 2, ruler 1 | ../keep_spinning/heart12a.out | P1_D2 | dg | 0.009570 | LIT (direction) | ring v0+33
+H1222 | u=1.2 gap growth, half 2, ruler 2 | ../keep_spinning/heart12a.out | P2_D2 | dg | 0.02462 | LIT (direction) | ring v0+33
+H1224 | u=1.2 gap growth, half 2, ruler 4 | ../keep_spinning/heart12b.out | P4_D2 | dg | 0.03150 | LIT (direction) | ring v0+33
+HR1 | ruler 1 in the new program reproduces v0+28 (u=1.2, half 2) | ../keep_spinning/heart12a.out | REG2_MINUS_V28 | eq | 0 | LIT | ring v0+33
+HR2 | ruler 1, line +1 cell, reproduces v0+29's alarm | ../keep_spinning/heart12a.out | KB_MINUS_V29 | eq | 0 | LIT | ring v0+33
+HG1 | GRAVEYARD: ruler 8 whole-run speed is not the brightest cell's 0.587 | ../keep_spinning/soft2.out | V_P8_WHOLE_RUN | dg | 0.5420 | LIT (claim DEAD) | ring v0+33
+HW1 | ruler-2/ruler-4 window refused for the pair gap | ../keep_spinning/heart_combine.out | WINDOW_REFUSED | eq | 3 | LIT (size ruler-dependent) | ring v0+33
+<!-- /ROWS -->
+
 ## What the page can't see (v0+32 addendum)
 - **R3's `ap` (±0.01) can't see a one-digit change** (one-digit sweep, v0+32). R3 stays as written under the freeze rule; **R3d** covers it.
 - **The `lt` row (R2a) binds a ceiling, not a value.** No one-digit change is a tamper of it; v0+28's 1e-17 tamper still applies.

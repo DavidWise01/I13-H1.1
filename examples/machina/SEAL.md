@@ -43,3 +43,13 @@ S34 | ../keep_spinning/fix29.out | ck | 4076268 | v0+33
 S35 | prime37.out | ck | 13617705 | v0+33
 S36 | tick30.out | ck | 14705454 | v0+33
 <!-- /SEAL -->
+
+## v0+35: the files that P1's rows cite
+<!-- SEAL -->
+S37 | ../keep_spinning/heart75a.out | ck | 4283080 | v0+35
+S38 | ../keep_spinning/heart75b.out | ck | 5765290 | v0+35
+S39 | ../keep_spinning/heart12a.out | ck | 5735214 | v0+35
+S40 | ../keep_spinning/heart12b.out | ck | 6377906 | v0+35
+S41 | ../keep_spinning/heart_combine.out | ck | 31529706 | v0+35
+S42 | ../keep_spinning/soft2.out | ck | 7801560 | v0+35
+<!-- /SEAL -->

@@ -79,3 +79,7 @@ def track2(I E, I n, I cA, I cB, I p, I dl, I T) { if n >= NSN { -> T }
 def dr(I T, I n0, I n1) { -> sl(T, 2, 1, 0, n0, n1) }
 def dse(I T, I n0, I n1) { -> se(T, 2, 1, 0, n0, n1) }
 def agree(I a, I ea, I b, I eb) { if ab(a - b) <= 2 * sqr(ea * ea + eb * eb) { -> 1 } -> 0 }
+
+// v0+35: per-step skew of each ring = (ruler-4 centroid - ruler-2 centroid). T2, T4 from track2 at p = 2 and p = 4;
+// ring 0 = back, 1 = front. Built in so the next pair run prints it at no extra tracking cost.
+def skew(I T2, I T4, I n, I ring) { -> T4[2 * n + ring] - T2[2 * n + ring] }

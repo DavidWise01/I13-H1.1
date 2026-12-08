@@ -1,3 +1,5 @@
+!!! WINDOW REFUSED in 3 place(s): AGREE_P2_P4_U75_H2, AGREE_P2_P4_U12_H1, AGREE_P2_P4_U12_H2
+!!! the ruler-2/ruler-4 answer is NOT the ring's answer for those; read nothing below as a ruler-free value
 RUN OK · 18833 step(s) · peak stack 6 · call depth 83
 AGREE_P2_P4_U75_H1 = 1
 Z_P4_MINUS_P2_U75_H1 = 0.20256426190135082
