@@ -3695,3 +3695,44 @@ Calls committed before any run (`archive/ring/w48_calls.md`, a1db37c). **Scored:
 - The 600 s hot leg moved one trip into a new valley (267) and kept the other on the 268 plateau; neither climbed. The one past success (267 → 264 → 268) has not repeated in 4 long-leg or short-leg trips from the 268 [AMBER: two trips is a small sample].
 
 **LEDGER v0+149:** about 16 calls (7 waits). Runner: 4 trips (600 + 120 + 900 s), ~6,500 s on 2 cores, relaunched once from scratch by a machine restart (restart-safe legs; nothing lost but time already spent). Polisher: 4 tools × 2 inputs, plus one extra stream. House-language referee ×7. **Waste:** the pre-restart part of the trips.
+
+---
+## v0+150 (2026-12-08): **269 — a new ring record**, from a 267 family that had never had the long trip
+
+Calls committed before any run (`archive/ring/w49_calls.md`, c788bb9). **Scored: (A) "20 of 30 walk snapshots distinct" HELD (30 of 30) [LIT]; "every walk 268 in one family" HELD [LIT]; "a 269 on the walks" correctly unlikely (none). (B) "a trip from the 268 beats it" MISSED [DEAD]; "4 of 6 end at 266+" HELD (6 of 6) [LIT]; "a new 268 fold" HELD [LIT]. (C) "a family trip reaches 268" HELD [LIT]; "a family trip ends above 267", called at ~5%, HELD: 269 [LIT]. (D) "every log names its snapshot and the hot low" HELD (9 of 9) [LIT]; known-bad fired.**
+
+### (C) The long trip (600 s hot at 0.28, 120 s cool, 900 s warm) once from each 267 family that had never had it
+| start (267 family) | hot low (snapshots) | cooled | warm best |
+|---|---|---|---|
+| 2ac71990 | 266 | 267 | 268 |
+| **7bf48672** | 261 | 268 | **269** (both thread files: 269 and 269) |
+| 8df40080 | 262 | 267 | 267 |
+- **The 269: house-language ring referee LEGAL = 1, CONTACTS = 269; Python mirror 269. Sealed in the book, entry 34, chain 8b7af9ca629c465f.** Known-bad: the same fold claimed as 270 was REFUSED ("judge says 269, claim 270"). Archived `archive/ring/best_ring32_269.json`.
+- Note: this seal's name is `ring32_269`, not `ring32x4x4_269` as entries 31–33 are. The book is append-only; the name stays, this line records it.
+- **Where it sits:** 130 beads from the 267 it started from, 89 from the 268 record, 102 from the 267 record. Its two thread files are 12 beads apart.
+- **Same architecture as the 268 and the 267s: one lamella (slices 8–9, stripe faces 7 and 10) and one tie, beads 221–222.** A different family arrived at the same plan.
+- Polish: single windows, stream 2–12, on the 269: gain 0 (13.1 million re-threadings). Known-bad first: the double-dented 262 → 265 (+3).
+
+### (A) Cold walks (0.02, 300 s, 10 snapshots) from the three 268s [LIT]
+- All 30 snapshots and all 3 ends scored 268. All 30 snapshots are distinct folds. Walks went at most 20–23 beads from their starts; the whole set (3 known + 30) has diameter 49 beads: one family, one island.
+
+### (B) Six long trips from the 268 record [LIT]
+| trip | hot low | cooled | warm best |
+|---|---|---|---|
+| t1 | 262 | 263 | 266 |
+| t2 | 266 | 267 | 268 (119 beads from every known 268) |
+| t3 | 265 | 265 | 267 |
+| t4 | 266 | 268 | 268 (10 beads from a known one) |
+| t5 | 266 | 267 | 268 |
+| t6 | 263 | 267 | 268 (69–70 beads from every known 268) |
+- No trip passed 268. **268 is now 5 families** at the 50-bead linkage (44 folds: 36 / 3 / 2 / 2 / 1). The 11 new trip 268s were refereed LEGAL 268 and kept in `archive/ring/plateau268/w49/`.
+
+### (D) Fix: trip logs [LIT]
+- Each trip's `log.txt` now carries `TRIP-LOG:` lines: the hot leg's lowest snapshot score (the true minimum between snapshots is not seen, and the line says so), the snapshot it cooled from with its score, and the file it warmed from with its score.
+- Known-bad: a fake runner that writes no snapshot. The trip logged `NO SNAPSHOT - trip stopped, nothing cooled` and stopped. Known-good: a 20 s / 5 s / 5 s trip wrote all three lines.
+
+### Standing
+- **Ring 32 × 4 × 4: 269** (BOOK 34). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+- Read [AMBER]: of 11 long trips so far, the 7 from the 268 never climbed; 2 of the 3 from untried 267 families reached 268 or 269. Fresh starting families look like better fuel than the record itself. Three trips is a small sample.
+
+**LEDGER v0+150:** about 30 calls (19 waits). Runner: 3 × 300 s cold walks, 9 long trips (600 + 120 + 900 s), ~15,500 s of runs on 2 cores. Polisher: 2 runs. House-language referee ×14, book ×2 (one refused known-bad, one seal). **Waste:** none recomputed; the long wait is the cost of nine full trips.
