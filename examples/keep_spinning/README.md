@@ -857,3 +857,31 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
   - With the midpoint solved exactly, E_{n+1} − E_n = dt · (dE/dt at X_m) = −dt · D(X_m) ≤ 0, because E is quadratic and the space scheme gives dE/dt = −D.
   - So with friction the energy cannot rise on any step. It is stamped **LIT by proof, unmeasured**. Its caveat is the convergence error, which M0 measures.
 - **Recorded per step:** the passes used and the final max |ΔY|.
+
+## v0+22 result (2026-12-08)
+**M0 run** (implicit midpoint, ν = 0, 5 steps): `mid.py`, **69.2M** VM steps, plus the trial's 7.2M.
+- Passes per step: **19, 19, 19, 19, 20**, each stopping below max |ΔY| = 10⁻¹².
+- The comparison was counted in `mid_compare.i13` (771 steps). A Python recount agreed.
+
+| | implicit midpoint | Heun (from disk, first 5 steps) |
+|---|---|---|
+| largest energy drift, relative | **6.4 × 10⁻¹⁶** | 2.6 × 10⁻⁵ |
+| steps where energy rose / fell | **2 / 3** | 5 / 0 |
+
+| call | result | stamp |
+|---|---|---|
+| C1: drift < 10⁻⁹ | 6.4 × 10⁻¹⁶, **4 × 10¹⁰ times smaller than Heun's** | **LIT** |
+| C3: no fixed sign | 2 up, 3 down, at round-off size | **LIT** |
+| Known-bad (disk): Heun rises every step | 5 of 5 | **LIT (noise)** |
+| C2: with friction, energy cannot rise | not run; follows from E being quadratic plus the exact midpoint | **LIT by proof, unmeasured** |
+
+**Reading:**
+- **The creep belonged to the stepper.** With a stepper that respects the energy's form, the frictionless ring keeps its energy to round-off. So the space scheme's claim, dE/dt = 0 at ν = 0, is true on the grid. Heun's 60-of-60 rise was all the time-stepping.
+- **The price:** about 19 fixed-point passes per step, about 13.7M VM steps per step against Heun's about 1.35M. That is roughly 10× the cost for exactness.
+
+**AMBER, next:** a Newton or preconditioned solve would cut the passes. Smaller dt cuts them too (the contraction factor is ∝ dt), at more steps.
+
+**The runners' laws on the ring, settled:**
+- **The "only falls" law:** energy falls every step with friction, and by proof with the midpoint.
+- **The "never changes" law:** energy is exactly conserved without friction under the midpoint (this issue), and ∫G under the J++ swirl.
+- **The fluid's settling law:** the pushed ring settles at κ/(κ + c).

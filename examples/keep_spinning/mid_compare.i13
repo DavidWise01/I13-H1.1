@@ -1,0 +1,12 @@
+// keep_spinning v0+22: midpoint (M0) vs Heun (q_cas_A, first 5 steps), both nu = 0, same start.
+I EM <- [0.5196572085423928, 0.519657208542393, 0.5196572085423927, 0.5196572085423931, 0.519657208542393, 0.5196572085423925]
+I EH <- [0.5196572085423928, 0.5196598527071101, 0.5196625117345776, 0.5196652015879171, 0.519667939256509, 0.5196707432838199]
+def ups(I E, I k, I c) { if k >= 6 { -> c } if E[k] > E[k - 1] { -> ups(E, k + 1, c + 1) } -> ups(E, k + 1, c) }
+def downs(I E, I k, I c) { if k >= 6 { -> c } if E[k] < E[k - 1] { -> downs(E, k + 1, c + 1) } -> downs(E, k + 1, c) }
+def drift(I E, I k, I m) { if k >= 6 { -> m / E[0] } I d <- E[k] - E[0]  if d < 0 { d <- 0 - d } if d > m { -> drift(E, k + 1, d) } -> drift(E, k + 1, m) }
+I MID_DRIFT <- drift(EM, 1, 0)
+I MID_UPS <- ups(EM, 1, 0)
+I MID_DOWNS <- downs(EM, 1, 0)
+I HEUN_DRIFT <- drift(EH, 1, 0)
+I HEUN_UPS <- ups(EH, 1, 0)
+I RATIO_HEUN_OVER_MID <- HEUN_DRIFT / MID_DRIFT
