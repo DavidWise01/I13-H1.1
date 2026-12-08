@@ -3644,3 +3644,26 @@ Calls committed before any run (`archive/ring/w46_calls.md`, 8960b95). **Scored:
 - **Every band of the slice search, widths 1–3, is now complete for the 267 and the 261: gain 0.**
 
 **LEDGER v0+147:** about 17 calls (6 waits). Runner: 3 × 900 s rungs, 10 trips (200 + 60 s), plus one design restart. Polisher: pruned and unpruned checks. I-13 ×3 (check, seal, refused claim). **Waste:** the first trip design (and ~4 minutes of valley 1, restarted with it); a machine restart, absorbed.
+
+---
+## v0+148 (2026-12-08): the recipe, tried three ways — no new record; the 268 holds
+
+Calls committed before any run (`archive/ring/w47_calls.md`, 4dd1f8b). **Scored: (A) "a trip beats 268" MISSED; "a trip reaches 266+" HELD (268, 267). (B) "a valley beats 268" correctly unlikely (no); "a valley beats its own start" HELD (6 of 10). (C) "a cube trip beats 256" MISSED.**
+
+### (A) The recipe from the 268 (two trips: 200 s at heat 0.28 with snapshots, 60 s cool from the last snapshot, 900 s warm at 0.40) [LIT]
+- Trip a: hot snapshots 266–268 (200 s at 0.28 barely moved it), cooled 268, warm 268.
+- Trip b: hot 265–266, cooled 267, warm 267.
+- No climb. The 267 → 264 → 268 path came from a 600 s hot leg (v0+146); 200 s may be too short an excursion [AMBER].
+
+### (B) The ten valleys of v0+147, warmed 600 s each at 0.40 [LIT]
+- 267 → 267, 264 → 265, 263 → 264, 266 → 267, 264 → 266, 265 → 267, 267 → 267, 266 → 266, 267 → 267, 264 → 265.
+- **6 of 10 climbed, by 1–2;** two new valleys reached 267. None passed 268.
+
+### (C) The recipe on the cube's 256 (two trips, 8 × 8 × 8) [LIT]
+- Hot snapshots 253–256; both cooled to 256 and warmed to 256. No climb. Cube record stays 256.
+
+### Standing
+- Ring 32 × 4 × 4: **268** (BOOK 33). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+- The recipe's one success used a long hot leg; short trips (200 s) have now been tried 14 times with no climb past their start's record.
+
+**LEDGER v0+148:** about 14 calls (9 waits). Runner: 4 trips (200 + 60 + 900 s), 10 × 600 s warm, ~5,300 s on 2 cores. **Waste:** none beyond waiting; a machine restart early in the batch, absorbed.

@@ -1,0 +1,21 @@
+codons (tries/accepted/better/no-change): U pull 22415672/67882/640/0 | C pull@H 22415980/2172/607/0 | A regrow 22411891/96281/1389/2630645 | G regrow@H 22409704/54702/958/2898333
+codons (tries/accepted/better/no-change): U pull 22343431/80926/463/0 | C pull@H 22339127/1923/566/0 | A regrow 22337147/121818/1407/2693082 | G regrow@H 22334534/73574/1094/2986710
+thread 0: start -268 best -268 | 89653248 tries, 221037 accepted
+thread 1: start -268 best -268 | 89354240 tries, 278241 accepted
+thread 1: best after leaving the start -268 -> archive/ring/w47/r268a/hot.t1.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w47/r268a/hot.json + archive/ring/w47/r268a/hot.line
+codons (tries/accepted/better/no-change): U pull 7138732/14997/0/0 | C pull@H 7143162/0/0/0 | A regrow 7141918/22561/0/840756 | G regrow@H 7141691/12483/0/928673
+codons (tries/accepted/better/no-change): U pull 7158774/14992/0/0 | C pull@H 7160882/0/0/0 | A regrow 7157960/24624/0/837741 | G regrow@H 7157519/13447/0/925447
+thread 0: start -268 best -268 | 28565504 tries, 50041 accepted
+thread 1: start -268 best -268 | 28635136 tries, 53063 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w47/r268a/cool.json + archive/ring/w47/r268a/cool.line
+codons (tries/accepted/better/no-change): U pull 102137547/683442/10137/0 | C pull@H 102153383/73138/11144/0 | A regrow 102167998/2143245/51494/13599918 | G regrow@H 102133455/1526507/38810/14628731
+codons (tries/accepted/better/no-change): U pull 104482588/591260/8284/0 | C pull@H 104490074/67903/10200/0 | A regrow 104502896/2254931/48965/15069014 | G regrow@H 104488473/1645835/38868/16375830
+thread 0: start -268 best -268 | 417964032 tries, 4559929 accepted
+thread 1: start -268 best -268 | 408592384 tries, 4426332 accepted
+thread 1: best after leaving the start -266 -> archive/ring/w47/r268a/warm.t1.json
+thread 0: best after leaving the start -268 -> archive/ring/w47/r268a/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w47/r268a/warm.json + archive/ring/w47/r268a/warm.line
