@@ -711,3 +711,38 @@ Total about 1.15M VM steps. Outputs are in the `.out` files. Every output printe
 **Anchors (known-bad and known-good, in the same programs):**
 - The v0+14 rule (step 1, threshold 1) at v = 3, c = 6 **must give 4 crossings**.
 - The v0+15 rule (step 2, threshold 4) at v = 3, c = 6 **must give 0 trades**.
+
+## v0+16 result (2026-12-08)
+**Programs:**
+
+| program | VM steps | contents |
+|---|---|---|
+| `table_s1.i13` | 1,414,710 | 30 races + the v0+14 anchor (240 ticks) |
+| `table_s2.i13` | 1,343,901 | 30 races + the v0+15 anchor |
+| `table_s3.i13` | 1,175,963 | 30 races |
+| `table_floor.i13` | 5,031 | corrected floor check |
+
+Total about **3.94M**. The packed table is decoded in `table_decoded.txt`. An independent Python re-simulation matched **90 of 90** races on every field.
+
+**Instrument fault, caught by its own flag:** in our house language `/` is float division, so `floor5` returned 52.4 instead of 35. That raised the below-floor flag on 34 races, including step-3 races with no trades, which was impossible. **The total-slip flag never fired.** The source now uses `(T − r) / 5`. Rather than rerun about 3.9M steps for one comparison, `table_floor.i13` checks the 90 final Σv² values from the outputs against the correct floors: **0 below floor**. The `.out` files are from the unfixed source.
+
+**Calls:**
+
+| call | result | stamp |
+|---|---|---|
+| Step 3: 0 trades in all 30, Σ unchanged | 30 / 30 | **LIT** |
+| Step 2: 1 trade at v = 5 even cells (Σ 77 → 69) and v = 1 odd cells (Σ 53 → 45), 0 trades elsewhere, 0 crossings in all 30 | 30 / 30 exact | **LIT** |
+| Step 1: 0 trades at v = 1 even and v = 5 odd | 6 / 6 | **LIT** |
+| Step 1: some trade fires in each of the other 24 | **20 / 24** | **DEAD** as stated |
+| Step 1 bet: at least 1 crossing wherever trades fire | **18 / 20** | **DEAD** as stated |
+| Total never slips; final Σ never below the floor | 90 / 90; 0 below (corrected check) | **LIT** |
+| Anchor v0+14 (step 1, threshold 1): 11 trades, 4 crossings | reproduced | **LIT (noise)** |
+| Anchor v0+15 (step 2, threshold 4): 0 trades | reproduced | **LIT (silent)** |
+
+**The six misses are one thing, found after the run: a mod-3 wall.**
+- **(v, c) = (2, 5), (2, 8), (4, 4) and (4, 7): 0 trades.**
+  - Speed 2 can only trade with a 5 (gap 3). They close by 3 per tick, and g = gcd(3, 30) = 3. From cells 5 and 8, the gaps to the 5s (at 1 and 3) are never a multiple of 3.
+  - Speed 4 can only trade with a 1 (gap 3), so the same holds. From cells 4 and 7, the gaps to the 1s (at 0 and 2) are never a multiple of 3.
+  - L3 predicted all four. I didn't apply it when writing the call.
+- **(3, 4) and (3, 5): 1 trade, 0 crossings.** The 3 traded with a same-side runner, leaving two runners at speed 2 on one cell, riding together. That pair can only trade onward with a 5, and the same mod-3 wall forbids it.
+- **AMBER, checked in Python only:** all six stay frozen at 600 ticks.

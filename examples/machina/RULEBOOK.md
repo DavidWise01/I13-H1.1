@@ -91,3 +91,11 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - **LIT:** 0 even-speed ticks, 0 cross-side contacts and 0 trades in 2 × 240 ticks, against 4 crossings for the 1-unit rule on the same start.
 - **L9 (new): threshold freeze.** A trade that needs a gap of at least THR can also freeze settling on one side. A runner whose speed is within THR of every speed it can meet never trades. **LIT:** the speed-3 runner touched same-side runners 32 times and traded 0 times.
 - **Corollary:** under the 2-unit rule, Σv² can only fall when a 1 meets a 5, and the wall forbids that. So the start Σv² = 61 is the end. With the 1-unit rule it fell to 45. **The trade's step size decides whether a wall is a wall.**
+
+## v0+16 test: the table (2026-12-08)
+- **L10 (new): every tradeable pair has its own wall.** A pair whose speeds differ by d (with d at or above the threshold) can meet only if gcd(d, N) divides their gap (L3). The gap's class modulo that gcd is fixed (L5) for as long as both speeds stay the same. Parity (g = 2) is just one case. Here, even speeds met a **mod-3 wall** (d = 3, N = 30).
+  - **LIT:** it explains all 6 call misses in the 90-race table.
+- **Freeze law (L6 + L9 + L10), AMBER as a general statement:** settling stops exactly when every pair able to trade (gap ≥ threshold) is walled by L10.
+  - **LIT** on every stalled race in this table: 30 of 30 at step 3, 24 of 30 at step 2, and 10 of 30 at step 1. Two step-1 races also stopped after a single trade.
+- **Lesson for the rulebook's user:** when calling a race, check L3 for **every** pair that could trade, not only the pairs the parity story names.
+- **Language note:** in our house language `/` is float division, so integer division must be written as (T − T mod n) / n.

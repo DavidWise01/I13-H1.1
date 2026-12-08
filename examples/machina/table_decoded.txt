@@ -1,0 +1,22 @@
+STEP 1  cells 4..9 ; entry = trades/crossings/evenTicks/finalSq
+ v=1 (start sq 53, floor 35): 0/0/0/53  5/3/60/35  0/0/0/53  6/3/56/35  0/0/0/53  5/3/59/35
+ v=2 (start sq 56, floor 40): 6/5/60/40  0/0/60/56  6/4/60/40  4/3/60/42  0/0/60/56  4/2/60/44
+ v=3 (start sq 61, floor 45): 1/0/48/59  1/0/60/59  6/4/12/45  6/4/16/45  4/3/36/51  4/2/57/51
+ v=4 (start sq 68, floor 52): 0/0/60/68  6/4/60/52  4/2/60/56  0/0/60/68  5/3/60/54  6/4/60/52
+ v=5 (start sq 77, floor 59): 5/3/54/59  0/0/0/77  3/2/55/65  0/0/0/77  6/3/45/59  0/0/0/77
+STEP 2  cells 4..9 ; entry = trades/crossings/evenTicks/finalSq
+ v=1 (start sq 53, floor 35): 0/0/0/53  1/0/0/45  0/0/0/53  1/0/0/45  0/0/0/53  1/0/0/45
+ v=2 (start sq 56, floor 40): 0/0/60/56  0/0/60/56  0/0/60/56  0/0/60/56  0/0/60/56  0/0/60/56
+ v=3 (start sq 61, floor 45): 0/0/0/61  0/0/0/61  0/0/0/61  0/0/0/61  0/0/0/61  0/0/0/61
+ v=4 (start sq 68, floor 52): 0/0/60/68  0/0/60/68  0/0/60/68  0/0/60/68  0/0/60/68  0/0/60/68
+ v=5 (start sq 77, floor 59): 1/0/0/69  0/0/0/77  1/0/0/69  0/0/0/77  1/0/0/69  0/0/0/77
+STEP 3  cells 4..9 ; entry = trades/crossings/evenTicks/finalSq
+ v=1 (start sq 53, floor 35): 0/0/0/53  0/0/0/53  0/0/0/53  0/0/0/53  0/0/0/53  0/0/0/53
+ v=2 (start sq 56, floor 40): 0/0/60/56  0/0/60/56  0/0/60/56  0/0/60/56  0/0/60/56  0/0/60/56
+ v=3 (start sq 61, floor 45): 0/0/0/61  0/0/0/61  0/0/0/61  0/0/0/61  0/0/0/61  0/0/0/61
+ v=4 (start sq 68, floor 52): 0/0/60/68  0/0/60/68  0/0/60/68  0/0/60/68  0/0/60/68  0/0/60/68
+ v=5 (start sq 77, floor 59): 0/0/0/77  0/0/0/77  0/0/0/77  0/0/0/77  0/0/0/77  0/0/0/77
+FLAGGED: all flags were the floor check, broken by float division in "/" (see v0+16 result); corrected check in table_floor.out gives 0 below floor; total-slip flag never fired
+CALL step3: True  CALL step2: True
+step1 zero-trade races: [(1, 4), (1, 6), (1, 8), (2, 5), (2, 8), (4, 4), (4, 7), (5, 5), (5, 7), (5, 9)]
+step1 traded but 0 crossings: [(3, 4), (3, 5)]
