@@ -1,0 +1,15 @@
+# The seal, sealed (2026-12-08, v0+34)
+Seals the results page, the evidence seal page and the checkers themselves. Same checksum and checker as SEAL.md.
+- **A page cannot hold its own checksum:** writing the number changes the bytes. So this page seals SEAL.md and BOUND.md, and **this page itself is covered only by the git commit hash.** The regress stops here, on purpose.
+- **Re-seal** after any intended change to a listed file: `python3 reseal_meta.py`. A forger can run it too; that is the stated limit of a checksum.
+
+<!-- SEAL -->
+M01 | BOUND.md | ck | 912488173 | v0+34
+M02 | SEAL.md | ck | 232051040 | v0+34
+M03 | bound_check2.py | ck | 486929432 | v0+34
+M04 | seal_check.py | ck | 222431702 | v0+34
+M05 | bound_guard2.py | ck | 451504126 | v0+34
+M06 | bound_sweep2.py | ck | 155550230 | v0+34
+M07 | bound_pair.py | ck | 63487671 | v0+34
+M08 | seal_sweep.py | ck | 283307513 | v0+34
+<!-- /SEAL -->
