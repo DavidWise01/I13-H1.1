@@ -1618,3 +1618,31 @@ The guard runs dominate the total, because every run repeats the one-digit sweep
 | B3 (known-bad) | committed **without** a re-seal, the hook refuses, **naming M01 (BOUND.md)** and **M02 (SEAL.md)** |
 | B4 | after `reseal_meta.py` the hook passes |
 | B5 | guard forging cost < 0.3M; whole issue ≈ 2.6M (flag 1) |
+
+## v0+35 result (2026-12-08)
+**Runs (house language):**
+
+| run | VM steps |
+|---|---|
+| `heart_combine` re-run with banner | 18,833 |
+| seal bootstrap for 6 files | 87,777 |
+| full SEAL check | 697,567 |
+| guard, known-bad (refused) | 770,804 |
+| re-seal metadata | not printed; est. ~0.9M from file sizes |
+| guard, pass | 770,808 |
+| page check | 10,958 |
+| **total** | **≈ 3.3M** (flagged call: ≈ 2.6M; brief: 0.5M) |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| B1 | 97/97 rows; 42/42 seals | **97/97; 42/42** | **LIT** |
+| B2 | guard forges only the 16 new rows, each refused on its own row | **16 forged, all refused on their own rows** (the guard fails any row that isn't) | **LIT** |
+| B3 (known-bad) | commit without re-seal refused, naming M01 and M02 | **refused: "M01 (BOUND.md) does not check", "M02 (SEAL.md) does not check"** | **LIT** |
+| B4 | after `reseal_meta.py` the hook passes | **passed; commit 5c4a54a** | **LIT** |
+| B5 | guard forging < 0.3M | **≈ 0.19M** (16 × ~11k + one 11k page check); each guard run in all 0.77M, of which ≈ 0.58M is re-checking the two changed pages' seals | **LIT** for forging; the 0.5M issue total is **DEAD**, as flagged |
+
+**Ring work: CLOSED.**
+- **Bound:** P1's direction (H-rows, LIT) and its ruler-dependent size (HW1).
+- **Open, recorded as such:** P1's size has no ruler-free value on M = 7.
+- **Not bought:** the per-step skew run (helper built in, ~4.6M).
+- **Lock code to record outside the repository: 5c4a54a2d6d0dc67921df55412fd63bd6c76daf8.**

@@ -242,3 +242,13 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - The whole-cloud centroid **under**-reads the drift 2–6× (the wake masks it).
 - **Graveyard:** "p = 8 copies the brightest cell" (whole-run 0.542 vs 0.587).
 - **Rule:** every reported gap or position states its ruler (p). Speeds may use p = 2/4 only when the built-in window check passes.
+
+## v0+37: ring work closed and bound (2026-12-08)
+- **P1:**
+  - direction **LIT** and bound (rows H7511–H1224, 11 signed of 12);
+  - size ruler-dependent (HW1: window refused 3 of 4);
+  - two exact regressions bound (HR1, HR2);
+  - one graveyard value bound (HG1).
+- **The page:** 97 rows. **Evidence:** 42 sealed files. **Metadata:** 8 sealed files. **Lock:** the commit hash.
+- **Guard economics:** forging new rows is cheap (~11k each). Re-checking a changed page's own seal costs ~24 steps per byte (~0.35M for BOUND.md now), and that dominates any commit that touches the page.
+- **Words:** "ruler p" (READMEs), "weight power p" (ads).
