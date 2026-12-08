@@ -1593,3 +1593,28 @@ The guard runs dominate the total, because every run repeats the one-digit sweep
 - **Two faults of mine, both caught by the guard refusing my own commit:**
   1. A hook gets a relative `GIT_DIR`, so after its `cd` the guard couldn't read HEAD and treated all 81 rows as new. The hook now exports absolute `GIT_DIR` and `GIT_WORK_TREE`, and the guard **refuses** rather than assuming new when it can't read HEAD's BOUND.md.
   2. Legacy R3 was being forged although it survives by design; it is now skipped like the ceiling row.
+
+## v0+35 call (2026-12-08): bind P1 to the checkable record; first real job for the incremental guard
+**Flags, written first:**
+1. **The cost call is dead by arithmetic.** Any change to BOUND.md makes the guard re-check its metadata seal row (M01): 13,135 bytes × ~24 steps/byte ≈ **0.32M per guard run**, before any forging. Expected:
+   - ~0.55M per guard run (M01 + full page check + ~16 forged rows);
+   - 2 runs (the known-bad, then the pass) ≈ 1.1M;
+   - re-sealing the metadata (all 8 files, ~45 KB) ≈ 1.1M;
+   - seal rows for the newly cited files ≈ 0.4M;
+   - **≈ 2.6M in all, not 0.5M.** Only the guard's own forging stays under 0.3M.
+2. **New cited files must be sealed too.** Rows citing `heart*.out`, `heart_combine.out` and `soft2.out` add 6 files to SEAL.md (rows S37–S42). Otherwise the evidence rule from v0+33 breaks.
+3. **The p = 1 rates are already on the page** (T12–T15, from `cen75/cen12.out`). Binding them again from `heart*a.out` is kept on purpose: it binds that a *different program* reproduced them to the digit.
+4. **Rows: 16, not ~14.** 12 drift rates (3 rulers × 4 halves), 2 exact regressions (REG2 at u = 1.2, KB), the p = 8 graveyard value, and **WINDOW_REFUSED = 3** (the agreement failure is a finding too). **97/97 expected.**
+5. **Skew upgrade:** printing per-step skew needs pair tracks that were not saved, so ~4.6M of re-tracking. **Not bought this issue.** The skew function goes into the pair tracker now, so the next pair run prints it for free.
+6. **Loud refusal:** `run_loud.py` runs an I-13 program and, when the program's own WINDOW_REFUSED > 0 (or AGREE_* = 0), writes a banner as the **first lines** of the .out. The count is the house language's; Python only copies it to the top. Applied to `heart_combine` and `soft2` **before** sealing them.
+7. **Naming:** "weight power p" in ads, "ruler p" in READMEs, from here on. Past blocks stay as written (freeze rule); a glossary line is appended.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| B1 | 97/97 rows check; 42/42 evidence seals |
+| B2 | the guard forges **only the 16 new rows**; each is refused on its own row |
+| B3 (known-bad) | committed **without** a re-seal, the hook refuses, **naming M01 (BOUND.md)** and **M02 (SEAL.md)** |
+| B4 | after `reseal_meta.py` the hook passes |
+| B5 | guard forging cost < 0.3M; whole issue ≈ 2.6M (flag 1) |
