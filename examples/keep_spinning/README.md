@@ -1385,3 +1385,37 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 | KB2 (added) | Γ frozen: the prediction must lose **≥ 5 points** of slowdown; Γ is the term the whole call rests on |
 
 **Cost:** price one lone track first; expect ~1.5M per track × 2 (core and whole), so **about 3M**. That's above the brief's 2M, because my track sums cost more than its estimate assumed.
+
+## v0+31 result (2026-12-08)
+**Runs:**
+
+| run | VM steps |
+|---|---|
+| probe (one lone core track) | 0.93M |
+| `law.i13` (core + whole tracks, law, known-bads, decomposition) | 2.34M |
+| `law_core_se.i13` (core-speed noise) | 0.94M |
+| **total** | **4.2M** (call: ~3M; the noise run was added after the core result came in) |
+
+The whole-ring speeds reproduce v0+28 exactly (difference 0, 0).
+
+| # | call | result | stamp |
+|---|---|---|---|
+| L1 (brief) | law within ±25% of the measured slowdown | law −8.3% vs measured −19.4% | **DEAD** |
+| L2 (mine) | V1 captures 35–55% | **42.7%** | **LIT** |
+| — | V2 30–45% | V2 (core Γ, core R) predicts −18.9%, which is **97%** of the *whole-ring* measurement. That pairs core-law with whole-measure; like-for-like (core-measured) it is far off (next row). | **DEAD** as called |
+| L3 (brief) | if < 50%: withdraw split explanations built on the law | 43% | **TRIGGERED** |
+| L4 | Γ loss largest; R growth second; σ thinning opposes | log shares: Γ **−0.086**, 1/R **−0.066**, ln-term **+0.065** (opposes); total law −0.086 vs measured −0.215 | **LIT** |
+| KB1 | σ frozen moves the prediction ≥ 0.5 points toward more slowdown | **2.8 points** | **LIT** |
+| KB2 | Γ frozen loses ≥ 5 points | **8.2 points** | **LIT** |
+
+**The surprise (AMBER):**
+- Measured by its **dense core**, the lone ring **barely slows**: half-speeds 0.466 → 0.464, ratio **0.996 ± 0.094**.
+- The whole-ring ratio 0.806 is **2.0σ** from that.
+- Possible reading: part of the whole ring's 19% "slowdown" is **trailing wake pulling its centroid back**, not the ring slowing.
+- The core tape's blink noise (v0+30) keeps this at 2σ: unresolved.
+
+**What is withdrawn (L3):**
+- v0+29's "size + circulation explains about half the speed split";
+- v0+30's D3 percentages (37%, 4%).
+
+Both rested on a law that explains only **43%** of one ring's own slowdown on this grid, and whose slowdown is itself in question. The numbers stay as measurements; **their reading as explanations is withdrawn.** The thin-ring law is not a usable instrument on this grid (M = 7, core ≈ 2.4 cells) until something checks it at finer resolution.
