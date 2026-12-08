@@ -89,3 +89,11 @@ The object is the **swirling Hill's spherical vortex** `INIT_RING(K=3, a=0.6, z0
 | KB (brief) | plain Hill (K = 0), wall 2: V in 0.95–1.0. Mine 0.90–1.0. If it fails, the fit can't read speeds. |
 
 **Cost:** the plain-Hill ψ solve at M = 15 costs what the K = 3 one did (**1.03M**, already priced last issue: that is the probe), plus fits ≈ 0.05M. **≈ 1.1M.**
+
+### v1 interim (2026-12-08), written before the wall-4 solve
+The known-bad **failed**: plain Hill at wall 2 reads **V = 0.845**, outside both bands (brief 0.95–1.0, mine 0.90–1.0). By the call's own rule, the fit's absolute speeds are not validated yet.
+
+**Rethink:** in free space the plain-Hill field gives ψ_lab = (U/2)s² *exactly* on its surface, so the fit has no bias there. The shortfall is either (a) wall-2 confinement stronger than my 9%-area guess, or (b) grid error in the solve.
+- **Separating test:** the same plain-Hill field with the wall at s = 4 (M = 31).
+- **Call:** if (a), V rises to **≥ 0.95**; if V stays near 0.85, it's (b) and the fit is grid-biased.
+- **Cost:** ~2.1M (M = 31 doubles the M = 15 solve). Total issue ≈ 3.5M against the 1.1M budget; overrun flagged before running.
