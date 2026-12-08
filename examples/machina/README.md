@@ -796,3 +796,29 @@ Total about **3.94M**. The packed table is decoded in `table_decoded.txt`. An in
 - **0** races still live.
 
 So on the 30-cell table, **every stall is explained by L10 walls**. None of them was simply short of time.
+
+## v0+18 call (2026-12-08), written before any run — tighten the clock
+**Count flag:** the v0+17 table has **16** races settling at tick 23, not 17. By speed: v = 1 → 3, v = 2 → 2, v = 3 → 3, v = 4 → 6, v = 5 → 2.
+
+**C1, arithmetic, from L0 + L3:** a speed-5 runner gains 4 cells per tick on a speed-1 runner. On 31 cells, 4⁻¹ ≡ 8, so a pair with gap (p₁ − p₅) first meets at t ≡ 8(p₁ − p₅) mod 31.
+
+| pair | gap | first meet on 31 | first meet on 37 (4⁻¹ ≡ 28) |
+|---|---|---|---|
+| (1@0, 5@1) | 1 | **23** | **9** |
+| (1@0, 5@3) | 3 | **7** | **27** |
+| (1@2, 5@1) | — | **8** | **28** |
+| (1@2, 5@3) | 1 | **23** | **9** |
+
+The last first-meeting is **23** on 31 cells, which is the pasted call's number, and **28** on 37.
+
+**C2, the pasted explanation, made testable:** "the races that settle at other ticks are the ones the fifth runner re-times."
+- Test: run the 4-runner system (no fifth) to its settle tick.
+- Call: a race settles at the 4-runner tick **iff** its tick equals it. That claim is AMBER until measured.
+- Prediction, written now: the 4-runner system on 31 settles at **23**.
+
+**C3, a clock with no ticks:** the event predictor `clock.i13` uses only L0 (straight lines) and L3 (each tradeable pair's next meeting, t ≡ gap · Δv⁻¹ mod N). It jumps from event to event and applies the same ordered trades at each event.
+- **31 cells:** it must reproduce the v0+17 settle tick and trade count in **30 of 30**. This is a retrodiction.
+- **37 cells:** its 30 predictions are **committed before** the tick simulation on 37 runs. The tick simulation must then match **30 of 30**.
+- **Known-bad:** the claim "the 23s stay at 23" must fail on 37. At most the races the predictor itself puts at 23 may settle there.
+
+**Cost:** the predictor is about 10 events per race, so cheap. The 37-cell tick simulation is about 0.7M VM steps.
