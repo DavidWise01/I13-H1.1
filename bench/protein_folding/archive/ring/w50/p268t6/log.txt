@@ -1,0 +1,23 @@
+codons (tries/accepted/better/no-change): U pull 150824421/499895/4059/0 | C pull@H 150828494/19472/3861/0 | A regrow 150818733/939185/14246/19656169 | G regrow@H 150856863/570330/10422/21824864
+codons (tries/accepted/better/no-change): U pull 150847714/524217/3593/0 | C pull@H 150830281/25615/3057/0 | A regrow 150814606/1020582/15870/20118343 | G regrow@H 150823622/663377/11310/22164123
+thread 0: start -268 best -268 | 603328512 tries, 2028882 accepted
+thread 1: start -268 best -268 | 603316224 tries, 2233791 accepted
+thread 0: best after leaving the start -268 -> archive/ring/w50/p268t6/hot.t0.json
+thread 1: best after leaving the start -268 -> archive/ring/w50/p268t6/hot.t1.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w50/p268t6/hot.json + archive/ring/w50/p268t6/hot.line
+TRIP-LOG: hot leg lowest snapshot score 264 (10 snapshots; the true minimum between snapshots is not seen)
+TRIP-LOG: cooled from archive/ring/w50/p268t6/snaps/snap09.json (score 265)
+codons (tries/accepted/better/no-change): U pull 30460808/112947/0/0 | C pull@H 30453722/2048/1/0 | A regrow 30457226/165792/0/4304166 | G regrow@H 30467859/116727/1/4717885
+codons (tries/accepted/better/no-change): U pull 25800150/88432/0/0 | C pull@H 25794962/1458/0/0 | A regrow 25795722/133100/1/3655238 | G regrow@H 25799693/94611/0/4011978
+thread 0: start -265 best -266 | 121839616 tries, 397514 accepted
+thread 1: start -265 best -266 | 103190528 tries, 317601 accepted
+best -266 (claimed; not believed until the archivist re-referees it) -> archive/ring/w50/p268t6/cool.json + archive/ring/w50/p268t6/cool.line
+TRIP-LOG: warmed from archive/ring/w50/p268t6/cool.json (score 266)
+codons (tries/accepted/better/no-change): U pull 234945120/1532894/23472/0 | C pull@H 234924875/210497/27585/0 | A regrow 234897766/5005466/133941/30738386 | G regrow@H 234936558/3478288/101121/33649665
+codons (tries/accepted/better/no-change): U pull 242459831/1480521/20190/0 | C pull@H 242427008/172663/25068/0 | A regrow 242432749/5677234/141562/37686141 | G regrow@H 242441179/4261856/115311/40700972
+thread 0: start -266 best -268 | 969760768 tries, 11592274 accepted
+thread 1: start -266 best -266 | 939704320 tries, 10227145 accepted
+thread 1: best after leaving the start -263 -> archive/ring/w50/p268t6/warm.t1.json
+thread 0: best after leaving the start -268 -> archive/ring/w50/p268t6/warm.t0.json
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w50/p268t6/warm.json + archive/ring/w50/p268t6/warm.line

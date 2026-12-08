@@ -3736,3 +3736,45 @@ Calls committed before any run (`archive/ring/w49_calls.md`, c788bb9). **Scored:
 - Read [AMBER]: of 11 long trips so far, the 7 from the 268 never climbed; 2 of the 3 from untried 267 families reached 268 or 269. Fresh starting families look like better fuel than the record itself. Three trips is a small sample.
 
 **LEDGER v0+150:** about 30 calls (19 waits). Runner: 3 × 300 s cold walks, 9 long trips (600 + 120 + 900 s), ~15,500 s of runs on 2 cores. Polisher: 2 runs. House-language referee ×14, book ×2 (one refused known-bad, one seal). **Waste:** none recomputed; the long wait is the cost of nine full trips.
+
+---
+## v0+151 (2026-12-08): **270 — a new ring record**, two steps away from the 268; a second 269 family; the book checks names
+
+Calls committed before any run (`archive/ring/w50_calls.md`, df085fe). **Scored: (A) "a trip from the 269 or 7bf48672 beats 269" MISSED [DEAD]; "2 of 3 end at 268+" MISSED (1 of 3) [DEAD]. (B) "a 268-family trip reaches 269" HELD [LIT]; "a 268-family trip beats 269", called at ~5%, HELD: 270 [LIT]; "2 of 4 end at 267+" HELD (4 of 4) [LIT]. (C) "every polish tool fires on the known-bad" HELD [LIT]; "any polish gain on the 269" MISSED [DEAD]. (D) the book's name check was built and tested before the calls; not scored.**
+
+### (B) One long trip (600 s hot at 0.28, 120 s cool, 900 s warm) from each new 268 family of well 49
+| start (268 family) | hot low (snapshots) | cooled from | warm best |
+|---|---|---|---|
+| f2ac7 (from the 2ac71990 trip) | 263 | 269 | **269** (all three thread files) |
+| f7bf4-t1 (the 269 trip's other thread) | 263 | 267 | 267 |
+| **t2** (from the 268 record's trip t2, 119 beads from every other 268) | 262 | 270 | **270** (all three thread files) |
+| t6 | 264 | 265 | 268 |
+- **The 270: house-language ring referee LEGAL = 1, CONTACTS = 270; Python mirror 270. Sealed with book v0.2, entry 35 (`ring32x4x4_270`), chain 788a4fc1d94aab2f.** Known-bad: the same fold claimed as 271 under a matching name was REFUSED by the judge ("judge says 270, claim 271"). Archived `archive/ring/best_ring32_270.json`; its three thread files (16–25 beads apart) in `archive/ring/plateau270/`.
+- **The hot leg itself reached 270:** trip t2's snapshots read 264 262 268 268 269 269 270 268 269 270. Heat 0.28 did not only knock the fold down; it carried it up.
+- **Its line:** 267 record → (hot excursion, v0+146) → 268 record → (well 49, trip t2) → a 268 119 beads away → (this trip) → 270. The 270 is 81 beads from that 268, 110 from the 268 record, 118 from the 269.
+- **The second 269 family:** from the 268 that 2ac71990's trip made. Three 269 folds, 124–140 beads from the 269 record. Refereed LEGAL 269 ×3; kept in `archive/ring/plateau269/` with the record and its twin. 269 now has 2 families (5 folds).
+- **Same architecture again:** the 270 and the new 269 both have one lamella (slices 8–9, faces 7 and 10) and one tie at beads 221–222. Five families at three record levels share it.
+
+### (A) Long trips from the 269 and its 267 [LIT]
+- 269 trip a: hot low 262, cooled 268, warm 268. 269 trip b: 264, 267, 267. 7bf48672 again (new seed): 262, 265, 267.
+- The record itself did not climb again. Over the last two wells: **9 trips from records → 0 climbs past their start; 7 trips from fresh families → 2 new records (269, 270) and a second 269.** [AMBER: 16 trips, and the lanes are not equal; see below.]
+
+### (C) Polishing the 269 (known-bad first: the double-dented 262) [LIT]
+| tool | known-bad gain | 269 gain |
+|---|---|---|
+| focused pairs at the tie (21 beads) | +5 | 0 (3.27 million re-threadings) |
+| pruned slice rebuild width 1 / 2 / 3, pieces ≤ 12 | +3 / +3 / +3 | 0 / 0 / 0 (none capped) |
+- The 270, single windows stream 2–12: gain 0 (10.4 million). Known-bad stream 2–10: +3.
+
+### (D) Book v0.2 (`book_v0p2.sh`) [LIT]
+- For box schemes, a seal's name must read `<shape><LX>x<LY>x<LZ>_<CLAIM>[_tag]`, with the box taken from the mirror arguments. Checked before the judge runs.
+- Known-bad: `ring32_269` REFUSED; `ring16x4x8_269` (wrong box) REFUSED. Known-good: `ring32x4x4_269` passed the name check and was then refused as a duplicate (fold already in the book as entry 34). Entry 34's name stays as sealed.
+
+### Caveats [AMBER]
+- A machine restart relaunched the batch from scratch early on (restart-safe legs).
+- The last trip's warm leg (t6) ran alone at the end, so it got about twice the CPU of the others. The polish runs (nice 19) also shared the cores with trips. Seconds are not equal work across trips.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). 269: 2 families. 268: 5 families. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+151:** about 28 calls (15 waits). Runner: 7 long trips, ~11,300 s of runs on 2 cores. Polisher: 10 runs (4 known-bad). House-language referee ×12; book ×5 (2 name refusals, 1 duplicate refusal, 1 judge refusal, 1 seal). **Waste:** the pre-restart part of the batch.

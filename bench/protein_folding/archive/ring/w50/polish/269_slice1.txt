@@ -1,0 +1,22 @@
+slice 0: 3 branches pruned
+slice 1: 0 branches pruned
+slice 2: 1 branches pruned
+slice 3: 14 branches pruned
+slice 4: 1 branches pruned
+slice 5: 0 branches pruned
+slice 6: 0 branches pruned
+slice 7: 24 branches pruned
+slice 8: 1 branches pruned
+slice 9: 1 branches pruned
+slice 10: 12 branches pruned
+slice 11: 4 branches pruned
+slice 12: 1 branches pruned
+slice 13: 13 branches pruned
+slice 14: 1 branches pruned
+slice 26: 1 branches pruned
+slice 27: 314 branches pruned
+slice 28: 0 branches pruned
+slice 29: 1 branches pruned
+slice 30: 4 branches pruned
+slice 31: 1 branches pruned
+contacts 269 | windows 21 | re-threadings 8 | best gain 0 | ties 3
