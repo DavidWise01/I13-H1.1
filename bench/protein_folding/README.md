@@ -3494,3 +3494,24 @@ Calls committed before any run (`archive/ring/w39_calls.md`, 9241688). **Scored:
 - **Arithmetic first:** a tie at the 288 copy would split the sticky beads 148 : 4 — no second block to tie. Ruled out without a run. The 92 copy: 48 : 104. The real tie (218): 107 : 44.
 - 8 s checks: K = 95 put 95/95 beads below and 171/205 above; K = 222 put 212/222 and 75/78.
 - **900 s: control K = 222 → 250, tie at bead 221 (the known tie reproduced). K = 95 → best 251 (I-13 legal) with no stripe at all; its other thread 248 with a stripe tied at bead 237, not 95.** The chain would not hold a tie at the 92 copy under this steering [one run each: AMBER].
+
+---
+## v0+141 (2026-12-08): the 2-tie family climbs to 261; bead 95 refused twice; the inside/around counts made separate
+
+Calls committed before any run (`archive/ring/w40_calls.md`, aecf3b0). **Scored: (A) "passes 257" HELD (259, 261); "reaches 263+" MISSED; "stays 2-tie if it climbs" HELD (261: 2 ties). (B) "a tie within 10 beads of 95" MISSED. (C) the known-bad fired, HELD.**
+
+### (A) The ladder from the 2-tie 256 (warm 0.40, 900 s rungs) [LIT]
+- Rung 1: **259** (two stripes, 5 ties). Rung 2: 259, no gain (best 259). Rung 3 (two runs from the 259): **261** and 259.
+- **The 261: I-13 LEGAL = 1, CONTACTS = 261**; mirror 261. One stripe (slices 10–11), crossed by **2 ties** (beads 127–129 and 192–196). 294 of 300 beads differ from the 267 even after the best slide: a separate family. Archived `best_ring32_2tie_261.json`.
+- **A multi-tie family climbed 256 → 259 → 261 by the same warm-and-settle ladder.** The single-tie family's only remaining edge is its head start (267 vs 261) [single tie as a cause: DEAD].
+
+### (B) Bead 95, gently (wall 0.15 + split 0.15, 900 s), then a free settle (heat 0.30, 900 s) [LIT · refused]
+- Gentle run: 249, 249, 247: the two best folds have **no stripe**; the third has one stripe tied at beads 46, 90, 113 and 231 — the 90 is within 5 of 95, but alongside three others.
+- Free settle from the 249: **257** (I-13 not run; mirror 257), one stripe crossed 4 times (beads 184, 222, 237, 283) — the steered layout did not survive the settle.
+- Twice now the chain has not held a single tie near bead 95 [AMBER, 3 runs].
+
+### (C) `stripe_tools.py` (v0 + v0.1): the inside/around counts made separate [LIT]
+- Named functions: `beads_inside(P, region, a, b)` and `beads_around(seq, a, b, m)`, plus `stripes()` and `crossings()`.
+- Known-bad replaying the v0+139 slip, over 56 ring folds: **35 crossings of 1-slice stripes use one bead inside; all 35 have "PP" within the 3-bead margin around.** The two counts disagree in every case — exactly how the wrong rule looked true. (v0, on a 12-fold sample, found no such crossing and could not fire; widened to the archive in v0.1.)
+
+**LEDGER v0+141:** about 13 calls (5 waits). Runner: 6 × 900 s on 2 cores, three rounds. I-13 ×2 (259, 261). Python: stripe_tools + the known-bad over 56 folds. **Waste:** the first known-bad sample was too small to fire.
