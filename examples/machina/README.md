@@ -907,3 +907,29 @@ Total kept: about 2.19M. An independent Python event clock, using Python's own m
 **Why the known-bad fails:** with no inverse, its brute-force search returns 0, so it schedules every pair at t = N = 30. That is one full lap, which brings every runner back to where it was. Nothing meets, nothing trades, and it loops.
 
 **Lesson:** a known-bad control needs a cap before it runs, not after. That cost about 8M steps, this issue's waste.
+
+## v0+20 call (2026-12-08), written before any run — twelve runners
+**Setup:** 12 runners with speeds 1…12. Speed k starts at cell **k² mod N**.
+- **Flag on the start:** none was given. A linear start (speed k at cell a·k) is degenerate: positions are k·(a + t), so all 12 land on one cell at t = N − a. The quadratic start avoids that.
+
+**Rule:** give-1 with threshold 2; trades at a tick are applied in pair order (i, j), as before.
+- Total speed is 78.
+- Σv² starts at 650. The floor is 510 (six 6s and six 7s), so there are at most 70 trades.
+
+**Main run: 60 cells.**
+- `tick12.i13`: ticks until the floor, or until a **tick cap of 1,500**.
+- `clock12.i13`: the L12 clock (extended Euclid) jumps event to event until floor or frozen, with an **event cap of 400**.
+- Both print the trade count, the last-trade tick, the final Σv², a hash of the final speeds, and a running **hash of the trade log**, H ← (31·H + t·10⁴ + i·100 + j) mod 1,000,000,007.
+
+**Calls:**
+1. **Clock and ticks agree on every trade:** equal log hash, count, last tick, final Σv² and final speeds.
+2. **Verdict:** the tick run's end state, put through the wall-finder (every tradeable pair walled ⇒ frozen), matches the clock's floor-or-frozen verdict.
+3. **Cost, two readings:**
+   - **H-rec** (pasted): the clock uses under ⅓ of the tick run's steps.
+   - **H-mine:** the clock uses **more** steps than ticking. With 66 pairs, meetings happen most ticks, and each clock event pays for up to 66 gcd/inverse solves where a tick pays for 66 cell compares.
+   - I am betting on H-mine.
+4. **61 cells** (prime, known-good, same rule, start k² mod 61): **0 walls**, it settles at **Σv² = 510**, and clock and ticks agree on the log hash.
+
+**Known-bad (must make noise):** `tick12_bad.i13`, the tick run with trading switched off, run on the same 60-cell start. Its log hash and trade count must **differ** from the clock's.
+
+**Caps** are written into every program before it runs: ticks ≤ 1,500, events ≤ 400.
