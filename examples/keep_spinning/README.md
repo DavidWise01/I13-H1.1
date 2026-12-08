@@ -1114,3 +1114,28 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - **Crowding is not it.** Doubling the train density at **equal** spacing leaves the speed unchanged to about 0.1%.
 - **The slowdown seen in v0+23 needs the spacing to be unequal** (1.4 ahead, 2.6 behind): back −0.027 and front −0.017 on the peak tape.
 - **What is left:** an **asymmetry** effect. Each uneven ring has its nearer neighbour on one side, so it has a pair-interaction partner, which is the leapfrog setting. In this pipe, at this early stage, that interaction slows both rings instead of speeding the back one. The mechanism is still open; the core push at t = 0 is forward (v0+24).
+
+## v0+27 call (written before any run, 2026-12-08): does the slowdown grow with unevenness?
+**Brief:** a pair at z = 1.0 and 2.7 (gaps 1.7 and 2.3), NZ = 32, 20 steps. Unevenness u = |gap₁ − gap₂|: here 0.6, against 1.2 for the v0+23 pair. Call: the average slowdown about halves (linear), ≈ −0.011 ± 50% on the peak tape, with the back ring again slower.
+
+**Flags, worked from first principles:**
+1. **Grid:** z = 2.7 is between grid rows (row 21.6), so the front ring would be sampled differently from the back ring and the lone ring. The v0+23 pair had the same confound (z = 2.4 is row 19.2; its centroid read 2.382).
+   - **Run instead: z = 2.75 (row 22, exact),** so the gaps are 1.75 and 2.25 and **u = 0.5**.
+   - The v0+23 point at u = 1.2 keeps its off-grid confound. It is AMBER as a point on the curve.
+2. **Symmetry:** in a two-ring periodic train, each ring has one gap ahead and one behind. Swapping the gaps (u → −u) only swaps which ring we call back and which front.
+   - So the **pair-average** slowdown A(u) is **even in u**. If it is smooth, A ∝ u² for small u, **not** u.
+   - Only the back-minus-front difference D(u) is odd, ∝ u.
+
+**Calls** (peak tape, sub-cell, least squares, against the lone ring's 0.58707; the v0+23 values at u = 1.2 were A = −0.0220 and D = −0.0099):
+
+| hypothesis | prediction for A(0.5) | ratio r = A(0.5) / A(1.2) |
+|---|---|---|
+| linear (pasted, rescaled from u = 0.6 to 0.5) | −0.022 × 0.5/1.2 = **−0.0092**, band [−0.0046, −0.0138] | 0.42 |
+| **quadratic (mine)** | −0.022 × (0.5/1.2)² = **−0.0038**, band [−0.0025, −0.0051] | **0.17** |
+
+- **Deciding rule:** whichever predicted ratio, 0.42 or 0.17, the measured r is nearer to.
+- **D, both hypotheses:** linear, D(0.5) ≈ **−0.0041**, so the back ring is again slower than the front.
+
+**Known-good anchors, re-read from disk (must not move):** u = 0 (even pair, v0+26): A = −0.0005. u = 1.2 (v0+23): A = −0.022.
+
+**Cost:** about 62M for the run plus about 2M for tracking.
