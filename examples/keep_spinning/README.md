@@ -885,3 +885,27 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
 - **The "only falls" law:** energy falls every step with friction, and by proof with the midpoint.
 - **The "never changes" law:** energy is exactly conserved without friction under the midpoint (this issue), and ∫G under the J++ swirl.
 - **The fluid's settling law:** the pushed ring settles at κ/(κ + c).
+
+## v0+23 call (written before any run, 2026-12-08): two rings on one axis (leapfrog onset)
+**Brief:** two coaxial rings, one behind the other, run for 20 steps with the old stepper (Heun). The back ring should speed up and the front ring slow down, relative to a lone ring. Known-bad: a lone ring keeps a steady speed.
+
+**Flags, worked from first principles:**
+1. **The rings do not fit on the coarse grid.** The start vortex fills a sphere of radius RA = 0.6 about z₀, so it spans 1.2 of the 2.0-long periodic z-range. Two need ≥ 2.4. **Fit check** (`fit.i13`, before any long run): count the z-rows with nonzero vorticity for one ring.
+   - Expected: **10 of 16 rows**. That makes two rings impossible, so the grid lengthens to **NZ = 32** (z-length 4).
+2. **z is periodic, so two rings are an infinite train.** At equal spacing (2.0 of 4.0), each ring is pushed equally from ahead and behind, and by symmetry there is **no relative motion**. The spacing must be unequal.
+   - Chosen: centres at **z = 1.0 and z = 2.4**, so the gaps are 1.4 and 2.6.
+   - Rings travel in **+z** (v0+20). The **back** ring is the one at z = 1.0.
+3. **Cost:** NZ = 32 doubles the cells, and the Poisson solve's direct DFT sums grow as cells × NZ, so a step may cost **3–4× the coarse step** (≈ 1.35M). One trial step is timed and the estimate committed before the 2 × 20-step runs. The 30–60M brief is likely exceeded.
+4. **20 steps is t = 0.8.** At ≈ 0.54 per unit time, a ring moves ≈ 0.4. This can only show the **onset** of leapfrogging (speeds start to differ), not a pass-through.
+
+**Runs (`pair.py`, NZ = 32, ν = 0.01, dt = 0.04):**
+- **P:** two rings, at z = 1.0 and 2.4.
+- **L:** one ring at z = 1.0 (control).
+
+**Ring centres:** each ring's centre is the circular (periodic) centroid of the weight s³η, restricted to the half of the domain nearer that ring's previous centre. Computed in the house language from saved snapshots.
+
+**Calls:**
+- **C1:** mean speed over steps 0–20: **back ring > lone ring > front ring**.
+- **C2:** the back ring's radius shrinks and the front ring's grows, relative to the lone ring's change. Radius is the s³η-weighted mean s over each ring's half.
+  - **AMBER:** the radial grid is only 7 cells, with a wall at s = 0.875.
+- **Known-bad L:** the lone ring's speed changes by **< 10%** between the first and second halves of the run.
