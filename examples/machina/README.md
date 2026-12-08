@@ -1391,3 +1391,37 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 | C2 known-bad: one digit changed (L13a hash 207440973 → …974) | **exactly 1 mismatch, on OK_L13a**; 5,489 VM steps | **LIT (noise)** |
 
 **Cost:** about 12K VM steps, including the 771-step rerun of `mid_compare` that saved its output. That is well under the 1M brief.
+
+## v0+28 call (2026-12-08), written before any run — L1 off amber, then a tamper sweep
+**L1 as numbers (`l1_cover.i13`):** on sides (a, b, c), start at (0, 0, 0) and step (+1, +1, +1), each coordinate mod its side, until the walk returns home.
+- The walk visits **period** distinct cells. It covers the torus iff period = a · b · c.
+- First principles: period = lcm(a, b, c), so it covers **iff the sides are pairwise coprime** (Chinese remainder theorem).
+- Saved for each torus: PERIOD, CELLS, and COVERS = 1 or 0.
+
+**Calls on the six tori:**
+
+| sides | period | cells | covers |
+|---|---|---|---|
+| 4 × 4 | 4 | 16 | 0 |
+| 3 × 3 × 5 | 15 | 45 | 0 |
+| 3 × 5 × 6 | 30 | 90 | 0 |
+| 3 × 5 × 11 | 165 | 165 | 1 |
+| 3 × 5 × 13 | 195 | 195 | 1 |
+| 3 × 7 × 11 | 231 | 231 | 1 |
+
+The COVERS values become 6 new rows on the page (L1a–L1f). The page goes from 41 rows to **47**, and **L1 moves from AMBER to LIT** if all 6 confirm.
+
+**Tamper sweep (`bound_sweep.py`):** 47 copies of the page, each with **one** row's claimed value moved **outside that row's tolerance**:
+- `eq`: value + 1;
+- `lt`: bound tightened to 10⁻¹⁷;
+- `ap`: value + 1;
+- `agree`: 30 → 29;
+- COVERS: 1 ↔ 0, via eq + 1 (0 → 1, 1 → 2).
+
+**Flag:** moving a value **inside** its tolerance is a change the checker *should* accept. Loosening a `lt` bound, or shifting an `ap` value by less than 0.01, is not a tamper, and it is excluded by construction.
+
+**Calls:**
+- **C1:** the six tori give the table above, so L1a–L1f confirm and the page is **47 / 47**.
+- **C2:** the sweep catches **47 of 47**, and each copy fails **exactly one row, the altered one**.
+- **Known-bad, reversed (must stay silent):** the unaltered page gives **0** mismatches.
+- **Cost:** L1 is a few thousand steps. The sweep is 47 × about 5.6K ≈ 0.26M, so the total is **about 0.3M**, under the 0.5M estimate.
