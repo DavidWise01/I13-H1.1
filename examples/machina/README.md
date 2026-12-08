@@ -680,3 +680,34 @@ Total about 1.15M VM steps. Outputs are in the `.out` files. Every output printe
 - **Known-bad:** reproduced the v0+14 trade log entry for entry (4 crossings, 18 even-speed ticks). **Noise, as required.**
 - **Fire check:** the trades at (tick 2, cell 12, runners 1 & 2, 1 & 5) and (tick 10, cell 10, runners 0 & 3, 1 & 5) show the 2-unit trade works when a 1 and a 5 can meet. So "0 trades" in the main runs is the wall, not a broken trade.
 - **Side note on the fire check:** the 471 cross-side contacts are the clumps riding together at speed 3. The side labels there are by speed, not by parity.
+
+## v0+16 call (2026-12-08), written before any run — the table
+**Sweep:** 90 races of 60 ticks each, on 30 cells.
+- Walled runners: speeds 1, 1, 5, 5 at cells 0, 2, 1, 3.
+- Fifth runner: speed v = 1…5, starting at cell c = 4…9.
+- Step s = 1, 2, 3 with threshold 2s: on contact, if the gap is at least 2s, the fast runner gives s to the slow one.
+- **Sides** are the starting parity of the cell: even = A, odd = B.
+- **Output:** each race prints one packed number, trades·10⁸ + crossings·10⁶ + even-speed ticks·10³ + final Σv², plus 10¹⁰ if the total ever slips.
+- **Cost flag:** the estimate in the recommendation (1.2M) was too low. 5,400 ticks will take a few million steps, so there is one program per step size.
+
+**Calls (worked from first principles before running):**
+1. **Step 3 (threshold 6):**
+   - The largest gap in {1, 5, v} is 4, so **0 trades in all 30 races**.
+   - Σv² equals its start value, 52 + v².
+2. **Step 2 (threshold 4):** only a 1 and a 5 can ever trade, and while every speed stays odd the wall keeps the original 1s and 5s apart. So:
+   - **v = 5 on an even cell (4, 6, 8):** exactly **1 trade** (with a 1) and **0 crossings**. Σ goes from 77 to **69**.
+   - **v = 1 on an odd cell (5, 7, 9):** exactly **1 trade** (with a 5) and **0 crossings**. Σ goes from 53 to **45**.
+   - **All other 24 races:** 0 trades and Σ unchanged.
+   - **All 30 races:** 0 crossings.
+   - Even-speed ticks are 0 except for v = 2 or 4, where the fifth runner is even on all 60 ticks. That is harmless because it never trades.
+3. **Step 1 (threshold 2):**
+   - **v = 1 on an even cell and v = 5 on an odd cell:** 0 trades. The fifth runner only ever meets its own speed.
+   - **The other 24 races:** some trade fires.
+   - **AMBER bet:** each of those 24 has at least 1 crossing within 60 ticks.
+4. **All 90 races:**
+   - The total speed never slips.
+   - The final Σv² is never below the five-runner floor for total 12 + v.
+
+**Anchors (known-bad and known-good, in the same programs):**
+- The v0+14 rule (step 1, threshold 1) at v = 3, c = 6 **must give 4 crossings**.
+- The v0+15 rule (step 2, threshold 4) at v = 3, c = 6 **must give 0 trades**.
