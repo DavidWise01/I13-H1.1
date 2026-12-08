@@ -211,3 +211,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - (a) wake vorticity between rings decides any full-field split, so re-read with the boundary moved;
   - (b) a half-peak core is boundary-proof but blinks: on a core ~2.4 cells wide its centroid noise is 50–200× the full centroid's. **A threshold trades a bias for noise; check both.**
 - **To reopen:** a finer grid (M = 14, about 8× cost per run), not a wider pipe.
+
+## v0+32: binding and pricing rules (2026-12-08)
+- **Bound:** the two-ring thread (T1–T33) plus R3d. The page holds **81 rows, 81/81**; a one-digit tamper on each of 80 rows is caught on its own row in 79. R3 (`ap`) is the stated exception, covered by R3d.
+- **Rule, tolerance:** a bound row's tolerance must be **smaller than one step of its last written digit**. Otherwise a one-digit tamper passes; use `dg`.
+- **Rule, price first:** before any multi-track program, run one track alone and read its step count. Size the batch under the 8M cap. *(Two capped programs cost 16M in v0+30.)*
+- **Rule, literals:** generated programs carry plain decimals only. The house language has no exponent syntax.

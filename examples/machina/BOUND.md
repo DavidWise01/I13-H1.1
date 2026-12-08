@@ -99,3 +99,52 @@ R3 | pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | ap | 8
 - **Several DEAD calls** stay in the per-issue READMEs, not on this page: the 5% cost promise on 70 cells, the self-setting wait, the ski-rental wait. This page binds what stands, not what fell.
 - **What the checker confirms:** the page agrees with the saved outputs.
 - **What it does not confirm:** it re-runs nothing, so it cannot catch a fault inside a saved run. Those were checked when each run was made, by its own control and its Python cross-check.
+
+
+## v0+32: the two-ring thread, bound (2026-12-08)
+Closed as **direction only** (RULEBOOK v0+31).
+- New op **`dg`**: the saved value agrees with the row to the digits written (|x − c| ≤ ½·10^(−d)).
+- **RETRACTED rows** check that the retracted number really was printed; each is followed by the row that replaced it.
+- **R3d** is a `dg` twin of R3, whose `ap` (±0.01) can't see a one-digit change.
+
+<!-- ROWS -->
+T1 | u=1.2 pair, centroid: back ring speed | ../keep_spinning/pair_anal.out | V_BACK | dg | 0.4261 | LIT | ring v0+23
+T2 | u=1.2 pair, centroid: front ring speed | ../keep_spinning/pair_anal.out | V_FRONT | dg | 0.4333 | LIT | ring v0+23
+T3 | lone ring, centroid speed | ../keep_spinning/pair_anal.out | V_LONE | dg | 0.4417 | LIT | ring v0+23
+T4 | even pair vs lone (crowding), centroid | ../keep_spinning/even_anal.out | CROWD_CEN | dg | -0.0006840 | LIT (crowding DEAD) | ring v0+26
+T5 | u=0.5, peak tape: back ring speed | ../keep_spinning/peak75.out | V_BACK_PEAK | dg | 0.5824 | AMBER (peak tape) | ring v0+27
+T6 | u=0.5, peak tape: front ring speed | ../keep_spinning/peak75.out | V_FRONT_PEAK | dg | 0.5901 | AMBER (peak tape) | ring v0+27
+T7 | u=0.5 pair-average slowdown A | ../keep_spinning/peak75.out | A_U05 | dg | -0.0007971 | AMBER (peak tape) | ring v0+27
+T8 | A(0.5)/A(1.2): steeper than u^2 | ../keep_spinning/peak75.out | R_RATIO | dg | 0.03652 | AMBER | ring v0+27
+T9 | per-ring half-slope meter: cell/peak SE (bar 10x) - VOID | ../keep_spinning/split75.out | KB_RATIO | dg | 4.697 | DEAD (meter void) | ring v0+28
+T10 | RETRACTED: u=0.5 peak-tape gap at step 20 (mostly sawtooth) | ../keep_spinning/split75.out | GAP20 | dg | 1.756 | RETRACTED -> T11 | ring v0+27/28
+T11 | replaces T10: u=0.5 centroid gap at step 20 | ../keep_spinning/cen75.out | CGAP20 | dg | 1.751 | LIT | ring v0+28
+T12 | u=0.5 centroid gap rate, steps 0-10 | ../keep_spinning/cen75.out | CGR1 | dg | 0.0006098 | LIT | ring v0+28
+T13 | u=0.5 centroid gap rate, steps 10-20 | ../keep_spinning/cen75.out | CGR2 | dg | 0.0007782 | LIT (size on bench, v0+29) | ring v0+28
+T14 | u=1.2 centroid gap rate, steps 0-10 | ../keep_spinning/cen12.out | CGR1 | dg | 0.004961 | LIT | ring v0+28
+T15 | u=1.2 centroid gap rate, steps 10-20 | ../keep_spinning/cen12.out | CGR2 | dg | 0.009570 | LIT (size on bench, v0+29) | ring v0+28
+T16 | lone ring centroid slows between halves | ../keep_spinning/cen75.out | CLONE_CHANGE | dg | -0.1936 | LIT | ring v0+28
+T17 | u=1.2 back ring radius vs lone at step 20 (leapfrog sense) | ../keep_spinning/rad12.out | BACK_VS_LONE_20 | dg | -0.01086 | LIT | ring v0+29
+T18 | u=0.5 size split R_back - R_front at step 20 | ../keep_spinning/rad75.out | S_20 | dg | -0.003592 | LIT | ring v0+29
+T19 | u=0.5 circulation back/front at step 20, full split | ../keep_spinning/rad75.out | G_RATIO_20 | dg | 0.9910 | AMBER | ring v0+29
+T20 | RETRACTED: u=1.2 circulation back/front, full split (wake bookkeeping) | ../keep_spinning/rad12.out | G_RATIO_20 | dg | 0.9584 | RETRACTED -> T21 | ring v0+29/30
+T21 | replaces T20: u=1.2 circulation back/front, dense core | ../keep_spinning/core12.out | CORE_G_RATIO_20 | dg | 1.033 | AMBER | ring v0+30
+T22 | u=0.5 boundary +1 cell moves 2nd-half drift (sigma) - confound | ../keep_spinning/rad75.out | KB2_MOVE2_IN_SE | dg | 13.30 | LIT (confound found) | ring v0+29
+T23 | u=1.2 boundary +1 cell moves 2nd-half drift (sigma) - confound | ../keep_spinning/rad12.out | KB2_MOVE2_IN_SE | dg | 9.427 | LIT (confound found) | ring v0+29
+T24 | u=0.5 dense core: boundary +1 cell moves drift by 0 | ../keep_spinning/core75.out | CORE_PLUS_MOVE2 | eq | 0 | LIT | ring v0+30
+T25 | u=1.2 dense core: boundary -1 cell moves drift by 0 | ../keep_spinning/core12.out | CORE_MINUS_MOVE2 | eq | 0 | LIT | ring v0+30
+T26 | u=0.5 dense core noise / full noise, 2nd half (guard failed) | ../keep_spinning/core75.out | G6_RATIO2 | dg | 210.1 | LIT (guard failed) | ring v0+30
+T27 | u=1.2 dense core noise / full noise, 1st half (guard failed) | ../keep_spinning/core12.out | G6_RATIO1 | dg | 47.91 | LIT (guard failed) | ring v0+30
+T28 | regression: threshold 0 repeats v0+28 drift exactly | ../keep_spinning/reg12.out | REG_DRIFT2_MINUS_V28 | eq | 0 | LIT | ring v0+30
+T29 | u=0.5 size+circulation+core predicts 37% of speed split (D3) | ../keep_spinning/core75.out | PRED_OVER_MEAS | dg | 0.3700 | DEAD (call was >=75%) | ring v0+30
+T30 | u=0.5 core Gaussian width at step 20 | ../keep_spinning/core75.out | SIGMA_BACK_20 | dg | 0.2865 | AMBER | ring v0+30
+T31 | RETRACTED: u=0.5 pair circulation 20/0, printed with an extra /2 | ../keep_spinning/rad75.out | G_PAIR_20_VS_0 | dg | 0.4214 | RETRACTED -> T32 | ring v0+29
+T32 | replaces T31: u=0.5 pair circulation 20/0, fixed | ../keep_spinning/fix29.out | G_PAIR_20_VS_0_FIXED_U05 | dg | 0.8428 | LIT | ring v0+31 fix29
+T33 | in-house log check: ln(e) = 1 | ../keep_spinning/core75.out | LN_CHECK | eq | 1 | LIT | ring v0+30
+R3d | dg twin of R3: pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | dg | 81.77 | LIT | ring v0+21 68c0ec3
+<!-- /ROWS -->
+
+## What the page can't see (v0+32 addendum)
+- **R3's `ap` (±0.01) can't see a one-digit change** (one-digit sweep, v0+32). R3 stays as written under the freeze rule; **R3d** covers it.
+- **The `lt` row (R2a) binds a ceiling, not a value.** No one-digit change is a tamper of it; v0+28's 1e-17 tamper still applies.
+- **The ring rows bind saved outputs, not re-runs.** The pair runs (62M each) were not repeated; their faults were hunted by each issue's own controls.

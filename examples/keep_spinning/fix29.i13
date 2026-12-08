@@ -1,0 +1,9 @@
+// v0+31 fix (appended, freeze rule): rad75/rad12.i13 line G_PAIR_20_VS_0 divided by 2 once too often:
+// it printed (G_b + G_f)_20 / (G_b + G_f)_0 / 2. The saved values are re-read here and the /2 is undone.
+I G_PAIR_20_VS_0_PRINTED_U05 <- 0.4213882814626012
+I G_PAIR_20_VS_0_PRINTED_U12 <- 0.42224271178534317
+I G_PAIR_20_VS_0_FIXED_U05 <- G_PAIR_20_VS_0_PRINTED_U05 * 2
+I G_PAIR_20_VS_0_FIXED_U12 <- G_PAIR_20_VS_0_PRINTED_U12 * 2
+I G_LONE_20_VS_0 <- 0.8421815574227769
+I PAIR_MINUS_LONE_U05 <- G_PAIR_20_VS_0_FIXED_U05 - G_LONE_20_VS_0
+I PAIR_MINUS_LONE_U12 <- G_PAIR_20_VS_0_FIXED_U12 - G_LONE_20_VS_0

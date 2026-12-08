@@ -1478,3 +1478,36 @@ All six are exactly as called. Rows L1a–L1f are added to `BOUND.md`, and **L1 
 | B3 | old `eq`/`agree` rows fail under one-digit tamper |
 | **B4 (mine)** | **R3 (`ap` 81.77) SURVIVES its one-digit tamper (81.78)**, a blind row found by the sweep; fixed by adding a `dg` twin |
 | cost | probe ≈ 10k steps; page ≈ 10k; sweep ≈ 80 × 10k ≈ **1M** |
+
+## v0+32 result (2026-12-08)
+**Runs (all house language; Python only reads rows and writes copies):**
+
+| run | VM steps |
+|---|---|
+| `fix29.i13` | 22 |
+| probe, 1 new row | 5,796 (≈ 137 steps per row) |
+| full page, `bound_check2.py` | 9,131 |
+| one-digit sweep, 80 copies | 730,571 |
+| **total** | **≈ 0.75M**, under the brief's 1–2M |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| B1 | new rows all check; old rows still pass under the new checker | **81/81** (47 old + 34 new: 33 ring rows T1–T33 + R3d) | **LIT** |
+| B2 | every new row fails its one-digit tamper, on its own row | **34/34** | **LIT** |
+| B3 | old eq/agree rows fail their one-digit tamper | **45/45** (R2a, an `lt` ceiling, excluded and stated) | **LIT** |
+| B4 (mine) | R3 (`ap`, 81.77) survives 81.78 | **survived** (saved 81.7737, within ±0.01 of 81.78); its `dg` twin R3d refused the same tamper | **LIT: blind row found and covered** |
+
+**Retractions bound:**
+- T10 (gap 1.756, peak tape) → T11 (1.751, centroid).
+- T20 (Γ ratio 0.9584, full split) → T21 (1.033, dense core).
+- T31 (0.4214, extra /2) → T32 (0.8428, `fix29.i13`).
+
+Each retracted row checks that the number really was printed, so a retraction can't quietly rewrite history.
+
+**v0+29 dividing error fixed (`fix29.i13`):** the pair's circulation ratio over 20 steps is **0.8428 (u = 0.5) and 0.8445 (u = 1.2)**, against the lone ring's 0.8422. The pair loses circulation at the lone ring's rate, to within 0.3%.
+
+**Generator fixes:**
+- `bound_check2.py` writes all numbers as plain decimals; the old exponent path in `bound_check.py` could emit `e-05`.
+- A `dg` row's tolerance is computed in the house language from the digits written.
+
+**Two-ring thread: CLOSED AND BOUND.**

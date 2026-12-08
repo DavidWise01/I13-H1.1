@@ -1,0 +1,145 @@
+# The rulebook, bound (2026-12-08)
+One page. Each law is followed by its checkable rows. A row reads:
+`id | claim | file | variable | op | value | stamp | earned in`
+
+- `op` is one of:
+  - `eq`: equal;
+  - `lt`: below;
+  - `ap`: within 0.01;
+  - `agree`: the number of agreeing races out of 30, decoded and counted in the house language.
+- **Checker:** `python3 bound_check.py BOUND.md` reads the rows. `bound_check.i13` does every comparison and decode.
+
+## Runners: one ring, swap-on-contact (L0–L5)
+- **L0, master:** a speed swap is a pass-through. Follow the speeds, not the runners.
+- **L1:** a torus needs coprime sides. A diagonal walk covers a × b × c iff lcm(a, b, c) = a · b · c. *(Was AMBER until v0+28; now saved as numbers.)*
+- **L2:** the beat is the ring size.
+- **L3:** two speeds meet iff gcd(Δv, N) divides their gap; benches = g / gcd(g, slower speed).
+- **L4:** a speed keeps a lane iff it divides N.
+- **L5:** a gap's class mod g never changes.
+
+<!-- ROWS -->
+L0a | four runners, 0 L0 mismatches | sim4.out | L0_MISMATCHES | eq | 0 | LIT | v0+11 aa8b0ba
+L0b | unequal trade, L0 re-based at the trade: 0 misses | unequal.out | REBASED_MISMATCHES | eq | 0 | LIT | v0+12 14c4403
+L1a | 4x4 does not cover | l1_cover.out | COVERS_4x4 | eq | 0 | LIT | v0+28
+L1b | 3x3x5 does not cover | l1_cover.out | COVERS_3x3x5 | eq | 0 | LIT | v0+28
+L1c | 3x5x6 does not cover | l1_cover.out | COVERS_3x5x6 | eq | 0 | LIT | v0+28
+L1d | 3x5x11 covers | l1_cover.out | COVERS_3x5x11 | eq | 1 | LIT | v0+28
+L1e | 3x5x13 covers | l1_cover.out | COVERS_3x5x13 | eq | 1 | LIT | v0+28
+L1f | 3x7x11 covers | l1_cover.out | COVERS_3x7x11 | eq | 1 | LIT | v0+28
+L2 | beat of 4 runners on 60 is 60 | sim4.out | BEAT | eq | 60 | LIT | v0+11 aa8b0ba
+L3a | speeds 1&2: 1 bench | sim4.out | S12_NBENCH | eq | 1 | LIT | v0+11 aa8b0ba
+L3b | speeds 1&3: 2 benches | sim4.out | S13_NBENCH | eq | 2 | LIT | v0+11 aa8b0ba
+L3c | predicted bench for 1&2 is cell 50 | predict4.out | S12_B0 | eq | 50 | LIT | v0+11 aa8b0ba
+L3k | known-bad "runners keep their speed" wrong on 87 ticks | sim4.out | W2_DISAGREE | eq | 87 | LIT | v0+11 aa8b0ba
+L4a | no lane leaks for dividing speeds | sim4.out | L4_LEAKS | eq | 0 | LIT | v0+11 aa8b0ba
+L4b | speed 7 on 60 changes lane every tick (240 of 240) | collide.out | CHANGE7 | eq | 240 | LIT | v0+10
+L5a | gap class 2 mod 4 never meets | gcd60.out | GAP2_MEETS | eq | 0 | LIT | v0+9
+L5b | every gap divisible by 4 meets | gcd60.out | DIV4_NEVER_MET | eq | 0 | LIT | v0+9
+<!-- /ROWS -->
+
+## Runners that trade (L6–L10)
+- **L6, settling:** with fast-gives-1, Σv² falls by 2(gap − 1) per unequal trade, so trades are finite. The speeds settle only as far as the meetings allow.
+- **L7, conservation:** the total speed is fixed, so the centre moves at total ÷ runners.
+- **L8:** the parity wall binds only odd speeds. A one-unit trade makes a speed even, and it can then cross.
+- **L9:** a runner within the threshold of everyone it can meet never trades.
+- **L10:** every tradeable pair has its own wall, gcd(Δv, N).
+
+<!-- ROWS -->
+L6a | 1,2,3,4 on 60: one unequal trade | unequal.out | UNEQUAL_TRADES | eq | 1 | LIT | v0+12 14c4403
+L6b | settles at the floor 26 | unequal.out | SUMSQ | eq | 26 | LIT | v0+12 14c4403
+L6c | parity wall: 0 contacts, frozen | stall.out | CONTACTS | eq | 0 | LIT | v0+13 10e3033
+L6d | even-gap control settles in 5 trades | stall_ctl.out | UNEQUAL_TRADES | eq | 5 | LIT | v0+13 10e3033
+L7a | total speed never slips | unequal.out | SPEED_SUM_BAD | eq | 0 | LIT | v0+12 14c4403
+L7b | centre never off its pace | unequal.out | COM_BAD | eq | 0 | LIT | v0+12 14c4403
+L8a | a fifth runner leaks the wall: 4 crossings | leak.out | CROSS_TRADES | eq | 4 | LIT | v0+14 87a4883
+L8b | the plain wall: 0 crossings | leak_silent.out | CROSS_TRADES | eq | 0 | LIT | v0+14 87a4883
+L8c | two-unit trade: never an even speed | proof.out | EVEN_SPEED_TICKS | eq | 0 | LIT | v0+15 85a540d
+L8d | two-unit trade: 0 crossings | proof.out | CROSS_TRADES | eq | 0 | LIT | v0+15 85a540d
+L9a | speed 3 meets its side 32 times | proof.out | CONTACTS | eq | 32 | LIT | v0+15 85a540d
+L9b | and trades 0 times | proof.out | TRADES | eq | 0 | LIT | v0+15 85a540d
+L9c | fire check: two-unit trade fires twice | proof_fire.out | TRADES | eq | 2 | LIT | v0+15 85a540d
+L10 | wall-finder agrees with trade/no-trade | finder30.out | F30_ | agree:finder | 30 | LIT | v0+17 811f417
+<!-- /ROWS -->
+
+## The clock (L11–L14)
+- **L11:** on a prime ring the next meeting is gap · Δv⁻¹ mod N, so no ticking is needed.
+- **L12:** on any ring, extended Euclid either gives the meeting time or says "never".
+- **L13, hybrid:** tick while it's busy, jump when it's quiet. The trade log is unchanged.
+- **L14:** the hybrid's cost is predictable from its trace, with per-ring prices.
+
+<!-- ROWS -->
+L11a | first meeting of gap-1 slow/fast pair on 31 is tick 23 | clock.out | FIRSTMEET31_A | eq | 23 | LIT | v0+18 2053a9b
+L11b | no-tick clock predicts 37-cell settle and trades | clock.out | CLK37_ | agree:clk_vs_p37 | 30 | LIT | v0+18 2053a9b
+L12 | clock with walls equals the tick sim on 30 | wallclock.out | W30_ | agree:same_t30 | 30 | LIT | v0+19 a485b80
+L13a | hybrid, 60 cells: trade-log hash | hybrid60.out | LOG_HASH | eq | 207440973 | LIT | v0+21 c4dace5
+L13b | pure clock, 60 cells: same hash | clock60.out | LOG_HASH | eq | 207440973 | LIT | v0+21 c4dace5
+L13c | pure ticks, 60 cells: same hash | tick60.out | LOG_HASH | eq | 207440973 | LIT | v0+21 c4dace5
+L13d | hybrid, 61 cells: trade-log hash | hybrid61.out | LOG_HASH | eq | 418631561 | LIT | v0+21 c4dace5
+L13e | plain ticking can't tell it's frozen: ran to its cap | tick60.out | END_TICK | eq | 116 | LIT | v0+21 c4dace5
+L14a | wall-priced model: 7 of 7 within 5% on 60 | model/model60w.out | WITHIN5 | eq | 7 | LIT | v0+25 e55db5e
+L14b | and picks the true best wait 0 | model/model60w.out | BESTW | eq | 0 | LIT | v0+25 e55db5e
+L14k | known-bad: walls priced as open, 1 of 7 | model/model60w.out | KNOWNBAD_WITHIN5 | eq | 1 | LIT | v0+25 e55db5e
+<!-- /ROWS -->
+
+## The ring of water (three results)
+- **R1, "only falls":** with friction, energy falls every step. Without friction, the old stepper (Heun) creeps up every step.
+- **R2, "never changes":** the implicit midpoint holds the frictionless energy to round-off.
+- **R3, "settles":** the pushed ring settles at κ/(κ + c), 81.77% at κ = 4, with no overshoot.
+
+<!-- ROWS -->
+R1a | viscous ring: energy falls on 60 of 60 steps | ../keep_spinning/laws.out | B_DOWNS | eq | 60 | LIT | ring v0+21 68c0ec3
+R1b | frictionless, Heun: rises on 60 of 60 | ../keep_spinning/laws.out | A_UPS | eq | 60 | LIT | ring v0+21 68c0ec3
+R2a | midpoint energy drift below 1e-9 | ../keep_spinning/mid_compare.out | MID_DRIFT | lt | 1e-9 | LIT | ring v0+22 059b09f
+R2b | Heun, same 5 steps, rises on 5 of 5 | ../keep_spinning/mid_compare.out | HEUN_UPS | eq | 5 | LIT | ring v0+22 059b09f
+R3 | pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | ap | 81.77 | LIT | ring v0+21 68c0ec3
+<!-- /ROWS -->
+
+## What the page can't see
+- **L1** was never saved as numbers until v0+28; it now has 6 rows.
+- **Several DEAD calls** stay in the per-issue READMEs, not on this page: the 5% cost promise on 70 cells, the self-setting wait, the ski-rental wait. This page binds what stands, not what fell.
+- **What the checker confirms:** the page agrees with the saved outputs.
+- **What it does not confirm:** it re-runs nothing, so it cannot catch a fault inside a saved run. Those were checked when each run was made, by its own control and its Python cross-check.
+
+
+## v0+32: the two-ring thread, bound (2026-12-08)
+Closed as **direction only** (RULEBOOK v0+31).
+- New op **`dg`**: the saved value agrees with the row to the digits written (|x − c| ≤ ½·10^(−d)).
+- **RETRACTED rows** check that the retracted number really was printed; each is followed by the row that replaced it.
+- **R3d** is a `dg` twin of R3, whose `ap` (±0.01) can't see a one-digit change.
+
+<!-- ROWS -->
+T1 | u=1.2 pair, centroid: back ring speed | ../keep_spinning/pair_anal.out | V_BACK | dg | 0.4261 | LIT | ring v0+23
+T2 | u=1.2 pair, centroid: front ring speed | ../keep_spinning/pair_anal.out | V_FRONT | dg | 0.4333 | LIT | ring v0+23
+T3 | lone ring, centroid speed | ../keep_spinning/pair_anal.out | V_LONE | dg | 0.4417 | LIT | ring v0+23
+T4 | even pair vs lone (crowding), centroid | ../keep_spinning/even_anal.out | CROWD_CEN | dg | -0.0006840 | LIT (crowding DEAD) | ring v0+26
+T5 | u=0.5, peak tape: back ring speed | ../keep_spinning/peak75.out | V_BACK_PEAK | dg | 0.5824 | AMBER (peak tape) | ring v0+27
+T6 | u=0.5, peak tape: front ring speed | ../keep_spinning/peak75.out | V_FRONT_PEAK | dg | 0.5901 | AMBER (peak tape) | ring v0+27
+T7 | u=0.5 pair-average slowdown A | ../keep_spinning/peak75.out | A_U05 | dg | -0.0007971 | AMBER (peak tape) | ring v0+27
+T8 | A(0.5)/A(1.2): steeper than u^2 | ../keep_spinning/peak75.out | R_RATIO | dg | 0.03652 | AMBER | ring v0+27
+T9 | per-ring half-slope meter: cell/peak SE (bar 10x) - VOID | ../keep_spinning/split75.out | KB_RATIO | dg | 4.697 | DEAD (meter void) | ring v0+28
+T10 | RETRACTED: u=0.5 peak-tape gap at step 20 (mostly sawtooth) | ../keep_spinning/split75.out | GAP20 | dg | 1.756 | RETRACTED -> T11 | ring v0+27/28
+T11 | replaces T10: u=0.5 centroid gap at step 20 | ../keep_spinning/cen75.out | CGAP20 | dg | 1.751 | LIT | ring v0+28
+T12 | u=0.5 centroid gap rate, steps 0-10 | ../keep_spinning/cen75.out | CGR1 | dg | 0.0006098 | LIT | ring v0+28
+T13 | u=0.5 centroid gap rate, steps 10-20 | ../keep_spinning/cen75.out | CGR2 | dg | 0.0007782 | LIT (size on bench, v0+29) | ring v0+28
+T14 | u=1.2 centroid gap rate, steps 0-10 | ../keep_spinning/cen12.out | CGR1 | dg | 0.004961 | LIT | ring v0+28
+T15 | u=1.2 centroid gap rate, steps 10-20 | ../keep_spinning/cen12.out | CGR2 | dg | 0.009570 | LIT (size on bench, v0+29) | ring v0+28
+T16 | lone ring centroid slows between halves | ../keep_spinning/cen75.out | CLONE_CHANGE | dg | -0.1936 | LIT | ring v0+28
+T17 | u=1.2 back ring radius vs lone at step 20 (leapfrog sense) | ../keep_spinning/rad12.out | BACK_VS_LONE_20 | dg | -0.01087 | LIT | ring v0+29
+T18 | u=0.5 size split R_back - R_front at step 20 | ../keep_spinning/rad75.out | S_20 | dg | -0.003592 | LIT | ring v0+29
+T19 | u=0.5 circulation back/front at step 20, full split | ../keep_spinning/rad75.out | G_RATIO_20 | dg | 0.9910 | AMBER | ring v0+29
+T20 | RETRACTED: u=1.2 circulation back/front, full split (wake bookkeeping) | ../keep_spinning/rad12.out | G_RATIO_20 | dg | 0.9584 | RETRACTED -> T21 | ring v0+29/30
+T21 | replaces T20: u=1.2 circulation back/front, dense core | ../keep_spinning/core12.out | CORE_G_RATIO_20 | dg | 1.033 | AMBER | ring v0+30
+T22 | u=0.5 boundary +1 cell moves 2nd-half drift (sigma) - confound | ../keep_spinning/rad75.out | KB2_MOVE2_IN_SE | dg | 13.30 | LIT (confound found) | ring v0+29
+T23 | u=1.2 boundary +1 cell moves 2nd-half drift (sigma) - confound | ../keep_spinning/rad12.out | KB2_MOVE2_IN_SE | dg | 9.427 | LIT (confound found) | ring v0+29
+T24 | u=0.5 dense core: boundary +1 cell moves drift by 0 | ../keep_spinning/core75.out | CORE_PLUS_MOVE2 | eq | 0 | LIT | ring v0+30
+T25 | u=1.2 dense core: boundary -1 cell moves drift by 0 | ../keep_spinning/core12.out | CORE_MINUS_MOVE2 | eq | 0 | LIT | ring v0+30
+T26 | u=0.5 dense core noise / full noise, 2nd half (guard failed) | ../keep_spinning/core75.out | G6_RATIO2 | dg | 210.1 | LIT (guard failed) | ring v0+30
+T27 | u=1.2 dense core noise / full noise, 1st half (guard failed) | ../keep_spinning/core12.out | G6_RATIO1 | dg | 47.91 | LIT (guard failed) | ring v0+30
+T28 | regression: threshold 0 repeats v0+28 drift exactly | ../keep_spinning/reg12.out | REG_DRIFT2_MINUS_V28 | eq | 0 | LIT | ring v0+30
+T29 | u=0.5 size+circulation+core predicts 37% of speed split (D3) | ../keep_spinning/core75.out | PRED_OVER_MEAS | dg | 0.3700 | DEAD (call was >=75%) | ring v0+30
+T30 | u=0.5 core Gaussian width at step 20 | ../keep_spinning/core75.out | SIGMA_BACK_20 | dg | 0.2865 | AMBER | ring v0+30
+T31 | RETRACTED: u=0.5 pair circulation 20/0, printed with an extra /2 | ../keep_spinning/rad75.out | G_PAIR_20_VS_0 | dg | 0.4214 | RETRACTED -> T32 | ring v0+29
+T32 | replaces T31: u=0.5 pair circulation 20/0, fixed | ../keep_spinning/fix29.out | G_PAIR_20_VS_0_FIXED_U05 | dg | 0.8428 | LIT | ring v0+31 fix29
+T33 | in-house log check: ln(e) = 1 | ../keep_spinning/core75.out | LN_CHECK | eq | 1 | LIT | ring v0+30
+R3d | dg twin of R3: pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | dg | 81.77 | LIT | ring v0+21 68c0ec3
+<!-- /ROWS -->
