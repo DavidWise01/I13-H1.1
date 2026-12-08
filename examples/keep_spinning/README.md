@@ -1544,3 +1544,5 @@ Both rested on a law that explains only **43%** of one ring's own slowdown on th
 
 **Glossary (v0+35, appended):** from here on, READMEs say **"ruler p"** for the centroid weight s²·max(ω,0)^p (ruler 1 = the whole-ring centroid, signed). Ads say **"weight power p"**. Earlier blocks keep their wording (freeze rule).
 **Loud refusal (v0+35):** `run_loud.py` puts a `!!! WINDOW REFUSED` / `!!! WINDOW OK` banner as the first line of any .out whose program prints WINDOW_REFUSED or AGREE_*. Applied to `heart_combine.out` (re-run, 18k steps) and `soft2.out` (wrapped, not re-run). **Skew helper** `skew(T2, T4, n, ring)` added to `pair_head75/12.i13`; not yet run (needs pair tracks, ~4.6M).
+
+**Concept correction (2026-12-08, from circulation v1 addendum):** the vortex in every run here is `INIT_RING(K=3, a=0.6)`, a **swirling Hill's spherical vortex** (a ball of vorticity centred on the axis), not a ring with a hole. "R" in these blocks is the impulse-weighted mean radius of its vorticity. The two-vortex runs are two such balls on one axis. Measurements stand; ring vocabulary is retained in earlier blocks under the freeze rule.

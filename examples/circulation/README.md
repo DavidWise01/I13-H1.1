@@ -132,3 +132,17 @@ By snapshot: f = 1.041 (step 0), 1.054 (step 10), 1.056 (step 20).
 - `run_loud.py` budget mode: `budget.out` now opens with `BUDGET CLOSED: residual 0.35%`; a planted 20% budget shouts `!!! BUDGET OPEN`.
 - σ/R printed in `axis.out`.
 - Binding: next block.
+
+## v1 addendum (2026-12-08): what the "ring" actually is (concept correction)
+`ring_wide/wide.py` `INIT_RING(K=3, a=0.6)` sets vorticity only where √(s² + (z − z0)²) < a, i.e. inside a **sphere of radius 0.6 centred on the axis**.
+- With K = 3 (spherical Bessel j₁) it is a **swirling Hill's spherical vortex** (Hill's vortex with swirl), not a ring with a hole.
+- Every "ring" in keep_spinning and here is this object. "R" there is the **impulse-weighted mean radius** of the ball's vorticity, not a ring radius.
+- σ/R ≈ 0.7 is not "a fat ring": it is what a ball looks like when measured as a ring.
+
+**This explains v1's surprise from first principles.**
+- Plain Hill's vortex has ω = A·s inside, so η = ω/s is **constant**: flattest exactly at the axis. The axis therefore carries the full interior η along the whole diameter 2a.
+- Γ = ∫∫ s·η ds dz over the half-disc = η·(2/3)a³, and the axis flux is 2ν·η·2a.
+- So **dΓ/dt ÷ Γ = −6ν/a² = −0.167 per unit time**, about **13% over t = 0.8** (no swirl, no decay).
+- Measured: 15.7% (solver), 16.5% (extrapolated). The swirl term and the evolving field account for the rest. **AMBER until computed.**
+
+The keep_spinning results stand as measurements of this object. Their *words* ("ring", "core", "radius R", "thin-ring law") applied ring language to a ball. The thin-ring law's withdrawal stands, now with a sharper reason: it was a law for a different object.
