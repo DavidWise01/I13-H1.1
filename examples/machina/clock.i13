@@ -1,0 +1,95 @@
+// machina v0+18: a clock with no ticks. Uses only L0 (straight lines) and L3 (next meeting of each tradeable pair,
+// t = gap * inv(dv) mod N on a prime ring) to jump event to event; at each event applies the same ordered give-1 trades as the tick sim.
+// packed per race: settleTick*100000 + trades*1000 + lastTradePair(i*10+j)
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def absd(I a, I b) { if a > b { -> a - b } -> b - a }
+def inv(I d, I n, I k) { if k >= n { -> 0 } if (d * k) % n == 1 { -> k } -> inv(d, n, k + 1) }
+def nx(I S, I i, I j) { if i >= S[21] - 1 { -> S } if j >= S[21] { -> nx(S, i + 1, i + 2) }
+  if absd(S[2 * i + 1], S[2 * j + 1]) >= 2 { I n <- S[20]
+    I t <- brace((S[2 * j] - S[2 * i]) * inv(brace(S[2 * i + 1] - S[2 * j + 1], n), n, 1), n)
+    if t == 0 { t <- n } if t < S[22] { S[22] <- t } }
+  -> nx(S, i, j + 1) }
+def adv(I S, I k, I dt) { if k >= S[21] { -> S } S[2 * k] <- brace(S[2 * k] + S[2 * k + 1] * dt, S[20]) -> adv(S, k + 1, dt) }
+def tr(I S, I i, I j) { if S[2 * i] != S[2 * j] { -> S } I a <- S[2 * i + 1]  I b <- S[2 * j + 1]
+  if absd(a, b) < 2 { -> S } S[10] <- S[10] + 1  S[23] <- i * 10 + j
+  if a > b { S[2 * i + 1] <- a - 1  S[2 * j + 1] <- b + 1 -> S }
+  S[2 * i + 1] <- a + 1  S[2 * j + 1] <- b - 1 -> S }
+def trs(I S, I i, I j) { if i >= S[21] - 1 { -> S } if j >= S[21] { -> trs(S, i + 1, i + 2) } -> trs(tr(S, i, j), i, j + 1) }
+def mxk(I S, I k, I m) { if k >= S[21] { -> m } if S[2 * k + 1] > m { -> mxk(S, k + 1, S[2 * k + 1]) } -> mxk(S, k + 1, m) }
+def mnk(I S, I k, I m) { if k >= S[21] { -> m } if S[2 * k + 1] < m { -> mnk(S, k + 1, S[2 * k + 1]) } -> mnk(S, k + 1, m) }
+def ev(I S) { if mxk(S, 0, 0) - mnk(S, 0, 99) <= 1 { -> S } if S[24] > 60 { S[11] <- 999 -> S }
+  S[22] <- 9999  S <- nx(S, 0, 1)  I dt <- S[22]  S <- adv(S, 0, dt)  S[11] <- S[11] + dt  S[24] <- S[24] + 1
+  S <- trs(S, 0, 1) -> ev(S) }
+def race(I n, I v, I c) { I R <- ev([0, 1, 2, 1, 1, 5, 3, 5, c, v, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, n, 5, 0, 0, 0]) -> R[11] * 100000 + R[10] * 1000 + R[23] }
+def base4(I n) { I R <- ev([0, 1, 2, 1, 1, 5, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, n, 4, 0, 0, 0]) -> R[11] * 100000 + R[10] * 1000 + R[23] }
+def fm(I n, I p1, I p5) { -> brace((p1 - p5) * inv(4, n, 1), n) }
+I FIRSTMEET31_A <- fm(31, 0, 1)
+I FIRSTMEET31_B <- fm(31, 0, 3)
+I FIRSTMEET31_C <- fm(31, 2, 1)
+I FIRSTMEET31_D <- fm(31, 2, 3)
+I FIRSTMEET37_A <- fm(37, 0, 1)
+I FIRSTMEET37_B <- fm(37, 0, 3)
+I FIRSTMEET37_C <- fm(37, 2, 1)
+I FIRSTMEET37_D <- fm(37, 2, 3)
+I BASE4_31 <- base4(31)
+I BASE4_37 <- base4(37)
+I CLK31_V1_C4 <- race(31, 1, 4)
+I CLK31_V1_C5 <- race(31, 1, 5)
+I CLK31_V1_C6 <- race(31, 1, 6)
+I CLK31_V1_C7 <- race(31, 1, 7)
+I CLK31_V1_C8 <- race(31, 1, 8)
+I CLK31_V1_C9 <- race(31, 1, 9)
+I CLK31_V2_C4 <- race(31, 2, 4)
+I CLK31_V2_C5 <- race(31, 2, 5)
+I CLK31_V2_C6 <- race(31, 2, 6)
+I CLK31_V2_C7 <- race(31, 2, 7)
+I CLK31_V2_C8 <- race(31, 2, 8)
+I CLK31_V2_C9 <- race(31, 2, 9)
+I CLK31_V3_C4 <- race(31, 3, 4)
+I CLK31_V3_C5 <- race(31, 3, 5)
+I CLK31_V3_C6 <- race(31, 3, 6)
+I CLK31_V3_C7 <- race(31, 3, 7)
+I CLK31_V3_C8 <- race(31, 3, 8)
+I CLK31_V3_C9 <- race(31, 3, 9)
+I CLK31_V4_C4 <- race(31, 4, 4)
+I CLK31_V4_C5 <- race(31, 4, 5)
+I CLK31_V4_C6 <- race(31, 4, 6)
+I CLK31_V4_C7 <- race(31, 4, 7)
+I CLK31_V4_C8 <- race(31, 4, 8)
+I CLK31_V4_C9 <- race(31, 4, 9)
+I CLK31_V5_C4 <- race(31, 5, 4)
+I CLK31_V5_C5 <- race(31, 5, 5)
+I CLK31_V5_C6 <- race(31, 5, 6)
+I CLK31_V5_C7 <- race(31, 5, 7)
+I CLK31_V5_C8 <- race(31, 5, 8)
+I CLK31_V5_C9 <- race(31, 5, 9)
+I CLK37_V1_C4 <- race(37, 1, 4)
+I CLK37_V1_C5 <- race(37, 1, 5)
+I CLK37_V1_C6 <- race(37, 1, 6)
+I CLK37_V1_C7 <- race(37, 1, 7)
+I CLK37_V1_C8 <- race(37, 1, 8)
+I CLK37_V1_C9 <- race(37, 1, 9)
+I CLK37_V2_C4 <- race(37, 2, 4)
+I CLK37_V2_C5 <- race(37, 2, 5)
+I CLK37_V2_C6 <- race(37, 2, 6)
+I CLK37_V2_C7 <- race(37, 2, 7)
+I CLK37_V2_C8 <- race(37, 2, 8)
+I CLK37_V2_C9 <- race(37, 2, 9)
+I CLK37_V3_C4 <- race(37, 3, 4)
+I CLK37_V3_C5 <- race(37, 3, 5)
+I CLK37_V3_C6 <- race(37, 3, 6)
+I CLK37_V3_C7 <- race(37, 3, 7)
+I CLK37_V3_C8 <- race(37, 3, 8)
+I CLK37_V3_C9 <- race(37, 3, 9)
+I CLK37_V4_C4 <- race(37, 4, 4)
+I CLK37_V4_C5 <- race(37, 4, 5)
+I CLK37_V4_C6 <- race(37, 4, 6)
+I CLK37_V4_C7 <- race(37, 4, 7)
+I CLK37_V4_C8 <- race(37, 4, 8)
+I CLK37_V4_C9 <- race(37, 4, 9)
+I CLK37_V5_C4 <- race(37, 5, 4)
+I CLK37_V5_C5 <- race(37, 5, 5)
+I CLK37_V5_C6 <- race(37, 5, 6)
+I CLK37_V5_C7 <- race(37, 5, 7)
+I CLK37_V5_C8 <- race(37, 5, 8)
+I CLK37_V5_C9 <- race(37, 5, 9)

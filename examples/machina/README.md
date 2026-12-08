@@ -822,3 +822,21 @@ The last first-meeting is **23** on 31 cells, which is the pasted call's number,
 - **Known-bad:** the claim "the 23s stay at 23" must fail on 37. At most the races the predictor itself puts at 23 may settle there.
 
 **Cost:** the predictor is about 10 events per race, so cheap. The 37-cell tick simulation is about 0.7M VM steps.
+
+### v0+18 predictions for 37 cells (committed before the 37-cell tick sim runs)
+`clock.i13`: 953,448 VM steps (the modular inverse is found by brute-force search). Output in `clock.out`.
+- **C1:** first meetings computed by the program: 23, 7, 8, 23 on 31 cells, and 9, 27, 28, 9 on 37, exactly as written by hand.
+- **Retrodiction on 31:** the no-tick clock matches the v0+17 tick sim on settle tick and trade count in **30 of 30**.
+- **4-runner base:** settles at **23** (4 trades, last pair 1 & 3) on 31 cells, as called. On 37 cells: **45** (4 trades, last pair 0 & 3).
+
+**Predicted settle ticks on 37** (rows v = 1…5, columns c = 4…9):
+
+| v | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|
+| 1 | 22 | 33 | 45 | 22 | 11 | 24 |
+| 2 | 41 | 15 | 12 | 32 | 35 | 48 |
+| 3 | 45 | 25 | 45 | 43 | 45 | 46 |
+| 4 | 12 | 30 | 11 | 29 | 10 | 28 |
+| 5 | 45 | 27 | 32 | 37 | 19 | 28 |
+
+Trade counts are in `clock.out`. **No race on 37 is predicted to settle at 23.** 5 races are predicted at the base tick of 45.
