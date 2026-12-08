@@ -1216,3 +1216,30 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - That explains about half the overshoot directly. The rest is consistent with the walled share growing as P falls, but not yet measured.
 
 **Cost:** about **2.24M** VM steps in total, with the extraction at 1.66M. That is over the 0.5M brief and over my own 1.2M flag.
+
+## v0+25 call (2026-12-08), written before any run — price the walls
+**The fix:** on 60 cells a jump costs a + b_open · open + b_wall · walled + c_tick.
+- **Walled** means a tradeable pair whose gap fails the divisibility test, (gap mod gcd(Δv, 60)) ≠ 0, so `when()` exits before the inverse.
+- All 60-cell constants are timed **on 60 cells** with 5 repeats (`model/c60_*`):
+  - c₀;
+  - c_tick from the 60-cell s = 1 start (trades happen in the first ticks, so trade work is included);
+  - nx on three built states, speeds 1 and 3 only, so they are never at the floor:
+    - (open 36, walled 0): six 1s and six 3s, all on even cells;
+    - (0, 36): 1s on even cells, 3s on odd cells, so every gap is odd and g = 2;
+    - (20, 0): ten 1s and two 3s, all on even cells.
+  - Solve for a, b_open and b_wall.
+- **Extraction:** `model/gaps_60w.i13` reruns the 60-cell pass, recording tick, open and walled after each trade tick, plus the start counts.
+
+**Flags:**
+1. **No real 60-cell state is "none walled":** every real state mixes both kinds. Hence the three built states above.
+2. **"61 and 67 don't change" is true by construction:** they have no walled pairs and keep their own measured price. Not counted as a prediction.
+3. **The pasted known-bad cannot exactly reproduce v0+24's 0 of 7.** Pricing walled pairs as open with 60-cell constants is a slightly different model. Its call is **≤ 1 of 7 within 5%**.
+4. **Cost:** about 0.85M steps, over the 0.6M brief.
+
+**Calls:**
+- **Pasted:** the fixed model gets **≥ 6 of 7** within 5% on 60 and picks the true best W = 0.
+- **Mine, AMBER:**
+  - **≥ 5 of 7.** On 60, W = 0 and W = 1 measured within 1% of each other (216K vs 218K), so a model can be good and still mis-rank them.
+  - **Best W ∈ {0, 1}.**
+  - **b_wall < ½ · b_open:** a walled pair skips the second extended-Euclid call and the multiply.
+- **Known-bad:** walled priced as open gives **≤ 1 of 7** within 5%.
