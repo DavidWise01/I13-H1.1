@@ -17,6 +17,9 @@ fn nn() -> usize { SEQ.get().unwrap().len() }
 static TORUS: OnceLock<i32> = OnceLock::new();
 /// v0+3: --tidy w, a fading penalty on sticky faces that look at empty space (0 = off, the default)
 static TIDY: OnceLock<f64> = OnceLock::new();
+/// v0+32 (2026-12-08): --tries N limits each thread by work, not seconds. The schedule (heat cycles, snapshots, tidy fade)
+/// then runs on a work clock: el = secs * tries / N. With --tries the run is the same on any machine and after any restart.
+static TRIES: OnceLock<u64> = OnceLock::new();
 static CODONS: OnceLock<bool> = OnceLock::new();
 /// v0+5 (2026-12-02): --quad = the quadratic runner book (16 meanings: what x where, wobble on letter 3; codons.v0p1 ordering 0)
 static QUAD: OnceLock<bool> = OnceLock::new();
@@ -743,7 +746,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     loop {
         tries += 1;
         if tries & 4095 == 0 {
-            let el = t0.elapsed().as_secs_f64();
+            let el = match TRIES.get().copied() { Some(n) if n > 0 => secs * tries as f64 / n as f64, _ => t0.elapsed().as_secs_f64() };
             if el >= secs { break; }
             let f = (el % cycle) / cycle;
             temp = t_hi * (t_lo / t_hi).powf(f);
@@ -783,7 +786,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         for &(i, _) in &mv { moved.push(i); ch.mark[i] = true; }
         let before = ch.local(&moved);
         // v0+3: tidy weight, fading linearly to 0 over the leg; touched cells = old and new places of the moved beads
-        let w = if tidy > 0.0 { tidy * (1.0 - (t0.elapsed().as_secs_f64() / secs).min(1.0)) } else { 0.0 };
+        let w = if tidy > 0.0 { tidy * (1.0 - ((match TRIES.get().copied() { Some(n) if n > 0 => secs * tries as f64 / n as f64, _ => t0.elapsed().as_secs_f64() }) / secs).min(1.0)) } else { 0.0 };
         if tidy > 0.0 { cells.clear(); for &(i, q) in &mv { cells.push(ch.p[i]); cells.push(q); } }
         let nobw = NOBLE.get().copied().unwrap_or(0.0);
         if nobw > 0.0 { noble_set(&ch, &mv, &mut nset); }
@@ -910,6 +913,7 @@ fn main() {
     let q = a.iter().any(|s| s == "--quad");
     QUAD.set(q).unwrap();
     CODONS.set(q || a.iter().any(|s| s == "--codons")).unwrap();
+    TRIES.set(a.iter().position(|s| s == "--tries").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0)).unwrap();
     TIDY.set(a.iter().position(|s| s == "--tidy").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
     let name = match &custom {
