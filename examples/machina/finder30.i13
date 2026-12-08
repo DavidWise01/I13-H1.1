@@ -1,0 +1,67 @@
+// machina v0+17 A+B: wall-finder on the v0+16 give-1 table (30 cells, threshold 2).
+// A: static finder at the start predicts >=1 trade iff some tradeable pair is unwalled; compared with v0+16 measured trades.
+// B: rerun each race 60 ticks, re-run the finder at the end: class 1 = floor, 2 = frozen above floor, 3 = live.
+I NC <- 30
+I SDW <- [0, 0, 1, 1]
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def absd(I a, I b) { if a > b { -> a - b } -> b - a }
+def gcd(I a, I b) { if b == 0 { -> a } -> gcd(b, a % b) }
+def side(I S, I k) { if k < 4 { -> SDW[k] } -> S[14] }
+// wall-finder over the current state: S[30] tradeable pairs, S[31] walled ones
+def wf(I S, I i, I j) { if i >= 4 { -> S } if j >= 5 { -> wf(S, i + 1, i + 2) }
+  I d <- absd(S[2 * i + 1], S[2 * j + 1])
+  if d >= S[16] { S[30] <- S[30] + 1  I g <- gcd(d, NC)  if brace(S[2 * i] - S[2 * j], g) != 0 { S[31] <- S[31] + 1 } }
+  -> wf(S, i, j + 1) }
+def finder(I S) { S[30] <- 0  S[31] <- 0 -> wf(S, 0, 1) }
+def tr(I S, I i, I j) { if S[2 * i] != S[2 * j] { -> S } I a <- S[2 * i + 1]  I b <- S[2 * j + 1]
+  if absd(a, b) < S[16] { -> S }
+  S[10] <- S[10] + 1  if side(S, i) != side(S, j) { S[11] <- S[11] + 1 }
+  if a > b { S[2 * i + 1] <- a - S[15]  S[2 * j + 1] <- b + S[15] -> S }
+  S[2 * i + 1] <- a + S[15]  S[2 * j + 1] <- b - S[15] -> S }
+def trs(I S, I i, I j) { if i >= 4 { -> S } if j >= 5 { -> trs(S, i + 1, i + 2) } -> trs(tr(S, i, j), i, j + 1) }
+def tick(I S) {
+  S[0] <- brace(S[0] + S[1], NC)  S[2] <- brace(S[2] + S[3], NC)  S[4] <- brace(S[4] + S[5], NC)  S[6] <- brace(S[6] + S[7], NC)  S[8] <- brace(S[8] + S[9], NC)
+  S <- trs(S, 0, 1)  if S[1] + S[3] + S[5] + S[7] + S[9] != S[17] { S[13] <- 1 } -> S }
+def mx(I S) { I m <- S[1]  if S[3] > m { m <- S[3] } if S[5] > m { m <- S[5] } if S[7] > m { m <- S[7] } if S[9] > m { m <- S[9] } -> m }
+def mn(I S) { I m <- S[1]  if S[3] < m { m <- S[3] } if S[5] < m { m <- S[5] } if S[7] < m { m <- S[7] } if S[9] < m { m <- S[9] } -> m }
+def floor5(I T) { I r <- T % 5  I q <- (T - r) / 5 -> r * (q + 1) * (q + 1) + (5 - r) * q * q }
+def sq(I S) { -> S[1] * S[1] + S[3] * S[3] + S[5] * S[5] + S[7] * S[7] + S[9] * S[9] }
+def start(I v, I c) { -> [0, 1, 2, 1, 1, 5, 3, 5, c, v, 0, 0, 0, 0, c % 2, 1, 2, 12 + v, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+I MEASURED <- [0, 5, 0, 6, 0, 5, 6, 0, 6, 4, 0, 4, 1, 1, 6, 6, 4, 4, 0, 6, 4, 0, 5, 6, 5, 0, 3, 0, 6, 0]
+def run(I S, I t) { if t > 60 { -> S } -> run(tick(S), t + 1) }
+def cls(I S) { if mx(S) - mn(S) <= 1 { -> 1 } I F <- finder(S)  if F[30] == F[31] { -> 2 } -> 3 }
+// packed: predictTrade*100000 + tradeable*10000 + walled*1000 + agree*100 + endClass*10 + endWalled
+def one(I v, I c, I k) { I S <- start(v, c)  I F <- finder(S)  I p <- 0  if F[30] > F[31] { p <- 1 }
+  I m <- 0  if MEASURED[k] > 0 { m <- 1 } I ag <- 0  if p == m { ag <- 1 }
+  I R <- run(S, 1)  I E <- finder(R)
+  -> p * 100000 + F[30] * 10000 + F[31] * 1000 + ag * 100 + cls(R) * 10 + E[31] }
+I F30_V1_C4 <- one(1, 4, 0)
+I F30_V1_C5 <- one(1, 5, 1)
+I F30_V1_C6 <- one(1, 6, 2)
+I F30_V1_C7 <- one(1, 7, 3)
+I F30_V1_C8 <- one(1, 8, 4)
+I F30_V1_C9 <- one(1, 9, 5)
+I F30_V2_C4 <- one(2, 4, 6)
+I F30_V2_C5 <- one(2, 5, 7)
+I F30_V2_C6 <- one(2, 6, 8)
+I F30_V2_C7 <- one(2, 7, 9)
+I F30_V2_C8 <- one(2, 8, 10)
+I F30_V2_C9 <- one(2, 9, 11)
+I F30_V3_C4 <- one(3, 4, 12)
+I F30_V3_C5 <- one(3, 5, 13)
+I F30_V3_C6 <- one(3, 6, 14)
+I F30_V3_C7 <- one(3, 7, 15)
+I F30_V3_C8 <- one(3, 8, 16)
+I F30_V3_C9 <- one(3, 9, 17)
+I F30_V4_C4 <- one(4, 4, 18)
+I F30_V4_C5 <- one(4, 5, 19)
+I F30_V4_C6 <- one(4, 6, 20)
+I F30_V4_C7 <- one(4, 7, 21)
+I F30_V4_C8 <- one(4, 8, 22)
+I F30_V4_C9 <- one(4, 9, 23)
+I F30_V5_C4 <- one(5, 4, 24)
+I F30_V5_C5 <- one(5, 5, 25)
+I F30_V5_C6 <- one(5, 6, 26)
+I F30_V5_C7 <- one(5, 7, 27)
+I F30_V5_C8 <- one(5, 8, 28)
+I F30_V5_C9 <- one(5, 9, 29)

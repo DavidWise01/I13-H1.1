@@ -99,3 +99,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - **LIT** on every stalled race in this table: 30 of 30 at step 3, 24 of 30 at step 2, and 10 of 30 at step 1. Two step-1 races also stopped after a single trade.
 - **Lesson for the rulebook's user:** when calling a race, check L3 for **every** pair that could trade, not only the pairs the parity story names.
 - **Language note:** in our house language `/` is float division, so integer division must be written as (T − T mod n) / n.
+
+## v0+17 test: the wall-finder and a prime ring (2026-12-08)
+- **Finder theorem:** a race makes at least one trade **iff** some tradeable pair is unwalled at the start (by L3 / L10). **LIT:** 30 of 30 on the 30-cell table, including the 4 races my v0+16 call missed.
+- **Freeze theorem:** a race stops above its floor **iff**, after its last trade, every tradeable pair is walled. **LIT:** all 19 stalls on 30 cells are frozen; 0 races were live at tick 60.
+- **Prime-ring theorem:** on a prime number of cells every gcd is 1, so there are no walls, and every give-1 race settles exactly at its floor. **LIT:** 30 of 30 on 31 cells, all settled by tick 48.
+  - Settle bound ≤ 31 × (Σ₀ − floor)/2: true, but loose by more than 5×.
+- **What remains AMBER:** the finder is checked only on 5 runners and on rings 30 and 31.

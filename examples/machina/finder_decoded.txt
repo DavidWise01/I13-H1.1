@@ -1,0 +1,67 @@
+A+B: 30 cells, give-1. entry = predict/tradeable/walled/agree/endClass(1 floor,2 frozen,3 live)/endWalled
+ v1 c4: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v1 c5: predict 1, tradeable 6, walled 4, agree 1, end class 1, end walled 0
+ v1 c6: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v1 c7: predict 1, tradeable 6, walled 4, agree 1, end class 1, end walled 0
+ v1 c8: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v1 c9: predict 1, tradeable 6, walled 4, agree 1, end class 1, end walled 0
+ v2 c4: predict 1, tradeable 6, walled 5, agree 1, end class 1, end walled 0
+ v2 c5: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v2 c6: predict 1, tradeable 6, walled 5, agree 1, end class 1, end walled 0
+ v2 c7: predict 1, tradeable 6, walled 5, agree 1, end class 2, end walled 2
+ v2 c8: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v2 c9: predict 1, tradeable 6, walled 5, agree 1, end class 2, end walled 6
+ v3 c4: predict 1, tradeable 8, walled 6, agree 1, end class 2, end walled 6
+ v3 c5: predict 1, tradeable 8, walled 6, agree 1, end class 2, end walled 6
+ v3 c6: predict 1, tradeable 8, walled 6, agree 1, end class 1, end walled 0
+ v3 c7: predict 1, tradeable 8, walled 6, agree 1, end class 1, end walled 0
+ v3 c8: predict 1, tradeable 8, walled 6, agree 1, end class 2, end walled 4
+ v3 c9: predict 1, tradeable 8, walled 6, agree 1, end class 2, end walled 4
+ v4 c4: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v4 c5: predict 1, tradeable 6, walled 5, agree 1, end class 1, end walled 0
+ v4 c6: predict 1, tradeable 6, walled 5, agree 1, end class 2, end walled 6
+ v4 c7: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v4 c8: predict 1, tradeable 6, walled 5, agree 1, end class 2, end walled 2
+ v4 c9: predict 1, tradeable 6, walled 5, agree 1, end class 1, end walled 0
+ v5 c4: predict 1, tradeable 6, walled 4, agree 1, end class 1, end walled 0
+ v5 c5: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v5 c6: predict 1, tradeable 6, walled 4, agree 1, end class 2, end walled 4
+ v5 c7: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+ v5 c8: predict 1, tradeable 6, walled 4, agree 1, end class 1, end walled 0
+ v5 c9: predict 0, tradeable 6, walled 6, agree 1, end class 2, end walled 6
+AGREE 30 of 30; predicted no-trade: [(1, 4), (1, 6), (1, 8), (2, 5), (2, 8), (4, 4), (4, 7), (5, 5), (5, 7), (5, 9)]
+frozen above floor at 60: [(1, 4), (1, 6), (1, 8), (2, 5), (2, 7), (2, 8), (2, 9), (3, 4), (3, 5), (3, 8), (3, 9), (4, 4), (4, 6), (4, 7), (4, 8), (5, 5), (5, 6), (5, 7), (5, 9)]
+live at 60: []
+
+C: 31 cells, give-1. entry = walls/flags/settleTick/trades/finalSq
+ v1 c4: walls 0 flags 0 settle t=23 trades 4 final 35 (floor 35)
+ v1 c5: walls 0 flags 0 settle t=18 trades 4 final 35 (floor 35)
+ v1 c6: walls 0 flags 0 settle t=23 trades 4 final 35 (floor 35)
+ v1 c7: walls 0 flags 0 settle t=14 trades 4 final 35 (floor 35)
+ v1 c8: walls 0 flags 0 settle t=23 trades 4 final 35 (floor 35)
+ v1 c9: walls 0 flags 0 settle t=14 trades 4 final 35 (floor 35)
+ v2 c4: walls 0 flags 0 settle t=35 trades 5 final 40 (floor 40)
+ v2 c5: walls 0 flags 0 settle t=23 trades 4 final 40 (floor 40)
+ v2 c6: walls 0 flags 0 settle t=10 trades 5 final 40 (floor 40)
+ v2 c7: walls 0 flags 0 settle t=22 trades 4 final 40 (floor 40)
+ v2 c8: walls 0 flags 0 settle t=23 trades 4 final 40 (floor 40)
+ v2 c9: walls 0 flags 0 settle t=40 trades 6 final 40 (floor 40)
+ v3 c4: walls 0 flags 0 settle t=23 trades 4 final 45 (floor 45)
+ v3 c5: walls 0 flags 0 settle t=39 trades 5 final 45 (floor 45)
+ v3 c6: walls 0 flags 0 settle t=23 trades 4 final 45 (floor 45)
+ v3 c7: walls 0 flags 0 settle t=48 trades 5 final 45 (floor 45)
+ v3 c8: walls 0 flags 0 settle t=23 trades 4 final 45 (floor 45)
+ v3 c9: walls 0 flags 0 settle t=45 trades 5 final 45 (floor 45)
+ v4 c4: walls 0 flags 0 settle t=23 trades 4 final 52 (floor 52)
+ v4 c5: walls 0 flags 0 settle t=23 trades 4 final 52 (floor 52)
+ v4 c6: walls 0 flags 0 settle t=23 trades 4 final 52 (floor 52)
+ v4 c7: walls 0 flags 0 settle t=23 trades 4 final 52 (floor 52)
+ v4 c8: walls 0 flags 0 settle t=23 trades 4 final 52 (floor 52)
+ v4 c9: walls 0 flags 0 settle t=23 trades 4 final 52 (floor 52)
+ v5 c4: walls 0 flags 0 settle t=23 trades 4 final 59 (floor 59)
+ v5 c5: walls 0 flags 0 settle t=18 trades 4 final 59 (floor 59)
+ v5 c6: walls 0 flags 0 settle t=29 trades 5 final 59 (floor 59)
+ v5 c7: walls 0 flags 0 settle t=28 trades 4 final 59 (floor 59)
+ v5 c8: walls 0 flags 0 settle t=23 trades 4 final 59 (floor 59)
+ v5 c9: walls 0 flags 0 settle t=24 trades 4 final 59 (floor 59)
+TOTAL WALLS 0 ; races off-call 0 ; max settle tick 48

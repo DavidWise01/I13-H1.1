@@ -774,3 +774,25 @@ Total about **3.94M**. The packed table is decoded in `table_decoded.txt`. An in
 **Cost flag:** 30 × 310 ticks would be about 6M steps. Upgrade: each race stops the tick its speeds are all within 1 and records that tick. Expected total under 4M.
 
 **Known-bad control:** the same finder run on the 30-cell table (call A) must report walls in exactly the 4 zero-trade misses, and in no other race that traded.
+
+## v0+17 result (2026-12-08)
+`finder30.i13`: 1,248,611 VM steps. `prime31.i13`: 591,203 steps. Total about **1.84M**; stopping each race at its floor kept it well under the 4M estimate. The decoded results are in `finder_decoded.txt`. An independent Python re-simulation matched **60 of 60**.
+
+| call | result | stamp |
+|---|---|---|
+| **A:** the start-only finder agrees with measured trade / no-trade on the 30-cell give-1 table | **30 / 30** | **LIT** |
+| **A:** it corrects exactly the 4 zero-trade misses of v0+16: (2, 5), (2, 8), (4, 4), (4, 7) | it predicts no-trade in exactly 10 races: those 4 plus the 6 I called right | **LIT** |
+| **A:** the start-only finder cannot see (3, 4) and (3, 5) (they start with 2 unwalled pairs) | predicts a trade, correctly; misses the later freeze | **LIT** (the flag) |
+| **B:** the re-check after trades classes (3, 4) and (3, 5) as frozen | both frozen, 6 of 6 tradeable pairs walled | **LIT** |
+| **C1:** 0 walls on the prime ring | 0 in 30 | **LIT** |
+| **C2:** all 30 trade | 4–6 trades each | **LIT** |
+| **C3:** all 30 settle exactly at the floor | 30 / 30 | **LIT** |
+| **C4:** settle by tick 279 | **max 48** (most at 23) | **LIT** (the bound is loose) |
+| **C5:** total never slips | 0 flags | **LIT** |
+
+**Class B, 30 cells, at tick 60:**
+- **11** races at the floor.
+- **19** races frozen above it, with every tradeable pair walled.
+- **0** races still live.
+
+So on the 30-cell table, **every stall is explained by L10 walls**. None of them was simply short of time.
