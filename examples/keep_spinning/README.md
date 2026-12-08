@@ -1467,3 +1467,5 @@ Both rested on a law that explains only **43%** of one ring's own slowdown on th
 4. **Instrument rule:** for "where is the ring", use the soft centroid s²·max(ω,0)^p with **p = 2–4**. Report both p = 2 and p = 4: their agreement is the check that the window exists for that run.
 
 **Correction (v0+32, same day):** the brightest-cell figure 0.587 is that tape's **whole-run** speed (`peak75.out` V_LONE_PEAK). It was set beside p = 8's **first-half** speed (0.589), which is not like-for-like. p = 8's whole-run speed was not printed. "p = 8 collapses onto the brightest cell" is therefore **AMBER (suggestive)**, not shown. The p = 2–4 window and the shadow do not depend on it.
+
+**Correction 2 (v0+32, same day):** "by step 20 that centroid sits 0.087 behind the heart" measured the lag against the **p = 8** centroid (`LAG_P1_BEHIND_P8_AT_20`), which is the AMBER rung, not against p = 2–4. The p = 2–4 lag was not printed. The 0.087 figure is the lag behind the p = 8 point only.
