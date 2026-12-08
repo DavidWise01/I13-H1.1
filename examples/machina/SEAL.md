@@ -53,3 +53,9 @@ S40 | ../keep_spinning/heart12b.out | ck | 6377906 | v0+35
 S41 | ../keep_spinning/heart_combine.out | ck | 31529706 | v0+35
 S42 | ../keep_spinning/soft2.out | ck | 7801560 | v0+35
 <!-- /SEAL -->
+
+## v0+36: circulation evidence
+<!-- SEAL -->
+S43 | ../circulation/budget.out | ck | 24438307 | circulation v0
+S44 | ../circulation/axis.out | ck | 23545632 | circulation v1
+<!-- /SEAL -->

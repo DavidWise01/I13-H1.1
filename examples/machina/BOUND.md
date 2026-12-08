@@ -168,6 +168,17 @@ HG1 | GRAVEYARD: ruler 8 whole-run speed is not the brightest cell's 0.587 | ../
 HW1 | ruler-2/ruler-4 window refused for the pair gap | ../keep_spinning/heart_combine.out | WINDOW_REFUSED | eq | 3 | LIT (size ruler-dependent) | ring v0+33
 <!-- /ROWS -->
 
+
+## v0+36: circulation thread bound (2026-12-08)
+- CB1–CB3 are the three headline numbers asked for. CB4 adds the v1 result.
+
+<!-- ROWS -->
+CB1 | circulation: budget closure residual (fraction of the loss) | ../circulation/budget.out | CLOSURE_RESIDUAL_FRAC | dg | 0.003470 | LIT | circulation v0
+CB2 | circulation: axis face carries this share of the loss | ../circulation/budget.out | AXIS_SHARE | dg | 0.9947 | LIT | circulation v0
+CB3 | circulation: lone-ring Gamma ratio over 20 steps (signed, all cells) | ../circulation/budget.out | GAMMA_20_VS_0 | dg | 0.8422 | LIT | circulation v0
+CB4 | circulation: true/solver axis flux, even 2-cell fit (grid under-reads by ~5%) | ../circulation/axis.out | F_E2 | dg | 1.052 | LIT (scope: same field) | circulation v1
+<!-- /ROWS -->
+
 ## What the page can't see (v0+32 addendum)
 - **R3's `ap` (±0.01) can't see a one-digit change** (one-digit sweep, v0+32). R3 stays as written under the freeze rule; **R3d** covers it.
 - **The `lt` row (R2a) binds a ceiling, not a value.** No one-digit change is a tamper of it; v0+28's 1e-17 tamper still applies.

@@ -97,3 +97,38 @@ Data: the saved lone-ring tape (`../keep_spinning/law.i13` carries it as `EL`: �
 - **Bind:** closure 0.35%, axis share 99.5%, Γ ratio 0.842 → three BOUND rows; `budget.out` sealed as S43. Guard, re-seal, hook.
 
 **Cost:** probe on one snapshot, then ~0.15M; binding ~1.5M (guard runs dominated by re-checking BOUND.md's seal).
+
+## v1 result (2026-12-08)
+**Runs:** probe 18,975 + `axis.i13` 693,971 = **0.71M** (estimate ~0.15M: three fits × 32 z-rows × 21 snapshots × trapezoid, more than I priced).
+
+**Known-bads (planted single snapshots), all exact:**
+- constant η: E2 − first cell = **0**;
+- η = 3 + 5s²: E2 returns **3** (error 0), and first cell − E2 = **0.078125 = b·H²** (error 0).
+
+**Axis flux over 20 steps, true estimate ÷ solver's first-cell stand-in:**
+
+| fit | f | vs E2 |
+|---|---|---|
+| E2 (a + b·s², cells 0–1) | **1.0518** | — |
+| E3 (a + b·s² + c·s⁴, cells 0–2) | **1.0537** | +0.17% |
+| Q, the brief's (a + b·s + c·s²) | 1.0700 | +1.7% |
+
+By snapshot: f = 1.041 (step 0), 1.054 (step 10), 1.056 (step 20).
+
+| # | call | result | stamp |
+|---|---|---|---|
+| A1 (brief) | f in [0.25, 0.60] | **1.052** | **DEAD** |
+| A1' (mine) | f in [0.45, 0.80] | **1.052** | **DEAD** |
+| A2 | E2 and E3 agree within 10%; Q further from E2 than they are from each other | 0.17% vs 1.7% | **LIT** |
+| A3 (brief, arithmetic) | the E2 budget misses by > 20% | misses by **−5.2%** (over-predicts) | **DEAD** |
+| KB-silent / KB-noise | exact | exact | **LIT** |
+
+**Reading:**
+1. **The grid is not inflating the loss; it slightly under-reads it.** η is highest **at** the axis and falls off toward the first cells, so the first-cell stand-in is ~5% low. On this field the axis loss rate is ≈ **16.5%** over 20 steps (solver: 15.7%).
+2. **Why both calls were wrong:** we pictured a thin ring whose vorticity peaks at R and fades toward the axis. `INIT_RING` builds a compact vortex in which η is near-uniform inside, flattest at the axis: closer to a **vortex blob straddling the axis** than to a ring with a hole. Measured regime: **σ/R = 0.74 → 0.61** (whole-ring R), **0.72 → 0.71** (core R).
+3. **Scope (AMBER):** this compares the solver's axis stand-in with a smooth extrapolation **of the same field**. Whether a finer grid would evolve a different field near the axis is not tested. "The 16% is physics for this vortex shape" is LIT within this grid, AMBER beyond it.
+
+**Upgrades done:**
+- `run_loud.py` budget mode: `budget.out` now opens with `BUDGET CLOSED: residual 0.35%`; a planted 20% budget shouts `!!! BUDGET OPEN`.
+- σ/R printed in `axis.out`.
+- Binding: next block.
