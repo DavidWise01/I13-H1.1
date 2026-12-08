@@ -1247,3 +1247,29 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 1. **On-axis induction can't make the split.** A ring's axial velocity field is **even** in z (the same at distance d ahead as behind). So the two rings plus their periodic images give both rings the *same* axial push, whatever the spacing.
 2. **Radial induction is odd in z**, and it predicts the *leapfrog* sense. Behind a ring the flow converges, so the back ring should shrink and **speed up**. We see the back ring **slower**. Something else dominates.
 3. **The push grows with time while the rings weaken.** That points at something that grows as the run goes on: the **wake** each ring leaves (fore-aft asymmetric) or the **wall's** reaction. It is not the release.
+
+## v0+29 call (2026-12-08): why do they drift? Ring sizes (and strengths) from the saved tapes
+**Flags, written first:**
+1. **Part of the brief's call is already on disk.**
+   - `pair_anal.out` (v0+23, u = 1.2) has the radii. From 0.409 the rings ended at back 0.4557, front 0.4730, lone 0.4666.
+   - Back vs lone: **−0.0109**. Front vs lone: **+0.0065**.
+   - That is the **leapfrog sense** (the back ring shrinks relative to the front), *opposite* to the brief's call "back grows, front shrinks".
+   - So at u = 1.2 the brief's call is **DEAD before the run**. It is kept here for the record.
+2. **Size can't explain the speeds there either.** For a thin ring, v ∝ (Γ/R)(ln(8R/a) − ¼). With a core a ≈ 0.2 and R ≈ 0.42, d ln v / d ln R ≈ **−0.6**.
+   - Back 3.7% smaller than front → predicted ~2.3% **faster**.
+   - Observed: 1.7% **slower** (0.4261 vs 0.4333).
+   - So **radius is not the mechanism** at u = 1.2. The next suspect, read from the same tapes: **circulation Γ** (Σ ηs) and **impulse** (Σ ηs³) per ring. If the back ring has lost circulation to the front (wake handed forward), that would slow it.
+3. **The brightest-cell tape has no sub-cell radius** (s is whole-cell, 0.125 steps), so it would read flat, not saw. To make the known-bad able to ring, I give it the same sub-cell parabola in s that it already has in z.
+
+**Calls:**
+
+| # | quantity | call |
+|---|---|---|
+| C1 | size split S = R_back − R_front at u = 0.5 | **negative** (leapfrog sense, like u = 1.2); end value in [−0.0035, −0.014] (half of u = 1.2's −0.0173, ×/÷ 2) |
+| C2 | S grows with time | **\|S\| second-half slope > first-half slope**, at both u |
+| C3 | size explains speed | **NO** at both u: the size split predicts the back ring faster, but it is slower |
+| C4 | circulation | **back ring's Γ < front ring's Γ**, the gap opening with time; Γ_back/Γ_front at step 20 below 1 by more than at step 0 |
+| KB1 | brightest-cell (sub-cell s) S noise | ≥ 3× the centroid S noise, else the centroid radius is no calmer |
+| KB2 | boundary moved one cell toward the back ring | the centroid drift moves by **less than its own SE**, else P1 goes back to the bench |
+
+**Cost:** two programs (centroid at the midpoint, centroid with the shifted boundary, lone, brightest-cell pair), about **6–7M**. That is above the brief's 3–6M because of the Γ/impulse readout and the shifted-boundary run.
