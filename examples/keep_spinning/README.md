@@ -793,3 +793,29 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
   - It **never overshoots** its final level by more than 0.1%.
   - It ends within ±0.2 points of 81.77% of E₀.
   - **AMBER:** the earlier "no swing" was a reading, not a count.
+
+## v0+21 result (2026-12-08)
+`laws.i13`: **21,239 VM steps**, counting in the house language over the saved series. No solver steps were run. A Python recount agreed on every count.
+
+| call | result | stamp |
+|---|---|---|
+| **C1:** the viscous ring (B) falls on every step | **60 of 60 falls**, keeping 29.6% at t = 2.4 | **LIT** |
+| **C1 known-bad:** the frictionless ring (A) rises on ≥ 1 step | rises on **60 of 60** | **LIT (noise)** |
+| **C2:** strength 4 from rest, energy never falls | **30 falls**, the largest **3.4 × 10⁻⁴ %** of E₀ | **DEAD as written** |
+| **C2:** no overshoot above 0.1% | peak 81.778% against end 81.774%: overshoot **0.0047%** | **LIT** |
+| **C2:** ends at 81.77 ± 0.2 | **81.774%** | **LIT** |
+| ∫G at ν = 0: J++ holds, Arakawa leaks | carried from v0+20 (8 × 10⁻¹⁶ vs 7.7 × 10⁻³) | not re-called |
+
+**Where C2's falls are:** the first fall is at **step 47**, when the ring is already at 81.777%.
+- Steps 1–46 are a strictly rising climb (78.45% at step 20, 81.50% at step 30, 0 falls before step 30).
+- All 30 falls are jitter on the plateau, each under 0.00034% of E₀.
+- "Never falls" was too strict. **"Rises strictly until it reaches the plateau, then holds within 0.005%"** is what the count shows.
+
+**What the known-bad showed beyond its call:** the frictionless ring's energy rises on **every** step, not just some. The time stepper (Heun) adds a little energy each step: the 1.47 × 10⁻³ drift of v0+20 is a steady creep, not noise.
+- **On the runners' side:** the runners' exchange was exact, so Σv² could only fall.
+- **On the fluid side:** without friction, the integrator itself breaks the Lyapunov property, upward. With friction (ν = 0.01), dissipation outweighs that creep on every step.
+
+**The runners' laws on the ring:**
+- **L6 holds where friction acts:** energy is the falling quantity, every step.
+- **L7 (the total is conserved) holds for the linear Casimir ∫G only with the J++ swirl at ν = 0.** Arakawa trades ∫G for energy. With friction, ∫G leaves through the walls.
+- **The forced ring has its own attractor and climbs to it without overshoot.** That is the fluid's version of "the speeds settle".
