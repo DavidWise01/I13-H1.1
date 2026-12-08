@@ -217,3 +217,11 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Rule, tolerance:** a bound row's tolerance must be **smaller than one step of its last written digit**. Otherwise a one-digit tamper passes; use `dg`.
 - **Rule, price first:** before any multi-track program, run one track alone and read its step count. Size the batch under the 8M cap. *(Two capped programs cost 16M in v0+30.)*
 - **Rule, literals:** generated programs carry plain decimals only. The house language has no exponent syntax.
+
+## v0+33: the evidence sealed (2026-12-08)
+- **SEAL.md:** 36 cited output files sealed by C = Σ(i+1)·b_i mod 1,000,000,007, computed in the house language.
+  - It catches any one changed byte and any swap of two different bytes.
+  - The known-bads refused 36/36, 36/36 and the swap; a plain-sum control missed the swap.
+- **Rule, guard:** `bound_guard.py` (check + seal + lint + one-digit sweep) runs before any commit that touches the pages. **No new `ap` rows; R3 is the one frozen exception, twinned by R3d.**
+- **Rule, a guard needs its own known-bad:** the first guard passed a planted loose row. Plant one every time the guard changes.
+- **Scope:** a checksum is error detection, not forgery-proofing. The real seal is the commit hash, kept outside the repository.

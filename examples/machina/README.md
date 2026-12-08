@@ -1537,3 +1537,33 @@ Each retracted row checks that the number really was printed, so a retraction ca
 | F2 | two-line forgery: 6 copies with 2 rows changed at once each report **MISMATCHES = 2, naming both** |
 | G | `bound_guard.py`: check + one-digit sweep + ap-without-dg lint + seal; exits non-zero on any failure; on the real tree it passes with R3 the one known, twinned exception |
 | cost | probe 1 file first. Estimate ≈ 15 steps/byte, so ~0.35M per full seal; K1 + K3 ≈ 2 more fulls; the guard re-runs the 0.73M sweep. **≈ 2–3M** |
+
+## v0+33 result (2026-12-08)
+**Runs (house language; Python reads rows and bytes only):**
+
+| run | VM steps |
+|---|---|
+| probe (1 file, both sums) | 74,046 |
+| seal bootstrap + seal check, 0.61M each | 1.22M |
+| K1 + K2 + K3 | 1.35M |
+| two-line forgeries | 54,800 |
+| guard runs: real tree, planted row, real tree again, after its fix | 4 × ~1.35M |
+| **total** | **≈ 8M** |
+
+The guard runs dominate the total, because every run repeats the one-digit sweep. **Over the 1–3M estimate; flagged.**
+
+| # | call | result | stamp |
+|---|---|---|---|
+| S1 | seal rows check; BOUND still 81/81 | **36/36; 81/81** | **LIT** |
+| K1 | one digit changed in each file's last digit-bearing line, refused on its own row | **36/36** | **LIT** |
+| K2 | neighbour swap in rad75.out: weighted refuses, plain sum blind | weighted checksum moved by **exactly 2** = (j − i)(a − b), as derived; plain sum **78,963 both before and after** | **LIT** (the control was blind, as it had to be) |
+| K3 | one-digit change of each seal row's value, refused | **36/36** | **LIT** |
+| F2 | two rows forged at once: MISMATCHES = 2, both named | **6/6** | **LIT** |
+| G | guard passes the real tree and fails a planted loose row | **first version passed the planted row X9** (it excused any `ap` row with a `dg` row on the same variable). **Fixed:** every `ap` row fails the lint except named frozen legacy rows with a twin (R3). The fixed guard **refuses X9 twice**, by the lint and by the sweep. | **AMBER → LIT after the fix** |
+
+**Installed:** a local pre-commit hook (`.git/hooks/pre-commit`, not versioned) runs `bound_guard.py` whenever BOUND.md or SEAL.md is staged.
+
+**Scope, honestly:**
+- The seal raises a forgery of the record from 2 coordinated edits to 3.
+- It does not stop a forger who recomputes it, and it does not seal BOUND.md, SEAL.md, or the checkers themselves.
+- **The tamper-proof seal is the git commit hash of this commit, recorded outside the repository.**

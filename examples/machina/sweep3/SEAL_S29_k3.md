@@ -1,0 +1,45 @@
+# The evidence, sealed (2026-12-08, v0+33)
+Each row seals one saved output file cited by `BOUND.md`. A row reads: `id | file | ck | checksum | earned in`.
+- **Checksum:** C = Σ (i+1)·b_i mod 1,000,000,007 over the file's bytes, computed in the house language by `seal_check.py`. Python only reads the bytes.
+- **Guarantees:** it catches any single changed byte, and any swap of two different bytes (Δ = (j − i)(a − b) ≢ 0 mod p).
+- **It is not a defence against a deliberate forger,** who can recompute it. It raises a forgery from 2 coordinated edits (file + row) to 3 (file + row + seal row).
+- **The tamper-proof seal is the git commit hash** of the commit that holds this page and its files, recorded outside the repository.
+
+<!-- SEAL -->
+S01 | sim4.out | ck | 9596021 | v0+33
+S02 | unequal.out | ck | 4667636 | v0+33
+S03 | l1_cover.out | ck | 3887606 | v0+33
+S04 | predict4.out | ck | 21216234 | v0+33
+S05 | collide.out | ck | 5397145 | v0+33
+S06 | gcd60.out | ck | 3088895 | v0+33
+S07 | stall.out | ck | 4079090 | v0+33
+S08 | stall_ctl.out | ck | 4318054 | v0+33
+S09 | leak.out | ck | 12977253 | v0+33
+S10 | leak_silent.out | ck | 3064883 | v0+33
+S11 | proof.out | ck | 5786670 | v0+33
+S12 | proof_fire.out | ck | 6171064 | v0+33
+S13 | finder30.out | ck | 11057810 | v0+33
+S14 | clock.out | ck | 70040911 | v0+33
+S15 | wallclock.out | ck | 53060157 | v0+33
+S16 | hybrid60.out | ck | 1469689 | v0+33
+S17 | clock60.out | ck | 1466940 | v0+33
+S18 | tick60.out | ck | 1608322 | v0+33
+S19 | hybrid61.out | ck | 1490039 | v0+33
+S20 | model/model60w.out | ck | 4841671 | v0+33
+S21 | ../keep_spinning/laws.out | ck | 8228427 | v0+33
+S22 | ../keep_spinning/mid_compare.out | ck | 1431197 | v0+33
+S23 | ../keep_spinning/pair_anal.out | ck | 14827629 | v0+33
+S24 | ../keep_spinning/even_anal.out | ck | 4243516 | v0+33
+S25 | ../keep_spinning/peak75.out | ck | 14699349 | v0+33
+S26 | ../keep_spinning/split75.out | ck | 36426747 | v0+33
+S27 | ../keep_spinning/cen75.out | ck | 6060131 | v0+33
+S28 | ../keep_spinning/cen12.out | ck | 6301435 | v0+33
+S29 | ../keep_spinning/rad12.out | ck | 56448584 | v0+33
+S30 | ../keep_spinning/rad75.out | ck | 53428603 | v0+33
+S31 | ../keep_spinning/core12.out | ck | 32741033 | v0+33
+S32 | ../keep_spinning/core75.out | ck | 38215107 | v0+33
+S33 | ../keep_spinning/reg12.out | ck | 3425267 | v0+33
+S34 | ../keep_spinning/fix29.out | ck | 4076268 | v0+33
+S35 | prime37.out | ck | 13617705 | v0+33
+S36 | tick30.out | ck | 14705454 | v0+33
+<!-- /SEAL -->

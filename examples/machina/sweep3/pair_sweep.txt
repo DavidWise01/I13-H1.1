@@ -1,0 +1,7 @@
+L0a+T33: mismatches 2 refused L0a,T33 both_named=True steps 9133
+T10+T11: mismatches 2 refused T10,T11 both_named=True steps 9133
+T20+T21: mismatches 2 refused T20,T21 both_named=True steps 9133
+R3d+T1: mismatches 2 refused R3d,T1 both_named=True steps 9135
+T24+T28: mismatches 2 refused T24,T28 both_named=True steps 9133
+L2+T32: mismatches 2 refused L2,T32 both_named=True steps 9133
+PAIRS 6 BOTH_NAMED 6 TOTAL_STEPS 54800

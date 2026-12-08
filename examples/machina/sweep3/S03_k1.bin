@@ -1,0 +1,19 @@
+RUN OK · 47449 step(s) · peak stack 9 · call depth 232
+P_4x4 = 4
+CELLS_4x4 = 16
+COVERS_4x4 = 0
+P_3x3x5 = 15
+CELLS_3x3x5 = 45
+COVERS_3x3x5 = 0
+P_3x5x6 = 30
+CELLS_3x5x6 = 90
+COVERS_3x5x6 = 0
+P_3x5x11 = 165
+CELLS_3x5x11 = 165
+COVERS_3x5x11 = 1
+P_3x5x13 = 195
+CELLS_3x5x13 = 195
+COVERS_3x5x13 = 1
+P_3x7x11 = 231
+CELLS_3x7x11 = 231
+COVERS_3x7x11 = 2

@@ -1,0 +1,22 @@
+RUN OK · 1502817 step(s) · peak stack 181 · call depth 361
+NC = 60
+GAPS_THAT_MEET = 14
+OF_THEM_DIV4 = 14
+OF_THEM_4BENCHES = 14
+DIV4_NEVER_MET = 0
+TOTAL_LEAKS = 0
+GAP2_MEETS = 0
+GAP4_MEETS = 16
+GAP4_BENCHES = 4
+B4_0 = 5
+B8_0 = 10
+B4_1 = 20
+B8_1 = 25
+B4_2 = 35
+B8_2 = 40
+B4_3 = 50
+B8_3 = 55
+B4_4 = -1
+B8_4 = -1
+B4_5 = -1
+B8_5 = -2
