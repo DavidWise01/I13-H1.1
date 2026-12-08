@@ -151,3 +151,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - With P frozen it did better than when recomputed.
 - **What sets the best wait (AMBER, three rings):** the **gap structure** of the trades, meaning bursts separated by long silences. After a quiet tick or two the next gap is usually long, so early jumping pays even when a jump costs about 9 ticks.
 - **Next:** a cost model built from the gap list. Cost(W) = Σ over gaps of ticks-or-jump. Check that it reproduces the 21 measured costs before using it to choose W.
+
+## v0+24 test: a cost model from the gaps (2026-12-08)
+- **The hybrid's path is fully predictable from the trade ticks:** gap > W + 1 means a jump. **LIT:** jump counts exact on 21 of 21 runs.
+- **The cost model works on prime rings:** **LIT** on 13 of 14 runs within 5% on 61 and 67, picking the true best W on both.
+- **It fails on the ring with walls, 60 cells (0 of 7):** a jump there costs less, because a walled pair skips the inverse. **AMBER:** measured at P = 55, the gap explains about half the error.
+- **Fix for next time:** price a jump by its counts of walled and unwalled pairs, not by P alone.
+- **The average gap is not enough.** **LIT:** replacing the gaps with their mean missed the best W on all 3 rings. The order and spread of the gaps carries the answer.

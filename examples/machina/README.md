@@ -1178,3 +1178,41 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
   - **Jump counts** predicted exactly on all 21 runs, an independent check.
 - **Known-bad:** the same model with every gap replaced by its ring's average gap must miss the best W on **≥ 2** rings.
   - Prediction: average gaps of about 3.3, 8.9 and 14.8 ticks against a jump of about 9 ticks give W = 3+ on 60, 8 on 61, and −1 or 0 on 67, against true bests of 0, 5 and 1. **It misses all 3.**
+
+## v0+24 result (2026-12-08)
+**Calibration** (`model/cal_*`, 5 repeats each):
+- c₀ = 16,878 steps (setup + report).
+- **c_tick = 4,568.6 steps**, against v0+23's 3,708, which left out the settle check.
+- nx(55) = 33,795.6 and nx(11) = 8,266, so **nx(P) = 1,884 + 580.2 · P**, and a jump costs nx(P) + c_tick.
+
+**Extraction** (`model/gaps_*`): every ring's trade-log hash matches the earlier runs.
+- 60 cells: 15 distinct trade ticks, P 55 → 20 (frozen).
+- 61 cells: 12 trade ticks.
+- 67 cells: 12 trade ticks.
+
+**Model:** `model/model.i13`, 110,756 steps. Predicted cost against measured:
+
+| W | −1 | 0 | 1 | 2 | 3 | 5 | 8 | within 5% | jumps exact | best W (model / true) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 60 | 504K / 342K | 297K / 216K | 278K / 218K | 274K / 226K | 297K / 249K | 305K / 270K | 323K / 300K | **0 / 7** | 7 / 7 | **2 / 0** ✗ |
+| 61 | 393K / 372K | 420K / 401K | 361K / 345K | 366K / 352K | 363K / 351K | 330K / 318K | 371K / 359K | **6 / 7** | 7 / 7 | **5 / 5** ✓ |
+| 67 | 395K / 390K | 427K / 423K | 334K / 328K | 366K / 361K | 398K / 393K | 388K / 385K | 457K / 455K | **7 / 7** | 7 / 7 | **1 / 1** ✓ |
+
+| call | result | stamp |
+|---|---|---|
+| Pasted: within 5% on 21 / 21 | **13 / 21** | **DEAD** |
+| Pasted: picks the true best W on 3 / 3 | 2 / 3 | **DEAD** |
+| Mine: ≥ 18 / 21 within 5% | 13 / 21 | **DEAD** |
+| Mine: best W on ≥ 2 / 3 rings | 2 / 3 | **LIT** |
+| Mine: jump counts exact on all 21 | **21 / 21** | **LIT** |
+| Known-bad: average gaps miss the best W on ≥ 2 rings | picks 3, −1, −1 against true 0, 5, 1: **misses 3 / 3** | **LIT (noise)** |
+
+**Where it fails: 60 cells only, always too high.** The overshoot per run, divided by its jumps (plus the final "never" jump), is about 8–10K steps every time. So the jump price is wrong on 60; the tick count is right, since the jump counts are exact.
+
+**Mechanism, checked after the run** (`model/cal_nx55_60`, about 0.17M steps, AMBER):
+- On a ring with walls, a walled pair exits `when()` before the inverse is computed, so it costs about half a solve.
+- Measured nx(55) is **29,094 on 60 cells against 33,796 on 61**, which is 4.7K cheaper per jump at the start.
+- On 60, P ends at 20 with **every remaining pair walled**, so the later jumps are cheaper still.
+- That explains about half the overshoot directly. The rest is consistent with the walled share growing as P falls, but not yet measured.
+
+**Cost:** about **2.24M** VM steps in total, with the extraction at 1.66M. That is over the 0.5M brief and over my own 1.2M flag.

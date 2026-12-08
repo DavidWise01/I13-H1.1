@@ -1,0 +1,64 @@
+// machina v0+24: the cost model. Mirrors the hybrid step for step over each ring's trade ticks.
+// Calibrated (5 repeats, model/cal_*.out): c0 = 16878 (setup + report), c_tick = 4568.6, nx(P) = 1884 + 580.2 * P (settle check + pair solves); jump = nx(P) + c_tick.
+// Gaps (model/gaps_*.out): entry = tick * 100 + P after that tick's trades. P at start = 55. 60 ends frozen; 61 and 67 end at the floor.
+def idiv(I a, I b) { -> (a - a % b) / b }
+def nx(I P) { -> 1884 + 580.2 * P }
+I CT <- 4568.6
+I C0 <- 16878
+// mode 0 = real gaps; mode 1 = KNOWN-BAD every gap replaced by the ring's average gap
+def walk(I G, I n, I k, I W, I last, I P, I ticks, I jc, I jumps, I avg, I mode) {
+  if k >= n { -> [ticks, jc, jumps, P] }
+  I T <- idiv(G[k], 100)  I Pa <- G[k] % 100  I gap <- T - last  if mode == 1 { gap <- avg }
+  if W < 0 { -> walk(G, n, k + 1, W, T, Pa, ticks, jc + nx(P) + CT, jumps + 1, avg, mode) }
+  if gap <= W + 1 { -> walk(G, n, k + 1, W, T, Pa, ticks + gap, jc, jumps, avg, mode) }
+  -> walk(G, n, k + 1, W, T, Pa, ticks + W + 1, jc + nx(P) + CT, jumps + 1, avg, mode) }
+def cost(I G, I n, I W, I frozen, I mode) { I avg <- idiv(G[n - 1], 100) / n
+  I X <- walk(G, n, 0, W, 0, 55, 0, 0, 0, avg, mode)  I ticks <- X[0]  I jc <- X[1]
+  if frozen > 0 { jc <- jc + nx(X[3])  if W >= 0 { ticks <- ticks + W + 1 } }
+  -> [C0 + ticks * CT + jc, X[2]] }
+I WS <- [0 - 1, 0, 1, 2, 3, 5, 8]
+def best(I G, I n, I fr, I mode, I i, I bw, I bc) { if i >= 7 { -> bw } I c <- cost(G, n, WS[i], fr, mode)[0] if c < bc { -> best(G, n, fr, mode, i + 1, WS[i], c) } -> best(G, n, fr, mode, i + 1, bw, bc) }
+def within(I G, I n, I fr, I M, I i, I c) { if i >= 7 { -> c } I p <- cost(G, n, WS[i], fr, 0)[0]  I e <- (p - M[i]) / M[i]  if e < 0 { e <- 0 - e } if e <= 0.05 { -> within(G, n, fr, M, i + 1, c + 1) } -> within(G, n, fr, M, i + 1, c) }
+def jok(I G, I n, I fr, I J, I i, I c) { if i >= 7 { -> c } if cost(G, n, WS[i], fr, 0)[1] == J[i] { -> jok(G, n, fr, J, i + 1, c + 1) } -> jok(G, n, fr, J, i + 1, c) }
+I G60 <- [153, 255, 351, 449, 549, 646, 1144, 1243, 1538, 1637, 1837, 2535, 2732, 3825, 5020]
+I M60 <- [342277, 216454, 218467, 226354, 249472, 270161, 300046]
+I J60 <- [15, 7, 5, 4, 4, 3, 2]
+I PRED60_WM1 <- cost(G60, 15, 0 + (-1), 1, 0)[0]
+I PRED60_W0 <- cost(G60, 15, 0 + (0), 1, 0)[0]
+I PRED60_W1 <- cost(G60, 15, 0 + (1), 1, 0)[0]
+I PRED60_W2 <- cost(G60, 15, 0 + (2), 1, 0)[0]
+I PRED60_W3 <- cost(G60, 15, 0 + (3), 1, 0)[0]
+I PRED60_W5 <- cost(G60, 15, 0 + (5), 1, 0)[0]
+I PRED60_W8 <- cost(G60, 15, 0 + (8), 1, 0)[0]
+I WITHIN5_60 <- within(G60, 15, 1, M60, 0, 0)
+I JUMPS_EXACT_60 <- jok(G60, 15, 1, J60, 0, 0)
+I BESTW_MODEL_60 <- best(G60, 15, 1, 0, 0, 99, 99999999)
+I BESTW_AVGGAP_60 <- best(G60, 15, 1, 1, 0, 99, 99999999)
+I G61 <- [3955, 4153, 4753, 4951, 5548, 6647, 6848, 7244, 7536, 7617, 10207, 10700]
+I M61 <- [371907, 401118, 344728, 351786, 350804, 317743, 358714]
+I J61 <- [12, 11, 8, 7, 6, 3, 3]
+I PRED61_WM1 <- cost(G61, 12, 0 + (-1), 0, 0)[0]
+I PRED61_W0 <- cost(G61, 12, 0 + (0), 0, 0)[0]
+I PRED61_W1 <- cost(G61, 12, 0 + (1), 0, 0)[0]
+I PRED61_W2 <- cost(G61, 12, 0 + (2), 0, 0)[0]
+I PRED61_W3 <- cost(G61, 12, 0 + (3), 0, 0)[0]
+I PRED61_W5 <- cost(G61, 12, 0 + (5), 0, 0)[0]
+I PRED61_W8 <- cost(G61, 12, 0 + (8), 0, 0)[0]
+I WITHIN5_61 <- within(G61, 12, 0, M61, 0, 0)
+I JUMPS_EXACT_61 <- jok(G61, 12, 0, J61, 0, 0)
+I BESTW_MODEL_61 <- best(G61, 12, 0, 0, 0, 99, 99999999)
+I BESTW_AVGGAP_61 <- best(G61, 12, 0, 1, 0, 99, 99999999)
+I G67 <- [4555, 4753, 5353, 5551, 6151, 6348, 11644, 11832, 13228, 13332, 15316, 16300]
+I M67 <- [390452, 422823, 328131, 360693, 393255, 384857, 455489]
+I J67 <- [12, 11, 7, 7, 7, 5, 5]
+I PRED67_WM1 <- cost(G67, 12, 0 + (-1), 0, 0)[0]
+I PRED67_W0 <- cost(G67, 12, 0 + (0), 0, 0)[0]
+I PRED67_W1 <- cost(G67, 12, 0 + (1), 0, 0)[0]
+I PRED67_W2 <- cost(G67, 12, 0 + (2), 0, 0)[0]
+I PRED67_W3 <- cost(G67, 12, 0 + (3), 0, 0)[0]
+I PRED67_W5 <- cost(G67, 12, 0 + (5), 0, 0)[0]
+I PRED67_W8 <- cost(G67, 12, 0 + (8), 0, 0)[0]
+I WITHIN5_67 <- within(G67, 12, 0, M67, 0, 0)
+I JUMPS_EXACT_67 <- jok(G67, 12, 0, J67, 0, 0)
+I BESTW_MODEL_67 <- best(G67, 12, 0, 0, 0, 99, 99999999)
+I BESTW_AVGGAP_67 <- best(G67, 12, 0, 1, 0, 99, 99999999)
