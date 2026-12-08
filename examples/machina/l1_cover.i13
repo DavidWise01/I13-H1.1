@@ -1,0 +1,23 @@
+// machina v0+28: L1 as saved numbers. Walk (+1,+1,+1) from home on sides a x b x c until it returns; covers iff period = a*b*c.
+// A 2-D torus is run with c = 1.
+def walk(I a, I b, I c, I x, I y, I z, I n) { I x2 <- (x + 1) % a  I y2 <- (y + 1) % b  I z2 <- (z + 1) % c
+  if x2 == 0 { if y2 == 0 { if z2 == 0 { -> n + 1 } } } -> walk(a, b, c, x2, y2, z2, n + 1) }
+def covers(I a, I b, I c) { if walk(a, b, c, 0, 0, 0, 0) == a * b * c { -> 1 } -> 0 }
+I P_4x4 <- walk(4, 4, 1, 0, 0, 0, 0)
+I CELLS_4x4 <- 16
+I COVERS_4x4 <- covers(4, 4, 1)
+I P_3x3x5 <- walk(3, 3, 5, 0, 0, 0, 0)
+I CELLS_3x3x5 <- 45
+I COVERS_3x3x5 <- covers(3, 3, 5)
+I P_3x5x6 <- walk(3, 5, 6, 0, 0, 0, 0)
+I CELLS_3x5x6 <- 90
+I COVERS_3x5x6 <- covers(3, 5, 6)
+I P_3x5x11 <- walk(3, 5, 11, 0, 0, 0, 0)
+I CELLS_3x5x11 <- 165
+I COVERS_3x5x11 <- covers(3, 5, 11)
+I P_3x5x13 <- walk(3, 5, 13, 0, 0, 0, 0)
+I CELLS_3x5x13 <- 195
+I COVERS_3x5x13 <- covers(3, 5, 13)
+I P_3x7x11 <- walk(3, 7, 11, 0, 0, 0, 0)
+I CELLS_3x7x11 <- 231
+I COVERS_3x7x11 <- covers(3, 7, 11)

@@ -1425,3 +1425,31 @@ The COVERS values become 6 new rows on the page (L1a–L1f). The page goes from 
 - **C2:** the sweep catches **47 of 47**, and each copy fails **exactly one row, the altered one**.
 - **Known-bad, reversed (must stay silent):** the unaltered page gives **0** mismatches.
 - **Cost:** L1 is a few thousand steps. The sweep is 47 × about 5.6K ≈ 0.26M, so the total is **about 0.3M**, under the 0.5M estimate.
+
+## v0+28 result (2026-12-08)
+**L1 run:** `l1_cover.i13`, 47,449 VM steps. This is more than the "few thousand" in the call, because each walk runs twice, once for PERIOD and once inside `covers`.
+
+| sides | period | covers |
+|---|---|---|
+| 4 × 4 | 4 | 0 |
+| 3 × 3 × 5 | 15 | 0 |
+| 3 × 5 × 6 | 30 | 0 |
+| 3 × 5 × 11 | 165 | 1 |
+| 3 × 5 × 13 | 195 | 1 |
+| 3 × 7 × 11 | 231 | 1 |
+
+All six are exactly as called. Rows L1a–L1f are added to `BOUND.md`, and **L1 moves from AMBER to LIT**.
+
+| call | result | stamp |
+|---|---|---|
+| C1: six L1 rows confirm, page 47 / 47 | **47 / 47**, 5,608 steps | **LIT** |
+| C2: the sweep catches every altered row, each on its own row only | **47 / 47 caught exactly on their own row**; 263,624 steps for 47 checks (`sweep/sweep_table.txt`) | **LIT** |
+| Known-bad reversed: the unaltered page is silent | 0 mismatches | **LIT** |
+
+**Every value moved outside its row's tolerance was caught:**
+- 39 `eq` rows;
+- the `lt` bound tightened to 10⁻¹⁷;
+- the `ap` value moved by +1;
+- the 3 `agree` counts moved 30 → 29.
+
+**Total:** about **0.32M** VM steps, under the 0.5M brief.

@@ -11,7 +11,7 @@ One page. Each law is followed by its checkable rows. A row reads:
 
 ## Runners: one ring, swap-on-contact (L0–L5)
 - **L0, master:** a speed swap is a pass-through. Follow the speeds, not the runners.
-- **L1:** a torus needs coprime sides. **AMBER: not re-checkable from saved runs** (controls read, not saved).
+- **L1:** a torus needs coprime sides. A diagonal walk covers a × b × c iff lcm(a, b, c) = a · b · c. *(Was AMBER until v0+28; now saved as numbers.)*
 - **L2:** the beat is the ring size.
 - **L3:** two speeds meet iff gcd(Δv, N) divides their gap; benches = g / gcd(g, slower speed).
 - **L4:** a speed keeps a lane iff it divides N.
@@ -20,6 +20,12 @@ One page. Each law is followed by its checkable rows. A row reads:
 <!-- ROWS -->
 L0a | four runners, 0 L0 mismatches | sim4.out | L0_MISMATCHES | eq | 0 | LIT | v0+11 aa8b0ba
 L0b | unequal trade, L0 re-based at the trade: 0 misses | unequal.out | REBASED_MISMATCHES | eq | 0 | LIT | v0+12 14c4403
+L1a | 4x4 does not cover | l1_cover.out | COVERS_4x4 | eq | 0 | LIT | v0+28
+L1b | 3x3x5 does not cover | l1_cover.out | COVERS_3x3x5 | eq | 0 | LIT | v0+28
+L1c | 3x5x6 does not cover | l1_cover.out | COVERS_3x5x6 | eq | 0 | LIT | v0+28
+L1d | 3x5x11 covers | l1_cover.out | COVERS_3x5x11 | eq | 1 | LIT | v0+28
+L1e | 3x5x13 covers | l1_cover.out | COVERS_3x5x13 | eq | 1 | LIT | v0+28
+L1f | 3x7x11 covers | l1_cover.out | COVERS_3x7x11 | eq | 1 | LIT | v0+28
 L2 | beat of 4 runners on 60 is 60 | sim4.out | BEAT | eq | 60 | LIT | v0+11 aa8b0ba
 L3a | speeds 1&2: 1 bench | sim4.out | S12_NBENCH | eq | 1 | LIT | v0+11 aa8b0ba
 L3b | speeds 1&3: 2 benches | sim4.out | S13_NBENCH | eq | 2 | LIT | v0+11 aa8b0ba
@@ -89,7 +95,7 @@ R3 | pushed ring ends at 81.77% | ../keep_spinning/laws.out | Z_END_PCT | ap | 8
 <!-- /ROWS -->
 
 ## What the page can't see
-- **L1** was never saved as numbers.
+- **L1** was never saved as numbers until v0+28; it now has 6 rows.
 - **Several DEAD calls** stay in the per-issue READMEs, not on this page: the 5% cost promise on 70 cells, the self-setting wait, the ski-rental wait. This page binds what stands, not what fell.
 - **What the checker confirms:** the page agrees with the saved outputs.
 - **What it does not confirm:** it re-runs nothing, so it cannot catch a fault inside a saved run. Those were checked when each run was made, by its own control and its Python cross-check.

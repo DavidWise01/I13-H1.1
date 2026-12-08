@@ -180,4 +180,4 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 
 ## v0+27: bound (2026-12-08)
 - Every law above, plus the ring's three results, is bound in `BOUND.md` as 41 rows re-checked against saved outputs by `BOUND_check.i13`. **41 / 41.**
-- **L1 is the one law with no saved numbers (AMBER).**
+- **L1** was the one law with no saved numbers (AMBER) until v0+28, which added 6 rows. The page now has **47 rows, no amber**, and a tamper sweep caught all 47 single-row alterations.
