@@ -774,3 +774,22 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
 5. **CMD, LIT within a factor of 2, stamped AMBER.** The ring travels at 0.61 of Kelvin's thin-ring speed. This ring is not thin (a/R = 1.2), so the formula is outside its range, and the agreement is rough.
 
 **Flag on earlier results:** the ring-centre measure (ZC = SZA/SZB) is a plain average over a z-range that is periodic with period 2. The free frictionless ring travels upward at about 0.54 and crosses z = 2. Its "centre" then reads 1.50 → 1.22 → 0.88 → 0.38 as the ring wraps round. So the "rise to 1.4 and return to 1.0" read as a swing in v0+10–v0+14 may be partly this wrap artifact. Those readings move to **AMBER until re-measured with a periodic (circular) centre**.
+
+## v0+21 call (written before reading any series, 2026-12-08): the runners' laws, back on the ring
+**The brief:** carry L6 (Σv² only falls) and L7 (the total is conserved) from the runners to the fluid ring. Port the coarse ring, run 200 steps from the full ring, and expect three things: energy falls every step, J++ holds ∫G, and the held state is 81.77%. Known-bad: Arakawa leaks ∫G.
+
+**Flags, worked from first principles and from this folder:**
+1. **No port needed.** `ring_wide/wide.py` already generates the solver in our house language and runs it stage by stage.
+2. **Cost:** v0+20's 60-step runs took **71–82M VM steps each**, so 200 steps would be about 250M per scheme, not 2M. Everything below is answerable from the runs already saved (`q_cas_A/B/C`, `q_zero_4`). **200 steps is not run.** A longer free decay only goes further toward zero, which is not worth about 500M steps.
+3. **The 81.77% hold is a forced state.** It needs the push toward the target at strength κ = 4 and settles at κ/(κ + 0.9). A free ring has no push and decays: run B lost 70% of its energy in 60 steps. "Energy falls every step" and "holds at 81.77%" belong to two different runs.
+4. **∫G is not a physical invariant once friction acts at the walls.** Viscosity carries G out through the boundary (G is zero outside the interior). The L7 analogue is tested only at ν = 0.
+5. **The ∫G results are already measured** (v0+20: J++ 8 × 10⁻¹⁶, Arakawa 7.7 × 10⁻³). They are carried forward as a fact, **not** re-called as a prediction.
+
+**New calls, counted in the house language from the saved series:**
+- **C1, the L6 analogue:** free viscous ring (B: Arakawa, ν = 0.01, 60 steps). Energy falls on **every one of the 60 steps**.
+- **C1, known-bad (must make noise):** frictionless ring (A: ν = 0). With nothing to dissipate there is no Lyapunov function, so energy **rises on at least 1 step**.
+- **C2, the forced attractor:** strength 4 from rest (`q_zero_4`, 120 steps to t = 4.8).
+  - Energy **never falls** on the way up.
+  - It **never overshoots** its final level by more than 0.1%.
+  - It ends within ±0.2 points of 81.77% of E₀.
+  - **AMBER:** the earlier "no swing" was a reading, not a count.
