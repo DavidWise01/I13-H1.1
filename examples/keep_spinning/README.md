@@ -1016,3 +1016,19 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - **Next suspect:** the speed measure itself. The s³η-weighted centroid with a Voronoi split may count the other ring's vorticity tails (the tails meet near z ≈ 1.6–1.8).
 
 **Consequence:** a wider pipe was the proposed cure for a backflow at the cores that is not there. **Not buying it yet.**
+
+## v0+25 call (written before any run, 2026-12-08): check the measuring tape
+**Second tape:** for each saved snapshot (21 per run, P and L, NZ = 32), find the cell of largest vorticity ω = s·η inside each ring's half.
+- The halves are split against the previous peak positions, as before.
+- The peak is refined below one cell in z with the 3-point parabola through (j − 1, j, j + 1) on that cell's s-row: z* = z_j + H · (ω₋ − ω₊) / (2(ω₋ − 2ω₀ + ω₊)).
+- Each ring's speed is the **least-squares slope** of z* over the 21 snapshots (t = 0 … 0.8). Everything is computed in the house language.
+
+**Flag (first principles):** whole-cell peaks move in steps of H = 0.125. Over t = 0.8 that means a speed error of up to ≈ ±0.16, against speed differences of ≈ 0.01, so whole-cell tracking cannot decide the question. The sub-cell parabola is required.
+- The whole-cell slope is reported as a **noise check**: its scatter should be ≫ 0.01.
+
+**Calls:**
+- **K (calibration, the pasted known-bad):** on the lone ring, the peak-method speed is within **5%** of the centroid method's 0.442.
+- **Outcome A ("the slowdown is real"):** peak method gives back < lone and front < lone, as the centroid did.
+- **Outcome B ("it was the tape"):** peak method gives back > lone.
+- **My bet: A, AMBER.** The local push at the cores is +0.007 forward, which argues for B. But the radius changes (back contracting, front expanding) were measured by the same centroid weights, so the tape cannot be cleared in advance.
+- **N (noise check):** the whole-cell peak speeds differ from the sub-cell ones by more than 0.01 on at least one ring.
