@@ -916,3 +916,36 @@ Free ring, coarse grid, 60 steps (t = 2.4). Each run cost about 71–82M VM step
 
 **Trial** (`pair.py Ptrial 1`): 3.28M VM steps for start-up + 1 full step + 1 extra stage. That is about **2.2M per step**, against 1.35M on NZ = 16.
 - So **20 steps ≈ 45M per run, ≈ 90M for P + L.** This is over the 30–60M brief; it is stated now and run anyway, since the comparison needs both.
+
+## v0+23 result (2026-12-08)
+**Runs:**
+- `pair.py P 20`: 62,157,897 VM steps.
+- `pair.py L 20`: 62,042,867 VM steps.
+- Tracking (`pair_anal.i13`): 1,414,537 VM steps.
+- Total about **125.7M**, including the fit check and the trial. **Over the 90M estimate**: about 3.0M per step, not 2.2M.
+
+An independent Python recompute of the three speeds agreed to 6 digits.
+
+| | back ring (z = 1.0) | front ring (z ≈ 2.38) | lone ring |
+|---|---|---|---|
+| mean speed, t = 0–0.8 | **0.426** | **0.433** | **0.442** |
+| radius change, t = 0–0.8 | +0.0465 | +0.0639 | +0.0574 |
+| radius change relative to the lone ring | **−0.011** | **+0.0065** | — |
+
+- The gap between the rings goes 1.3825 → 1.3882: the front ring edges away.
+- The front ring's starting centre reads 2.382, not 2.4, because z = 2.4 is between grid rows (row 19.2).
+
+| call | result | stamp |
+|---|---|---|
+| C1: back > lone > front | **lone > front > back**: both rings slower than the lone ring, the back one slowest | **DEAD** |
+| C2: back shrinks and front grows, relative to the lone ring | −0.011 and +0.0065 | **LIT** (AMBER grid, 7 radial cells) |
+| Known-bad: the lone ring changes speed < 10% between halves | **19%** (0.489 → 0.394) | **DEAD**: no steady baseline |
+
+**Rethink (house rule):**
+1. **This is a ring in a pipe, not in space.** The solver's wall sits at s = 0.875, about 2× the ring radius (0.41), and z is periodic. In a closed periodic pipe the net axial flux through every cross-section is zero, so each ring's forward push near the axis is paid back by a **backflow near the wall**, and that is where the other ring's core (s ≈ 0.41–0.47) sits.
+   - Adding a second ring adds backflow, so both rings slow. The back ring, sitting in the front ring's near field, slows most.
+   - This is AMBER: a reading, not measured.
+2. **The radii moved the leapfrog way** (back contracts, front expands) even though the speeds did not. In open space, contraction is what speeds the back ring up. Here confinement outweighs it within t = 0.8.
+3. **The lone ring is not steady:** friction (ν = 0.01) and core spreading slow it 19% over the run. A "steady" control needs ν = 0, which costs the same.
+
+**What this means for "a toroidal fluid spinning in space":** the coarse solver models a ring in a **tube**. To test open-space behaviour, the radial wall must be much farther away: at least 4–5× the ring radius, so M ≈ 15–20 cells. On a 7-cell radius, confinement dominates.
