@@ -960,3 +960,28 @@ Total about **2.72M** VM steps. An independent Python tick sim reproduced every 
 - **Break-even:** about 4–5 ticks per event at this size. The clock pays off on sparse races (prime rings, the slow tail), not on crowded ones.
 
 **Waste:** the known-bad was capped at 300 ticks, but with trading off it can never reach the floor, so it ran the full 300 (1.38M steps). A cap of 60 would have said the same thing. About 1.1M steps wasted.
+
+## v0+21 call (2026-12-08), written before any run — the hybrid clock and a race that freezes
+**Hybrid rule:** tick while the last trade was ≤ 5 ticks ago. Otherwise make one L12 jump: solve every pair, jump to the earliest meeting, and trade.
+- If no pair can ever meet, stop and report **frozen**.
+- A trade resets the timer, so the hybrid goes back to ticking.
+- **Caps** (in code): 2,000 ticks + jumps for the hybrid; the tick sim's cap is set per run (below).
+
+**Flags:**
+1. **The start is not chosen yet.**
+   - Candidates: 12 runners with speeds 1…12, where speed k starts at **(k² + s·k) mod 60**, for s = 1…8.
+   - The search program `hsearch.i13` runs the hybrid on each and reports its verdict and trade count.
+   - **The first s that trades at least once and ends frozen is committed before any comparison run.** If none of s = 1…8 freezes, that is reported, and s widens to 16.
+2. **The pasted known-bad names the wrong method.** A pure clock cannot run past a freeze: its "never" stops it. Pure ticking (no finder) is the method that cannot tell it is frozen. So the known-bad is the tick sim, which must run on to its cap (freeze tick + 60) with no more trades.
+3. **Cost, worked out from the v0+20 measurements, before running:**
+   - On 61 cells a tick costs ≈ 4.6K steps and a jump ≈ 31K, with meetings ≈ 9 ticks apart.
+   - So the hybrid pays ≈ 5 ticks + 1 jump ≈ 54K per meeting, against the clock's 31K.
+
+**Calls:**
+- **C1:** the hybrid's trade log hash equals both pure methods' on the chosen 60-cell race. On 61 cells it equals v0+20's hash, **418631561**.
+- **C2:** on the chosen race, the hybrid and the clock both say **frozen**, and the tick sim's end state, put through the wall-finder, also says frozen.
+- **C3, cost:**
+  - **H-rec** (pasted): the hybrid is cheaper than the cheaper pure method, on both rings.
+  - **H-mine:** on 61 the hybrid costs **more** than the clock (≈ 54K vs 31K per meeting), so H-rec fails there. On the frozen 60-cell race the hybrid beats the tick sim, which cannot stop; against the clock, no call.
+  - The 61-cell pure costs are reused from v0+20 (tick 490,644; clock 371,611). They are not rerun.
+- **Known-bad:** the tick sim on the chosen race runs to its cap, with 0 trades after the freeze tick.
