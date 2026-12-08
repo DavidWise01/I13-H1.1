@@ -840,3 +840,26 @@ The last first-meeting is **23** on 31 cells, which is the pasted call's number,
 | 5 | 45 | 27 | 32 | 37 | 19 | 28 |
 
 Trade counts are in `clock.out`. **No race on 37 is predicted to settle at 23.** 5 races are predicted at the base tick of 45.
+
+## v0+18 result (2026-12-08)
+**Run cost:** `prime37.i13` 700,165 VM steps; with `clock.i13`, about **1.65M** in total.
+
+| call | result | stamp |
+|---|---|---|
+| Count flag: 16 races at tick 23, not 17 | 16 | **LIT** (the pasted figure was off by one) |
+| C1: first meetings 7, 8, 23, 23 on 31; 9, 9, 27, 28 on 37 | computed exactly | **LIT** |
+| The pasted "tick 23 = the last of the slow–fast first meetings" | true: the two gap-1 pairs (0 & 2, 1 & 3) both first meet at 23 | **LIT** |
+| The 4-runner system settles at 23 on 31 | 23 (4 trades) | **LIT** |
+| C2, the pasted "the other races are the ones the fifth runner re-times" | true by definition (a race is re-timed exactly when its tick differs from 23), so it predicts nothing; and the other group is **14** races, not 13 | **AMBER, void as a test** |
+| C3: the no-tick clock retrodicts 31 | 30 / 30 (tick and trades) | **LIT** |
+| C3: **the no-tick clock predicts 37 before the run** | **30 / 30** (tick and trades), against the tick sim run afterwards | **LIT** |
+| Known-bad: "the 23s stay at 23" fails on 37 | **0** races at 23 on 37 | **LIT (noise)** |
+| 37 cells: 0 walls, all 30 at the floor, total never slips | 30 / 30 | **LIT** |
+
+An independent Python re-simulation of the 37-cell tick sim gave 0 mismatches.
+
+**Seen, not called (AMBER):** the races that settle at the 4-runner tick do not always end with the 4-runner run's last trade.
+- **31 cells:** 10 of 16 end on pair 1 & 3, the same last trade as the 4-runner run. 6 end on pair 0 & 2 instead. Both gap-1 pairs meet at tick 23, and which one's trade comes last depends on the earlier history.
+- **37 cells:** 4 of 5 end on the 4-runner run's last pair, 0 & 3.
+
+So "tick 23" belongs to the ring and the starting gaps, not to any one pair of runners.

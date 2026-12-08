@@ -106,3 +106,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Prime-ring theorem:** on a prime number of cells every gcd is 1, so there are no walls, and every give-1 race settles exactly at its floor. **LIT:** 30 of 30 on 31 cells, all settled by tick 48.
   - Settle bound ≤ 31 × (Σ₀ − floor)/2: true, but loose by more than 5×.
 - **What remains AMBER:** the finder is checked only on 5 runners and on rings 30 and 31.
+
+## v0+18 test: the clock (2026-12-08)
+- **L11 (new): the clock needs no ticks.** On a prime ring, each tradeable pair's next meeting is t ≡ gap · Δv⁻¹ (mod N), by L0 and L3. Jumping from the earliest event to the next, and applying the ordered trades at each, reproduces the tick simulation exactly.
+  - **LIT:** 30 of 30 retrodicted on 31 cells.
+  - **LIT:** 30 of 30 **predicted before the run** on 37 cells, on both the settle tick and the trade count.
+- **Why 23 on 31:** a speed-5 runner gains 4 cells per tick on a speed-1 runner, and 4⁻¹ ≡ 8 (mod 31). A gap-1 pair therefore first meets at 8 × (−1) ≡ 23. On 37 cells, 4⁻¹ ≡ 28, so the same pairs meet at 9.
+- **Cost note:** the clock spends about 10 events per race where the tick sim spends up to 48 ticks. Its brute-force inverse costs more than it saves at this size; a table of inverses would fix that.
