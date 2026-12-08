@@ -1511,3 +1511,29 @@ Each retracted row checks that the number really was printed, so a retraction ca
 - A `dg` row's tolerance is computed in the house language from the digits written.
 
 **Two-ring thread: CLOSED AND BOUND.**
+
+## v0+33 call (2026-12-08): seal the evidence; lint, guard, two-line forgeries
+**Flags, written first:**
+1. **Concept: a checksum is not a seal against a careful forger.**
+   - C = Σ (i+1)·b_i mod p (p = 1,000,000,007) is an **error-detecting code**. Anyone can recompute it, so a forger who edits a file can also recompute and edit its row. The seal raises a forgery from **2 coordinated edits to 3**; it does not make one impossible.
+   - **Detection guarantees, from first principles:**
+     - **one changed byte at i:** Δ = (i+1)·δ, with 0 < (i+1) ≤ 1,565 and 0 < |δ| ≤ 255, both below p, and p prime, so Δ ≢ 0;
+     - **two bytes a, b swapped at i < j:** Δ = (j − i)(a − b) ≢ 0 whenever a ≠ b, which covers **any** swap of different bytes, not only neighbours;
+     - **two compensating edits can fool it.**
+   - **The tamper-proof seal already exists:** git stores every committed file under a **cryptographic content hash**, and each commit hash seals all of them. Recording the commit hash *outside the repo* is the real seal. That's a user action, recommended, not done here.
+2. **The brief's "other 46 rows" premise.** Besides R3, the only old row with a decimal is R2a, a **ceiling** (`lt 1e-9`). The other 45 are exact integers or counts, so there is nothing to twin. The upgrade becomes a **lint**: any `ap` row with no `dg` twin fails the guard.
+3. **Cost design.** Re-checksumming 22 KB inside every page check would multiply the sweep's cost by ~40×. So the seal gets **its own page, `SEAL.md`**, with its own checker. A known-bad on one file runs only that file's checksum.
+4. **The 8M cap and recursion depth.** The checksum recurses divide-and-conquer (depth ≈ log₂ n + 32), not one call per byte.
+5. **36 cited files** (34 row files plus 2 files the `agree` rows read inside the checker), **22,252 bytes**.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| S1 | 36/36 seal rows check; BOUND.md still 81/81 |
+| K1 | each of the 36 files, with one digit in its last line changed: its own row refuses (**36/36**) |
+| K2 | neighbour swap in one file: the weighted checksum refuses; **a plain byte-sum (control) accepts it** |
+| K3 | one-digit tamper of each seal row's value: refused (**36/36**) |
+| F2 | two-line forgery: 6 copies with 2 rows changed at once each report **MISMATCHES = 2, naming both** |
+| G | `bound_guard.py`: check + one-digit sweep + ap-without-dg lint + seal; exits non-zero on any failure; on the real tree it passes with R3 the one known, twinned exception |
+| cost | probe 1 file first. Estimate ≈ 15 steps/byte, so ~0.35M per full seal; K1 + K3 ≈ 2 more fulls; the guard re-runs the 0.73M sweep. **≈ 2–3M** |
