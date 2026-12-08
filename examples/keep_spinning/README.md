@@ -1419,3 +1419,24 @@ The whole-ring speeds reproduce v0+28 exactly (difference 0, 0).
 - v0+30's D3 percentages (37%, 4%).
 
 Both rested on a law that explains only **43%** of one ring's own slowdown on this grid, and whose slowdown is itself in question. The numbers stay as measurements; **their reading as explanations is withdrawn.** The thin-ring law is not a usable instrument on this grid (M = 7, core ≈ 2.4 cells) until something checks it at finer resolution.
+
+## v0+32 call (2026-12-08): does the ring slow, or only its wake? Soft-weighted centroids on the saved lone-ring tape
+**Flags, written first:**
+1. **Even powers count the wrong-signed swirl as heart.** The lone-ring tape has **832 of 4,704 cell values negative** (down to η = −1.08). ω² and ω⁴ would turn them positive and weight them. So for p > 1 the weight is **max(ω, 0)^p**.
+2. **Keep the whole-ring weight's s² factor.** The whole-ring centroid weights cells by ω·s² (impulse). The soft weights are **w = s²·max(ω,0)^p**, so the ladder differs from the whole ring only in p.
+   - **p = 1 is run signed** (w = s²·ω), so it must reproduce the whole-ring ratio 0.806 **exactly**. The brief's "within 0.05" becomes an exact regression.
+3. **Half-window SEs include curvature.** A decelerating ring is not a straight line inside each half, so the slope SE counts curvature as noise. That makes "SE ≤ 3× whole SE" a comparison between two curvature-inflated SEs. Both are printed; the call stands as written.
+4. **One rung added, p = 8,** to see whether the ratio levels off. If the rise with p keeps going, there is no clean "ring" value; if it plateaus, the plateau is the ring.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| W1 (brief) | p = 4 ratio in [0.93, 1.00], with SE ≤ 3× the whole-ring SE |
+| W2 | p = 1 (signed) reproduces 0.806414966 exactly (regression) |
+| W3 (brief) | ratio rises steadily with p (1 < 2 < 4) |
+| W4 (mine) | p = 4 and p = 8 agree within their SEs (a plateau = the ring's own speed ratio), and the plateau is **≥ 0.93** |
+| KB | p = 1 and p = 4 differ by more than their SEs combined; if not, the weighting can't see the wake |
+| grave | p = 4 below 0.90: the ring really slows, and "the shadow" (v0+31 AMBER) goes to the graveyard |
+
+**Cost:** price one track first; expect four tracks at ~0.8M each, **about 3.2M**.
