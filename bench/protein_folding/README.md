@@ -3778,3 +3778,42 @@ Calls committed before any run (`archive/ring/w50_calls.md`, df085fe). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35). 269: 2 families. 268: 5 families. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+151:** about 28 calls (15 waits). Runner: 7 long trips, ~11,300 s of runs on 2 cores. Polisher: 10 runs (4 known-bad). House-language referee ×12; book ×5 (2 name refusals, 1 duplicate refusal, 1 judge refusal, 1 seal). **Waste:** the pre-restart part of the batch.
+
+---
+## v0+152 (2026-12-08): the 270 is one tight island; trips from the new folds reach 269, not 270; equal cores at last
+
+Calls committed before any run (`archive/ring/w51_calls.md`, 537642e). Flagged reading: "the two new 269s" = the record's twin (`p269_01_w49_f7bf4_t0`) and the second-family 269 (`p269_w50_f2ac7_warm`). **Scored: (A) "beats 270" MISSED [DEAD]; "reaches 270" MISSED [DEAD]; "3 of 4 end at 268+" HELD (3 of 4) [LIT]. (B) "all 30 walk snapshots at 270" HELD; "20 of 30 distinct" HELD (29); "one family" HELD; "a 271" correctly unlikely (none) [LIT]. (C) pinning HELD, known-bad fired [LIT]. (D) every snapshot score logged HELD (4 of 4) [LIT].**
+
+### (A) Long trips (600 s hot at 0.28, 120 s cool, 900 s warm), each lane pinned to its own core
+| start | hot snapshot scores, in order | cooled | warm best |
+|---|---|---|---|
+| 270 thread t0 | 266 266 264 263 268 266 268 265 262 267 | 267 | 267 |
+| 270 thread t1 | 267 267 268 269 267 268 268 269 268 268 | 268 | **269** (a third 269 family: 86 beads from every known 269, 71 from the 270) |
+| 269 twin | 269 268 268 266 264 264 266 266 268 267 | 267 | 268 |
+| 269, second family | 269 268 269 269 269 269 269 269 269 269 | 269 | 269 (35 beads from the nearest known 269: same family) |
+- Both new 269s refereed LEGAL 269 and added to `archive/ring/plateau269/`. 269 now has 3 families.
+- No trip reached 270. The 270's own threads fell to 267 and 269. The fresh-fold rule [AMBER] did not hold here: these starts were siblings of records, not newcomers from other families.
+
+### (B) Cold walks (0.02, 300 s, 10 snapshots) from the three 270s [LIT]
+- All 30 snapshots and all 3 ends: 270. 29 of 30 snapshots are distinct folds. Walks went 16–25 beads from their starts.
+- **The 270 set (3 + 30 folds) has diameter 26 beads: one family, a tighter island than the 268's (49).**
+
+### (C) Fix: equal compute [LIT]
+- Each lane runs `taskset -c 0` or `taskset -c 1`, so every run has exactly one core all the time, whether or not the other lane is busy. Checked live: the pinned run showed affinity mask 2 (core 1 only); the known-bad, an unpinned run, showed mask 3 (both cores).
+- No analysis or polish ran on the cores while trips were running; scoring and polish waited until DONE.
+- Note: pinned runs write fewer thread files (one thread found nothing better than its start in some legs); scores are read from what exists.
+
+### (D) Fix: every snapshot score in the log [LIT]
+- New line: `TRIP-LOG: hot snapshot scores in order: …`. Known-good (20 s trip before launch) and all 4 real trips carry it. The table in (A) is copied from those lines, not rescored by hand.
+
+### Polish of the 270, after the trips (known-bad first: the double-dented 262) [LIT]
+| tool | known-bad gain | 270 gain |
+|---|---|---|
+| focused pairs at the tie (19 beads) | +5 | 0 (18.7 million re-threadings) |
+| pruned slice rebuild width 1 / 2 / 3, pieces ≤ 12 | +3 / +3 / +3 | 0 / 0 / 0 (none capped) |
+- With v0+151's single-window pass (gain 0), the 270 has now had every polishing tool.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35), 1 family (33 folds). 269: 3 families. 268: 5 families. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+152:** about 24 calls (12 waits). Runner: 3 × 300 s walks, 4 long trips, ~7,400 s of pinned runs. Polisher: 8 runs after the trips. House-language referee ×2. **Waste:** one launch failed (script not executable), relaunched at once.

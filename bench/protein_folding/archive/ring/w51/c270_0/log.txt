@@ -1,0 +1,4 @@
+codons (tries/accepted/better/no-change): U pull 71133821/251908/0/0 | C pull@H 71138177/0/0/0 | A regrow 71137839/409975/0/9048344 | G regrow@H 71147474/264146/0/9679773
+thread 0: start -270 best -270 | 284557312 tries, 926029 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w51/c270_0/end.json + archive/ring/w51/c270_0/end.line
