@@ -2,7 +2,7 @@ WORKFLOW.ascii · THE RING THREAD · 300 beads (152 sticky) in a 512-cell box ·
 LEGEND  [LIT] measured and checked   [AMBER] built or suggested, not settled   [DEAD] disproven   (C) caught by a control   (P) caught by a person
 
 TRACK 1 · BOXES ~~> same 512 cells, different shapes
-  32x4x4 ring 257 (I-13 legal) [LIT] ~~> fair race 3x300 s: dead heat 245/244/243 [LIT] ~~> 3x900 s: ring pulls clear [LIT]
+  32x4x4 ring 257 (house-language legal) [LIT] ~~> fair race 3x300 s: dead heat 245/244/243 [LIT] ~~> 3x900 s: ring pulls clear [LIT]
   ~~> 6x900 s: every ring run beats every cube run, 1 in 924 [LIT] ~~> 16x4x8 level with 32x4x4 (p 0.19) [AMBER]
   ~~> thin 64x4x2 / 32x2x8: 5 neighbours, ceiling 226; best 188 / 194 [LIT] ~~> "fewer end faces always wins" [DEAD]
 
@@ -12,7 +12,7 @@ TRACK 2 · WHY THE RING WINS ~~> film it
 
 TRACK 3 · THE LADDER ~~> warm to 0.40, settle, repeat
   single-tie family: 257 -> 263 -> 265 -> 267 (BOOK 30, 31, 32) [LIT] ~~> 18 warm runs from 267s: no climb [LIT]
-  two-tie family: 251 -> 256 -> 259 -> 261 (I-13 legal) [LIT] ~~> 4 warm runs from the 261: no climb [LIT]
+  two-tie family: 251 -> 256 -> 259 -> 261 (house-language legal) [LIT] ~~> 4 warm runs from the 261: no climb [LIT]
   cube 256 warmed x3: never moves [LIT] ~~> shoves (kick 6) from ten 267s: 258-265 [LIT]
   plateaus: 11 + 30 walked 267s, 3 + 30 walked 261s; cold walks 30/30 at the top, none above [LIT]
 
@@ -24,7 +24,7 @@ TRACK 4 · THE STRIPE ~~> a lamella of plain beads, held by ties
   ~~> tie at bead 95: refused 3 runs, tombstoned [DEAD] ~~> tie at 288: 148:4, ruled out by sums [LIT]
 
 TRACK 5 · TOOLS ~~> each with a known-bad that must make noise
-  ring referee in I-13 + book v0.1 (bad claims refused every time) (C) ~~> runner thin boxes (hang caught by P, fixed)
+  ring referee in the house language + book v0.1 (bad claims refused every time) (C) ~~> runner thin boxes (hang caught by P, fixed)
   ~~> windows_any (dent 255 -> +2) (C) ~~> --wall / --split rewards: bias only, true score untouched
   ~~> stripe_tools inside/around counts (old mistake replayed: 35/35 caught) (C) ~~> pair --focus (double dent 262 -> +5) (C)
 
