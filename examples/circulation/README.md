@@ -69,3 +69,31 @@ Data: the saved lone-ring tape (`../keep_spinning/law.i13` carries it as `EL`: �
 2. **Why so fast:** this is not a thin ring. Its core (σ ≈ 0.30) is **0.7 of its radius** (R ≈ 0.42), and **17% of its circulation sits in the cells next to the axis**. A fat ring overlapping its own mirror loses circulation to it at a rate the brief's √(νt) ≈ 0.09 argument misses entirely.
 3. **The magnitude is grid-bound (AMBER).** The discrete axis flux reads η at the first cell (s = H) as η at the axis. That is a first-order stand-in, and it is 4× my continuum estimate. The mechanism and the budget are LIT; the rate on a finer grid is open.
 4. **Back-link:** the speed law's Γ term (v0+31) was real circulation loss. But it came from a fat ring overlapping its mirror, the regime (σ/R ≈ 0.7) where the thin-ring law does not apply. That is another reason the law stays withdrawn.
+
+## v1 call (2026-12-08): how much of the loss rate is the grid? Axis value extrapolated from the saved tape
+**Flags, written first:**
+1. **What the solver's axis flux really is.** At the axis face the solver computes (q₀ − 0)/(H·H/2) with q = s²η, which is exactly **2η(H)**. The continuum flux is **2η(0)**: with ω ≈ a·s near the axis, (1/s)∂(sω)/∂s → 2a = 2η(0). So the grid's stand-in is the first cell's η, and the ratio (true / solver) = **η(0)/η(H)**.
+2. **Fit in s², not s.** ω_θ is odd across the axis, so η = ω/s is **even**: η(s) = a + b·s² + c·s⁴ + … A general quadratic in s (the brief's "fit η across three cells") adds an odd term the physics forbids. Three estimates, all reported, with their spread as the honest uncertainty:
+   - **E2:** a + b·s² through cells 0 and 1 (the main estimate);
+   - **E3:** a + b·s² + c·s⁴ through cells 0, 1, 2;
+   - **Q (the brief's):** a + b·s + c·s² through cells 0, 1, 2. Printed, not trusted.
+3. **The brief's second call is not independent.** If the second-order flux is a fraction f of the first-order one, a budget built from it is off by (1 − f) by construction. "Residual > 20%" just restates "f < 0.8". It is kept as arithmetic, not as a test.
+4. **The ring is not Gaussian.** It is a compact vortex with swirl (`wide.INIT_RING`), so no Gaussian shortcut. **My guess from the shape:** η grows from the axis toward the core, so η(0) < η(H). **f between 0.45 and 0.80**, i.e. a true loss of about 7–13% instead of 16%. The brief said 25–60%.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| A1 (brief) | f = flux(E2)/flux(solver), summed over 20 steps, in **[0.25, 0.60]** |
+| A1' (mine) | f in **[0.45, 0.80]** |
+| A2 | E2 and E3 agree within 10% (the even fit is stable); Q differs from E2 by more than they differ from each other |
+| A3 (brief, arithmetic) | the E2-based budget misses closure by 1 − f; printed only |
+| KB-silent | planted constant η: **E2 − first cell = 0 exactly** |
+| KB-noise | planted η = a + b·s² (a = 3, b = 5): E2 returns **a to 1e-9**, and first cell − E2 = **b·H² = 0.078125** exactly. The brief's 1% bar is too loose for an exact-form fit. |
+
+**Upgrades, same issue:**
+- **Budget banner:** `run_loud.py` gains a budget mode. A first line `!!! BUDGET OPEN: residual …` when |CLOSURE_RESIDUAL_FRAC| > 1%, else `BUDGET CLOSED: residual …`. Applied to `budget.out` before sealing it.
+- **σ/R printed:** the new program prints SIGMA_OVER_R at steps 0 and 20 (whole-ring and core R). The σ and R values are pasted from `law.out` and the ratio is computed here.
+- **Bind:** closure 0.35%, axis share 99.5%, Γ ratio 0.842 → three BOUND rows; `budget.out` sealed as S43. Guard, re-seal, hook.
+
+**Cost:** probe on one snapshot, then ~0.15M; binding ~1.5M (guard runs dominated by re-checking BOUND.md's seal).
