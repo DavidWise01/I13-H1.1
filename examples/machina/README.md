@@ -1148,3 +1148,33 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 **Waste:**
 - About 1.5M of calibration overrun (50 repetitions where 5 would do).
 - The adaptive idea itself, about 1.4M across 4 runs. That is not waste in the sense of a bug; it is the price of a wrong model, which this run was built to test.
+
+## v0+24 call (2026-12-08), written before any run — a cost model from the gaps
+**The model, mirroring the hybrid step for step:**
+- Start with last = 0 and P = the starting count of tradeable pairs.
+- For each next distinct trade tick T, the gap is g = T − last:
+  - W = −1: one jump.
+  - g ≤ W + 1: g ticks.
+  - Otherwise: (W + 1) ticks, then one jump.
+- Then set last = T and P = the count after T's trades.
+- **End of race:**
+  - floor: stop (the settle check runs before each step);
+  - frozen: (W + 1) ticks, then one jump that finds "never" (with W = −1, that jump alone).
+- **Cost** = c₀ + ticks · c_tick + Σ jumps J(P), with J(P) = a + b · P.
+
+**Inputs, all measured before the model runs, 5 repeats each:**
+- `cal_*.i13`: c₀ (setup + report), c_tick (one hybrid tick step, settle check included), and J at P = 55 and P = 0, which give a and b.
+- `gaps_*.i13`: one tick-sim pass per ring that records each distinct trade tick and P after it.
+
+**Flags:**
+1. **The model needs P after every trade, which no earlier run recorded.** So `gaps_*` reruns the tick sim once per ring, at about 1.2M steps, which **breaks the 0.5M budget**. Stated now, before running.
+2. **v0+23's c_tick (3,708) was too low.** Its loop left out the settle check (`floorok`) that the hybrid runs before every step. The new calibration copies the hybrid step exactly.
+
+**Calls (the 21 targets are the v0+22 and v0+23 measured costs):**
+- **Pasted:** the model is within 5% on **21 of 21** and picks the true best W on **3 of 3** rings.
+- **Mine:**
+  - **≥ 18 of 21** within 5%.
+  - The best W picked on **≥ 2 of 3** rings. The 61-cell curve is bumpy, with 3 waits within 1% of one another, so a 5% model can mis-rank them.
+  - **Jump counts** predicted exactly on all 21 runs, an independent check.
+- **Known-bad:** the same model with every gap replaced by its ring's average gap must miss the best W on **≥ 2** rings.
+  - Prediction: average gaps of about 3.3, 8.9 and 14.8 ticks against a jump of about 9 ticks give W = 3+ on 60, 8 on 61, and −1 or 0 on 67, against true bests of 0, 5 and 1. **It misses all 3.**
