@@ -3515,3 +3515,25 @@ Calls committed before any run (`archive/ring/w40_calls.md`, aecf3b0). **Scored:
 - Known-bad replaying the v0+139 slip, over 56 ring folds: **35 crossings of 1-slice stripes use one bead inside; all 35 have "PP" within the 3-bead margin around.** The two counts disagree in every case — exactly how the wrong rule looked true. (v0, on a 12-fold sample, found no such crossing and could not fire; widened to the archive in v0.1.)
 
 **LEDGER v0+141:** about 13 calls (5 waits). Runner: 6 × 900 s on 2 cores, three rounds. I-13 ×2 (259, 261). Python: stripe_tools + the known-bad over 56 folds. **Waste:** the first known-bad sample was too small to fire.
+
+---
+## v0+142 (2026-12-08): every ladder has stalled; both families sit on plateaus; bead-95 steering retired
+
+Calls committed before any run (`archive/ring/w41_calls.md`, 7152829). **Scored: (A) "the 261 passes 263" MISSED; "reaches 267+" MISSED. (B) "a never-warmed fold climbs 3+" MISSED. (C) retirement done.**
+
+### Concept check before running
+- The 267 plateau's 3 families (v0+134): families 1 and 2 had each been warmed already (12 runs, v0+132/133). Only family 3 (`8df40080`) never had been. Warming the others again would have repeated spent work; skipped.
+
+### (A) Three more rungs from the 2-tie 261 (heat 0.40, 900 s; 4 runs) [LIT · stall]
+- Best of every run: 261, the start. Away bests 258–261.
+- **The 261 has twins:** two other 261 folds, 36 and 42 beads from it (6 and 2 ties). Saved in `archive/ring/plateau261/`. The 2-tie family has its own plateau, as the 267 does.
+
+### (B) Folds never warmed [LIT · no climb]
+- Family 3 of the 267 plateau (`8df40080`): best 267, the start. One away fold is a **new 267** (`2ac71990`, 68 beads from the start): **the 267 plateau now holds 11.**
+- The bead-95 settle's 257: best 257, the start (away folds 257, 4–7 ties).
+
+### (C) Bead-95 steering retired [graveyard/steer_bead95.md]
+- Three runs refused it; the control at 222 always worked. Leading guess: a split at 95 leaves 48 sticky beads on one side (32 : 68), too few to hold a stripe.
+
+### Where this leaves the warm-and-settle ladder
+- It lifted the single-tie family 257 → 263 → 265 → 267 and the 2-tie family 256 → 259 → 261, then stopped both. 18 warm runs from the 267 plateau and 4 from the 261 have not climbed. Each family's top is a plateau the ladder can walk along but not up [LIT for these runs].
