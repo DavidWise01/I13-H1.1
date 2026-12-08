@@ -1,0 +1,2 @@
+slice 11: capped at 200000000 combinations
+contacts 267 | windows 1 | re-threadings 200000000 | best gain -4 | ties 0

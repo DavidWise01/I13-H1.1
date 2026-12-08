@@ -1,0 +1,6 @@
+codons (tries/accepted/better/no-change): U pull 92258343/307277/20/0 | C pull@H 92281194/46/10/0 | A regrow 92271282/992121/181/12605026 | G regrow@H 92267452/702318/168/14107371
+codons (tries/accepted/better/no-change): U pull 92354517/301439/17/0 | C pull@H 92378208/48/14/0 | A regrow 92368844/989795/190/12523709 | G regrow@H 92374014/690025/170/14020629
+thread 0: start -267 best -267 | 369078272 tries, 2001762 accepted
+thread 1: start -267 best -267 | 369475584 tries, 1981307 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w44/warmwalk/leg3/b.json + archive/ring/w44/warmwalk/leg3/b.line

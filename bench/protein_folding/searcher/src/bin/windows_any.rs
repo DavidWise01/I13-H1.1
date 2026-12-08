@@ -108,7 +108,9 @@ fn main() {
         let lmax: usize = a[4].parse().unwrap();
         // v0.3 (same day): "slice LMAX WIDTH" rebuilds a band of WIDTH adjacent slices starting at each X.
         let wid: i32 = if a.len() > 5 { a[5].parse().unwrap() } else { 1 };
-        let xs: Vec<i32> = (0..bx()[0]).collect(); let lx = bx()[0];
+        // v0.4 (2026-12-08): env SLICE_X picks one band start; env SLICE_CAP raises the per-band cap (default 20 million).
+        let xs: Vec<i32> = match std::env::var("SLICE_X") { Ok(v) => vec![v.parse().unwrap()], Err(_) => (0..bx()[0]).collect() }; let lx = bx()[0];
+        let capv: u64 = std::env::var("SLICE_CAP").ok().and_then(|v| v.parse().ok()).unwrap_or(20_000_000);
         for &x in &xs {
             let mut runs: Vec<(usize, usize)> = Vec::new(); let mut i = 1;
             let inb = |c: usize| (xyz(c).0 - x).rem_euclid(lx) < wid;
@@ -128,9 +130,9 @@ fn main() {
                     rec(w, grid, pos, runs, orig, k + 1, inw, beads, old, best, tried, ties, bestpos, ch, cap);
                     for i in s..e { grid[pos[i]] = -1; } for (kk, i) in (s..e).enumerate() { pos[i] = orig[k][kk]; grid[orig[k][kk]] = i as i32; } }
             }
-            let mut cap: u64 = 20_000_000;
+            let mut cap: u64 = capv;
             rec(&w, &mut grid, &mut pos, &runs, &orig, 0, &inw, &beads, old, &mut best, &mut tried, &mut ties, &mut bestpos, false, &mut cap);
-            if cap == 0 { eprintln!("slice {}: capped at 20 million combinations", x); }
+            if cap == 0 { eprintln!("slice {}: capped at {} combinations", x, capv); }
             for &i in &beads { inw[i] = false; } }
     } else if a[3] == "triple" {
         let l3: usize = a[4].parse().unwrap();

@@ -3576,3 +3576,25 @@ Calls committed before any run (`archive/ring/w43_calls.md`, 0851186). **Scored:
 - **Gain 0 on the 267 and the 261 at widths 1, 2 and 3** (up to ~40 million combinations a fold). At width 3 one band per fold hit the cap (not fully searched); at width 2 one band of the 261 did.
 - Known-bad: the 267 dented at two windows (262): **+3 at every width** (not the full +5: each dent spans two slices; the pair mode of v0+143 gets all 5).
 - Width 1 is small (~1,300 combinations): a single slice's pieces are short and pinned at both ends.
+
+---
+## v0+145 (2026-12-08): the 267 plateau is at least four islands; the wide ring climbs to 258; the capped bands, honestly
+
+Calls committed before any run (`archive/ring/w44_calls.md`, 52caec9). **Scored: (A) "within 30 beads of another family" MISSED (66 nearest); "dips and recovers" HELD; "above 267" correctly unlikely. (B) "still gain 0" HELD where it finished (1 of 3 bands); 2 bands still capped. (C) "the wide ring passes 257" HELD (258); "passes 267" correctly unlikely.**
+
+### (A) Warm walk from the record 267 (heat 0.15, three 600 s legs, 99 snapshots) [LIT]
+- **98 of 99 snapshots at 267 (one at 266), none above.** Heat 0.15 barely dents a fold this tight.
+- **The 267 plateau now has 4 families** at the 50-bead linkage of v0+134: the eleventh fold (`2ac71990`, v0+142) sits apart from the rest. The walk stayed within 18 beads of its own family (nearest approach 1) and came no closer than **66, 92 and 93 beads** to the other three.
+- At heat 0.15 the families are separate islands; whether a hotter walk joins them is open [AMBER].
+
+### (B) The capped bands, rerun one at a time (`windows_any` v0.4: env `SLICE_X`, `SLICE_CAP`) [LIT, partial]
+- Regression with the default cap: identical (267, width 2: 699,548 re-threadings, gain 0).
+- 261, width 2, band at slice 13: **finished, 191.5 million combinations, gain 0** (best −2).
+- 261 width 3 (slice 12) and 267 width 3 (slice 11): **still capped at 200 million**, no gain within (best −2, −4). These two bands are not fully searched; finishing them needs shorter pieces or a smarter search.
+
+### (C) The wide ring 16 × 4 × 8, given the ladder (heat 0.40, 900 s rungs, from its 253) [LIT]
+- Rung 1: 253 (no climb). Rung 2: **254**. Rung 3: **258**. **I-13: LEGAL = 1, CONTACTS = 258.** Archived `best_ring16x4x8_258.json`.
+- Shape: two sticky blocks (slices 5–7, 10–12; 32 cells a slice) with a dip at slices 8–9 (6 and 9 sticky) — a stripe forming, not yet clean.
+- The wide ring climbs on the same ladder; it is 9 behind the 32 × 4 × 4's 267, from three rungs.
+
+**LEDGER v0+145:** about 13 calls (5 waits). Runner: 3 × 600 s walk legs, 3 × 900 s rungs. Polisher: ~590 million slice combinations in three bands. I-13 ×1 (258). **Waste:** one wait overran its call; a restart, absorbed by the legs.
