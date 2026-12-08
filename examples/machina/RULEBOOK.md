@@ -158,3 +158,12 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **It fails on the ring with walls, 60 cells (0 of 7):** a jump there costs less, because a walled pair skips the inverse. **AMBER:** measured at P = 55, the gap explains about half the error.
 - **Fix for next time:** price a jump by its counts of walled and unwalled pairs, not by P alone.
 - **The average gap is not enough.** **LIT:** replacing the gaps with their mean missed the best W on all 3 rings. The order and spread of the gaps carries the answer.
+
+## v0+25 test: pricing the walls (2026-12-08)
+- **L14 (new): the hybrid's cost is predictable from its trace.**
+  - Cost = c₀ + ticks · c_tick + Σ jumps (a + b_open · open + b_wall · walled + c_tick).
+  - Every constant is measured on the ring it prices.
+  - **LIT:** 60 cells, 7 of 7 within 1.1%, true best W picked.
+  - **LIT:** prime rings, 13 of 14 within 5% (v0+24).
+- **Walled pairs cost 0.58 of an open pair**, because they skip the inverse. On composite rings, open pairs are also cheaper than on primes, since the inverse is taken mod N/g.
+- **Retracted** (from v0+24 AMBER): "walled pairs at the start explain half the 60-cell error". The start has none.

@@ -1,0 +1,34 @@
+// machina v0+25: the cost model on 60 cells with walled pairs priced separately.
+// Calibrated on 60 cells (model/c60_*): c0 = 14558, c_tick = 4526.6, nx = 2472.6 + 430.9 * open + BW * walled (BW = 249.6; known-bad BW = 430.9).
+// Gaps (model/gaps_60w.out): entry = tick * 10000 + open * 100 + walled. Start: open 55, walled 0. Ends frozen.
+def idiv(I a, I b) { -> (a - a % b) / b }
+I CT <- 4526.6
+I C0 <- 14558
+def nx(I o, I w, I bw) { -> 2472.6 + 430.9 * o + bw * w }
+def walk(I G, I k, I W, I last, I o, I w, I ticks, I jc, I jumps, I bw) {
+  if k >= 15 { -> [ticks, jc, jumps, o, w] }
+  I T <- idiv(G[k], 10000)  I r <- G[k] % 10000  I oa <- idiv(r, 100)  I wa <- r % 100  I gap <- T - last
+  if W < 0 { -> walk(G, k + 1, W, T, oa, wa, ticks, jc + nx(o, w, bw) + CT, jumps + 1, bw) }
+  if gap <= W + 1 { -> walk(G, k + 1, W, T, oa, wa, ticks + gap, jc, jumps, bw) }
+  -> walk(G, k + 1, W, T, oa, wa, ticks + W + 1, jc + nx(o, w, bw) + CT, jumps + 1, bw) }
+def cost(I G, I W, I bw) { I X <- walk(G, 0, W, 0, 55, 0, 0, 0, 0, bw)  I ticks <- X[0]  I jc <- X[1] + nx(X[3], X[4], bw)
+  if W >= 0 { ticks <- ticks + W + 1 } -> C0 + ticks * CT + jc }
+I WS <- [0 - 1, 0, 1, 2, 3, 5, 8]
+I M <- [342277, 216454, 218467, 226354, 249472, 270161, 300046]
+def within(I G, I bw, I i, I c) { if i >= 7 { -> c } I e <- (cost(G, WS[i], bw) - M[i]) / M[i]  if e < 0 { e <- 0 - e } if e <= 0.05 { -> within(G, bw, i + 1, c + 1) } -> within(G, bw, i + 1, c) }
+def best(I G, I bw, I i, I bwv, I bc) { if i >= 7 { -> bwv } I c <- cost(G, WS[i], bw) if c < bc { -> best(G, bw, i + 1, WS[i], c) } -> best(G, bw, i + 1, bwv, bc) }
+I G <- [13518, 22827, 32328, 42524, 52425, 61630, 111430, 121429, 150632, 160631, 180631, 251124, 270824, 380322, 500020]
+I PRED_WM1 <- cost(G, 0 + (-1), 249.6)
+I PRED_W0 <- cost(G, 0 + (0), 249.6)
+I PRED_W1 <- cost(G, 0 + (1), 249.6)
+I PRED_W2 <- cost(G, 0 + (2), 249.6)
+I PRED_W3 <- cost(G, 0 + (3), 249.6)
+I PRED_W5 <- cost(G, 0 + (5), 249.6)
+I PRED_W8 <- cost(G, 0 + (8), 249.6)
+I WITHIN5 <- within(G, 249.6, 0, 0)
+I BESTW <- best(G, 249.6, 0, 99, 99999999)
+I KNOWNBAD_WITHIN5 <- within(G, 430.9, 0, 0)
+I KNOWNBAD_BESTW <- best(G, 430.9, 0, 99, 99999999)
+I KNOWNBAD_WM1 <- cost(G, 0 + (-1), 430.9)
+I KNOWNBAD_W0 <- cost(G, 0 + (0), 430.9)
+I KNOWNBAD_W8 <- cost(G, 0 + (8), 430.9)

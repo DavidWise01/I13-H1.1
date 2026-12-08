@@ -1243,3 +1243,48 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
   - **Best W ∈ {0, 1}.**
   - **b_wall < ½ · b_open:** a walled pair skips the second extended-Euclid call and the multiply.
 - **Known-bad:** walled priced as open gives **≤ 1 of 7** within 5%.
+
+## v0+25 result (2026-12-08)
+**Calibration on 60 cells** (`model/c60_*`, 5 repeats; each built state minus its own setup-and-report run):
+
+| state | open | walled | nx per jump |
+|---|---|---|---|
+| open36 | 36 | 0 | 17,984.6 |
+| wall36 | 0 | 36 | 11,457.6 |
+| open20 | 20 | 0 | 11,090.6 |
+
+- **Solved:** a = 2,472.6, b_open = 430.9, **b_wall = 249.6**, so b_wall / b_open = **0.58**.
+- c_tick = 4,526.6 on 60 cells, and c₀ = 14,558 (from v0+24's `cal_base_60`).
+
+**Extraction** (`model/gaps_60w`, 394,277 steps; the hash matches the earlier runs, 207440973):
+- At the start: **open 55, walled 0**.
+- After the trade ticks, as (open, walled):
+
+| tick | 1 | 2 | 3 | 4 | 5 | 6 | 11 | 12 | 15 | 16 | 18 | 25 | 27 | 38 | 50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (open, walled) | (35, 18) | (28, 27) | (23, 28) | (25, 24) | (24, 25) | (16, 30) | (14, 30) | (14, 29) | (6, 32) | (6, 31) | (6, 31) | (11, 24) | (8, 24) | (3, 22) | **(0, 20)** |
+
+**Model** (`model/model60w`, 50,650 steps; the arithmetic is re-checked in Python, identical):
+
+| W | −1 | 0 | 1 | 2 | 3 | 5 | 8 |
+|---|---|---|---|---|---|---|---|
+| model | 338.7K | 218.7K | 219.9K | 226.7K | 249.4K | 268.7K | 296.7K |
+| measured | 342.3K | 216.5K | 218.5K | 226.4K | 249.5K | 270.2K | 300.0K |
+| error | −1.1% | +1.0% | +0.6% | +0.2% | −0.0% | −0.5% | −1.1% |
+
+| call | result | stamp |
+|---|---|---|
+| Pasted: ≥ 6 of 7 within 5% on 60 | **7 / 7**, every one within 1.1% | **LIT** |
+| Pasted: picks the true best W = 0 | W = 0 | **LIT** |
+| Mine: ≥ 5 of 7, best W ∈ {0, 1} | 7 / 7, W = 0 | **LIT** |
+| Mine: b_wall < ½ · b_open | 0.58 | **DEAD** |
+| 61 / 67 unchanged | unchanged by construction (no walled pairs) | not a test |
+| Known-bad: walled priced as open gives ≤ 1 of 7 | **1 / 7**, and it picks W = 1, which is wrong | **LIT (noise)** |
+
+**Correction to v0+24's AMBER mechanism:**
+- **What v0+24 said:** "walls explain about half the overshoot, measured at the start."
+- **What this run found:** the 60-cell start has **0 walled pairs**. The cheaper first jump on 60 (29.1K vs 33.8K on 61) comes from cheaper arithmetic for **open** pairs on a composite ring: when g > 1, the inverse is taken mod N/g, which is smaller.
+- **Where the walls do matter:** after the first trade, **18 of 53** tradeable pairs are walled. From tick 6 on, walled pairs outnumber open ones, and by tick 50 all 20 are walled.
+- So the v0+24 mechanism was **half right for the wrong reason**. **Retracted:** "walled pairs at the start explain half the error." **Kept, now LIT:** walled pairs are cheaper (b_wall / b_open = 0.58), and they dominate the later jumps.
+
+**Cost:** about **0.83M** steps in total (calibrations 0.39M, extraction 0.39M, model 0.05M), against the 0.6M brief.
