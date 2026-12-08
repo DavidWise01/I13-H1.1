@@ -1,0 +1,50 @@
+// machina v0+23: fixed-wait HYBRID W = 5, 67 cells (prime, new), k^2 start.
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def absd(I a, I b) { if a > b { -> a - b } -> b - a }
+def idiv(I a, I b) { -> (a - a % b) / b }
+def eg(I a, I b) { if b == 0 { -> [a, 1, 0] } I E <- eg(b, a % b) -> [E[0], E[2], E[1] - idiv(a, b) * E[2]] }
+def tr(I S, I i, I j) { if S[2 * i] != S[2 * j] { -> S } I a <- S[2 * i + 1]  I b <- S[2 * j + 1]
+  if absd(a, b) < 2 { -> S } if S[39] < 1 { -> S }
+  S[32] <- S[32] + 1  S[33] <- S[35]  S[34] <- (31 * S[34] + S[35] * 10000 + i * 100 + j) % 1000000007
+  if a > b { S[2 * i + 1] <- a - 1  S[2 * j + 1] <- b + 1 -> S }
+  S[2 * i + 1] <- a + 1  S[2 * j + 1] <- b - 1 -> S }
+def trs(I S, I i, I j) { if i >= S[31] - 1 { -> S } if j >= S[31] { -> trs(S, i + 1, i + 2) } -> trs(tr(S, i, j), i, j + 1) }
+def adv(I S, I k, I dt) { if k >= S[31] { -> S } S[2 * k] <- brace(S[2 * k] + S[2 * k + 1] * dt, S[30]) -> adv(S, k + 1, dt) }
+def mxk(I S, I k, I m) { if k >= S[31] { -> m } if S[2 * k + 1] > m { -> mxk(S, k + 1, S[2 * k + 1]) } -> mxk(S, k + 1, m) }
+def mnk(I S, I k, I m) { if k >= S[31] { -> m } if S[2 * k + 1] < m { -> mnk(S, k + 1, S[2 * k + 1]) } -> mnk(S, k + 1, m) }
+def sqk(I S, I k, I c) { if k >= S[31] { -> c } -> sqk(S, k + 1, c + S[2 * k + 1] * S[2 * k + 1]) }
+def vh(I S, I k, I h) { if k >= S[31] { -> h } -> vh(S, k + 1, (h * 37 + S[2 * k + 1]) % 1000000007) }
+def floorok(I S) { if mxk(S, 0, 0) - mnk(S, 0, 999) <= 1 { -> 1 } -> 0 }
+// wall-finder over the current state: S[40] tradeable pairs, S[41] walled
+def wf(I S, I i, I j) { if i >= S[31] - 1 { -> S } if j >= S[31] { -> wf(S, i + 1, i + 2) }
+  I d <- absd(S[2 * i + 1], S[2 * j + 1])
+  if d >= 2 { S[40] <- S[40] + 1  if brace(S[2 * j] - S[2 * i], eg(d, S[30])[0]) != 0 { S[41] <- S[41] + 1 } }
+  -> wf(S, i, j + 1) }
+def verdict(I S) { if floorok(S) > 0 { -> 1 } S[40] <- 0  S[41] <- 0  I F <- wf(S, 0, 1) if F[40] == F[41] { -> 2 } -> 3 }
+def init(I S, I k) { if k >= S[31] { -> S } S[2 * k] <- brace((k + 1) * (k + 1) + S[42] * (k + 1), S[30])  S[2 * k + 1] <- k + 1 -> init(S, k + 1) }
+def fresh(I n, I trade, I s) { I S <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  S[30] <- n  S[31] <- 12  S[39] <- trade  S[42] <- s -> init(S, 0) }
+def report(I S) { -> [S[32], S[33], S[34], sqk(S, 0, 0), vh(S, 0, 0), verdict(S), S[35], S[37]] }
+def when(I d, I gap, I n) { I E <- eg(d, n)  I g <- E[0]  if gap % g != 0 { -> 0 } I m <- idiv(n, g)
+  I t <- brace(idiv(gap, g) * eg(idiv(d, g), m)[1], m)  if t == 0 { t <- m } -> t }
+def nx(I S, I i, I j) { if i >= S[31] - 1 { -> S } if j >= S[31] { -> nx(S, i + 1, i + 2) }
+  if absd(S[2 * i + 1], S[2 * j + 1]) >= 2 { I n <- S[30]
+    I t <- when(brace(S[2 * i + 1] - S[2 * j + 1], n), brace(S[2 * j] - S[2 * i], n), n)
+    if t > 0 { if t < S[36] { S[36] <- t } } }
+  -> nx(S, i, j + 1) }
+def evx(I S) { if floorok(S) > 0 { -> S } if S[37] >= 400 { -> S }
+  S[36] <- 99999  S <- nx(S, 0, 1)  if S[36] == 99999 { -> S }
+  I dt <- S[36]  S <- adv(S, 0, dt)  S[35] <- S[35] + dt  S[37] <- S[37] + 1 -> evx(trs(S, 0, 1)) }
+// hybrid: tick while the last trade was <= 5 ticks ago, else one L12 jump; stop on floor, on "never" (frozen), or at the cap
+def hy(I S, I c) { if floorok(S) > 0 { -> S } if c > 2000 { -> S }
+  if S[35] - S[33] <= 0 + (5) { S[35] <- S[35] + 1  S <- adv(S, 0, 1) -> hy(trs(S, 0, 1), c + 1) }
+  S[36] <- 99999  S <- nx(S, 0, 1)  if S[36] == 99999 { -> S }
+  I dt <- S[36]  S <- adv(S, 0, dt)  S[35] <- S[35] + dt  S[37] <- S[37] + 1 -> hy(trs(S, 0, 1), c + 1) }
+I R <- report(hy(fresh(67, 1, 0), 0))
+I TRADES <- R[0]
+I LAST_TRADE_TICK <- R[1]
+I LOG_HASH <- R[2]
+I FINAL_SUMSQ <- R[3]
+I SPEEDS_HASH <- R[4]
+I VERDICT_1FLOOR_2FROZEN_3LIVE <- R[5]
+I END_TICK <- R[6]
+I JUMPS <- R[7]

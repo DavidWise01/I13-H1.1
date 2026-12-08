@@ -1,0 +1,11 @@
+adapt/a60.out                steps   319530 trades  26 hash  207440973 verdict 2 end   54 jumps 3
+adapt/a60_frozenP.out        steps   304782 trades  26 hash  207440973 verdict 2 end   59 jumps 2
+adapt/a61.out                steps   375159 trades  27 hash  418631561 verdict 1 end  107 jumps 4
+adapt/a67.out                steps   444312 trades  33 hash  406184015 verdict 1 end  163 jumps 5
+adapt/f67_w0.out             steps   422823 trades  33 hash  406184015 verdict 1 end  163 jumps 11
+adapt/f67_w1.out             steps   328131 trades  33 hash  406184015 verdict 1 end  163 jumps 7
+adapt/f67_w2.out             steps   360693 trades  33 hash  406184015 verdict 1 end  163 jumps 7
+adapt/f67_w3.out             steps   393255 trades  33 hash  406184015 verdict 1 end  163 jumps 7
+adapt/f67_w5.out             steps   384857 trades  33 hash  406184015 verdict 1 end  163 jumps 5
+adapt/f67_w8.out             steps   455489 trades  33 hash  406184015 verdict 1 end  163 jumps 5
+adapt/f67_wm1.out            steps   390452 trades  33 hash  406184015 verdict 1 end  163 jumps 12

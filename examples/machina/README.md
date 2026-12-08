@@ -1118,3 +1118,33 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - So my original "passes on 60" will likely die.
 
 **Waste:** 50 repetitions was far more than needed. 5 would have given the same ratio, so about 1.5M of the calibration's 1.65M steps was waste.
+
+## v0+23 result (2026-12-08)
+**Runs:** 11 race programs in `adapt/` (table in `adapt/adapt_table.txt`) plus 3 calibration programs, about **5.75M** VM steps in total. An independent Python tick sim reproduced the 67-cell race: 33 trades, hash 406184015, last trade at t = 163.
+
+| ring | adaptive | best fixed W (cost) | adaptive vs best | other |
+|---|---|---|---|---|
+| 60 | 319,530 (3 jumps) | W = 0 (216,454, v0+22) | **+48%** | frozen-P: **304,782** |
+| 61 | 375,159 (4 jumps) | W = 5 (317,743, v0+22) | **+18%** | — |
+| 67 | 444,312 (5 jumps) | **W = 1 (328,131)** | **+35%** | fixed W −1 / 0 / 1 / 2 / 3 / 5 / 8: 390K / 423K / **328K** / 361K / 393K / 385K / 455K |
+
+| call | result | stamp |
+|---|---|---|
+| C1: same trade record on all three rings | 60, 61, 67 and all 7 fixed W on 67: hashes equal | **LIT** |
+| C2 (pasted): adaptive within 5% of the best on 60 and 61 | +48% and +18% | **DEAD** |
+| My original call: passes on 60 | +48% | **DEAD** |
+| My post-calibration expectation: fails both | fails both | **LIT** |
+| C3 (pasted): on 67 the adaptive run beats every fixed W | beats only W = 8; loses to 6 of 7 | **DEAD** |
+| Known-bad: frozen P must cost more than adaptive on 60 | frozen P cost **less** (305K vs 320K) | **DEAD: the control did not make its noise** |
+
+**Rethink (house rule after a failure):**
+- **What the formula assumed:** the right wait is set by the price of a jump (∝ P). That is the fixed-price ski-rental answer, and with the measured ratio it says wait about 8 ticks at the start.
+- **What the races show:** the best fixed waits are 0, 5 and 1. They are set by the **shape of the gaps between trades**, not by the jump's price.
+  - On 67 the trade ticks are 45, 47, 53, 55, 61, 63, then **nothing until 116**, then bursts at 118, 132, 133, 153 and 163.
+  - Once a quiet stretch passes a tick or two, it is usually long, so jumping early is right however dear the jump is.
+- **Why the known-bad failed:** recomputing P costs about 66 compares per trading step. The information it buys doesn't change the decision usefully, so frozen P saves that overhead and wins.
+- **Right frame (AMBER):** ski rental with a **known gap distribution**, not a known price. The best wait follows from how often a quiet tick is followed by a long gap.
+
+**Waste:**
+- About 1.5M of calibration overrun (50 repetitions where 5 would do).
+- The adaptive idea itself, about 1.4M across 4 runs. That is not waste in the sense of a bug; it is the price of a wrong model, which this run was built to test.

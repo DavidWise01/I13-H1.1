@@ -144,3 +144,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **DEAD:** "the cheapest W is the fixed ski-rental ratio" (mine).
 - **Why:** the price of a jump falls as speeds converge (fewer tradeable pairs), so a fixed jump-to-tick ratio is the wrong model.
 - **AMBER, next to test:** an adaptive wait, W = (tradeable pairs × solve cost) / tick cost, recomputed at each quiet stretch.
+
+## v0+23 test: the wait that sets itself (2026-12-08)
+- **DEAD:** "set the wait from the price of a jump" (W ∝ pairs left to solve).
+  - It lost on all three rings: +48% on 60, +18% on 61, and 6 of 7 fixed waits beat it on 67.
+  - With P frozen it did better than when recomputed.
+- **What sets the best wait (AMBER, three rings):** the **gap structure** of the trades, meaning bursts separated by long silences. After a quiet tick or two the next gap is usually long, so early jumping pays even when a jump costs about 9 ticks.
+- **Next:** a cost model built from the gap list. Cost(W) = Σ over gaps of ticks-or-jump. Check that it reproduces the 21 measured costs before using it to choose W.
