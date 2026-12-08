@@ -167,3 +167,13 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - **LIT:** prime rings, 13 of 14 within 5% (v0+24).
 - **Walled pairs cost 0.58 of an open pair**, because they skip the inverse. On composite rings, open pairs are also cheaper than on primes, since the inverse is taken mod N/g.
 - **Retracted** (from v0+24 AMBER): "walled pairs at the start explain half the 60-cell error". The start has none.
+
+## v0+26 test: an unseen ring (70 cells) (2026-12-08)
+- **L14 on new data:** the model's predictions were committed before the runs.
+  - **LIT:** it ranked the 3 runs right; its pick, W = 3, was the cheapest.
+  - **DEAD:** the costs missed 5% on all 3 (+5.8%, −5.1%, +5.9%).
+- **Both misses are calibration bias, located after the fact:**
+  - Ticks timed on a trade-dense start window: +6.7%. Two runs agree on the true price within 0.2%.
+  - Jumps priced from synthetic states: real jumps cost 7.1% more.
+- **Rule for calibration:** time units on a **representative sample of the real run**, not on the first ticks or on built states.
+- **Clock thread closed.** L12 (exact clock), L13 (hybrid) and L14 (cost model) stand. L14's precision is set by its calibration.

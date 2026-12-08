@@ -1334,3 +1334,33 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **Model's pick: W = 3.**
 - **Runs: W = 3, W = −1, W = 8.**
 - **Note:** W = 5 is predicted only 1.8% dearer than W = 3, so the pick is close but untested at 5.
+
+## v0+26 result (2026-12-08)
+**The three runs** (`model/h70_w*`; all three give 25 trades, hash 809486285, floor):
+
+| W | predicted | measured | error | jumps |
+|---|---|---|---|---|
+| **3 (pick)** | 199,791 | **188,852** | **+5.8%** | 2 |
+| −1 | 372,563 | 392,784 | **−5.1%** | 16 |
+| 8 | 217,234 | 205,193 | **+5.9%** | 1 |
+
+| call | result | stamp |
+|---|---|---|
+| All 3 within 5% | **0 / 3**, each just outside | **DEAD** |
+| The model's pick is the cheapest of the 3 | W = 3: 189K < 205K < 393K | **LIT** |
+| Known-bad: 61-cell prices miss at least one by more than 5% | +8.1%, +28.2%, +6.6%: misses all 3 | **LIT (noise)**, but it is not separated from the main model on the within-5% test |
+| AMBER caveat: c_tick from the first 5 ticks is biased | confirmed (below) | **LIT** |
+| AMBER caveat: built states under-price real jumps | confirmed (below) | **LIT** |
+
+**After the fact:** splitting the error into tick price and jump price, with the counts from the trace.
+- **Tick price:** W = 3 (35 ticks, 2 jumps) and W = 8 (41 ticks, 1 jump), solved separately for c_tick, give **4,345 and 4,354**. They agree within 0.2%, against the 4,641 measured.
+  - The calibration window, ticks 1–5, holds trade ticks 1, 2 and 5. Trades make a tick dearer, so the start over-priced the average tick by about 6.7%.
+- **Jump price:** W = −1 (16 jumps, 0 ticks) implies real jumps cost **1.071×** the built-state price.
+  - The built states (speeds 1 and 3 only) never run a deep Euclid chain; real pairs do.
+
+**Closing the clock thread.** What stands after v0+12 … v0+26:
+- **Exact:** the trade log is identical under ticks, clock or hybrid, on every ring and every wait.
+- **Exact:** the hybrid's path (its jump count) is predictable from the trace alone.
+- **Within 1–6%:** its cost, from per-ring prices.
+- **Right ranking:** the model picked the cheapest wait on 3 of 4 rings, and on the new ring among the 3 tested.
+- **The remaining error is calibration, not the model:** time c_tick over a representative window, and time jumps on real pair mixes.
