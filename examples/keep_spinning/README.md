@@ -1170,3 +1170,28 @@ An independent Python recompute of the three speeds agreed to 6 digits.
    - That is the **opposite of leapfrogging**, where the back ring catches up.
    - The even spacing looks like an **attractor** for the pair inside the pipe.
 3. **So the question for "a toroid in space" changes.** In a tube 2.4 ring-radii wide, coaxial rings repel toward even spacing; whether they leapfrog in open space can only be answered with the wall moved out.
+
+## v0+28 call (2026-12-08): is the push real or a release transient? Re-read saved tapes only
+**Data:** saved tapes only, no new flow run.
+- `q_pair_P75` (u = 0.5, rings at 1.0 / 2.75);
+- `q_pair_P` (u = 1.2, rings at 1.0 / 2.4, off-grid);
+- the lone ring tape embedded in each tracker.
+
+**Flags, written first:**
+1. The tape holds 21 snapshots (steps 0..20), so the halves are steps **0–10 and 10–20**: 11 points each, sharing step 10.
+2. **The brief's known-bad is vacuous.** The even pair is stored as one ring on period 2, so its D is 0 *by construction*. It cannot make noise. It is kept as a sanity line only.
+   - **Replacement noise meter:** the least-squares standard error (SE) of every half-window slope.
+   - **Replacement known-bad, which must make noise:** the same split applied to the **whole-cell tape**, which moves in 0.125 jumps. Its slope SE must be at least 10× the peak tape's. If not, the SE meter is blind and the result is void.
+3. **The rings lose strength as they run** (pair energy falls ~37% over 20 steps, so circulation falls ~20%). A steady repulsion carried by the circulation should therefore *shrink a little* between halves, not hold exactly.
+
+**Call (mine):**
+- **u = 0.5: steady, not transient.**
+  - D(10–20)/D(0–10) in **[0.7, 1.0]**, central about 0.85, from strength decay alone.
+  - D keeps its negative sign in both halves.
+  - The gap grows in both halves.
+  - Basis: an off-centre ring in a periodic pipe feels a net induced velocity from the geometry. That push is there at every step, not only at release.
+- **Brief's bands, kept:** steady if the ratio is in [0.7, 1.3]; transient if below 0.5; in between, AMBER.
+- **u = 1.2 (off-grid):** less sure. Same sign in both halves; I make no ratio call.
+- **Lone ring:** its second-half speed is *lower* than its first half (the ring decays), by 2–10%.
+
+**Cost estimate:** 2 trackers × ~1.8M steps, about 4M total.
