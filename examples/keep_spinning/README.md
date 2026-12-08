@@ -1087,3 +1087,30 @@ An independent Python recompute of the three speeds agreed to 6 digits.
   - **≈ −0.012 on the centroid tape** (−0.016, −0.008).
   - Called within ±50% of those values.
 - **My read:** C1 holds in sign, AMBER on size. The even train has the **closest** spacing (2.0, against 1.4 and 2.6), so it may slow more than the average.
+
+## v0+26 result (2026-12-08)
+**Runs:**
+- `even.py` (NZ = 16, 20 steps, snapshots): **27.3M** VM steps.
+- `even_anal.i13`: 1.17M.
+- **Total about 28.5M**, against the brief's 64M, thanks to the equivalence.
+- A Python recompute agreed with every speed.
+
+| tape | even pair (one ring per period 2) | lone ring (period 4) | difference = crowding |
+|---|---|---|---|
+| centroid, least squares | 0.43987 | 0.44055 | **−0.0007** |
+| peak, sub-cell, least squares | 0.58657 | 0.58707 | **−0.0005** |
+
+| call / check | result | stamp |
+|---|---|---|
+| Determinism: rerun energies = saved B | max relative difference **0** (bit-identical) | **LIT** |
+| Equivalence check as written (my centroid vs saved ZC, within 10⁻³) | 0.4399 vs 0.4283: off by 0.012 | **DEAD as designed** |
+| The equivalence itself, measured the same way | ZC-style non-periodic centroid on the rerun snapshots: **0.428282 = saved ZC slope 0.428282** | **LIT** |
+| **C1, crowding:** even ring slower than lone, ≈ −0.022 (peak) / −0.012 (centroid) | −0.0005 / −0.0007, about **2–4% of the called size** and inside tape noise | **DEAD** |
+| My read, "even train slows more than average" | no | **DEAD** |
+
+**Why the equivalence check failed:** ZC is a **non-periodic** average over z ∈ [0, 2). Its upper tail wraps past z = 2 and drags it down; I flagged this in v0+20 and still compared it against a periodic tracker. The check was mis-designed, not the run. Measured the same way, the two agree to 6 digits.
+
+**Reading:**
+- **Crowding is not it.** Doubling the train density at **equal** spacing leaves the speed unchanged to about 0.1%.
+- **The slowdown seen in v0+23 needs the spacing to be unequal** (1.4 ahead, 2.6 behind): back −0.027 and front −0.017 on the peak tape.
+- **What is left:** an **asymmetry** effect. Each uneven ring has its nearer neighbour on one side, so it has a pair-interaction partner, which is the leapfrog setting. In this pipe, at this early stage, that interaction slows both rings instead of speeding the back one. The mechanism is still open; the core push at t = 0 is forward (v0+24).
