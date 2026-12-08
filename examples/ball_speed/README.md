@@ -97,3 +97,45 @@ The known-bad **failed**: plain Hill at wall 2 reads **V = 0.845**, outside both
 - **Separating test:** the same plain-Hill field with the wall at s = 4 (M = 31).
 - **Call:** if (a), V rises to **≥ 0.95**; if V stays near 0.85, it's (b) and the fit is grid-biased.
 - **Cost:** ~2.1M (M = 31 doubles the M = 15 solve). Total issue ≈ 3.5M against the 1.1M budget; overrun flagged before running.
+
+## v1 result (2026-12-08)
+**Runs:**
+
+| run | VM steps |
+|---|---|
+| plain-Hill ψ, wall 2 | 1,026,659 |
+| frame fits | 358,617 |
+| plain-Hill ψ, wall 4 (the rethink) | 2,055,939 |
+| wall-4 fit | 247,576 |
+| **total** | **3.69M** (budget 1.1M; overrun flagged before the wall-4 solve) |
+
+| field | wall | V (constant 0) | residual / ψ range | V (free constant), k/range |
+|---|---|---|---|---|
+| K = 3 | s = 1 | **0.512** | 2.5% | 0.493, 2.4% |
+| K = 3 | s = 2 | **0.609** | 1.8% | 0.594, 1.6% |
+| plain Hill (K = 0, U = 1) | s = 2 | **0.845** | 2.4% | 0.822, 1.9% |
+| plain Hill | s = 4 | **0.865** | 2.3% | — |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| F1 (brief) | wall 2: 0.62–0.69 | 0.609 | **DEAD** |
+| F1 (mine) | wall 2: 0.60–0.69 | 0.609 | **LIT** |
+| F2 (brief / mine) | wall 1: 0.48–0.60 / 0.45–0.55 | **0.512** | **LIT / LIT** |
+| F3 (brief) | residual < 5%, both walls | 2.5%, 1.8% | **LIT** |
+| F3 (mine) | wall 1 5–15% | 2.5% | **DEAD** |
+| F4 | \|k\| < 2% of range | 2.4% (wall 1), 1.6%, 1.9% | **DEAD at wall 1**, LIT elsewhere |
+| F5 | V(K3)/V(K0) at wall 2 within 5% of 0.685 | 0.7205 (+5.2%) | **DEAD** (by 0.2%) |
+| KB (brief / mine) | plain Hill wall 2: 0.95–1.0 / 0.90–1.0 | **0.845** | **DEAD / DEAD** |
+| rethink | wall 4 ≥ 0.95 ⇒ confinement; ≈ 0.85 ⇒ grid | **0.865** (area-blockage model: 0.978) | **grid bias LIT** |
+
+**Reading:**
+1. **The known-bad failed because of the grid, not the fit.** In free space the fit reads plain Hill at exactly U by construction. Moving the wall from 2 to 4 adds only 0.020, so confinement is not the shortfall. **The M = 7/15/31 grids (H = 0.125) give a ψ about 12–13% weaker than the continuum Hill vortex**: the sphere is a staircase of cell centres, and η jumps at its edge.
+2. **So the fit reads the grid's speed, not the continuum's.** The simulated ball moves through that same weak ψ. That is why the fit at wall 1 (**0.512**) lands on the grid-measured heart speed (**0.515**, keep_spinning v0+32). The brief's rule ("if KB fails, the fit can't read speeds") is narrowed: **it can't read continuum speeds on this grid; it does read the grid simulation's speed.** AMBER until a finer grid confirms.
+3. **The speed budget for the grid run, assembled (AMBER):**
+   - built 0.685;
+   - × ~0.87 for grid weakness (the plain-Hill test);
+   - × 0.84 for wall-1 confinement relative to wall 2 (K = 3 fits 0.512/0.609);
+   - × ~0.98 for wall 2 relative to free space (plain Hill, wall 2 → 4);
+   - → **≈ 0.49**, against the measured 0.49–0.52.
+4. **The area-blockage model V = U(1 − (a/R)²) is DEAD:** it predicts 0.438 at wall 1 (fit 0.512) and a 7% wall-2 → wall-4 gain (measured 2%).
+5. **Scope:** the plain-Hill field is built from a cell-centre inside test in Python; the solve and every fit run in I-13.
