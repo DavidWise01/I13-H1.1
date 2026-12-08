@@ -1139,3 +1139,34 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 **Known-good anchors, re-read from disk (must not move):** u = 0 (even pair, v0+26): A = −0.0005. u = 1.2 (v0+23): A = −0.022.
 
 **Cost:** about 62M for the run plus about 2M for tracking.
+
+## v0+27 result (2026-12-08)
+**Runs:**
+- `pair75.py P75 20`: **62.16M** VM steps.
+- `peak75.i13`: 1.74M.
+- **Total about 63.9M.**
+- An independent Python tracker agreed on both speeds to 6 digits.
+
+**Peak tape (sub-cell, least squares)**, against the lone ring's 0.58707:
+
+| u (unevenness) | back | front | A = average − lone | D = back − front | gap ahead of the back ring |
+|---|---|---|---|---|---|
+| 0 (even, v0+26) | — | — | −0.0005 | 0 | 2.0 (fixed by symmetry) |
+| **0.5 (this run, on-grid)** | **0.58239** (−0.0047) | **0.59015 (+0.0031)** | **−0.0008** | **−0.0078** | 1.7500 → **1.7557** |
+| 1.2 (v0+23, off-grid) | 0.56030 | 0.57019 | −0.0218 | −0.0099 | 1.3825 → 1.3882 (centroid) |
+
+| call | result | stamp |
+|---|---|---|
+| Linear (pasted): A(0.5) ≈ −0.0092 in [−0.0046, −0.0138] | −0.0008 | **DEAD** |
+| Quadratic (mine): A(0.5) ≈ −0.0038 in [−0.0025, −0.0051] | −0.0008 | **DEAD on size** |
+| Deciding rule: is the ratio nearer 0.17 or 0.42? | r = **0.037**, nearer 0.17 (distance 0.019 vs 0.145) | **quadratic over linear: LIT**, but the fall is **steeper than u²** |
+| D(0.5) ≈ −0.0041, back slower | −0.0078: sign right, size ≈ 2× the call | **LIT on sign, DEAD on size** |
+| Anchors re-read: A(0) = −0.0005, A(1.2) = −0.022 | unchanged | **LIT** |
+
+**Reading (AMBER: three points, one of them off-grid):**
+1. **The pair's average speed barely moves until the spacing is quite uneven.** A ≈ 0 at u = 0 and 0.5, and −0.022 at u = 1.2. That is an onset, steeper than quadratic. The u = 1.2 point carries the off-grid confound, so part of its slowdown may be the mis-sampled front ring.
+2. **The split is the steady signal.** At u = 0.5 the front ring runs **faster** than a lone ring and the back ring slower, nearly symmetric about it.
+   - **The gap ahead grows** at both u = 0.5 and 1.2, so in this pipe **two rings drift apart toward even spacing**.
+   - That is the **opposite of leapfrogging**, where the back ring catches up.
+   - The even spacing looks like an **attractor** for the pair inside the pipe.
+3. **So the question for "a toroid in space" changes.** In a tube 2.4 ring-radii wide, coaxial rings repel toward even spacing; whether they leapfrog in open space can only be answered with the wall moved out.
