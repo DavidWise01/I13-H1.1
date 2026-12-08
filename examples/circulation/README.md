@@ -175,3 +175,36 @@ The keep_spinning results stand as measurements of this object. Their *words* ("
 | KBa / KBb | flag 2 |
 
 **Cost:** coarse probe first. Counting loops: 2 integrands × 201 Simpson points × a ~20-term sine/cosine series, plus one 32-term sum from the tape ≈ **0.1M**.
+
+## v2 result (2026-12-08)
+**Runs:** probe 77,417 + `exact.i13` 4,516,541 = **4.6M** (call: ~0.1M, **45× under**).
+- The miss: every η(r) call recomputed the constants φ(1) and C, each through j₁(3), i.e. 25-term sine and cosine series. I counted the loops (points × fields) and missed the **work repeated inside every call**. Caching three constants would have cost ~0.15M.
+- **≈ 4.3M of this run was avoidable.** Logged as waste.
+
+**Regression (that the formula is the solver's):** the K = 3 formula reproduces two tape cells at step 0 to **5·10⁻¹⁶ and 3·10⁻¹⁶** relative.
+
+| quantity | value |
+|---|---|
+| ∫₀¹ φ dr / ∫₀¹ r²φ dr (Simpson, 200 intervals) | 21.534 / 5.4367 |
+| **continuum t = 0 loss rate (swirling ball, K = 3)** | **0.220051** per unit time (200 vs 100 intervals: differ by 4·10⁻¹¹) |
+| plain Hill (K = 0) | 0.166667, i.e. 6ν/a² to 6·10⁻¹⁷ |
+| swirl ÷ plain | **1.320** |
+| continuum Γ₀ / grid Γ₀ (H²Σsη) | 2.3487 / 2.2260 → grid **5.2% low** |
+| continuum axis flux / grid axis flux | 0.51682 / 0.48115 → grid **6.9% low** |
+| **grid t = 0 rate** | **0.216145**, i.e. **1.8% below** the continuum |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| T1 (brief) | grid rate within 10% of the continuum | 1.8% | **LIT** |
+| T2 (brief) | swirl raises the rate above plain Hill's | ×1.32 | **LIT** |
+| T3 (brief) | grid rate 3–6% below the continuum | 1.8% below | **DEAD** |
+| mine | continuum 0.21–0.23; grid Γ 3–8% low; the two lows partly cancel; grid within ±5% | 0.2201; 5.2% low; flux 6.9% low; rate −1.8% | **LIT** |
+| KB0 (brief, can't fail) | K = 0 gives 6ν/a² | exact | **LIT** (vacuous, as flagged) |
+| KBa | dropping r² changes the rate ≥ 2× | ×3.96 | **LIT** |
+| KBb | coarse (4 intervals) differs from fine by more than fine's own error | 4.6·10⁵ × | **LIT** |
+
+**Reading:**
+1. **At t = 0 the grid's loss rate is right to 1.8%.** It under-counts the ball's circulation (cells start at s = H/2, and η jumps to 0 at the ball's edge) and its axis flux (first-cell stand-in) by similar amounts, and the two cancel in the ratio.
+2. **The 16% over the run is physics for this vortex.** Exact t = 0 rate 0.220 per unit time; ×0.8 = 17.6% if it stayed constant. The run's 15.7% fits a rate that eases as the ball spreads.
+3. **Swirl matters:** the swirling ball's η is peaked at its centre (φ falls from 1/3 to 0.115 at the edge), which raises the axis flux per unit circulation by 32% over plain Hill's flat η.
+4. **Thread status:** "where does the circulation go" is answered (axis, 99.5%), its rate is checked against the exact formula at t = 0 (1.8%), and the object is named (swirling Hill's spherical vortex). **The thread can close.**
