@@ -1302,3 +1302,27 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 - **v0+28's "it grows, so it's not a transient" rested on the midpoint cut. That is downgraded to AMBER, unresolved.**
 
 **Bookkeeping error (mine, ornament line):** `G_PAIR_20_VS_0` divides by 2 once too often. It reads 0.42; the true value is 0.84, the same as the lone ring's 0.842. Not used in any stamp.
+
+## v0+30 call (2026-12-08): rings without the wake. Dense-core tracker on the saved tapes
+**Definitions, flagged:**
+1. **"Half the ring's own peak"** means a cell counts for ring X only if it is nearest X (with the boundary shift) **and** its ω = s·η ≥ ½ × X's peak ω in that snapshot. The peak is found among X's cells, and the peak cell sits far from any boundary.
+2. **Core thickness from a cut core.** Cutting at half max truncates the second moment. For a Gaussian core ω ∝ exp(−r²/2σ²), the half-max-truncated mean ⟨r²⟩ = 2σ²·[1 − ½(1 + ln 2)]/½ = **0.614 σ²**, so **σ = √(⟨r²⟩ / 0.614)**. Here ⟨r²⟩ = var_s + var_z, weighted by ω.
+3. **Speed law (thin Gaussian-core ring):** v ∝ (Γ/R)(ln(8R/σ) − 0.558), with k = 1/(ln(8R/σ) − 0.558). So δv/v = δΓ/Γ + (k − 1)·δR/R − k·δσ/σ, averaged over all 21 steps. The logarithm is computed in the house language.
+4. **"Both ways":** the boundary moved one cell toward the back ring and one cell toward the front (dl = ±0.25).
+5. **The brief's known-bad** (threshold 0 reproduces v0+29's boundary sensitivity) is a **regression check**. Same field, same cut, so it must give +9.4σ at u = 1.2 in the 2nd half. It can make noise, so it stands.
+6. **NEW guard against a hollow pass:** the cut lets whole cells blink in and out of the core, which brings back cell-hop jumps. If the core-drift SE is **> 3×** the full-centroid SE (5.6e-5, 6.1e-5 at u = 0.5; 4.4e-4, 2.0e-4 at u = 1.2), then a "boundary changes it < 1 SE" pass is hollow and is stamped AMBER, not LIT.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| D1 | core gap grows in both halves at both u; each ±1-cell shift changes each half's drift by < 1 SE |
+| D2 | core-only \|1 − Γ_b/Γ_f\| at step 20 < full-split value (0.009, 0.042) |
+| D3 | predicted / measured speed split ≥ 0.75 at both u |
+| KB | threshold 0, shift +1 cell, u = 1.2, 2nd half: ≥ 5σ (expect 9.4σ) |
+| G6 | core-drift SE ≤ 3× full-centroid SE |
+| mine | **I expect G6 to fail at u = 0.5** (the drift there is tiny and the core is ~3×3 cells), making D1 there hollow. At u = 1.2 I expect D1 to hold. |
+
+**Cost (re-estimated, flagged):**
+- Per pair: core tracks at 3 boundary positions (~1.4M each, since peaks are found every step); full tracks at the midpoint and +1 cell (~0.7M each); the lone ring in both modes.
+- **About 13M in total, over the brief's 8–10M.** The overrun is the per-step peak search.
