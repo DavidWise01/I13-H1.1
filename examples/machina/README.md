@@ -881,3 +881,29 @@ So "tick 23" belongs to the ring and the starting gaps, not to any one pair of r
 5. **Cost:** the clock costs less than the tick sim (VM steps compared directly).
 
 **Known-bad control:** the v0+18 prime-ring clock, unchanged on 30 cells. Its brute-force inverse returns 0 where none exists, so it schedules meetings that do not happen. It must disagree with the tick sim in **≥ 1** race.
+
+## v0+19 result (2026-12-08)
+**Programs** (decoded results in `wallclock_decoded.txt`):
+
+| program | VM steps | what it ran |
+|---|---|---|
+| `wallclock.i13` | 721,382 | 60 races: the 30-cell table, plus the 37-cell table as a sanity check |
+| `tick30.i13` | 1,063,925 | 30 races |
+| `clock_bad30.i13`, first attempt | **8M, waste** | ran away and hit the VM step limit |
+| `clock_bad30.i13`, rerun | 403,776 | one row, 10-event cap |
+
+Total kept: about 2.19M. An independent Python event clock, using Python's own modular inverse and gcd, matched the I-13 tick sim **30 of 30**.
+
+| call | result | stamp |
+|---|---|---|
+| 1. Trade counts match the v0+16 table | 30 / 30 | **LIT** |
+| 2. Final Σv² matches | 30 / 30 | **LIT** |
+| 3. Verdicts: 11 floor, 19 frozen, matching the v0+17 finder | 30 / 30 (11 / 19) | **LIT** |
+| 4. Tick of the last trade matches the tick sim | 30 / 30 | **LIT** |
+| 5. The clock is cheaper than the tick sim | about 12K steps per race (60 races in 721K) vs about 35K per race for the tick sim | **LIT** |
+| Sanity: the clock with walls reproduces the v0+18 37-cell predictions | 30 / 30 | **LIT** |
+| **Known-bad:** the prime-ring clock, unchanged, on 30 cells | first attempt: **ran past the 8M-step VM limit**. Capped rerun: **6 of 6 races fail** (hit the event cap with 0 trades; the true answer is 4–6 trades) | **LIT (noise)** |
+
+**Why the known-bad fails:** with no inverse, its brute-force search returns 0, so it schedules every pair at t = N = 30. That is one full lap, which brings every runner back to where it was. Nothing meets, nothing trades, and it loops.
+
+**Lesson:** a known-bad control needs a cap before it runs, not after. That cost about 8M steps, this issue's waste.

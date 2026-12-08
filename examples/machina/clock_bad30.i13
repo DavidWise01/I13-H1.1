@@ -1,0 +1,31 @@
+// machina v0+19 KNOWN-BAD: the v0+18 prime-ring clock, unchanged, run on 30 cells (no inverse exists for most dv).
+// first attempt (all 30 races, 60-event cap) exceeded the 8M-step VM limit; rerun: one row (v = 2), 10-event cap. Uses only L0 (straight lines) and L3 (next meeting of each tradeable pair,
+// t = gap * inv(dv) mod N on a prime ring) to jump event to event; at each event applies the same ordered give-1 trades as the tick sim.
+// packed per race: settleTick*100000 + trades*1000 + lastTradePair(i*10+j)
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def absd(I a, I b) { if a > b { -> a - b } -> b - a }
+def inv(I d, I n, I k) { if k >= n { -> 0 } if (d * k) % n == 1 { -> k } -> inv(d, n, k + 1) }
+def nx(I S, I i, I j) { if i >= S[21] - 1 { -> S } if j >= S[21] { -> nx(S, i + 1, i + 2) }
+  if absd(S[2 * i + 1], S[2 * j + 1]) >= 2 { I n <- S[20]
+    I t <- brace((S[2 * j] - S[2 * i]) * inv(brace(S[2 * i + 1] - S[2 * j + 1], n), n, 1), n)
+    if t == 0 { t <- n } if t < S[22] { S[22] <- t } }
+  -> nx(S, i, j + 1) }
+def adv(I S, I k, I dt) { if k >= S[21] { -> S } S[2 * k] <- brace(S[2 * k] + S[2 * k + 1] * dt, S[20]) -> adv(S, k + 1, dt) }
+def tr(I S, I i, I j) { if S[2 * i] != S[2 * j] { -> S } I a <- S[2 * i + 1]  I b <- S[2 * j + 1]
+  if absd(a, b) < 2 { -> S } S[10] <- S[10] + 1  S[23] <- i * 10 + j
+  if a > b { S[2 * i + 1] <- a - 1  S[2 * j + 1] <- b + 1 -> S }
+  S[2 * i + 1] <- a + 1  S[2 * j + 1] <- b - 1 -> S }
+def trs(I S, I i, I j) { if i >= S[21] - 1 { -> S } if j >= S[21] { -> trs(S, i + 1, i + 2) } -> trs(tr(S, i, j), i, j + 1) }
+def mxk(I S, I k, I m) { if k >= S[21] { -> m } if S[2 * k + 1] > m { -> mxk(S, k + 1, S[2 * k + 1]) } -> mxk(S, k + 1, m) }
+def mnk(I S, I k, I m) { if k >= S[21] { -> m } if S[2 * k + 1] < m { -> mnk(S, k + 1, S[2 * k + 1]) } -> mnk(S, k + 1, m) }
+def ev(I S) { if mxk(S, 0, 0) - mnk(S, 0, 99) <= 1 { -> S } if S[24] > 10 { S[11] <- 999 -> S }
+  S[22] <- 9999  S <- nx(S, 0, 1)  I dt <- S[22]  S <- adv(S, 0, dt)  S[11] <- S[11] + dt  S[24] <- S[24] + 1
+  S <- trs(S, 0, 1) -> ev(S) }
+def race(I n, I v, I c) { I R <- ev([0, 1, 2, 1, 1, 5, 3, 5, c, v, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, n, 5, 0, 0, 0]) -> R[11] * 100000 + R[10] * 1000 + R[23] }
+def base4(I n) { I R <- ev([0, 1, 2, 1, 1, 5, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, n, 4, 0, 0, 0]) -> R[11] * 100000 + R[10] * 1000 + R[23] }
+I BAD30_V2_C4 <- race(30, 2, 4)
+I BAD30_V2_C5 <- race(30, 2, 5)
+I BAD30_V2_C6 <- race(30, 2, 6)
+I BAD30_V2_C7 <- race(30, 2, 7)
+I BAD30_V2_C8 <- race(30, 2, 8)
+I BAD30_V2_C9 <- race(30, 2, 9)

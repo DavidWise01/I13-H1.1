@@ -113,3 +113,11 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - **LIT:** 30 of 30 **predicted before the run** on 37 cells, on both the settle tick and the trade count.
 - **Why 23 on 31:** a speed-5 runner gains 4 cells per tick on a speed-1 runner, and 4⁻¹ ≡ 8 (mod 31). A gap-1 pair therefore first meets at 8 × (−1) ≡ 23. On 37 cells, 4⁻¹ ≡ 28, so the same pairs meet at 9.
 - **Cost note:** the clock spends about 10 events per race where the tick sim spends up to 48 ticks. Its brute-force inverse costs more than it saves at this size; a table of inverses would fix that.
+
+## v0+19 test: the clock with walls (2026-12-08)
+- **L12 (new): one clock for every ring.** For each tradeable pair, solve Δv · t ≡ gap (mod N) with the extended Euclidean algorithm.
+  - If g = gcd(Δv, N) does not divide the gap, the pair never meets. That is the wall (L10).
+  - Otherwise the pair meets first at t ≡ (gap/g)(Δv/g)⁻¹ (mod N/g), and every N/g ticks after.
+  - Jumping from event to event reproduces the tick simulation exactly, and reports **frozen** when no pair can meet. **LIT:** 30 / 30 on 30 cells (walls) and 30 / 30 on 37 cells (prime).
+- **L11 is the prime case of L12** (g = 1 always).
+- **The wall-finder (v0+17) is L12's "never" branch**, evaluated once at the start.

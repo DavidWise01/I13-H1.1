@@ -1,0 +1,89 @@
+// machina v0+19: the clock with walls. Event-driven give-1 races on a ring of any size N.
+// Each tradeable pair solves dv*t = gap (mod N) with the extended Euclidean algorithm: g = gcd(dv, N);
+// if g does not divide gap the pair never meets (a wall); else t = (gap/g)*inv(dv/g) mod N/g, smallest in 1..N/g.
+// packed: verdict(1 floor, 2 frozen, 9 cap)*1e8 + lastTradeTick*1e5 + trades*1e3 + finalSumSq
+def brace(I a, I n) { -> ((a % n) + n) % n }
+def absd(I a, I b) { if a > b { -> a - b } -> b - a }
+def idiv(I a, I b) { -> (a - a % b) / b }
+def eg(I a, I b) { if b == 0 { -> [a, 1, 0] } I E <- eg(b, a % b) -> [E[0], E[2], E[1] - idiv(a, b) * E[2]] }
+def when(I d, I gap, I n) { I E <- eg(d, n)  I g <- E[0]  if gap % g != 0 { -> 0 } I m <- idiv(n, g)
+  I x <- eg(idiv(d, g), m)[1]  I t <- brace(idiv(gap, g) * x, m)  if t == 0 { t <- m } -> t }
+def nx(I S, I i, I j) { if i >= 4 { -> S } if j >= 5 { -> nx(S, i + 1, i + 2) }
+  if absd(S[2 * i + 1], S[2 * j + 1]) >= 2 { I n <- S[20]
+    I t <- when(brace(S[2 * i + 1] - S[2 * j + 1], n), brace(S[2 * j] - S[2 * i], n), n)
+    if t > 0 { if t < S[22] { S[22] <- t } } }
+  -> nx(S, i, j + 1) }
+def adv(I S, I k, I dt) { if k >= 5 { -> S } S[2 * k] <- brace(S[2 * k] + S[2 * k + 1] * dt, S[20]) -> adv(S, k + 1, dt) }
+def tr(I S, I i, I j) { if S[2 * i] != S[2 * j] { -> S } I a <- S[2 * i + 1]  I b <- S[2 * j + 1]
+  if absd(a, b) < 2 { -> S } S[10] <- S[10] + 1  S[19] <- S[11]
+  if a > b { S[2 * i + 1] <- a - 1  S[2 * j + 1] <- b + 1 -> S }
+  S[2 * i + 1] <- a + 1  S[2 * j + 1] <- b - 1 -> S }
+def trs(I S, I i, I j) { if i >= 4 { -> S } if j >= 5 { -> trs(S, i + 1, i + 2) } -> trs(tr(S, i, j), i, j + 1) }
+def mx(I S) { I m <- S[1]  if S[3] > m { m <- S[3] } if S[5] > m { m <- S[5] } if S[7] > m { m <- S[7] } if S[9] > m { m <- S[9] } -> m }
+def mn(I S) { I m <- S[1]  if S[3] < m { m <- S[3] } if S[5] < m { m <- S[5] } if S[7] < m { m <- S[7] } if S[9] < m { m <- S[9] } -> m }
+def sq(I S) { -> S[1] * S[1] + S[3] * S[3] + S[5] * S[5] + S[7] * S[7] + S[9] * S[9] }
+def ev(I S) { if mx(S) - mn(S) <= 1 { S[18] <- 1 -> S } if S[24] > 60 { S[18] <- 9 -> S }
+  S[22] <- 9999  S <- nx(S, 0, 1)  if S[22] == 9999 { S[18] <- 2 -> S }
+  I dt <- S[22]  S <- adv(S, 0, dt)  S[11] <- S[11] + dt  S[24] <- S[24] + 1 -> ev(trs(S, 0, 1)) }
+def race(I n, I v, I c) { I R <- ev([0, 1, 2, 1, 1, 5, 3, 5, c, v, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, n, 5, 0, 0, 0]) -> R[18] * 100000000 + R[19] * 100000 + R[10] * 1000 + sq(R) }
+I W30_V1_C4 <- race(30, 1, 4)
+I W30_V1_C5 <- race(30, 1, 5)
+I W30_V1_C6 <- race(30, 1, 6)
+I W30_V1_C7 <- race(30, 1, 7)
+I W30_V1_C8 <- race(30, 1, 8)
+I W30_V1_C9 <- race(30, 1, 9)
+I W30_V2_C4 <- race(30, 2, 4)
+I W30_V2_C5 <- race(30, 2, 5)
+I W30_V2_C6 <- race(30, 2, 6)
+I W30_V2_C7 <- race(30, 2, 7)
+I W30_V2_C8 <- race(30, 2, 8)
+I W30_V2_C9 <- race(30, 2, 9)
+I W30_V3_C4 <- race(30, 3, 4)
+I W30_V3_C5 <- race(30, 3, 5)
+I W30_V3_C6 <- race(30, 3, 6)
+I W30_V3_C7 <- race(30, 3, 7)
+I W30_V3_C8 <- race(30, 3, 8)
+I W30_V3_C9 <- race(30, 3, 9)
+I W30_V4_C4 <- race(30, 4, 4)
+I W30_V4_C5 <- race(30, 4, 5)
+I W30_V4_C6 <- race(30, 4, 6)
+I W30_V4_C7 <- race(30, 4, 7)
+I W30_V4_C8 <- race(30, 4, 8)
+I W30_V4_C9 <- race(30, 4, 9)
+I W30_V5_C4 <- race(30, 5, 4)
+I W30_V5_C5 <- race(30, 5, 5)
+I W30_V5_C6 <- race(30, 5, 6)
+I W30_V5_C7 <- race(30, 5, 7)
+I W30_V5_C8 <- race(30, 5, 8)
+I W30_V5_C9 <- race(30, 5, 9)
+// sanity: the same clock on the prime ring 37 must reproduce v0+18
+I W37_V1_C4 <- race(37, 1, 4)
+I W37_V1_C5 <- race(37, 1, 5)
+I W37_V1_C6 <- race(37, 1, 6)
+I W37_V1_C7 <- race(37, 1, 7)
+I W37_V1_C8 <- race(37, 1, 8)
+I W37_V1_C9 <- race(37, 1, 9)
+I W37_V2_C4 <- race(37, 2, 4)
+I W37_V2_C5 <- race(37, 2, 5)
+I W37_V2_C6 <- race(37, 2, 6)
+I W37_V2_C7 <- race(37, 2, 7)
+I W37_V2_C8 <- race(37, 2, 8)
+I W37_V2_C9 <- race(37, 2, 9)
+I W37_V3_C4 <- race(37, 3, 4)
+I W37_V3_C5 <- race(37, 3, 5)
+I W37_V3_C6 <- race(37, 3, 6)
+I W37_V3_C7 <- race(37, 3, 7)
+I W37_V3_C8 <- race(37, 3, 8)
+I W37_V3_C9 <- race(37, 3, 9)
+I W37_V4_C4 <- race(37, 4, 4)
+I W37_V4_C5 <- race(37, 4, 5)
+I W37_V4_C6 <- race(37, 4, 6)
+I W37_V4_C7 <- race(37, 4, 7)
+I W37_V4_C8 <- race(37, 4, 8)
+I W37_V4_C9 <- race(37, 4, 9)
+I W37_V5_C4 <- race(37, 5, 4)
+I W37_V5_C5 <- race(37, 5, 5)
+I W37_V5_C6 <- race(37, 5, 6)
+I W37_V5_C7 <- race(37, 5, 7)
+I W37_V5_C8 <- race(37, 5, 8)
+I W37_V5_C9 <- race(37, 5, 9)
