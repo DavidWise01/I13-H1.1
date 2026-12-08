@@ -177,3 +177,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - Jumps priced from synthetic states: real jumps cost 7.1% more.
 - **Rule for calibration:** time units on a **representative sample of the real run**, not on the first ticks or on built states.
 - **Clock thread closed.** L12 (exact clock), L13 (hybrid) and L14 (cost model) stand. L14's precision is set by its calibration.
+
+## v0+27: bound (2026-12-08)
+- Every law above, plus the ring's three results, is bound in `BOUND.md` as 41 rows re-checked against saved outputs by `BOUND_check.i13`. **41 / 41.**
+- **L1 is the one law with no saved numbers (AMBER).**

@@ -1378,3 +1378,16 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **C1:** every checkable row re-confirms from saved runs: **0 mismatches**.
 - **C2 (known-bad, must make noise):** a copy of the page, `BOUND_bad.md`, with **one** claimed value altered (L13's 60-cell hash, last digit) gives **exactly 1 mismatch**, on that row.
 - **Cost:** under 1M VM steps.
+
+## v0+27 result (2026-12-08)
+`BOUND.md` is written: 14 runner laws plus 3 ring results, as **41 checkable rows** (L1 marked AMBER, not checkable).
+- **Checker:** `bound_check.py` reads the page and the outputs, and generates `BOUND_check.i13`, whose output is in `BOUND_check.out`.
+  - *(The name differs from the call's `bound_check.i13`: the program is named after the page it checks.)*
+- **In the house language:** every comparison, plus the decoding of the three 30-race agreement rows (L10, L11, L12).
+
+| check | result | stamp |
+|---|---|---|
+| C1: every row re-confirms from saved runs | **41 / 41, 0 mismatches**; 5,488 VM steps | **LIT** |
+| C2 known-bad: one digit changed (L13a hash 207440973 → …974) | **exactly 1 mismatch, on OK_L13a**; 5,489 VM steps | **LIT (noise)** |
+
+**Cost:** about 12K VM steps, including the 771-step rerun of `mid_compare` that saved its output. That is well under the 1M brief.
