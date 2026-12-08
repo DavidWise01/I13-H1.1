@@ -225,3 +225,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Rule, guard:** `bound_guard.py` (check + seal + lint + one-digit sweep) runs before any commit that touches the pages. **No new `ap` rows; R3 is the one frozen exception, twinned by R3d.**
 - **Rule, a guard needs its own known-bad:** the first guard passed a planted loose row. Plant one every time the guard changes.
 - **Scope:** a checksum is error detection, not forgery-proofing. The real seal is the commit hash, kept outside the repository.
+
+## v0+35: where is a ring? (2026-12-08)
+- **Shadow (LIT):** on the M = 7 grid the lone ring itself slows **~3%** between half-runs (soft centroid p = 2: 0.974 ± 0.008; p = 4: 0.966 ± 0.007). The whole-ring centroid's 19% is **~85% wake drag** on the bookkeeping point.
+- **Instrument rule:** locate rings with w = s²·max(ω,0)^p at **p = 2 and p = 4 together**; they must agree.
+  - p = 1 counts wake (bias).
+  - p ≥ 8 collapses onto the brightest cell and inherits its cell-hop bias (p = 8 first-half speed 0.589 vs brightest-cell 0.587).
+- **Consequence for the closed two-ring thread:** its drifts were measured with the p = 1 centroid (wake-biased) or the half-peak core (blinking). A p = 2/4 re-read would be the first wake-free, low-noise measurement of P1. **Not done; noted.**

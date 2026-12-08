@@ -1440,3 +1440,28 @@ Both rested on a law that explains only **43%** of one ring's own slowdown on th
 | grave | p = 4 below 0.90: the ring really slows, and "the shadow" (v0+31 AMBER) goes to the graveyard |
 
 **Cost:** price one track first; expect four tracks at ~0.8M each, **about 3.2M**.
+
+## v0+32 result (2026-12-08)
+**Runs:** probe 0.72M + `soft.i13` 2.79M = **3.5M** (call: ~3.2M).
+
+| p | half-window speed ratio | SE | first-half speed |
+|---|---|---|---|
+| 1 (signed = whole ring) | **0.8064** (regression: difference **0**) | 0.0114 | 0.489 |
+| 2 | **0.9737** | 0.0078 | — |
+| 4 | **0.9655** | 0.0071 | 0.515 |
+| 8 | 0.8693 | 0.0101 | **0.589** (brightest-cell tape, v0+25: 0.587) |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| W1 (brief) | p = 4 in [0.93, 1.00], SE ≤ 3× whole | 0.966; SE **0.62×** whole | **LIT** |
+| W2 | p = 1 reproduces whole-ring exactly | difference 0 | **LIT** |
+| W3 (brief) | ratio rises steadily with p | rises 1→2, then **falls**: 0.974, 0.966, 0.869 | **DEAD** |
+| W4 (mine) | p = 4 and p = 8 plateau ≥ 0.93 | p8 − p4 = **−7.8σ** | **DEAD** |
+| KB | p = 4 vs p = 1 > combined SE | **11.9σ** | **LIT** |
+| grave | p = 4 below 0.90 buries the shadow | 0.966 | **not buried** |
+
+**Reading:**
+1. **The shadow is real (LIT).** Weighted toward its heart (p = 2 and p = 4, which agree to 0.8σ), the lone ring slows **about 3%** between halves. The whole-ring centroid slows **19%**, so **~85% of the "slowdown" is the trailing wake dragging the impulse-weighted centroid back.** By step 20 that centroid sits **0.087 behind** the heart, about 0.7 of a cell. This resolves v0+31's 2σ AMBER: the hard core's 0.996 ± 0.094 was right, only noisy.
+2. **There is a window, not a plateau (AMBER on the cause).** Low p counts the wake (bias); high p collapses onto the brightest cell and inherits the cell-hop bias (v0+28). At p = 8 the first-half speed, 0.589, is the brightest-cell tape's 0.587. The usable weights sit at **p ≈ 2–4**: the bias–variance rule of v0+30, now with a sweet spot.
+3. **The speed law fails in both directions.** v0+31 found it explains 43% of a slowdown that is mostly wake. Against the ring's own slowdown (~3%), its −8.3% **over**-predicts about 2.5×. Neither comparison is like-for-like, because the law's Γ and R also carry wake. The law stays withdrawn.
+4. **Instrument rule:** for "where is the ring", use the soft centroid s²·max(ω,0)^p with **p = 2–4**. Report both p = 2 and p = 4: their agreement is the check that the window exists for that run.
