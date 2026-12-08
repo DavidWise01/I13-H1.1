@@ -1501,3 +1501,43 @@ Both rested on a law that explains only **43%** of one ring's own slowdown on th
 - u = 1.2: 6 tracks (~4.8M);
 - lone: 4 tracks (~2.8M).
 - **About 11.6M**, ~3.6M above the brief's 8M because of the lone upgrades. Flagged.
+
+## v0+33 result (2026-12-08)
+**Runs:**
+
+| run | VM steps |
+|---|---|
+| probe | 1.16M |
+| heart75a / 75b | 1.96M / 3.47M |
+| heart12a / 12b | 2.85M / 3.46M |
+| combine | 0.02M |
+| soft2 (lone) | 2.78M |
+| **total** | **15.7M** (call: 11.6M; a pair track costs 1.16M, not 0.8M; flagged when priced) |
+
+**Gap growth rate (front − back) per half, by ruler:**
+
+| pair, half | p = 1 (whole) | p = 2 | p = 4 | p2/p4 agree? |
+|---|---|---|---|---|
+| u = 0.5, 1st | 0.00061 ± 0.00006 | 0.00192 ± 0.00013 | 0.00197 ± 0.00022 | **yes** (0.2σ) |
+| u = 0.5, 2nd | 0.00078 ± 0.00006 | 0.00368 ± 0.00005 | 0.00586 ± 0.00012 | **no** (17σ) |
+| u = 1.2, 1st | 0.00496 ± 0.00044 | 0.00693 ± 0.00123 | **−0.00217 ± 0.00183** | **no** (4.1σ) |
+| u = 1.2, 2nd | 0.00957 ± 0.00020 | 0.02462 ± 0.00052 | 0.03150 ± 0.00117 | **no** (5.4σ) |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| R1 | p = 1 reproduces v0+28 exactly | differences **0, 0, 0, 0** | **LIT** |
+| KB | p = 1, +1 cell, reproduces +9.43σ | **9.427159…, difference 0** | **LIT** |
+| D1 (brief) | p2 and p4: gap grows everywhere; p2/p4 agree | grows in **7 of 8** (the 8th, p4 u = 1.2 1st half, is −1.2σ: no sign either way); **window refused 3 of 4** | **direction LIT, agreement DEAD** |
+| D2 (brief) | ±1-cell shift moves the p4 drift < 1 SE | largest move **0.35σ** | **LIT** |
+| D3 (brief) | p4 drift < p1 drift | p4 is **larger** by 6–39σ in 3 halves (smaller by 3.8σ in u = 1.2 1st) | **DEAD** |
+| grave | p4 < 1 SE everywhere | 9–50σ at u = 0.5 | **not buried** |
+| mine | D2 LIT; direction survives at u = 1.2, unresolved at u = 0.5 | u = 0.5 resolved strongly (9–67σ); u = 1.2 1st half at p4 unresolved | **half right** |
+| lone: lag | p2 and p4 lags within 20%, both ≥ 0.05 | 0.017 vs 0.053 (68% apart) | **DEAD** |
+| lone: p8 | whole-run speed within 0.01 of the brightest-cell 0.5871 | **0.5420** (−0.045) | **DEAD: "p = 8 copies the brightest cell" goes to the graveyard** |
+| lone: window | p2/p4 speed ratios agree | agree (built-in check = 1) | **LIT** |
+
+**Reading:**
+1. **P1's direction is now LIT.** Across three rulers (p = 1, 2, 4), two spacings, both halves and three boundary positions, the gap grows wherever the sign is resolved (11 of 12 ruler–half cells; the 12th is −1.2σ). The heart rulers don't care where the line is (≤ 0.35σ).
+2. **The wake was hiding the drift, not making it.** Wake-free rulers give drifts **2–6× larger** than the whole-cloud centroid.
+3. **P1's size has no ruler-free value on this grid.** A lone ring's position depends on p: the heart points sit 0.017 (p = 2), 0.053 (p = 4) and 0.087 (p = 8) ahead of the whole-ring centroid. The core's vorticity is **skewed fore–aft**, so "where the ring is" depends on how you weight it. Speeds survive this (the lone p2/p4 speed ratios agree); for the pair, the skew evolves differently for the two rings, and p2/p4 drifts disagree in 3 of 4 halves.
+4. **Rule:** speeds can be read with p = 2/4 if the built-in window check passes. **Gaps and positions must name their ruler.** No single number is "the" gap drift here.

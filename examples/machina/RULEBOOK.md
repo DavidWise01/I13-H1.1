@@ -232,3 +232,13 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - p = 1 counts wake (bias).
   - p ≥ 8 collapses onto the brightest cell and inherits its cell-hop bias (p = 8 first-half speed 0.589 vs brightest-cell 0.587).
 - **Consequence for the closed two-ring thread:** its drifts were measured with the p = 1 centroid (wake-biased) or the half-peak core (blinking). A p = 2/4 re-read would be the first wake-free, low-noise measurement of P1. **Not done; noted.**
+
+## v0+36: P1's direction upgraded, its size declared ruler-dependent (2026-12-08)
+- **P1 direction LIT:** unevenly spaced coaxial rings in the pipe drift toward even spacing.
+  - It grows in 11 of 12 ruler–half cells (p = 1, 2, 4 × two spacings × two halves); the 12th is unsigned (−1.2σ).
+  - It is boundary-proof at p = 4 (≤ 0.35σ).
+- **P1 size: no ruler-free value on M = 7.** The p2/p4 window, which holds for one ring's speed, is refused 3 of 4 times for the pair's gap.
+  - Ring position depends on weighting through core skew: lone-ring heart points lead the whole-ring centroid by 0.017 / 0.053 / 0.087 at p = 2 / 4 / 8.
+  - The whole-cloud centroid **under**-reads the drift 2–6× (the wake masks it).
+- **Graveyard:** "p = 8 copies the brightest cell" (whole-run 0.542 vs 0.587).
+- **Rule:** every reported gap or position states its ruler (p). Speeds may use p = 2/4 only when the built-in window check passes.
