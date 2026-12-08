@@ -1,0 +1,13 @@
+codons (tries/accepted/better/no-change): U pull 22550591/76337/324/0 | C pull@H 22555413/2798/341/0 | A regrow 22550942/266989/2161/3161192 | G regrow@H 22541069/175494/1575/3497777
+codons (tries/accepted/better/no-change): U pull 22473810/74748/150/0 | C pull@H 22473576/686/179/0 | A regrow 22473570/246131/1390/3076552 | G regrow@H 22478051/172540/1172/3437626
+thread 0: start -267 best -267 | 90198016 tries, 521618 accepted
+thread 1: start -267 best -267 | 89899008 tries, 494105 accepted
+thread 0: best after leaving the start -265 -> archive/ring/w46/trip3/hot.t0.json
+thread 1: best after leaving the start -267 -> archive/ring/w46/trip3/hot.t1.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w46/trip3/hot.json + archive/ring/w46/trip3/hot.line
+codons (tries/accepted/better/no-change): U pull 5910221/17615/0/0 | C pull@H 5908536/831/0/0 | A regrow 5909860/56495/1/863825 | G regrow@H 5909398/34149/0/936896
+codons (tries/accepted/better/no-change): U pull 6470798/22349/0/0 | C pull@H 6467546/90/0/0 | A regrow 6467518/66316/0/923643 | G regrow@H 6472665/39840/1/1012662
+thread 0: start -262 best -263 | 23638016 tries, 109090 accepted
+thread 1: start -262 best -263 | 25878528 tries, 128595 accepted
+best -263 (claimed; not believed until the archivist re-referees it) -> archive/ring/w46/trip3/cool.json + archive/ring/w46/trip3/cool.line

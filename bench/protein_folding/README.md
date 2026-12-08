@@ -3618,3 +3618,29 @@ Calls committed before any run (`archive/ring/w45_calls.md`, b935093). **Scored:
 - 261, band at slice 12: pieces of 9–10 beads alone exceed 200 million combinations. **Not finished**; it needs a bound that drops any partial combination which can no longer recover the hugs already lost. Recorded, not rushed.
 
 **LEDGER v0+146:** about 13 calls (5 waits). Runner: 3 × 600 s hot legs + 3 × 120 s cools, 3 × 900 s rungs. Polisher: ~800 million slice combinations across the band trials. **Waste:** the ≤ 8 band runs (hollow).
+
+---
+## v0+147 (2026-12-08): 268 — a new ring record, by leaving the island first (BOOK 33); the slice search finished with a bound; ten trips, ten valleys
+
+Calls committed before any run (`archive/ring/w46_calls.md`, 8960b95). **Scored: (A) "the bound reproduces +3 and agrees" HELD; "finishes the 261 band" HELD; "gain 0 there" HELD. (B) "a new valley passes 266" HELD (268); "one passes 267" HELD — the 5% call. (C) "8+ distinct valleys" HELD (10 of 10); "one cools back to 267" HELD (3 of 10); "most cool to 262–265" MISSED (5 of 10).**
+
+### (B) 268 [LIT]
+- Path: the 267 record → hot walk leg 1 (heat 0.28, 600 s, v0+146) → cooled to a new valley, **264** → one warm rung (heat 0.40, 900 s) → **268** (thread 1).
+- **I-13: LEGAL = 1, CONTACTS = 268**; mirror 268. **Sealed: BOOK 33, `ring32x4x4_268 268 cd3ac26eee00e146 judge=268 mirror=268 chain=4c36b560a3dc4937`.** Known-bad, a claim of 269: refused ("judge says 268").
+- 119 beads from the 267 record, 90 from the nearest known 267, 293 from the 261. Same architecture as the 267s: **one tie at beads 221–222, a lamella at slices 8–9.**
+- The other two new valleys: 263 → 265; 264 → 264.
+- **What it says:** 22 warm runs from the 267 plateau never climbed; one hot excursion off the plateau, cooled, then warmed, did. The step up was beside the island, not on it. Ring record 267 → 268 (ceiling 301). The cube record stays 256.
+
+### (C) Ten hot-then-cool trips from the 267 (200 s at heat 0.28 with snapshots, then 60 s cool from the last snapshot) [LIT]
+- Cooled depths: 263, 264, 264, 264, 265, 266, 266, 267, 267, 267. **10 distinct valleys among 10 trips** (none within 30 beads of another).
+- Three cooled back to 267, in folds 9, 23 and 47 beads from the nearest known 267. None near the three valleys of v0+146 (88+ beads).
+- **Design slip, caught by the run:** the first design cooled each trip from its "away" fold, which exists only if a run falls 8+ below its start; trip 1 never did and had nothing to cool. Rebuilt to cool from each trip's last snapshot (its true end); all trips rerun under the one design.
+
+### (A) A bound for the slice search (`windows_any` v0.5, env `SLICE_PRUNE=1`) [LIT]
+- With pieces 0..k−1 placed, the hugs among settled beads are fixed; unplaced pieces can add at most one hug per free arrow of their sticky beads. If that cannot beat the original count, the branch is dropped. Pruned runs answer "is there a gain?" only (ties and negative bests incomplete).
+- Known-bad: the double-dented 262 at width 2: **+3**, same as unpruned, with 45,331 full combinations instead of 691,635 (74,563 branches pruned).
+- Agreement: 261 band at slice 13 (width 2) — unpruned 191.5 million combinations, no gain; pruned, no gain, 21 full combinations.
+- **Finished at last:** 261, slice 12, width 3, pieces ≤ 12: no gain (361 million branches pruned, 13,438 full combinations). 267, slice 11, width 3, pieces ≤ 12: no gain (all 125.8 million branches pruned before a full combination).
+- **Every band of the slice search, widths 1–3, is now complete for the 267 and the 261: gain 0.**
+
+**LEDGER v0+147:** about 17 calls (6 waits). Runner: 3 × 900 s rungs, 10 trips (200 + 60 s), plus one design restart. Polisher: pruned and unpruned checks. I-13 ×3 (check, seal, refused claim). **Waste:** the first trip design (and ~4 minutes of valley 1, restarted with it); a machine restart, absorbed.

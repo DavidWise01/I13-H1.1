@@ -119,19 +119,34 @@ fn main() {
             let beads: Vec<usize> = runs.iter().flat_map(|&(s, e)| s..e).collect(); for &i in &beads { inw[i] = true; }
             let old = w.local(&grid, &pos, &inw, &beads);
             let orig: Vec<Vec<usize>> = runs.iter().map(|&(s, e)| (s..e).map(|i| pos[i]).collect()).collect();
+            // v0.5 (2026-12-08): env SLICE_PRUNE=1 — branch-and-bound. With pieces 0..k-1 placed, the hugs among settled beads (A)
+            // are fixed; the unplaced pieces can add at most one hug per free arrow of each of their sticky beads (U). If A + U <= old
+            // (no gain possible), the branch is dropped. Pruned runs answer "is there a gain?" only; ties and negative bests are not complete.
+            let prune = std::env::var("SLICE_PRUNE").map(|v| v == "1").unwrap_or(false);
+            let mut rid = vec![-1i32; n]; for (r, &(s, e)) in runs.iter().enumerate() { for i in s..e { rid[i] = r as i32; } }
             fn rec(w: &W, grid: &mut Vec<i32>, pos: &mut Vec<usize>, runs: &[(usize, usize)], orig: &[Vec<usize>], k: usize, inw: &Vec<bool>, beads: &Vec<usize>, old: i32,
-                   best: &mut i32, tried: &mut u64, ties: &mut u64, bestpos: &mut Option<Vec<usize>>, changed: bool, cap: &mut u64) {
+                   best: &mut i32, tried: &mut u64, ties: &mut u64, bestpos: &mut Option<Vec<usize>>, changed: bool, cap: &mut u64, prune: bool, rid: &Vec<i32>, pruned: &mut u64) {
                 if *cap == 0 { return; }
+                if prune && k > 0 && k < runs.len() {
+                    let mut a = 0i32; let mut u = 0i32;
+                    for &i in beads { if !w.h[i] { continue; } let ri = rid[i];
+                        if ri >= k as i32 { u += w.nb[pos[i]].len() as i32 - 2; continue; }
+                        for &q in w.nb[pos[i]].iter() { let j = grid[q]; if j < 0 { continue; } let j = j as usize;
+                            if !w.h[j] || (i as i32 - j as i32).abs() <= 1 { continue; } let rj = rid[j];
+                            if rj >= k as i32 { continue; } if rj >= 0 { if j > i { a += 1; } } else { a += 1; } } }
+                    if a + u <= old { *pruned += 1; return; } }
                 if k == runs.len() { if !changed { return; } *tried += 1; *cap -= 1;
                     let g = w.local(grid, pos, inw, beads) - old; if g == 0 { *ties += 1; } if g > *best { *best = g; if g > 0 { *bestpos = Some(pos.clone()); } } return; }
                 let (s, e) = runs[k]; let mut t = Vec::new(); w.threads(grid, pos, s, e, &mut t);
                 for th in t { let ch = changed || th != orig[k];
                     for i in s..e { grid[pos[i]] = -1; } for (kk, i) in (s..e).enumerate() { pos[i] = th[kk]; grid[th[kk]] = i as i32; }
-                    rec(w, grid, pos, runs, orig, k + 1, inw, beads, old, best, tried, ties, bestpos, ch, cap);
+                    rec(w, grid, pos, runs, orig, k + 1, inw, beads, old, best, tried, ties, bestpos, ch, cap, prune, rid, pruned);
                     for i in s..e { grid[pos[i]] = -1; } for (kk, i) in (s..e).enumerate() { pos[i] = orig[k][kk]; grid[orig[k][kk]] = i as i32; } }
             }
             let mut cap: u64 = capv;
-            rec(&w, &mut grid, &mut pos, &runs, &orig, 0, &inw, &beads, old, &mut best, &mut tried, &mut ties, &mut bestpos, false, &mut cap);
+            let mut pruned: u64 = 0;
+            rec(&w, &mut grid, &mut pos, &runs, &orig, 0, &inw, &beads, old, &mut best, &mut tried, &mut ties, &mut bestpos, false, &mut cap, prune, &rid, &mut pruned);
+            if prune { eprintln!("slice {}: {} branches pruned", x, pruned); }
             if cap == 0 { eprintln!("slice {}: capped at {} combinations", x, capv); }
             for &i in &beads { inw[i] = false; } }
     } else if a[3] == "triple" {

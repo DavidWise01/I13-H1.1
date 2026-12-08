@@ -1,0 +1,2 @@
+slice 12: 361125094 branches pruned
+contacts 261 | windows 1 | re-threadings 13438 | best gain -2 | ties 0
