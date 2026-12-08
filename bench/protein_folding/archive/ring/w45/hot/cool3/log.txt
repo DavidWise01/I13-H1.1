@@ -1,0 +1,5 @@
+codons (tries/accepted/better/no-change): U pull 14309972/59479/0/0 | C pull@H 14327475/2/0/0 | A regrow 14329864/157776/0/1766582 | G regrow@H 14323440/95722/1/1940394
+codons (tries/accepted/better/no-change): U pull 14183822/47547/0/0 | C pull@H 14175193/15/0/0 | A regrow 14186574/96534/2/1809441 | G regrow@H 14184010/67856/1/1975227
+thread 0: start -261 best -262 | 57290752 tries, 312979 accepted
+thread 1: start -261 best -264 | 56729600 tries, 211952 accepted
+best -264 (claimed; not believed until the archivist re-referees it) -> archive/ring/w45/hot/cool3/b.json + archive/ring/w45/hot/cool3/b.line

@@ -1,0 +1,8 @@
+codons (tries/accepted/better/no-change): U pull 92798105/700806/11610/0 | C pull@H 92816043/124152/11925/0 | A regrow 92805060/2231026/47337/10939132 | G regrow@H 92801271/1533740/34258/11411379
+codons (tries/accepted/better/no-change): U pull 93900146/663224/11558/0 | C pull@H 93906757/133853/12027/0 | A regrow 93892771/2681739/57110/12391692 | G regrow@H 93919909/1838743/38253/13184284
+thread 0: start -258 best -258 | 371220480 tries, 4589724 accepted
+thread 1: start -258 best -258 | 375619584 tries, 5317559 accepted
+thread 0: best after leaving the start -258 -> archive/ring/w45/wide/rung2/b.t0.json
+thread 1: best after leaving the start -258 -> archive/ring/w45/wide/rung2/b.t1.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -258 (claimed; not believed until the archivist re-referees it) -> archive/ring/w45/wide/rung2/b.json + archive/ring/w45/wide/rung2/b.line

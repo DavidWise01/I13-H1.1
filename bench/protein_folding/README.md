@@ -3598,3 +3598,23 @@ Calls committed before any run (`archive/ring/w44_calls.md`, 52caec9). **Scored:
 - The wide ring climbs on the same ladder; it is 9 behind the 32 × 4 × 4's 267, from three rungs.
 
 **LEDGER v0+145:** about 13 calls (5 waits). Runner: 3 × 600 s walk legs, 3 × 900 s rungs. Polisher: ~590 million slice combinations in three bands. I-13 ×1 (258). **Waste:** one wait overran its call; a restart, absorbed by the legs.
+
+---
+## v0+146 (2026-12-08): heat carries the 267 off its island into new, lower valleys; the wide ring stalls at 258; one band finished, one needs a bound
+
+Calls committed before any run (`archive/ring/w45_calls.md`, b935093). **Scored: (A) "the wide ring passes 260" MISSED (258); "reaches 267+" correctly unlikely. (B) "within 30 beads of another family" MISSED (63 nearest); "a cooled end returns to 267" MISSED (263–264); "a cooled end lands nearer another family than home" MISSED (home was nearest every time). (C) "the bands finish with pieces ≤ 8" HELD but hollow (see below); "gain 0" HELD.**
+
+### (B) Hot walk from the record 267 (heat 0.28, three 600 s legs, each end cooled 120 s) [LIT]
+- Hot snapshots: 262–267 in leg 1, 261–266 in leg 2, 260–265 in leg 3. The walk **left home**: 15 beads at its nearest in leg 1, 62 and 66 in legs 2 and 3. It came no closer than 63 beads to any other 267 family.
+- **Cooled ends: 264, 263, 264**, 69–91 beads from home and 106–156 from the other families: **new valleys, a few hugs below 267**, not other 267 islands.
+- Read [AMBER]: the islands are separated by more than a warm walk crosses; heat moves the fold into fresh basins that cool lower. The landscape near 267 is many valleys, the 267s among the deepest found.
+
+### (A) Wide ring 16 × 4 × 8: three more rungs from the 258 (heat 0.40, 900 s) [LIT · stall]
+- All three rungs: best 258, the start. Away bests 257–258: the 258 has twins.
+
+### (C) The two capped bands, smarter [LIT, partial]
+- Pieces of at most 8 beads: both "finished" (73 and 133 combinations, gain −2 and −3) — hollow, since the long pieces that made the search huge were frozen.
+- 267, band at slice 11: **every piece of at most 11 beads: 73 combinations, gain 0.** Only a single 12-bead piece makes it explode. Done for pieces ≤ 11.
+- 261, band at slice 12: pieces of 9–10 beads alone exceed 200 million combinations. **Not finished**; it needs a bound that drops any partial combination which can no longer recover the hugs already lost. Recorded, not rushed.
+
+**LEDGER v0+146:** about 13 calls (5 waits). Runner: 3 × 600 s hot legs + 3 × 120 s cools, 3 × 900 s rungs. Polisher: ~800 million slice combinations across the band trials. **Waste:** the ≤ 8 band runs (hollow).
