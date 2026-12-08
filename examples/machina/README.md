@@ -863,3 +863,21 @@ An independent Python re-simulation of the 37-cell tick sim gave 0 mismatches.
 - **37 cells:** 4 of 5 end on the 4-runner run's last pair, 0 & 3.
 
 So "tick 23" belongs to the ring and the starting gaps, not to any one pair of runners.
+
+## v0+19 call (2026-12-08), written before any run — the clock with walls
+**Method:** for each tradeable pair, solve Δv · t ≡ gap (mod N).
+- Let g = gcd(Δv, N).
+- If g does not divide the gap, the pair **never** meets: that is the wall.
+- Otherwise t ≡ (gap/g) · (Δv/g)⁻¹ (mod N/g), taken as the smallest t in 1…N/g.
+- The clock jumps to the earliest such t over all pairs and applies the ordered give-1 trades. It stops when all speeds are within 1 (**floor**) or no pair can ever meet (**frozen**).
+
+**Concept flag on the upgrade:** a lookup table of inverses would still be built by search, and most differences on 30 cells have no inverse. The **extended Euclidean algorithm** returns g and the inverse in one routine of a few steps, so that is what the clock uses.
+
+**Calls:** the comparison is against the v0+16 give-1 table (30 cells, 60 ticks) and a fresh 30-cell tick sim `tick30.i13`, which also records the tick of the last trade.
+1. Trade counts: **30 / 30** match the v0+16 table.
+2. Final Σv²: **30 / 30** match.
+3. Verdicts: **11 floor, 19 frozen**, matching the v0+17 finder classes, 30 / 30.
+4. Tick of the last trade: **30 / 30** match the tick sim. For the 11 floor races this is the settle tick; for the 19 frozen races it is the moment they froze.
+5. **Cost:** the clock costs less than the tick sim (VM steps compared directly).
+
+**Known-bad control:** the v0+18 prime-ring clock, unchanged on 30 cells. Its brute-force inverse returns 0 where none exists, so it schedules meetings that do not happen. It must disagree with the tick sim in **≥ 1** race.
