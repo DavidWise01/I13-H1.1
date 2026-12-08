@@ -224,3 +224,30 @@ The keep_spinning results stand as measurements of this object. Their *words* ("
 | X2 (brief) | ≤ 0.2M → **DEAD by arithmetic**; mine: 0.3–0.4M |
 | X3 | after binding 3 rows the page is **104/104**; the guard forges only those 3 |
 | KB | wrong P1 = φ(0.99): RATE_CONT moves ≤ 10⁻¹⁴ relative; GAMMA_CONT and AXFLUX_CONT move by φ(1)/φ(0.99); CELL_A_REL and CELL_B_REL ≫ 10⁻¹³ (the tape check fails) |
+
+## v3 result (2026-12-08): thread closed and bound
+**Runs:** `exact_cached.i13` 1,480,905 + `exact_kb.i13` 1,480,905 = **2.96M**.
+
+| # | call | result | stamp |
+|---|---|---|---|
+| X1 | cached reproduces every output of v2 bit for bit | **32 of 32 identical** | **LIT** |
+| X2 (brief) | ≤ 0.2M | 1.48M | **DEAD** |
+| X2' (mine) | 0.3–0.4M | 1.48M (**3.05× cheaper** than v2's 4.52M, not the ~12× I priced) | **DEAD** |
+| KB | wrong φ(1): rate ≤ 10⁻¹⁴ rel; Γ and flux move by φ(1)/φ(0.99); tape check fails | rate moved **5·10⁻¹⁷** rel; Γ and flux **−2.53%**; CELL_A/B_REL **0.02598** | **LIT** |
+
+**Why my price was wrong (rethink):** I priced φ(r) at ~450 steps per call (two 25-term series). Measured: ~2,000. Each series term is a recursive call carrying a division and four multiplications, plus the call's own overhead. Caching removed 2 of 3 j₁ evaluations, as designed. The third is the integrand itself and can't be cached.
+**Rule:** price a unit call by running it once, not by counting terms.
+
+**Bound** (BOUND.md v0+37, from `exact_cached.out`, sealed S45):
+
+| row | quantity | value |
+|---|---|---|
+| XR1 | exact t = 0 rate | 0.2201 |
+| XR2 | grid ÷ exact | 0.9823 |
+| XR3 | formula reproduces tape, as `dg` to 12 decimals | 0.000000000000 |
+
+**Thread summary (circulation, v0–v3):**
+- **Where:** the axis, **99.5%** of the loss; budget closes to **0.35%**.
+- **How fast:** the exact t = 0 rate **0.2201**; the grid is right to **1.8%** through two cancelling under-counts (Γ −5.2%, flux −6.9%).
+- **What:** a **swirling Hill's spherical vortex**, not a ring. Swirl raises the leak rate ×1.32 over plain Hill.
+- **Open (AMBER):** how a finer grid would evolve the field near the axis.

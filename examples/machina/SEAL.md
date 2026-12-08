@@ -59,3 +59,8 @@ S42 | ../keep_spinning/soft2.out | ck | 7801560 | v0+35
 S43 | ../circulation/budget.out | ck | 24438307 | circulation v0
 S44 | ../circulation/axis.out | ck | 23545632 | circulation v1
 <!-- /SEAL -->
+
+## v0+37: circulation closing evidence
+<!-- SEAL -->
+S45 | ../circulation/exact_cached.out | ck | 40288458 | circulation v3
+<!-- /SEAL -->

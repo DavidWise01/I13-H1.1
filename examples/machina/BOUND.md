@@ -179,6 +179,16 @@ CB3 | circulation: lone-ring Gamma ratio over 20 steps (signed, all cells) | ../
 CB4 | circulation: true/solver axis flux, even 2-cell fit (grid under-reads by ~5%) | ../circulation/axis.out | F_E2 | dg | 1.052 | LIT (scope: same field) | circulation v1
 <!-- /ROWS -->
 
+
+## v0+37: circulation thread closed (2026-12-08)
+- The exact t = 0 rate, the grid's agreement with it, and the proof that the formula is the solver's own.
+
+<!-- ROWS -->
+XR1 | circulation: exact t=0 loss rate of the swirling Hill ball (per unit time) | ../circulation/exact_cached.out | RATE_CONT | dg | 0.2201 | LIT | circulation v2/v3
+XR2 | circulation: grid t=0 rate / exact (two under-counts cancel) | ../circulation/exact_cached.out | GRID_OVER_CONT_RATE | dg | 0.9823 | LIT (this ball, this grid) | circulation v2/v3
+XR3 | circulation: exact formula reproduces the tape's step-0 cell (relative difference) | ../circulation/exact_cached.out | CELL_A_REL | dg | 0.000000000000 | LIT | circulation v2/v3
+<!-- /ROWS -->
+
 ## What the page can't see (v0+32 addendum)
 - **R3's `ap` (±0.01) can't see a one-digit change** (one-digit sweep, v0+32). R3 stays as written under the freeze rule; **R3d** covers it.
 - **The `lt` row (R2a) binds a ceiling, not a value.** No one-digit change is a tamper of it; v0+28's 1e-17 tamper still applies.
