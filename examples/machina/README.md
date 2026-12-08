@@ -1364,3 +1364,17 @@ Waits **W ∈ {−1, 0, 1, 2, 3, 5, 8}**: 14 runs in two programs (one per ring)
 - **Within 1–6%:** its cost, from per-ring prices.
 - **Right ranking:** the model picked the cheapest wait on 3 of 4 rings, and on the new ring among the 3 tested.
 - **The remaining error is calibration, not the model:** time c_tick over a representative window, and time jumps on real pair mixes.
+
+## v0+27 call (2026-12-08), written before any check — bind the rulebook
+**What:** `BOUND.md` is one page.
+- Every law L0–L14 plus the ring's three results, each as one or more **checkable rows**: claim, saved output file, variable, comparison, claimed value, stamp, and the version that earned it.
+- **Checker:** `bound_check.py` only **reads**. It parses the page's rows and pulls the measured values from the saved `.out` files. Everything else runs in the house language (`bound_check.i13`): every comparison, every tally, and every decode of a packed value (including the 30-race agreement counts for L10, L11 and L12).
+
+**Flags:**
+1. **L1 (coprime sides) has no saved scalar output.** Its controls were only read off and written into the README. It goes on the page as **AMBER: not re-checkable from saved runs**, not as a checked row.
+2. **The ring's midpoint comparison output was never saved.** `mid_compare.i13` is rerun (771 steps) to produce `mid_compare.out`. This is a rerun of a counting program, not a new physics run.
+
+**Calls:**
+- **C1:** every checkable row re-confirms from saved runs: **0 mismatches**.
+- **C2 (known-bad, must make noise):** a copy of the page, `BOUND_bad.md`, with **one** claimed value altered (L13's 60-cell hash, last digit) gives **exactly 1 mismatch**, on that row.
+- **Cost:** under 1M VM steps.
