@@ -1067,3 +1067,23 @@ An independent Python recompute of the three speeds agreed to 6 digits.
 
 **Still unresolved:** what slows both rings.
 - **Remaining candidate (AMBER, from first principles):** a collective effect of the periodic train. Two rings per period of 4 is twice the train density of the lone run. The effect builds up over time, not at t = 0, through the cores' shapes in the confined pipe.
+
+## v0+26 call (written before any run, 2026-12-08): is it crowding?
+**Brief:** two identical rings exactly halfway apart (z = 1.0, 3.0 on the 4-long track, NZ = 32), 20 steps. Any slowdown against the lone ring (period 4) is pure crowding. Known-bad: the two rings must match each other within 0.002.
+
+**Flag (first principles, halves the cost):**
+- **Equivalence:** an evenly spaced pair on period 4 **is** a single ring on period 2, exactly.
+  - The solver separates the field into Fourier modes along the axis and solves each mode on its own; a period-2 state has only the even modes.
+  - The start is the same K = 3 ring at z₀ = 1.0, on whole grid rows (8 and 24).
+  - So the NZ = 32 even pair equals the **NZ = 16 single ring** to rounding: the setup of v0+20's run B (ν = 0.01, dt = 0.04).
+- **Run instead:** `even.py` reruns NZ = 16 for 20 steps, saving snapshots. Cost ≈ 20 × 1.35M ≈ **27M**, against 62M.
+- **The symmetry known-bad becomes automatic.** Two rings that are one ring cannot differ. It is **replaced** by:
+  - **Determinism check:** the rerun's 21 energies must equal the saved `q_cas_B` energies to rounding (relative ≤ 10⁻¹²).
+  - **Equivalence check:** the centroid speed from my tracker must equal the slope of the saved B's own centre measure, ZC, over steps 0–20, to within 10⁻³. ZC is the same s³η weighting, with one ring per period, so no split is needed.
+
+**Calls:**
+- **C1, crowding (pasted):** the even ring runs slower than the lone ring on **both** tapes, by about the average of the uneven pair's slowdowns:
+  - **≈ −0.022 on the peak tape** (uneven pair: −0.027, −0.017);
+  - **≈ −0.012 on the centroid tape** (−0.016, −0.008).
+  - Called within ±50% of those values.
+- **My read:** C1 holds in sign, AMBER on size. The even train has the **closest** spacing (2.0, against 1.4 and 2.6), so it may slow more than the average.
