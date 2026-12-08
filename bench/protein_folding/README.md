@@ -3667,3 +3667,31 @@ Calls committed before any run (`archive/ring/w47_calls.md`, 4dd1f8b). **Scored:
 - The recipe's one success used a long hot leg; short trips (200 s) have now been tried 14 times with no climb past their start's record.
 
 **LEDGER v0+148:** about 14 calls (9 waits). Runner: 4 trips (200 + 60 + 900 s), 10 × 600 s warm, ~5,300 s on 2 cores. **Waste:** none beyond waiting; a machine restart early in the batch, absorbed.
+
+---
+## v0+149 (2026-12-08): the long leg, matched; a second 268 found; polish finds nothing
+
+Calls committed before any run (`archive/ring/w48_calls.md`, a1db37c). **Scored: (A) "beats 268" MISSED [DEAD]; "reaches 266+" HELD (268, 267) [LIT]. (B) "beats 256" MISSED [DEAD]. (C) "any polish gain" MISSED [DEAD]; every tool fired on its known-bad.**
+
+### (A) The 268 recipe with the 600 s hot leg (600 s at 0.28 with snapshots, 120 s cool from the last snapshot, 900 s warm at 0.40), two trips [LIT]
+- Trip a: hot snapshots 259–267; cooled 264; warm 267 (103 beads from the record: another valley).
+- Trip b: hot snapshots 264–268 (eight of ten were 268); cooled 268; warm 268.
+- **Trip b's 268 is a different fold: 36 beads from the record (best slide), checked by the house-language ring referee (LEGAL, 268).** Its second thread found a third 268, 18 beads from the second. Kept in `archive/ring/plateau268/` (3 folds).
+- No climb past 268. The 268 is now a small plateau, not a single fold.
+
+### (B) Same recipe on the cube's 256, two trips (8 × 8 × 8) [LIT]
+- Hot snapshots 249–255; cooled 256 and 254; warm 256 and 256. Both are 256s near the record (24 and 9 beads off); refereed LEGAL 256, kept as `plateau256/W48a`, `W48b`. Cube record stays 256.
+
+### (C) Polishing the 268, each tool checked first on the known-bad (the 267 double-dented to 262, now kept in `archive/ring/known_bad/`) [LIT]
+| tool | known-bad gain | 268 gain |
+|---|---|---|
+| single windows, stream 2–14 | +3 (stream 2–10) | 0 (150.2 million re-threadings) |
+| focused pairs at the tie (21 beads: 221, 222 and the sticky beads on the stripe faces) | +5 | 0 (13.9 million) |
+| pruned slice rebuild, width 1 / 2 / 3, pieces ≤ 12 | +3 / +3 / +3 | 0 / 0 / 0 (none capped) |
+- The second 268, stream 2–12: gain 0 (10.1 million re-threadings).
+
+### Standing
+- Ring 32 × 4 × 4: **268** (BOOK 33), now 3 known folds. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+- The 600 s hot leg moved one trip into a new valley (267) and kept the other on the 268 plateau; neither climbed. The one past success (267 → 264 → 268) has not repeated in 4 long-leg or short-leg trips from the 268 [AMBER: two trips is a small sample].
+
+**LEDGER v0+149:** about 16 calls (7 waits). Runner: 4 trips (600 + 120 + 900 s), ~6,500 s on 2 cores, relaunched once from scratch by a machine restart (restart-safe legs; nothing lost but time already spent). Polisher: 4 tools × 2 inputs, plus one extra stream. House-language referee ×7. **Waste:** the pre-restart part of the trips.

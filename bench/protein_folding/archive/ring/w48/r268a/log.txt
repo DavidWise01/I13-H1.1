@@ -1,0 +1,20 @@
+codons (tries/accepted/better/no-change): U pull 57823223/231514/1808/0 | C pull@H 57831134/19087/2021/0 | A regrow 57836925/443299/5992/7407113 | G regrow@H 57838509/266387/4515/8064493
+codons (tries/accepted/better/no-change): U pull 57731850/185084/1739/0 | C pull@H 57722661/8138/1581/0 | A regrow 57739085/511990/5801/7324964 | G regrow@H 57742979/328311/4208/8061964
+thread 0: start -268 best -268 | 231329792 tries, 960287 accepted
+thread 1: start -268 best -268 | 230936576 tries, 1033523 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w48/r268a/hot.t0.json
+thread 1: best after leaving the start -267 -> archive/ring/w48/r268a/hot.t1.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w48/r268a/hot.json + archive/ring/w48/r268a/hot.line
+codons (tries/accepted/better/no-change): U pull 13092114/46627/0/0 | C pull@H 13094673/10925/0/0 | A regrow 13101424/145812/1/1790733 | G regrow@H 13103724/83236/0/1917296
+codons (tries/accepted/better/no-change): U pull 14392129/49825/0/0 | C pull@H 14389403/11808/0/0 | A regrow 14385925/159340/1/1967136 | G regrow@H 14385438/90869/0/2102060
+thread 0: start -263 best -264 | 52391936 tries, 286600 accepted
+thread 1: start -263 best -264 | 57552896 tries, 311842 accepted
+best -264 (claimed; not believed until the archivist re-referees it) -> archive/ring/w48/r268a/cool.json + archive/ring/w48/r268a/cool.line
+codons (tries/accepted/better/no-change): U pull 111536150/582944/10063/0 | C pull@H 111530018/92374/12568/0 | A regrow 111548457/2113874/57586/16102752 | G regrow@H 111538078/1542572/44901/17320876
+codons (tries/accepted/better/no-change): U pull 112173819/667302/10024/0 | C pull@H 112159543/80888/11653/0 | A regrow 112151986/2336988/53144/14861977 | G regrow@H 112157723/1665341/42105/16195398
+thread 0: start -264 best -267 | 446152704 tries, 4331764 accepted
+thread 1: start -264 best -264 | 448643072 tries, 4750519 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w48/r268a/warm.t0.json
+thread 1: best after leaving the start -263 -> archive/ring/w48/r268a/warm.t1.json
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w48/r268a/warm.json + archive/ring/w48/r268a/warm.line

@@ -1,0 +1,23 @@
+slice 0: 0 branches pruned
+slice 1: 0 branches pruned
+slice 2: 2 branches pruned
+slice 3: 36 branches pruned
+slice 4: 1 branches pruned
+slice 5: 0 branches pruned
+slice 6: 2 branches pruned
+slice 7: 7 branches pruned
+slice 8: 24 branches pruned
+slice 9: 1 branches pruned
+slice 10: 11 branches pruned
+slice 11: 1 branches pruned
+slice 12: 1 branches pruned
+slice 13: 8 branches pruned
+slice 14: 1 branches pruned
+slice 26: 1 branches pruned
+slice 27: 314 branches pruned
+slice 28: 0 branches pruned
+slice 29: 0 branches pruned
+slice 30: 1 branches pruned
+slice 31: 3 branches pruned
+contacts 262 | windows 21 | re-threadings 38 | best gain 3 | ties 16
+improved -> archive/ring/w48/polish/kb_slice1.json
