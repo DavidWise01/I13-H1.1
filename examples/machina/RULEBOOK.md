@@ -252,3 +252,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The page:** 97 rows. **Evidence:** 42 sealed files. **Metadata:** 8 sealed files. **Lock:** the commit hash.
 - **Guard economics:** forging new rows is cheap (~11k each). Re-checking a changed page's own seal costs ~24 steps per byte (~0.35M for BOUND.md now), and that dominates any commit that touches the page.
 - **Words:** "ruler p" (READMEs), "weight power p" (ads).
+
+## v0+38 (2026-12-08), from ball_speed v2
+- **Probe the most expensive unit, not the first one.** v2 probed the plain-Hill count (φ = 1, 24k steps) and re-priced the issue at 0.35M; the swirling-ball counts evaluate a sine series in every cell and the run cost 1.19M. A probe prices only the unit it ran.
+- **A grid error can be alignment-locked.** Before calling a discretization error "random" or "shrinks with H", move the object by half a cell and count again (ball_speed D1: −13.2% → −0.8%).
