@@ -5,7 +5,7 @@ Seals the results page, the evidence seal page and the checkers themselves. Same
 
 <!-- SEAL -->
 M01 | BOUND.md | ck | 380106536 | v0+34
-M02 | SEAL.md | ck | 100561055 | v0+34
+M02 | SEAL.md | ck | 213414613 | v0+34
 M03 | bound_check2.py | ck | 486929432 | v0+34
 M04 | seal_check.py | ck | 222431702 | v0+34
 M05 | bound_guard2.py | ck | 516590264 | v0+34
@@ -17,9 +17,10 @@ M10 | BOUND_t_wake.md | ck | 35919362 | v0+45
 M11 | BOUND_t_ball_line.md | ck | 84959032 | ball_line v0
 M12 | BOUND_t_two_ring.md | ck | 25849019 | link_audit v0
 M13 | BOUND_t_circulation.md | ck | 29122874 | link_audit v0
-M14 | DERIVED.md | ck | 54312788 | link_audit v0
+M14 | DERIVED.md | ck | 672359096 | link_audit v0
 M15 | chain_tool.py | ck | 342078249 | link_audit v0
 M16 | bound_guard4.py | ck | 466957779 | link_audit v1
 M17 | handcopy.py | ck | 274647039 | link_audit v1
 M18 | BOUND_t_runners.md | ck | 22558137 | link_audit v1
+M19 | BOUND_t_casimir.md | ck | 84913875 | casimir v1
 <!-- /SEAL -->

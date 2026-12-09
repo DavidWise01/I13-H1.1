@@ -251,3 +251,8 @@ The keep_spinning results stand as measurements of this object. Their *words* ("
 - **How fast:** the exact t = 0 rate **0.2201**; the grid is right to **1.8%** through two cancelling under-counts (Γ −5.2%, flux −6.9%).
 - **What:** a **swirling Hill's spherical vortex**, not a ring. Swirl raises the leak rate ×1.32 over plain Hill.
 - **Open (AMBER):** how a finer grid would evolve the field near the axis.
+
+## v0+1 note, 2026-12-09, from casimir v1 (append-only; the text above stands as written)
+- **DEAD:** "It is not a numerical leak: advection and the time-stepper conserve Γ exactly." With fields zero outside the grid, Arakawa's Jacobian does not keep Σ J. It leaks Γ through the axis ghost row.
+- On this tape the leak integrates to −0.0766: 0.34% of the loss, and 0.982 of this thread's own 0.35% closure residual. With the leak included, the budget closes to 2e-5 (casimir v1, BOUND_t_casimir CS1–CS4).
+- **Unchanged:** the axis viscous flux is 99.47% of the loss, so the mechanism reading (C2, LIT) stands.

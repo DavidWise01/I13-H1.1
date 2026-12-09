@@ -1,0 +1,61 @@
+// chain_tool: casimir thread (CS rows, v1) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_CS1 <- -0.07661737726506802
+I B_CS1 <- -0.0766
+I OK_CS1 <- ok(V_CS1, B_CS1, 0.5 / 10000)
+I V_CS2 <- 0.982176703395352
+I B_CS2 <- 0.98
+I OK_CS2 <- ok(V_CS2, B_CS2, 0.5 / 100)
+I V_CS3 <- 0.00002194709633210145
+I B_CS3 <- 0.00002
+I OK_CS3 <- ok(V_CS3, B_CS3, 0.5 / 100000)
+I V_CS4 <- 0.003429610949909425
+I B_CS4 <- 0.0034
+I OK_CS4 <- ok(V_CS4, B_CS4, 0.5 / 10000)
+I V_CS5 <- 0.0034076638535773234
+I B_CS5 <- 0.0034
+I OK_CS5 <- ok(V_CS5, B_CS5, 0.5 / 10000)
+I V_CS6 <- 0.9947174308657163
+I B_CS6 <- 0.995
+I OK_CS6 <- ok(V_CS6, B_CS6, 0.5 / 1000)
+I V_CS7 <- 2
+I B_CS7 <- 2
+I OK_CS7 <- ok(V_CS7, B_CS7, 0.5)
+I V_CS8 <- -0.00000000000000554157414400791
+I B_CS8 <- 0.0000000000000
+I OK_CS8 <- ok(V_CS8, B_CS8, 0.5 / 10000000000000)
+I X_DGM <- -22.48384246721872
+I X_DGP <- -22.40583473500495
+I X_DGA <- -22.364065955766705
+I X_IVAX <- -22.365070014981296
+I X_IVWL <- -0.041661619915814706
+I X_CL10 <- -0.150142004654075
+I X_LIN10 <- -0.150142004654075
+I X_LAX10 <- -0.15154837712303937
+I X_LWL10 <- 0.001406372468969898
+// C1: leak over the circulation thread's own residual, read from its file
+I LK_C1 <- V_CS1 / (X_DGM - X_DGP) - V_CS2
+I OK_L_C1 <- ok(LK_C1, 0, 0.000000001)
+// C2: closure with the leak
+I LK_C2 <- (X_DGM - X_IVAX - X_IVWL - V_CS1) / X_DGM - V_CS3
+I OK_L_C2 <- ok(LK_C2, 0, 0.000000001)
+// C3: closure without the leak
+I LK_C3 <- (X_DGM - X_IVAX - X_IVWL) / X_DGM - V_CS4
+I OK_L_C3 <- ok(LK_C3, 0, 0.000000001)
+// C4: leak share
+I LK_C4 <- V_CS1 / X_DGM - V_CS5
+I OK_L_C4 <- ok(LK_C4, 0, 0.000000001)
+// C5: Simpson on 5 snapshots agrees with the thread's trapezoid on 21 (cross-thread)
+I LK_C5 <- X_IVAX / X_DGA - 1
+I OK_L_C5 <- ok(LK_C5, 0, 0.001)
+// C6: ghost-row closure recomputed
+I LK_C6 <- X_LIN10 - X_LAX10 - X_LWL10 - V_CS8
+I OK_L_C6 <- ok(LK_C6, 0, 0.000000001)
+// C7: combine.i13 copied snapshot 10's leak with every digit
+I LK_C7 <- X_CL10 - X_LIN10
+I OK_L_C7 <- ok(LK_C7, 0, 0)
+I A_ALL <- OK_CS1 + OK_CS2 + OK_CS3 + OK_CS4 + OK_CS5 + OK_CS6 + OK_CS7 + OK_CS8
+I A_OF <- 8
+I B_ALL <- OK_L_C1 + OK_L_C2 + OK_L_C3 + OK_L_C4 + OK_L_C5 + OK_L_C6 + OK_L_C7
+I B_OF <- 7

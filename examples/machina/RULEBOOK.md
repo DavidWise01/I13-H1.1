@@ -321,3 +321,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A weight of 1 is not a field that vanishes outside.** Any conservation argument that sums by parts must check that every factor is zero on the ghost rows.
 - **Check the record before pricing a call.** The energy half of the last brief was already in ring_wide's README. Grep the thread READMEs for the quantity first.
 - **An orchestrator that throws away the runner's stdout produces results nobody can bind.** Every orchestrator keeps the `.out` file next to its `.i13` file. Python `float` values in a JSON file are not evidence.
+
+## v0+50 (2026-12-09), from casimir v1
+- **A closure residual is a measurement, not slack.** The circulation thread's 0.35% "time-step" residual was an inviscid boundary leak, 98% of it. Before calling a residual error, compute every term the scheme can produce, ghost rows included.
+- **Check the record across every thread, not just the one being written.** casimir v0's K1 had already been measured in keep_spinning v0+20, two days earlier. The grep is over `examples/*/README.md`.
+- **A ν-doubling control is definitional when the other term contains no ν.** It catches wiring slips only. Prefer a control that drops the term (KB2), which shows the budget can tell the terms apart.
+- **Price the Arakawa pass at about 0.64M per 224-cell snapshot,** and ψ at 0.51M (M = 7, NZ = 32).

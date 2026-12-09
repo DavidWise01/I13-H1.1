@@ -1,0 +1,12 @@
+{"name": "casimir thread (CS rows, v1)",
+ "rows": ["CS1","CS2","CS3","CS4","CS5","CS6","CS7","CS8"],
+ "sources": {"DGM": ["../circulation/budget.out","DG_MEASURED"], "DGP": ["../circulation/budget.out","DG_PREDICTED"], "DGA": ["../circulation/budget.out","DG_AXIS"],
+             "IVAX": ["../casimir/combine.out","IVAX"], "IVWL": ["../casimir/combine.out","IVWL"], "CL10": ["../casimir/combine.out","L_IN_10"],
+             "LIN10": ["../casimir/leak_10.out","L_IN"], "LAX10": ["../casimir/leak_10.out","L_AX"], "LWL10": ["../casimir/leak_10.out","L_WL"]},
+ "links": [["C1", "V_CS1 / (X_DGM - X_DGP) - V_CS2", "0", "0.000000001", "leak over the circulation thread's own residual, read from its file"],
+           ["C2", "(X_DGM - X_IVAX - X_IVWL - V_CS1) / X_DGM - V_CS3", "0", "0.000000001", "closure with the leak"],
+           ["C3", "(X_DGM - X_IVAX - X_IVWL) / X_DGM - V_CS4", "0", "0.000000001", "closure without the leak"],
+           ["C4", "V_CS1 / X_DGM - V_CS5", "0", "0.000000001", "leak share"],
+           ["C5", "X_IVAX / X_DGA - 1", "0", "0.001", "Simpson on 5 snapshots agrees with the thread's trapezoid on 21 (cross-thread)"],
+           ["C6", "X_LIN10 - X_LAX10 - X_LWL10 - V_CS8", "0", "0.000000001", "ghost-row closure recomputed"],
+           ["C7", "X_CL10 - X_LIN10", "0", "0", "combine.i13 copied snapshot 10's leak with every digit"]]}

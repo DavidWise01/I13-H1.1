@@ -124,3 +124,49 @@ How much of the circulation loss the wake and circulation threads booked as visc
 - Guard and seals: ≈ 1M.
 - **≈ 9.5M in total.** This is 1.4M over the brief's 8.1M, because the brief didn't price five ψ solves.
 - **Hard stop 10M.** The science runs first; if binding would cross the stop, binding is what gets dropped.
+
+## v1 result, 2026-12-09
+
+The free grep: the tape's solver shares `ja` and `at()`, so the question is live (see the v1 call).
+
+### Per snapshot (leak_NN.out, Γ = Σ s·η units per unit time)
+
+| snapshot n | leak L (interior) | axis ghost row | wall ghost row | interior − ghost | viscous axis term | viscous wall term |
+|---|---|---|---|---|---|---|
+| 0 | 2.2e-15 | −3.9e-16 | 0 | 2.6e-15 | −30.793 | 0 |
+| 5 | −0.22302 | −0.22298 | −4.1e-5 | 8.1e-15 | −29.510 | −0.0071 |
+| 10 | −0.15014 | −0.15155 | +0.00141 | −5.5e-15 | −28.056 | −0.0387 |
+| 15 | −0.00956 | −0.01489 | +0.00533 | −5.7e-15 | −26.435 | −0.0908 |
+| 20 | +0.08134 | +0.07075 | +0.01059 | 1.8e-16 | −24.788 | −0.1558 |
+
+- The start (n = 0) is z-symmetric, so the leak is zero there, as ring_wide warned: a symmetric state silences every Jacobian.
+- The leak changes sign by n = 20.
+
+### Over the run (combine.out; Simpson, h = 0.2)
+
+| call | result | stamp |
+|---|---|---|
+| W1: leak is a real share, same sign, ≥ 0.01; best guess < 1% | ∫L dt = **−0.0766**, **0.34%** of the loss (0.054% of Γ) | LIT |
+| W2: leak explains the thread's residual within ±30% | leak / residual = **0.982** (−0.0766 against −0.0780) | LIT |
+| W3: viscous axis share stays ≥ 95% | **99.47%** | LIT |
+| KB, 2ν | viscous axis term ratio exactly 2; the leak is unchanged because it contains no ν | LIT, but **definitional**: it can only catch a wiring slip, not a physics mix-up |
+| KB2: drop the leak | closure **0.343%** without the leak, **0.0022%** with it (156× better) | LIT |
+| cross-thread: Simpson on 5 points against the thread's trapezoid on 21 | axis integral agrees to 4.5e-5 | LIT |
+| where the leak crosses | axis ghost row 103%, wall −3% | LIT |
+
+### Reading
+1. **The viscous attribution stands.** 99.47% of the circulation loss is the viscous axis flux. The wake's 15.78% drain is real friction to three digits.
+2. **DEAD (retracting a sentence in the circulation thread):** "It is not a numerical leak: advection and the time-stepper conserve Γ exactly." Advection leaks Γ through the axis ghost row: 0.34% of the loss, which is exactly the thread's 0.35% residual. That residual was not time-step error. The budget now closes to 2e-5.
+3. The leak isn't steady. It drains while the ring settles (n = 5–10), then reverses by n = 20. It follows the shape of the flow near the axis, not ν.
+
+### Binding
+- BOUND_t_casimir CS1–CS8 bound from v1's `.out` files; specs/casimir.json.
+- chain_tool: 8/8 rows, 7/7 links.
+- Known-bad: one digit of IL tampered → CS1 refused, links C1, C2, C4 break, C3 (no leak in it) holds.
+- Seals S75–S78, M19.
+- **v0's rows are still unbound.** Its re-run (5.6M) would have crossed the 10M stop.
+
+### Spend
+- ψ: 5 × 0.512M.
+- Sums: 5 × 0.644M (I priced 0.1M: the interior Arakawa pass is the cost).
+- Total **5.78M**, plus combine, chains and the guard.

@@ -111,3 +111,9 @@ S72 | ../link_audit/runners.out | ck | 17756593 | link_audit v1
 S73 | ../link_audit/runners_kb.out | ck | 18027675 | link_audit v1
 S74 | ../link_audit/wake.out | ck | 14224923 | link_audit v1
 <!-- /SEAL -->
+<!-- SEAL -->
+S75 | ../casimir/combine.out | ck | 72863241 | casimir v1
+S76 | ../casimir/leak_10.out | ck | 3518259 | casimir v1
+S77 | ../link_audit/casimir.out | ck | 28397416 | casimir v1
+S78 | ../link_audit/casimir_kb.out | ck | 29777407 | casimir v1
+<!-- /SEAL -->

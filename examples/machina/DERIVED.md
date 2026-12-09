@@ -27,6 +27,11 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | circulation GAMMA_GRID (unbound) | = ball_speed G3_H (same field, same sum) | cross-thread identity | C7a–b |
 | SW6 wake Γ drop | = 1 − CB3 (same tape) | cross-thread identity | ball_line L8 |
 | WB2 tail growth | WB3 + FLUX_T | none | ball_line L9 |
+| CS1 leak integral | combine.i13: Simpson over leak_00..20.out L_IN (copied by program) | none | casimir C7 |
+| CS2 leak / residual | CS1 over circulation/budget.out DG_MEASURED - DG_PREDICTED | none | casimir C1 |
+| CS3, CS4 closure with / without leak | budget.out DG_MEASURED, combine.out IVAX + IVWL, CS1 | none | casimir C2, C3 |
+| CS5 leak share | CS1 / DG_MEASURED | none | casimir C4 |
+| CS7 2nu ratio | same snapshot, nu doubled in one line | DEFINITIONAL (the leak has no nu in it) | none |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.
