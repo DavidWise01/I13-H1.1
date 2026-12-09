@@ -1,7 +1,7 @@
-RUN OK · 126945 step(s) · peak stack 4525 · call depth 28
+RUN OK · 25149 step(s) · peak stack 937 · call depth 37
 P = 1000000007
-CK_M02 = 781454033
-OK_M02 = 1
+CK_M10 = 35919362
+OK_M10 = 1
 ROWS = 1
 CONFIRMED = 1
 MISMATCHES = 0

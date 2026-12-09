@@ -294,3 +294,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The median of w is the default cut point** for front/back, wake and per-ring splits (wake v1 used it).
 - **Budgets on moving regions use a fixed control volume per interval, plus a separate border-shift term.** In wake v1 the shift (+5.46) was the whole of the tail's growth; without it, "carried" would have been read with the wrong sign.
 - **Price every pass that runs per snapshot, not just the costly-looking one.** wake v1 probed the rate pass and never priced the two-set circulation pass: 7.46M against 3.4M.
+
+## v0+46 (2026-12-09), from ball_line v0
+- **Check the links, not only the rows.** Every row passed; the arithmetic between rows found BS24 built from rounded factors (0.5636 vs full-precision 0.56306) and one circular comparison.
+- **Before calling two numbers' agreement a check, write out whether one was built from the other.** The grid factor BS18 = BS20/BS17, so "budget × grid factor ≈ BS20" can only reproduce the first budget. A known-bad that tampers a source and leaves a "check" unchanged is how this shows.
+- **Derived rows are computed from full-precision sources, never from rounded factors written into a program.**

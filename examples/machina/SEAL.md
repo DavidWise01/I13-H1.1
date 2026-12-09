@@ -95,3 +95,7 @@ S63 | ../wake/radial.out | ck | 4284525 | wake v0
 <!-- SEAL -->
 S64 | ../wake/budget_run.out | ck | 144090460 | wake v1
 <!-- /SEAL -->
+<!-- SEAL -->
+S65 | ../ball_line/chain.out | ck | 91117339 | ball_line v0
+S66 | ../ball_line/chain_kb.out | ck | 90968214 | ball_line v0
+<!-- /SEAL -->

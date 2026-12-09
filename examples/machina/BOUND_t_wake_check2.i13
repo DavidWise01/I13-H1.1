@@ -1,0 +1,24 @@
+// bound_check: generated from BOUND_t_wake.md; comparisons, decodes and tallies below run in the house language.
+def absd(I a) { if a < 0 { -> 0 - a } -> a }
+def idiv(I a, I b) { -> (a - a % b) / b }
+def tenneg(I d, I acc) { if d <= 0 { -> acc } -> tenneg(d - 1, acc / 10) }
+def okrow(I x, I c, I op, I d) { if op == 0 { if x == c { -> 1 } -> 0 } if op == 1 { if x < c { -> 1 } -> 0 } if op == 3 { if absd(x - c) <= tenneg(d, 1) / 2 { -> 1 } -> 0 } if absd(x - c) <= 0.01 { -> 1 } -> 0 }
+def ag_finder(I A, I k, I c) { if k >= 30 { -> c } if idiv(A[k], 100) % 10 == 1 { -> ag_finder(A, k + 1, c + 1) } -> ag_finder(A, k + 1, c) }
+def ag_clk(I A, I B, I k, I c) { if k >= 30 { -> c } I s1 <- idiv(A[k], 100000)  I t1 <- idiv(A[k], 1000) % 100  I s2 <- idiv(B[k], 1000000) % 1000  I t2 <- idiv(B[k], 1000) % 1000
+  if s1 == s2 { if t1 == t2 { -> ag_clk(A, B, k + 1, c + 1) } } -> ag_clk(A, B, k + 1, c) }
+def ag_same(I A, I B, I k, I c) { if k >= 30 { -> c } if A[k] == B[k] { -> ag_same(A, B, k + 1, c + 1) } -> ag_same(A, B, k + 1, c) }
+I X0 <- -0.00234111813706418
+I OK_WB1 <- okrow(X0, -0.0023, 3, 4)
+I X1 <- 2.086664169325384
+I OK_WB2 <- okrow(X1, 2.087, 3, 3)
+I X2 <- 5.460019708693105
+I OK_WB3 <- okrow(X2, 5.460, 3, 3)
+I X3 <- -4.90943447996169
+I OK_WB4 <- okrow(X3, -4.909, 3, 3)
+I X4 <- 0.14783287374347423
+I OK_WB5 <- okrow(X4, 0.148, 3, 3)
+I X5 <- 1.0000000000000002
+I OK_WB6 <- okrow(X5, 1.0000, 3, 4)
+I ROWS <- 6
+I CONFIRMED <- OK_WB1 + OK_WB2 + OK_WB3 + OK_WB4 + OK_WB5 + OK_WB6
+I MISMATCHES <- ROWS - CONFIRMED
