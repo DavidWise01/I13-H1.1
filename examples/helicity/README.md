@@ -281,3 +281,24 @@
 - The first close **refused my own link H15** (I wrote share_T + share_F + RES = 1; RES is defined over |ΔZ| with ΔZ < 0, so the identity is share_T + share_F − RES = 1). Link fixed; nothing about the data changed. Chain: 22/22 rows, 17/17 links.
 - One tampered digit of SHARE_T breaks HL18, H15 and H16.
 - Seals S118–S122.
+
+## v4 call, 2026-12-09, written before any run: one clock inside the ball? (relative helicity), then close
+
+### Brief
+The message carried only the prior-check line ("relative helicity", "Cauchy-Schwarz", "alignment of swirl": 0 hits outside this thread). I read it as approval of the recommendation that line belongs to, and proceed (CONTINUANCE).
+
+### First principles
+- Cauchy-Schwarz with weight s: (Σ s·G·η)² ≤ (Σ s·G²)(Σ s·η²). So **ρ = Hd/√(C2·Z) ∈ [−1, 1]** measures how well swirl and spin line up, cell by cell.
+- If one viscous timescale drives all three quantities, ρ(t) is constant. From the bound endpoints, ρ₂₀/ρ₀ = 0.540/√(0.552 × 0.541) ≈ 0.988.
+
+### Calls
+- R1: |ρ(n)/ρ(0) − 1| ≤ 2% at all 21 moments.
+- R2: ρ(t) is monotone. My guess: a slow decline, about −1.2% by the end, with no mid-run dip.
+- KB: misaligned pairing ρ_kb(n) = Σ s·G(n)·η(20−n)/√(C2(n)·Z(20−n)). Its spread over n must exceed 2%, or the test can't see misalignment.
+  - At n = 10 the pairing is aligned by construction (it's the same snapshot), so ρ_kb(10) = ρ(10). That's a built-in sanity check.
+- Cross-check: this run's Hd(n) and C2(n) equal the earlier series output (hel_series.out) to every digit.
+
+### Price
+- One program: 21 literals (≈ 0.45M) + Z, Hd, C2 and the 21 cross sums (≈ 0.05M) ≈ 0.5M.
+- Guard ≈ 0.8M. **≈ 1.3M in total. Hard stop 2.2M** (launch()).
+- Then a closing block for this thread.
