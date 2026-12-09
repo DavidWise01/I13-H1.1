@@ -46,3 +46,31 @@
 - **Provenance page `machina/DERIVED.md`:** every derived row with its inputs and its hazards (circular, rounded, hand-copied), meta-sealed.
 
 **Cost:** chains ~0.01M; tool regression ~0.01M; seals + guard v3 for two thread pages and DERIVED.md ~0.6M. **≈ 0.65M.**
+
+## v0 result (2026-12-09)
+**Tool:** `machina/chain_tool.py` + JSON specs. Regression: ball_line's chain as a spec reproduces `chain.out` value for value (`regress_ball_line.out`, 782 steps). **LIT.**
+
+| thread | rows re-read | links holding | steps |
+|---|---|---|---|
+| two-ring | **16 of 16** | **15 of 15** | 1,020 |
+| circulation | **7 of 7** | **8 of 8** | 526 |
+| two-ring KB (A_U05 tampered) | 15 (only T7 refused) | 13 (K1, K4 break) | 1,020 |
+| circulation KB (GAMMA_20_VS_0 tampered) | 6 (only CB3 refused) | 7 (C3 breaks) | 526 |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| brief | every source row re-reads | 23 of 23 | **LIT** |
+| brief | at least one rounded-factor or circular link across the two threads | none | **DEAD** |
+| mine | no rounded product like BS24 | none | **LIT** |
+| mine | every hand copy exact except K3 (10⁻¹⁰) | 6 exact; K3 at 2.5 × 10⁻¹² | **LIT** (K3 AMBER as a hazard) |
+| mine | cross-thread identity (C7) | grid Γ equal to 8 × 10⁻¹⁵; −5.2% equal exactly | **LIT** |
+| KB ×2 | tampered value refused alone; dependent links break | T7 alone, K1 + K4; CB3 alone, C3 | **LIT** |
+
+**Reading:**
+1. **The older threads are clean on arithmetic.** The ball line's two faults came from a later habit: typing rounded factors into a summary program (BS24) and checking a factor against its own input (BS18).
+2. **Seven hand copies were found,** six exact and one truncated to 11 digits. They're hazards, not faults: they match today, but would not follow a re-run. They are listed in `DERIVED.md`.
+3. **Two agreements are weaker than they read:**
+   - **XR2's "two under-counts cancel"** is the definition rate = flux/Γ;
+   - **XR3** checks a formula against a field built from the same formula (transcription, not physics).
+   Both are now tagged rather than retracted: their numbers are right; their evidential weight is lower than the wording suggested.
+4. **The brief's base rate (2 faults in 10 links) didn't carry over:** 0 faults in 23 links here. Faults cluster in summary steps written late in a thread, not in measurement programs.

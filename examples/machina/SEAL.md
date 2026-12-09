@@ -99,3 +99,10 @@ S64 | ../wake/budget_run.out | ck | 144090460 | wake v1
 S65 | ../ball_line/chain.out | ck | 91117339 | ball_line v0
 S66 | ../ball_line/chain_kb.out | ck | 90968214 | ball_line v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S67 | ../link_audit/two_ring.out | ck | 98503597 | link_audit v0
+S68 | ../link_audit/two_ring_kb.out | ck | 103146272 | link_audit v0
+S69 | ../link_audit/circulation.out | ck | 34421445 | link_audit v0
+S70 | ../link_audit/circulation_kb.out | ck | 35775163 | link_audit v0
+S71 | ../link_audit/regress_ball_line.out | ck | 56552268 | link_audit v0
+<!-- /SEAL -->

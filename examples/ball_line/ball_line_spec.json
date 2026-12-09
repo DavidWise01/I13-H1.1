@@ -1,0 +1,11 @@
+{"name": "ball_line (regression of chain.py)",
+ "rows": ["BS1","BS2","BS3","BS5","BS17","BS18","BS20","BS21","BS22","BS23","BS24","SW1","SW2","SW6","WB2","WB3"],
+ "sources": {"U": ["../ball_speed/speed.out","U_FREE_SPACE"], "G20": ["../circulation/budget.out","GAMMA_20_VS_0"], "FLUX_T": ["../wake/budget_run.out","FLUX_T"],
+             "VIS_T": ["../wake/budget_run.out","VIS_T"], "SWL_T": ["../wake/budget_run.out","SWL_T"], "CARRIED_T": ["../wake/budget_run.out","CARRIED_T"]},
+ "links": [["L3", "X_U * (V_BS20 / V_BS21) * (V_BS22 / V_BS23)", "0.56306", "0.000005", "budget, full precision (BL1)"],
+           ["L5", "(V_BS5 / V_BS22 - (1 + V_BS3) / (1 + V_BS1)) * 100", "0", "2", "speed follows impulse"],
+           ["L6", "(1 + V_BS2) / (1 + V_BS1) - 1", "0.051", "0.0005", "F5 prediction"],
+           ["L7", "V_SW2 / V_SW1", "195.348", "0.001", "breathing margin"],
+           ["L8", "1 + V_SW6 - X_G20", "0", "0.000000001", "same tape, two threads"],
+           ["L9", "V_WB3 + X_FLUX_T - V_WB2", "0", "0.000000001", "tail books"],
+           ["L10", "(X_VIS_T + V_WB3 + X_CARRIED_T + X_SWL_T) / V_WB2 - 1", "0", "0.000000001", "ball-frame shares sum to 1"]]}

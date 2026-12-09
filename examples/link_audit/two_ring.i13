@@ -1,0 +1,116 @@
+// chain_tool: two-ring thread (keep_spinning T/H rows) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_T5 <- 0.5823940029834019
+I B_T5 <- 0.5824
+I OK_T5 <- ok(V_T5, B_T5, 0.5 / 10000)
+I V_T6 <- 0.5901452553284215
+I B_T6 <- 0.5901
+I OK_T6 <- ok(V_T6, B_T6, 0.5 / 10000)
+I V_T7 <- -0.0007970562017955984
+I B_T7 <- -0.0007971
+I OK_T7 <- ok(V_T7, B_T7, 0.5 / 10000000)
+I V_T8 <- 0.03652295510433999
+I B_T8 <- 0.03652
+I OK_T8 <- ok(V_T8, B_T8, 0.5 / 100000)
+I V_T12 <- 0.0006097696553086231
+I B_T12 <- 0.0006098
+I OK_T12 <- ok(V_T12, B_T12, 0.5 / 10000000)
+I V_T13 <- 0.0007781933679416674
+I B_T13 <- 0.0007782
+I OK_T13 <- ok(V_T13, B_T13, 0.5 / 10000000)
+I V_T14 <- 0.0049606577629888364
+I B_T14 <- 0.004961
+I OK_T14 <- ok(V_T14, B_T14, 0.5 / 1000000)
+I V_T15 <- 0.009570400467996263
+I B_T15 <- 0.009570
+I OK_T15 <- ok(V_T15, B_T15, 0.5 / 1000000)
+I V_T16 <- -0.193585034004389
+I B_T16 <- -0.1936
+I OK_T16 <- ok(V_T16, B_T16, 0.5 / 10000)
+I V_T29 <- 0.3699870717930268
+I B_T29 <- 0.3700
+I OK_T29 <- ok(V_T29, B_T29, 0.5 / 10000)
+I V_T31 <- 0.4213882814626012
+I B_T31 <- 0.4214
+I OK_T31 <- ok(V_T31, B_T31, 0.5 / 10000)
+I V_T32 <- 0.8427765629252024
+I B_T32 <- 0.8428
+I OK_T32 <- ok(V_T32, B_T32, 0.5 / 10000)
+I V_H7511 <- 0.0006097696553086231
+I B_H7511 <- 0.0006098
+I OK_H7511 <- ok(V_H7511, B_H7511, 0.5 / 10000000)
+I V_H7521 <- 0.0007781933679416674
+I B_H7521 <- 0.0007782
+I OK_H7521 <- ok(V_H7521, B_H7521, 0.5 / 10000000)
+I V_H1211 <- 0.0049606577629888364
+I B_H1211 <- 0.004961
+I OK_H1211 <- ok(V_H1211, B_H1211, 0.5 / 1000000)
+I V_H1221 <- 0.009570400467996263
+I B_H1221 <- 0.009570
+I OK_H1221 <- ok(V_H1221, B_H1221, 0.5 / 1000000)
+I X_VLP75 <- 0.5870666853577073
+I X_VBP12 <- 0.5602965452108362
+I X_VFP12 <- 0.5701899628934595
+I X_VLP12 <- 0.5870666853577073
+I X_VLC <- 0.4417196952824948
+I X_CVL1 <- 0.4887887818914594
+I X_CVL2 <- 0.39416658892803735
+I X_SPRED <- -0.003537485849602948
+I X_VB <- 0.48685461666391094
+I X_VF <- 0.4915318453139785
+I X_GRAD75 <- 0.4213882814626012
+I K_A12_BACK <- 0.5602965452108362
+I K_A12_FRONT <- 0.5701899628934595
+I K_A12_LONE <- 0.5870666853577073
+I K_LONE_CEN_11 <- 0.44171969528
+I K_FIX29_PRINTED <- 0.4213882814626012
+// K1: T7 = (T5 + T6)/2 - lone peak speed
+I LK_K1 <- (V_T5 + V_T6) / 2 - X_VLP75 - V_T7
+I OK_L_K1 <- ok(LK_K1, 0, 0.000000000001)
+// K2a: hand copy in peak75.i13 = peak.out V_BACK_PEAK
+I LK_K2a <- K_A12_BACK - X_VBP12
+I OK_L_K2a <- ok(LK_K2a, 0, 0)
+// K2b: hand copy = peak.out V_FRONT_PEAK
+I LK_K2b <- K_A12_FRONT - X_VFP12
+I OK_L_K2b <- ok(LK_K2b, 0, 0)
+// K2c: hand copy = peak.out V_LONE_PEAK
+I LK_K2c <- K_A12_LONE - X_VLP12
+I OK_L_K2c <- ok(LK_K2c, 0, 0)
+// K2d: lone peak speed identical in both programs
+I LK_K2d <- X_VLP12 - X_VLP75
+I OK_L_K2d <- ok(LK_K2d, 0, 0)
+// K3: 11-digit hand copy of the lone centroid speed
+I LK_K3 <- K_LONE_CEN_11 - X_VLC
+I OK_L_K3 <- ok(LK_K3, 0, 0.0000000001)
+// K4: T8 = T7 / A(1.2) from sources
+I LK_K4 <- V_T7 / ((X_VBP12 + X_VFP12) / 2 - X_VLP12) - V_T8
+I OK_L_K4 <- ok(LK_K4, 0, 0.000000000001)
+// K5a: ruler 1, two programs, u=0.5 half 1
+I LK_K5a <- V_T12 - V_H7511
+I OK_L_K5a <- ok(LK_K5a, 0, 0)
+// K5b: u=0.5 half 2
+I LK_K5b <- V_T13 - V_H7521
+I OK_L_K5b <- ok(LK_K5b, 0, 0)
+// K5c: u=1.2 half 1
+I LK_K5c <- V_T14 - V_H1211
+I OK_L_K5c <- ok(LK_K5c, 0, 0)
+// K5d: u=1.2 half 2
+I LK_K5d <- V_T15 - V_H1221
+I OK_L_K5d <- ok(LK_K5d, 0, 0)
+// K6a: T32 = 2 x T31 exactly
+I LK_K6a <- V_T32 - 2 * V_T31
+I OK_L_K6a <- ok(LK_K6a, 0, 0)
+// K6b: fix29's hand copy = rad75.out
+I LK_K6b <- K_FIX29_PRINTED - X_GRAD75
+I OK_L_K6b <- ok(LK_K6b, 0, 0)
+// K7: T16 from its parts
+I LK_K7 <- (X_CVL2 - X_CVL1) / X_CVL1 - V_T16
+I OK_L_K7 <- ok(LK_K7, 0, 0.000000000001)
+// K8: T29 from its parts
+I LK_K8 <- X_SPRED / ((X_VB - X_VF) / ((X_VB + X_VF) / 2)) - V_T29
+I OK_L_K8 <- ok(LK_K8, 0, 0.000000000001)
+I A_ALL <- OK_T5 + OK_T6 + OK_T7 + OK_T8 + OK_T12 + OK_T13 + OK_T14 + OK_T15 + OK_T16 + OK_T29 + OK_T31 + OK_T32 + OK_H7511 + OK_H7521 + OK_H1211 + OK_H1221
+I A_OF <- 16
+I B_ALL <- OK_L_K1 + OK_L_K2a + OK_L_K2b + OK_L_K2c + OK_L_K2d + OK_L_K3 + OK_L_K4 + OK_L_K5a + OK_L_K5b + OK_L_K5c + OK_L_K5d + OK_L_K6a + OK_L_K6b + OK_L_K7 + OK_L_K8
+I B_OF <- 15

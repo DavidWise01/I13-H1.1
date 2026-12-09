@@ -299,3 +299,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Check the links, not only the rows.** Every row passed; the arithmetic between rows found BS24 built from rounded factors (0.5636 vs full-precision 0.56306) and one circular comparison.
 - **Before calling two numbers' agreement a check, write out whether one was built from the other.** The grid factor BS18 = BS20/BS17, so "budget × grid factor ≈ BS20" can only reproduce the first budget. A known-bad that tampers a source and leaves a "check" unchanged is how this shows.
 - **Derived rows are computed from full-precision sources, never from rounded factors written into a program.**
+
+## v0+47 (2026-12-09), from link_audit v0
+- **`chain_tool.py` is the standard closing tool.** Every thread that closes writes a JSON spec (rows to re-read, sources, typed constants, links with tolerances) and runs it with one tamper known-bad. Regression: it reproduces ball_line's chain value for value.
+- **`DERIVED.md` is the provenance page.** Every derived row lists its inputs and a hazard tag (CIRCULAR, ROUNDED, HANDCOPY, DEFINITIONAL, CONSTRUCTION). Add the row there when you bind it.
+- **A hand copy that matches is a hazard, not a fault.** It won't follow a re-run. Read values from their files, as chain_tool does.
+- **Quote the independent check, not the circular one:** the grid-corrected budget is 0.5107 against the moving ball's 0.515, never "0.511 vs 0.512".

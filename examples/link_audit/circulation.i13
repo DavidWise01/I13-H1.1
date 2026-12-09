@@ -1,0 +1,68 @@
+// chain_tool: circulation thread (CB/XR rows) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_CB1 <- 0.003469501813469148
+I B_CB1 <- 0.003470
+I OK_CB1 <- ok(V_CB1, B_CB1, 0.5 / 1000000)
+I V_CB2 <- 0.9946727739430371
+I B_CB2 <- 0.9947
+I OK_CB2 <- ok(V_CB2, B_CB2, 0.5 / 10000)
+I V_CB3 <- 0.8421815574227769
+I B_CB3 <- 0.8422
+I OK_CB3 <- ok(V_CB3, B_CB3, 0.5 / 10000)
+I V_CB4 <- 1.051842727515709
+I B_CB4 <- 1.052
+I OK_CB4 <- ok(V_CB4, B_CB4, 0.5 / 1000)
+I V_XR1 <- 0.22005071802468554
+I B_XR1 <- 0.2201
+I OK_XR1 <- ok(V_XR1, B_XR1, 0.5 / 10000)
+I V_XR2 <- 0.9822520963996457
+I B_XR2 <- 0.9823
+I OK_XR2 <- ok(V_XR2, B_XR2, 0.5 / 10000)
+I V_XR3 <- 0.0000000000000005391854624369877
+I B_XR3 <- 0.000000000000
+I OK_XR3 <- ok(V_XR3, B_XR3, 0.5 / 1000000000000)
+I X_DGM <- -22.48384246721872
+I X_DGP <- -22.40583473500495
+I X_DGA <- -22.364065955766705
+I X_G0 <- 142.46650835004286
+I X_G20 <- 119.98266588282414
+I X_FE2 <- 147.02175083284288
+I X_FSOL <- 139.7754122235419
+I X_NU <- 0.01
+I X_A <- 0.6
+I X_I0 <- 21.534321202106426
+I X_I2 <- 5.436706540355817
+I X_RG <- 0.9477922826981915
+I X_RF <- 0.9309709566317041
+I X_GGRID <- 2.2260391929694197
+I X_G3H <- 2.226039192969411
+I X_DG3H <- -0.05220771730180851
+// C1: CB1 from its parts
+I LK_C1 <- (X_DGM - X_DGP) / X_DGM - V_CB1
+I OK_L_C1 <- ok(LK_C1, 0, 0.000000000001)
+// C2: CB2 from its parts
+I LK_C2 <- X_DGA / X_DGM - V_CB2
+I OK_L_C2 <- ok(LK_C2, 0, 0.000000000001)
+// C3: CB3 from its parts
+I LK_C3 <- X_G20 / X_G0 - V_CB3
+I OK_L_C3 <- ok(LK_C3, 0, 0.000000000001)
+// C4: CB4 from its parts
+I LK_C4 <- X_FE2 / X_FSOL - V_CB4
+I OK_L_C4 <- ok(LK_C4, 0, 0.000000000001)
+// C5: XR1 from its parts
+I LK_C5 <- 2 * X_NU / (X_A * X_A) * X_I0 / X_I2 - V_XR1
+I OK_L_C5 <- ok(LK_C5, 0, 0.000000000001)
+// C6: XR2 is (flux ratio)/(Gamma ratio): definitional
+I LK_C6 <- X_RF / X_RG - V_XR2
+I OK_L_C6 <- ok(LK_C6, 0, 0.000000000001)
+// C7a: circulation's grid Gamma = ball_speed's staircase count (same field)
+I LK_C7a <- X_GGRID - X_G3H
+I OK_L_C7a <- ok(LK_C7a, 0, 0.000000001)
+// C7b: circulation's -5.2% = ball_speed's dG3_H
+I LK_C7b <- X_RG - 1 - X_DG3H
+I OK_L_C7b <- ok(LK_C7b, 0, 0.000000001)
+I A_ALL <- OK_CB1 + OK_CB2 + OK_CB3 + OK_CB4 + OK_XR1 + OK_XR2 + OK_XR3
+I A_OF <- 7
+I B_ALL <- OK_L_C1 + OK_L_C2 + OK_L_C3 + OK_L_C4 + OK_L_C5 + OK_L_C6 + OK_L_C7a + OK_L_C7b
+I B_OF <- 8

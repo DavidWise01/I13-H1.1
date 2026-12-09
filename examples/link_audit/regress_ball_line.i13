@@ -1,0 +1,82 @@
+// chain_tool: ball_line (regression of chain.py) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_BS1 <- -0.1316854221524033
+I B_BS1 <- -0.1317
+I OK_BS1 <- ok(V_BS1, B_BS1, 0.5 / 10000)
+I V_BS2 <- -0.08717492285090389
+I B_BS2 <- -0.0872
+I OK_BS2 <- ok(V_BS2, B_BS2, 0.5 / 10000)
+I V_BS3 <- -0.008060973367573276
+I B_BS3 <- -0.0081
+I OK_BS3 <- ok(V_BS3, B_BS3, 0.5 / 10000)
+I V_BS5 <- 0.9529123098127349
+I B_BS5 <- 0.953
+I OK_BS5 <- ok(V_BS5, B_BS5, 0.5 / 1000)
+I V_BS17 <- 0.5650260896007322
+I B_BS17 <- 0.565
+I OK_BS17 <- ok(V_BS17, B_BS17, 0.5 / 1000)
+I V_BS18 <- 0.9069266430033791
+I B_BS18 <- 0.907
+I OK_BS18 <- ok(V_BS18, B_BS18, 0.5 / 1000)
+I V_BS20 <- 0.5124372146509185
+I B_BS20 <- 0.512
+I OK_BS20 <- ok(V_BS20, B_BS20, 0.5 / 1000)
+I V_BS21 <- 0.6089490223570598
+I B_BS21 <- 0.609
+I OK_BS21 <- ok(V_BS21, B_BS21, 0.5 / 1000)
+I V_BS22 <- 0.8451668849534512
+I B_BS22 <- 0.845
+I OK_BS22 <- ok(V_BS22, B_BS22, 0.5 / 1000)
+I V_BS23 <- 0.8647514862596951
+I B_BS23 <- 0.865
+I OK_BS23 <- ok(V_BS23, B_BS23, 0.5 / 1000)
+I V_BS24 <- 0.5635716046065761
+I B_BS24 <- 0.5636
+I OK_BS24 <- ok(V_BS24, B_BS24, 0.5 / 10000)
+I V_SW1 <- 0.0001600104521498334
+I B_SW1 <- 0.0002
+I OK_SW1 <- ok(V_SW1, B_SW1, 0.5 / 10000)
+I V_SW2 <- 0.03125774603876204
+I B_SW2 <- 0.0313
+I OK_SW2 <- ok(V_SW2, B_SW2, 0.5 / 10000)
+I V_SW6 <- -0.1578184425772231
+I B_SW6 <- -0.1578
+I OK_SW6 <- ok(V_SW6, B_SW6, 0.5 / 10000)
+I V_WB2 <- 2.086664169325384
+I B_WB2 <- 2.087
+I OK_WB2 <- ok(V_WB2, B_WB2, 0.5 / 1000)
+I V_WB3 <- 5.460019708693105
+I B_WB3 <- 5.460
+I OK_WB3 <- ok(V_WB3, B_WB3, 0.5 / 1000)
+I X_U <- 0.6846107927679497
+I X_G20 <- 0.8421815574227769
+I X_FLUX_T <- -3.3733555393677204
+I X_VIS_T <- 1.2276013799050582
+I X_SWL_T <- 0.30847756068891097
+I X_CARRIED_T <- -4.90943447996169
+// L3: budget, full precision (BL1)
+I LK_L3 <- X_U * (V_BS20 / V_BS21) * (V_BS22 / V_BS23)
+I OK_L_L3 <- ok(LK_L3, 0.56306, 0.000005)
+// L5: speed follows impulse
+I LK_L5 <- (V_BS5 / V_BS22 - (1 + V_BS3) / (1 + V_BS1)) * 100
+I OK_L_L5 <- ok(LK_L5, 0, 2)
+// L6: F5 prediction
+I LK_L6 <- (1 + V_BS2) / (1 + V_BS1) - 1
+I OK_L_L6 <- ok(LK_L6, 0.051, 0.0005)
+// L7: breathing margin
+I LK_L7 <- V_SW2 / V_SW1
+I OK_L_L7 <- ok(LK_L7, 195.348, 0.001)
+// L8: same tape, two threads
+I LK_L8 <- 1 + V_SW6 - X_G20
+I OK_L_L8 <- ok(LK_L8, 0, 0.000000001)
+// L9: tail books
+I LK_L9 <- V_WB3 + X_FLUX_T - V_WB2
+I OK_L_L9 <- ok(LK_L9, 0, 0.000000001)
+// L10: ball-frame shares sum to 1
+I LK_L10 <- (X_VIS_T + V_WB3 + X_CARRIED_T + X_SWL_T) / V_WB2 - 1
+I OK_L_L10 <- ok(LK_L10, 0, 0.000000001)
+I A_ALL <- OK_BS1 + OK_BS2 + OK_BS3 + OK_BS5 + OK_BS17 + OK_BS18 + OK_BS20 + OK_BS21 + OK_BS22 + OK_BS23 + OK_BS24 + OK_SW1 + OK_SW2 + OK_SW6 + OK_WB2 + OK_WB3
+I A_OF <- 16
+I B_ALL <- OK_L_L3 + OK_L_L5 + OK_L_L6 + OK_L_L7 + OK_L_L8 + OK_L_L9 + OK_L_L10
+I B_OF <- 7
