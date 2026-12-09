@@ -1,0 +1,52 @@
+// chain_tool: visc_mms thread (VS rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_VS1 <- 1.991709445524218
+I B_VS1 <- 1.99
+I OK_VS1 <- ok(V_VS1, B_VS1, 0.5 / 100)
+I V_VS2 <- 1.9999999758246718
+I B_VS2 <- 2.00
+I OK_VS2 <- ok(V_VS2, B_VS2, 0.5 / 100)
+I V_VS3 <- 0.9769163865795246
+I B_VS3 <- 0.98
+I OK_VS3 <- ok(V_VS3, B_VS3, 0.5 / 100)
+I V_VS4 <- 0.999999999796149
+I B_VS4 <- 1.00
+I OK_VS4 <- ok(V_VS4, B_VS4, 0.5 / 100)
+I V_VS5 <- 0.9999999760285229
+I B_VS5 <- 1.00
+I OK_VS5 <- ok(V_VS5, B_VS5, 0.5 / 100)
+I V_VS6 <- 0.000000000000012434497875801753
+I B_VS6 <- 0.0000000000000
+I OK_VS6 <- ok(V_VS6, B_VS6, 0.5 / 10000000000000)
+I V_VS7 <- 0.061523437517861566
+I B_VS7 <- 0.062
+I OK_VS7 <- ok(V_VS7, B_VS7, 0.5 / 1000)
+I X_AX15 <- 0.018750000050872018
+I X_AX31 <- 0.0046875000912667275
+I X_KB7 <- 0.6000000000109802
+I X_KB15 <- 0.30000000004787974
+I X_AXD31 <- -4.795312499908733
+I X_WLD31 <- -4.504687499914264
+I X_TOT31 <- -9.299999999822985
+I X_I15 <- 0.07520922721255596
+I X_I31 <- 0.018910666710144852
+// V1: axis flux error falls exactly x4 per halving (error = 4.8 h^2), re-read from the runner files
+I LK_V1 <- X_AX15 / X_AX31
+I OK_L_V1 <- ok(LK_V1, 4, 0.000001)
+// V2: known-bad axis error falls exactly x2 (error = 4.8 h)
+I LK_V2 <- X_KB7 / X_KB15
+I OK_L_V2 <- ok(LK_V2, 2, 0.000001)
+// V3: the real e2w telescopes to the two face terms, re-read
+I LK_V3 <- X_TOT31 - X_AXD31 - X_WLD31
+I OK_L_V3 <- ok(LK_V3, 0, 0.00000000001)
+// V4: the gap is the difference of the two orders
+I LK_V4 <- V_VS2 - V_VS4 - V_VS5
+I OK_L_V4 <- ok(LK_V4, 0, 0.000000000001)
+// V5: interior stencil error ratio re-read from the runner files
+I LK_V5 <- X_I15 / X_I31
+I OK_L_V5 <- ok(LK_V5, 3.977, 0.001)
+I A_ALL <- OK_VS1 + OK_VS2 + OK_VS3 + OK_VS4 + OK_VS5 + OK_VS6 + OK_VS7
+I A_OF <- 7
+I B_ALL <- OK_L_V1 + OK_L_V2 + OK_L_V3 + OK_L_V4 + OK_L_V5
+I B_OF <- 5

@@ -1,0 +1,10 @@
+{"name": "visc_mms thread (VS rows, v0)",
+ "rows": ["VS1","VS2","VS3","VS4","VS5","VS6","VS7"],
+ "sources": {"AX15": ["../visc_mms/visc_0_15.out","AX_ERR"], "AX31": ["../visc_mms/visc_0_31.out","AX_ERR"], "KB7": ["../visc_mms/visc_1_7.out","AX_ERR"], "KB15": ["../visc_mms/visc_1_15.out","AX_ERR"],
+             "AXD31": ["../visc_mms/visc_0_31.out","AX_D"], "WLD31": ["../visc_mms/visc_0_31.out","WL_D"], "TOT31": ["../visc_mms/visc_0_31.out","TOT"],
+             "I15": ["../visc_mms/visc_0_15.out","INT_MAX"], "I31": ["../visc_mms/visc_0_31.out","INT_MAX"]},
+ "links": [["V1", "X_AX15 / X_AX31", "4", "0.000001", "axis flux error falls exactly x4 per halving (error = 4.8 h^2), re-read from the runner files"],
+           ["V2", "X_KB7 / X_KB15", "2", "0.000001", "known-bad axis error falls exactly x2 (error = 4.8 h)"],
+           ["V3", "X_TOT31 - X_AXD31 - X_WLD31", "0", "0.00000000001", "the real e2w telescopes to the two face terms, re-read"],
+           ["V4", "V_VS2 - V_VS4 - V_VS5", "0", "0.000000000001", "the gap is the difference of the two orders"],
+           ["V5", "X_I15 / X_I31", "3.977", "0.001", "interior stencil error ratio re-read from the runner files"]]}

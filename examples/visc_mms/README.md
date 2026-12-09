@@ -40,3 +40,40 @@
 - Smooth: 15, 31, 63. Known-bad: 15, 31. Each grid ≈ (nodes × e2w + tables); projected from the 15×32 run ×4.1 per halving.
 - Estimate: smooth 0.07 + 0.3 + 1.2 ≈ 1.6M, known-bad ≈ 0.37M, orders 0.02M, guard 0.8M.
 - **≈ 2.8M in total. Hard stop 3M including the guard.** If the projection for 63 doesn't fit, smooth drops to 15 → 31 and V1–V3 go AMBER.
+
+## v0 result, 2026-12-09
+
+Cross-thread grep hits: the casimir and circulation threads, which *use* the axis term (the budgets). Neither tests its convergence.
+
+### Re-pricing, under the 1.5× rule (RULEBOOK v0+54 practice)
+- The first grid (smooth 15×32) cost **320,632 against 100,000 guessed** (3.2×: 668 steps per node for e2w, not ~150).
+- Re-projected before any further launch: 31×64 ≈ 1.32M, 63×128 ≈ 5.4M. The 63 grid can't fit the 3M stop.
+- **Deviation from the call, recorded:** 63×128 dropped; a 7×16 grid added (≈ 0.09M), so smooth gets **two** pairs (7→15→31) and the known-bad one (7→15). Every later launch landed at 0.90–1.16× its projection.
+
+### Results (visc_K_M.out, orders.out; all in I-13)
+
+| field, quantity | 7×16 | 15×32 | 31×64 | order (finest pair) | call | stamp |
+|---|---|---|---|---|---|---|
+| smooth, interior max error of the real e2w | 0.292 | 0.0752 | 0.0189 | **1.992** (1.959 on 7→15) | V1: 2 | LIT |
+| smooth, interior relative error | 1.9% | 0.49% | 0.12% | | | (reading) |
+| smooth, axis flux error | 0.0750 | 0.01875 | 0.0046875 | **2.000** (exactly 4.8h²) | V2: 2, the brief's 1 corrected | LIT |
+| smooth, wall flux error | 1.125 | 0.581 | 0.295 | **0.977** | V3: 1 | LIT |
+| identity: h²·Σ e2w/s − faces | 1.3e-15 | 4.4e-15 | 1.2e-14 | | V4: ≤ 1e-12 rel | LIT |
+| known-bad (axis slope ≠ 0), axis flux error | 0.600 | 0.300 | not run | **1.000** (exactly 4.8h) | KB: 1 | LIT |
+| known-bad, wall flux error | 0.440 | 0.223 | | 0.983 | | (reading) |
+| axis order gap, smooth − known-bad | | | | **1.000** | ≥ 0.7 | LIT |
+
+### Reading
+1. **The viscous stencil is second order** in the interior (1.99). Its worst error is mid-radius (s ≈ 0.7), not at the axis.
+2. **The axis circulation term is a consistent, second-order discretization of the physical axis flux** for η even at the axis, as physical η = ω/s is. The circulation and wake threads' 99.5% attribution is therefore physical. At their 15×32 grid the axis term carries a relative error of order (h/L)², about 0.4% for a field this smooth.
+3. **One honest limit on V2.** Through the identity, the axis term equals −2h·Σ η(h, z_j) exactly, so its error is 2∫[η(h) − η(0)]dz. For these manufactured fields that's exactly 4.8h², close to definitional. What the run proves about the *code* is V4: the real e2w telescopes to exactly those faces, to 1e-14. V1 then shows the stencil itself converges.
+4. **The wall term is first order** (0.98), and large: a 6% error at 31×64 for a field that reaches the wall. It sits on the face at s = 1 − h/2. In the wake budget the wall carried 0.19% of the loss, so a 12% error on it at 15×32 shifts the budget by ~0.02%. It's negligible there, but any future run with a ring near the wall should expect it.
+5. The brief's known-bad (η ~ s) would have converged to the right answer. The decisive one is a nonzero axis slope, and it drops the axis order by exactly 1.
+
+### Binding
+- Rows VS1–VS7 and links V1–V5. Chain: 7/7 rows, 5/5 links.
+- Known-bad: one digit of the axis order breaks VS2 and V4.
+- Seals S96–S102; meta row M21.
+
+### Spend
+- Grids 2,012,116; orders 17,837; guard (below). The 3M stop included the guard.

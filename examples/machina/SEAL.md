@@ -140,3 +140,12 @@ S93 | ../psi_mms/mmsB_0_7.out | ck | 1876862 | psi_mms v1
 S94 | ../link_audit/psi_mms.out | ck | 16015048 | psi_mms v1
 S95 | ../link_audit/psi_mms_kb.out | ck | 16013543 | psi_mms v1
 <!-- /SEAL -->
+<!-- SEAL -->
+S96 | ../visc_mms/orders.out | ck | 39007465 | visc_mms v0
+S97 | ../visc_mms/visc_0_15.out | ck | 5066981 | visc_mms v0
+S98 | ../visc_mms/visc_0_31.out | ck | 5266324 | visc_mms v0
+S99 | ../visc_mms/visc_1_7.out | ck | 4875782 | visc_mms v0
+S100 | ../visc_mms/visc_1_15.out | ck | 5092710 | visc_mms v0
+S101 | ../link_audit/visc_mms.out | ck | 22665543 | visc_mms v0
+S102 | ../link_audit/visc_mms_kb.out | ck | 23538517 | visc_mms v0
+<!-- /SEAL -->

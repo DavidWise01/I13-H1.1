@@ -349,3 +349,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Admission control works when it's code.** `launch()` projected 31×64 at 3.64M and 5.51M; measured 3.22M and 4.61M (0.89×, 0.84×). Project from measured parts: per-node work ×(M·NZ ratio), DFT loops ×(M·NH·NZ ratio).
 - **A "generated" header exempts the program but not its template.** A number typed into a generator's template string is a hand copy. Before binding, read every literal in a generated program's template, or extend handcopy.py to scan generator .py files for decimals of 10+ digits.
 - **The ψ solve is second order (2.00 on 15→31).** Trust its ψ to O(h²) for fields regular at the axis; expect order ~0.7 where a field breaks the axis condition.
+
+## v0+55 (2026-12-09), from visc_mms v0
+- **The axis circulation term is second order for physical fields** (η even at the axis), first order if η has an axis slope. The wall term is first order (face at 1 − h/2): expect ~6% error at 31×64 if a field reaches the wall.
+- **A summed conservative stencil telescopes to its face terms.** Test the code against that identity (exact to rounding) before trusting a budget built on the faces.
+- **Price the first grid as a probe, not as a guess.** e2w costs ~670 steps per node; my guess was 150. The 1.5× re-pricing rule turned a sure overrun into a recorded deviation.
