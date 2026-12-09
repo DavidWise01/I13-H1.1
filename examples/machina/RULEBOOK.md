@@ -354,3 +354,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The axis circulation term is second order for physical fields** (η even at the axis), first order if η has an axis slope. The wall term is first order (face at 1 − h/2): expect ~6% error at 31×64 if a field reaches the wall.
 - **A summed conservative stencil telescopes to its face terms.** Test the code against that identity (exact to rounding) before trusting a budget built on the faces.
 - **Price the first grid as a probe, not as a guess.** e2w costs ~670 steps per node; my guess was 150. The 1.5× re-pricing rule turned a sure overrun into a recorded deviation.
+
+## v0+56 (2026-12-09), from visc_mms v1
+- **Run `prior.py` before writing a recommendation, not only before a call.** Three of the last five briefs repeated work already on disk (casimir K1, casimir v0's energy half, visc_mms v1). The grep belongs at the moment the idea is written down.
+- **Local truncation is not global error.** Re-evaluating one face on the computed field measures that face's consistency. How much a result would move on a finer grid needs a finer grid.

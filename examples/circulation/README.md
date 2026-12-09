@@ -256,3 +256,8 @@ The keep_spinning results stand as measurements of this object. Their *words* ("
 - **DEAD:** "It is not a numerical leak: advection and the time-stepper conserve Γ exactly." With fields zero outside the grid, Arakawa's Jacobian does not keep Σ J. It leaks Γ through the axis ghost row.
 - On this tape the leak integrates to −0.0766: 0.34% of the loss, and 0.982 of this thread's own 0.35% closure residual. With the leak included, the budget closes to 2e-5 (casimir v1, BOUND_t_casimir CS1–CS4).
 - **Unchanged:** the axis viscous flux is 99.47% of the loss, so the mechanism reading (C2, LIT) stands.
+
+## v0+2 note, 2026-12-09, from visc_mms v0 and v1 (append-only; the text above stands as written)
+- **Order correction to v0's flag 3:** "a first-order stand-in" → **second order** when η is even at the axis, as here.
+- visc_mms v0 (VS2) measured the axis face error as exactly 2∫[η(h) − η(0)]dz = O(h²), order 2.000, on manufactured fields. This thread's v1 f = 1.0518 at H = 0.125 is that O(h²) term.
+- The magnitude reading (16.5% against 15.7%) stands. The open global-error item stands, priced at ≈ 260–520M (visc_mms v1).

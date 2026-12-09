@@ -108,3 +108,30 @@ Cross-thread grep hits: the casimir and circulation threads, which *use* the axi
 ### Price
 - Tape program ≈ 0.1M; calibration ≈ 0.02M; guard ≈ 0.8M.
 - **≈ 0.95M in total. Hard stop 1.5M** (launch()).
+
+## v1 result, 2026-12-09: DEAD as new work (a repeat), nothing computed
+
+### The cross-thread grep, read before any run, found the measurement already made
+- **circulation v1 (2026-12-08)**, "how much of the loss rate is the grid? Axis value extrapolated from the saved tape", already did this on the same tape:
+  - the even fit a + b·s² through cells 0–1 (E2) gives **f = 1.0518**, the booked axis term over the extrapolated one, so the booked term is **5% low**;
+  - E3 (with s⁴) agrees to 0.17%, and the general quadratic differs by 1.7%;
+  - planted known-bads were exact.
+- Its loss estimate is ≈ **16.5%** against the solver's 15.7%.
+- It also established the object: a **swirling Hill's spherical vortex**, with η flattest at the axis. That is why the correction runs *upward*.
+- So my R3 sign guess is already answered: the booked axis term under-states the drain, by ~5% of itself.
+
+### Stamps
+- v1's calls R0–R3: **not run**, DEAD as new work. A repeat of circulation v1 (LIT there).
+- My brief's framing ("a direct, measured estimate of the grid error in the flagship number") was **wrong twice**:
+  - it is a local truncation error of one face, not the global error (corrected in the v1 call);
+  - and it was already measured.
+- circulation v3 left exactly one open item: how a finer grid would evolve the field near the axis. That is the **global** error. It needs a time-stepped run at 15×64: ≈ 13M per step × 20–40 steps, **≈ 260–520M**. **Not bought.** For a question whose answer moves 15.7–16.5% by about a percent, it isn't worth the money.
+
+### What this record contributes instead (free)
+1. **A correction appended to circulation v0** (append-only note there). It called the axis term "a first-order stand-in". visc_mms VS2 measured it at **second order** for η even at the axis: error 2∫[η(h) − η(0)]dz = O(h²). Circulation v1's 5% at H = 0.125 is that O(h²) term (b·h²/a ≈ 5% with b/a ≈ −3.3 for this ball).
+2. **machina/prior.py**: run before writing any recommendation. It greps every thread's README for the brief's keywords and prints each hit under its section heading. It exits 1 if anything outside the own thread matches.
+   - Known-bad: this turn's brief ("extrapolat", "axis value", "first-cell") **is caught**: circulation v1's heading, exit 1.
+   - Silent case: a nonsense keyword gives 0 hits, exit 0.
+
+### Spend
+- I-13 compute: **0**. No guard-bound pages changed, so no guard run beyond the commit hook.
