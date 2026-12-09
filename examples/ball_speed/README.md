@@ -323,3 +323,27 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 1. **The grid's 13% is gone when the rim is weighted by cell fraction.** The ball reads 0.9695 at wall 2. That is 99.3% of the plain ball's speed after the wall-2 factor, with the best outline residual in the thread. A grid ball with a known speed now exists: **fraction-weighted plain Hill, 0.9695 at wall 2, H = 0.125.** It's a reference for the swirling ball.
 2. **C4 rethink (AMBER):** the +1.98% impulse is counted with each partial cell's *centre* s³. A rim cell's inside part sits nearer the axis than its centre (the rim curves inward), so the centre weighting overstates it. With the impulse near exact, C4's prediction drops to ~0.973 and the gap to ~−0.4 points. Not computed this issue; a sub-point-weighted impulse count (each sub-point at its own s) would settle it for ~0.13M.
 3. **Speed follows impulse holds across three builds** (staircase 0.845, shifted 0.953, fraction 0.9695), but the fraction build shows the count's own weighting matters at the 2% level.
+
+## v5 call (2026-12-08): the swirling ball with a part-filled rim, narrow pipe; plus the tape check
+**Run A (brief):** K = 3 ball, a = 0.6, z0 = 1.0, M = 7 (wall s = 1), H = 0.125. Interior cells keep η at the centre; rim cells (partly inside) get η averaged over 8 × 8 sub-points, with 0 outside. Swirl half kept as built. Impulse counted with each sub-point at its own s (rim cells) and at the centre (interior). Solve ψ with the solver's own Poisson routine; frame fit as v1.
+
+**Flags (written before running):**
+1. **The swirl half can't change the fit.** The Poisson source is −s²η, built from the η half only, so a t = 0 frame fit never sees the swirl. "Keep the swirl as built" is harmless here, but it also means this run can't test anything about the swirl's rim.
+2. **The prediction 0.512/0.9128 = 0.561 assumes speed rises 1:1 with impulse.** The plain ball didn't do that: from staircase to fraction rim its impulse rose ×1.1745 (centre-weighted) and its speed ×1.1471, 2.3% less. Applied here, the swirling ball's impulse ratio (≈ 1/0.9128 = 1.0955) gives V ≈ 0.512 × 1.07 ≈ **0.548**. My call sits lower than the brief's centre.
+3. **This predicts a new ball's speed, not the measured one.** The measured 0.49–0.52 belongs to the staircase ball as it moved. This run gives the grid factor for the ball as it *should* have been built; it doesn't re-measure the old run.
+4. **The M = 7 solve is unpriced.** The run is its own probe; flagged so an overrun isn't a surprise.
+
+| # | call |
+|---|---|
+| W1 (brief) | swirling impulse (sub-point s) within **±1%** of exact 0.929132 |
+| W2 (brief) | V at wall 1 in **0.54–0.58**. Mine: **0.54–0.56** |
+| W3 (brief) | outline residual < 2.5% |
+| W4 (mine) | plain ball recounted with sub-point s: its +1.98% falls **below +1%** (settles v4 C4's AMBER) |
+| KB (brief) | centre-only sampling rebuilds −8.72% at 4 digits (`dg`) |
+| REG | v0's stored ψ at wall 1 re-fits to 0.512 |
+
+**Run B (upgrade: the sawtooth check).** The lone ball's tape (`keep_spinning/q_pair_L.json`, 21 snapshots, M = 7) is counted in I-13: impulse P = πH²Σηs³ and the axial centroid of s³η, per snapshot.
+- **Call (mine):** P falls smoothly. After removing a quadratic trend, no wiggle bigger than **0.3%**, and none that follows the centroid's position between rows. Reason: the moving ball's vorticity is carried and smoothed by the flow, not rebuilt as a staircase each step.
+- **Known-bad:** the same count on the step-0 snapshot must equal v2's staircase count for K = 3 (−8.72%) to 4 digits.
+
+**Cost:** probe one rim cell first; build + counts ~0.5M; M = 7 solve ~0.5M (unpriced); fit ~0.15M; tape ~0.1M; binding v4 ~0.8M. **≈ 2.1M.**
