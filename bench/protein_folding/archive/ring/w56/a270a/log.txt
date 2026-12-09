@@ -1,0 +1,18 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A
+TRIP-LOG: hot leg reused from archive/ring/w55/r270a (same start, seed and tries: a rerun would be identical)
+TRIP-LOG: hot snapshot scores in order: 270 268 269 268 269 268 267 268 268 268 269 267 269 268 268 269 269 263 264 262 
+TRIP-LOG: hot leg lowest snapshot score 262
+TRIP-LOG: last snapshot archive/ring/w56/a270a/snaps/snap19.json (score 262)
+TRIP-LOG: COOLFROM=away (>= 50 beads)
+TRIP-LOG: cooled from archive/ring/w56/a270a/snaps/snap04.json (score 269; 58 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 29998538/54164/0/0 | C pull@H 30011771/0/0/0 | A regrow 29994781/116068/0/3830995 | G regrow@H 29995421/75417/0/4110362
+thread 0: start -269 best -269 | 120000512 tries, 245649 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/a270a/cool.json + archive/ring/w56/a270a/cool.line
+TRIP-LOG: warmed from archive/ring/w56/a270a/cool.json (score 269)
+codons (tries/accepted/better/no-change): U pull 224989960/1216470/15557/0 | C pull@H 225008002/144473/20912/0 | A regrow 225000386/4997453/97412/40694492 | G regrow@H 225003443/3857020/86231/43117953
+thread 0: start -269 best -269 | 900001792 tries, 10215416 accepted
+thread 0: best after leaving the start -266 -> archive/ring/w56/a270a/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/a270a/warm.json + archive/ring/w56/a270a/warm.line
+TRIP-LOG: end archive/ring/w56/a270a/warm.json family 269:NEW(nearest 64)

@@ -3952,3 +3952,52 @@ Calls committed before any run (`archive/ring/w55_calls.md`, 4d2803f), baselines
 - **Ring 32 × 4 × 4: 270** (BOOK 35), 1 family (now 35 folds). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+156:** about 24 calls (10 waits). Runner: 10 trips (4 split trips needed only cool + warm: 1.02B tries each; 4 at 1.17B; 2 at 1.32B). Referee ×5. **Saved:** four hot legs (1.2B tries) reused instead of rerun.
+
+---
+## v0+157 (2026-12-09): eight trips per arm confirm the best-snapshot gain; leaving the 270's family costs a hug; 200M edges 300M
+
+Calls committed before any run (`archive/ring/w56_calls.md`, 0445aea), baselines from `tripstats.py`. **Scored: (A) "BEST minus LAST over 8 starts > 0" HELD (+0.75) [LIT]; "at least +0.5" HELD [LIT]. (B) "a270b falls back and copies well 55 exactly" HELD (warm.json identical) [LIT]; "a270a does not copy" HELD (cooled from snap04, 58 beads) [LIT]; "an away trip ends in a NEW 270 family" MISSED [DEAD]; "beats 270" correctly unlikely; "away mean below best mean" HELD (269.25 vs 270.00) [LIT]. (C) "200M mean end at least 267.75" HELD (268.00) [LIT].**
+
+### Self-correction, recorded in the calls before the run
+Last turn I wrote that the 270 trip "a" was sent home because its best snapshot was the start. `snapsel.py` measured that snapshot at 15 beads from the record: not the start, but inside the record's own family (≤ 50 beads). A 10-bead rule would not have changed it. The fix therefore uses the family distance: `COOLFROM=away` = the best snapshot at least 50 beads from the start, falling back to best (and saying so) if none is that far.
+
+### New tool: `archive/ring/snapsel.py` v0 [LIT]
+- `snapsel.py START SNAPDIR last|best|away [D]` prints the chosen snapshot, its score, its distance from the start (best slide) and `ok` or `fallback`. Known-bad: D = 999 on the 270 trip gives `fallback`. On the four old stranger trips, away(50) picks the same snapshot as best (79, 74, 53, 97 beads), so the rule only changes anything near a record.
+- `well56.sh`: `SAMEAS=dir` copies a finished trip's cool and warm when the chosen snapshot is the same file (determinism), and `REUSE` waits instead of failing if the hot leg it needs is not done.
+
+### (A) Eight trips per arm: best snapshot vs last snapshot, 300M hot
+| start | best | last | diff |
+|---|---|---|---|
+| 269-E | 268 | 267 | +1 |
+| 267-F | 267 | 267 | 0 |
+| 267-G | 267 | 267 | 0 |
+| 268-J | 268 | 267 | +1 |
+| 267-E (well 54/55) | 268 | 266 | +2 |
+| 268-F (well 54/55) | 267 | 266 | +1 |
+| 268-G (well 54/55) | 267 | 267 | 0 |
+| 269-D (well 54/55) | 269 | 268 | +1 |
+- **Mean +0.75; 5 better, 3 equal, 0 worse; one-sided sign test p = 1/32 = 0.031.** Last turn's +1.0 (4 trips) shrinks to +0.75 with 8, but it never went the wrong way. Best-snapshot cooling is now the default [LIT for "never worse in 8"; AMBER for the size].
+- Every hot leg was shared: each new start ran one 300M hot leg, and its LAST trip reused it.
+
+### (B) The 270 with COOLFROM=away (≥ 50 beads)
+| trip | best snapshot (beads) | away snapshot (beads) | best arm end | away arm end |
+|---|---|---|---|---|
+| a | 270 at #0 (15) | 269 at #4 (58) | 270 | 269: NEW → 269-F |
+| b | 270 at #19 (23) | none ≥ 50: fallback, copied | 270 | 270 (copy) |
+| c | 270 (inside the family) | 269 (≥ 50) | 270 | 269: NEW → 269-G |
+| d | 270 (inside the family) | 268 (≥ 50) | 270 | 269: NEW → 269-G |
+- Away trips mean 269.25, best trips 270.00. **Leaving the 270's family costs about a hug, and finds new 269 families (two of three landed in the same one, 269-G).** All three refereed LEGAL 269 and filed. Trip b never got 50 beads from home in 20 snapshots.
+
+### (C) 200M hot, best snapshot, the four old starts
+- Ends 268 (267-E), 268 (268-F), 267 (268-G), 269 (269-D): mean 268.00, one climb (267 → 268). On these same four starts: 150M 267.75, **200M 268.00**, 300M 267.75, 1.2B 265.75 [AMBER: one trip makes the 0.25].
+
+### Fix: the rack (posting script v0+2) [LIT]
+- The leak check now names the word and checks only the ad being posted. A leak in an ad already on the rack is printed as a warning with its author and date. Known-bad: an ad with "abci13z" was refused ("still contains ['i13']"), and nothing was written. The held Issue 336 then posted, with a warning naming ad-333 (`.i13`, posted by another Claude session).
+
+### Families
+- `famlabel.py` v0.4: new 268s from bJ and h200_n267e (268-K, 268-L) and the three away 269s (269-F, 269-G) added; no earlier label changed. Families now: 267: 7, 268: 12, 269: 7, 270: 1.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+157:** about 40 calls (21 waits). Runner: 4 hot legs at 300M + 2 at 300M for the 270, 4 at 200M; 14 cool+warm legs; 1 copy (a270b). Referee ×5. **Saved:** 6 hot legs reused or shared and one full cool+warm copied. **Cost note:** the largest batch so far (about 22 billion tries).

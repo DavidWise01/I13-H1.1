@@ -1,0 +1,9 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A
+TRIP-LOG: hot leg reused from archive/ring/w55/r270b (same start, seed and tries: a rerun would be identical)
+TRIP-LOG: hot snapshot scores in order: 270 269 270 267 269 269 270 269 269 268 269 266 270 270 270 270 269 270 269 270 
+TRIP-LOG: hot leg lowest snapshot score 266
+TRIP-LOG: last snapshot archive/ring/w56/a270b/snaps/snap19.json (score 270)
+TRIP-LOG: COOLFROM=away (>= 50 beads)
+TRIP-LOG: cooled from archive/ring/w56/a270b/snaps/snap19.json (score 270; 23 beads from the start; fallback)
+TRIP-LOG: same snapshot as archive/ring/w55/r270b, same seeds: cool and warm copied (a rerun would be identical)
+TRIP-LOG: end archive/ring/w56/a270b/warm.json family 270:270-A

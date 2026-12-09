@@ -1,0 +1,22 @@
+TRIP-LOG: start archive/ring/plateau269/p269_w52_s269c_b.json family 269:269-D
+codons (tries/accepted/better/no-change): U pull 49994260/169608/699/0 | C pull@H 49998700/3217/494/0 | A regrow 50014097/350676/2440/6675567 | G regrow@H 49996526/244201/1925/7209004
+thread 0: start -269 best -269 | 200003584 tries, 767702 accepted
+thread 0: best after leaving the start -269 -> archive/ring/w56/h200_s269d/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/h200_s269d/hot.json + archive/ring/w56/h200_s269d/hot.line
+TRIP-LOG: hot snapshot scores in order: 268 266 266 266 267 267 266 267 266 267 269 269 266 269 268 268 268 268 268 268 
+TRIP-LOG: hot leg lowest snapshot score 266
+TRIP-LOG: last snapshot archive/ring/w56/h200_s269d/snaps/snap19.json (score 268)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w56/h200_s269d/snaps/snap13.json (score 269; 71 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 29997298/99334/0/0 | C pull@H 30004779/0/0/0 | A regrow 30004505/201351/0/3950965 | G regrow@H 29993929/135028/0/4245589
+thread 0: start -269 best -269 | 120000512 tries, 435713 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/h200_s269d/cool.json + archive/ring/w56/h200_s269d/cool.line
+TRIP-LOG: warmed from archive/ring/w56/h200_s269d/cool.json (score 269)
+codons (tries/accepted/better/no-change): U pull 225008531/1030028/17434/0 | C pull@H 224997643/158092/22399/0 | A regrow 224991359/4764570/109753/36780214 | G regrow@H 225004258/3524276/92355/39952768
+thread 0: start -269 best -269 | 900001792 tries, 9476966 accepted
+thread 0: best after leaving the start -268 -> archive/ring/w56/h200_s269d/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/h200_s269d/warm.json + archive/ring/w56/h200_s269d/warm.line
+TRIP-LOG: end archive/ring/w56/h200_s269d/warm.json family 269:269-E

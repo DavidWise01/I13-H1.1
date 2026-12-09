@@ -1,0 +1,22 @@
+TRIP-LOG: start archive/ring/plateau269/p269_w54_s269d.json family 269:269-E
+codons (tries/accepted/better/no-change): U pull 74999713/298250/1951/0 | C pull@H 74986988/21643/2279/0 | A regrow 75010463/734414/7763/9817120 | G regrow@H 75006163/466393/5606/10610748
+thread 0: start -269 best -269 | 300003328 tries, 1520700 accepted
+thread 0: best after leaving the start -268 -> archive/ring/w56/bE/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/bE/hot.json + archive/ring/w56/bE/hot.line
+TRIP-LOG: hot snapshot scores in order: 268 268 268 268 268 266 267 267 265 266 265 265 261 265 266 262 264 263 262 263 
+TRIP-LOG: hot leg lowest snapshot score 261
+TRIP-LOG: last snapshot archive/ring/w56/bE/snaps/snap19.json (score 263)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w56/bE/snaps/snap04.json (score 268; 51 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 29999527/84345/0/0 | C pull@H 29998023/0/0/0 | A regrow 29997911/165625/0/4056213 | G regrow@H 30005050/105158/1/4367991
+thread 0: start -268 best -268 | 120000512 tries, 355128 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/bE/cool.json + archive/ring/w56/bE/cool.line
+TRIP-LOG: warmed from archive/ring/w56/bE/cool.json (score 268)
+codons (tries/accepted/better/no-change): U pull 225021988/1120092/17649/0 | C pull@H 225003555/134920/20317/0 | A regrow 224990583/4812864/102975/33604551 | G regrow@H 224985665/3530951/82882/35946843
+thread 0: start -268 best -268 | 900001792 tries, 9598827 accepted
+thread 0: best after leaving the start -266 -> archive/ring/w56/bE/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/bE/warm.json + archive/ring/w56/bE/warm.line
+TRIP-LOG: end archive/ring/w56/bE/warm.json family 268:268-J

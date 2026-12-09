@@ -1,0 +1,68 @@
+== BEST8
+{'trip': 'bE', 'well': 'arm_BEST8', 'start': 269, 'low': 261, 'hotbest': 268, 'last': 263, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'bF', 'well': 'arm_BEST8', 'start': 267, 'low': 263, 'hotbest': 267, 'last': 267, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'bG', 'well': 'arm_BEST8', 'start': 267, 'low': 265, 'hotbest': 267, 'last': 266, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'bJ', 'well': 'arm_BEST8', 'start': 268, 'low': 262, 'hotbest': 268, 'last': 267, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'n267e', 'well': 'arm_BEST8', 'start': 267, 'low': 259, 'hotbest': 268, 'last': 266, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'n268f', 'well': 'arm_BEST8', 'start': 268, 'low': 261, 'hotbest': 267, 'last': 266, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'n268g', 'well': 'arm_BEST8', 'start': 268, 'low': 264, 'hotbest': 267, 'last': 267, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 's269d', 'well': 'arm_BEST8', 'start': 269, 'low': 265, 'hotbest': 269, 'last': 268, 'coolfrom': 269, 'cooled': 269, 'end': 269}
+low: n=8 median=262.5 mean=262.50
+hotbest: n=8 median=267.5 mean=267.62
+last: n=8 median=266.5 mean=266.25
+coolfrom: n=8 median=267.5 mean=267.62
+cooled: n=8 median=267.5 mean=267.62
+end: n=8 median=267.5 mean=267.62
+end-start: n=8 median=0.0 mean=-0.25 climbs=1
+== LAST8
+{'trip': 'lE', 'well': 'arm_LAST8', 'start': 269, 'low': 261, 'hotbest': 268, 'last': 263, 'coolfrom': 263, 'cooled': 264, 'end': 267}
+{'trip': 'lF', 'well': 'arm_LAST8', 'start': 267, 'low': 263, 'hotbest': 267, 'last': 267, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'lG', 'well': 'arm_LAST8', 'start': 267, 'low': 265, 'hotbest': 267, 'last': 266, 'coolfrom': 266, 'cooled': 267, 'end': 267}
+{'trip': 'lJ', 'well': 'arm_LAST8', 'start': 268, 'low': 262, 'hotbest': 268, 'last': 267, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'sp_n267e', 'well': 'arm_LAST8', 'start': 267, 'low': 259, 'hotbest': 268, 'last': 266, 'coolfrom': 266, 'cooled': 266, 'end': 266}
+{'trip': 'sp_n268f', 'well': 'arm_LAST8', 'start': 268, 'low': 261, 'hotbest': 267, 'last': 266, 'coolfrom': 266, 'cooled': 266, 'end': 266}
+{'trip': 'sp_n268g', 'well': 'arm_LAST8', 'start': 268, 'low': 264, 'hotbest': 267, 'last': 267, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'sp_s269d', 'well': 'arm_LAST8', 'start': 269, 'low': 265, 'hotbest': 269, 'last': 268, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+low: n=8 median=262.5 mean=262.50
+hotbest: n=8 median=267.5 mean=267.62
+last: n=8 median=266.5 mean=266.25
+coolfrom: n=8 median=266.5 mean=266.25
+cooled: n=8 median=267.0 mean=266.50
+end: n=8 median=267.0 mean=266.88
+end-start: n=8 median=-1.0 mean=-1.00 climbs=0
+== AWAY270
+{'trip': 'a270a', 'well': 'arm_AWAY270', 'start': 270, 'low': 262, 'hotbest': 270, 'last': 262, 'coolfrom': 269, 'cooled': 269, 'end': 269}
+{'trip': 'a270b', 'well': 'arm_AWAY270', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 270, 'coolfrom': 270, 'cooled': None, 'end': 270}
+{'trip': 'a270c', 'well': 'arm_AWAY270', 'start': 270, 'low': 262, 'hotbest': 270, 'last': 267, 'coolfrom': 269, 'cooled': 269, 'end': 269}
+{'trip': 'a270d', 'well': 'arm_AWAY270', 'start': 270, 'low': 264, 'hotbest': 270, 'last': 266, 'coolfrom': 268, 'cooled': 268, 'end': 269}
+low: n=4 median=263.0 mean=263.50
+hotbest: n=4 median=270.0 mean=270.00
+last: n=4 median=266.5 mean=266.25
+coolfrom: n=4 median=269.0 mean=269.00
+cooled: n=3 median=269 mean=268.67
+end: n=4 median=269.0 mean=269.25
+end-start: n=4 median=-1.0 mean=-0.75 climbs=0
+== BEST270
+{'trip': 'b270c', 'well': 'arm_BEST270', 'start': 270, 'low': 262, 'hotbest': 270, 'last': 267, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'b270d', 'well': 'arm_BEST270', 'start': 270, 'low': 264, 'hotbest': 270, 'last': 266, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270a', 'well': 'arm_BEST270', 'start': 270, 'low': 262, 'hotbest': 270, 'last': 262, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270b', 'well': 'arm_BEST270', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 270, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+low: n=4 median=263.0 mean=263.50
+hotbest: n=4 median=270.0 mean=270.00
+last: n=4 median=266.5 mean=266.25
+coolfrom: n=4 median=270.0 mean=270.00
+cooled: n=4 median=270.0 mean=270.00
+end: n=4 median=270.0 mean=270.00
+end-start: n=4 median=0.0 mean=0.00 climbs=0
+== H200
+{'trip': 'h200_n267e', 'well': 'arm_H200', 'start': 267, 'low': 257, 'hotbest': 268, 'last': 268, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'h200_n268f', 'well': 'arm_H200', 'start': 268, 'low': 261, 'hotbest': 268, 'last': 264, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'h200_n268g', 'well': 'arm_H200', 'start': 268, 'low': 264, 'hotbest': 267, 'last': 266, 'coolfrom': 267, 'cooled': 267, 'end': None}
+{'trip': 'h200_s269d', 'well': 'arm_H200', 'start': 269, 'low': 266, 'hotbest': 269, 'last': 268, 'coolfrom': 269, 'cooled': 269, 'end': 269}
+low: n=4 median=262.5 mean=262.00
+hotbest: n=4 median=268.0 mean=268.00
+last: n=4 median=267.0 mean=266.50
+coolfrom: n=4 median=268.0 mean=268.00
+cooled: n=4 median=268.0 mean=268.00
+end: n=3 median=268 mean=268.33
+end-start: n=3 median=0 mean=0.33 climbs=1

@@ -1,0 +1,11 @@
+{'trip': 'h200_n267e', 'well': 'arm_H200', 'start': 267, 'low': 257, 'hotbest': 268, 'last': 268, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'h200_n268f', 'well': 'arm_H200', 'start': 268, 'low': 261, 'hotbest': 268, 'last': 264, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+{'trip': 'h200_n268g', 'well': 'arm_H200', 'start': 268, 'low': 264, 'hotbest': 267, 'last': 266, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'h200_s269d', 'well': 'arm_H200', 'start': 269, 'low': 266, 'hotbest': 269, 'last': 268, 'coolfrom': 269, 'cooled': 269, 'end': 269}
+low: n=4 median=262.5 mean=262.00
+hotbest: n=4 median=268.0 mean=268.00
+last: n=4 median=267.0 mean=266.50
+coolfrom: n=4 median=268.0 mean=268.00
+cooled: n=4 median=268.0 mean=268.00
+end: n=4 median=268.0 mean=268.00
+end-start: n=4 median=0.0 mean=0.00 climbs=1

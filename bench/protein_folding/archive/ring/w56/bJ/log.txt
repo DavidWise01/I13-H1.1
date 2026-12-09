@@ -1,0 +1,21 @@
+TRIP-LOG: start archive/ring/plateau268/w55/sp_s269d_warm.json family 268:268-J
+codons (tries/accepted/better/no-change): U pull 74998520/275776/1592/0 | C pull@H 75000015/16607/1666/0 | A regrow 75010810/678197/7304/10032708 | G regrow@H 74993982/435002/5615/10835988
+thread 0: start -268 best -269 | 300003328 tries, 1405582 accepted
+thread 0: best after leaving the start -268 -> archive/ring/w56/bJ/hot.t0.json
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/bJ/hot.json + archive/ring/w56/bJ/hot.line
+TRIP-LOG: hot snapshot scores in order: 268 267 268 267 267 266 262 266 265 265 268 264 267 264 264 263 265 262 263 267 
+TRIP-LOG: hot leg lowest snapshot score 262
+TRIP-LOG: last snapshot archive/ring/w56/bJ/snaps/snap19.json (score 267)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w56/bJ/snaps/snap10.json (score 268; 108 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 29996550/83691/0/0 | C pull@H 30000861/8633/0/0 | A regrow 30002663/128996/0/3726832 | G regrow@H 30000437/81244/0/4099521
+thread 0: start -268 best -268 | 120000512 tries, 302564 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/bJ/cool.json + archive/ring/w56/bJ/cool.line
+TRIP-LOG: warmed from archive/ring/w56/bJ/cool.json (score 268)
+codons (tries/accepted/better/no-change): U pull 224990621/1337774/22607/0 | C pull@H 224989809/161631/27008/0 | A regrow 225011637/5071784/126490/33198790 | G regrow@H 225009724/3671564/101839/36311917
+thread 0: start -268 best -268 | 900001792 tries, 10242753 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w56/bJ/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/bJ/warm.json + archive/ring/w56/bJ/warm.line
+TRIP-LOG: end archive/ring/w56/bJ/warm.json family 268:NEW(nearest 99)
