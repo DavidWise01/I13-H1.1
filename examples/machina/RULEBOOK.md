@@ -382,3 +382,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **When several quadratics fade by the same fraction, test their alignment ratio before inventing a shared clock.** Here ρ = Hd/√(C2·Z) held within 1.2% (0.867 → 0.856), and that alone explains the matching ~45% losses.
 - **Sharp initial edges make a first-step transient.** ρ rose 0.04% at step 1 and declined after. Carve the first step out of monotonicity calls, as with symmetric starts.
 - **Price a series program by literals and by every per-snapshot pass.** The cross sums and a 60-iteration square root ran the program to 1.74× its projection.
+
+## v0+62 (2026-12-09), from ns_review v0+1
+- **The ceiling holds, the floor leaks.** On the grid, max G = s·u_φ fell at every one of 20 steps (0.2774 → 0.1892), as the maximum principle requires. But min G went from 0 to −0.0025 (0.9% of the max): counter-rotating swirl that the continuum forbids. It peaked at snapshot 5 and was smoothed back to −0.0010. The central Jacobian undershoots at the vortex's sharp edge; the smooth top stays clean. Check both sides of a maximum principle, because a non-monotone stencil breaks it where the field has a kink, not where it peaks.
+- **A planted known-bad must land where the detector looks.** The first spike went on a node with G = 1.7e-5, so the max never saw it and the known-bad stayed silent (DEAD). Put a spike for a max detector on the argmax, found by the program itself.
+- **A maximum principle binds the conserved-along-paths quantity, not its speed.** G is capped; u_φ = G/s is not (spin-up). Here both fell, u_φ less (×0.731 against ×0.682).

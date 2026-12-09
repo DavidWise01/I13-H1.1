@@ -182,3 +182,11 @@ S123 | ../helicity/rho.out | ck | 252787262 | helicity v4
 S124 | ../link_audit/helicity5.out | ck | 291922717 | helicity v4
 S125 | ../link_audit/helicity5_kb.out | ck | 289622071 | helicity v4
 <!-- /SEAL -->
+<!-- SEAL -->
+S126 | ../ns_review/ceiling.out | ck | 118359760 | ns_review v0+1
+S127 | ../ns_review/spike.out | ck | 1748897 | ns_review v0+1
+S128 | ../ns_review/ceiling.i13 | ck | 569637906 | ns_review v0+1
+S129 | ../ns_review/spike.i13 | ck | 438832331 | ns_review v0+1
+S130 | ../ns_review/chain_v1.out | ck | 23810275 | ns_review v0+1
+S131 | ../ns_review/chain_v1_kb.out | ck | 24547330 | ns_review v0+1
+<!-- /SEAL -->

@@ -1,0 +1,9 @@
+{"name":"ns_review thread (NR rows, v0+1)",
+ "rows":["NR1","NR2","NR3","NR4","NR5","NR6","NR7","NR8","NR9","NR10"],
+ "sources":{"GX0":["../ns_review/ceiling.out","GX_0"],"GX20":["../ns_review/ceiling.out","GX_20"],"GX9":["../ns_review/ceiling.out","GX_9"],"GX10":["../ns_review/ceiling.out","GX_10"],
+  "UX0":["../ns_review/ceiling.out","UX_0"],"UX20":["../ns_review/ceiling.out","UX_20"],"SGX9":["../ns_review/spike.out","GX_9"],"SP10":["../ns_review/spike.out","SPIKE10"]},
+ "links":[["N1","X_GX20 / X_GX0 - V_NR10","0","0.0005","end/start ratio of max G recomputed from the two snapshot maxima"],
+  ["N2","X_UX20 / X_UX0 - V_NR9","0","0.0005","end/start ratio of max u_phi recomputed"],
+  ["N3","X_SGX9 - X_GX9","0","0","snapshot 9's max G agrees across the two programs"],
+  ["N4","X_SP10 - X_GX10 - 0.01","0","0.000000000001","the fix spike lands on the top node: spiked max = max + 0.01 exactly"],
+  ["N5","V_NR5 + V_NR2 - 20","0","0","every one of the 20 steps falls forward and rises backward"]]}

@@ -1,0 +1,60 @@
+// chain_tool: ns_review thread (NR rows, v0+1) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_NR1 <- 0.37735527402835475
+I B_NR1 <- 0.2774
+I OK_NR1 <- ok(V_NR1, B_NR1, 0.5 / 10000)
+I V_NR2 <- 0
+I B_NR2 <- 0
+I OK_NR2 <- ok(V_NR2, B_NR2, 0.5)
+I V_NR3 <- -0.002141123957690033
+I B_NR3 <- -0.0021
+I OK_NR3 <- ok(V_NR3, B_NR3, 0.5 / 10000)
+I V_NR4 <- -0.0024837911311193657
+I B_NR4 <- -0.0025
+I OK_NR4 <- ok(V_NR4, B_NR4, 0.5 / 10000)
+I V_NR5 <- 20
+I B_NR5 <- 20
+I OK_NR5 <- ok(V_NR5, B_NR5, 0.5)
+I V_NR6 <- 0
+I B_NR6 <- 0
+I OK_NR6 <- ok(V_NR6, B_NR6, 0.5)
+I V_NR7 <- 1
+I B_NR7 <- 1
+I OK_NR7 <- ok(V_NR7, B_NR7, 0.5)
+I V_NR8 <- 0.000017455463470884336
+I B_NR8 <- 0.0000175
+I OK_NR8 <- ok(V_NR8, B_NR8, 0.5 / 10000000)
+I V_NR9 <- 0.7314936806003273
+I B_NR9 <- 0.731
+I OK_NR9 <- ok(V_NR9, B_NR9, 0.5 / 1000)
+I V_NR10 <- 0.6820437433736924
+I B_NR10 <- 0.682
+I OK_NR10 <- ok(V_NR10, B_NR10, 0.5 / 1000)
+I X_GX0 <- 0.37735527402835475
+I X_GX20 <- 0.18916842934273534
+I X_GX9 <- 0.23093596583816978
+I X_GX10 <- 0.2260737879247018
+I X_UX0 <- 0.7396140640756127
+I X_UX20 <- 0.5410230139544362
+I X_SGX9 <- 0.23093596583816978
+I X_SP10 <- 0.23607378792470182
+// N1: end/start ratio of max G recomputed from the two snapshot maxima
+I LK_N1 <- X_GX20 / X_GX0 - V_NR10
+I OK_L_N1 <- ok(LK_N1, 0, 0.0005)
+// N2: end/start ratio of max u_phi recomputed
+I LK_N2 <- X_UX20 / X_UX0 - V_NR9
+I OK_L_N2 <- ok(LK_N2, 0, 0.0005)
+// N3: snapshot 9's max G agrees across the two programs
+I LK_N3 <- X_SGX9 - X_GX9
+I OK_L_N3 <- ok(LK_N3, 0, 0)
+// N4: the fix spike lands on the top node: spiked max = max + 0.01 exactly
+I LK_N4 <- X_SP10 - X_GX10 - 0.01
+I OK_L_N4 <- ok(LK_N4, 0, 0.000000000001)
+// N5: every one of the 20 steps falls forward and rises backward
+I LK_N5 <- V_NR5 + V_NR2 - 20
+I OK_L_N5 <- ok(LK_N5, 0, 0)
+I A_ALL <- OK_NR1 + OK_NR2 + OK_NR3 + OK_NR4 + OK_NR5 + OK_NR6 + OK_NR7 + OK_NR8 + OK_NR9 + OK_NR10
+I A_OF <- 10
+I B_ALL <- OK_L_N1 + OK_L_N2 + OK_L_N3 + OK_L_N4 + OK_L_N5
+I B_OF <- 5
