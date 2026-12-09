@@ -94,3 +94,33 @@
    Totals can't separate them. A flux budget per region can.
 
 **New rule (for the rulebook):** a share split at the centroid measures mean-vs-median offset, not tail size. Split at a fixed point that moves with the ball (the median, or the initial-shape centre advected at the measured speed) to measure the tail itself.
+
+## v1 call (2026-12-09): a region budget for the tail
+**Brief:** split at the median plane z_m of w into front (> 0.3 ahead), core (±0.3) and tail (> 0.3 behind), cut rows by fraction. Per region, circulation and axis drain; carried = change − drain. Calls: the tail grows steadily; the axis drain is larger under the back half of the core; carried core → tail ≥ half the tail's growth. Known-bad: 5% of the core's circulation moved by hand to the tail at step 10 shows as a 5% ± 0.5% jump.
+
+**Flag 1: a ±0.3 core cuts the ball itself.** The ball's radius is a = 0.6, so the brief's "tail" (> 0.3 behind) contains the back third of the ball. That region holds a large circulation at step 0, before any wake exists. **Main regions use ±a: core within 0.6 of z_m, tail more than 0.6 behind, front more than 0.6 ahead.** The staircase ball ends 0.5625 from its centre, so the tail starts at exactly 0. The brief's ±0.3 split is also reported.
+
+**Flag 2: "carried = change − drain" lumps two real terms in with advection.** The solver's η equation is η_t = −(1/s)J(ψ, η) + (1/s)J(G, G/s²) + ν(1/s²)E²(s²η). For Γ = Σsη the per-cell rates are:
+- advection −J(ψ, η): ψ isn't on the tape, so this is the residual;
+- **swirl source J(G, G/s²):** zero summed over the domain, not over a region, and computable from the tape's G;
+- **viscous νE²(s²η)/s:** its domain sum is the axis + wall drain (circulation v0), but over a region it also includes viscous exchange across the region's borders.
+
+So per region: **carried by the flow = ΔΓ − dt·(viscous + swirl)**, trapezoid in time. The axis drain is reported on its own: −2ν/H·Σ f·η(first cell).
+
+**Flag 3: a moving region needs a fixed control volume per interval.** For each interval n → n+1, regions are fixed at snapshot n's z_m: Γ, viscous and swirl are all summed over the same region at both ends. The relabelling as z_m moves on is reported separately as the **border shift**. Without it, "carried" would mix flow with the region's own motion.
+
+**Known-good (closure):** advection conserves Γ over the whole domain (Arakawa form), so the carried terms of the three regions must sum to ≈ 0. Call: within 2% of the total |ΔΓ| over the run. Circulation v0 closed the whole-domain budget to 0.35%.
+
+**Known-bad (brief, made concrete):** a copy of the tape from step 10 onward with Γ moved by scaling η. Rows well inside the core (centre within 0.15 of z_m at step 10) lose 5% of the core's Γ; rows well inside the tail (0.75–1.2 behind) gain exactly that. Tendencies are kept from the original, so the carried term into the tail must jump by the planted amount on interval 9 → 10 only (±10% of it), and nowhere else.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| T1 | tail Γ (> 0.6 behind) = 0 at step 0 and grows every interval |
+| T2 (brief) | axis drain under the core's back half (z_m − 0.6 … z_m) > front half (z_m … z_m + 0.6) at every snapshot after step 2 |
+| T3 (brief) | carried core → tail ≥ half the tail's growth over the run. Mine: yes; and the **swirl source into the tail < 20%** of its growth |
+| T4 | closure: Σ over regions of carried, over the run, < 2% of Σ\|ΔΓ\| |
+| KB | planted jump on 9 → 10 within 10% of the planted amount; other intervals unchanged to 10⁻⁹ |
+
+**Cost:** per snapshot one pass for the median and one per-cell pass for the viscous and swirl rates (the solver's Arakawa Jacobian: the costly unit, probe it), then region sums. Planted copy: region sums only. Probe first; estimate **~2.2–3M**. Upgrade: BOUND.md split by thread (no guard run needed until the next binding).
