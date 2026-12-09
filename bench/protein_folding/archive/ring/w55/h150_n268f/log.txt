@@ -1,0 +1,20 @@
+TRIP-LOG: start archive/ring/plateau268/w52/e268a_a_warm.json family 268:268-F
+codons (tries/accepted/better/no-change): U pull 37494536/121646/944/0 | C pull@H 37505554/5373/891/0 | A regrow 37496938/348760/5244/4692756 | G regrow@H 37506683/210340/3680/5027006
+thread 0: start -268 best -268 | 150003712 tries, 686119 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w55/h150_n268f/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/h150_n268f/hot.json + archive/ring/w55/h150_n268f/hot.line
+TRIP-LOG: hot snapshot scores in order: 267 267 265 265 264 264 263 265 264 266 259 262 264 266 266 263 265 265 260 263 
+TRIP-LOG: hot leg lowest snapshot score 259
+TRIP-LOG: last snapshot archive/ring/w55/h150_n268f/snaps/snap19.json (score 263)
+TRIP-LOG: cooled from archive/ring/w55/h150_n268f/snaps/snap01.json (score 267; best snapshot, latest among ties)
+codons (tries/accepted/better/no-change): U pull 30004395/72122/1/0 | C pull@H 29998397/1/0/0 | A regrow 29995234/204302/0/3485003 | G regrow@H 30002485/133810/1/3801820
+thread 0: start -267 best -268 | 120000512 tries, 410235 accepted
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/h150_n268f/cool.json + archive/ring/w55/h150_n268f/cool.line
+TRIP-LOG: warmed from archive/ring/w55/h150_n268f/cool.json (score 268)
+codons (tries/accepted/better/no-change): U pull 224993722/1080174/15616/0 | C pull@H 225005822/142595/19946/0 | A regrow 225010235/5699903/110454/42536845 | G regrow@H 224992012/4157471/90459/44638548
+thread 0: start -268 best -268 | 900001792 tries, 11080143 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w55/h150_n268f/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/h150_n268f/warm.json + archive/ring/w55/h150_n268f/warm.line
+TRIP-LOG: end archive/ring/w55/h150_n268f/warm.json family 268:268-F

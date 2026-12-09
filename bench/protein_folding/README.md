@@ -3917,3 +3917,38 @@ Calls committed before any run (`archive/ring/w54_calls.md`, 3323a41), **with ba
 - **Ring 32 × 4 × 4: 270** (BOOK 35). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+155:** about 22 calls (7 waits). Runner: 4 trips × 1.32 billion tries. Referee ×4. **Waste:** none recomputed; no restart hit the batch.
+
+---
+## v0+156 (2026-12-09): the two changes, split: each worth about one hug; 150M heat is no better than 300M; the 270 stays home
+
+Calls committed before any run (`archive/ring/w55_calls.md`, 4d2803f), baselines pasted from `tripstats.py` output. **Scored: (S) "sp_n268g reproduces well 54 exactly" HELD (identical cool.json and warm.json) [LIT]; "mean end below 267.75" HELD (266.75) [LIT]; "mean end above 265.75" HELD (266.75) [LIT]. (H) "mean end at least 267.75" HELD, by a tie (267.75) [LIT]; "median hot low above 262.5" MISSED (261.0) [DEAD]; "a climb" MISSED (0) [DEAD]. (R) "beats 270" correctly unlikely; "both end at 269+" HELD (270, 270) [LIT]; "a NEW 270 family" MISSED (both 270-A) [DEAD]. (F) "tripstats reports last and cool-from for all 10" HELD [LIT], after a fix (below).**
+
+### (S) The split: well 54's hot legs reused, cooled from the LAST snapshot
+- Hot legs are deterministic (one thread, pinned, tries-limited), so this arm copied well 54's four hot legs and changed only where cooling starts; cool and warm seeds as in well 54.
+- **Known-good: n268g's best snapshot was its last, so its split trip must equal well 54's. It did: cool.json and warm.json are byte-identical.** This is the work clock's first end-to-end repeat of a full cool + warm.
+| arm (same 4 starts, same seeds) | hot | cool from | mean end | climbs |
+|---|---|---|---|---|
+| well 53 | 1.2B | last | 265.75 | 0 |
+| **split (this well)** | 300M | last | **266.75** | 0 |
+| well 54 | 300M | best | 267.75 | 1 |
+| 150M (this well) | 150M | best | 267.75 | 0 |
+- **Read [AMBER, 4 trips per arm]: the shorter heat was worth about +1.0 hug on average (265.75 → 266.75), and cooling from the best snapshot about +1.0 more (266.75 → 267.75).** Halving the heat again, to 150M, added nothing (267.75 → 267.75) and the hot legs went *lower* (median low 261.0 vs 262.5), so the gain from less heat stops somewhere between 150M and 300M.
+
+### (H) 150M hot, best snapshot
+- Ends 267, 268, 267, 269 (n267e, n268f, n268g, s269d): every trip ended at or one below its start; 268-F's trip came back to its own family.
+
+### (R) The 270 itself, 300M hot + best snapshot, 2 trips
+- Hot snapshots: trip a 270 268 269 268 269 268 267 268 268 268 269 267 269 268 268 269 269 263 264 262; trip b 270 269 270 267 269 269 270 269 269 268 269 266 270 270 270 270 269 270 269 270.
+- Both ended at 270, both in 270-A (15 and 23 beads from the record), refereed LEGAL 270. Not a new family, not a climb.
+- **A flaw this exposed:** trip a's only 270 snapshot was #0, taken right after leaving the start, so "best snapshot" sent it back home to cool. The rule needs a distance condition: the best snapshot that is not the start (or not within a few beads of it).
+
+### (F) tripstats v0.1 → v0.2 [LIT]
+- v0.1 added `last` and `coolfrom`. It read the first `cooled from` line, but a COOLFROM=last log has two (the best-snapshot line, then the override), so v0.1 would have reported the best snapshot for every split trip. Caught on the first split log, before any result was read; v0.2 reads the last such line. All 10 trips report correctly.
+
+### Also
+- The split arm's s269d end is a NEW 268 (nearest known 105), refereed LEGAL 268, added as 268-J (`famlabel.py` v0.3; no earlier label changed).
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35), 1 family (now 35 folds). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+156:** about 24 calls (10 waits). Runner: 10 trips (4 split trips needed only cool + warm: 1.02B tries each; 4 at 1.17B; 2 at 1.32B). Referee ×5. **Saved:** four hot legs (1.2B tries) reused instead of rerun.

@@ -1,0 +1,21 @@
+TRIP-LOG: start archive/ring/plateau267/w52/s269c_a_warm.json family 267:267-E
+codons (tries/accepted/better/no-change): U pull 37515434/161568/1172/0 | C pull@H 37489358/9258/1276/0 | A regrow 37499790/475186/5239/5024543 | G regrow@H 37499129/297338/4045/5373340
+thread 0: start -267 best -267 | 150003712 tries, 943350 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w55/h150_n267e/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/h150_n267e/hot.json + archive/ring/w55/h150_n267e/hot.line
+TRIP-LOG: hot snapshot scores in order: 264 265 265 265 267 264 262 264 265 263 264 265 264 264 263 259 260 262 267 266 
+TRIP-LOG: hot leg lowest snapshot score 259
+TRIP-LOG: last snapshot archive/ring/w55/h150_n267e/snaps/snap19.json (score 266)
+TRIP-LOG: cooled from archive/ring/w55/h150_n267e/snaps/snap18.json (score 267; best snapshot, latest among ties)
+codons (tries/accepted/better/no-change): U pull 30009963/80545/0/0 | C pull@H 30001467/0/0/0 | A regrow 29995661/161072/0/3654038 | G regrow@H 29993420/98119/0/3884582
+thread 0: start -267 best -267 | 120000512 tries, 339736 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/h150_n267e/cool.json + archive/ring/w55/h150_n267e/cool.line
+TRIP-LOG: warmed from archive/ring/w55/h150_n267e/cool.json (score 267)
+codons (tries/accepted/better/no-change): U pull 225011528/1032977/11793/0 | C pull@H 225017359/110687/14267/0 | A regrow 224981756/3484769/71689/29900995 | G regrow@H 224991148/2271091/56297/31384774
+thread 0: start -267 best -267 | 900001792 tries, 6899524 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w55/h150_n267e/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/h150_n267e/warm.json + archive/ring/w55/h150_n267e/warm.line
+TRIP-LOG: end archive/ring/w55/h150_n267e/warm.json family 267:NEW(nearest 63)

@@ -1,0 +1,21 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A
+codons (tries/accepted/better/no-change): U pull 74995601/252640/1302/0 | C pull@H 74993775/10143/752/0 | A regrow 75006598/538904/5286/9739678 | G regrow@H 75007353/358060/4179/10454627
+thread 0: start -270 best -270 | 300003328 tries, 1159747 accepted
+thread 0: best after leaving the start -269 -> archive/ring/w55/r270a/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/r270a/hot.json + archive/ring/w55/r270a/hot.line
+TRIP-LOG: hot snapshot scores in order: 270 268 269 268 269 268 267 268 268 268 269 267 269 268 268 269 269 263 264 262 
+TRIP-LOG: hot leg lowest snapshot score 262
+TRIP-LOG: last snapshot archive/ring/w55/r270a/snaps/snap19.json (score 262)
+TRIP-LOG: cooled from archive/ring/w55/r270a/snaps/snap00.json (score 270; best snapshot, latest among ties)
+codons (tries/accepted/better/no-change): U pull 30003102/106653/0/0 | C pull@H 30000265/0/0/0 | A regrow 29997938/171780/0/3815560 | G regrow@H 29999206/111210/0/4082186
+thread 0: start -270 best -270 | 120000512 tries, 389643 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/r270a/cool.json + archive/ring/w55/r270a/cool.line
+TRIP-LOG: warmed from archive/ring/w55/r270a/cool.json (score 270)
+codons (tries/accepted/better/no-change): U pull 225014668/1349154/24009/0 | C pull@H 225016242/179565/26644/0 | A regrow 224979998/5586634/143757/40047411 | G regrow@H 224990883/3888802/108854/42863591
+thread 0: start -270 best -270 | 900001792 tries, 11004155 accepted
+thread 0: best after leaving the start -270 -> archive/ring/w55/r270a/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w55/r270a/warm.json + archive/ring/w55/r270a/warm.line
+TRIP-LOG: end archive/ring/w55/r270a/warm.json family 270:270-A

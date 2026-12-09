@@ -1,11 +1,11 @@
-# Family labels for ring folds (32x4x4). v0 2026-12-08; v0.1 2026-12-09: well 52's NEW 267 and 268 folds added to the reference; v0.2: well 53-54's NEW folds.
+# Family labels for ring folds (32x4x4). v0 2026-12-08; v0.1 2026-12-09: well 52's NEW 267 and 268 folds added to the reference; v0.2: well 53-54's NEW folds; v0.3: well 55's NEW 268.
 #   python3 famlabel.py build            -> writes archive/ring/families.json from every known fold at 267..270
 #   python3 famlabel.py label FILE       -> prints "SCORE:FAMILY" (nearest known fold of the same score <= 50 beads),
 #                                           "SCORE:NEW(nearest N)" or "SCORE:unmapped" when no fold of that score is known
 import json,sys,glob,subprocess
 sys.path.insert(0,'archive/ring/w49'); from fams import ld,dist
 REF={267:['archive/ring/plateau267/*.json','archive/ring/plateau267/w52/*.json','archive/ring/plateau267/w54/*.json'],
-     268:['archive/ring/plateau268/*.json','archive/ring/plateau268/w49/*.json','archive/ring/plateau268/w52/*.json','archive/ring/plateau268/w54/*.json','archive/ring/w49/c268_*/snaps/*.json'],
+     268:['archive/ring/plateau268/*.json','archive/ring/plateau268/w49/*.json','archive/ring/plateau268/w52/*.json','archive/ring/plateau268/w54/*.json','archive/ring/plateau268/w55/*.json','archive/ring/w49/c268_*/snaps/*.json'],
      269:['archive/ring/plateau269/*.json'],
      270:['archive/ring/plateau270/*.json','archive/ring/w51/c270_*/snaps/*.json']}
 DB='archive/ring/families.json'

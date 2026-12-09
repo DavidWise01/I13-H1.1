@@ -1,0 +1,34 @@
+== sp
+{'trip': 'sp_n267e', 'well': 'arm_sp', 'start': 267, 'low': 259, 'hotbest': 268, 'last': 266, 'coolfrom': 266, 'cooled': 266, 'end': 266}
+{'trip': 'sp_n268f', 'well': 'arm_sp', 'start': 268, 'low': 261, 'hotbest': 267, 'last': 266, 'coolfrom': 266, 'cooled': 266, 'end': 266}
+{'trip': 'sp_n268g', 'well': 'arm_sp', 'start': 268, 'low': 264, 'hotbest': 267, 'last': 267, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'sp_s269d', 'well': 'arm_sp', 'start': 269, 'low': 265, 'hotbest': 269, 'last': 268, 'coolfrom': 268, 'cooled': 268, 'end': 268}
+low: n=4 median=262.5 mean=262.25
+hotbest: n=4 median=267.5 mean=267.75
+last: n=4 median=266.5 mean=266.75
+coolfrom: n=4 median=266.5 mean=266.75
+cooled: n=4 median=266.5 mean=266.75
+end: n=4 median=266.5 mean=266.75
+end-start: n=4 median=-1.0 mean=-1.25 climbs=0
+== h150
+{'trip': 'h150_n267e', 'well': 'arm_h150', 'start': 267, 'low': 259, 'hotbest': 267, 'last': 266, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'h150_n268f', 'well': 'arm_h150', 'start': 268, 'low': 259, 'hotbest': 267, 'last': 263, 'coolfrom': 267, 'cooled': 268, 'end': 268}
+{'trip': 'h150_n268g', 'well': 'arm_h150', 'start': 268, 'low': 264, 'hotbest': 267, 'last': 266, 'coolfrom': 267, 'cooled': 267, 'end': 267}
+{'trip': 'h150_s269d', 'well': 'arm_h150', 'start': 269, 'low': 263, 'hotbest': 269, 'last': 268, 'coolfrom': 269, 'cooled': 269, 'end': 269}
+low: n=4 median=261.0 mean=261.25
+hotbest: n=4 median=267.0 mean=267.50
+last: n=4 median=266.0 mean=265.75
+coolfrom: n=4 median=267.0 mean=267.50
+cooled: n=4 median=267.5 mean=267.75
+end: n=4 median=267.5 mean=267.75
+end-start: n=4 median=0.0 mean=-0.25 climbs=0
+== r270
+{'trip': 'r270a', 'well': 'arm_r270', 'start': 270, 'low': 262, 'hotbest': 270, 'last': 262, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270b', 'well': 'arm_r270', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 270, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+low: n=2 median=264.0 mean=264.00
+hotbest: n=2 median=270.0 mean=270.00
+last: n=2 median=266.0 mean=266.00
+coolfrom: n=2 median=270.0 mean=270.00
+cooled: n=2 median=270.0 mean=270.00
+end: n=2 median=270.0 mean=270.00
+end-start: n=2 median=0.0 mean=0.00 climbs=0
