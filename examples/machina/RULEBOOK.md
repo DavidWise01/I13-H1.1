@@ -363,3 +363,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Hd = Σ s·G·η is kept exactly by Arakawa's J** (4e-17), by antisymmetry plus polarization of Σ x·J(x,b) = 0. J++ breaks it (5e-3). The grid keeps three quadratics: energy, Σ s·G², Hd.
 - **An overlap decays with its least-concentrated factor.** Helicity tracked swirl-squared (−46% against −45%), not circulation (−16%).
 - **Price literal arrays.** Building an I-13 array literal costs ~48 steps per value; 21 snapshots of 448 values is 0.45M before any arithmetic.
+
+## v0+58 (2026-12-09), from helicity v1
+- **The discrete E² is self-adjoint under the weight 1/s** (zero ghosts): Σ (a/s)·E²ₕb = Σ (b/s)·E²ₕa. Consequences: helicity's two viscous channels are equal, so dHd/dt = 2ν·Σ s·η·e2(G). Check an operator's symmetry before asking which channel dominates.
+- **Name the time stepper's share only when the residual exceeds the quadrature uncertainty.** Here both budgets closed to < 0.07% with Q ≈ 1%, so the share is bounded, not measured.

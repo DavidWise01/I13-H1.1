@@ -110,3 +110,43 @@
 ### Price (launch(), snapshot 0 first as the probe)
 - Per snapshot ≈ 224 cells × (e2 + e2w) ≈ 0.3M, plus a literal of 448 values ≈ 0.02M, ×5 ≈ 1.6M.
 - Combine ≈ 0.02M; guard ≈ 0.8M. **≈ 2.4M in total. Hard stop 3M.**
+
+## v1 result, 2026-12-09
+
+### Viscous rates from the solver's own e2 and e2w (budget_NN.out)
+
+| snapshot | dC2/dt | helicity, G channel Σ s·η·e2(G)·ν | helicity, η channel Σ G·e2w/s·ν | C2 | Hd |
+|---|---|---|---|---|---|
+| 0 | −0.2066 | −9.311225013657545 | −9.311225013657547 | 0.2121 | 20.175 |
+| 5 | −0.1450 | −6.9302 | −6.9302 | 0.1776 | 16.969 |
+| 10 | −0.1101 | −5.4809 | −5.4809 | 0.1523 | 14.504 |
+| 15 | −0.0870 | −4.4708 | −4.4708 | 0.1327 | 12.522 |
+| 20 | −0.0705 | −3.7061 | −3.7061 | 0.1171 | 10.891 |
+
+### Budgets (combine.out; Simpson and trapezoid, h = 0.2)
+
+| call | result | stamp |
+|---|---|---|
+| B1: C2 closes within 1% | residual **−0.039%** of the loss (ΔC2 −0.09505, Simpson −0.09501) | LIT |
+| B2: Hd closes within 1% | residual **−0.065%** (ΔHd −9.2837, Simpson −9.2777) | LIT |
+| B3: quadrature uncertainty Q | C2 **1.16%**, Hd **0.85%** of the loss | LIT (reported) |
+| time stepper's share | \|R\| < Q for both | **below resolution**: bounded by ~1% of each loss, with the Simpson residual itself ≤ 0.07% |
+| KB: drop the η channel | misses by **50.03%** | LIT. Exactly half, see below |
+| B4: the G channel carries more | the channels are **equal**, to 3.8e-16 at every snapshot | **DEAD**: equal by construction |
+
+### Reading
+1. **All of the swirl-squared and helicity loss is viscous,** to within the quadrature uncertainty (~1%). The Simpson residual is under 0.07% for both, so the time stepper's share is at most about 1% and probably far smaller. A finer time sample would bound it tighter.
+2. **New, found in the probe, not called:** the two helicity dissipation channels are **identically equal on the grid**.
+   - The discrete E²ₕ is self-adjoint under the weight 1/s for fields that vanish on the ghost rows: Σ (a/s)·E²ₕ b = Σ (b/s)·E²ₕ a.
+   - With a = G and b = q = s²η, that is Σ G·e2w/s = Σ s·η·e2(G).
+   - So dHd/dt = 2ν·Σ s·η·e2(G) exactly, and dropping either channel misses exactly half. The continuum has the same identity: E² is symmetric under ∫(·)(·)/s.
+   - My B4 guess asked a question the operator had already answered. The known-bad landed at 50.03%: 0.03% is the quadrature, not a channel imbalance.
+3. With v0: the scheme keeps Hd and C2 exactly; viscosity alone removes 46% and 45% here; the two helicity channels are equal. The mechanism reading (the swirl spreading) stands as the explanation of why viscosity removes so much. It's AMBER as a narrative and LIT as a budget.
+
+### Binding
+- Rows HL7–HL12 and links H5–H8. Chain: 12/12 rows, 8/8 links.
+- Known-bad: one digit of KB_MISS breaks HL11.
+- Seals S107–S111.
+
+### Spend
+- Snapshots 189,055 + 4 × ~190k ≈ 0.95M; combine 484; guard: below.

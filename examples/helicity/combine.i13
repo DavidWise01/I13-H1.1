@@ -1,0 +1,50 @@
+// helicity v1: generated, budget combine from budget_NN.out (values copied by program)
+I RC2_0 <- -0.2065589139475997
+I RH_G_0 <- -9.311225013657545
+I RH_E_0 <- -9.311225013657547
+I RHD_0 <- -18.62245002731509
+I C2_0 <- 0.21210199256074688
+I HD_0 <- 20.174944501542733
+I RC2_5 <- -0.14503500553536822
+I RH_G_5 <- -6.930174222791345
+I RH_E_5 <- -6.930174222791343
+I RHD_5 <- -13.860348445582687
+I C2_5 <- 0.17758025528451551
+I HD_5 <- 16.968990183529705
+I RC2_10 <- -0.11007596001048157
+I RH_G_10 <- -5.480922237267215
+I RH_E_10 <- -5.480922237267215
+I RHD_10 <- -10.96184447453443
+I C2_10 <- 0.15231388758288766
+I HD_10 <- 14.50407344422407
+I RC2_15 <- -0.0869587275981455
+I RH_G_15 <- -4.470782054407159
+I RH_E_15 <- -4.470782054407158
+I RHD_15 <- -8.941564108814315
+I C2_15 <- 0.13272759720287747
+I HD_15 <- 12.521882711234626
+I RC2_20 <- -0.07048464528173434
+I RH_G_20 <- -3.7060506732145013
+I RH_E_20 <- -3.706050673214501
+I RHD_20 <- -7.412101346429003
+I C2_20 <- 0.11705386180296959
+I HD_20 <- 10.891214086798145
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+I HS <- 0.2
+def simp(I a, I b, I c, I d, I e) { -> HS / 3 * (a + 4 * b + 2 * c + 4 * d + e) }
+def trap(I a, I b, I c, I d, I e) { -> HS * (a / 2 + b + c + d + e / 2) }
+I DC2 <- C2_20 - C2_0
+I DHD <- HD_20 - HD_0
+I S_C2 <- simp(RC2_0, RC2_5, RC2_10, RC2_15, RC2_20)
+I T_C2 <- trap(RC2_0, RC2_5, RC2_10, RC2_15, RC2_20)
+I S_HD <- simp(RHD_0, RHD_5, RHD_10, RHD_15, RHD_20)
+I T_HD <- trap(RHD_0, RHD_5, RHD_10, RHD_15, RHD_20)
+I S_HG <- simp(RH_G_0, RH_G_5, RH_G_10, RH_G_15, RH_G_20)
+I R_C2 <- (DC2 - S_C2) / ab(DC2)
+I Q_C2 <- (S_C2 - T_C2) / ab(DC2)
+I R_HD <- (DHD - S_HD) / ab(DHD)
+I Q_HD <- (S_HD - T_HD) / ab(DHD)
+I KB_MISS <- (DHD - S_HG) / ab(DHD)
+I CHAN_MAX <- ab(RH_G_0 - RH_E_0) / ab(RH_G_0)
+def mx(I a, I b) { if a > b { -> a } -> b }
+I CHAN_WORST <- mx(mx(mx(ab(RH_G_5 - RH_E_5) / ab(RH_G_5), ab(RH_G_10 - RH_E_10) / ab(RH_G_10)), mx(ab(RH_G_15 - RH_E_15) / ab(RH_G_15), ab(RH_G_20 - RH_E_20) / ab(RH_G_20))), CHAN_MAX)

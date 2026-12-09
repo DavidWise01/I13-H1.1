@@ -1,8 +1,141 @@
-{"name": "helicity thread (HL rows, v0)",
- "rows": ["HL1","HL2","HL3","HL4","HL5","HL6"],
- "sources": {"H0": ["../helicity/hel_series.out","HD_0"], "H20": ["../helicity/hel_series.out","HD_20"], "G0": ["../helicity/hel_series.out","GAM_0"], "G20": ["../helicity/hel_series.out","GAM_20"],
-             "CB3": ["../circulation/budget.out","DG_MEASURED"], "P12": ["../helicity/hel_rate.out","PAIR_12"], "T3": ["../helicity/hel_rate.out","TILT_3"], "HRA": ["../helicity/hel_rate.out","HR_ARAKAWA"]},
- "links": [["H1", "(X_H20 - X_H0) / X_H0 - V_HL3", "0", "0.000000001", "helicity change recomputed from the two snapshot sums"],
-           ["H2", "X_G20 - X_G0 - X_CB3", "0", "0.000000001", "circulation change equals the circulation thread's measured change (same tape, cross-thread)"],
-           ["H3", "X_P12 + X_T3 - X_HRA", "0", "0.000000000000001", "the rate is the advection pair plus the tilting term"],
-           ["H4", "V_HL3 - V_HL4", "-0.302", "0.001", "helicity falls 30 points more than circulation"]]}
+{
+ "name": "helicity thread (HL rows, v0 + v1)",
+ "rows": [
+  "HL1",
+  "HL2",
+  "HL3",
+  "HL4",
+  "HL5",
+  "HL6",
+  "HL7",
+  "HL8",
+  "HL9",
+  "HL10",
+  "HL11",
+  "HL12"
+ ],
+ "sources": {
+  "H0": [
+   "../helicity/hel_series.out",
+   "HD_0"
+  ],
+  "H20": [
+   "../helicity/hel_series.out",
+   "HD_20"
+  ],
+  "G0": [
+   "../helicity/hel_series.out",
+   "GAM_0"
+  ],
+  "G20": [
+   "../helicity/hel_series.out",
+   "GAM_20"
+  ],
+  "CB3": [
+   "../circulation/budget.out",
+   "DG_MEASURED"
+  ],
+  "P12": [
+   "../helicity/hel_rate.out",
+   "PAIR_12"
+  ],
+  "T3": [
+   "../helicity/hel_rate.out",
+   "TILT_3"
+  ],
+  "HRA": [
+   "../helicity/hel_rate.out",
+   "HR_ARAKAWA"
+  ],
+  "DC2": [
+   "../helicity/combine.out",
+   "DC2"
+  ],
+  "SC2": [
+   "../helicity/combine.out",
+   "S_C2"
+  ],
+  "DHD": [
+   "../helicity/combine.out",
+   "DHD"
+  ],
+  "SHD": [
+   "../helicity/combine.out",
+   "S_HD"
+  ],
+  "C2A": [
+   "../helicity/hel_series.out",
+   "C2_0"
+  ],
+  "C2B": [
+   "../helicity/hel_series.out",
+   "C2_20"
+  ],
+  "HDA": [
+   "../helicity/budget_00.out",
+   "HD"
+  ],
+  "HDS": [
+   "../helicity/hel_series.out",
+   "HD_0"
+  ]
+ },
+ "links": [
+  [
+   "H1",
+   "(X_H20 - X_H0) / X_H0 - V_HL3",
+   "0",
+   "0.000000001",
+   "helicity change recomputed from the two snapshot sums"
+  ],
+  [
+   "H2",
+   "X_G20 - X_G0 - X_CB3",
+   "0",
+   "0.000000001",
+   "circulation change equals the circulation thread's measured change (same tape, cross-thread)"
+  ],
+  [
+   "H3",
+   "X_P12 + X_T3 - X_HRA",
+   "0",
+   "0.000000000000001",
+   "the rate is the advection pair plus the tilting term"
+  ],
+  [
+   "H4",
+   "V_HL3 - V_HL4",
+   "-0.302",
+   "0.001",
+   "helicity falls 30 points more than circulation"
+  ],
+  [
+   "H5",
+   "(X_DC2 - X_SC2) / (0 - X_DC2) - V_HL7",
+   "0",
+   "0.000000001",
+   "swirl-squared residual recomputed"
+  ],
+  [
+   "H6",
+   "(X_DHD - X_SHD) / (0 - X_DHD) - V_HL8",
+   "0",
+   "0.000000001",
+   "helicity residual recomputed"
+  ],
+  [
+   "H7",
+   "X_C2B - X_C2A - X_DC2",
+   "0",
+   "0.000000000001",
+   "v1's swirl-squared change equals v0's series (cross-version)"
+  ],
+  [
+   "H8",
+   "X_HDA - X_HDS",
+   "0",
+   "0",
+   "v1's snapshot-0 helicity equals v0's, every digit"
+  ]
+ ]
+}

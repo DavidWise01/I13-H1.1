@@ -155,3 +155,10 @@ S104 | ../helicity/hel_series.out | ck | 170764852 | helicity v0
 S105 | ../link_audit/helicity.out | ck | 18740496 | helicity v0
 S106 | ../link_audit/helicity_kb.out | ck | 19536066 | helicity v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S107 | ../helicity/combine.out | ck | 46665124 | helicity v1
+S108 | ../helicity/budget_00.out | ck | 2289308 | helicity v1
+S109 | ../helicity/budget_20.out | ck | 2315973 | helicity v1
+S110 | ../link_audit/helicity2.out | ck | 60461496 | helicity v1
+S111 | ../link_audit/helicity2_kb.out | ck | 60460005 | helicity v1
+<!-- /SEAL -->
