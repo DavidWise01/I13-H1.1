@@ -74,3 +74,45 @@
    - **XR3** checks a formula against a field built from the same formula (transcription, not physics).
    Both are now tagged rather than retracted: their numbers are right; their evidential weight is lower than the wording suggested.
 4. **The brief's base rate (2 faults in 10 links) didn't carry over:** 0 faults in 23 links here. Faults cluster in summary steps written late in a thread, not in measurement programs.
+
+## v1 call (2026-12-09): guard v4 (hand-copy check, spec required), and the runners thread's link audit
+**1. Guard v4: catch hand copies at binding time.**
+- For every new or changed row, the guard opens the row's evidence program (the .out's .i13) and scans its **scalar** lines (`I NAME <- expr`, not array literals) for decimals with 10 or more digits after the point.
+- Any hit is **HANDCOPY**, and the commit is refused unless `DERIVED.md` lists that row.
+- **Generated programs are exempt** (a first-lines header naming chain_tool or "generated"). Their numbers are read from files by the generator.
+
+**Flag:** measurement programs embed tapes and fields as array literals, full of long decimals. Scanning everything would flag every program, so arrays are skipped by rule. The hazard is a single number typed where a file should have been read.
+
+**Call (mine), written before scanning:** a report-mode scan of **all** bound rows (not only new ones) will find hand copies that `DERIVED.md` doesn't list yet. From memory of my own programs:
+- ball_speed's `frame5.i13` (IMPULSE_GAIN);
+- `frame7.i13` (IMPULSE_GAIN_SUBS);
+- `tape.i13` (BUDGET_NO_GRID = BS24 and GRID_FACTOR_SWIRL = BS18).
+
+So I expect **≥ 3 unlisted rows**. They get added to DERIVED.md, not hidden.
+
+**2. Spec required for every thread page.**
+- Guard v4 refuses a `BOUND_t_<thread>.md` without `machina/specs/<thread>.json`.
+- When the page changes, the guard runs that spec and requires every row and every link to hold.
+- The existing pages get specs: ball_line, two_ring, circulation (moved copies) and **wake (new)**.
+- Guard v4 also deletes the check files it writes for thread pages (they were left untracked in the repo).
+
+**3. The runners thread (rows L0–L14), link audit.**
+- Its rows are direct counts and hashes; its derived claims are few. The links:
+  - **R1:** L13a = L13b (hybrid hash = clock hash);
+  - **R2:** L13b = L13c (clock = ticks);
+  - **R3:** the wall-priced model beats its known-bad by 6 of 7 (L14a − L14k = 6);
+  - **R4:** the 61-cell hash differs from the 60-cell one (a sanity link: the hash sees the board).
+- The three `agree` rows (L10, L11b, L12) aren't re-read: chain_tool reads one key per row, and those rows count 30 decoded keys. That's flagged, not faked.
+- **KB:** `clock60.out` with one digit of LOG_HASH changed must refuse L13b alone and break R1 and R2.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| G1 | report-mode scan finds ≥ 3 bound rows with unlisted hand copies (mine, from memory) |
+| G2 (KB) | a planted page row pointing at a planted program with a typed 12-digit constant is refused by v4; the same row listed in a planted DERIVED copy passes |
+| G3 | v4 passes on the real record after DERIVED.md is updated |
+| G4 | each existing thread spec runs clean (rows and links all hold) |
+| R | runners: rows re-read (eq rows), R1–R4 hold; KB refuses L13b alone |
+
+**Cost:** scans are Python (no VM); specs ~0.01M; runners chain ~1k steps; seals + guard ~0.6M. **≈ 0.65M.**
