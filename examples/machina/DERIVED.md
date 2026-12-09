@@ -36,6 +36,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | CS17–CS23 leak orders | conv_combine.i13 from conv_K_M.out (copied by program), ln in I-13 | none | casimir C13–C17 |
 | PM1–PM6 orders | orders2.i13 from mmsB_*.out and mms2B_*.out (copied by program, PSIMAX included after a hand-typed copy was caught), ln in I-13 | none | psi_mms P1–P5 |
 | VS1–VS7 orders | orders.i13 from visc_K_M.out (copied by program), ln in I-13 | none | visc_mms V1–V5 |
+| HL1–HL6 helicity | hel_rate.i13 (casimir/leak_10.i13 X, psi copied by program) and hel_series.i13 (tape snapshots copied by program) | none | helicity H1–H4 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.

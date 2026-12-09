@@ -1,0 +1,45 @@
+// chain_tool: helicity thread (HL rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_HL1 <- 0.000000000000000041305852775845683
+I B_HL1 <- 0.00000000000000
+I OK_HL1 <- ok(V_HL1, B_HL1, 0.5 / 100000000000000)
+I V_HL2 <- 0.0047733730529985925
+I B_HL2 <- 0.0048
+I OK_HL2 <- ok(V_HL2, B_HL2, 0.5 / 10000)
+I V_HL3 <- -0.46016138552622443
+I B_HL3 <- -0.460
+I OK_HL3 <- ok(V_HL3, B_HL3, 0.5 / 1000)
+I V_HL4 <- -0.15781844257722316
+I B_HL4 <- -0.1578
+I OK_HL4 <- ok(V_HL4, B_HL4, 0.5 / 10000)
+I V_HL5 <- 0.00014238470813299583
+I B_HL5 <- 0.0001
+I OK_HL5 <- ok(V_HL5, B_HL5, 0.5 / 10000)
+I V_HL6 <- -0.4481246480065722
+I B_HL6 <- -0.448
+I OK_HL6 <- ok(V_HL6, B_HL6, 0.5 / 1000)
+I X_H0 <- 20.174944501542733
+I X_H20 <- 10.891214086798145
+I X_G0 <- 142.46650835004286
+I X_G20 <- 119.98266588282414
+I X_CB3 <- -22.48384246721872
+I X_P12 <- 0.0000000000000006889910974568082
+I X_T3 <- -0.00000000000000007555817237496619
+I X_HRA <- 0.0000000000000014320964495229638
+// H1: helicity change recomputed from the two snapshot sums
+I LK_H1 <- (X_H20 - X_H0) / X_H0 - V_HL3
+I OK_L_H1 <- ok(LK_H1, 0, 0.000000001)
+// H2: circulation change equals the circulation thread's measured change (same tape, cross-thread)
+I LK_H2 <- X_G20 - X_G0 - X_CB3
+I OK_L_H2 <- ok(LK_H2, 0, 0.000000001)
+// H3: the rate is the advection pair plus the tilting term
+I LK_H3 <- X_P12 + X_T3 - X_HRA
+I OK_L_H3 <- ok(LK_H3, 0, 0.000000000000001)
+// H4: helicity falls 30 points more than circulation
+I LK_H4 <- V_HL3 - V_HL4
+I OK_L_H4 <- ok(LK_H4, -0.302, 0.001)
+I A_ALL <- OK_HL1 + OK_HL2 + OK_HL3 + OK_HL4 + OK_HL5 + OK_HL6
+I A_OF <- 6
+I B_ALL <- OK_L_H1 + OK_L_H2 + OK_L_H3 + OK_L_H4
+I B_OF <- 4

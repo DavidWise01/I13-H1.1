@@ -358,3 +358,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+56 (2026-12-09), from visc_mms v1
 - **Run `prior.py` before writing a recommendation, not only before a call.** Three of the last five briefs repeated work already on disk (casimir K1, casimir v0's energy half, visc_mms v1). The grep belongs at the moment the idea is written down.
 - **Local truncation is not global error.** Re-evaluating one face on the computed field measures that face's consistency. How much a result would move on a finer grid needs a finer grid.
+
+## v0+57 (2026-12-09), from helicity v0
+- **Hd = Σ s·G·η is kept exactly by Arakawa's J** (4e-17), by antisymmetry plus polarization of Σ x·J(x,b) = 0. J++ breaks it (5e-3). The grid keeps three quadratics: energy, Σ s·G², Hd.
+- **An overlap decays with its least-concentrated factor.** Helicity tracked swirl-squared (−46% against −45%), not circulation (−16%).
+- **Price literal arrays.** Building an I-13 array literal costs ~48 steps per value; 21 snapshots of 448 values is 0.45M before any arithmetic.

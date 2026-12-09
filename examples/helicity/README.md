@@ -41,3 +41,41 @@
 - Series ≈ 21 × 224 × few ops ≈ 0.1M.
 - Guard ≈ 0.8M.
 - **≈ 1.8M, against 3.1M briefed** (no 15×32 pass needed). **Hard stop 3.6M**, as briefed.
+
+## v0 result, 2026-12-09
+
+### Rates at ν = 0 (hel_rate.out; casimir v1's snapshot 10 with ψ inside, M = 7)
+
+| term | value | stamp |
+|---|---|---|
+| advection pair −Σ η·J(ψ,G) − Σ G·J(ψ,η) | 6.9e-16 | cancels |
+| tilting Σ G·J(G, G/s²) | 7.6e-17 | zero |
+| **H1: Arakawa rate / gross flux** | **4.1e-17** (gross 34.67) | **LIT** |
+| **H2: J++ swirl advection, rate / gross** | **4.8e-3** (rate −0.167) | **LIT**, the known-bad makes noise |
+
+**Hd = Σ s·G·η is a third quadratic invariant the scheme keeps exactly**, alongside energy and Σ s·G². This is the antisymmetry-plus-polarization argument, confirmed to rounding.
+
+### The recording at ν = 0.01 (hel_series.out; 21 snapshots, t = 0 → 0.8)
+
+| quantity | relative change | call | stamp |
+|---|---|---|---|
+| helicity Hd | **−46.0%** (20.17 → 10.89) | H3: faster than Γ, 16–25% | faster: right; **size: DEAD** (3× my guess) |
+| circulation Γ | −15.78% | (matches the circulation thread: link H2, cross-thread, ≤ 1e-9) | LIT |
+| angular momentum L = Σ s·G | **+0.014%** | H4: changes least | LIT |
+| swirl squared C2 = Σ s·G² | **−44.8%** | | (reading) |
+
+### Rethink after H3 (the guess failed)
+- I modelled helicity as "η's axis drain plus a little G loss", so I expected it to sit near Γ. **It sits near C2 instead**: −46.0% against −44.8%.
+- From first principles: Hd = Σ s·G·η is an *overlap* of swirl and spin.
+  - Angular momentum is kept (+0.014%), so the swirl isn't leaving. It is **spreading**: diffusion conserves ∫G but lowers ∫G².
+  - Spread swirl overlaps less with the spin, so the overlap falls with the swirl's concentration, i.e. with C2, not with Γ.
+- **AMBER (mechanism):** whether the 45% loss in C2 is all viscous, or partly the time stepper, isn't measured here. Arakawa keeps C2 and Hd exactly in space, so **every** bit of their change must be the viscous terms plus the Heun step's O(dt²). That's a closed budget waiting to be checked, and it needs no ψ.
+
+### Binding
+- Rows HL1–HL6 and links H1–H4. Chain: 6/6 rows, 4/4 links.
+- One tampered digit of DH breaks HL3, H1 and H4.
+- Seals S103–S106; meta row M22.
+
+### Spend
+- Series 454,083 (priced 0.1M, 4.5×: 21 literal arrays of 448 values cost ~48 steps per value to build, which I didn't price).
+- Rate 875,763 (0.97×). Guard: below.

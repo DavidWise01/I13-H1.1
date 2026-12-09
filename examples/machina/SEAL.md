@@ -149,3 +149,9 @@ S100 | ../visc_mms/visc_1_15.out | ck | 5092710 | visc_mms v0
 S101 | ../link_audit/visc_mms.out | ck | 22665543 | visc_mms v0
 S102 | ../link_audit/visc_mms_kb.out | ck | 23538517 | visc_mms v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S103 | ../helicity/hel_rate.out | ck | 4814064 | helicity v0
+S104 | ../helicity/hel_series.out | ck | 170764852 | helicity v0
+S105 | ../link_audit/helicity.out | ck | 18740496 | helicity v0
+S106 | ../link_audit/helicity_kb.out | ck | 19536066 | helicity v0
+<!-- /SEAL -->
