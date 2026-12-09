@@ -64,3 +64,11 @@ S44 | ../circulation/axis.out | ck | 23545632 | circulation v1
 <!-- SEAL -->
 S45 | ../circulation/exact_cached.out | ck | 40288458 | circulation v3
 <!-- /SEAL -->
+
+## ball_speed evidence (2026-12-08)
+<!-- SEAL -->
+S46 | ../ball_speed/count_run.out | ck | 26140597 | ball_speed v2
+S47 | ../ball_speed/count_shift.out | ck | 1317143 | ball_speed v2
+S48 | ../ball_speed/frame5.out | ck | 6632624 | ball_speed v3
+S49 | ../ball_speed/count_fullcell.out | ck | 1403647 | ball_speed v3
+<!-- /SEAL -->

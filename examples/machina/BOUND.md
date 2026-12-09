@@ -193,3 +193,15 @@ XR3 | circulation: exact formula reproduces the tape's step-0 cell (relative dif
 - **R3's `ap` (±0.01) can't see a one-digit change** (one-digit sweep, v0+32). R3 stays as written under the freeze rule; **R3d** covers it.
 - **The `lt` row (R2a) binds a ceiling, not a value.** No one-digit change is a tamper of it; v0+28's 1e-17 tamper still applies.
 - **The ring rows bind saved outputs, not re-runs.** The pair runs (62M each) were not repeated; their faults were hunted by each issue's own controls.
+
+## Ball speed: the staircase count and the decisive solve (BS1–BS7), 2026-12-08
+<!-- ROWS -->
+BS1 | ball speed: staircase plain Hill impulse vs exact, H = 0.125 | ../ball_speed/count_run.out | dP0_H | dg | -0.1317 | LIT | ball_speed v2
+BS2 | ball speed: staircase swirling ball impulse vs exact, H | ../ball_speed/count_run.out | dP3_H | dg | -0.0872 | LIT | ball_speed v2
+BS3 | ball speed: plain Hill moved half a cell, impulse vs exact | ../ball_speed/count_shift.out | dP0_SHIFT | dg | -0.0081 | LIT | ball_speed v2 D1
+BS4 | ball speed: plain Hill moved a full cell repeats BS1 | ../ball_speed/count_fullcell.out | dP0_FULL | dg | -0.1317 | LIT | ball_speed v3 KB1
+BS5 | ball speed: shifted plain Hill, frame speed at wall 2 | ../ball_speed/frame5.out | V_SHIFT | dg | 0.953 | LIT | ball_speed v3
+BS6 | ball speed: speed gain from the shift | ../ball_speed/frame5.out | SPEED_GAIN | dg | 1.127 | LIT | ball_speed v3
+BS7 | ball speed: impulse gain from the shift (the prediction) | ../ball_speed/frame5.out | IMPULSE_GAIN | dg | 1.142 | LIT | ball_speed v3
+<!-- /ROWS -->
+- The F5 prediction (+5.1%) is (1 + BS2)/(1 + BS1) − 1 = 0.0513; it is arithmetic on two bound rows, not its own output key.
