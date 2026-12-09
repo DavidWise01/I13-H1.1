@@ -283,3 +283,43 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 | KB | the same build with 1 × 1 sub-points (centre only) must reproduce the staircase: P −13.17% at 4 digits (`dg`) |
 
 **Cost:** scan 8 × ~24k ≈ 0.2M; I-13 fraction build + counts ~0.3M (priced on a probe of the costly unit: the rim cells); solve 1.03M; fit ~0.2M. **≈ 1.7M.**
+
+## v4 result (2026-12-08)
+**Runs (I-13):** `scan.i13` (200,873), probe of the costly unit (131k-step fraction count), `frac_run.i13` (174,604), I-13 field build M = 15 (164,351; 39 cells nonzero, 15 partial), ψ solve (1,026,701), `frame6.i13` (143,506). **Total 1.84M** (priced 1.7M).
+
+**R1, the radius scan (staircase, η fixed):**
+
+| R | 0.6 – 0.6234 | 0.6313 | 0.6391 – 0.6547 |
+|---|---|---|---|
+| cells | 30 | 35 | 39 |
+| P vs exact | −13.17% | **+32.01%** | +69.10% |
+
+**R1 DEAD as written** ("exactly two values"): there are three, because both 25H² and 26H² fall inside 0.66². The written flag missed the 26. The point stands and is now measured: **no rim radius gives this staircase the true impulse.** The brief's (b) and its radius call (0.62–0.66) are DEAD.
+
+**(c) the fraction-weighted rim:**
+
+| quantity | value |
+|---|---|
+| P vs exact (8 × 8 sub-points) | **+1.98%** |
+| Γ vs exact | −0.69% |
+| partial rim cells | 15 |
+| KB: same build, centre-only sampling | P −13.1685% (staircase −13.1685%), 0 partial cells |
+| **frame speed, wall 2** | **0.9695** |
+| outline residual / ψ range | **1.19%** (v1 aligned staircase: 2.4%; v3 shifted: 4.99%) |
+| free-constant V′, k / range | 0.9510, 1.35% |
+| V / 0.976 (the wall-2 factor) | 0.9933 |
+| (a), arithmetic: 0.8452 / 0.8683 | 0.9734 (not a measurement) |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| R1 | P takes two values | three values | **DEAD** (point stands) |
+| C1 | P and Γ within ±2% | +1.98%, −0.69% | **LIT** (P by 0.02) |
+| C2 | V in 0.95–0.99 | 0.9695 | **LIT** |
+| C3 | residual < 3% | 1.19% | **LIT** |
+| C4 | V within 2 points of (1 + dP) × 0.9734 = 0.9926 | −2.32 points | **DEAD** |
+| KB | centre-only reproduces −13.17% at 4 digits | −13.17% | **LIT** |
+
+**Reading:**
+1. **The grid's 13% is gone when the rim is weighted by cell fraction.** The ball reads 0.9695 at wall 2. That is 99.3% of the plain ball's speed after the wall-2 factor, with the best outline residual in the thread. A grid ball with a known speed now exists: **fraction-weighted plain Hill, 0.9695 at wall 2, H = 0.125.** It's a reference for the swirling ball.
+2. **C4 rethink (AMBER):** the +1.98% impulse is counted with each partial cell's *centre* s³. A rim cell's inside part sits nearer the axis than its centre (the rim curves inward), so the centre weighting overstates it. With the impulse near exact, C4's prediction drops to ~0.973 and the gap to ~−0.4 points. Not computed this issue; a sub-point-weighted impulse count (each sub-point at its own s) would settle it for ~0.13M.
+3. **Speed follows impulse holds across three builds** (staircase 0.845, shifted 0.953, fraction 0.9695), but the fraction build shows the count's own weighting matters at the 2% level.

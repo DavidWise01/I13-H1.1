@@ -1,0 +1,30 @@
+// ball_speed v4 (c): plain Hill with a fraction-weighted rim. eta = (C/a^2) * f, f = fraction of NS x NS sub-points of the cell inside r < a.
+// Cells wholly inside get f = 1, wholly outside f = 0, without sub-sampling. Grid: M radial cells at s = (i+1)H, NZ rows at z = jH; centre z0.
+I H <- 0.125
+I NZ <- 32
+I A <- 0.6
+I Z0 <- 1.0
+I PI <- 3.141592653589793
+I ETA <- 7.5 / (A * A)
+def mx(I a, I b) { if a > b { -> a } -> b }
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def sub(I s, I z, I NS, I p, I acc) { if p >= NS * NS { -> acc } I q <- p % NS  I r <- (p - q) / NS
+  I ss <- s + (0 - 0.5 + (q + 0.5) / NS) * H  I zz <- z + (0 - 0.5 + (r + 0.5) / NS) * H  I add <- 0  if ss * ss + zz * zz < A * A { add <- 1 } -> sub(s, z, NS, p + 1, acc + add) }
+def frac(I s, I z, I NS) { I far <- (s + H / 2) * (s + H / 2) + (ab(z) + H / 2) * (ab(z) + H / 2)  if far < A * A { -> 1 }
+  I ns <- mx(s - H / 2, 0)  I nz <- mx(ab(z) - H / 2, 0)  if ns * ns + nz * nz >= A * A { -> 0 } -> sub(s, z, NS, 0, 0) / (NS * NS) }
+// build X (2*M*NZ, swirl half zero) and, in a second pass, count G, P and partial cells
+def bldx(I M, I NS, I k, I X) { if k >= M * NZ { -> X } I i <- (k - k % NZ) / NZ  I z <- (k % NZ) * H - Z0  X[k] <- ETA * frac((i + 1) * H, z, NS) -> bldx(M, NS, k + 1, X) }
+def cntf(I M, I NS, I k, I O) { if k >= M * NZ { -> O } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I f <- frac(s, z, NS)
+  O[0] <- O[0] + H * H * ETA * f * s  O[1] <- O[1] + PI * H * H * ETA * f * s * s * s  if f > 0 { if f < 1 { O[2] <- O[2] + 1 } } -> cntf(M, NS, k + 1, O) }
+I EP <- 2 * PI * A * A * A
+I EG <- 2 * 7.5 * A / 3
+I O8 <- cntf(7, 8, 0, [0, 0, 0])
+I O1 <- cntf(7, 1, 0, [0, 0, 0])
+I dP_FRAC8 <- O8[1] / EP - 1
+I dG_FRAC8 <- O8[0] / EG - 1
+I PARTIAL_FRAC8 <- O8[2]
+I dP_KB_CENTRE_ONLY <- O1[1] / EP - 1
+I dG_KB_CENTRE_ONLY <- O1[0] / EG - 1
+I PARTIAL_KB <- O1[2]
+I V_PRED_C4 <- (1 + dP_FRAC8) * 0.8452 / 0.8683
+I V_A_ARITHMETIC <- 0.8452 / 0.8683
