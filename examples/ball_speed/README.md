@@ -416,3 +416,31 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 | KB | step 0 = v2 at 4 digits | equal | **LIT** |
 
 **Reading B:** the moving ball's impulse doesn't step as it crosses rows; it decays smoothly by viscosity. Its staircase is carried, not rebuilt. **The v0+27 sawtooth is not this alignment effect.** That answers the AMBER question with NO. The ball also keeps its built (staircase) impulse as it moves: it never "regains" the 8.7%, which is why the grid factor shows up in its measured speed.
+
+## v6 call (2026-12-08): settle the last AMBER (interior counting), bind the budget, close
+**Question:** the plain part-filled ball's impulse, counted with rim sub-points at their own s, sits at −2.21%. Is the remainder the interior cells, counted at their centres?
+
+**First principles (written before running).** For a cell of width H centred at s, the mean of s³ over the cell is s³ + 3s·Var, with Var = H²/12 for the continuum. The odd moments vanish, and z doesn't enter because η is constant inside the plain ball. On NS × NS sub-points, Var = (H²/12)(1 − 1/NS²). So the centre count misses exactly πηH²·Σ 3s·Var over interior cells, and an 8 × 8 count recovers all but 1/64 of that. **For interior cells of the plain ball this is exact algebra, not an approximation.** That makes the check sharp.
+
+**Run (I-13):** recount the plain part-filled ball with 8 × 8 sub-points in every cell (interior included). Compute the analytic interior term πηH²·Σ_interior 3s·(H²/12)(63/64) separately.
+
+| # | call |
+|---|---|
+| A1 | full sub-point impulse within **±0.3%** of exact 2πa³ |
+| A2 | (full − rim-only) equals the analytic interior term to **3 digits** (`dg`) |
+| A3 (mine) | the analytic term is about **+2.0%** of 2πa³ (estimate: Σk over interior ≈ 54 cells' worth, × ¼ × 63/64, over Σk³ ≈ 680) |
+| KB | full count at 1 × 1 rebuilds the staircase's −13.17% (4 digits) |
+
+**Not done here, flagged:** the swirling ball's interior term isn't exact algebra, because its η varies inside each cell. A full 8 × 8 count of it costs ~0.8M (sine series per sub-point). Left out; the plain-ball check settles whether the counting method is right.
+
+**Upgrade: the speed budget as bound rows, one per factor.** Factors and their source keys:
+- built 0.6846;
+- wall 1 vs wall 2: `frame.out` V_K3_WALL1 / V_K3_WALL2;
+- wall 2 vs open: `frame4.out` V_K0_WALL2 / V_K0_WALL4;
+- product without grid: `tape.out` BUDGET_NO_GRID;
+- part-filled measured: BS17;
+- grid factor: BS18.
+
+Bound as rows so "closed" can be re-checked.
+
+**Cost:** probe one interior cell first. Full count ~0.25M; analytic term ~0.01M; seals + guard ~1.0M. **≈ 1.3M.**
