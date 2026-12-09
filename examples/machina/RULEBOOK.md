@@ -260,3 +260,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+39 (2026-12-08), from ball_speed v3
 - **A confirmed prediction doesn't confirm its explanation.** v3 confirmed v2's speed prediction to 1.5 points, while the row-by-row count killed v2's stated reason (the shift adds a row; it doesn't fix the rim). Before writing "because", count the thing the "because" names.
 - **Bit-equality is the wrong test for "repeats to the digit" in floats.** KB1 matched to 9 significant digits and failed `==` on z − z0 rounding. Use `dg` at the stated digits.
+
+## v0+40 (2026-12-08), from ball_speed v4
+- **Before scanning a knob on a grid, list the values it can actually reach.** v4's rim radius can only change the impulse when a cell centre crosses it (at 25H², 26H², …), so "find the radius that matches" had no answer; working this out first saved a solve. Run the scan anyway: it caught the miscount in the written list (two steps said, three found).
+- **When a grid quantity is quantised, weight by fraction rather than moving the boundary.** The cut-cell (volume-fraction) rim gave P within 2%, the speed within 0.7% of the wall-corrected continuum, and the cleanest outline in the thread.
