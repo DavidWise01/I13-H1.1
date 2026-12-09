@@ -197,3 +197,29 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 3. **Rethink of my DEAD C1:** I treated the rim miscount as random lattice-point noise. It isn't, here. The ball's centre sits exactly on row 8 and a/H = 4.8, so on the equatorial rows (which carry most of the s³ weight) the rim at 4.8 cells falls back to a cell edge at 4.5: every heavy row loses 0.3H. **The error is alignment-locked**, not random. D1 proves it: shift the centre half a cell and the shortfall drops from −13.2% to −0.8%. At H/2, a/h = 9.6 and the heavy rows gain instead (+2.7%). That's why the brief's "halves" died: the error doesn't shrink smoothly; it swings with the rim's fractional cell.
 4. **Prediction this sets up (not run):** the same plain-Hill solve with the centre at z0 = 1.0625 should read V ≈ 0.845 × (0.9919/0.8683) ≈ **0.965 at wall 2**, up from 0.845. That is the decisive test of "count = cause".
 5. Γ and swept volume share the Σs weight for plain Hill, so dΓ = dV exactly (−7.77% both): an identity, not a finding.
+
+## v3 call (2026-12-08): the decisive solve. Plain Hill moved half a cell (z0 = 1.0625), wall 2.
+**Question:** v2's count says the plain ball's 13% shortfall comes from where its edge falls between cells. If so, the same ball centred between rows 8 and 9 should travel nearly at full speed on the same grid.
+
+**Run:**
+- field built by the solver's own I-13 init, `INIT_RING(0, a = 0.6, z0 = 1.0625)` (no Python field this time);
+- ψ from the solver's Poisson routine at M = 15 (wall s = 2), H = 0.125, NZ = 32;
+- frame fit exactly as v1: V = 2Σψs²/Σs⁴ on 60 bilinear points of the sphere about the new centre; the free-constant fit too.
+
+**Flags (written before running):**
+1. **The fit's sphere must move with the ball.** The 60 points sit on r = a about z0 = 1.0625, so they now fall between cell rows differently. The bilinear interpolation error changes with them. A small part of any speed change could come from the ruler, not the ball.
+2. **The count predicts the impulse, not the shape.** The shifted staircase has 32 cells, not 30, and a different outline. If the shape changes, speed needn't follow impulse 1:1 (v2 flag 3).
+3. **One prior to state:** the half-cell shift also moves the ball relative to the solver's z-Fourier modes. Those are periodic and exact in z, so I expect no effect from that. Stated so a surprise can be traced.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| S1 (brief) | V = **0.94–0.99** (count predicts 0.845 × 0.9919/0.8683 = **0.965**) |
+| S2 (brief) | outline residual **< 3%** of ψ's range |
+| S3 (brief) | speed gain V/0.845 matches impulse gain 1.1424 within 2 points: V/0.845 in **1.122–1.162** |
+| S4 (mine) | free-constant fit V′ within 0.03 of V, as in v1 (0.845 → 0.822) |
+| KB1 (brief) | count at z0 = 1.125 (a full cell from the original) repeats **−13.17% to the digit** |
+| KB2 (brief) | if V comes back near 0.845 (≤ 0.88), the count doesn't set the speed and the weakness is in the solve |
+
+**Cost:** I-13 init ~0.03M, ψ solve **1.03M** (the expensive unit, priced in v1), fit ~0.12M, KB1 count ~0.025M. **≈ 1.2M.**
