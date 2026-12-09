@@ -190,3 +190,9 @@ S129 | ../ns_review/spike.i13 | ck | 438832331 | ns_review v0+1
 S130 | ../ns_review/chain_v1.out | ck | 23810275 | ns_review v0+1
 S131 | ../ns_review/chain_v1_kb.out | ck | 24547330 | ns_review v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S132 | ../ns_review/signmap.out | ck | 23380188 | ns_review v0+2
+S133 | ../ns_review/signmap.i13 | ck | 918485753 | ns_review v0+2
+S134 | ../ns_review/chain_v2.out | ck | 64340599 | ns_review v0+2
+S135 | ../ns_review/chain_v2_kb.out | ck | 66224466 | ns_review v0+2
+<!-- /SEAL -->

@@ -157,3 +157,42 @@ I keep the η test as asked, labelled "consistent / inconsistent", and add a det
 **Price, corrected before the run.** The brief's 15k left out the literals: 2 snapshots × 448 values × about 48 steps = 43k (RULEBOOK v0+57), plus about 25 neighbour reads per negative node and 3 full counting passes. Projection: **250k**. Stop 0.6M, guard 0.2M.
 
 **Also emitted:** the sign map of G at snapshot 5, as per-row bit masks computed in I-13, printed by Python as characters only.
+
+### v0+2 results · 2026-12-09 (359,013 steps, 1.44× the projection; under the 1.5× re-pricing line)
+
+Sign map of G at snapshot 5. Rows are i = 0 (axis side) to 6 (wall side) and columns are j = 0..31 (z, periodic). `#` = inside the ball (G > 1e-3 max), `-` = G < 0, `.` = between. Computed in I-13 as bit masks; Python only turned the bits into characters.
+
+```
+i=0 ...-###########.................
+i=1 ..--###########.................
+i=2 -----##########...........------
+i=3 ...---########..................
+i=4 ....--#######.............-----.
+i=5 -...--.#####................----
+i=6 -...-.................-.....----
+```
+
+Max G sits at i = 2, j = 9. The ball travels toward larger j (max G moved from node 72 to node 75 over the run).
+
+| call | measured | stamp |
+|---|---|---|
+| E1 every G < 0 within 2 cells of the ball | 38 negative nodes, **24** farther than 2 cells | **DEAD** |
+| E2 none on the axis row or the wall row | axis 1, wall **7** | **DEAD** |
+| E3 the most negative is just outside the edge | 1 cell (i = 2, j = 4), −0.00248 | **LIT** |
+| E4 the most negative is on the travel side | **dj = −5**: behind the ball | **DEAD** |
+| E5 none at snapshot 0 | 0 | **LIT** |
+| E6 η undershoots more than G (consistency only; η has a source) | η −4.0% against G −1.0% | **LIT** (consistent) |
+| E7 known-bad: planted axis node is caught | outside 24 → 25, axis 1 → 2 | **LIT** |
+
+Only 6 of the 38 negative nodes are below −1e-3 × max G. Most of the far negatives are tiny.
+
+**Read off the map (AMBER: not yet counted inside I-13).** Every `-` sits at j ≤ 5 or j ≥ 22, which is behind the ball (j = 22..31 is j = −10..−1 by periodicity). None sits in front, j = 10..21. The negative swirl is a **wake**.
+
+**Rethink (house rule after a failure).** Two calls died, and both died the same way: I put the ripple at the front, and it trails.
+
+- First principles for the trailing: a central second-order difference carries a wave of wavenumber k at speed c·sin(kh)/(kh). That is always slower than c, and the slowest are the shortest waves (kh → π gives speed → 0).
+- The kink at the ball's edge sheds exactly those grid-scale ripples. They fall behind the ball and spread into a trailing wake, out to the wall rows.
+- So the kink explanation survives (the deepest point is 1 cell from the edge, E3), but my geometry was wrong. **The source is at the edge; the leak is carried backward by the grid's slow short waves.** E1 and E2 failed because the wake has had five snapshots to stretch out.
+- E6 is consistent with this, but because η's equation has a source, it can't prove it.
+
+Bound: NR11–NR18 (three DEAD), links N6–N10 (10/10 in the chain). The tamper was caught (OK_L_N6, OK_L_N10). Seals S132–S135. RULEBOOK v0+63.

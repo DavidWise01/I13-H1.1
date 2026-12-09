@@ -11,3 +11,13 @@ NR8 | ns_review v0+1 C5b: G at the old spike node (why C5 missed) | ../ns_review
 NR9 | ns_review v0+1 C6: max u_phi end / start (not bound by the principle) | ../ns_review/ceiling.out | U_END_RATIO | dg | 0.731 | LIT | ns_review v0+1
 NR10 | ns_review v0+1: max G end / start | ../ns_review/ceiling.out | G_END_RATIO | dg | 0.682 | LIT | ns_review v0+1
 <!-- /ROWS -->
+<!-- ROWS -->
+NR11 | ns_review v0+2: nodes with G < 0 at snapshot 5 (of 224) | ../ns_review/signmap.out | NNEG | dg | 38 | LIT | ns_review v0+2
+NR12 | ns_review v0+2 E1: of those, nodes farther than 2 cells from the ball (inside = G > 1e-3 max) | ../ns_review/signmap.out | NOUT | dg | 24 | DEAD | ns_review v0+2
+NR13 | ns_review v0+2 E2: G < 0 nodes on the wall row | ../ns_review/signmap.out | NWALL | dg | 7 | DEAD | ns_review v0+2
+NR14 | ns_review v0+2 E3: distance of the most negative node from the ball (cells) | ../ns_review/signmap.out | DMIN | dg | 1 | LIT | ns_review v0+2
+NR15 | ns_review v0+2 E4: periodic j offset of the most negative node from max G (negative = behind) | ../ns_review/signmap.out | DJ | dg | -5 | DEAD | ns_review v0+2
+NR16 | ns_review v0+2 E5: G < 0 nodes at snapshot 0 (control) | ../ns_review/signmap.out | NNEG0 | dg | 0 | LIT | ns_review v0+2
+NR17 | ns_review v0+2 E6: eta relative undershoot min/max at snapshot 5 (G's is -0.0099) | ../ns_review/signmap.out | REL_E | dg | -0.0405 | LIT | ns_review v0+2
+NR18 | ns_review v0+2 E7: known-bad, planted axis node, outside-band count | ../ns_review/signmap.out | KB_NOUT | dg | 25 | LIT | ns_review v0+2
+<!-- /ROWS -->
