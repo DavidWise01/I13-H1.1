@@ -58,3 +58,39 @@
 - **X2:** step 20: inner share < 0.5 (front-heavy) and outer share > 0.5 (tail-heavy); the sign flips with radius.
 - **X3 (KB):** the s²-weighted share over all radii at step 20 is > 0.5, consistent with γ < 0. If it isn't, the skew and the share disagree about the same weight, and one of the meters is wrong.
 - **Cost:** 3 snapshots × ~95k ≈ **0.3M**.
+
+## v0 result (2026-12-08)
+`radial.i13`: 248,398 steps. Total for the issue: 2.37M (priced 1.9M + 0.3M).
+
+| quantity | step 0 | step 10 | step 20 |
+|---|---|---|---|
+| inner band (s ≤ 0.25) share behind the centroid | 0.500 | 0.477 | **0.448** |
+| outer band (s ≥ 0.375) share | 0.500 | 0.494 | **0.493** |
+| all radii, circulation (s) weight | 0.500 | 0.487 | 0.474 |
+| all radii, s² weight (the skew's own weight) | | | 0.485 |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| X1 | both bands 0.5 at step 0 | 0.5, 0.5 | **LIT** |
+| X2 | inner < 0.5, outer > 0.5 (sign flips with radius) | 0.448, 0.493: both below | **DEAD** |
+| X3 | s²-weighted share > 0.5, as γ < 0 | 0.485 | **DEAD** |
+
+**Rethink: my reading was wrong, not the meters.**
+- A tail behind pulls the **mean** backwards. For a negatively skewed distribution the median sits ahead of the mean, so **less than half the mass lies behind the mean**.
+- A share split at the centroid falls below 0.5 *because* there is a tail. The brief's W2 (the share should rise with the tail) and my X2/X3 rested on the same error: treating "share behind the centroid" as "amount in the tail".
+- Read correctly, everything agrees:
+  - the s²-share (0.485) and γ (−0.162) describe one distribution;
+  - the circulation share falls smoothly with a −0.994 correlation to −γ, the expected sign;
+  - every band is lopsided the same way.
+- **The tail is strongest near the axis:** the inner band reaches 0.448, the outer only 0.493. That is where the circulation thread found the axis loss (99.5% of the 16% loss).
+
+**Answer to the brief, as far as this data goes:**
+1. The tail is real, smooth and the same sign at every radius. It is strongest in the cells next to the axis.
+2. The total circulation falls 15.78%, almost all through the axis (circulation v1). The ball's spin doesn't move backwards intact; it is being *removed* at the axis while it reshapes. Whether the axis removes more from the front or the back is not measured here (AMBER).
+3. **"Where does the tail's spin come from?" stays open.** Candidates:
+   - (a) the flow carrying spin backwards relative to the centroid;
+   - (b) the swirl source moving spin from front to back (flag 2);
+   - (c) uneven axis loss shifting the centroid forward.
+   Totals can't separate them. A flux budget per region can.
+
+**New rule (for the rulebook):** a share split at the centroid measures mean-vs-median offset, not tail size. Split at a fixed point that moves with the ball (the median, or the initial-shape centre advected at the measured speed) to measure the tail itself.
