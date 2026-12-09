@@ -170,3 +170,40 @@ The free grep: the tape's solver shares `ja` and `at()`, so the question is live
 - ψ: 5 × 0.512M.
 - Sums: 5 × 0.644M (I priced 0.1M: the interior Arakawa pass is the cost).
 - Total **5.78M**, plus combine, chains and the guard.
+
+## v2 call, 2026-12-09, written before any run
+
+### Cross-thread grep (RULEBOOK v0+50)
+`grep -il "fold\|ghost\|boundary flux\|patch" examples/*/README.md`: no thread has patched the Jacobian's boundary. The only ghost-row work is this thread's v0 and v1.
+
+### First principles: the brief described the crack wrongly
+- The brief: "make the boundary fluxes use the wall's own ψ = 0". But `at()` **already** returns ψ = 0 on the ghost rows, so every flux already sees the wall's ψ = 0.
+- The real crack, from v0's ghost test: Arakawa's J evaluated **on** a ghost row is nonzero, through terms like ψ(M−1)·∂G at M−1. The ghost row's own tendency is computed nowhere, so it is simply lost.
+- The patch that "mends" it is therefore a **fold-back**: add each ghost row's J to the adjacent interior row, J′(0,j) = J(0,j) + J(−1,j) and J′(M−1,j) = J(M−1,j) + J(M,j).
+
+### What follows before any run
+1. **Linear sums (angular momentum, circulation): kept exactly, by construction.** Σ_interior J′ = Σ_interior J + Σ_ghost J, which v0 showed is 9e-17. This is **DEFINITIONAL**. I'll measure it, but it proves nothing new.
+2. **Quadratic sums: the cost is exactly a boundary sum.** For weight b: Σ b·J′ = Σ b·J + Σ_j [ b(0,j)·J(−1,j) + b(M−1,j)·J(M,j) ]. The first term is 0 (Arakawa). The second is zero only if b vanishes on both boundary rows, and G, η and ψ don't vanish there.
+3. So "keep all five" needs b = 0 on the boundary rows, which is not this grid. My prediction: the fold-back breaks every square, by an amount set by how big the fields are at the axis and the wall rows.
+- The real fork in the design: a scheme could instead keep the ghost row as a **live cell**, carrying its own boundary value forward (free slip). That changes the boundary condition, not only the Jacobian. It is out of scope here and named as the next question.
+
+### Measure
+- Use casimir v0's own programs (sums_ns, sums_nh: the same states with ψ inside). Append one fold pass over the two ghost rows. Each ghost row's J(ψ,G), J(ψ,η) and J(G,G/s²) is added to the adjacent interior cell, weighted by that cell's G, η, ψ and s.
+- Report unpatched, patched and plain J++ for all five quantities as cancellation ratios, against the patched gross flux.
+- Runner output kept (`.out` files), so **v0's unpatched numbers become bindable in the same run** (the "v0 bind" goes away).
+
+### Calls
+- P1: patched angular momentum and circulation ≤ 1e-12 on both states. Pre-stamped DEFINITIONAL.
+- P2: patched C2 (swirl squared) ≥ 1e-8. Fold-back breaks it.
+- P3: patched plain-ring Z ≥ 1e-8.
+- P4: patched energy ≥ 1e-8 on both states.
+- P5, the size: every patched square sits at or below the plain J++'s breakage (J++: 4.4e-4, 1.6e-3, 5.8e-4). Best guess: 1e-6 to 1e-4.
+- KB-a: unpatched Arakawa reproduces v0 to every printed digit (C1 7.57e-5, C2 3.48e-19, Γ 6.31e-4 / 8.35e-4).
+- KB-b: plain J++ reproduces v0's breakage (4.43e-4, 1.55e-3, 5.77e-4).
+- DEAD condition, per the brief: patched keeps all five ≤ 1e-12.
+
+### Price
+- No ψ solves: ψ is already in v0's programs, so that saves 2.06M.
+- Full sums pass 2.17M + fold ~0.3M, per state ×2 ≈ 5.0M.
+- Guard and seals ≈ 1M.
+- **≈ 6.0M, against 9.6M briefed. Hard stop 11M.**
