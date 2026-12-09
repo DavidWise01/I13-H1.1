@@ -104,3 +104,28 @@ C5's known-bad stayed silent. The +0.01 went to node k = 3·NZ + 16, whose G is 
 - **Fix run C5b:** plant +0.01 at the argmax node of snapshot 10 (found inside I-13). It must give a rise from 9 to 10, since GX_9 − GX_10 = 0.0049 < 0.01.
 - **Also measured:** G at the old spike node, to show why C5 missed.
 - **Price:** snapshots 9 and 10 only, 4 scans, about 50k.
+
+### v0+1 results · 2026-12-09 (main run 508,664 steps, 0.78× its price; fix run 51,493, 1.03×)
+
+| call | measured | stamp |
+|---|---|---|
+| C1 max G never rises | 0 rises in 20 steps; 0.2774 → 0.1892 (×0.682) | **LIT** |
+| C2 any rise < 1e-4 of the start | no rise; the smallest fall is −0.0021 (−0.77%) | **LIT** (holds trivially) |
+| C3 min G never below its start (0) | falls to **−0.0025** at snapshot 5 (0.9% of max G), then recovers to −0.0010 by snapshot 20; below 0 at all 20 later snapshots | **DEAD** |
+| C4 known-bad: backwards | rises at 20 of 20 steps | **LIT** (noise made) |
+| C5 known-bad: spike at k = 3·NZ + 16 | silent: that node's G is 1.7e-5, so the max never moved | **DEAD** (design fault) |
+| C5b spike at the top node of snapshot 10 | caught: 0.23607 > max at snapshot 9, 0.23094 | **LIT** |
+| C6 max u_φ falls too | ×0.731 (0.740 → 0.541), less than G's ×0.682 | **LIT** |
+
+The top of max G sits at node 72 at the start and node 75 at the end: the same radius (i = 2), moved three cells along z as the ball travels.
+
+**Rethink on C3 (house rule after a failure).**
+
+- My guess had the mechanism right (a non-monotone Jacobian) and the side and size wrong. I expected small overshoots of the max, about 1e-4. The grid held the max exactly and broke the min by 0.9%, about 90 times bigger.
+- First principles say why. Hill's vortex has G ∝ ψ inside and 0 outside, so G has a kink at the edge of the ball. Central differences carry a kink with ripples (dispersion), and the ripple on the zero side goes negative. At the top, G is smooth, so there is nothing to ripple.
+- Friction then smooths the undershoot: it is deepest at snapshot 5 and fades after.
+- **Verdict:** the ceiling holds; the floor leaks. The negative swirl is a grid artifact, not physics. Any result that depends on the sign of G near the ball's edge (for example "counter-rotation appears") must be discounted.
+
+Bound: NR1–NR10 (two DEAD), links N1–N5 (5/5), tamper known-bad caught (OK_NR1, OK_L_N1), seals S126–S131. RULEBOOK v0+62.
+
+**Next, priced (not run):** where does the negative swirl sit? Map the sign of G on snapshot 5 (224 nodes, about 15k steps) and test the kink explanation. The undershoot should hug the ball's edge, the ψ = 0 contour, and not the axis or the wall.
