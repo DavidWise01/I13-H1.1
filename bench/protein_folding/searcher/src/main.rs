@@ -20,6 +20,12 @@ static TIDY: OnceLock<f64> = OnceLock::new();
 /// v0+32 (2026-12-08): --tries N limits each thread by work, not seconds. The schedule (heat cycles, snapshots, tidy fade)
 /// then runs on a work clock: el = secs * tries / N. With --tries the run is the same on any machine and after any restart.
 static TRIES: OnceLock<u64> = OnceLock::new();
+/// v0+33 (2026-12-09): --ckpt N writes each thread's whole search state to OUT.ckpt.tT every N tries (atomic rename) and, if that
+/// file exists when the run starts, resumes from it. Needs --tries (the work clock), so the resumed run is the same run, try for try.
+/// Refused with tidy, noble, pull or breath weights (their running counts are not saved). Diagnostic counters restart at 0.
+static CKPT: OnceLock<(u64, String)> = OnceLock::new();
+fn ck_coords(v: &[[i32; 3]]) -> String { v.iter().map(|q| format!("{} {} {}", q[0], q[1], q[2])).collect::<Vec<_>>().join(" ") }
+fn ck_parse(s: &str) -> Vec<[i32; 3]> { let n: Vec<i32> = s.split_whitespace().map(|x| x.parse().unwrap()).collect(); n.chunks(3).map(|c| [c[0], c[1], c[2]]).collect() }
 static CODONS: OnceLock<bool> = OnceLock::new();
 /// v0+5 (2026-12-02): --quad = the quadratic runner book (16 meanings: what x where, wobble on letter 3; codons.v0p1 ordering 0)
 static QUAD: OnceLock<bool> = OnceLock::new();
@@ -743,7 +749,32 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
     let mut nobt: i32 = if nobw0 > 0.0 { (0..nn()).filter(|&i| closed(&ch, i)).count() as i32 } else { 0 };
     let mut bestc = e as f64 - nobw0 * nobt as f64; let mut bestnob = nobt;
     let mut rst = [0u64; 5]; // v0+18 make-room: proposed, walked through, changed a bead, legal+accepted-and-changed, beads moved
+    let ckf = CKPT.get().filter(|c| c.0 > 0).map(|c| (c.0, format!("{}.ckpt.t{}", c.1, seed % 1000)));
+    let mut resumed_at = u64::MAX;
+    if let Some((_, f)) = &ckf {
+        assert!(TRIES.get().copied().unwrap_or(0) > 0, "--ckpt needs --tries");
+        assert!(tidy == 0.0 && nobw0 == 0.0 && PULL.get().is_none() && bg == 0.0, "--ckpt refuses tidy, noble, pull and breath");
+        if let Ok(txt) = fs::read_to_string(f) {
+            let m: std::collections::HashMap<&str, &str> = txt.lines().filter_map(|l| l.split_once(' ')).collect();
+            let g = |k: &str| *m.get(k).unwrap_or_else(|| panic!("checkpoint {} lacks {}", f, k));
+            rng.0 = g("rng").parse().unwrap(); tries = g("tries").parse().unwrap(); acc = g("acc").parse().unwrap();
+            ch = Chain::new(ck_parse(g("p"))); e = g("e").parse().unwrap(); assert_eq!(e, ch.energy(), "checkpoint energy does not recount");
+            best = g("best").parse().unwrap(); bestp = ck_parse(g("bestp"));
+            left = g("left") == "1"; away = g("away").parse().unwrap(); awayp = ck_parse(g("awayp"));
+            after_kick = g("after_kick").parse().unwrap(); snaps_done = g("snaps_done").parse().unwrap();
+            temp = f64::from_bits(g("temp").parse().unwrap()); ph = f64::from_bits(g("ph").parse().unwrap()); peak = g("peak").parse().unwrap();
+            resumed_at = tries;
+            eprintln!("thread {}: RESUMED from {} at {} tries (energy {}, best {})", seed % 1000, f, tries, e, best);
+        }
+    }
     loop {
+        if let Some((every, f)) = &ckf {
+            if tries > 0 && tries % every == 0 && tries != resumed_at {
+                let txt = format!("rng {}\ntries {}\nacc {}\ne {}\nbest {}\nleft {}\naway {}\nafter_kick {}\nsnaps_done {}\ntemp {}\nph {}\npeak {}\np {}\nbestp {}\nawayp {}\n",
+                    rng.0, tries, acc, e, best, left as u8, away, after_kick, snaps_done, temp.to_bits(), ph.to_bits(), peak, ck_coords(&ch.p), ck_coords(&bestp), ck_coords(&awayp));
+                let tmp = format!("{}.tmp", f); fs::write(&tmp, txt).unwrap(); fs::rename(&tmp, f).unwrap();
+            }
+        }
         tries += 1;
         if tries & 4095 == 0 {
             let el = match TRIES.get().copied() { Some(n) if n > 0 => secs * tries as f64 / n as f64, _ => t0.elapsed().as_secs_f64() };
@@ -913,6 +944,7 @@ fn main() {
     let q = a.iter().any(|s| s == "--quad");
     QUAD.set(q).unwrap();
     CODONS.set(q || a.iter().any(|s| s == "--codons")).unwrap();
+    CKPT.set((a.iter().position(|s| s == "--ckpt").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0), a.get(3).cloned().unwrap_or_default().trim_end_matches(".json").to_string())).unwrap();
     TRIES.set(a.iter().position(|s| s == "--tries").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0)).unwrap();
     TIDY.set(a.iter().position(|s| s == "--tidy").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
