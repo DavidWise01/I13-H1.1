@@ -3817,3 +3817,37 @@ Calls committed before any run (`archive/ring/w51_calls.md`, 537642e). Flagged r
 - **Ring 32 × 4 × 4: 270** (BOOK 35), 1 family (33 folds). 269: 3 families. 268: 5 families. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+152:** about 24 calls (12 waits). Runner: 3 × 300 s walks, 4 long trips, ~7,400 s of pinned runs. Polisher: 8 runs after the trips. House-language referee ×2. **Waste:** one launch failed (script not executable), relaunched at once.
+
+---
+## v0+153 (2026-12-09): work clock and family labels; strangers make strangers, but no new record
+
+Calls committed before any run (`archive/ring/w52_calls.md`, 9d8ede5). **Scored: (A) "a 269-C trip beats 270" MISSED; "reaches 270" MISSED; "both end at 268+" MISSED (267, 268) [DEAD]. (B) "a far-268 trip reaches 269+" HELD (269) [LIT]; "beats 270" correctly unlikely. (C) "a far-edge 268-A trip reaches 269+" MISSED (268, 264) [DEAD]; "beats 270" correctly unlikely. (D) work clock: built and tested before the calls; recorded, not scored. (E) "every log names start and end family" HELD (6 of 6) [LIT]. (F) "at least one trip ends in a NEW family" HELD (4 of 6) [LIT].**
+
+### (D) Runner v0+32: `--tries N`, a work clock [LIT]
+- Each thread stops after N tries instead of N seconds. The schedule (heat cycle, snapshot times, tidy fade) runs on the work clock `el = secs × tries / N`, so a run does the same work on any machine and after any restart.
+- Test: the same seed with `--tries 8000000`, run alone and then slowed (sharing its core with another run): **8,003,584 tries both times, identical output files.** Known-bad: the same pair seconds-limited (3 s) did 3,149,824 tries alone and **1,556,480 slowed**: half the work for the same "time".
+- In the batch: **every leg of all 6 trips did exactly the same work**: hot 600,002,560 tries, cool 120,000,512, warm 900,001,792 (counts stop on a 4,096-try boundary).
+- The machine restarted mid-batch and killed the 4 running trips. They were relaunched from scratch; with the work clock, a rerun of a leg is the same leg, so the restart cost time but changed no result.
+
+### (E) Family labels: `archive/ring/famlabel.py` v0 + `archive/ring/families.json` [LIT]
+- `build` groups every known fold at 267–270 into families (single linkage at ≤ 50 beads, best slide) and names them by score and letter (268-A, 268-B …). `label FILE` gives `SCORE:FAMILY`, `SCORE:NEW(nearest N)` if no known fold of that score is within 50 beads, or `SCORE:unmapped` if none of that score is known.
+- Each trip log now opens with `TRIP-LOG: start … family …` and closes with `TRIP-LOG: end … family …`.
+- Checks: the 270 record labels 270-A; well 51's 267 from the 270 sister labels NEW (nearest 121), as it should.
+
+### (A–C) Six trips, work-limited, pinned one per core
+| start (family) | hot snapshots, in order | cooled | warm best | end family |
+|---|---|---|---|---|
+| 269-C (stranger), seed a | 267 264 266 267 266 262 261 266 267 266 | 266 | 267 | 267: NEW (nearest 101) |
+| 269-C (stranger), seed b | 269 269 269 266 269 268 269 269 269 268 | 268 | 269 | **269: NEW (nearest 54) → now 269-D** |
+| 268-C (f7bf4-t1) | 268 266 268 267 267 269 269 268 269 268 | 268 | **269** | **269-A, the 269 record's family** |
+| 268-E (t6) | 268 268 268 268 267 267 267 266 264 267 | 267 | 268 | 268: NEW (nearest 56) |
+| 268-A far edge (t5_warm_t1), seed a | 268 268 267 267 267 267 265 267 262 264 | 264 | 268 | 268: NEW (nearest 64) |
+| 268-A far edge, seed b | 265 266 266 266 266 265 264 265 263 262 | 262 | 264 | 264: unmapped |
+- Both 269s refereed LEGAL 269 and filed in `archive/ring/plateau269/`; `families.json` rebuilt (old copy kept as `w52/families_before.json`). 269 now: A 3 folds, B 4, C 1, D 1.
+- **268-C's trip landed in the 269 record's own family.** 268-C was the sister thread of the trip that made the 269, so two threads from one 267 have now converged on one 269 island.
+- Read [AMBER]: strangers keep making new families (4 of 6 trips ended in a NEW family), but none of these climbed past 269. The two records came from 2 of 9 stranger trips.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35), 1 family. 269: 4 families. 268: 5 known families plus 2 new folds outside them. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+153:** about 26 calls (12 waits). Runner: 6 trips × 1.62 billion tries; ~4 trips' worth of hot and warm legs rerun after a machine restart. Rust: 1 build. Referee ×2. **Waste:** the restart (about 30 minutes of trips rerun; same work, same result).
