@@ -3851,3 +3851,4 @@ Calls committed before any run (`archive/ring/w52_calls.md`, 9d8ede5). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35), 1 family. 269: 4 families. 268: 5 known families plus 2 new folds outside them. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+153:** about 26 calls (12 waits). Runner: 6 trips × 1.62 billion tries; ~4 trips' worth of hot and warm legs rerun after a machine restart. Rust: 1 build. Referee ×2. **Waste:** the restart (about 30 minutes of trips rerun; same work, same result).
+- **Correction (v0+153, same day):** "2 of 9 stranger trips" above is wrong. Stranger trips so far: 3 in well 49, 4 in well 50, 4 in well 52 (269-C ×2, 268-C, 268-E; the two 268-A far-edge trips are home-family, not strangers) = **11, with 2 records (269, 270)**.
