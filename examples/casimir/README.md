@@ -291,3 +291,56 @@ Programs: fold_ns.i13 and fold_nh.i13, which are v0's own sums programs plus the
 - Per field set 0.22 + 0.45 + 0.9 = 1.57M, plus setup ≤ 0.26M; ×3 sets ≈ 5.3M.
 - Guard ≈ 0.9M.
 - **≈ 6.2M in total.** The third field set replaces the interior check. **Hard stop 7M.**
+
+## v3 result, 2026-12-09
+
+Cross-thread grep (run before computing): hits in keep_spinning (refining a peak's z position), machina (rulebook "refinement" wording) and link_audit (a refined count). None concerns this boundary.
+
+### Physical leaks (h²·Σ_ghost J), per ghost row; conv_K_M.out
+
+| field set, row, leak | M = 15 | M = 31 | M = 63 | r (31→63) | order | call | stamp |
+|---|---|---|---|---|---|---|---|
+| smooth, axis, circulation | −1.16e-3 | −3.16e-4 | −8.20e-5 | 3.855 | **1.95** | T1 (2) | LIT |
+| smooth, axis, angular momentum | −4.49e-7 | −3.01e-8 | −1.95e-9 | 15.48 | **3.95** | T1 (2) | **DEAD as called**: faster, see below |
+| smooth, wall, angular momentum | 1.01e-4 | 2.90e-5 | 7.73e-6 | 3.747 | **1.91** | T2 (2) | LIT |
+| smooth, wall, circulation | 1.16e-3 | 3.16e-4 | 8.20e-5 | 3.855 | **1.95** | T2 (2) | LIT |
+| wall2, wall, angular momentum | 3.95e-7 | 2.83e-8 | 1.89e-9 | 14.99 | **3.91** | T3 (4) | LIT |
+| wall2, wall, circulation | 4.54e-6 | 3.09e-7 | 2.00e-8 | 15.42 | **3.95** | T3 (4) | LIT |
+| wall2, axis, circulation | −1.02e-3 | −2.97e-4 | −7.95e-5 | 3.734 | **1.90** | T4 (2, unchanged) | LIT |
+| known-bad, wall, angular momentum | 1.62e-3 | 9.27e-4 | **not run** | 1.746 (15→31) | **0.80** | KB (1) | AMBER: coarse pair only. The spend stop fired at 6.15M, as pre-registered. |
+| smooth, wall, angular momentum, same coarse pair | | | | 3.491 (15→31) | 1.80 | | the known-bad is **exactly one order slower** (0.80381 against 1.80381) |
+
+Orders are computed in I-13 (conv_combine.out, ln by an atanh series; LN2 checks to 0).
+
+### Verdict
+- **A truncation error, not a bug.** Every smooth leak shrinks at the order a count of powers of h predicts. Rows are measured separately, and smoothing only the wall left the axis's order unchanged (T4).
+- The real states' leak (v0: 7.6e-5 and 8e-4 of the gross flux; v1: 0.34% of a loss) is the O(h²) circulation leak at the axis. The test predicts it falls ×4 per halving of h.
+
+### First-principles corrections from this run
+1. **T1 was half wrong.** I said the axis converges at O(h²) for both leaks. Angular momentum is J(ψ,G), and **both** ψ and G vanish like s² at the axis: h²·h²·h/h² per point, which gives **O(h⁴)**. Only circulation, where η is finite at the axis, is O(h²). The data shows exactly a two-order gap (link C17).
+2. **The tilting term never leaks** (LIT, to 2e-18). A ghost-row J sees only the one adjacent row, and there it is an antisymmetric bilinear form in that row's values. On one row, G/s² is G times a constant, so J(G, G/s²) is B(G, c·G) = 0 identically. That holds in real flows too: the circulation leak is purely J(ψ,η).
+3. **A symmetry in my test fields, flagged.** With smooth fields, the axis and wall circulation leaks are exact negatives (their sum is 1e-20). With wall2 fields, the angular-momentum leaks are too. This is because ψ·η ∝ s²(1−s)² on both rows, which is symmetric under s ↔ 1−s. It's a property of the field family, not of the scheme. The real states have no such symmetry (v0: 98.6% at the axis). Per-row orders are unaffected.
+
+### Not done
+- The known-bad's finest grid (1.46M), because of the stop.
+- The interior = −ghost cross-check on these fields (an algebraic identity, bound as CS8 and C6).
+
+### Binding
+- Rows CS17–CS23 (CS22 is AMBER); links C13–C17.
+- Chain: 23/23 rows, 17/17 links.
+- Known-bad: one digit of the known-bad order breaks CS22 and C13.
+- Seals S83–S88.
+
+### Spend
+- 9 field-set × grid runs planned, 8 run: 6,147,438.
+- conv_combine: 15,383; the first combine attempt was refused at compile time (0 steps).
+- Guard: below.
+
+## Closing (2026-12-09)
+The thread asked whether the solver keeps what it should when nothing drains it, and answered in four parts:
+- **v0:** the squares are kept. The linear sums leak through the ghost rows, exactly the boundary flux.
+- **v1:** in the real run the leak is 0.34% of the circulation loss, and it is the old residual.
+- **v2:** sealing the leak costs more than it saves.
+- **v3:** the leak is a second-order truncation error at the axis and goes to zero on refinement.
+
+Standing practice: keep the unpatched Arakawa scheme, book the leak as a named term, and expect it to fall about ×4 when h halves.

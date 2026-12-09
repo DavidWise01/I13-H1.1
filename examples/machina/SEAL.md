@@ -123,3 +123,11 @@ S80 | ../casimir/fold_nh.out | ck | 17143018 | casimir v2
 S81 | ../link_audit/casimir2.out | ck | 108090919 | casimir v2
 S82 | ../link_audit/casimir2_kb.out | ck | 108083559 | casimir v2
 <!-- /SEAL -->
+<!-- SEAL -->
+S83 | ../casimir/conv_combine.out | ck | 125303621 | casimir v3
+S84 | ../casimir/conv_0_63.out | ck | 2716692 | casimir v3
+S85 | ../casimir/conv_1_63.out | ck | 2829699 | casimir v3
+S86 | ../casimir/conv_2_31.out | ck | 2560538 | casimir v3
+S87 | ../link_audit/casimir3.out | ck | 219903035 | casimir v3
+S88 | ../link_audit/casimir3_kb.out | ck | 217945316 | casimir v3
+<!-- /SEAL -->

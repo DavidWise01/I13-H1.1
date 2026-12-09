@@ -19,3 +19,12 @@ CS14 | casimir v2: fold-back patch breaks energy, ratio (swirling ring) | ../cas
 CS15 | casimir v2: unpatched Arakawa leaks angular momentum, ratio (known-bad; v0 K1 reproduced) | ../casimir/fold_ns.out | C1A | dg | 0.0000757 | LIT | casimir v2
 CS16 | casimir v2: unpatched Arakawa leaks circulation, ratio, plain ring (known-bad; v0 K3 reproduced) | ../casimir/fold_nh.out | GAM | dg | 0.00084 | LIT | casimir v2
 <!-- /ROWS -->
+<!-- ROWS -->
+CS17 | casimir v3: axis circulation leak, convergence order, smooth fields (M 31 to 63) | ../casimir/conv_combine.out | O_GM_AX_S | dg | 1.9 | LIT | casimir v3
+CS18 | casimir v3: axis angular-momentum leak, convergence order, smooth fields (G and psi both ~ s^2) | ../casimir/conv_combine.out | O_AM_AX_S | dg | 4.0 | LIT | casimir v3 (prediction was 2: DEAD as called)
+CS19 | casimir v3: wall angular-momentum leak, convergence order, fields vanish linearly at the wall | ../casimir/conv_combine.out | O_AM_WL_S | dg | 1.9 | LIT | casimir v3
+CS20 | casimir v3: wall circulation leak, convergence order, fields vanish quadratically at the wall | ../casimir/conv_combine.out | O_GM_WL_W2 | dg | 3.9 | LIT | casimir v3
+CS21 | casimir v3: axis circulation leak order unchanged when only the wall is made smoother (control) | ../casimir/conv_combine.out | O_GM_AX_W2 | dg | 1.9 | LIT | casimir v3
+CS22 | casimir v3: known-bad, G nonzero at the wall, wall angular-momentum leak order (M 15 to 31 only; 63 not run, spend stop) | ../casimir/conv_combine.out | O_AM_WL_KB_C | dg | 0.80 | AMBER | casimir v3
+CS23 | casimir v3: tilting term J(G, G/s^2) on the wall ghost row, known-bad minus smooth circulation leak (M 15) | ../casimir/conv_combine.out | TILT_WL_15 | dg | 0.000000000000000 | LIT | casimir v3
+<!-- /ROWS -->

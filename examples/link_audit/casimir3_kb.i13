@@ -1,0 +1,152 @@
+// chain_tool: casimir thread (CS rows, v1 + v2 + v3) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_CS1 <- -0.07661737726506802
+I B_CS1 <- -0.0766
+I OK_CS1 <- ok(V_CS1, B_CS1, 0.5 / 10000)
+I V_CS2 <- 0.982176703395352
+I B_CS2 <- 0.98
+I OK_CS2 <- ok(V_CS2, B_CS2, 0.5 / 100)
+I V_CS3 <- 0.00002194709633210145
+I B_CS3 <- 0.00002
+I OK_CS3 <- ok(V_CS3, B_CS3, 0.5 / 100000)
+I V_CS4 <- 0.003429610949909425
+I B_CS4 <- 0.0034
+I OK_CS4 <- ok(V_CS4, B_CS4, 0.5 / 10000)
+I V_CS5 <- 0.0034076638535773234
+I B_CS5 <- 0.0034
+I OK_CS5 <- ok(V_CS5, B_CS5, 0.5 / 10000)
+I V_CS6 <- 0.9947174308657163
+I B_CS6 <- 0.995
+I OK_CS6 <- ok(V_CS6, B_CS6, 0.5 / 1000)
+I V_CS7 <- 2
+I B_CS7 <- 2
+I OK_CS7 <- ok(V_CS7, B_CS7, 0.5)
+I V_CS8 <- -0.00000000000000554157414400791
+I B_CS8 <- 0.0000000000000
+I OK_CS8 <- ok(V_CS8, B_CS8, 0.5 / 10000000000000)
+I V_CS9 <- 0.000000000000000013592604096089941
+I B_CS9 <- 0.00000000000000
+I OK_CS9 <- ok(V_CS9, B_CS9, 0.5 / 100000000000000)
+I V_CS10 <- 0.000000000000000002701176082282861
+I B_CS10 <- 0.00000000000000
+I OK_CS10 <- ok(V_CS10, B_CS10, 0.5 / 100000000000000)
+I V_CS11 <- 0.00000433216322909793
+I B_CS11 <- 0.0000043
+I OK_CS11 <- ok(V_CS11, B_CS11, 0.5 / 10000000)
+I V_CS12 <- 0.0017844918370623498
+I B_CS12 <- 0.0018
+I OK_CS12 <- ok(V_CS12, B_CS12, 0.5 / 10000)
+I V_CS13 <- 0.0015522939515116266
+I B_CS13 <- 0.0016
+I OK_CS13 <- ok(V_CS13, B_CS13, 0.5 / 10000)
+I V_CS14 <- 0.00006373647300034333
+I B_CS14 <- 0.000064
+I OK_CS14 <- ok(V_CS14, B_CS14, 0.5 / 1000000)
+I V_CS15 <- 0.00007571651724390857
+I B_CS15 <- 0.0000757
+I OK_CS15 <- ok(V_CS15, B_CS15, 0.5 / 10000000)
+I V_CS16 <- 0.0008354471334551687
+I B_CS16 <- 0.00084
+I OK_CS16 <- ok(V_CS16, B_CS16, 0.5 / 100000)
+I V_CS17 <- 1.946869023192443
+I B_CS17 <- 1.9
+I OK_CS17 <- ok(V_CS17, B_CS17, 0.5 / 10)
+I V_CS18 <- 3.952093921281528
+I B_CS18 <- 4.0
+I OK_CS18 <- ok(V_CS18, B_CS18, 0.5 / 10)
+I V_CS19 <- 1.905926710804691
+I B_CS19 <- 1.9
+I OK_CS19 <- ok(V_CS19, B_CS19, 0.5 / 10)
+I V_CS20 <- 3.946869008359664
+I B_CS20 <- 3.9
+I OK_CS20 <- ok(V_CS20, B_CS20, 0.5 / 10)
+I V_CS21 <- 1.9007017969663604
+I B_CS21 <- 1.9
+I OK_CS21 <- ok(V_CS21, B_CS21, 0.5 / 10)
+I V_CS22 <- 0.9038133903736769
+I B_CS22 <- 0.80
+I OK_CS22 <- ok(V_CS22, B_CS22, 0.5 / 100)
+I V_CS23 <- 0.0000000000000000023852447794681098
+I B_CS23 <- 0.000000000000000
+I OK_CS23 <- ok(V_CS23, B_CS23, 0.5 / 1000000000000000)
+I X_DGM <- -22.48384246721872
+I X_DGP <- -22.40583473500495
+I X_DGA <- -22.364065955766705
+I X_IVAX <- -22.365070014981296
+I X_IVWL <- -0.041661619915814706
+I X_CL10 <- -0.150142004654075
+I X_LIN10 <- -0.150142004654075
+I X_LAX10 <- -0.15154837712303937
+I X_LWL10 <- 0.001406372468969898
+I X_NC1 <- 0.0003671255113055845
+I X_NFC1 <- -0.0003671255113056504
+I X_NGH <- 1.027936859714436
+I X_NFGH <- -1.0279368597144394
+I X_DZ <- -47.34322507252165
+I X_DZAX <- -47.34292086749999
+I X_DC2 <- -0.0000032580921971552926
+I X_DC2AX <- -0.0000031945380275066283
+I X_KBS_C <- 1.803813390373677
+I X_AM63 <- -0.0000000019474276066009834
+I X_AM31 <- -0.000000030141172533831113
+I X_GW1_31 <- 0.0000003087797866172016
+I X_GW1_63 <- 0.000000020022711868831983
+I X_LN2 <- 0.6931471805599453
+I X_GKB15 <- 0.0011617210851812634
+I X_GS15 <- 0.001161721085181261
+// C1: leak over the circulation thread's own residual, read from its file
+I LK_C1 <- V_CS1 / (X_DGM - X_DGP) - V_CS2
+I OK_L_C1 <- ok(LK_C1, 0, 0.000000001)
+// C2: closure with the leak
+I LK_C2 <- (X_DGM - X_IVAX - X_IVWL - V_CS1) / X_DGM - V_CS3
+I OK_L_C2 <- ok(LK_C2, 0, 0.000000001)
+// C3: closure without the leak
+I LK_C3 <- (X_DGM - X_IVAX - X_IVWL) / X_DGM - V_CS4
+I OK_L_C3 <- ok(LK_C3, 0, 0.000000001)
+// C4: leak share
+I LK_C4 <- V_CS1 / X_DGM - V_CS5
+I OK_L_C4 <- ok(LK_C4, 0, 0.000000001)
+// C5: Simpson on 5 snapshots agrees with the thread's trapezoid on 21 (cross-thread)
+I LK_C5 <- X_IVAX / X_DGA - 1
+I OK_L_C5 <- ok(LK_C5, 0, 0.001)
+// C6: ghost-row closure recomputed
+I LK_C6 <- X_LIN10 - X_LAX10 - X_LWL10 - V_CS8
+I OK_L_C6 <- ok(LK_C6, 0, 0.000000001)
+// C7: combine.i13 copied snapshot 10's leak with every digit
+I LK_C7 <- X_CL10 - X_LIN10
+I OK_L_C7 <- ok(LK_C7, 0, 0)
+// C8: the fold returns exactly the ghost rows' angular-momentum flux (swirling ring)
+I LK_C8 <- X_NC1 + X_NFC1
+I OK_L_C8 <- ok(LK_C8, 0, 0.000000000000001)
+// C9: the fold returns exactly the ghost rows' circulation flux (plain ring)
+I LK_C9 <- X_NGH + X_NFGH
+I OK_L_C9 <- ok(LK_C9, 0, 0.00000000000001)
+// C10: fold-back breaks plain-ring enstrophy 1.15x worse than plain J++
+I LK_C10 <- V_CS12 / V_CS13
+I OK_L_C10 <- ok(LK_C10, 1.15, 0.005)
+// C11: the enstrophy cost sits at the axis row
+I LK_C11 <- X_DZAX / X_DZ
+I OK_L_C11 <- ok(LK_C11, 1, 0.00001)
+// C12: the swirl-squared cost sits at the axis row
+I LK_C12 <- X_DC2AX / X_DC2
+I OK_L_C12 <- ok(LK_C12, 0.98, 0.005)
+// C13: the known-bad is exactly one order slower than the smooth field on the same grid pair
+I LK_C13 <- V_CS22 - (X_KBS_C - 1)
+I OK_L_C13 <- ok(LK_C13, 0, 0.000000001)
+// C14: axis angular-momentum ratio re-read from the two runner files
+I LK_C14 <- X_AM31 / X_AM63
+I OK_L_C14 <- ok(LK_C14, 15.477, 0.001)
+// C15: wall2 wall circulation ratio re-read from the runner files (order 4)
+I LK_C15 <- X_GW1_31 / X_GW1_63
+I OK_L_C15 <- ok(LK_C15, 15.42, 0.01)
+// C16: the tilting term contributes nothing on the ghost row, re-read from the runner files
+I LK_C16 <- X_GKB15 - X_GS15 - V_CS23
+I OK_L_C16 <- ok(LK_C16, 0, 0.000000000000001)
+// C17: angular momentum converges two orders faster than circulation at the axis (G ~ s^2 vs eta finite)
+I LK_C17 <- V_CS18 - V_CS17
+I OK_L_C17 <- ok(LK_C17, 2, 0.1)
+I A_ALL <- OK_CS1 + OK_CS2 + OK_CS3 + OK_CS4 + OK_CS5 + OK_CS6 + OK_CS7 + OK_CS8 + OK_CS9 + OK_CS10 + OK_CS11 + OK_CS12 + OK_CS13 + OK_CS14 + OK_CS15 + OK_CS16 + OK_CS17 + OK_CS18 + OK_CS19 + OK_CS20 + OK_CS21 + OK_CS22 + OK_CS23
+I A_OF <- 23
+I B_ALL <- OK_L_C1 + OK_L_C2 + OK_L_C3 + OK_L_C4 + OK_L_C5 + OK_L_C6 + OK_L_C7 + OK_L_C8 + OK_L_C9 + OK_L_C10 + OK_L_C11 + OK_L_C12 + OK_L_C13 + OK_L_C14 + OK_L_C15 + OK_L_C16 + OK_L_C17
+I B_OF <- 17

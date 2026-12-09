@@ -332,3 +332,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Folding the ghost-row J back into the grid keeps the linear sums by construction and breaks every square.** The cost is exactly Σ (boundary-row field × ghost-row J), and it sits at the axis. On these states it was worse than plain J++ for plain-ring enstrophy. Don't patch the Jacobian; book the leak as a named budget term.
 - **Run the cross-thread grep before writing the claim, not in the same command as the commit.**
 - **Closing is one command now:** `close_thread.py SPEC OUT TAMPER_FILE KEY EARNED EVIDENCE...` runs the chain, the tamper known-bad, the seals and reseal_meta, in that order, then stops. The commit stays a separate step.
+
+## v0+52 (2026-12-09), from casimir v3
+- **The order of a boundary leak is a count of powers of h.** Each field's vanishing order at the ghost row, plus one for the z-difference, minus two for the J denominator, minus one for the sum along the row, plus two for the cell area. Count each field separately: angular momentum at the axis is h⁴ (ψ and G both ~s²); circulation is h² (η finite).
+- **A ghost-row J of two fields proportional along the row is zero.** The tilting term J(G, G/s²) never leaks.
+- **Test fields can carry symmetries the scheme doesn't.** Check a family for s ↔ 1−s symmetry before reading totals across rows.
+- **A series written with a repeated recursive call is exponential.** I-13 refused it at compile time this turn; write the tail call once.

@@ -1,5 +1,5 @@
 {
- "name": "casimir thread (CS rows, v1 + v2)",
+ "name": "casimir thread (CS rows, v1 + v2 + v3)",
  "rows": [
   "CS1",
   "CS2",
@@ -16,7 +16,14 @@
   "CS13",
   "CS14",
   "CS15",
-  "CS16"
+  "CS16",
+  "CS17",
+  "CS18",
+  "CS19",
+  "CS20",
+  "CS21",
+  "CS22",
+  "CS23"
  ],
  "sources": {
   "DGM": [
@@ -86,6 +93,38 @@
   "DC2AX": [
    "../casimir/fold_ns.out",
    "D_C2_AXIS"
+  ],
+  "KBS_C": [
+   "../casimir/conv_combine.out",
+   "O_AM_WL_S_C"
+  ],
+  "AM63": [
+   "../casimir/conv_0_63.out",
+   "LAM_AX"
+  ],
+  "AM31": [
+   "../casimir/conv_0_31.out",
+   "LAM_AX"
+  ],
+  "GW1_31": [
+   "../casimir/conv_1_31.out",
+   "LGM_WL"
+  ],
+  "GW1_63": [
+   "../casimir/conv_1_63.out",
+   "LGM_WL"
+  ],
+  "LN2": [
+   "../casimir/conv_combine.out",
+   "LN2"
+  ],
+  "GKB15": [
+   "../casimir/conv_2_15.out",
+   "LGM_WL"
+  ],
+  "GS15": [
+   "../casimir/conv_0_15.out",
+   "LGM_WL"
   ]
  },
  "links": [
@@ -172,6 +211,42 @@
    "0.98",
    "0.005",
    "the swirl-squared cost sits at the axis row"
+  ],
+  [
+   "C13",
+   "V_CS22 - (X_KBS_C - 1)",
+   "0",
+   "0.000000001",
+   "the known-bad is exactly one order slower than the smooth field on the same grid pair"
+  ],
+  [
+   "C14",
+   "X_AM31 / X_AM63",
+   "15.477",
+   "0.001",
+   "axis angular-momentum ratio re-read from the two runner files"
+  ],
+  [
+   "C15",
+   "X_GW1_31 / X_GW1_63",
+   "15.42",
+   "0.01",
+   "wall2 wall circulation ratio re-read from the runner files (order 4)"
+  ],
+  [
+   "C16",
+   "X_GKB15 - X_GS15 - V_CS23",
+   "0",
+   "0.000000000000001",
+   "the tilting term contributes nothing on the ghost row, re-read from the runner files"
+  ],
+  [
+   "C17",
+   "V_CS18 - V_CS17",
+   "2",
+   "0.1",
+   "angular momentum converges two orders faster than circulation at the axis (G ~ s^2 vs eta finite)"
   ]
- ]
+ ],
+ "consts": {}
 }

@@ -33,6 +33,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | CS5 leak share | CS1 / DG_MEASURED | none | casimir C4 |
 | CS7 2nu ratio | same snapshot, nu doubled in one line | DEFINITIONAL (the leak has no nu in it) | none |
 | CS9–CS16 fold-back ratios | casimir v0's own programs + fold pass, same run (no copies) | none | casimir C8–C12 |
+| CS17–CS23 leak orders | conv_combine.i13 from conv_K_M.out (copied by program), ln in I-13 | none | casimir C13–C17 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.
