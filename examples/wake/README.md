@@ -124,3 +124,49 @@ So per region: **carried by the flow = ΔΓ − dt·(viscous + swirl)**, trapezo
 | KB | planted jump on 9 → 10 within 10% of the planted amount; other intervals unchanged to 10⁻⁹ |
 
 **Cost:** per snapshot one pass for the median and one per-cell pass for the viscous and swirl rates (the solver's Arakawa Jacobian: the costly unit, probe it), then region sums. Planted copy: region sums only. Probe first; estimate **~2.2–3M**. Upgrade: BOUND.md split by thread (no guard run needed until the next binding).
+
+## v1 result (2026-12-09)
+**Runs:**
+
+| run | VM steps |
+|---|---|
+| probes | 452,398 + profile 103k / 209k / 454k |
+| `budget_run.i13` | **7,461,054** |
+| **total** | **~8.7M** (priced 3.4M) |
+
+**Pricing miss, the worst in this run of issues:** I probed the rate pass (viscous + swirl) and never probed the circulation-only pass, which ran 21 times against two region sets. Rulebook v0+45: price every per-snapshot pass.
+
+**Built-in checks at step 0 (all hold):**
+- median at z = 1 exactly; tail Γ = 0 exactly;
+- domain viscous total = axis drain to 10⁻¹⁴;
+- swirl source over the domain = 9 × 10⁻¹⁶ (the Arakawa property).
+
+**Budget over the run, regions ±a about the median, Γ = Σsη units (Γ₀ = 142.47):**
+
+| region | Δ inside fixed volumes | viscous | swirl | **carried by the flow** | border shift |
+|---|---|---|---|---|---|
+| front | +5.227 | +1.109 | −0.130 | +4.248 | −4.351 |
+| core | −24.337 | −24.743 | −0.179 | +0.584 | −1.109 |
+| tail | −3.373 | +1.228 | +0.308 | **−4.909** | **+5.460** |
+
+- Tail growth 2.087 = fixed-volume change (−3.373) + border shift (+5.460), to 10⁻¹⁵.
+- Whole domain: ΔΓ = −22.484 against the Simpson axis + wall drain −22.407 (0.34%).
+
+| # | call | result | stamp |
+|---|---|---|---|
+| T1 | tail = 0 at step 0, grows every interval | 0 exactly; 6 of 20 intervals don't rise (dips to −0.205 by step 2; bursts every ~7 steps) | **DEAD** |
+| T2 (brief) | axis drain larger under the core's back half after step 2 | front drains more on 11 of 18 snapshots (step 20: back −10.85, front −12.66) | **DEAD** |
+| T3 (brief) | carried core → tail ≥ half the tail's growth | the flow carries spin **out of** the tail: −4.909 = −235% | **DEAD** |
+| T3 (mine) | swirl into the tail < 20% of its growth | 14.8% | **LIT** |
+| T4 | closure: Σ carried < 2% of Σ\|Δ\| | −0.23% | **LIT** |
+| KB | planted jump on 9 → 10 = planted amount ± 10% | **1.0000** | **LIT** |
+| KB | other intervals unchanged to 10⁻⁹ | 8 → 9: 0; 10 → 11: −0.030 | **DEAD (by design)**: the plant scales η, so the amount moved differs at snapshot 11 (the field has moved). An additive plant would be exact |
+| brief's ±0.3 split | tail at step 0 | 17.99 (12.6% of Γ): the ball's own back third | flag 1 **confirmed** |
+
+**Reading:**
+1. **The tail isn't spin carried backwards; it's spin the ball leaves behind.** Inside fixed volumes the flow carries spin *out* of the tail region (−4.91). The tail grows only because the region itself moves on with the median (+5.46): the ball outruns part of its own spin.
+2. **In the ball's own frame** (border shift plus flow, +0.55), the tail's growth splits into: **viscosity 59%, flow relative to the ball 26%, swirl 15%.** Mostly diffusion: spin spreading out of the moving core and being left in its wake. LIT as arithmetic on the bound terms; the "ball frame" reading is AMBER.
+3. **The axis drains the front more than the back**, against the brief. Removing more near-axis spin at the front also shifts the inner centroid back, which is one more way the inner band (0.448) leans. AMBER, not tested separately.
+4. **T1's dips and bursts:** the tail starts slightly negative (opposite-sign spin behind the ball at steps 1–2, Γ₋ was 0.74% of Γ₊ in v0). The bursts come every ~6.9 steps, the time the median takes to advance one row (0.018 per step), as the tail's border sweeps the ball's sharp-edged rows. That's the field's row structure, not a cutting artefact. **AMBER.**
+
+**Upgrade done: per-thread bound pages.** The guard's cost came from re-hashing BOUND.md in the meta-seal, not from forgeries. Guard v3 binds per thread and refuses duplicate ids. This issue's rows sit on `BOUND_t_wake.md` (WB1–WB6) and the guard cost 357k against ~1.1M before.
