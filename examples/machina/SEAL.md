@@ -92,3 +92,6 @@ S61 | ../sawtooth/lean_run.out | ck | 135488897 | sawtooth v1
 S62 | ../wake/wake_run.out | ck | 195352160 | wake v0
 S63 | ../wake/radial.out | ck | 4284525 | wake v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S64 | ../wake/budget_run.out | ck | 144090460 | wake v1
+<!-- /SEAL -->
