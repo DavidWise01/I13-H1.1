@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1, v0+2)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+3)",
  "rows": [
   "NR1",
   "NR2",
@@ -18,7 +18,17 @@
   "NR15",
   "NR16",
   "NR17",
-  "NR18"
+  "NR18",
+  "NR19",
+  "NR20",
+  "NR21",
+  "NR22",
+  "NR23",
+  "NR24",
+  "NR25",
+  "NR26",
+  "NR27",
+  "NR28"
  ],
  "sources": {
   "GX0": [
@@ -80,6 +90,58 @@
   "RELG": [
    "../ns_review/signmap.out",
    "REL_G"
+  ],
+  "VIOL1": [
+   "../ns_review/origin.out",
+   "VIOL_1"
+  ],
+  "VIOL2": [
+   "../ns_review/origin.out",
+   "VIOL_2"
+  ],
+  "VIOL3": [
+   "../ns_review/origin.out",
+   "VIOL_3"
+  ],
+  "VIOL4": [
+   "../ns_review/origin.out",
+   "VIOL_4"
+  ],
+  "VIOL5": [
+   "../ns_review/origin.out",
+   "VIOL_5"
+  ],
+  "DMAX1": [
+   "../ns_review/origin.out",
+   "DMAX_1"
+  ],
+  "DMAX2": [
+   "../ns_review/origin.out",
+   "DMAX_2"
+  ],
+  "DMAX3": [
+   "../ns_review/origin.out",
+   "DMAX_3"
+  ],
+  "DMAX4": [
+   "../ns_review/origin.out",
+   "DMAX_4"
+  ],
+  "BE5": [
+   "../ns_review/origin.out",
+   "BE_5"
+  ],
+  "NE5": [
+   "../ns_review/origin.out",
+   "NE_5"
+  ],
+  "NNEG5": [
+   "../ns_review/origin.out",
+   "NNEG_5"
+  ],
+  "SMNEG": [
+   "../ns_review/signmap.out",
+   "NNEG"
   ]
  },
  "links": [
@@ -152,6 +214,41 @@
    "0",
    "0.000000000001",
    "G's relative undershoot recomputed from its two extremes"
+  ],
+  [
+   "N11",
+   "X_VIOL1 + X_VIOL2 + X_VIOL3 + X_VIOL4 + X_VIOL5",
+   "0",
+   "0",
+   "no nonzero G outside the exact domain of dependence at any of snapshots 1-5"
+  ],
+  [
+   "N12",
+   "X_DMAX1 + X_DMAX2 + X_DMAX3 + X_DMAX4 - 20",
+   "0",
+   "0",
+   "the support's reach is exactly 2, 4, 6, 8 cells: full stencil speed every step"
+  ],
+  [
+   "N13",
+   "V_NR25 + V_NR26 + V_NR28 + X_BE5 + X_NE5 - X_NNEG5",
+   "0",
+   "0",
+   "the five categories partition the snapshot-5 negatives"
+  ],
+  [
+   "N14",
+   "X_NNEG5 - X_SMNEG",
+   "0",
+   "0",
+   "snapshot 5 has the same 38 negatives in the sign-map program"
+  ],
+  [
+   "N15",
+   "V_NR25 + V_NR28 - 37",
+   "0",
+   "0",
+   "last turn's 37 'rear' = 34 rear-only + 3 reachable from both"
   ]
  ]
 }

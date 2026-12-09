@@ -244,3 +244,39 @@ Read off the map, that makes **37 negative nodes attributable to the rear edge a
 | D5 control | the snapshot-0 support is one unbroken run of j in each row (otherwise the interval method is invalid) |
 
 **Price:** 6 snapshots of literals (about 130k), a distance pass over all 224 nodes for 5 snapshots (7 rows each, about 0.34M), plus classification. **0.55M.** Stop 1.0M, guard 0.3M.
+
+### v0+3 results · 2026-12-09 (773,865 steps, 1.41× the projection; under the 1.5× line)
+
+Snapshot-0 support, by row (j range, count): i = 0: 4–12 (9) · i = 1: 4–12 (9) · i = 2: 5–11 (7) · i = 3: 6–10 (5) · i = 4, 5, 6: empty. The ball reaches s = 0.5; RA = 0.6 falls between rows 3 and 4.
+
+| snapshot | reach 2n | farthest G ≠ 0 | beyond reach | G < 0 | front only | rear only | both | neither | known-bad (reach n): neither |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | 2 | 0 | 11 | 0 | 10 | 1 | 0 | 4 |
+| 2 | 4 | 4 | 0 | 24 | 3 | 18 | 3 | 0 | 12 |
+| 3 | 6 | 6 | 0 | 27 | 2 | 22 | 3 | 0 | 13 |
+| 4 | 8 | 8 | 0 | 33 | 1 | 29 | 3 | 0 | 15 |
+| 5 | 10 | 10 | 0 | 38 | 1 | 34 | 3 | 0 | 17 |
+
+| call | measured | stamp |
+|---|---|---|
+| D0 nothing nonzero beyond 2n | 0 at all 5 snapshots | **LIT** |
+| D0b the reach is used to the last cell | farthest = 2n exactly, every snapshot | **LIT** |
+| D1 snapshot 1: all within 2, none "neither" | 11 negatives, 0 neither | **LIT** |
+| D2 front no earlier than rear | front first at 2, rear first at 1 | **LIT** |
+| D3 snapshot 5 = 37 rear / 1 front | 34 rear only + 3 both, 1 front only | **DEAD** (37 = 34 + 3; the front count stands) |
+| D4 known-bad: reach n finds "neither" by 3 | 4 at snapshot 1, 13 at snapshot 3 | **LIT** (noise made) |
+| D5 support rows unbroken | 7 of 7 | **LIT** (control) |
+
+**What it says.**
+
+1. **The domain of dependence is exact, and the grid uses all of it.** Every nonzero G is within 2n cells of where G started, and something always reaches exactly 2n. That is a first-principles check of the solver itself: there is no hidden global coupling in G's update.
+2. **The backwards swirl is born at the rear.** At the first step, 10 of 11 negative nodes can only have come from the rear edge, and none from the front. Front-only negatives first appear at step 2, peak at 3, and fall back to 1 as the advancing ball runs over them. Rear-only negatives grow every step: 10 → 18 → 22 → 29 → 34.
+3. **Last turn's AMBER "37 rear / 1 front" was close but not exact.** With the exact reach, 3 of those 37 can be reached from both edges. The bound split is **34 / 3 / 1**.
+
+**Rethink on D3 (house rule).** The call died on a definition, not on physics. Last turn's reach was 1D, along z from the snapshot-5 edges j = 4 and 14. This turn's is 2D Chebyshev from the snapshot-0 support, which is the correct domain of dependence. The rows near the wall are reachable diagonally from both ends of the shorter rows, and that is where the 3 "both" nodes come from. Lesson: an attribution stated under one distance doesn't carry over to another.
+
+**Why the rear (AMBER, first principles, not yet tested).** In the ball's frame, outside fluid arrives at the front carrying G = 0 and leaves at the rear. At the rear, the ball's sharp-edged G is being carried *out of* its support into zero, and that is where a central scheme's dispersive ripples overshoot below zero. At the front, zeros are carried *into* the support, so ripples there are swallowed as the ball advances.
+
+**Test that would settle it (priced, not run):** the same counter on the tape played on a ball moving the other way. Mirror z → −z at snapshot 0 and re-run 5 steps (about 11M). The birth side must flip to the new rear.
+
+Bound: NR19–NR28 (one DEAD), links N11–N15 (15/15 in the chain). Tamper caught (OK_NR25, OK_L_N13, OK_L_N15). Seals S136–S139. RULEBOOK v0+64.

@@ -196,3 +196,9 @@ S133 | ../ns_review/signmap.i13 | ck | 918485753 | ns_review v0+2
 S134 | ../ns_review/chain_v2.out | ck | 64340599 | ns_review v0+2
 S135 | ../ns_review/chain_v2_kb.out | ck | 66224466 | ns_review v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S136 | ../ns_review/origin.out | ck | 19669085 | ns_review v0+3
+S137 | ../ns_review/origin.i13 | ck | 748575583 | ns_review v0+3
+S138 | ../ns_review/chain_v3.out | ck | 129589260 | ns_review v0+3
+S139 | ../ns_review/chain_v3_kb.out | ck | 129789625 | ns_review v0+3
+<!-- /SEAL -->

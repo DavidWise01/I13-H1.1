@@ -21,3 +21,15 @@ NR16 | ns_review v0+2 E5: G < 0 nodes at snapshot 0 (control) | ../ns_review/sig
 NR17 | ns_review v0+2 E6: eta relative undershoot min/max at snapshot 5 (G's is -0.0099) | ../ns_review/signmap.out | REL_E | dg | -0.0405 | LIT | ns_review v0+2
 NR18 | ns_review v0+2 E7: known-bad, planted axis node, outside-band count | ../ns_review/signmap.out | KB_NOUT | dg | 25 | LIT | ns_review v0+2
 <!-- /ROWS -->
+<!-- ROWS -->
+NR19 | ns_review v0+3 D5: rows whose snapshot-0 support is one unbroken run of j (or empty), of 7 | ../ns_review/origin.out | CONTIG | dg | 7 | LIT | ns_review v0+3
+NR20 | ns_review v0+3 D0: nonzero-G nodes beyond Chebyshev 2n of the snapshot-0 support, snapshot 5 | ../ns_review/origin.out | VIOL_5 | dg | 0 | LIT | ns_review v0+3
+NR21 | ns_review v0+3 D0b: farthest nonzero-G node at snapshot 5 (cells; 2n = 10) | ../ns_review/origin.out | DMAX_5 | dg | 10 | LIT | ns_review v0+3
+NR22 | ns_review v0+3 D1: G < 0 nodes at snapshot 1 that no edge can reach (reach 2) | ../ns_review/origin.out | NE_1 | dg | 0 | LIT | ns_review v0+3
+NR23 | ns_review v0+3 D2: first snapshot with a front-only negative | ../ns_review/origin.out | FIRST_F | dg | 2 | LIT | ns_review v0+3
+NR24 | ns_review v0+3 D2: first snapshot with a rear-only negative | ../ns_review/origin.out | FIRST_R | dg | 1 | LIT | ns_review v0+3
+NR25 | ns_review v0+3 D3: rear-only negatives at snapshot 5 (called 37) | ../ns_review/origin.out | RO_5 | dg | 34 | DEAD | ns_review v0+3
+NR26 | ns_review v0+3 D3: front-only negatives at snapshot 5 (called 1) | ../ns_review/origin.out | FO_5 | dg | 1 | LIT | ns_review v0+3
+NR27 | ns_review v0+3 D4: known-bad, reach n instead of 2n, unreachable negatives at snapshot 3 | ../ns_review/origin.out | KNE_3 | dg | 13 | LIT | ns_review v0+3
+NR28 | ns_review v0+3: negatives at snapshot 5 reachable from both edges | ../ns_review/origin.out | BO_5 | dg | 3 | LIT | ns_review v0+3
+<!-- /ROWS -->
