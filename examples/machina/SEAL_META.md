@@ -4,8 +4,8 @@ Seals the results page, the evidence seal page and the checkers themselves. Same
 - **Re-seal** after any intended change to a listed file: `python3 reseal_meta.py`. A forger can run it too; that is the stated limit of a checksum.
 
 <!-- SEAL -->
-M01 | BOUND.md | ck | 417582265 | v0+34
-M02 | SEAL.md | ck | 604366712 | v0+34
+M01 | BOUND.md | ck | 169010239 | v0+34
+M02 | SEAL.md | ck | 694864037 | v0+34
 M03 | bound_check2.py | ck | 486929432 | v0+34
 M04 | seal_check.py | ck | 222431702 | v0+34
 M05 | bound_guard2.py | ck | 516590264 | v0+34

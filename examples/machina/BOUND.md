@@ -221,3 +221,17 @@ BS17 | ball speed v5: part-filled swirling ball, frame speed at wall 1 | ../ball
 BS18 | ball speed v5: grid factor for the swirling ball (staircase / part-filled) | ../ball_speed/tape.out | GRID_FACTOR_SWIRL | dg | 0.907 | LIT | ball_speed v5
 BS19 | ball speed v5: moving ball's impulse, max residual after quadratic trend | ../ball_speed/tape.out | RES_MAX | dg | 0.0001 | LIT | ball_speed v5 B
 <!-- /ROWS -->
+
+## Ball speed: the closed budget, one row per factor, and the counting check (BS20–BS28), 2026-12-08
+<!-- ROWS -->
+BS20 | budget factor: swirling ball read off its shape, wall 1 (staircase) | ../ball_speed/frame.out | V_K3_WALL1 | dg | 0.512 | LIT | ball_speed v1
+BS21 | budget factor: swirling ball read off its shape, wall 2 (staircase) | ../ball_speed/frame.out | V_K3_WALL2 | dg | 0.609 | LIT | ball_speed v1
+BS22 | budget factor: plain ball, wall 2 (staircase) | ../ball_speed/frame4.out | V_K0_WALL2 | dg | 0.845 | LIT | ball_speed v1
+BS23 | budget factor: plain ball, wall 4 (staircase) | ../ball_speed/frame4.out | V_K0_WALL4 | dg | 0.865 | LIT | ball_speed v1
+BS24 | budget: built x wall-1/2 x wall-2/open, no grid factor | ../ball_speed/tape.out | BUDGET_NO_GRID | dg | 0.5636 | LIT | ball_speed v5
+BS25 | counting: plain ball, full 8x8 sub-point impulse vs exact | ../ball_speed/full_run.out | dP0_FULL8 | dg | -0.0040 | LIT | ball_speed v6
+BS26 | counting: full minus rim-only equals the analytic interior term (gap) | ../ball_speed/full_run.out | A2_GAP | dg | 0.000000000 | LIT | ball_speed v6
+BS27 | counting: known-bad, full count at 1x1 rebuilds the staircase | ../ball_speed/full_run.out | dP0_KB_FULL1 | dg | -0.1317 | LIT | ball_speed v6
+BS28 | counting: plain ball, full 12x12 sub-point impulse vs exact | ../ball_speed/full_conv.out | dP0_FULL12 | dg | 0.0007 | LIT | ball_speed v6
+<!-- /ROWS -->
+- The budget closes as BS24 against BS17 (0.5636 vs 0.565) and BS24 x BS18 against BS20 (0.511 vs 0.512). The wall factors 0.84 = BS20/BS21 and 0.98 = BS22/BS23 are arithmetic on bound rows.

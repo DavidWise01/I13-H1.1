@@ -444,3 +444,52 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 Bound as rows so "closed" can be re-checked.
 
 **Cost:** probe one interior cell first. Full count ~0.25M; analytic term ~0.01M; seals + guard ~1.0M. **≈ 1.3M.**
+
+## v6 result (2026-12-08)
+**Runs (I-13):**
+
+| run | VM steps |
+|---|---|
+| probe of one interior cell (before the fast path) | 29,163 |
+| probe (after) | 8,890 |
+| `full_run.i13` | 606,891 |
+| rethink `full_conv.i13` | 764,346 |
+| **total** | **1.41M** (priced 0.26M for the counts) |
+
+**Pricing miss:** the first probe found the plain ball spending a square root per sub-point for an η that is constant. The fix cut a cell from 27k to 7k steps, but the full count still sampled all 39 cells, and the convergence rethink added 0.76M.
+
+| quantity | value |
+|---|---|
+| full 8 × 8 impulse vs exact | **−0.398%** |
+| rim-only 8 × 8 (v5) | −2.208% |
+| full − rim-only | +1.81091% |
+| **analytic interior term** πηH²Σ3s·(H²/12)(63/64) | **+1.81091%** (gap 1.4 × 10⁻¹⁶) |
+| wholly-inside cells | 24 |
+| KB: full count at 1 × 1 | −13.1685% |
+| convergence: impulse at NS = 4 / 8 / 12 | +0.179% / −0.398% / +0.065% |
+| circulation at NS = 4 / 8 / 12 | −1.24% / −1.67% / −1.53% |
+| uncovered axis strip (s < H/2) share of Γ / of P | 1.63% / 0.022% |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| A1 | full 8 × 8 impulse within ±0.3% | −0.398% | **DEAD** (by 0.1) |
+| A2 | full − rim-only = analytic interior term to 3 digits | equal to 1.4 × 10⁻¹⁶ | **LIT** |
+| A3 (mine) | analytic term "about +2.0%" | +1.81% | **AMBER** (no band was written; 10% off the estimate) |
+| KB | 1 × 1 rebuilds −13.17% | exact | **LIT** |
+
+**Rethink (A1 DEAD):**
+1. The interior was the whole story of v5's −2.2% → −0.4%: A2 is exact.
+2. The remaining −0.4% is the **8 × 8 sampling of the curved rim**. Refining the sub-grid swings it +0.18%, −0.40%, +0.07%: the same lattice effect as the cells, one level down. Its sign isn't fixed, it shrinks overall, and NS = 8 happens to be the worst of the three.
+3. **Circulation's −1.5% is a different, fixed cause:** the strip next to the axis (s < H/2) belongs to no cell. It holds 1.63% of Γ and only 0.022% of P. Γ + strip = +0.39%, −0.04%, +0.10%.
+4. **Trust level for this thread's counts:** impulse ±0.4% at 8 × 8 rim sampling (±0.1% at 12 × 12). Circulation needs the axis strip added (−1.6%) before comparing with exact.
+5. AMBER from v5 (interior centre counting) is now **LIT**.
+
+**Thread closing.**
+- **Cause:** the staircase rim. Cells are all-or-nothing, so the plain ball is 6% thin and 6% short, and carries 13.17% too little impulse.
+- **Cure:** cut-cell rims.
+- **Closed budget for the swirling ball in the narrow pipe:** built 0.6846 × 0.84 (wall 1 vs 2) × 0.98 (wall 2 vs open) = 0.5636 against 0.5650 measured on the part-filled ball. × 0.907 (grid) = 0.511 against 0.512 (shape fit) and 0.515 (moving ball, heart ruler).
+- **What it can't see:**
+  - every speed here is a t = 0 frame fit plus one moving-ball measurement on the staircase build; the part-filled ball was never run forward;
+  - the wall factors come from fits, not runs;
+  - the swirl half was never tested;
+  - the swirling ball's interior count was not done exactly.

@@ -1,0 +1,63 @@
+// ball_speed v6 rethink: convergence of the full sub-point count with NS (4, 12), plus the axis-strip share of circulation.
+// ball_speed v6: full sub-point impulse count (every cell sampled NS x NS, each sub-point at its own s) and the analytic interior term.
+// Built on v5's frac3.i13 functions (unchanged).
+I H <- 0.125
+I NZ <- 32
+I A <- 0.6
+I Z0 <- 1.0
+I PI <- 3.141592653589793
+def sn(I x, I t, I k, I acc) { if k > 12 { -> acc } I tt <- t * (0 - x * x) / ((2 * k) * (2 * k + 1)) -> sn(x, tt, k + 1, acc + tt) }
+def cs(I x, I t, I k, I acc) { if k > 12 { -> acc } I tt <- t * (0 - x * x) / ((2 * k - 1) * (2 * k)) -> cs(x, tt, k + 1, acc + tt) }
+def jx(I x) { if x < 0.3 { I x2 <- x * x  -> 1 / 3 - x2 / 30 + x2 * x2 / 840 - x2 * x2 * x2 / 45360 } -> sn(x, x, 1, x) / (x * x * x) - cs(x, 1, 1, 1) / (x * x) }
+def phi(I K, I r) { if K == 0 { -> 1 } -> jx(K * r) }
+def cfor(I K) { if K == 0 { -> 7.5 } -> 0.75 * K * K / (1 / (3 * jx(K)) - 1) }
+def nw(I x, I y, I k) { if k > 12 { -> y } -> nw(x, 0.5 * (y + x / y), k + 1) }
+def sqr(I x) { if x <= 0 { -> 0 } -> nw(x, 1 + x, 0) }
+I CF3 <- cfor(3)
+I PH31 <- phi(3, 1)
+def cf(I K) { if K == 3 { -> CF3 } -> cfor(K) }
+def p1(I K) { if K == 3 { -> PH31 } -> 1 }
+def eta(I K, I r) { -> (cf(K) / (A * A)) * phi(K, r) / p1(K) }
+def mx(I a, I b) { if a > b { -> a } -> b }
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+// 0 outside, 1 inside, 2 rim
+def kind(I s, I z) { I far <- (s + H / 2) * (s + H / 2) + (ab(z) + H / 2) * (ab(z) + H / 2)  if far < A * A { -> 1 }
+  I ns <- mx(s - H / 2, 0)  I nz <- mx(ab(z) - H / 2, 0)  if ns * ns + nz * nz >= A * A { -> 0 } -> 2 }
+// rim sums over sub-points: O = [sum eta, sum eta s, sum eta s^3]
+def rim(I K, I s, I z, I NS, I p, I O) { if p >= NS * NS { -> O } I q <- p % NS  I r <- (p - q) / NS
+  I ss <- s + (0 - 0.5 + (q + 0.5) / NS) * H  I zz <- z + (0 - 0.5 + (r + 0.5) / NS) * H  I d2 <- ss * ss + zz * zz
+  if d2 < A * A { I e <- eta(K, sqr(d2) / A)  O[0] <- O[0] + e  O[1] <- O[1] + e * ss  O[2] <- O[2] + e * ss * ss * ss } -> rim(K, s, z, NS, p + 1, O) }
+// cell value of eta and its counts. NS = 1: centre only (the staircase, whatever the kind)
+def cellO(I K, I s, I z, I NS) { I kd <- kind(s, z)  if kd == 0 { -> [0, 0, 0] }
+  if kd == 1 { I e <- eta(K, sqr(s * s + z * z) / A) -> [e, e * s, e * s * s * s] }
+  I O <- [0, 0, 0]  if K == 0 { O <- rimP(s, z, NS, 0, [0, 0, 0]) }  if K > 0 { O <- rim(K, s, z, NS, 0, [0, 0, 0]) } -> [O[0] / (NS * NS), O[1] / (NS * NS), O[2] / (NS * NS)] }
+// counts over the grid: G = H^2 sum (eta s), P = pi H^2 sum (eta s^3); acc = [G, P, rim cells]
+def cntw(I K, I M, I NS, I k, I acc) { if k >= M * NZ { -> acc } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I O <- cellO(K, s, z, NS)
+  acc[0] <- acc[0] + H * H * O[1]  acc[1] <- acc[1] + PI * H * H * O[2]  if kind(s, z) == 2 { acc[2] <- acc[2] + 1 } -> cntw(K, M, NS, k + 1, acc) }
+// the solver's field: eta half from cellO; swirl half as INIT_RING builds it (centre inside test): a K p, p = sp^2 g(r)
+def g(I K, I r) { -> (cf(K) / (K * K)) * (phi(K, r) / p1(K) - 1) }
+def bldx(I K, I M, I NS, I k, I X) { if k >= M * NZ { -> X } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I O <- cellO(K, s, z, NS)
+  X[k] <- O[0]  I r <- sqr(s * s + z * z) / A  if r < 1 { if K > 0 { X[M * NZ + k] <- A * K * (s / A) * (s / A) * g(K, r) } } -> bldx(K, M, NS, k + 1, X) }
+// every non-empty cell sampled: O = [G sum, P sum]
+def rimP(I s, I z, I NS, I p, I O) { if p >= NS * NS { -> O } I q <- p % NS  I r <- (p - q) / NS
+  I ss <- s + (0 - 0.5 + (q + 0.5) / NS) * H  I zz <- z + (0 - 0.5 + (r + 0.5) / NS) * H
+  if ss * ss + zz * zz < A * A { I e <- 7.5 / (A * A)  O[0] <- O[0] + e  O[1] <- O[1] + e * ss  O[2] <- O[2] + e * ss * ss * ss } -> rimP(s, z, NS, p + 1, O) }
+// K = 0: eta constant, no square root needed
+def cellF(I K, I s, I z, I NS) { if kind(s, z) == 0 { -> [0, 0, 0] } I O <- [0, 0, 0]  if K == 0 { O <- rimP(s, z, NS, 0, [0, 0, 0]) }  if K > 0 { O <- rim(K, s, z, NS, 0, [0, 0, 0]) } -> [O[0] / (NS * NS), O[1] / (NS * NS), O[2] / (NS * NS)] }
+def cntF(I K, I M, I NS, I k, I acc) { if k >= M * NZ { -> acc } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I O <- cellF(K, s, z, NS)
+  acc[0] <- acc[0] + H * H * O[1]  acc[1] <- acc[1] + PI * H * H * O[2] -> cntF(K, M, NS, k + 1, acc) }
+// analytic interior term for the plain ball: pi eta H^2 sum over wholly-inside cells of 3 s Var, Var = (H^2/12)(1 - 1/NS^2)
+def aint(I M, I NS, I k, I acc) { if k >= M * NZ { -> acc } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I add <- 0
+  if kind(s, z) == 1 { add <- 3 * s * (H * H / 12) * (1 - 1 / (NS * NS)) } -> aint(M, NS, k + 1, acc + add) }
+def ninside(I M, I k, I n) { if k >= M * NZ { -> n } I i <- (k - k % NZ) / NZ  I add <- 0  if kind((i + 1) * H, (k % NZ) * H - Z0) == 1 { add <- 1 } -> ninside(M, k + 1, n + add) }
+I EP0 <- 2 * PI * A * A * A
+I F4 <- cntF(0, 7, 4, 0, [0, 0])
+I F12 <- cntF(0, 7, 12, 0, [0, 0])
+I dP0_FULL4 <- F4[1] / EP0 - 1
+I dP0_FULL12 <- F12[1] / EP0 - 1
+I dG0_FULL4 <- F4[0] / 3 - 1
+I dG0_FULL12 <- F12[0] / 3 - 1
+// the strip next to the axis, s in [0, H/2], covered by no cell: its share of the exact circulation and impulse (plain ball, closed form in z)
+// G_strip = eta * int_{-a}^{a} int_0^{min(H/2, sqrt(a^2 - z^2))} s ds dz ~ eta (H/2)^2 / 2 * 2a (the strip is far narrower than the ball)
+I G_STRIP_SHARE <- (7.5 / (A * A)) * (H / 2) * (H / 2) / 2 * 2 * A / 3
+I P_STRIP_SHARE <- PI * (7.5 / (A * A)) * (H / 2) * (H / 2) * (H / 2) * (H / 2) / 4 * 2 * A / EP0

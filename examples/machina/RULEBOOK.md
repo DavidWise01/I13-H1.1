@@ -269,3 +269,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Default for every ball built on this grid: cut-cell (part-filled) rim.** Interior cells keep their centre value; rim cells average η over 8 × 8 sub-points. Cost ~26k steps per rim cell with constants cached (19 rim cells for a = 0.6, H = 0.125). It removes the rim bias at the source: plain ball 0.845 → 0.9695 at wall 2, swirling ball 0.512 → 0.565 at wall 1.
 - **Cache a formula's constants before evaluating it per sub-point.** Recomputing them doubled the per-cell cost (51.8k → 25.8k).
 - **Count impulse the way the claim needs it.** Centre-weighted and sub-point-weighted counts of the same field differed by 4 points (+1.98% vs −2.21%), enough to flip a call's sign.
+
+## v0+42 (2026-12-08), from ball_speed v5–v6
+- **Price a sampled build as (sub-points) × (measured steps per sub-point).** Swirling ball ≈ 400 steps per sub-point; plain ball ≈ 110 with the constant-η fast path. v5 would have priced at 2M, not 0.5M.
+- **Skip work the formula doesn't need:** a constant field needs no square root per sub-point (27k → 7k per cell).
+- **Sub-grid sampling has the same lattice effect as the grid.** Refining 4 → 8 → 12 swung the impulse error +0.18%, −0.40%, +0.07%. Quote a sampled count's error as a band from at least two sub-grid sizes, never one.
+- **The axis strip s < H/2 belongs to no cell:** add ~1.6% to a plain ball's circulation before comparing with exact (0.02% for impulse).
+- **Speed budgets are bound as one row per factor** (BS20–BS24), so "closed" can be re-checked.

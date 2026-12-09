@@ -80,3 +80,9 @@ S53 | ../ball_speed/frac3_run.out | ck | 7141783 | ball_speed v5
 S54 | ../ball_speed/frame7.out | ck | 5299730 | ball_speed v5
 S55 | ../ball_speed/tape.out | ck | 71574202 | ball_speed v5
 <!-- /SEAL -->
+<!-- SEAL -->
+S56 | ../ball_speed/frame.out | ck | 18448380 | ball_speed v1
+S57 | ../ball_speed/frame4.out | ck | 4251688 | ball_speed v1
+S58 | ../ball_speed/full_run.out | ck | 6342388 | ball_speed v6
+S59 | ../ball_speed/full_conv.out | ck | 4516191 | ball_speed v6
+<!-- /SEAL -->
