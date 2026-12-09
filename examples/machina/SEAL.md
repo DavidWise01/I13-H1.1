@@ -131,3 +131,12 @@ S86 | ../casimir/conv_2_31.out | ck | 2560538 | casimir v3
 S87 | ../link_audit/casimir3.out | ck | 219903035 | casimir v3
 S88 | ../link_audit/casimir3_kb.out | ck | 217945316 | casimir v3
 <!-- /SEAL -->
+<!-- SEAL -->
+S89 | ../psi_mms/orders2.out | ck | 12857957 | psi_mms v1
+S90 | ../psi_mms/mms2B_31.out | ck | 1392673 | psi_mms v1
+S91 | ../psi_mms/mms2B_7.out | ck | 1265276 | psi_mms v1
+S92 | ../psi_mms/mmsB_0_15.out | ck | 1925550 | psi_mms v1
+S93 | ../psi_mms/mmsB_0_7.out | ck | 1876862 | psi_mms v1
+S94 | ../link_audit/psi_mms.out | ck | 16015048 | psi_mms v1
+S95 | ../link_audit/psi_mms_kb.out | ck | 16013543 | psi_mms v1
+<!-- /SEAL -->

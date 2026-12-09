@@ -344,3 +344,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Price what the program does, not the routine it calls.** Field evaluation and error loops with series trig per node can cost as much as the solve. Price them from a measured small grid.
 - **Treat the 8M-per-program cap as a wall.** Any program projected above 7M is split or slimmed before launch.
 - **Tabulate separable fields.** f(s) once per row and Z(z) once per column, not trig at every node.
+
+## v0+54 (2026-12-09), from psi_mms v1
+- **Admission control works when it's code.** `launch()` projected 31×64 at 3.64M and 5.51M; measured 3.22M and 4.61M (0.89×, 0.84×). Project from measured parts: per-node work ×(M·NZ ratio), DFT loops ×(M·NH·NZ ratio).
+- **A "generated" header exempts the program but not its template.** A number typed into a generator's template string is a hand copy. Before binding, read every literal in a generated program's template, or extend handcopy.py to scan generator .py files for decimals of 10+ digits.
+- **The ψ solve is second order (2.00 on 15→31).** Trust its ψ to O(h²) for fields regular at the axis; expect order ~0.7 where a field breaks the axis condition.

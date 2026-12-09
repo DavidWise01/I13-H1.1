@@ -1,0 +1,9 @@
+{"name": "psi_mms thread (PM rows, v0 + v1)",
+ "rows": ["PM1","PM2","PM3","PM4","PM5","PM6","PM7","PM8"],
+ "sources": {"E7": ["../psi_mms/mmsB_0_7.out","EMAX"], "E15": ["../psi_mms/mmsB_0_15.out","EMAX"], "E31": ["../psi_mms/mms2B_31.out","EMAX"],
+             "E7N": ["../psi_mms/mms2B_7.out","EMAX"]},
+ "links": [["P1", "X_E15 / X_E31", "4.0118", "0.0001", "finer-pair error ratio re-read from the runner files (order 2 = 4)"],
+           ["P2", "X_E7 / X_E15", "3.8588", "0.0001", "coarser-pair error ratio re-read from the runner files"],
+           ["P3", "X_E7N - X_E7", "0", "0", "the tabulated rebuild and v0 agree bitwise at 7x16"],
+           ["P4", "V_PM1 - V_PM3 - V_PM4", "0", "0.000000000001", "the asymptotic gap is the difference of the two orders"],
+           ["P5", "V_PM3 - V_PM5 - V_PM6", "0", "0.000000000001", "the known-bad gap is the difference of the orders on the same pair"]]}

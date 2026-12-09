@@ -1,0 +1,50 @@
+// chain_tool: psi_mms thread (PM rows, v0 + v1) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_PM1 <- 2.0042620763124632
+I B_PM1 <- 2.00
+I OK_PM1 <- ok(V_PM1, B_PM1, 0.5 / 100)
+I V_PM2 <- 2.02851150859847
+I B_PM2 <- 2.03
+I OK_PM2 <- ok(V_PM2, B_PM2, 0.5 / 100)
+I V_PM3 <- 1.9481418723043835
+I B_PM3 <- 1.95
+I OK_PM3 <- ok(V_PM3, B_PM3, 0.5 / 100)
+I V_PM4 <- 0.05612020400807971
+I B_PM4 <- 0.06
+I OK_PM4 <- ok(V_PM4, B_PM4, 0.5 / 100)
+I V_PM5 <- 0.7121247764068834
+I B_PM5 <- 0.71
+I OK_PM5 <- ok(V_PM5, B_PM5, 0.5 / 100)
+I V_PM6 <- 1.2360170958975
+I B_PM6 <- 1.24
+I OK_PM6 <- ok(V_PM6, B_PM6, 0.5 / 100)
+I V_PM7 <- 0.0043607067013344825
+I B_PM7 <- 0.00436070670133448
+I OK_PM7 <- ok(V_PM7, B_PM7, 0.5 / 100000000000000000)
+I V_PM8 <- 0.625
+I B_PM8 <- 0.625
+I OK_PM8 <- ok(V_PM8, B_PM8, 0.5 / 1000)
+I X_E7 <- 0.0043607067013344825
+I X_E15 <- 0.0011300762242860696
+I X_E31 <- 0.0002816856568688686
+I X_E7N <- 0.0043607067013344825
+// P1: finer-pair error ratio re-read from the runner files (order 2 = 4)
+I LK_P1 <- X_E15 / X_E31
+I OK_L_P1 <- ok(LK_P1, 4.0118, 0.0001)
+// P2: coarser-pair error ratio re-read from the runner files
+I LK_P2 <- X_E7 / X_E15
+I OK_L_P2 <- ok(LK_P2, 3.8588, 0.0001)
+// P3: the tabulated rebuild and v0 agree bitwise at 7x16
+I LK_P3 <- X_E7N - X_E7
+I OK_L_P3 <- ok(LK_P3, 0, 0)
+// P4: the asymptotic gap is the difference of the two orders
+I LK_P4 <- V_PM1 - V_PM3 - V_PM4
+I OK_L_P4 <- ok(LK_P4, 0, 0.000000000001)
+// P5: the known-bad gap is the difference of the orders on the same pair
+I LK_P5 <- V_PM3 - V_PM5 - V_PM6
+I OK_L_P5 <- ok(LK_P5, 0, 0.000000000001)
+I A_ALL <- OK_PM1 + OK_PM2 + OK_PM3 + OK_PM4 + OK_PM5 + OK_PM6 + OK_PM7 + OK_PM8
+I A_OF <- 8
+I B_ALL <- OK_L_P1 + OK_L_P2 + OK_L_P3 + OK_L_P4 + OK_L_P5
+I B_OF <- 5

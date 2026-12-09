@@ -119,3 +119,47 @@ Both stencils are second-order consistent for smooth ψ, and the discrete operat
 - 31×64: A ≈ 4.1M, B ≈ 4–8M (possibly split).
 - Guard and seals ≈ 1.1M.
 - **Hard stop 11M, guard included. Compute is refused past 9.9M.**
+
+## v1 result, 2026-12-09
+
+### Admission control (mms2_ledger.json)
+
+| program | projected | measured | measured / projected |
+|---|---|---|---|
+| tabulated A 7×16 | (v0's 276,180) | 104,465 | 0.38: tabulation cut it to a third |
+| tabulated B 7×16 | (v0's 311,934) | 132,482 | 0.42 |
+| no-solve probe, setup | 30,000 / 35,000 | 52,007 / 45,692 | 1.73 / 1.31: guesses, used only to split the projection |
+| **A 31×64** | **3,635,817** | **3,224,699** | **0.89** |
+| **B 31×64** | **5,505,380** | **4,606,017** | **0.84** |
+
+- Q5 (projections within ±25%): **LIT** for both 31×64 programs. Both are under the 7M cap, so no split was needed.
+- The launch helper would have refused either program had its projection crossed 7M, or the turn crossed 11M.
+
+### Results
+
+| call | result | stamp |
+|---|---|---|
+| C0: tabulated 7×16 reproduces v0 bitwise | 0.0043607067013344825 = 0.0043607067013344825 | LIT, DEFINITIONAL |
+| Q1: max-error order 15 → 31 in [1.8, 2.2] | **2.004** (error 1.1301e-3 → 2.8169e-4, ratio 4.012) | **LIT** |
+| Q2: RMS order 15 → 31 | **2.029** | LIT |
+| Q3: the two pairs agree within 0.3 | 1.948 → 2.004, gap **0.056**. The coarse pair is just short of asymptotic, and the order rises toward 2. | LIT |
+| known-bad (v0, coarse pair) | 0.712, 1.24 orders below smooth | LIT (unchanged) |
+| error location, 31×64 | s = 0.625, the same interior point on every grid | LIT |
+| size | max error 9.5e-4 of max ψ at 31×64 | (reading) |
+
+### Verdict
+**The ψ solve is second-order convergent**, on both grid pairs, for a field that obeys the axis condition. Every thread's ψ carries an O(h²) error. At the 15×32 grid most threads use, that is about 0.4% of max ψ for a field this smooth. It's sharper-featured for a real ring, where the error scales with the field's fourth derivatives. A ψ that breaks the axis condition degrades to order ~0.7, and the error pins at the axis. The test sees the difference.
+
+### Process
+- orders2.i13 first ran with ψ's maximum **typed in by hand** (0.2955490240086855). The program header marked it "generated", so the guard's scan would have let it through.
+- It was caught by reading the generator before binding, replaced with a value copied by program from mmsB_0_15.out, and re-run (11,764 steps).
+- The gap: a "generated" header exempts a whole program, but the generator's own template can still carry a typed number. Fix recorded in RULEBOOK v0+54.
+
+### Binding
+- Rows PM1–PM8 and links P1–P5. Chain: 8/8 rows, 5/5 links.
+- Known-bad: one digit of the finer-pair order breaks PM1 and P4.
+- Seals S89–S95; M20 is the thread page.
+
+### Spend
+- Check and probes 0.33M; 31×64 7.83M; orders 2 × 11.8k.
+- Compute total **8.19M**, plus the guard (below), against an 11M stop.
