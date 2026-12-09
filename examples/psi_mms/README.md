@@ -93,3 +93,29 @@ Both stencils are second-order consistent for smooth ψ, and the discrete operat
 **Recorded, not bound.**
 - These rows are not bound this turn: the guard's ~1M would deepen an overrun the stop was meant to prevent.
 - The orders are in orders.out, the runner outputs are kept, and binding goes with the 31×64 rerun.
+
+## v1 call, 2026-12-09, written before any run: finish the finer pair, rebuilt to fit
+
+### Corrections to the brief, before pricing
+1. **The scaling is ×65, not ×8.** "×8 on the solve part" is per halving. 7×16 → 31×64 is two halvings, and the DFT loops scale with M·NH·NZ: 7·9·16 = 1,008 → 31·33·64 = 65,472. Per-node work (field, source, error) scales with M·NZ, ×17.7. A projection from 7×16 must split the cost into these two parts.
+2. **What the digit check proves.** The tabulated field computes the same floating-point operations in the same order: F[i] = s·s − s·s·s and Z[j] = fz(j·h), multiplied per node. So the max error **must** be bitwise identical to v0's 4.3607067013344825e-3. That validates the rewrite, not the physics, and it is DEFINITIONAL as a physics check.
+
+### Admission control (RULEBOOK v0+53, now in code: `launch()` in mms2.py)
+- Every program is launched with a projected cost. `launch()` refuses if spent + projected + guard (1.1M) > 11M, or if projected > 7M.
+- Projections come from measurements:
+  - **A at 31×64 (field + forward DFT):** v0's measured A_31 = 6,676,890 minus its trig overhead. The overhead is measured at 7×16 as A_old − A_new and scaled ×17.7 to 31×64.
+  - **B at 31×64 (tridiagonal + inverse + error):** measure the per-node part at 7×16 with a no-solve program (tables + error only). Then solve part = B_new(7) − per-node part; project as solve × 65 + per-node × 17.7 + library setup.
+- If projected B > 7M, B is **split** before launch: B1 (tridiagonal, output the transformed solution) and B2 (inverse + error).
+
+### Calls
+- C0: tabulated 7×16 reproduces v0's EMAX bitwise. DEFINITIONAL; it gates the rest.
+- Q1: smooth max-error order on 15 → 31 in [1.8, 2.2]. DEAD below 1.8.
+- Q2: smooth mean-square order on 15 → 31 in [1.8, 2.2].
+- Q3: orders on 7 → 15 (1.948) and 15 → 31 agree within 0.3.
+- Q5: each projection lands within ±25% of the measured cost (tests the admission control itself).
+
+### Price
+- Check run ≈ 0.25M; no-solve probe ≈ 0.02M.
+- 31×64: A ≈ 4.1M, B ≈ 4–8M (possibly split).
+- Guard and seals ≈ 1.1M.
+- **Hard stop 11M, guard included. Compute is refused past 9.9M.**
