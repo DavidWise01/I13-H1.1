@@ -150,3 +150,33 @@
 
 ### Spend
 - Snapshots 189,055 + 4 × ~190k ≈ 0.95M; combine 484; guard: below.
+
+## v2 call, 2026-12-09, written before any run: name the clock's share (all 21 moments)
+
+### Prior check
+`prior.py --own helicity "time stepper's share" "heun error" "clock's share" "all 21 snapshots"`: 0 hits outside this thread. ring_wide's Heun O(dt²) energy drift at ν = 0 is a different quantity and condition.
+
+### First principles: three corrections to the brief
+1. **e2w isn't needed.** v1 showed Σ G·e2w/s = Σ s·η·e2(G) exactly (self-adjointness). So dHd/dt = 2ν·Σ s·η·e2(G) and dC2/dt = 2ν·Σ s·G·e2(G) share one operator, e2(G), which roughly halves the cost per snapshot.
+   - **Identity check (must hold to every digit):** at snapshot 0 the e2-only helicity rate reproduces v1's RHD₀ = −18.62245002731509, and its C2 rate reproduces RC2₀.
+2. **The brief's magnitude guess (1e-4 of the loss) was too small. I'm correcting it before the data can.**
+   - Grid-scale friction rate λ ≈ ν·4/h² ≈ 2.6 per unit time, so λ·dt ≈ 0.1.
+   - Heun's amplification 1 − x + x²/2 against e⁻ˣ (x = 2λdt for a quadratic) errs by ~x³/6 per step on those modes; over 20 steps that's ~1e-3–1e-2 of their share of the loss.
+   - **Call: |R| = 0.01–0.1% of the loss.**
+   - **Sign:** Heun's factor sits above e⁻ˣ, so the grid under-damps. The measured loss should be *smaller* than the integrated friction, so **R = (Δ − ∫rate)/|Δ| > 0 for both**. (v1's 5-point residuals were negative, but quadrature-dominated.)
+3. **Quadrature uncertainty, done properly.**
+   - With 21 points (h = dt = 0.04), estimate Simpson's error by Richardson: Q₂₁ = |S₂₁ − S₁₁|/15, where S₁₁ uses every other sample (h = 0.08). The brief's "~600×" is Simpson's h⁴ scaling, 5⁴ = 625; the Richardson estimate measures it rather than assuming it.
+   - The brief's "every fifth sample reproduces ~1%" recomputes v1 from the same numbers. It's kept as a **control** (it must equal v1's Q to every digit), not as the known-bad.
+
+### Calls
+- C1: the identity check above, to every printed digit.
+- C2: Q₂₁ ≤ 0.005% of each loss, so a 0.01% residual becomes nameable.
+- C3: |R_C2| and |R_Hd| lie in [0.01%, 0.1%] of their losses, **and exceed Q₂₁**.
+- C4: R > 0 for both (Heun under-damps).
+- C5: R_C2 and R_Hd have the same sign (shared operator).
+- If C4 fails, my Heun sign argument is wrong for this setup, and I'll find out why.
+
+### Price (launch(); snapshot 0 e2-only first as the probe)
+- Probe ≈ 0.1M; the 16 new snapshots in two programs of 8, ≈ 0.8M each, projected from the probe.
+- Combine ≈ 0.01M; guard ≈ 0.75M.
+- **≈ 2.5M in total, against 3.8M briefed. Hard stop 4.5M.**
