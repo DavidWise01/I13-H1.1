@@ -256,3 +256,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+38 (2026-12-08), from ball_speed v2
 - **Probe the most expensive unit, not the first one.** v2 probed the plain-Hill count (φ = 1, 24k steps) and re-priced the issue at 0.35M; the swirling-ball counts evaluate a sine series in every cell and the run cost 1.19M. A probe prices only the unit it ran.
 - **A grid error can be alignment-locked.** Before calling a discretization error "random" or "shrinks with H", move the object by half a cell and count again (ball_speed D1: −13.2% → −0.8%).
+
+## v0+39 (2026-12-08), from ball_speed v3
+- **A confirmed prediction doesn't confirm its explanation.** v3 confirmed v2's speed prediction to 1.5 points, while the row-by-row count killed v2's stated reason (the shift adds a row; it doesn't fix the rim). Before writing "because", count the thing the "because" names.
+- **Bit-equality is the wrong test for "repeats to the digit" in floats.** KB1 matched to 9 significant digits and failed `==` on z − z0 rounding. Use `dg` at the stated digits.
