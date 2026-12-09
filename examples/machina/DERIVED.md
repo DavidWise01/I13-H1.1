@@ -44,6 +44,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | NR1–NR10 swirl ceiling | ns_review/ceiling.i13 and spike.i13 (tape snapshots copied by program; the spike is planted inside I-13) | none | ns_review N1–N5 |
 | NR11–NR18 sign map | ns_review/signmap.i13 (tape snapshots 0 and 5 copied by program; the planted node is set inside I-13) | none | ns_review N6–N10 |
 | NR19–NR28 origin of the negatives | ns_review/origin.i13 (tape snapshots 0..5 copied by program) | none | ns_review N11–N15 |
+| NR29–NR38 outflow vs inflow | ns_review/psi0 (solver's own Poisson, two programs) and outflow.i13 (snapshots 0, 1 and psi copied by program) | none | ns_review N16–N20 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.

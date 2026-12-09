@@ -320,3 +320,49 @@ The mirrored run priced above **cannot discriminate**. The solver is symmetric u
 | KB (brief) | flip the sign of u: the outflow and inflow counts swap exactly. *Flag:* this swap is guaranteed by construction, so it checks the code path, not the physics. |
 
 **Price:** ψ in two programs, projected 0.6M each (probe the first, re-price at 1.5×), plus the analysis at about 0.1M (3 literal arrays, about 54k). **1.3M.** Stop 2.0M, guard 0.4M.
+
+### v0+4 results · 2026-12-09 (ψ 210,614 + 301,409; analysis 278,894 = **1.86× its 150k projection**, a deviation, see below; total 790,917 against the 1.3M price)
+
+The velocity sign calibrated itself: the raw ∂ψ/∂s/s on the axis inside the ball is +1.73, along travel, so SGN = +1.
+
+The support at snapshot 0 has 11 edge nodes:
+
+- Front half (j > 8): 5, all outflow.
+- Rear and top: 6, of which 5 are inflow. The one outflow node is at the top (3, 8), where the lab-frame u·n is near 0 (the equator of a moving surface).
+
+| node (i, j) | distance to edge | nearest edge | stage-1 advective push | viscous push | G after step 1 |
+|---|---|---|---|---|---|
+| (0, 3) | 1 | inflow | −2.22e-2 | +7.4e-3 | −4.4e-4 |
+| (1, 3) | 1 | inflow | −2.48e-2 | +1.43e-2 | −3.2e-4 |
+| (2, 2) | 2 | inflow | 0 (stage 2) | 0 | −6.8e-7 |
+| (2, 3) | 1 | inflow | −6.7e-3 | 0 | −2.2e-4 |
+| (2, 4) | 1 | inflow | −1.05e-1 | +7.2e-2 | **−1.06e-3** |
+| (3, 3) | 2 | inflow | 0 (stage 2) | 0 | −7.7e-6 |
+| (3, 4) | 1 | inflow | −2.24e-2 | 0 | −7.7e-4 |
+| (3, 5) "both" | 1 | inflow | −1.31e-1 | +1.20e-1 | −3.4e-4 |
+| (4, 4) | 2 | inflow | 0 (stage 2) | 0 | −7.5e-6 |
+| (4, 5) | 1 | inflow | −6.2e-3 | 0 | −2.1e-4 |
+| (5, 5) | 2 | inflow | 0 (stage 2) | 0 | −1.3e-6 |
+
+| call | measured | stamp |
+|---|---|---|
+| O1 (brief) all 11 adjacent to an outflow edge | **0** | **DEAD** |
+| O1b (brief) nearest edge is outflow for all 11 | **0** | **DEAD** |
+| O2 (brief) the "both" node is adjacent to outflow | 0 | **DEAD** |
+| O3 (brief) outflow share about half | 6 of 11 = 0.545 | **LIT** |
+| **O4 (counter-call) at least 9 of 11 nearest an inflow edge** | **11 of 11** | **LIT** |
+| O5 every distance-1 negative: advection pushes down and beats viscosity | 7 of 7 | **LIT** |
+| O6 front-half edges are outflow (material surface) | 5 of 5 | **LIT** |
+| KB flipping u swaps the classes | 11 ↔ 0 exactly | **LIT** (by construction) |
+
+**What it says.** The first-principles reading worked out before the run is right, and the brief's (mine from last turn) is wrong. Every first negative sits next to a lab-frame **inflow** edge.
+
+- At the 7 nodes that touch the ball, the stage-1 advective push is negative and beats viscosity's smoothing. The central stencil reads the ball's positive G *downstream*, while the true upstream value is 0.
+- The other 4 are second-stage spill, 2 cells out, at roughly 1e-6 to 1e-5.
+- In the ball's frame this inflow side is the rear, which is why "born at the rear" (v0+3) held while "outflow" died. The same place gets opposite names in the two frames.
+
+**Deviation.** The analysis cost 1.86× its projection: I priced the edge scans once and ran them twice (true and flipped u), with 224 reads per negative each time. That crosses the 1.5× re-pricing rule. No further launch followed this turn, and the next brief is re-priced with it in mind: about 25k steps per negative-node scan pair.
+
+**Rethink on O1/O2 (house rule).** My v0+3 mechanism said "carried out of its support at the rear, in the ball's frame". The grid has no ball frame. Its stencil sees lab-frame velocities, and the undershoot is decided by which neighbour the central difference reads. The right statement: **a central difference applied where the flow enters a sharp-edged region reads the downstream value, and overshoots below the upstream 0.** That is a local, frame-specific mechanism. It is now measured (O4, O5), not AMBER.
+
+Bound: NR29–NR38 (three DEAD, all brief calls), links N16–N20 (20/20 in the chain). Tamper caught (OK_NR34, OK_L_N17, OK_L_N18). Seals S140–S145. RULEBOOK v0+65.

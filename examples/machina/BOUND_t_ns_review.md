@@ -33,3 +33,15 @@ NR26 | ns_review v0+3 D3: front-only negatives at snapshot 5 (called 1) | ../ns_
 NR27 | ns_review v0+3 D4: known-bad, reach n instead of 2n, unreachable negatives at snapshot 3 | ../ns_review/origin.out | KNE_3 | dg | 13 | LIT | ns_review v0+3
 NR28 | ns_review v0+3: negatives at snapshot 5 reachable from both edges | ../ns_review/origin.out | BO_5 | dg | 3 | LIT | ns_review v0+3
 <!-- /ROWS -->
+<!-- ROWS -->
+NR29 | ns_review v0+4: velocity sign calibration (1 = psi_s/s points along travel on the axis inside the ball) | ../ns_review/outflow.out | SGN | dg | 1 | LIT | ns_review v0+4
+NR30 | ns_review v0+4 O3: share of support-edge nodes with lab-frame outflow (u.n > 0) | ../ns_review/outflow.out | OUTSHARE | dg | 0.545 | LIT | ns_review v0+4
+NR31 | ns_review v0+4 O6: share of front-half edge nodes with outflow (material surface check) | ../ns_review/outflow.out | FRONTOUT | dg | 1 | LIT | ns_review v0+4
+NR32 | ns_review v0+4 O1: step-1 negatives adjacent to an outflow edge node (brief: all 11) | ../ns_review/outflow.out | ADJOUT | dg | 0 | DEAD | ns_review v0+4
+NR33 | ns_review v0+4 O1b: step-1 negatives whose nearest edge is outflow only (brief: all 11) | ../ns_review/outflow.out | OUTONLY | dg | 0 | DEAD | ns_review v0+4
+NR34 | ns_review v0+4 O4: step-1 negatives whose nearest edge is inflow only (counter-call: at least 9) | ../ns_review/outflow.out | INONLY | dg | 11 | LIT | ns_review v0+4
+NR35 | ns_review v0+4 O2: the step-1 'both' node adjacent to outflow (brief: 1) | ../ns_review/outflow.out | BOTHNODE_ADJOUT | dg | 0 | DEAD | ns_review v0+4
+NR36 | ns_review v0+4 O5: distance-1 negatives whose stage-1 advective push is negative and beats viscosity | ../ns_review/outflow.out | ADVWIN | dg | 7 | LIT | ns_review v0+4
+NR37 | ns_review v0+4 KB: sign of u flipped, outflow-only count (must equal the true inflow-only count) | ../ns_review/outflow.out | KB_OUTONLY | dg | 11 | LIT | ns_review v0+4
+NR38 | ns_review v0+4: step-1 negatives found | ../ns_review/outflow.out | NNEG1 | dg | 11 | LIT | ns_review v0+4
+<!-- /ROWS -->

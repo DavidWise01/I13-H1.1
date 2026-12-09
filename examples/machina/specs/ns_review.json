@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+3)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+4)",
  "rows": [
   "NR1",
   "NR2",
@@ -28,7 +28,17 @@
   "NR25",
   "NR26",
   "NR27",
-  "NR28"
+  "NR28",
+  "NR29",
+  "NR30",
+  "NR31",
+  "NR32",
+  "NR33",
+  "NR34",
+  "NR35",
+  "NR36",
+  "NR37",
+  "NR38"
  ],
  "sources": {
   "GX0": [
@@ -142,6 +152,30 @@
   "SMNEG": [
    "../ns_review/signmap.out",
    "NNEG"
+  ],
+  "ON1": [
+   "../ns_review/origin.out",
+   "NNEG_1"
+  ],
+  "BN": [
+   "../ns_review/outflow.out",
+   "BOTHNEAR"
+  ],
+  "AW": [
+   "../ns_review/outflow.out",
+   "ADVWIN"
+  ],
+  "D1": [
+   "../ns_review/outflow.out",
+   "DIST1"
+  ],
+  "NOE": [
+   "../ns_review/outflow.out",
+   "NOUTE"
+  ],
+  "NED": [
+   "../ns_review/outflow.out",
+   "NEDGE"
   ]
  },
  "links": [
@@ -249,6 +283,41 @@
    "0",
    "0",
    "last turn's 37 'rear' = 34 rear-only + 3 reachable from both"
+  ],
+  [
+   "N16",
+   "V_NR38 - X_ON1",
+   "0",
+   "0",
+   "the same 11 step-1 negatives as the origin program"
+  ],
+  [
+   "N17",
+   "V_NR33 + V_NR34 + X_BN - V_NR38",
+   "0",
+   "0",
+   "outflow-only, inflow-only and tied partition the 11"
+  ],
+  [
+   "N18",
+   "V_NR37 - V_NR34",
+   "0",
+   "0",
+   "flipping u swaps the classes exactly (code-path check, by construction)"
+  ],
+  [
+   "N19",
+   "X_AW - X_D1",
+   "0",
+   "0",
+   "every distance-1 negative: advection pushes down and beats viscosity"
+  ],
+  [
+   "N20",
+   "X_NOE / X_NED - V_NR30",
+   "0",
+   "0.0005",
+   "outflow share recomputed from counts"
   ]
  ]
 }
