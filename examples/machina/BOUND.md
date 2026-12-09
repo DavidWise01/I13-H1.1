@@ -205,3 +205,19 @@ BS6 | ball speed: speed gain from the shift | ../ball_speed/frame5.out | SPEED_G
 BS7 | ball speed: impulse gain from the shift (the prediction) | ../ball_speed/frame5.out | IMPULSE_GAIN | dg | 1.142 | LIT | ball_speed v3
 <!-- /ROWS -->
 - The F5 prediction (+5.1%) is (1 + BS2)/(1 + BS1) − 1 = 0.0513; it is arithmetic on two bound rows, not its own output key.
+
+## Ball speed: part-filled rims and the tape (BS8–BS19), 2026-12-08
+<!-- ROWS -->
+BS8 | ball speed v4: staircase rim radius 0.6, impulse vs exact | ../ball_speed/scan.out | dP_R0 | dg | -0.1317 | LIT | ball_speed v4 R1
+BS9 | ball speed v4: rim radius 0.6313 (5 cells join), impulse vs exact | ../ball_speed/scan.out | dP_R4 | dg | 0.3201 | LIT | ball_speed v4 R1
+BS10 | ball speed v4: rim radius 0.6391 (4 more), impulse vs exact | ../ball_speed/scan.out | dP_R5 | dg | 0.6910 | LIT | ball_speed v4 R1
+BS11 | ball speed v4: part-filled plain ball, centre-weighted impulse | ../ball_speed/frac_run.out | dP_FRAC8 | dg | 0.0198 | LIT | ball_speed v4
+BS12 | ball speed v4: known-bad, centre-only sampling rebuilds the staircase | ../ball_speed/frac_run.out | dP_KB_CENTRE_ONLY | dg | -0.1317 | LIT | ball_speed v4
+BS13 | ball speed v4: part-filled plain ball, frame speed at wall 2 | ../ball_speed/frame6.out | V_FRAC | dg | 0.9695 | LIT | ball_speed v4
+BS14 | ball speed v4: part-filled plain ball, outline residual | ../ball_speed/frame6.out | RES_FRAC | dg | 0.0119 | LIT | ball_speed v4
+BS15 | ball speed v5: part-filled swirling ball, impulse (sub-point s) | ../ball_speed/frac3_run.out | dP3_RIM8 | dg | -0.0079 | LIT | ball_speed v5
+BS16 | ball speed v5: known-bad, centre-only rebuilds the swirling staircase | ../ball_speed/frac3_run.out | dP3_KB_CENTRE | dg | -0.0872 | LIT | ball_speed v5
+BS17 | ball speed v5: part-filled swirling ball, frame speed at wall 1 | ../ball_speed/frame7.out | V_RIM | dg | 0.565 | LIT | ball_speed v5
+BS18 | ball speed v5: grid factor for the swirling ball (staircase / part-filled) | ../ball_speed/tape.out | GRID_FACTOR_SWIRL | dg | 0.907 | LIT | ball_speed v5
+BS19 | ball speed v5: moving ball's impulse, max residual after quadratic trend | ../ball_speed/tape.out | RES_MAX | dg | 0.0001 | LIT | ball_speed v5 B
+<!-- /ROWS -->

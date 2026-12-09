@@ -72,3 +72,11 @@ S47 | ../ball_speed/count_shift.out | ck | 1317143 | ball_speed v2
 S48 | ../ball_speed/frame5.out | ck | 6632624 | ball_speed v3
 S49 | ../ball_speed/count_fullcell.out | ck | 1403647 | ball_speed v3
 <!-- /SEAL -->
+<!-- SEAL -->
+S50 | ../ball_speed/scan.out | ck | 5946131 | ball_speed v4
+S51 | ../ball_speed/frac_run.out | ck | 5130289 | ball_speed v4
+S52 | ../ball_speed/frame6.out | ck | 3542823 | ball_speed v4
+S53 | ../ball_speed/frac3_run.out | ck | 7141783 | ball_speed v5
+S54 | ../ball_speed/frame7.out | ck | 5299730 | ball_speed v5
+S55 | ../ball_speed/tape.out | ck | 71574202 | ball_speed v5
+<!-- /SEAL -->
