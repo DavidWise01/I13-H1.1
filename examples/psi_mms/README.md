@@ -50,3 +50,46 @@ Both stencils are second-order consistent for smooth ψ, and the discrete operat
 - Guard: ~1.0M.
 - **≈ 11.8M in total. Hard stop 12.5M including the guard**, so compute stops at 11.4M.
 - If the 31×64 forward program alone costs more than 5M (prices off by >20%), the known-bad runs on 7 only, its order goes AMBER, and the reason is recorded.
+
+## v0 result, 2026-12-09
+
+### What ran (runner outputs kept: mmsA_K_M.out, mmsB_K_M.out; orders.out)
+
+| field | grid | max error | where (s) | mean square error | ψ max | steps (A + B) |
+|---|---|---|---|---|---|---|
+| smooth | 7×16 | 4.3607e-3 | 0.625 (interior) | 2.8198e-6 | 0.2931 | 588,114 |
+| smooth | 15×32 | 1.1301e-3 | 0.625 (interior) | 1.6013e-7 | 0.2955 | 2,840,759 |
+| known-bad | 7×16 | 3.6717e-2 | **0.125 (first node off the axis)** | 2.1103e-4 | 0.5002 | 586,467 |
+| known-bad | 15×32 | 2.2413e-2 | **0.0625 (first node off the axis)** | 6.3505e-5 | 0.5002 | 2,833,662 |
+| smooth | 31×64 | **not obtained**: forward program 6,676,890; the second program hit the 8M cap | | | | 6,676,890 + 8,000,000 (failed) |
+
+### Orders, 7 → 15 (computed in I-13, orders.out)
+
+| call | measured | stamp |
+|---|---|---|
+| Q1: smooth max order on 15 → 31 in [1.8, 2.2] | **not measured** (31 failed). On 7 → 15: **1.948** | AMBER: one pair only |
+| Q2: smooth RMS order | 7 → 15: **2.069** | AMBER: one pair only |
+| Q3: asymptotic check (two pairs agree within 0.3) | not measurable | not run |
+| KB: known-bad order ≤ 1.5, clearly below smooth | max **0.712**, RMS 0.866; gap to smooth **1.24 orders**; the error sits at the first node off the axis on both grids | LIT |
+| Q4: smooth error peaks in the interior, not at the axis | s = 0.625 on both grids | LIT |
+
+- **Reading.** On the one pair measured, the ψ solve converges at second order on a regular field, and it can see the axis condition: an irregular field drops 1.24 orders, with its error pinned at the first node off the axis.
+- Order 2 against order 0 is unmistakable even on one pair, so the solve is **not** flawed in the "doesn't converge" sense. The [1.8, 2.2] band on the finer pair, which the call needed, is still open.
+
+### Failure: the hard stop was broken. Spend 21.53M against a 12.5M stop (72% over)
+
+**What happened.**
+- The 7×16 run cost 0.59M against 0.13M priced, and 15×32 cost 2.84M against 1.03M.
+- I launched 31×64 without projecting it from those measured numbers.
+- Its forward program cost 6.68M, and the second program exceeded the 8M-per-program cap. That burned 8M and returned nothing.
+- The stop check ran only *after* each second program, so it never got the chance to fire.
+
+**Rethink, from scratch.**
+1. **The price basis was wrong.** I priced the bare ψ solve. This test also evaluates the manufactured field and its error at every node through series trig: five calls per node at ~150–300 steps each, scaling with M·NZ. At 15×32 that overhead was as large as the solve itself (1.8M); at 31×64 it pushed the second program past the cap. My claim "~4M each, under the cap" was true only of the bare solve.
+2. **The stop was in the wrong place.** A stop must project the *next* launch from the last measured cost: 2.84M × 8 ≈ 23M, which crosses the ceiling, so don't launch. A tally checked after the fact can only report the damage.
+3. **The cap is a second wall.** Any program projected above ~7M must be split or slimmed **before** launch, not discovered by failure.
+4. **The 31×64 grid was feasible if built right.** Z(z) is separable, so tabulate it once per j (NZ values) and f(s) once per i (M values). The field and error then cost O(M·NZ) multiplications with no trig. Projection: the bare solve's ~4.1M + 4.1M per program, plus about 0.05M. Both programs fit under the cap.
+
+**Recorded, not bound.**
+- These rows are not bound this turn: the guard's ~1M would deepen an overrun the stop was meant to prevent.
+- The orders are in orders.out, the runner outputs are kept, and binding goes with the 31×64 rerun.

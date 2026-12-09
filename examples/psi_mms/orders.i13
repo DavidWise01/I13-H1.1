@@ -1,0 +1,19 @@
+// psi_mms v0: generated, orders from mmsB_K_M.out (values copied by program)
+I EMAX_0_7 <- 0.0043607067013344825
+I EMS_0_7 <- 0.0000028198203205252194
+I EMAX_0_15 <- 0.0011300762242860696
+I EMS_0_15 <- 0.0000001601254505627947
+I EMAX_1_7 <- 0.036716909344040566
+I EMS_1_7 <- 0.0002110342832089641
+I EMAX_1_15 <- 0.02241275268252163
+I EMS_1_15 <- 0.00006350532953935703
+def ath(I y, I y2, I k, I n) { if k >= n { -> 0 } -> y / (2 * k + 1) + ath(y * y2, y2, k + 1, n) }
+def lnr(I r) { I y <- (r - 1) / (r + 1) -> 2 * ath(y, y * y, 0, 80) }
+I LN2 <- lnr(2)
+I R_MAX_S <- EMAX_0_7 / EMAX_0_15
+I O_MAX_S <- lnr(R_MAX_S) / LN2
+I O_RMS_S <- lnr(EMS_0_7 / EMS_0_15) / (2 * LN2)
+I R_MAX_KB <- EMAX_1_7 / EMAX_1_15
+I O_MAX_KB <- lnr(R_MAX_KB) / LN2
+I O_RMS_KB <- lnr(EMS_1_7 / EMS_1_15) / (2 * LN2)
+I GAP <- O_MAX_S - O_MAX_KB

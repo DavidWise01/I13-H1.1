@@ -338,3 +338,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A ghost-row J of two fields proportional along the row is zero.** The tilting term J(G, G/s²) never leaks.
 - **Test fields can carry symmetries the scheme doesn't.** Check a family for s ↔ 1−s symmetry before reading totals across rows.
 - **A series written with a repeated recursive call is exponential.** I-13 refused it at compile time this turn; write the tail call once.
+
+## v0+53 (2026-12-09), from psi_mms v0: the hard stop failed (21.5M against 12.5M)
+- **Project the next launch before it starts.** Take next cost = last measured cost × the scaling of the unit (M·NH·NZ for a ψ solve, ×8 per halving). Do not launch if spent + projected + guard > the stop. A tally checked after a program finishes is a report, not a stop.
+- **Price what the program does, not the routine it calls.** Field evaluation and error loops with series trig per node can cost as much as the solve. Price them from a measured small grid.
+- **Treat the 8M-per-program cap as a wall.** Any program projected above 7M is split or slimmed before launch.
+- **Tabulate separable fields.** f(s) once per row and Z(z) once per column, not trig at every node.
