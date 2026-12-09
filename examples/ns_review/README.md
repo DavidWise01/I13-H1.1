@@ -69,3 +69,8 @@ The Poiseuille numbers above were measured in Node, not I-13. They measure what 
 - **Known-bad:** the same snapshots in reverse time order must show increases.
 - **prior.py:** "maximum principle", "swirl ceiling", "max|G|" and "Lamb-Oseen" have 0 hits outside this thread. keep_spinning recorded the peak swirl only at the start and end (0.771 → 0.195), so per-snapshot monotonicity is new.
 - **Price:** about 21 × 224 values and one comparison chain, well under 1M VM steps, with no regeneration.
+
+## v0 correction · 2026-12-09 (appended; v0 above is left as written)
+
+- Row 2 is misdated. The table gives "2026-08-22 → now". `git log` shows `examples/navier_stokes/` entered this repo in **e181f9b on 2026-12-05**, with 192 lines added. The 2026-08-22 date belongs to the I13-H1.1 witness commit cited in the oasis cross-reference, a different thing; I conflated the two.
+- Caught while building the ad's history chart, which had first used an estimated 900 lines for that bar. The chart now uses the measured 192, and this review commit's measured 71.
