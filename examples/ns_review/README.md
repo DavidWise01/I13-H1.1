@@ -129,3 +129,31 @@ The top of max G sits at node 72 at the start and node 75 at the end: the same r
 Bound: NR1–NR10 (two DEAD), links N1–N5 (5/5), tamper known-bad caught (OK_NR1, OK_L_N1), seals S126–S131. RULEBOOK v0+62.
 
 **Next, priced (not run):** where does the negative swirl sit? Map the sign of G on snapshot 5 (224 nodes, about 15k steps) and test the kink explanation. The undershoot should hug the ball's edge, the ψ = 0 contour, and not the axis or the wall.
+
+## v0+2 · 2026-12-09 · where is the negative swirl? Pre-registration (written before any run)
+
+**Ambiguity, flagged and decided (CONTINUANCE).** The brief offers two edges: the ψ = 0 contour (needs the ψ solve, about 2.3M) or the cheap route. I take the cheap route with a better edge than "where G = 0 at snapshot 0". The ball moves about 0.75 cells by snapshot 5, so a snapshot-0 edge would be off by most of a cell.
+
+The edge used: the boundary of G's own support at snapshot 5, "inside" = G > 1e-3 × max G. First principles for why that is the ball: G is carried with the fluid (plus slow smearing), and it starts as G ∝ ψ inside the ball and 0 outside. The region where G > 0 is therefore the fluid that started inside, which is the ball. The ψ = 0 check stays priced for later.
+
+**Flag on the brief's known-bad.** η is **not** under a maximum principle. Its equation has a source, the swirl-tilting term J(G, G/s²)/s, so negative η can be physical. A bigger η ripple would therefore be consistent with the kink story but cannot prove it.
+
+I keep the η test as asked, labelled "consistent / inconsistent", and add a detector known-bad that must make noise. This follows RULEBOOK v0+62: plant where the detector looks.
+
+**Detector known-bad.** −0.001 is planted (inside I-13) at the axis row, i = 0, j = 25, half a period from the ball. The band test must count it **outside** the 2-cell band, and the axis-row count must rise by 1.
+
+**Calls (snapshot 5 unless stated; z is periodic, so "toward" uses the periodic difference):**
+
+| call | statement |
+|---|---|
+| E1 | every node with G < 0 is within Chebyshev distance 2 of an inside node (NOUT = 0) |
+| E2 | no node with G < 0 on the axis row (i = 0) or the wall row (i = 6) |
+| E3 | the most negative node is 1 or 2 cells from the inside set (just outside the edge) |
+| E4 | the most negative node is on the travel side: its j is ahead of the j of max G (dj > 0, periodic) |
+| E5 | snapshot 0 has no G < 0 (control: the undershoot is made by the run, not the start) |
+| E6 (consistency) | η's relative undershoot, min η / max η, is larger than G's (0.0025 / 0.25 ≈ 1%) |
+| E7 (known-bad) | the planted axis node gives NOUT + 1 and NAX + 1 |
+
+**Price, corrected before the run.** The brief's 15k left out the literals: 2 snapshots × 448 values × about 48 steps = 43k (RULEBOOK v0+57), plus about 25 neighbour reads per negative node and 3 full counting passes. Projection: **250k**. Stop 0.6M, guard 0.2M.
+
+**Also emitted:** the sign map of G at snapshot 5, as per-row bit masks computed in I-13, printed by Python as characters only.
