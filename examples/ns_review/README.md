@@ -95,3 +95,12 @@ The Poiseuille numbers above were measured in Node, not I-13. They measure what 
 | C6 (AMBER guess) | max u_φ = max G/s falls too, since friction outweighs spin-up here; ratio of end to start below 1 | measured; not covered by the principle |
 
 **Price:** 21 × 3 scans of 224 nodes plus one spike scan, about 64 scans. helicity v4 cost about 8.6k steps per scan, so the projection is **0.65M**. Stop 1.5M, guard 0.5M.
+
+### v0+1 deviation, pre-registered before the fix run (after the main run, 508,664 steps)
+
+C5's known-bad stayed silent. The +0.01 went to node k = 3·NZ + 16, whose G is far below the snapshot's maximum, so the "spiked" max of snapshot 10 was unchanged (SPIKE10 = GX_10). That is a design fault in the known-bad, not evidence about the flow.
+
+- **Rethink:** a spike tests the ceiling only if it lands on the top node.
+- **Fix run C5b:** plant +0.01 at the argmax node of snapshot 10 (found inside I-13). It must give a rise from 9 to 10, since GX_9 − GX_10 = 0.0049 < 0.01.
+- **Also measured:** G at the old spike node, to show why C5 missed.
+- **Price:** snapshots 9 and 10 only, 4 scans, about 50k.
