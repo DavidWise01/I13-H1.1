@@ -256,3 +256,30 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 - **Every row's rim stops at 4 cells (edge 0.5625 < a = 0.6) in both alignments.** So the thin rim, which v2 credited for the shortfall, is the same in both. What the shift changes is **length**: the aligned staircase is 6% short of the sphere along the axis; the shifted one is 4% long. Both are 6% thin.
 - So the shifted ball isn't the right ball either. It's a long, thin ball whose extra length restores the impulse. Its outline matches a sphere worse, which is why S2 and S4 died: the fit's sphere no longer traces a streamline as cleanly.
 - **Corrected reading:** the 13% shortfall is the staircase being both thin (radius rounds down to 4.5H) and short (length rounds down to 9 rows). The half-cell shift fixes the length, not the thinness. v2's "the equatorial rows lose 0.3H" is true in both alignments and is not what the shift changes. **v2 reading 3: DEAD as written, replaced by this.**
+
+## v4 call (2026-12-08): a grid ball that carries the true impulse on purpose
+**Brief:** (a) scale the plain field by 1/0.8683 (arithmetic only); (b) keep the strength and choose the rim radius whose staircase carries 2πa³; solve and fit (b).
+
+**Flag 1, first principles, before running: (b) has no solution on this grid.** Impulse on the grid is P = πηH⁵·Σk³ over cell centres (s = kH) inside the rim, so it changes only when a cell centre crosses the rim. Distances² of cell centres from the ball's centre, in units of H², are (i+1)² + j². Between R = 0.6 (23.04 H²) and 0.66 (27.88 H²) the only values are 25 and 26:
+- at 25 (R just above 0.625) five cells enter together: (5,0), (4,±3), (3,±4), adding Σk³ = 125 + 128 + 54 = 307;
+- the aligned ball has Σk³ = 590 (P = 1.1784); the target 2πa³ needs ≈ 679.5.
+- So the staircase jumps from **−13.2% straight to about +32%**, with nothing in between. The brief's "radius lands at 0.62–0.66" is DEAD before running. The scan runs anyway, as the known-bad: it must show exactly these steps.
+
+**Flag 2:** "speed follows impulse" was measured at a nearly fixed size (v3). A bigger rim makes a bigger ball, and a Hill ball of radius R with the same η moves at U = ηR²/7.5. So even a matching radius would test size and impulse together, not impulse alone.
+
+**Replacement (CONTINUANCE): (c) a fraction-weighted rim.** Keep R = a = 0.6, z0 = 1.0, and give each cell η = (C/a²)·f, where f is the fraction of the cell (8 × 8 sub-points) inside the sphere. That is the cut-cell (volume-fraction) initialisation: the outline stays the true sphere, and the impulse comes out near exact without moving the rim. Built in I-13, solved with the solver's own Poisson routine (M = 15, wall 2), fit on the sphere r = a about z0 = 1.0, as in v1/v3.
+
+**(a), arithmetic only:** the problem is linear in C, so the staircase scaled by 1/0.8683 reads 0.8452/0.8683 = **0.9734** at wall 2. Not a measurement.
+
+**Calls:**
+
+| # | call |
+|---|---|
+| R1 | radius scan R = 0.6 … 0.66 in H/16: P takes **exactly two values**, −13.17% and ≈ +32%, the jump between 0.625 and 0.6328 |
+| C1 | fraction-weighted ball: P within **±2%** of 2πa³; Γ within ±2% of 3 |
+| C2 | its frame speed at wall 2: **0.95–0.99** (≈ 0.98 × speed-follows-impulse) |
+| C3 | outline residual **< 3%** (the outline is the true sphere again; v1 aligned was 2.4%) |
+| C4 | speed within 2 points of (P_c/P_exact) × 0.976 (0.976 = wall-2 factor, v1: 0.845/0.8683) |
+| KB | the same build with 1 × 1 sub-points (centre only) must reproduce the staircase: P −13.17% at 4 digits (`dg`) |
+
+**Cost:** scan 8 × ~24k ≈ 0.2M; I-13 fraction build + counts ~0.3M (priced on a probe of the costly unit: the rim cells); solve 1.03M; fit ~0.2M. **≈ 1.7M.**
