@@ -280,3 +280,15 @@ Snapshot-0 support, by row (j range, count): i = 0: 4–12 (9) · i = 1: 4–12 
 **Test that would settle it (priced, not run):** the same counter on the tape played on a ball moving the other way. Mirror z → −z at snapshot 0 and re-run 5 steps (about 11M). The birth side must flip to the new rear.
 
 Bound: NR19–NR28 (one DEAD), links N11–N15 (15/15 in the chain). Tamper caught (OK_NR25, OK_L_N13, OK_L_N15). Seals S136–S139. RULEBOOK v0+64.
+
+### v0+3 note on the priced test (appended the same day)
+
+The mirrored run priced above **cannot discriminate**. The solver is symmetric under z → −z (central stencils, Arakawa's J), so a mirrored start gives the mirrored run, up to rounding, whatever the mechanism. It would test the code's symmetry, which sawtooth v1 already used as a known-bad with static mirrors. I withdraw it.
+
+**The discriminating test:** the outflow mechanism predicts that the first negatives sit next to edge nodes where the flow leaves the support (u·n > 0), not merely "at the rear".
+
+- Solve ψ at snapshot 0 with the solver's own Poisson routine.
+- At every support-edge node, take the outward normal velocity from ψ.
+- Check that each of the 11 step-1 negatives is adjacent to an outflow edge node.
+- **Known-bad:** the same test with the sign of u flipped must fail.
+- **Price:** one ψ solve (about 1.1M) plus the edge pass, so about **1.3M**.
