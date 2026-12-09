@@ -1,0 +1,27 @@
+// ball_speed v3 rethink: cells per row (radial count) for the aligned (z0 = 1.0) and shifted (z0 = 1.0625) staircase, H = 0.125, a = 0.6.
+I H <- 0.125
+I A <- 0.6
+def nrow(I z, I i, I n) { I s <- (i + 1) * H  if s * s + z * z >= A * A { -> n } -> nrow(z, i + 1, n + 1) }
+def rows(I zc, I j, I O, I q) { if j > 12 { -> O } I z <- j * H - zc  I n <- 0  if z * z < A * A { n <- nrow(z, 0, 0) } O[q] <- n -> rows(zc, j + 1, O, q + 1) }
+I ALIGNED <- rows(1.0, 4, [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], 0)
+I SHIFTED <- rows(1.0625, 4, [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], 0)
+I ZSPAN_ALIGNED_EDGE <- 0.5 + H / 2
+I ZSPAN_SHIFTED_EDGE <- 0.5625 + H / 2
+I AL0 <- ALIGNED[0]
+I AL1 <- ALIGNED[1]
+I AL2 <- ALIGNED[2]
+I AL3 <- ALIGNED[3]
+I AL4 <- ALIGNED[4]
+I AL5 <- ALIGNED[5]
+I AL6 <- ALIGNED[6]
+I AL7 <- ALIGNED[7]
+I AL8 <- ALIGNED[8]
+I SH0 <- SHIFTED[0]
+I SH1 <- SHIFTED[1]
+I SH2 <- SHIFTED[2]
+I SH3 <- SHIFTED[3]
+I SH4 <- SHIFTED[4]
+I SH5 <- SHIFTED[5]
+I SH6 <- SHIFTED[6]
+I SH7 <- SHIFTED[7]
+I SH8 <- SHIFTED[8]

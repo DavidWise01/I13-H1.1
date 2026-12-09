@@ -1,0 +1,36 @@
+// ball_speed v3 KB1: same count with the centre moved a FULL cell (z0 = 1.125). Same alignment as z0 = 1.0: must repeat -13.17%.
+// ball_speed v2: count the staircase ball's spin. Field built here by the solver's own inside test (r < a on cell centres
+// s_i = (i+1)h, z_j = j h); circulation G = h^2 sum eta s, impulse P = pi h^2 sum eta s^3, volume V = 2 pi h^2 sum s.
+// Exact: 1-D Simpson integrals in r. No psi solve.
+I PI <- 3.141592653589793
+I A <- 0.6
+I Z0 <- 1.125
+def sn(I x, I t, I k, I acc) { if k > 12 { -> acc } I tt <- t * (0 - x * x) / ((2 * k) * (2 * k + 1)) -> sn(x, tt, k + 1, acc + tt) }
+def cs(I x, I t, I k, I acc) { if k > 12 { -> acc } I tt <- t * (0 - x * x) / ((2 * k - 1) * (2 * k)) -> cs(x, tt, k + 1, acc + tt) }
+def jx(I x) { if x < 0.3 { I x2 <- x * x  -> 1 / 3 - x2 / 30 + x2 * x2 / 840 - x2 * x2 * x2 / 45360 } -> sn(x, x, 1, x) / (x * x * x) - cs(x, 1, 1, 1) / (x * x) }
+def phi(I K, I r) { if K == 0 { -> 1 } -> jx(K * r) }
+def cfor(I K) { if K == 0 { -> 7.5 } -> 0.75 * K * K / (1 / (3 * jx(K)) - 1) }
+def nw(I x, I y, I k) { if k > 12 { -> y } -> nw(x, 0.5 * (y + x / y), k + 1) }
+def sqr(I x) { if x <= 0 { -> 0 } -> nw(x, 1 + x, 0) }
+def eta(I K, I r) { -> (cfor(K) / (A * A)) * phi(K, r) / phi(K, 1) }
+// staircase count: K, rim radius R (inside test), cell size h, NI radial cells, NJ rows; acc = [G, P, V, cells]
+def cnt(I K, I R, I h, I NI, I NJ, I k, I acc) { if k >= NI * NJ { -> acc }
+  I i <- (k - k % NJ) / NJ  I s <- (i + 1) * h  I z <- (k % NJ) * h - Z0  I r2 <- s * s + z * z
+  if r2 >= R * R { -> cnt(K, R, h, NI, NJ, k + 1, acc) }
+  I e <- eta(K, sqr(r2) / A)
+  acc[0] <- acc[0] + h * h * e * s  acc[1] <- acc[1] + PI * h * h * e * s * s * s  acc[2] <- acc[2] + 2 * PI * h * h * s  acc[3] <- acc[3] + 1
+  -> cnt(K, R, h, NI, NJ, k + 1, acc) }
+def pw(I r, I w) { if w == 0 { -> 1 } -> r * pw(r, w - 1) }
+// exact: Simpson on r in [0, a], N intervals; weight r^w
+def simp(I K, I w, I n, I N, I acc) { if n > N { -> acc } I r <- A * n / N  I f <- phi(K, n / N) * pw(r, w)
+  I c <- 2  if n % 2 == 1 { c <- 4 }  if n == 0 { c <- 1 }  if n == N { c <- 1 } -> simp(K, w, n + 1, N, acc + c * f) }
+def exG(I K) { -> 2 * (cfor(K) / (A * A * phi(K, 1))) * simp(K, 2, 0, 200, 0) * (A / 200) / 3 }
+def exP(I K) { -> (4 * PI / 3) * (cfor(K) / (A * A * phi(K, 1))) * simp(K, 4, 0, 200, 0) * (A / 200) / 3 }
+I EP0 <- 2 * PI * A * A * A
+I EG0 <- 2 * 7.5 * A / 3
+I Q <- cnt(0, A, 0.125, 7, 32, 0, [0, 0, 0, 0])
+I dG0_FULL <- Q[0] / EG0 - 1
+I dP0_FULL <- Q[1] / EP0 - 1
+I N_FULL <- Q[3]
+I MATCH_V2 <- 0
+if dP0_FULL == 0 - 0.1316854221524033 { MATCH_V2 <- 1 }

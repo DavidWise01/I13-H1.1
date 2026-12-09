@@ -1,0 +1,23 @@
+RUN OK · 3087 step(s) · peak stack 28 · call depth 13
+H = 0.125
+A = 0.6
+ZSPAN_ALIGNED_EDGE = 0.5625
+ZSPAN_SHIFTED_EDGE = 0.625
+AL0 = 2
+AL1 = 3
+AL2 = 4
+AL3 = 4
+AL4 = 4
+AL5 = 4
+AL6 = 4
+AL7 = 3
+AL8 = 2
+SH0 = 1
+SH1 = 3
+SH2 = 4
+SH3 = 4
+SH4 = 4
+SH5 = 4
+SH6 = 4
+SH7 = 4
+SH8 = 3

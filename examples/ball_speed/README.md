@@ -223,3 +223,36 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 | KB2 (brief) | if V comes back near 0.845 (≤ 0.88), the count doesn't set the speed and the weakness is in the solve |
 
 **Cost:** I-13 init ~0.03M, ψ solve **1.03M** (the expensive unit, priced in v1), fit ~0.12M, KB1 count ~0.025M. **≈ 1.2M.**
+
+## v3 result (2026-12-08)
+**Runs:** I-13 init of the shifted field (180,547 steps; 32 cells inside, η = 20.833 = 7.5/a², swirl 0), ψ solve (1,026,655), fit `frame5.i13` (346,520), KB1 count `count_fullcell.i13` (23,628), rethink `rows.i13` (3,087). **Total 1.58M** (priced 1.2M; the init cost 0.18M, not 0.03M, and the fit carried a regression field and a wrong-centre check).
+
+| quantity | value |
+|---|---|
+| regression: v1 field (z0 = 1.0) re-fit | **0.8452** (v1: 0.845) |
+| **V, shifted ball (z0 = 1.0625), wall 2** | **0.9529** |
+| outline residual / ψ range | 4.99% |
+| free-constant V′, k / range | 0.9074, 3.50% |
+| speed gain V/0.8452 | **1.1275** |
+| impulse gain from the v2 counts | 1.1424 (predicted V 0.9655) |
+| gap | **−1.49 points** |
+| shifted field read on a sphere at the old centre | 0.9435 |
+| KB1: count at z0 = 1.125 | −13.1685422% (v2: −13.1685422%; differs at the 10th digit, float rounding of z − z0) |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| S1 | V in 0.94–0.99 | 0.953 | **LIT** |
+| S2 | residual < 3% | 4.99% | **DEAD** |
+| S3 | speed gain within 2 points of impulse gain | −1.49 points | **LIT** |
+| S4 (mine) | free-constant V′ within 0.03 of V | 0.046 apart | **DEAD** |
+| KB1 | full-cell count repeats −13.17% "to the digit" | equal to 9 significant digits; bit-equality test failed on rounding | **LIT** (9 digits) |
+| KB2 | V ≤ 0.88 would put the weakness in the solve | 0.953: silent, as it should be | **LIT** (didn't fire) |
+
+**"Count = cause": AMBER → LIT.** Moving the ball half a cell raised its impulse by 14.2% and its speed by 12.7%. The solve adds no weakness of its own beyond 1.5 points.
+
+**Rethink (S2/S4 DEAD) and a correction to v2 reading 3.** `rows.i13` counts cells per row:
+- aligned (z0 = 1.0): rows 2, 3, 4, 4, 4, 4, 4, 3, 2: **9 rows, 30 cells**, span z0 ± 0.5625;
+- shifted (z0 = 1.0625): rows 1, 3, 4, 4, 4, 4, 4, 4, 3, 1: **10 rows, 32 cells**, span z0 ± 0.625.
+- **Every row's rim stops at 4 cells (edge 0.5625 < a = 0.6) in both alignments.** So the thin rim, which v2 credited for the shortfall, is the same in both. What the shift changes is **length**: the aligned staircase is 6% short of the sphere along the axis; the shifted one is 4% long. Both are 6% thin.
+- So the shifted ball isn't the right ball either. It's a long, thin ball whose extra length restores the impulse. Its outline matches a sphere worse, which is why S2 and S4 died: the fit's sphere no longer traces a streamline as cleanly.
+- **Corrected reading:** the 13% shortfall is the staircase being both thin (radius rounds down to 4.5H) and short (length rounds down to 9 rows). The half-cell shift fixes the length, not the thinness. v2's "the equatorial rows lose 0.3H" is true in both alignments and is not what the shift changes. **v2 reading 3: DEAD as written, replaced by this.**
