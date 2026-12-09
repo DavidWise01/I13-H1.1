@@ -86,3 +86,9 @@ S57 | ../ball_speed/frame4.out | ck | 4251688 | ball_speed v1
 S58 | ../ball_speed/full_run.out | ck | 6342388 | ball_speed v6
 S59 | ../ball_speed/full_conv.out | ck | 4516191 | ball_speed v6
 <!-- /SEAL -->
+<!-- SEAL -->
+S60 | ../sawtooth/breathe_run.out | ck | 263808768 | sawtooth v0
+S61 | ../sawtooth/lean_run.out | ck | 135488897 | sawtooth v1
+S62 | ../wake/wake_run.out | ck | 195352160 | wake v0
+S63 | ../wake/radial.out | ck | 4284525 | wake v0
+<!-- /SEAL -->

@@ -235,3 +235,15 @@ BS27 | counting: known-bad, full count at 1x1 rebuilds the staircase | ../ball_s
 BS28 | counting: plain ball, full 12x12 sub-point impulse vs exact | ../ball_speed/full_conv.out | dP0_FULL12 | dg | 0.0007 | LIT | ball_speed v6
 <!-- /ROWS -->
 - The budget closes as BS24 against BS17 (0.5636 vs 0.565) and BS24 x BS18 against BS20 (0.511 vs 0.512). The wall factors 0.84 = BS20/BS21 and 0.98 = BS22/BS23 are arithmetic on bound rows.
+
+## Sawtooth and wake (SW1–SW8), 2026-12-08
+<!-- ROWS -->
+SW1 | sawtooth: the lone ball's core doesn't breathe (period-5 amplitude of core radius) | ../sawtooth/breathe_run.out | A5_R | dg | 0.0002 | LIT | sawtooth v0
+SW2 | sawtooth: known-bad, planted 3% breathing is detected | ../sawtooth/breathe_run.out | A5_RPL | dg | 0.0313 | LIT | sawtooth v0
+SW3 | sawtooth: peak ruler wobbles over 6x the p = 2 centroid ruler | ../sawtooth/breathe_run.out | RATIO_PEAK_OVER_P2 | dg | 6.13 | LIT | sawtooth v0
+SW4 | sawtooth: core axial skewness at step 20 (tail behind) | ../sawtooth/lean_run.out | G20 | dg | -0.1619 | LIT | sawtooth v1
+SW5 | sawtooth: known-bad, mirrored snapshot flips skewness (sum) | ../sawtooth/lean_run.out | KB_SUM20 | dg | 0.000000 | LIT | sawtooth v1
+SW6 | wake: total circulation drop over 20 steps (axis loss) | ../wake/wake_run.out | W3_G_DROP | dg | -0.1578 | LIT | wake v0
+SW7 | wake: fractional circulation share behind the centroid at step 20 | ../wake/wake_run.out | SHARE_FRAC_END | dg | 0.4737 | LIT | wake v0
+SW8 | wake: inner band (s <= 0.25) share behind the centroid at step 20 | ../wake/radial.out | X2_INNER20 | dg | 0.4478 | LIT | wake v0
+<!-- /ROWS -->

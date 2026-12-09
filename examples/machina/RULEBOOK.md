@@ -283,3 +283,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A meter chosen after two others died on the same data is AMBER before it runs.** Write that down in the call.
 - **Planted known-bads take their per-snapshot factors as parameters.** Recomputing a sine series per cell cost 236k per snapshot instead of 58k.
 - **Mirror known-bads mirror about a row or half-row line,** so rows map onto rows and the flip is exact (10⁻¹⁶), not interpolated.
+
+## v0+44 (2026-12-08), from wake v0
+- **A share split at the centroid measures mean against median, not the size of a tail.** A tail behind pulls the mean back, so less than half the mass lies behind it. Both the brief and I read "share behind the centroid" as "amount in the tail" and called the wrong sign (W2, X2, X3). To measure the tail itself, split at a point that doesn't move with the tail: the median, or the built shape's centre carried at the measured speed.
+- **Check a brief's totals against the record before calling them.** "Circulation falls like impulse (0.4%)" contradicted circulation v1 (15.7% axis loss); the run gave 15.78%.
+- **Fractional cut rows are the default for every split meter** (wake share, front/back halves, per-ring splits). Whole-row splits sawtooth (5.5× here).
