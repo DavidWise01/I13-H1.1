@@ -1,0 +1,75 @@
+{
+ "name": "runners thread (L rows; agree rows L10, L11b, L12 not re-read: they count 30 keys)",
+ "rows": [
+  "L0a",
+  "L0b",
+  "L2",
+  "L6a",
+  "L6b",
+  "L13a",
+  "L13b",
+  "L13c",
+  "L13d",
+  "L13e",
+  "L14a",
+  "L14b",
+  "L14k"
+ ],
+ "sources": {
+  "HYB60_END": [
+   "hybrid60.out",
+   "END_TICK"
+  ],
+  "CLK60_END": [
+   "clock60.out",
+   "END_TICK"
+  ]
+ },
+ "consts": {
+  "TICK_CAP": "116"
+ },
+ "links": [
+  [
+   "R1",
+   "V_L13a - V_L13b",
+   "0",
+   "0",
+   "hybrid and clock trade logs hash the same"
+  ],
+  [
+   "R2",
+   "V_L13b - V_L13c",
+   "0",
+   "0",
+   "clock and tick trade logs hash the same"
+  ],
+  [
+   "R3",
+   "V_L14a - V_L14k",
+   "6",
+   "0",
+   "the wall-priced model beats its known-bad by 6 of 7"
+  ],
+  [
+   "R4",
+   "V_L13e - K_TICK_CAP",
+   "0",
+   "0",
+   "plain ticking ran to its cap of 116 (the cap typed in tick60.i13)"
+  ],
+  [
+   "R5",
+   "V_L13d - V_L13a",
+   "211190588",
+   "0",
+   "the 61-cell hash differs from the 60-cell one: the hash sees the board"
+  ],
+  [
+   "R6",
+   "V_L13e - X_HYB60_END",
+   "60",
+   "0",
+   "plain ticks run 60 ticks past the hybrid's stop (116 vs 56)"
+  ]
+ ]
+}

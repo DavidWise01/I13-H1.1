@@ -27,3 +27,122 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | circulation GAMMA_GRID (unbound) | = ball_speed G3_H (same field, same sum) | cross-thread identity | C7a–b |
 | SW6 wake Γ drop | = 1 − CB3 (same tape) | cross-thread identity | ball_line L8 |
 | WB2 tail growth | WB3 + FLUX_T | none | ball_line L9 |
+
+## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
+Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.
+**Limit:** the scan can't see short rounded factors (BS24's 0.84, 0.98), which look like ordinary constants.
+**Totals:** 111 typed values in 20 programs: 102 exact (one of them a regression target equal to its own output), 7 exact up to sign, **2 truncated** (frame5.i13 at the 17th significant digit, error ~2 × 10⁻¹⁸; peak75.i13 at 11 digits, error 2.5 × 10⁻¹²), 0 untraced.
+
+| program | line | typed | traced to | status |
+|---|---|---|---|---|
+| `frac3_run.i13` (ball_speed) | 40 | 0.9291318779305948 | ball_speed/tape.out EP3 | exact |
+| `frac3_run.i13` (ball_speed) | 41 | 2.348657225433704 | ball_speed/count_run.out EG3 | exact |
+| `frame.i13` (ball_speed) | 56 | 0.6846107927679497 | ball_speed/speed.out U_FREE_SPACE | exact |
+| `frame4.i13` (ball_speed) | 48 | 0.6846107927679497 | ball_speed/speed.out U_FREE_SPACE | exact |
+| `frame4.i13` (ball_speed) | 49 | 0.6846107927679497 | ball_speed/speed.out U_FREE_SPACE | exact |
+| `frame5.i13` (ball_speed) | 38 | 0.0080609733675733 | ball_speed/count_shift.out dP0_SHIFT | TRUNCATED (0.0080609733675733 vs -0.008060973367573276) |
+| `frame5.i13` (ball_speed) | 38 | 0.1316854221524033 | ball_speed/count_run.out dP0_H | exact (as 0 − x) |
+| `frame6.i13` (ball_speed) | 33 | 0.0197637257752598 | ball_speed/frac_run.out dP_FRAC8 | exact |
+| `frame7.i13` (ball_speed) | 37 | 0.0078903222857372 | ball_speed/frac3_run.out dP3_RIM8 | exact (as 0 − x) |
+| `frame7.i13` (ball_speed) | 37 | 0.0871749228509038 | ball_speed/frac3_run.out dP3_KB_CENTRE | exact (as 0 − x) |
+| `tape.i13` (ball_speed) | 47 | 0.9291318779305948 | ball_speed/frac3_run.out EP3 | exact |
+| `tape.i13` (ball_speed) | 94 | 0.6846107927679497 | ball_speed/speed.out U_FREE_SPACE | exact |
+| `tape.i13` (ball_speed) | 95 | 0.5124372146509185 | ball_speed/frame.out V_K3_WALL1 | exact |
+| `tape.i13` (ball_speed) | 95 | 0.5650260896007322 | ball_speed/frame7.out V_RIM | exact |
+| `axis.i13` (circulation) | 41 | 0.9946727739430371 | circulation/budget.out AXIS_SHARE | exact |
+| `axis.i13` (circulation) | 45 | 0.3035468567207591 | keep_spinning/core12.out SIGMA_BACK_0 | exact |
+| `axis.i13` (circulation) | 45 | 0.4091823085979506 | keep_spinning/pair_anal.out R_BACK_0 | exact |
+| `axis.i13` (circulation) | 46 | 0.2859464188393953 | keep_spinning/law.out SIGMA_20 | exact |
+| `axis.i13` (circulation) | 46 | 0.4665704919417058 | keep_spinning/pair_anal.out R_LONE_END | exact |
+| `axis.i13` (circulation) | 47 | 0.3035468567207591 | keep_spinning/core12.out SIGMA_BACK_0 | exact |
+| `axis.i13` (circulation) | 47 | 0.4191574388288359 | keep_spinning/law.out R_CORE_0 | exact |
+| `axis.i13` (circulation) | 48 | 0.2859464188393953 | keep_spinning/law.out SIGMA_20 | exact |
+| `axis.i13` (circulation) | 48 | 0.403945340347695 | keep_spinning/law.out R_CORE_20 | exact |
+| `budget.i13` (circulation) | 51 | 0.8421815574227769 | keep_spinning/rad12.out G_LONE_20_VS_0 | exact |
+| `core12.i13` (keep_spinning) | 91 | 0.0004433953472781 | keep_spinning/rad12.out DRIFT_SE1 | exact |
+| `core12.i13` (keep_spinning) | 92 | 0.0001956052837051 | keep_spinning/reg12.out FULL_SE2 | exact |
+| `core12.i13` (keep_spinning) | 93 | 0.9583680523338424 | keep_spinning/reg12.out FULL_G_RATIO_20 | exact |
+| `core75.i13` (keep_spinning) | 95 | 0.0000556153737234 | keep_spinning/heart75a.out P1_SE1 | exact |
+| `core75.i13` (keep_spinning) | 96 | 0.0000606748866501 | keep_spinning/heart75a.out P1_SE2 | exact |
+| `core75.i13` (keep_spinning) | 97 | 0.9910376317258048 | keep_spinning/rad75.out G_RATIO_20 | exact |
+| `fix29.i13` (keep_spinning) | 3 | 0.4213882814626012 | keep_spinning/rad75.out G_PAIR_20_VS_0 | exact |
+| `fix29.i13` (keep_spinning) | 4 | 0.4222427117853431 | keep_spinning/rad12.out G_PAIR_20_VS_0 | exact |
+| `fix29.i13` (keep_spinning) | 7 | 0.8421815574227769 | circulation/budget.out GAMMA_20_VS_0 | exact |
+| `heart12a.i13` (keep_spinning) | 89 | 0.0049606577629888 | keep_spinning/reg12.out FULL_DRIFT1 | exact |
+| `heart12a.i13` (keep_spinning) | 90 | 0.0095704004679962 | keep_spinning/reg12.out FULL_DRIFT2 | exact |
+| `heart12a.i13` (keep_spinning) | 92 | 9.427159189275901 | keep_spinning/reg12.out KB_MOVE2_IN_SE | exact |
+| `heart75a.i13` (keep_spinning) | 88 | 0.0006097696553086 | keep_spinning/cen75.out CGR1 | exact |
+| `heart75a.i13` (keep_spinning) | 89 | 0.0007781933679416 | keep_spinning/cen75.out CGR2 | exact |
+| `heart_combine.i13` (keep_spinning) | 7 | 0.0001335457690589 | keep_spinning/heart75a.out P2_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 7 | 0.0002173847543657 | keep_spinning/heart75b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 7 | 0.0019221287724297 | keep_spinning/heart75a.out P2_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 7 | 0.0019738087095051 | keep_spinning/heart75b.out P4_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 8 | 0.0001335457690589 | keep_spinning/heart75a.out P2_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 8 | 0.0002173847543657 | keep_spinning/heart75b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 8 | 0.0019221287724297 | keep_spinning/heart75a.out P2_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 8 | 0.0019738087095051 | keep_spinning/heart75b.out P4_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 9 | 0.0000556153737234 | keep_spinning/heart75a.out P1_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 9 | 0.0002173847543657 | keep_spinning/heart75b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 9 | 0.0006097696553086 | keep_spinning/heart75a.out P1_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 9 | 0.0019738087095051 | keep_spinning/heart75b.out P4_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 10 | 0.0002173847543657 | keep_spinning/heart75b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 10 | 0.0019738087095051 | keep_spinning/heart75b.out P4_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 11 | 0.0001335457690589 | keep_spinning/heart75a.out P2_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 11 | 0.0019221287724297 | keep_spinning/heart75a.out P2_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 12 | 0.0000545799861247 | keep_spinning/heart75a.out P2_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 12 | 0.0001164177209320 | keep_spinning/heart75b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 12 | 0.0036778088060050 | keep_spinning/heart75a.out P2_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 12 | 0.0058579285655245 | keep_spinning/heart75b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 13 | 0.0000545799861247 | keep_spinning/heart75a.out P2_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 13 | 0.0001164177209320 | keep_spinning/heart75b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 13 | 0.0036778088060050 | keep_spinning/heart75a.out P2_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 13 | 0.0058579285655245 | keep_spinning/heart75b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 14 | 0.0000606748866501 | keep_spinning/heart75a.out P1_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 14 | 0.0001164177209320 | keep_spinning/heart75b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 14 | 0.0007781933679416 | keep_spinning/heart75a.out P1_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 14 | 0.0058579285655245 | keep_spinning/heart75b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 15 | 0.0001164177209320 | keep_spinning/heart75b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 15 | 0.0058579285655245 | keep_spinning/heart75b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 16 | 0.0000545799861247 | keep_spinning/heart75a.out P2_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 16 | 0.0036778088060050 | keep_spinning/heart75a.out P2_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 17 | 0.0012267510627926 | keep_spinning/heart12a.out P2_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 17 | 0.0018272286305958 | keep_spinning/heart12b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 17 | 0.0021678880671259 | keep_spinning/heart12b.out P4_D1 | exact (as 0 − x) |
+| `heart_combine.i13` (keep_spinning) | 17 | 0.0069280287702989 | keep_spinning/heart12a.out P2_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 18 | 0.0012267510627926 | keep_spinning/heart12a.out P2_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 18 | 0.0018272286305958 | keep_spinning/heart12b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 18 | 0.0021678880671259 | keep_spinning/heart12b.out P4_D1 | exact (as 0 − x) |
+| `heart_combine.i13` (keep_spinning) | 18 | 0.0069280287702989 | keep_spinning/heart12a.out P2_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 19 | 0.0004433953472781 | keep_spinning/rad12.out DRIFT_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 19 | 0.0018272286305958 | keep_spinning/heart12b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 19 | 0.0021678880671259 | keep_spinning/heart12b.out P4_D1 | exact (as 0 − x) |
+| `heart_combine.i13` (keep_spinning) | 19 | 0.0049606577629888 | keep_spinning/reg12.out FULL_DRIFT1 | exact |
+| `heart_combine.i13` (keep_spinning) | 20 | 0.0018272286305958 | keep_spinning/heart12b.out P4_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 20 | 0.0021678880671259 | keep_spinning/heart12b.out P4_D1 | exact (as 0 − x) |
+| `heart_combine.i13` (keep_spinning) | 21 | 0.0012267510627926 | keep_spinning/heart12a.out P2_SE1 | exact |
+| `heart_combine.i13` (keep_spinning) | 21 | 0.0069280287702989 | keep_spinning/heart12a.out P2_D1 | exact |
+| `heart_combine.i13` (keep_spinning) | 22 | 0.0005231313666308 | keep_spinning/heart12a.out P2_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 22 | 0.0011684417811973 | keep_spinning/heart12b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 22 | 0.0246231930271075 | keep_spinning/heart12a.out P2_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 22 | 0.0315013692320542 | keep_spinning/heart12b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 23 | 0.0005231313666308 | keep_spinning/heart12a.out P2_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 23 | 0.0011684417811973 | keep_spinning/heart12b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 23 | 0.0246231930271075 | keep_spinning/heart12a.out P2_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 23 | 0.0315013692320542 | keep_spinning/heart12b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 24 | 0.0001956052837051 | keep_spinning/reg12.out FULL_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 24 | 0.0011684417811973 | keep_spinning/heart12b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 24 | 0.0095704004679962 | keep_spinning/reg12.out FULL_DRIFT2 | exact |
+| `heart_combine.i13` (keep_spinning) | 24 | 0.0315013692320542 | keep_spinning/heart12b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 25 | 0.0011684417811973 | keep_spinning/heart12b.out P4_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 25 | 0.0315013692320542 | keep_spinning/heart12b.out P4_D2 | exact |
+| `heart_combine.i13` (keep_spinning) | 26 | 0.0005231313666308 | keep_spinning/heart12a.out P2_SE2 | exact |
+| `heart_combine.i13` (keep_spinning) | 26 | 0.0246231930271075 | keep_spinning/heart12a.out P2_D2 | exact |
+| `laws.i13` (keep_spinning) | 6 | 0.5196572085423928 | keep_spinning/laws.out E0 | exact: equals its own printed E0 (a regression target from an earlier run) |
+| `peak75.i13` (keep_spinning) | 42 | 0.44171969528 | keep_spinning/pair_anal.out V_LONE | TRUNCATED (0.44171969528 vs 0.4417196952824948) |
+| `peak75.i13` (keep_spinning) | 53 | 0.5602965452108362 | keep_spinning/peak.out V_BACK_PEAK | exact |
+| `peak75.i13` (keep_spinning) | 53 | 0.5701899628934595 | keep_spinning/peak.out V_FRONT_PEAK | exact |
+| `peak75.i13` (keep_spinning) | 53 | 0.5870666853577073 | keep_spinning/even_anal.out V_LONE_PEAK | exact |
+| `reg12.i13` (keep_spinning) | 63 | 0.0095704004679962 | keep_spinning/rad12.out DRIFT2 | exact |
+| `reg12.i13` (keep_spinning) | 64 | 0.0001956052837051 | keep_spinning/rad12.out DRIFT_SE2 | exact |
+| `soft2.i13` (keep_spinning) | 76 | 0.5870666853577073 | keep_spinning/even_anal.out V_LONE_PEAK | exact |
+| `lean_run.i13` (sawtooth) | 77 | 0.6329457273693091 | sawtooth/phase.out LEAD_TREND_END_H | exact |

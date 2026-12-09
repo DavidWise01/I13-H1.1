@@ -305,3 +305,13 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **`DERIVED.md` is the provenance page.** Every derived row lists its inputs and a hazard tag (CIRCULAR, ROUNDED, HANDCOPY, DEFINITIONAL, CONSTRUCTION). Add the row there when you bind it.
 - **A hand copy that matches is a hazard, not a fault.** It won't follow a re-run. Read values from their files, as chain_tool does.
 - **Quote the independent check, not the circular one:** the grid-corrected budget is 0.5107 against the moving ball's 0.515, never "0.511 vs 0.512".
+
+## v0+48 (2026-12-09), from link_audit v1
+- **Guard v4 is live** (the hook calls `bound_guard4.py`):
+  - **HANDCOPY:** a new or changed row whose evidence program types a 10+-digit decimal on a scalar line is refused unless DERIVED.md lists the row or the program. π, e, ln 2, √2 are exempt; generated programs are exempt.
+  - **SPEC:** every `BOUND_t_<thread>.md` needs `specs/<thread>.json`, and when either changes, chain_tool must report every row and link holding.
+  - It deletes the check files it writes for thread pages.
+  - Known-bads run: an unlisted hand copy is refused; the same copy listed passes; a page without a spec is refused.
+- **Closing a thread = binding + a spec.** Write `specs/<thread>.json` with the thread page; the guard won't accept the page without it.
+- **The hand-copy scan can't see short rounded factors** (0.84, 0.98 look like constants). Those are still caught only by link checks, so a spec's links should recompute every derived row from full-precision sources.
+- **Record of the first full scan:** 111 typed values in 20 programs. 102 exact, 7 exact up to sign, **2 truncated** (17th digit; 11 digits). All listed in DERIVED.md.

@@ -106,3 +106,8 @@ S69 | ../link_audit/circulation.out | ck | 34421445 | link_audit v0
 S70 | ../link_audit/circulation_kb.out | ck | 35775163 | link_audit v0
 S71 | ../link_audit/regress_ball_line.out | ck | 56552268 | link_audit v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S72 | ../link_audit/runners.out | ck | 17756593 | link_audit v1
+S73 | ../link_audit/runners_kb.out | ck | 18027675 | link_audit v1
+S74 | ../link_audit/wake.out | ck | 14224923 | link_audit v1
+<!-- /SEAL -->

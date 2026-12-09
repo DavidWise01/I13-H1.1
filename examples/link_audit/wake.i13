@@ -1,0 +1,44 @@
+// chain_tool: wake thread (WB rows) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_WB1 <- -0.00234111813706418
+I B_WB1 <- -0.0023
+I OK_WB1 <- ok(V_WB1, B_WB1, 0.5 / 10000)
+I V_WB2 <- 2.086664169325384
+I B_WB2 <- 2.087
+I OK_WB2 <- ok(V_WB2, B_WB2, 0.5 / 1000)
+I V_WB3 <- 5.460019708693105
+I B_WB3 <- 5.460
+I OK_WB3 <- ok(V_WB3, B_WB3, 0.5 / 1000)
+I V_WB4 <- -4.90943447996169
+I B_WB4 <- -4.909
+I OK_WB4 <- ok(V_WB4, B_WB4, 0.5 / 1000)
+I V_WB5 <- 0.14783287374347423
+I B_WB5 <- 0.148
+I OK_WB5 <- ok(V_WB5, B_WB5, 0.5 / 1000)
+I V_WB6 <- 1.0000000000000002
+I B_WB6 <- 1.0000
+I OK_WB6 <- ok(V_WB6, B_WB6, 0.5 / 10000)
+I X_FLUX_T <- -3.3733555393677204
+I X_VIS_T <- 1.2276013799050582
+I X_SWL_T <- 0.30847756068891097
+I X_CF <- 4.248047236138156
+I X_CC <- 0.5842764115089703
+I X_FF <- 5.226882944557536
+I X_FC <- -24.33736987242324
+// W1: tail growth = border shift + fixed-volume change
+I LK_W1 <- V_WB3 + X_FLUX_T - V_WB2
+I OK_L_W1 <- ok(LK_W1, 0, 0.000000001)
+// W2: carried = fixed-volume change - viscous - swirl
+I LK_W2 <- X_FLUX_T - X_VIS_T - X_SWL_T - V_WB4
+I OK_L_W2 <- ok(LK_W2, 0, 0.000000001)
+// W3: swirl share = swirl / growth
+I LK_W3 <- X_SWL_T / V_WB2 - V_WB5
+I OK_L_W3 <- ok(LK_W3, 0, 0.000000001)
+// W4: closure = sum of carried over sum of |flux|
+I LK_W4 <- (X_CF + X_CC + V_WB4) / (ab(X_FF) + ab(X_FC) + ab(X_FLUX_T)) - V_WB1
+I OK_L_W4 <- ok(LK_W4, 0, 0.000000001)
+I A_ALL <- OK_WB1 + OK_WB2 + OK_WB3 + OK_WB4 + OK_WB5 + OK_WB6
+I A_OF <- 6
+I B_ALL <- OK_L_W1 + OK_L_W2 + OK_L_W3 + OK_L_W4
+I B_OF <- 4

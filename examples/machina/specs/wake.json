@@ -1,0 +1,8 @@
+{"name": "wake thread (WB rows)",
+ "rows": ["WB1","WB2","WB3","WB4","WB5","WB6"],
+ "sources": {"FLUX_T": ["../wake/budget_run.out","FLUX_T"], "VIS_T": ["../wake/budget_run.out","VIS_T"], "SWL_T": ["../wake/budget_run.out","SWL_T"],
+             "CF": ["../wake/budget_run.out","CARRIED_F"], "CC": ["../wake/budget_run.out","CARRIED_C"], "FF": ["../wake/budget_run.out","FLUX_F"], "FC": ["../wake/budget_run.out","FLUX_C"]},
+ "links": [["W1", "V_WB3 + X_FLUX_T - V_WB2", "0", "0.000000001", "tail growth = border shift + fixed-volume change"],
+           ["W2", "X_FLUX_T - X_VIS_T - X_SWL_T - V_WB4", "0", "0.000000001", "carried = fixed-volume change - viscous - swirl"],
+           ["W3", "X_SWL_T / V_WB2 - V_WB5", "0", "0.000000001", "swirl share = swirl / growth"],
+           ["W4", "(X_CF + X_CC + V_WB4) / (ab(X_FF) + ab(X_FC) + ab(X_FLUX_T)) - V_WB1", "0", "0.000000001", "closure = sum of carried over sum of |flux|"]]}

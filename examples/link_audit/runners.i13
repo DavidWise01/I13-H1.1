@@ -1,0 +1,67 @@
+// chain_tool: runners thread (L rows; agree rows L10, L11b, L12 not re-read: they count 30 keys) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_L0a <- 0
+I B_L0a <- 0
+I OK_L0a <- ok(V_L0a, B_L0a, 0.5)
+I V_L0b <- 0
+I B_L0b <- 0
+I OK_L0b <- ok(V_L0b, B_L0b, 0.5)
+I V_L2 <- 60
+I B_L2 <- 60
+I OK_L2 <- ok(V_L2, B_L2, 0.5)
+I V_L6a <- 1
+I B_L6a <- 1
+I OK_L6a <- ok(V_L6a, B_L6a, 0.5)
+I V_L6b <- 26
+I B_L6b <- 26
+I OK_L6b <- ok(V_L6b, B_L6b, 0.5)
+I V_L13a <- 207440973
+I B_L13a <- 207440973
+I OK_L13a <- ok(V_L13a, B_L13a, 0.5)
+I V_L13b <- 207440973
+I B_L13b <- 207440973
+I OK_L13b <- ok(V_L13b, B_L13b, 0.5)
+I V_L13c <- 207440973
+I B_L13c <- 207440973
+I OK_L13c <- ok(V_L13c, B_L13c, 0.5)
+I V_L13d <- 418631561
+I B_L13d <- 418631561
+I OK_L13d <- ok(V_L13d, B_L13d, 0.5)
+I V_L13e <- 116
+I B_L13e <- 116
+I OK_L13e <- ok(V_L13e, B_L13e, 0.5)
+I V_L14a <- 7
+I B_L14a <- 7
+I OK_L14a <- ok(V_L14a, B_L14a, 0.5)
+I V_L14b <- 0
+I B_L14b <- 0
+I OK_L14b <- ok(V_L14b, B_L14b, 0.5)
+I V_L14k <- 1
+I B_L14k <- 1
+I OK_L14k <- ok(V_L14k, B_L14k, 0.5)
+I X_HYB60_END <- 56
+I X_CLK60_END <- 50
+I K_TICK_CAP <- 116
+// R1: hybrid and clock trade logs hash the same
+I LK_R1 <- V_L13a - V_L13b
+I OK_L_R1 <- ok(LK_R1, 0, 0)
+// R2: clock and tick trade logs hash the same
+I LK_R2 <- V_L13b - V_L13c
+I OK_L_R2 <- ok(LK_R2, 0, 0)
+// R3: the wall-priced model beats its known-bad by 6 of 7
+I LK_R3 <- V_L14a - V_L14k
+I OK_L_R3 <- ok(LK_R3, 6, 0)
+// R4: plain ticking ran to its cap of 116 (the cap typed in tick60.i13)
+I LK_R4 <- V_L13e - K_TICK_CAP
+I OK_L_R4 <- ok(LK_R4, 0, 0)
+// R5: the 61-cell hash differs from the 60-cell one: the hash sees the board
+I LK_R5 <- V_L13d - V_L13a
+I OK_L_R5 <- ok(LK_R5, 211190588, 0)
+// R6: plain ticks run 60 ticks past the hybrid's stop (116 vs 56)
+I LK_R6 <- V_L13e - X_HYB60_END
+I OK_L_R6 <- ok(LK_R6, 60, 0)
+I A_ALL <- OK_L0a + OK_L0b + OK_L2 + OK_L6a + OK_L6b + OK_L13a + OK_L13b + OK_L13c + OK_L13d + OK_L13e + OK_L14a + OK_L14b + OK_L14k
+I A_OF <- 13
+I B_ALL <- OK_L_R1 + OK_L_R2 + OK_L_R3 + OK_L_R4 + OK_L_R5 + OK_L_R6
+I B_OF <- 6

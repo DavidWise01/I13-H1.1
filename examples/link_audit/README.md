@@ -116,3 +116,32 @@ So I expect **≥ 3 unlisted rows**. They get added to DERIVED.md, not hidden.
 | R | runners: rows re-read (eq rows), R1–R4 hold; KB refuses L13b alone |
 
 **Cost:** scans are Python (no VM); specs ~0.01M; runners chain ~1k steps; seals + guard ~0.6M. **≈ 0.65M.**
+
+## v1 result (2026-12-09)
+**Hand-copy scan (`machina/handcopy.py`, Python, no VM).**
+
+| pass | rows flagged as unlisted | what was wrong with the meter |
+|---|---|---|
+| first rule | 58 | it flagged π and e typed as constants |
+| refined | 36 rows in 20 programs | – (constants exempt, a program may be listed) |
+| after DERIVED.md lists the programs | 0 | – |
+
+Every typed value was traced to a printed output:
+
+| typed values | 111 |
+|---|---|
+| exact | **102** (one a regression target equal to its own output) |
+| exact up to sign (typed as 0 − x) | **7** |
+| truncated | **2**: `frame5.i13` at the 17th significant digit (~2 × 10⁻¹⁸); `peak75.i13` at 11 digits (2.5 × 10⁻¹²) |
+
+**Limit:** the scan can't see short rounded factors like BS24's 0.84 and 0.98.
+
+| # | call | result | stamp |
+|---|---|---|---|
+| G1 | ≥ 3 bound rows with unlisted hand copies | 36 rows in 20 programs (first pass 58, mostly π/e: rethought) | **LIT** |
+| G2 (KB) | planted 12-digit copy refused; listed copy passes | refused; passes; missing spec also refused | **LIT** |
+| G3 | v4 passes on the real record after DERIVED.md is updated | see the commit | (at commit) |
+| G4 | each existing thread spec runs clean | ball_line, two_ring, circulation, wake (new, 6/6, 4/4), runners | **LIT** |
+| R | runners: 13/13 rows, R1–R6 hold; KB refuses L13b alone, breaks R1 + R2 | as called | **LIT** |
+
+**Reading:** the habit was wide but mostly harmless. 20 programs typed data by hand; 109 of 111 copies are exact. The two truncations are below any digit a row binds. The two faults that mattered (BS24's rounded factors, BS18's circular check) were the kind this scan *can't* see. That's why both guards exist: the hand-copy scan for the habit, link specs for the arithmetic.
