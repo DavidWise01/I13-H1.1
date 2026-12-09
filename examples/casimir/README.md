@@ -247,3 +247,47 @@ Programs: fold_ns.i13 and fold_nh.i13, which are v0's own sums programs plus the
 
 ### Spend
 - fold_ns 2,365,621 + fold_nh 2,362,890 = **4.73M**, against 6.0M priced and 9.6M briefed. No ψ solves were needed.
+
+## v3 call, 2026-12-09, written before any run: is the leak a truncation error or a bug?
+
+### Cross-thread grep, run first this time
+`grep -il "convergence order\|halving\|refine" examples/*/README.md`. The output is pasted in the v3 result. Any hit about this Jacobian's boundary gets named there.
+
+### First principles, two corrections to the brief
+1. **Grids.** The grid is node-based: sv(i) = (i+1)·H. The ghost rows are the axis (s = 0) and the wall (s = (M+1)·H). The wall stays at s = 1 only if H = 1/(M+1). So the halvings are **M = 15, 31, 63** (NZ = 32, 64, 128; z period 2). The brief's 30 and 60 would move the wall every step and contaminate the order.
+2. **The axis isn't "faster".** The ghost values are set to 0. That's right for ψ and G (both ~s² at the axis), but wrong for η and G/s², which are even and finite at the axis.
+
+   The physical leak is h²·Σ_ghost J, the discrete form of ∫J ds dz. At the axis, the surviving Arakawa terms look like ψ(row 0)·Δ_z η(row 0)/(4h²) ~ h²·h/h² = h per point. Summed over 2/h points that is O(1), and times h² it gives **O(h²)**.
+
+   At the wall, a field vanishing like (1−s)^k is O(h^k) on row M−1. The term is h^k·h^k·h/h², which gives **O(h^(2k))** in total. So:
+   - k = 1 gives h²;
+   - k = 2 gives h⁴;
+   - a G that doesn't vanish at the wall (k = 0 for G, while ψ still has k = 1) gives O(h¹).
+
+### Fields (computed in I-13 on rows 0 and M−1 only; the ghost-row J touches no other row)
+- With c(z) = cos(πz + 0.3), d(z) = sin(2πz + 1.1), e(z) = sin(πz + 2.0), f(z) = cos(2πz + 0.7):
+  - **smooth (k = 1):**
+    - ψ = s²(1−s)(1 + 0.5c + 0.3d)
+    - G = s²(1−s)(0.7 + 0.5e)
+    - η = (1−s)(1.2 + 0.6f + 0.3s)
+  - **wall2 (k = 2):** each field multiplied by (1−s) once more. Axis unchanged.
+  - **known-bad:** G = s²(0.7 + 0.5e), so G ≠ 0 at the wall. ψ and η as in smooth.
+- Leaks, per ghost row and as physical integrals:
+  - angular momentum: L_AM = h²·Σ J(ψ,G);
+  - circulation: L_Γ = h²·Σ [J(ψ,η) − J(G,G/s²)].
+
+### Calls (r = L(h) / L(h/2); order = log₂ r)
+- T1, axis, smooth: order 2 for L_AM and L_Γ (r → 4 within 10% at the finest pair).
+- T2, wall, smooth: order 2.
+- T3, wall, wall2: order 4 (r → 16 within 15%).
+- T4, axis, wall2: order 2, unchanged from smooth. This is the control that rows are measured separately.
+- KB, wall, known-bad, angular momentum: order 1 (r → 2 within 15%). It must be clearly slower than T2. If it converges like T2, the test can't see boundary smoothness.
+- DEAD as truncation, i.e. a bug, if any smooth leak fails to shrink (r ≤ 1.2).
+- Not done: the interior = −ghost cross-check on these fields. The identity is algebraic (telescoping past rows where `at()` returns 0) and already bound twice (CS8, C6). This saves 0.6M; noted here, not hidden.
+
+### Price
+- Ghost points 2·NZ = 64, 128 and 256.
+- Each point needs three Arakawa J's, ≈ 3.5k steps per point.
+- Per field set 0.22 + 0.45 + 0.9 = 1.57M, plus setup ≤ 0.26M; ×3 sets ≈ 5.3M.
+- Guard ≈ 0.9M.
+- **≈ 6.2M in total.** The third field set replaces the interior check. **Hard stop 7M.**
