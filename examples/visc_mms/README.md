@@ -77,3 +77,34 @@ Cross-thread grep hits: the casimir and circulation threads, which *use* the axi
 
 ### Spend
 - Grids 2,012,116; orders 17,837; guard (below). The 3M stop included the guard.
+
+## v1 call, 2026-12-09, written before any run: the axis term's truncation error on the real tape
+
+### Cross-thread grep
+`grep -il "richardson|extrapolat" examples/*/README.md`. Hits are pasted in the result.
+
+### First principles: three corrections to the brief
+1. **What it measures.** The discrete budget closes against the discrete axis face *exactly*: the scheme's Γ changes by exactly that flux. Replacing η(row 0) with η extrapolated to the axis measures the **local truncation error of the axis face**: the booked flux minus the physical axis flux of the *same computed field*.
+   - It is **not** the global grid error of the 15.78% loss. That also carries the ψ, Jacobian and viscous O(h²) errors, accumulated over the run, and needs a second full time-stepped grid (~128M at 15×32 for this tape).
+   - The result is reported as *one stated component* of the error bar, not as the error bar.
+2. **The calibration.** For the brief's field η = (1 − s²)Z, the extrapolation (4η(h) − η(2h))/3 is **exact** (no s⁴ term), so the error is 0 on every grid and "×16" can't be seen. The calibration uses η = (1 − s²)(1 + ½s²)Z = (1 − ½s² − ½s⁴)Z instead. Its extrapolation error is exactly **2h⁴·Z**: ∫ = 2h⁴·2.4 = 4.8h⁴, so ×16 per halving. The kinked field η = (1 − s)Z gives (1 − ⅔h)Z: still first order, ⅔ of the raw error.
+   - Both are pure arithmetic on two point values, so the calibration is **DEFINITIONAL**. It checks the I-13 code, not the physics.
+3. **The assumption must be tested on the data.** Fit η = c₀ + c₁s + c₂s² through rows 0, 1, 2 at every snapshot. For an even field, |c₁·h| is small next to |η(row 0)|: it comes only from the s⁴ term aliasing in, O(h³). This is the real known-bad check: a large c₁ means the extrapolation isn't valid on this flow.
+
+### Measure (I-13, lone-ring tape q_pair_L.json: M = 7, H = 0.125, ν = 0.01, 21 snapshots, dt = 0.04)
+- Per snapshot:
+  - booked axis term V_AX = −2ν/H·Σⱼ η(0,j);
+  - extrapolated V_X = −2ν/H·Σⱼ (4η(0,j) − η(1,j))/3;
+  - evenness ratio Σⱼ|c₁ⱼh| / Σⱼ|η(0,j)|.
+- Trapezoid over the 21 snapshots, matching the circulation thread. Compare ∫V_AX with that thread's DG_AXIS, read by program; then report ∫(V_X − V_AX) as a share of the loss.
+
+### Calls
+- R0: ∫V_AX reproduces the circulation thread's DG_AXIS to ≤ 1e-9 relative (same tape, same formula).
+- R1: calibration, smooth: error ratio per halving = 16 (exact arithmetic), DEFINITIONAL. Kinked: ratio 2.
+- R2: the evenness ratio stays ≤ 0.05 at every snapshot after the first. If not, the extrapolation is invalid and the correction is AMBER at best.
+- R3, my guess: |∫(V_X − V_AX)| is 0.1–1% of the loss, signed so the booked axis term *under*-states the drain. Reason: η increases toward the axis near a ring core, so η(0) > η(h)… or the reverse. That is a guess, and the sign is what the data decides.
+- If R2 holds: the axis face's truncation share is the stated component, and the 99.47% becomes 99.47% ± that share.
+
+### Price
+- Tape program ≈ 0.1M; calibration ≈ 0.02M; guard ≈ 0.8M.
+- **≈ 0.95M in total. Hard stop 1.5M** (launch()).
