@@ -218,3 +218,29 @@ The first correction got its own reach arithmetic wrong. It said j = 25..31 "are
 - j = 26..31 and j = 0..3: rear only (5–10 behind wrapping, or 1–4 behind).
 
 Read off the map, that makes **37 negative nodes attributable to the rear edge and 1, (6, 22), to the front**. Stamp AMBER until it is counted inside I-13 with the edges taken row by row. Caught while drawing the ad's periodic-ring chart, which colours each column by reach.
+
+## v0+3 · 2026-12-09 · where do the first negatives appear? Pre-registration (written before any run)
+
+**Checked before writing:** the tape writer (`keep_spinning/pair.py`) saves after every Heun step, which has two stages. So snapshot n is 2n right-hand-side evaluations after the start.
+
+**First principles: the domain of dependence is exact here, not approximate.**
+
+- G's tendency is −J(ψ,G)/s + ν·e2(G). Every term multiplies a G value within 1 cell (Chebyshev, diagonals included, for Arakawa's J). ψ is global, but it only ever multiplies G differences or G values.
+- So a node whose 3×3 neighbourhood holds G = 0 has a tendency of exactly 0 (0·x = 0 in floating point), and nonzero G spreads **at most 1 cell per stage, 2 per step**.
+- The start sets G = RA·K·p inside the ball and leaves it exactly 0 outside.
+
+**Ambiguity, flagged and decided.** The brief says to take front and rear edges from each snapshot's inside set. A domain of dependence is measured from where the information **was** (the snapshot-0 support), not from where the ball is now, so I measure from the snapshot-0 support, row by row.
+
+**Classification.** For a node x and a reach R: front-reachable if some supported y with Chebyshev(x, y) ≤ R has x ahead (periodic dz in 1..15); rear-reachable if some such y has x behind. Categories: front only, rear only, both, beside (reached only at dz = 0), neither.
+
+| call | statement |
+|---|---|
+| D0 | every node with G ≠ 0 at snapshot n (n = 1..5) is within Chebyshev 2n of the snapshot-0 support: 0 violations |
+| D0b | the support grows at full speed: the farthest nonzero node is exactly 2n away (until walls or the wrap stop it) |
+| D1 | snapshot 1: every G < 0 node within 2 cells; none "neither" |
+| D2 | the first front-only negative appears no earlier than the first rear-only one |
+| D3 | snapshot 5 reproduces 37 rear-only / 1 front-only (last turn's AMBER read, made with different edges, so it may legitimately differ) |
+| D4 known-bad | the same counter with R = n (too small) finds "neither" nodes by snapshot 3 |
+| D5 control | the snapshot-0 support is one unbroken run of j in each row (otherwise the interval method is invalid) |
+
+**Price:** 6 snapshots of literals (about 130k), a distance pass over all 224 nodes for 5 snapshots (7 rows each, about 0.34M), plus classification. **0.55M.** Stop 1.0M, guard 0.3M.
