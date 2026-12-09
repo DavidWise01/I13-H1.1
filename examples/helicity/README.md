@@ -79,3 +79,34 @@
 ### Spend
 - Series 454,083 (priced 0.1M, 4.5×: 21 literal arrays of 448 values cost ~48 steps per value to build, which I didn't price).
 - Rate 875,763 (0.97×). Guard: below.
+
+## v1 call, 2026-12-09, written before any run: audit the account
+
+### Prior check
+`prior.py --own helicity "swirl squared budget" "C2 budget" "helicity budget" "dissipation of swirl"`: 0 hits outside this thread.
+
+### First principles (checked against wide.py rhs)
+- Tendencies: G_t = −J(ψ,G)/s + ν·e2(G), and η_t = (−J(ψ,η) + J(G,G/s²))/s + ν·e2w/s².
+- Transport keeps Hd and C2 exactly (v0 HL1; casimir v0 K2), so the semi-discrete change is purely viscous:
+  - dC2/dt = 2ν·Σ s·G·e2(G);
+  - dHd/dt = ν·Σ s·(η·e2(G) + G·e2w/s²) = ν·[Σ s·η·e2(G) + Σ G·e2w/s].
+  - Neither needs ψ.
+- The recorded change = ∫(viscous rate)dt + the Heun step's error in a quadratic invariant (O(dt²) over the run).
+
+### Two changes to the brief
+1. **Known-bad.** "ν doubled overshoots ×2" is true by construction, because the rates are linear in ν (RULEBOOK v0+50). It isn't run. The known-bad is **drop the e2w term** from the helicity rate. That budget must miss by more than 10% of the loss, or the instrument can't tell the helicity's two dissipation channels apart.
+2. **Quadrature has to be resolved before the time stepper can be named.**
+   - Rates at snapshots 0, 5, 10, 15, 20 (h = 0.2), integrated two ways: Simpson and trapezoid. Their difference is the quadrature uncertainty Q.
+   - The residual R = measured − Simpson.
+   - If |R| > Q, the residual is the time stepper's share (named, signed). If |R| ≤ Q, that share is **below resolution**, stated as an upper bound, not as a number.
+
+### Calls
+- B1: C2 closes: |R_C2| ≤ 1% of |ΔC2|.
+- B2: Hd closes: |R_Hd| ≤ 1% of |ΔHd|.
+- B3: report Q for each. Guess: Q ~ 1–3% of the loss, because the swirl's sharp edge at t = 0 makes the early rate steep. If so, B1 and B2 are only decidable up to Q.
+- KB: drop the e2w channel; the helicity budget misses by > 10%.
+- B4, guess: the G-diffusion channel Σ s·η·e2(G) carries more of the helicity loss than the η channel, because the swirl's spreading drives it (v0's reading).
+
+### Price (launch(), snapshot 0 first as the probe)
+- Per snapshot ≈ 224 cells × (e2 + e2w) ≈ 0.3M, plus a literal of 448 values ≈ 0.02M, ×5 ≈ 1.6M.
+- Combine ≈ 0.02M; guard ≈ 0.8M. **≈ 2.4M in total. Hard stop 3M.**
