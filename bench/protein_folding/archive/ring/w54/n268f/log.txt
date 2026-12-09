@@ -1,0 +1,21 @@
+TRIP-LOG: start archive/ring/plateau268/w52/e268a_a_warm.json family 268:268-F
+codons (tries/accepted/better/no-change): U pull 74995739/283925/1987/0 | C pull@H 75008355/10754/1711/0 | A regrow 74996246/756043/11443/9376086 | G regrow@H 75002987/451293/7999/9925029
+thread 0: start -268 best -268 | 300003328 tries, 1502015 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w54/n268f/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w54/n268f/hot.json + archive/ring/w54/n268f/hot.line
+TRIP-LOG: hot snapshot scores in order: 267 265 264 265 266 262 266 263 265 263 264 261 262 262 263 262 265 265 267 266 
+TRIP-LOG: hot leg lowest snapshot score 261
+TRIP-LOG: last snapshot archive/ring/w54/n268f/snaps/snap19.json (score 266)
+TRIP-LOG: cooled from archive/ring/w54/n268f/snaps/snap18.json (score 267; best snapshot, latest among ties)
+codons (tries/accepted/better/no-change): U pull 29999442/111420/0/0 | C pull@H 30000089/2341/0/0 | A regrow 30003602/157786/0/3435792 | G regrow@H 29997378/89786/1/3699084
+thread 0: start -267 best -267 | 120000512 tries, 361333 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w54/n268f/cool.json + archive/ring/w54/n268f/cool.line
+TRIP-LOG: warmed from archive/ring/w54/n268f/cool.json (score 267)
+codons (tries/accepted/better/no-change): U pull 225011993/983977/16035/0 | C pull@H 224993718/115122/19348/0 | A regrow 224986895/3998502/92454/33519489 | G regrow@H 225009185/2826959/66136/36178126
+thread 0: start -267 best -267 | 900001792 tries, 7924560 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w54/n268f/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w54/n268f/warm.json + archive/ring/w54/n268f/warm.line
+TRIP-LOG: end archive/ring/w54/n268f/warm.json family 267:NEW(nearest 92)

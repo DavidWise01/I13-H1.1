@@ -3888,3 +3888,32 @@ Calls committed before any run (`archive/ring/w53_calls.md`, f56aad1). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35). 269: 4 families. 268: 7 families plus 1 new fold. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+154:** about 30 calls (9 waits). Runner: 4 trips × 2.22 billion tries. Rust: 1 build. Referee ×3. **Waste:** the wrong baseline in call (B); one wait returned no result when the machine restarted (after DONE; nothing lost).
+
+---
+## v0+155 (2026-12-09): a quarter of the heat, cooled from the best moment: every call held, no record
+
+Calls committed before any run (`archive/ring/w54_calls.md`, 3323a41), **with baselines computed by `archive/ring/tripstats.py` from well 53's logs**, not typed from memory. **Scored: (A) "mean end beats 265.75" HELD (267.75) [LIT]; "a trip climbs past its start" HELD (1 of 4) [LIT]; "beats 270" correctly unlikely (none). (B) "median hot low above 261.0" HELD (262.5) [LIT]. (C) "mean cooled above 265.25" HELD (267.75) [LIT]. (D) "best snapshot is not the last in 2 of 4" HELD (3 of 4) [LIT].**
+
+### Fix: baselines from code — `archive/ring/tripstats.py` v0 [LIT]
+- Reads every `*/log.txt` under the given well folders and prints per trip: start score, hot low, best hot snapshot, cooled (the score the warm leg started from), end; then medians, means, end − start and the number of climbs. Well 53's output is pasted verbatim into the calls file and kept as `w54/baseline_w53.txt`; well 54's is `w54/result_w54.txt`.
+
+### Fix: cool from the best snapshot, 20 snapshots (`archive/ring/w54/well54.sh`) [LIT]
+- The hot leg writes 20 snapshots (was 10). The cool leg starts from the highest-scoring one, the latest among ties (was: the last one). The log now shows both: `last snapshot … (score)` and `cooled from … (score; best snapshot, latest among ties)`.
+- Known-good before launch: a 20M-try test trip cooled from snap18 (268) instead of the last, snap19 (267).
+
+### Four trips: same starts and seeds as well 53; hot 300M tries (a quarter); cool 120M; warm 900M
+| start (family) | hot low | best snapshot (last) | warm best | end − start | end family |
+|---|---|---|---|---|---|
+| 269-D | 265 | 269 at #17 (last 268) | 269 | 0 | 269: NEW (nearest 74) → **269-E** |
+| 268-F | 261 | 267 at #18 (last 266) | 267 | −1 | 267: NEW (nearest 92) |
+| 268-G | 264 | 267 at #19 (the last) | 267 | −1 | 267: NEW (nearest 106) |
+| **267-E** | 259 | **268 at #16** (last 266) | **268** | **+1** | 268: NEW (nearest 74) |
+- tripstats, well 54 against well 53: hot low median 262.5 vs 261.0; cooled mean 267.75 vs 265.25; **end mean 267.75 vs 265.75**; climbs 1 vs 0.
+- **267-E's climb happened inside the hot leg**: snapshots 15 and 17 read 268, and cooling from #16 kept it. Cooling from the last snapshot would have started at 266.
+- All four ends refereed LEGAL (269, 268, 267, 267) and added to the reference; `famlabel.py` v0.2, `families.json` rebuilt, no earlier label changed. 269 now has 5 families, 268 has 9, 267 has 7.
+- **Confounded [AMBER]:** two things changed at once (a quarter of the heat, and cooling from the best snapshot), so this well cannot say which one helped. The snapshot choice alone lifted the cooling start by +1.25 on average (best 268, 267, 267, 269 vs last 266, 266, 267, 268).
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+155:** about 22 calls (7 waits). Runner: 4 trips × 1.32 billion tries. Referee ×4. **Waste:** none recomputed; no restart hit the batch.
