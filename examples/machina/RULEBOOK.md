@@ -264,3 +264,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+40 (2026-12-08), from ball_speed v4
 - **Before scanning a knob on a grid, list the values it can actually reach.** v4's rim radius can only change the impulse when a cell centre crosses it (at 25H², 26H², …), so "find the radius that matches" had no answer; working this out first saved a solve. Run the scan anyway: it caught the miscount in the written list (two steps said, three found).
 - **When a grid quantity is quantised, weight by fraction rather than moving the boundary.** The cut-cell (volume-fraction) rim gave P within 2%, the speed within 0.7% of the wall-corrected continuum, and the cleanest outline in the thread.
+
+## v0+41 (2026-12-08), from ball_speed v4–v5
+- **Default for every ball built on this grid: cut-cell (part-filled) rim.** Interior cells keep their centre value; rim cells average η over 8 × 8 sub-points. Cost ~26k steps per rim cell with constants cached (19 rim cells for a = 0.6, H = 0.125). It removes the rim bias at the source: plain ball 0.845 → 0.9695 at wall 2, swirling ball 0.512 → 0.565 at wall 1.
+- **Cache a formula's constants before evaluating it per sub-point.** Recomputing them doubled the per-cell cost (51.8k → 25.8k).
+- **Count impulse the way the claim needs it.** Centre-weighted and sub-point-weighted counts of the same field differed by 4 points (+1.98% vs −2.21%), enough to flip a call's sign.

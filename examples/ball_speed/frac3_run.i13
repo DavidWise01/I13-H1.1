@@ -1,0 +1,54 @@
+// ball_speed v5: swirling ball (K = 3) and plain ball (K = 0) with a part-filled rim. Interior cells: eta at the centre. Rim cells (partly inside):
+// eta averaged over NS x NS sub-points (0 outside). Counts weight each rim sub-point at its own s; interior at the centre. Grid s = (i+1)H, z = jH - z0.
+I H <- 0.125
+I NZ <- 32
+I A <- 0.6
+I Z0 <- 1.0
+I PI <- 3.141592653589793
+def sn(I x, I t, I k, I acc) { if k > 12 { -> acc } I tt <- t * (0 - x * x) / ((2 * k) * (2 * k + 1)) -> sn(x, tt, k + 1, acc + tt) }
+def cs(I x, I t, I k, I acc) { if k > 12 { -> acc } I tt <- t * (0 - x * x) / ((2 * k - 1) * (2 * k)) -> cs(x, tt, k + 1, acc + tt) }
+def jx(I x) { if x < 0.3 { I x2 <- x * x  -> 1 / 3 - x2 / 30 + x2 * x2 / 840 - x2 * x2 * x2 / 45360 } -> sn(x, x, 1, x) / (x * x * x) - cs(x, 1, 1, 1) / (x * x) }
+def phi(I K, I r) { if K == 0 { -> 1 } -> jx(K * r) }
+def cfor(I K) { if K == 0 { -> 7.5 } -> 0.75 * K * K / (1 / (3 * jx(K)) - 1) }
+def nw(I x, I y, I k) { if k > 12 { -> y } -> nw(x, 0.5 * (y + x / y), k + 1) }
+def sqr(I x) { if x <= 0 { -> 0 } -> nw(x, 1 + x, 0) }
+I CF3 <- cfor(3)
+I PH31 <- phi(3, 1)
+def cf(I K) { if K == 3 { -> CF3 } -> cfor(K) }
+def p1(I K) { if K == 3 { -> PH31 } -> 1 }
+def eta(I K, I r) { -> (cf(K) / (A * A)) * phi(K, r) / p1(K) }
+def mx(I a, I b) { if a > b { -> a } -> b }
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+// 0 outside, 1 inside, 2 rim
+def kind(I s, I z) { I far <- (s + H / 2) * (s + H / 2) + (ab(z) + H / 2) * (ab(z) + H / 2)  if far < A * A { -> 1 }
+  I ns <- mx(s - H / 2, 0)  I nz <- mx(ab(z) - H / 2, 0)  if ns * ns + nz * nz >= A * A { -> 0 } -> 2 }
+// rim sums over sub-points: O = [sum eta, sum eta s, sum eta s^3]
+def rim(I K, I s, I z, I NS, I p, I O) { if p >= NS * NS { -> O } I q <- p % NS  I r <- (p - q) / NS
+  I ss <- s + (0 - 0.5 + (q + 0.5) / NS) * H  I zz <- z + (0 - 0.5 + (r + 0.5) / NS) * H  I d2 <- ss * ss + zz * zz
+  if d2 < A * A { I e <- eta(K, sqr(d2) / A)  O[0] <- O[0] + e  O[1] <- O[1] + e * ss  O[2] <- O[2] + e * ss * ss * ss } -> rim(K, s, z, NS, p + 1, O) }
+// cell value of eta and its counts. NS = 1: centre only (the staircase, whatever the kind)
+def cellO(I K, I s, I z, I NS) { I kd <- kind(s, z)  if kd == 0 { -> [0, 0, 0] }
+  if kd == 1 { I e <- eta(K, sqr(s * s + z * z) / A) -> [e, e * s, e * s * s * s] }
+  I O <- rim(K, s, z, NS, 0, [0, 0, 0]) -> [O[0] / (NS * NS), O[1] / (NS * NS), O[2] / (NS * NS)] }
+// counts over the grid: G = H^2 sum (eta s), P = pi H^2 sum (eta s^3); acc = [G, P, rim cells]
+def cntw(I K, I M, I NS, I k, I acc) { if k >= M * NZ { -> acc } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I O <- cellO(K, s, z, NS)
+  acc[0] <- acc[0] + H * H * O[1]  acc[1] <- acc[1] + PI * H * H * O[2]  if kind(s, z) == 2 { acc[2] <- acc[2] + 1 } -> cntw(K, M, NS, k + 1, acc) }
+// the solver's field: eta half from cellO; swirl half as INIT_RING builds it (centre inside test): a K p, p = sp^2 g(r)
+def g(I K, I r) { -> (cf(K) / (K * K)) * (phi(K, r) / p1(K) - 1) }
+def bldx(I K, I M, I NS, I k, I X) { if k >= M * NZ { -> X } I i <- (k - k % NZ) / NZ  I s <- (i + 1) * H  I z <- (k % NZ) * H - Z0  I O <- cellO(K, s, z, NS)
+  X[k] <- O[0]  I r <- sqr(s * s + z * z) / A  if r < 1 { if K > 0 { X[M * NZ + k] <- A * K * (s / A) * (s / A) * g(K, r) } } -> bldx(K, M, NS, k + 1, X) }
+I EP3 <- 0.9291318779305948
+I EG3 <- 2.348657225433704
+I EP0 <- 2 * PI * A * A * A
+I EG0 <- 3
+I W8 <- cntw(3, 7, 8, 0, [0, 0, 0])
+I W1 <- cntw(3, 7, 1, 0, [0, 0, 0])
+I Z8 <- cntw(0, 7, 8, 0, [0, 0, 0])
+I dP3_RIM8 <- W8[1] / EP3 - 1
+I dG3_RIM8 <- W8[0] / EG3 - 1
+I RIM_CELLS <- W8[2]
+I dP3_KB_CENTRE <- W1[1] / EP3 - 1
+I dG3_KB_CENTRE <- W1[0] / EG3 - 1
+I dP0_SUBS <- Z8[1] / EP0 - 1
+I dG0_SUBS <- Z8[0] / EG0 - 1
+I IMPULSE_RATIO_3 <- (1 + dP3_RIM8) / (1 + dP3_KB_CENTRE)

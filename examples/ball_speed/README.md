@@ -347,3 +347,72 @@ Exact checks: Simpson Γ(plain) = 3.0000000 (closed form 3), P(plain) = 1.357168
 - **Known-bad:** the same count on the step-0 snapshot must equal v2's staircase count for K = 3 (−8.72%) to 4 digits.
 
 **Cost:** probe one rim cell first; build + counts ~0.5M; M = 7 solve ~0.5M (unpriced); fit ~0.15M; tape ~0.1M; binding v4 ~0.8M. **≈ 2.1M.**
+
+## v5 result (2026-12-08)
+**Runs (I-13):**
+
+| run | VM steps |
+|---|---|
+| probe of one rim cell, before caching constants | 51,815 |
+| probe after caching | 25,812 |
+| counts `frac3_run.i13` | 1,189,772 |
+| field build (`frac3.i13` via driver) | 819,935 |
+| ψ solve, M = 7 | 512,073 |
+| fit `frame7.i13` | 224,383 |
+| tape `tape.i13` | 571,835 |
+| **total** | **3.40M** (priced ~1.3M without binding) |
+
+**Pricing miss:** each rim cell costs 26k steps after caching. With 19 rim cells, interior cells evaluating a sine series, and two passes (count and build), the build-and-count side ran 2.0M against 0.5M priced.
+
+**Run A, the swirling ball with a part-filled rim:**
+
+| quantity | value |
+|---|---|
+| impulse vs exact (sub-point s on rim) | **−0.79%** (staircase −8.72%) |
+| circulation vs exact | −1.21% |
+| rim cells | 19 (15 changed η) |
+| KB: centre-only | −8.7175% (v2: −8.7175%) |
+| plain ball recounted with sub-point s | −2.21% (centre-weighted: +1.98%) |
+| swirl half vs the tape's step 0 | equal to 3 × 10⁻¹⁵ |
+| regression: v0 staircase ψ re-fit | 0.5124 |
+| **V, part-filled, wall 1** | **0.5650** |
+| outline residual | **1.79%** (staircase 2.51%) |
+| free-constant V′ | 0.5469 |
+| speed gain / impulse gain (sub-point) | 1.1026 / 1.0869 → speed ÷ impulse = 1.0145 |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| W1 | impulse within ±1% | −0.79% | **LIT** |
+| W2 (brief) | V in 0.54–0.58 | 0.565 | **LIT** |
+| W2 (mine) | V in 0.54–0.56 | 0.565 | **DEAD** (by 0.005) |
+| W3 | residual < 2.5% | 1.79% | **LIT** |
+| W4 (mine) | plain ball's +1.98% falls below +1% with sub-point s | −2.21% (below, but overshot) | **LIT as written**; its intent DEAD |
+| KB | centre-only rebuilds −8.72% at 4 digits | −8.7175% | **LIT** |
+| REG | v0 re-fits 0.512 | 0.5124 | **LIT** |
+
+**Rethink, flag 2 and W4.** My lower call was built on the plain ball's *centre-weighted* impulse gain (1.1745 against a speed gain of 1.1471). Counted with each rim sub-point at its own s, the plain ball's impulse gain is (1 − 0.0221)/(1 − 0.1317) = 1.1262, against the same speed gain of 1.1471.
+- Speed gains *more* than impulse in both balls: ×1.019 (plain) and ×1.0145 (swirling). The sign agrees across the two balls.
+- My call took the wrong impulse count as its basis. v4 C4's AMBER is settled: **the centre weighting was the problem**, but the "gap ≈ −0.4 points" guess was wrong. With sub-point weighting the gap is **+1.8 points**.
+- The −2.2% left in the sub-point count is very probably the *interior* cells. Their ∫s³ is taken at the centre, which undercounts by H²/(4s²) per cell, about −2.5% summed over the rows from first principles. Not computed: AMBER.
+
+**The speed budget, rebuilt (LIT on its arithmetic, run in `tape.i13`):**
+- built 0.6846 × wall 1 vs 2 (0.84) × wall 2 vs open (0.98) = **0.5636**;
+- part-filled fit **0.5650** (0.25% apart): with the rim fixed, what remains is confinement alone;
+- **grid factor for the swirling ball = 0.5124/0.5650 = 0.907**, not v1's 0.87 (that was the plain ball's);
+- 0.5636 × 0.907 = **0.511**, against the staircase fit 0.512 and the measured heart 0.515. The budget now closes to about 1%, where v1's closed to about 5%.
+
+**Run B, the tape check (lone ball, 21 snapshots, centroid moving z = 1.000 → 1.353, 2.83 rows):**
+
+| quantity | value |
+|---|---|
+| P, step 0 → 20 | 0.84813 → 0.84458 (−0.42%) |
+| max residual after quadratic trend | **0.0094%** |
+| correlation of residual with cos(2π · row phase) | 0.35 (on a residual 30× below the threshold) |
+| KB: step-0 count vs v2 staircase | −8.7175% (v2 −8.7175%) |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| B1 (mine) | no wiggle > 0.3%, none following the row phase | 0.0094% | **LIT** |
+| KB | step 0 = v2 at 4 digits | equal | **LIT** |
+
+**Reading B:** the moving ball's impulse doesn't step as it crosses rows; it decays smoothly by viscosity. Its staircase is carried, not rebuilt. **The v0+27 sawtooth is not this alignment effect.** That answers the AMBER question with NO. The ball also keeps its built (staircase) impulse as it moves: it never "regains" the 8.7%, which is why the grid factor shows up in its measured speed.
