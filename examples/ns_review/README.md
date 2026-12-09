@@ -436,3 +436,5 @@ Linked identity: downwind = central − diagonal-only + new, 6 = 7 − 3 + 2. Do
 **What the board can't see.** Everything here is from one tape: one ball, M = 7, H = 0.125, 20 steps. How the leak scales with h (expected O(h²) for a kink under a second-order scheme) was never measured.
 
 Bound: NR1–NR47 (12 DEAD), links N1–N25, seals S126–S149. RULEBOOK v0+62 to v0+66.
+
+*Clarification of the v0+5 deviation sentence above (appended):* at launch, spent 0 + projected 0.3M + guard 0.2M = 0.5M ≤ stop 0.6M, so the run was admitted. It then measured 0.762M, above the stop. The launcher has no post-run check, so nothing refused it.
