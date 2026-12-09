@@ -208,3 +208,13 @@ The AMBER read "every `-` is behind the ball, none in front" **does not hold**, 
 - Dispersion still says something, but it's subtler than I wrote. For second-order central differences, the group velocity is c·cos(kh). It is **negative** for kh > π/2, so grid-scale ripples travel against the carrying flow. Which way that sends them depends on the local flow at each edge, not on the ball's travel direction.
 
 **Test that settles it (priced, not run):** the origin of the first negatives. At snapshot 1 the reach is 2 cells, so every G < 0 node must lie within 2 cells of the edge it was made at, and front and rear can be told apart. Count front/rear at snapshots 1–5 inside I-13, with the edges taken per snapshot from the inside set.
+
+### v0+2 second correction · 2026-12-09 (appended)
+
+The first correction got its own reach arithmetic wrong. It said j = 25..31 "are within 10 cells of both edges". Done properly, with the rear edge at j = 4, the front edge at j = 14 (axis-side rows) and a reach of 10:
+
+- j = 22..24: front only (8–10 ahead).
+- j = 25: neither (11 either way).
+- j = 26..31 and j = 0..3: rear only (5–10 behind wrapping, or 1–4 behind).
+
+Read off the map, that makes **37 negative nodes attributable to the rear edge and 1, (6, 22), to the front**. Stamp AMBER until it is counted inside I-13 with the edges taken row by row. Caught while drawing the ad's periodic-ring chart, which colours each column by reach.
