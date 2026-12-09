@@ -88,3 +88,39 @@ Ratio = |Σ w·R| / Σ |w·R|.
 - Ghost test: 2 × 0.63M.
 - **Total 7.65M**, against 6.5M priced. Over, because I hadn't priced the rethink run (1.26M).
 - Hard stop is 9M, so **binding and seals are deferred.** The orchestrators didn't keep the runner's stdout, so there are no `.out` files to bind. Both now save `.out` files. A re-run to produce them costs 5.6M.
+
+## v1 call, 2026-12-09, written before any run
+
+### The free step: does the wake's solver share the leak?
+- Yes. The lone-ring tape (keep_spinning q_pair_L.json, the wake and circulation threads' data) was made by keep_spinning/pair.py, which runs ring_wide/wide.py's `lib` with the same `ja`, the same `at()` boundary, M = 7, H = 0.125, ν = 0.01, dt = 0.04. **The question is live.**
+- **Correction to my own record.** casimir v0's K1 was a repeat. keep_spinning v0+20 (2026-12-07) had already measured it: ∫G dV drifts 7.7e-3 under Arakawa and 8e-16 under plain central, at ν = 0. It left the cause AMBER ("most likely the wall and axis rows"). v0's ghost-row test is what closes that AMBER: LIT, exact to 9e-17. v0+20 run A also shows Γ falling 2.226 → 2.174 at ν = 0, which is this leak seen over time. RULEBOOK v0+49's "check the record first" applies to me twice now. The grep has to cover every thread, not just the one I'm writing.
+- **The record makes a claim this contradicts.** The circulation thread says: "It is not a numerical leak: advection and the time-stepper conserve Γ exactly." By casimir v0, advection does not conserve Γ with this boundary. Its budget left a gap: ΔΓ = −22.484 measured, against −22.406 from the axis and wall fluxes, a residual of −0.078 (0.35%).
+
+### Question
+How much of the circulation loss the wake and circulation threads booked as viscous (axis 99.5%, total 15.78%) is really the inviscid ghost-row leak, and does the leak account for the 0.35% residual?
+
+### Measure (I-13, on the saved tape)
+- At snapshots n = 0, 5, 10, 15, 20, solve ψ with wide.py's own solve. Then compute:
+  - **L**, the inviscid Γ rate. Σ over interior of (−J(ψ,η) + J(G,G/s²)), equal to the ghost-row sums, computed directly on the axis row and the wall row separately.
+  - **V_ax** = −2ν/H·Σ_j η(0,j), and **V_wl**, the wall face term, both exactly as written in the circulation thread.
+  - **V_ax2** = the same at 2ν: the known-bad.
+- Integrate over t = 0 … 0.8 with Simpson's rule on the 5 points (h = 0.2).
+
+### Calls
+- W1: the leak is the same sign as the loss and its integral is ≥ 0.01 in Γ units, i.e. visible against the 22.48 loss. I call that it **is** a real share. Best guess: under 1% of the loss, because v0+20's ν = 0 run lost 2.3% of Γ over t = 2.4.
+- W2: the leak accounts for the residual. ∫L dt is within ±30% of −0.078. The 30% allows for Simpson on 5 points and the circulation thread's trapezoid.
+- W3: the viscous attribution survives. The axis term stays ≥ 95% of the loss after the leak is moved out of it.
+- KB (as briefed): at 2ν the axis term doubles to 1e-12 relative, and L is unchanged, because it is computed from the same state with no ν in it. If L moved, the instrument would be mixing the terms.
+- KB2: drop L from the budget, and closure must be worse than with L included. If it isn't, W2 is noise.
+
+### Binding
+- Re-run casimir v0's four programs with `.out` kept.
+- Bind BOUND_t_casimir rows from those `.out` files, plus this v1 result, and write specs/casimir.json and seals.
+
+### Price
+- ψ at M = 7: ≈ 0.48M × 5 = 2.4M.
+- Leak and viscous sums: ≈ 0.1M × 5.
+- v0 re-run: 5.6M.
+- Guard and seals: ≈ 1M.
+- **≈ 9.5M in total.** This is 1.4M over the brief's 8.1M, because the brief didn't price five ψ solves.
+- **Hard stop 10M.** The science runs first; if binding would cross the stop, binding is what gets dropped.
