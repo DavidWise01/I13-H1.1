@@ -196,3 +196,15 @@ Only 6 of the 38 negative nodes are below −1e-3 × max G. Most of the far nega
 - E6 is consistent with this, but because η's equation has a source, it can't prove it.
 
 Bound: NR11–NR18 (three DEAD), links N6–N10 (10/10 in the chain). The tamper was caught (OK_L_N6, OK_L_N10). Seals S132–S135. RULEBOOK v0+63.
+
+### v0+2 correction · 2026-12-09 (appended; the block above stays as written)
+
+The AMBER read "every `-` is behind the ball, none in front" **does not hold**, and I withdraw it. The reason is reach.
+
+- G's equation is local: J(ψ, G) and e2(G) both use only the 1-cell neighbours of G, so nonzero G can spread at most 1 cell per right-hand-side evaluation. Heun makes 2 evaluations per step, and the tape has 1 step per snapshot (t = 0 to 0.8 in 20 steps of 0.04). So by snapshot 5, a ripple can be at most 10 cells from where it was made.
+- At snapshot 5 the ball spans about j = 4..14 in a periodic box of 32. j = 22..24 are 8–10 cells **ahead** of the front edge and 12–14 behind the rear edge, so they can only come from the front. The map has a `-` at (6, 22).
+- j = 25..31 are within 10 cells of both edges, so the map can't say which side they came from.
+- What stands, measured: the **deepest** negative is behind, 1 cell from the rear edge (E3, E4 as bound). What falls: "a wake with nothing in front". RULEBOOK v0+63's first bullet is corrected by an appended note.
+- Dispersion still says something, but it's subtler than I wrote. For second-order central differences, the group velocity is c·cos(kh). It is **negative** for kh > π/2, so grid-scale ripples travel against the carrying flow. Which way that sends them depends on the local flow at each edge, not on the ball's travel direction.
+
+**Test that settles it (priced, not run):** the origin of the first negatives. At snapshot 1 the reach is 2 cells, so every G < 0 node must lie within 2 cells of the edge it was made at, and front and rear can be told apart. Count front/rear at snapshots 1–5 inside I-13, with the edges taken per snapshot from the inside set.
