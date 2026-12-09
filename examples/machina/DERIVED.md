@@ -38,6 +38,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | VS1–VS7 orders | orders.i13 from visc_K_M.out (copied by program), ln in I-13 | none | visc_mms V1–V5 |
 | HL1–HL6 helicity | hel_rate.i13 (casimir/leak_10.i13 X, psi copied by program) and hel_series.i13 (tape snapshots copied by program) | none | helicity H1–H4 |
 | HL7–HL12 budgets | helicity/combine.i13 from budget_NN.out (copied by program) | none | helicity H5–H8 |
+| HL13–HL16 clock share | helicity/clock_combine.i13 from clock_*.out and budget_NN.out (copied by program) | none | helicity H9–H13 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.

@@ -162,3 +162,11 @@ S109 | ../helicity/budget_20.out | ck | 2315973 | helicity v1
 S110 | ../link_audit/helicity2.out | ck | 60461496 | helicity v1
 S111 | ../link_audit/helicity2_kb.out | ck | 60460005 | helicity v1
 <!-- /SEAL -->
+<!-- SEAL -->
+S112 | ../helicity/clock_combine.out | ck | 87998653 | helicity v2
+S113 | ../helicity/clock_probe.out | ck | 1689325 | helicity v2
+S114 | ../helicity/clock_a.out | ck | 27110727 | helicity v2
+S115 | ../helicity/clock_b.out | ck | 28520168 | helicity v2
+S116 | ../link_audit/helicity3.out | ck | 124099014 | helicity v2
+S117 | ../link_audit/helicity3_kb.out | ck | 126145257 | helicity v2
+<!-- /SEAL -->

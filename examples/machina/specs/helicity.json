@@ -1,5 +1,5 @@
 {
- "name": "helicity thread (HL rows, v0 + v1)",
+ "name": "helicity thread (HL rows, v0 + v1 + v2)",
  "rows": [
   "HL1",
   "HL2",
@@ -12,7 +12,11 @@
   "HL9",
   "HL10",
   "HL11",
-  "HL12"
+  "HL12",
+  "HL13",
+  "HL14",
+  "HL15",
+  "HL16"
  ],
  "sources": {
   "H0": [
@@ -78,6 +82,34 @@
   "HDS": [
    "../helicity/hel_series.out",
    "HD_0"
+  ],
+  "V1RHD0": [
+   "../helicity/budget_00.out",
+   "RHD"
+  ],
+  "V1QHD": [
+   "../helicity/combine.out",
+   "Q_HD"
+  ],
+  "V2Q5HD": [
+   "../helicity/clock_combine.out",
+   "CTRL_Q5_HD"
+  ],
+  "V1QC2": [
+   "../helicity/combine.out",
+   "Q_C2"
+  ],
+  "V2Q5C2": [
+   "../helicity/clock_combine.out",
+   "CTRL_Q5_C2"
+  ],
+  "S21C2": [
+   "../helicity/clock_combine.out",
+   "S21_C2"
+  ],
+  "DC2B": [
+   "../helicity/clock_combine.out",
+   "DC2"
   ]
  },
  "links": [
@@ -136,6 +168,41 @@
    "0",
    "0",
    "v1's snapshot-0 helicity equals v0's, every digit"
+  ],
+  [
+   "H9",
+   "V_HL16 - X_V1RHD0",
+   "0",
+   "0",
+   "e2-only rate equals v1's two-operator rate, every digit"
+  ],
+  [
+   "H10",
+   "X_V2Q5C2 - X_V1QC2",
+   "0",
+   "0",
+   "the every-fifth control reproduces v1's C2 quadrature uncertainty exactly"
+  ],
+  [
+   "H11",
+   "X_V2Q5HD - X_V1QHD",
+   "0",
+   "0.000000000000001",
+   "the every-fifth control reproduces v1's helicity quadrature uncertainty (to summation-order rounding)"
+  ],
+  [
+   "H12",
+   "(X_DC2B - X_S21C2) / (0 - X_DC2B) - V_HL14",
+   "0",
+   "0.000000001",
+   "swirl-squared clock share recomputed"
+  ],
+  [
+   "H13",
+   "V_HL14 / V_HL15",
+   "0.971",
+   "0.002",
+   "the two clock shares agree (ratio)"
   ]
  ]
 }

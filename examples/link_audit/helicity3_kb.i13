@@ -1,0 +1,117 @@
+// chain_tool: helicity thread (HL rows, v0 + v1 + v2) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_HL1 <- 0.000000000000000041305852775845683
+I B_HL1 <- 0.00000000000000
+I OK_HL1 <- ok(V_HL1, B_HL1, 0.5 / 100000000000000)
+I V_HL2 <- 0.0047733730529985925
+I B_HL2 <- 0.0048
+I OK_HL2 <- ok(V_HL2, B_HL2, 0.5 / 10000)
+I V_HL3 <- -0.46016138552622443
+I B_HL3 <- -0.460
+I OK_HL3 <- ok(V_HL3, B_HL3, 0.5 / 1000)
+I V_HL4 <- -0.15781844257722316
+I B_HL4 <- -0.1578
+I OK_HL4 <- ok(V_HL4, B_HL4, 0.5 / 10000)
+I V_HL5 <- 0.00014238470813299583
+I B_HL5 <- 0.0001
+I OK_HL5 <- ok(V_HL5, B_HL5, 0.5 / 10000)
+I V_HL6 <- -0.4481246480065722
+I B_HL6 <- -0.448
+I OK_HL6 <- ok(V_HL6, B_HL6, 0.5 / 1000)
+I V_HL7 <- -0.0003868563417362421
+I B_HL7 <- -0.0004
+I OK_HL7 <- ok(V_HL7, B_HL7, 0.5 / 10000)
+I V_HL8 <- -0.0006467635798988543
+I B_HL8 <- -0.0006
+I OK_HL8 <- ok(V_HL8, B_HL8, 0.5 / 10000)
+I V_HL9 <- 0.011646034038585502
+I B_HL9 <- 0.012
+I OK_HL9 <- ok(V_HL9, B_HL9, 0.5 / 1000)
+I V_HL10 <- 0.008453553003792707
+I B_HL10 <- 0.008
+I OK_HL10 <- ok(V_HL10, B_HL10, 0.5 / 1000)
+I V_HL11 <- -0.5003233817899493
+I B_HL11 <- -0.500
+I OK_HL11 <- ok(V_HL11, B_HL11, 0.5 / 1000)
+I V_HL12 <- 0.0000000000000003844831563306861
+I B_HL12 <- 0.000000000000000
+I OK_HL12 <- ok(V_HL12, B_HL12, 0.5 / 1000000000000000)
+I V_HL13 <- 0.0000011687163054530084
+I B_HL13 <- 0.000001
+I OK_HL13 <- ok(V_HL13, B_HL13, 0.5 / 1000000)
+I V_HL14 <- -0.0020399246808118154
+I B_HL14 <- -0.00104
+I OK_HL14 <- ok(V_HL14, B_HL14, 0.5 / 100000)
+I V_HL15 <- -0.0010710335361129547
+I B_HL15 <- -0.00107
+I OK_HL15 <- ok(V_HL15, B_HL15, 0.5 / 100000)
+I V_HL16 <- -18.62245002731509
+I B_HL16 <- -18.62245002731509
+I OK_HL16 <- ok(V_HL16, B_HL16, 0.5 / 100000000000000)
+I X_H0 <- 20.174944501542733
+I X_H20 <- 10.891214086798145
+I X_G0 <- 142.46650835004286
+I X_G20 <- 119.98266588282414
+I X_CB3 <- -22.48384246721872
+I X_P12 <- 0.0000000000000006889910974568082
+I X_T3 <- -0.00000000000000007555817237496619
+I X_HRA <- 0.0000000000000014320964495229638
+I X_DC2 <- -0.0950481307577773
+I X_SC2 <- -0.09501136078562347
+I X_DHD <- -9.283730414744587
+I X_SHD <- -9.277726036026731
+I X_C2A <- 0.21210199256074688
+I X_C2B <- 0.11705386180296959
+I X_HDA <- 20.174944501542733
+I X_HDS <- 20.174944501542733
+I X_V1RHD0 <- -18.62245002731509
+I X_V1QHD <- 0.008453553003792707
+I X_V2Q5HD <- 0.008453553003792516
+I X_V1QC2 <- 0.011646034038585502
+I X_V2Q5C2 <- 0.011646034038585502
+I X_S21C2 <- -0.09494928786073725
+I X_DC2B <- -0.0950481307577773
+// H1: helicity change recomputed from the two snapshot sums
+I LK_H1 <- (X_H20 - X_H0) / X_H0 - V_HL3
+I OK_L_H1 <- ok(LK_H1, 0, 0.000000001)
+// H2: circulation change equals the circulation thread's measured change (same tape, cross-thread)
+I LK_H2 <- X_G20 - X_G0 - X_CB3
+I OK_L_H2 <- ok(LK_H2, 0, 0.000000001)
+// H3: the rate is the advection pair plus the tilting term
+I LK_H3 <- X_P12 + X_T3 - X_HRA
+I OK_L_H3 <- ok(LK_H3, 0, 0.000000000000001)
+// H4: helicity falls 30 points more than circulation
+I LK_H4 <- V_HL3 - V_HL4
+I OK_L_H4 <- ok(LK_H4, -0.302, 0.001)
+// H5: swirl-squared residual recomputed
+I LK_H5 <- (X_DC2 - X_SC2) / (0 - X_DC2) - V_HL7
+I OK_L_H5 <- ok(LK_H5, 0, 0.000000001)
+// H6: helicity residual recomputed
+I LK_H6 <- (X_DHD - X_SHD) / (0 - X_DHD) - V_HL8
+I OK_L_H6 <- ok(LK_H6, 0, 0.000000001)
+// H7: v1's swirl-squared change equals v0's series (cross-version)
+I LK_H7 <- X_C2B - X_C2A - X_DC2
+I OK_L_H7 <- ok(LK_H7, 0, 0.000000000001)
+// H8: v1's snapshot-0 helicity equals v0's, every digit
+I LK_H8 <- X_HDA - X_HDS
+I OK_L_H8 <- ok(LK_H8, 0, 0)
+// H9: e2-only rate equals v1's two-operator rate, every digit
+I LK_H9 <- V_HL16 - X_V1RHD0
+I OK_L_H9 <- ok(LK_H9, 0, 0)
+// H10: the every-fifth control reproduces v1's C2 quadrature uncertainty exactly
+I LK_H10 <- X_V2Q5C2 - X_V1QC2
+I OK_L_H10 <- ok(LK_H10, 0, 0)
+// H11: the every-fifth control reproduces v1's helicity quadrature uncertainty (to summation-order rounding)
+I LK_H11 <- X_V2Q5HD - X_V1QHD
+I OK_L_H11 <- ok(LK_H11, 0, 0.000000000000001)
+// H12: swirl-squared clock share recomputed
+I LK_H12 <- (X_DC2B - X_S21C2) / (0 - X_DC2B) - V_HL14
+I OK_L_H12 <- ok(LK_H12, 0, 0.000000001)
+// H13: the two clock shares agree (ratio)
+I LK_H13 <- V_HL14 / V_HL15
+I OK_L_H13 <- ok(LK_H13, 0.971, 0.002)
+I A_ALL <- OK_HL1 + OK_HL2 + OK_HL3 + OK_HL4 + OK_HL5 + OK_HL6 + OK_HL7 + OK_HL8 + OK_HL9 + OK_HL10 + OK_HL11 + OK_HL12 + OK_HL13 + OK_HL14 + OK_HL15 + OK_HL16
+I A_OF <- 16
+I B_ALL <- OK_L_H1 + OK_L_H2 + OK_L_H3 + OK_L_H4 + OK_L_H5 + OK_L_H6 + OK_L_H7 + OK_L_H8 + OK_L_H9 + OK_L_H10 + OK_L_H11 + OK_L_H12 + OK_L_H13
+I B_OF <- 13

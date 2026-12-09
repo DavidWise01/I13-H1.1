@@ -15,3 +15,9 @@ HL10 | helicity v1: quadrature uncertainty / loss, helicity | ../helicity/combin
 HL11 | helicity v1: known-bad, eta channel dropped, helicity budget miss / loss (exactly half by self-adjointness) | ../helicity/combine.out | KB_MISS | dg | -0.500 | LIT | helicity v1
 HL12 | helicity v1: the two helicity dissipation channels differ by (worst snapshot, relative) | ../helicity/combine.out | CHAN_WORST | dg | 0.000000000000000 | LIT | helicity v1
 <!-- /ROWS -->
+<!-- ROWS -->
+HL13 | helicity v2: 21-point Simpson quadrature uncertainty (Richardson) / loss, swirl squared | ../helicity/clock_combine.out | Q21_C2 | dg | 0.000001 | LIT | helicity v2
+HL14 | helicity v2: clock's share, swirl squared (measured - 21-point Simpson friction) / loss | ../helicity/clock_combine.out | R_C2 | dg | -0.00104 | LIT | helicity v2
+HL15 | helicity v2: clock's share, helicity | ../helicity/clock_combine.out | R_HD | dg | -0.00107 | LIT | helicity v2
+HL16 | helicity v2: e2-only helicity rate at snapshot 0 (v1 identity, equals v1's two-operator rate) | ../helicity/clock_probe.out | RHD_0 | dg | -18.62245002731509 | LIT | helicity v2
+<!-- /ROWS -->

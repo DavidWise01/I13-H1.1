@@ -180,3 +180,37 @@
 - Probe ≈ 0.1M; the 16 new snapshots in two programs of 8, ≈ 0.8M each, projected from the probe.
 - Combine ≈ 0.01M; guard ≈ 0.75M.
 - **≈ 2.5M in total, against 3.8M briefed. Hard stop 4.5M.**
+
+## v2 result, 2026-12-09
+
+### Runs (clock_ledger.json)
+- Probe at snapshot 0: 107,831 (1.08× its projection).
+- Two programs of 8 snapshots: 643,235 and 643,533 (1.01×). Combine: 3,081.
+
+### Results (clock_combine.out)
+
+| call | result | stamp |
+|---|---|---|
+| C1: the e2-only rate reproduces v1 at snapshot 0, every digit | RHD₀ −18.62245002731509 and RC2₀ −0.2065589139475997, identical | LIT |
+| C2: 21-point quadrature uncertainty ≤ 0.005% | **0.00012%** (C2), **0.00008%** (Hd), Richardson \|S₂₁ − S₁₁\|/15 | LIT |
+| C3: \|R\| in [0.01%, 0.1%] and above Q₂₁ | **0.104%** (C2), **0.107%** (Hd), ~1000× above Q₂₁ | named: yes; range: **DEAD**, just over 0.1% |
+| C4: R > 0 (Heun under-damps) | **R < 0 for both**: the grid *over*-damps | **DEAD** |
+| C5: same sign | yes, ratio 0.971 | LIT |
+| control: every fifth sample reproduces v1's Q | C2 exact; Hd 0.008453553003792516 against …707 | value LIT; my "every digit" was too strict (the last digit is summation order) |
+| trapezoid at h = dt, for reference | R_T = −0.054% (C2), −0.071% (Hd) | trapezoid's own O(h²) error is ~0.05% here |
+
+### The clock's share, named
+**The Heun time stepper removes an extra ≈ 0.105% of each loss** (swirl squared and helicity alike) on top of friction. The run's 46% helicity loss splits as ≈ 45.95% friction + ≈ 0.05% clock (0.107% of 46%).
+
+### Rethink after C4 (the sign failed)
+- My argument took two isolated linear cases:
+  - **pure decay** (Heun's 1 − x + x²/2 above e⁻ˣ), which gives R > 0;
+  - **pure rotation** (Heun's |1 + iy − y²/2|² = 1 + y⁴/4 > 1, which grows quadratics), also R > 0.
+- Both predict under-damping. The data says over-damping, for both quadratics, by the same amount. So neither isolated case is what dominates.
+- **What's left from first principles:** the second Heun stage applies friction to the *advected* state and advection to the *damped* state. The O(dt²) cross terms ⟨∇Q, F_adv'·F_visc + F_visc'·F_adv⟩ have no fixed sign in general.
+- **AMBER until tested.** The decisive test is a second recording at dt/2. A clock error must shrink ×4 (O(dt²)); anything that doesn't is not the clock. That needs a new time-stepped run at M = 7: ≈ 40 steps. Priced in the recommendation.
+
+### Binding
+- Rows HL13–HL16 and links H9–H13. Chain: 16/16 rows, 13/13 links.
+- One tampered digit of R_C2 breaks HL14, H12 and H13.
+- Seals S112–S117.

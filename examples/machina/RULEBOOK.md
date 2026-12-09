@@ -367,3 +367,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+58 (2026-12-09), from helicity v1
 - **The discrete E² is self-adjoint under the weight 1/s** (zero ghosts): Σ (a/s)·E²ₕb = Σ (b/s)·E²ₕa. Consequences: helicity's two viscous channels are equal, so dHd/dt = 2ν·Σ s·η·e2(G). Check an operator's symmetry before asking which channel dominates.
 - **Name the time stepper's share only when the residual exceeds the quadrature uncertainty.** Here both budgets closed to < 0.07% with Q ≈ 1%, so the share is bounded, not measured.
+
+## v0+59 (2026-12-09), from helicity v2
+- **Estimate quadrature error by Richardson on the samples you have** (|S_h − S_2h|/15 for Simpson). On the helicity budget it fell from ~1% (5 points) to ~1e-6 (21 points), and the clock's share appeared: −0.105% of each loss, the grid over-damping.
+- **Sign arguments from isolated linear cases can fail on the coupled system.** Pure decay and pure rotation both said Heun under-damps; the coupled run over-damps. Test the scaling (×4 per dt halving) before trusting a mechanism.
+- **"Every digit" claims across differently ordered sums fail in the last digit.** State them as "to summation-order rounding".
