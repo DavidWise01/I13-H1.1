@@ -1,4 +1,6 @@
 # tripstats v0 (2026-12-09): baselines for calls, read from trip logs, never from memory.
+# v0.1 2026-12-09: adds 'last' (last hot snapshot) and 'coolfrom' (score of the snapshot the cool leg started from).
+#   'cooled' keeps its v0 meaning: the score the WARM leg started from (best cool file).
 # Usage: python3 tripstats.py DIR [DIR...]  -> per trip: start score, hot low, best hot snapshot, cooled, end; then medians/means.
 import sys,re,glob,statistics as st
 rows=[]
@@ -10,10 +12,11 @@ for D in sys.argv[1:]:
         h=[int(x) for x in hot.group(1).split()]
         cool=re.search(r'warmed from \S+ \(score (\d+)\)',t); end=re.search(r'TRIP-LOG: end (\S+) family (\d+)',t)
         start=re.search(r'TRIP-LOG: start \S+ family (\d+)',t)
+        cf=re.search(r'cooled from \S+ \(score (\d+)',t)
         rows.append(dict(trip=log.split('/')[-2],well=D.rstrip('/').split('/')[-1],start=int(start.group(1)) if start else None,
-                         low=min(h),hotbest=max(h),cooled=int(cool.group(1)) if cool else None,end=int(end.group(2)) if end else None))
+                         low=min(h),hotbest=max(h),last=h[-1],coolfrom=int(cf.group(1)) if cf else None,cooled=int(cool.group(1)) if cool else None,end=int(end.group(2)) if end else None))
 for r in rows: print(r)
-for k in ['low','hotbest','cooled','end']:
+for k in ['low','hotbest','last','coolfrom','cooled','end']:
     v=[r[k] for r in rows if r[k] is not None]
     if v: print(f'{k}: n={len(v)} median={st.median(v)} mean={st.mean(v):.2f}')
 d=[r['end']-r['start'] for r in rows if r['end'] and r['start']]
