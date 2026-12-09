@@ -207,3 +207,43 @@ The free grep: the tape's solver shares `ja` and `at()`, so the question is live
 - Full sums pass 2.17M + fold ~0.3M, per state ×2 ≈ 5.0M.
 - Guard and seals ≈ 1M.
 - **≈ 6.0M, against 9.6M briefed. Hard stop 11M.**
+
+## v2 result, 2026-12-09
+
+The cross-thread grep was read **after** the call was committed. Its hits in the circulation and keep_spinning threads are "boundary fluxes" in the viscous sense and the word "flags". Neither is a Jacobian patch, so the call's statement stands.
+
+Programs: fold_ns.i13 and fold_nh.i13, which are v0's own sums programs plus the fold pass. Runner output kept: fold_ns.out, fold_nh.out.
+
+### Results (cancellation ratio |Σ w·R| / Σ |w·R|)
+
+| quantity | Arakawa, unpatched | **Arakawa + fold-back** | plain J++ | call | stamp |
+|---|---|---|---|---|---|
+| angular momentum Σ s·G (swirling) | 7.57e-5 | **1.4e-17** | 2.5e-17 | P1 | LIT, DEFINITIONAL |
+| circulation Σ s·η (swirling / plain) | 6.31e-4 / 8.35e-4 | **1.4e-17 / 2.7e-18** | (not computed) | P1 | LIT, DEFINITIONAL |
+| swirl squared Σ s·G² (swirling) | 3.5e-19 | **4.33e-6** | 4.43e-4 | P2 | LIT: broken |
+| plain-ring enstrophy Σ s·η² | 1.8e-17 | **1.78e-3** | 1.55e-3 | P3 | LIT: broken |
+| energy (swirling / plain) | 2.0e-17 / 4.2e-17 | **6.37e-5 / 6.36e-5** | 5.77e-4 (swirling) | P4 | LIT: broken |
+| P5: patched breakage ≤ J++'s on every square | swirl squared and energy yes, **plain-ring enstrophy no (1.15× worse)** | | | P5 | **DEAD** |
+| KB-a: unpatched reproduces v0 | every printed digit (7.5717e-5, 3.4839e-19, 6.3132e-4, 8.3545e-4) | | | | LIT |
+| KB-b: J++ reproduces v0 | 4.4317e-4, 1.5523e-3, 5.7664e-4 | | | | LIT |
+| DEAD-if: patched keeps all five | no | | | | the brief's hoped-for outcome did not happen |
+
+- **Where the cost sits:** the axis row. It carries 98% of the swirl-squared cost, ~100% of the plain-ring enstrophy cost, and 95% / 93% of the energy cost. This is the same row that carried the leak, as first principles said: the cost is the boundary-row field times the ghost-row J.
+- **On the swirling ring,** the fold adds −27.03 to the rate of Σ s·η², whose real (tilting) rate is −613. That is a 4.4% error in a physical change, and it isn't rounding.
+
+### Reading
+1. **The mend costs more than it buys.**
+   - It buys: angular momentum (leak 7.6e-5) and circulation (leak 6–8e-4), which v1 showed is 0.34% of a real loss and can be closed in the budget by adding one term.
+   - It costs: energy at 6.4e-5 on both rings, swirl squared at 4.3e-6, and plain-ring enstrophy at 1.8e-3, worse than the deliberately bad scheme.
+2. **My recommendation is to keep unpatched Arakawa and book the ghost-row leak as a named term** in any circulation or angular-momentum budget, as v1 did (closure 2e-5).
+3. My guess, "it buys the linear sums and costs the squares", held. The range "1e-6 to 1e-4" held for two of three squares and missed the third by more than 10×.
+4. **Still open:** a live-cell boundary (the ghost row carries a free-slip value and its own tendency) is a different boundary condition, not a Jacobian patch. It's the only route left that might keep all five.
+
+### Binding (close_thread.py, first use)
+- Rows CS9–CS16 in a second ROWS block of BOUND_t_casimir.
+- Links C8–C12. Chain: 16/16 rows, 12/12 links.
+- Known-bad: one digit of F_Z tampered → CS12 refused and link C10 broken.
+- Seals S79–S82; meta resealed.
+
+### Spend
+- fold_ns 2,365,621 + fold_nh 2,362,890 = **4.73M**, against 6.0M priced and 9.6M briefed. No ψ solves were needed.

@@ -9,3 +9,13 @@ CS6 | casimir v1: viscous axis share of the loss stands after the leak is moved 
 CS7 | casimir v1: known-bad, viscous axis term at 2 nu over nu (leak has no nu: unchanged by construction) | ../casimir/combine.out | KB_VISC_RATIO | dg | 2 | LIT | casimir v1
 CS8 | casimir v1: interior leak - ghost-row sum at snapshot 10 | ../casimir/leak_10.out | L_CLOSE | dg | 0.0000000000000 | LIT | casimir v1
 <!-- /ROWS -->
+<!-- ROWS -->
+CS9 | casimir v2: fold-back patch, angular momentum cancellation ratio (swirling ring) | ../casimir/fold_ns.out | F_C1 | dg | 0.00000000000000 | LIT | casimir v2 (DEFINITIONAL)
+CS10 | casimir v2: fold-back patch, circulation cancellation ratio (plain ring) | ../casimir/fold_nh.out | F_GAM | dg | 0.00000000000000 | LIT | casimir v2 (DEFINITIONAL)
+CS11 | casimir v2: fold-back patch breaks swirl squared, ratio (swirling ring) | ../casimir/fold_ns.out | F_C2 | dg | 0.0000043 | LIT | casimir v2
+CS12 | casimir v2: fold-back patch breaks plain-ring enstrophy, ratio | ../casimir/fold_nh.out | F_Z | dg | 0.0018 | LIT | casimir v2
+CS13 | casimir v2: plain J++ breaks plain-ring enstrophy, ratio (known-bad; v0 K4 reproduced) | ../casimir/fold_nh.out | ZP | dg | 0.0016 | LIT | casimir v2
+CS14 | casimir v2: fold-back patch breaks energy, ratio (swirling ring) | ../casimir/fold_ns.out | F_PW | dg | 0.000064 | LIT | casimir v2
+CS15 | casimir v2: unpatched Arakawa leaks angular momentum, ratio (known-bad; v0 K1 reproduced) | ../casimir/fold_ns.out | C1A | dg | 0.0000757 | LIT | casimir v2
+CS16 | casimir v2: unpatched Arakawa leaks circulation, ratio, plain ring (known-bad; v0 K3 reproduced) | ../casimir/fold_nh.out | GAM | dg | 0.00084 | LIT | casimir v2
+<!-- /ROWS -->

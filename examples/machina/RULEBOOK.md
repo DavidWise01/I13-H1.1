@@ -327,3 +327,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Check the record across every thread, not just the one being written.** casimir v0's K1 had already been measured in keep_spinning v0+20, two days earlier. The grep is over `examples/*/README.md`.
 - **A ν-doubling control is definitional when the other term contains no ν.** It catches wiring slips only. Prefer a control that drops the term (KB2), which shows the budget can tell the terms apart.
 - **Price the Arakawa pass at about 0.64M per 224-cell snapshot,** and ψ at 0.51M (M = 7, NZ = 32).
+
+## v0+51 (2026-12-09), from casimir v2
+- **Folding the ghost-row J back into the grid keeps the linear sums by construction and breaks every square.** The cost is exactly Σ (boundary-row field × ghost-row J), and it sits at the axis. On these states it was worse than plain J++ for plain-ring enstrophy. Don't patch the Jacobian; book the leak as a named budget term.
+- **Run the cross-thread grep before writing the claim, not in the same command as the commit.**
+- **Closing is one command now:** `close_thread.py SPEC OUT TAMPER_FILE KEY EARNED EVIDENCE...` runs the chain, the tamper known-bad, the seals and reseal_meta, in that order, then stops. The commit stays a separate step.

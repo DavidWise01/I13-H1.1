@@ -117,3 +117,9 @@ S76 | ../casimir/leak_10.out | ck | 3518259 | casimir v1
 S77 | ../link_audit/casimir.out | ck | 28397416 | casimir v1
 S78 | ../link_audit/casimir_kb.out | ck | 29777407 | casimir v1
 <!-- /SEAL -->
+<!-- SEAL -->
+S79 | ../casimir/fold_ns.out | ck | 29923600 | casimir v2
+S80 | ../casimir/fold_nh.out | ck | 17143018 | casimir v2
+S81 | ../link_audit/casimir2.out | ck | 108090919 | casimir v2
+S82 | ../link_audit/casimir2_kb.out | ck | 108083559 | casimir v2
+<!-- /SEAL -->

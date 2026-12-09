@@ -1,12 +1,177 @@
-{"name": "casimir thread (CS rows, v1)",
- "rows": ["CS1","CS2","CS3","CS4","CS5","CS6","CS7","CS8"],
- "sources": {"DGM": ["../circulation/budget.out","DG_MEASURED"], "DGP": ["../circulation/budget.out","DG_PREDICTED"], "DGA": ["../circulation/budget.out","DG_AXIS"],
-             "IVAX": ["../casimir/combine.out","IVAX"], "IVWL": ["../casimir/combine.out","IVWL"], "CL10": ["../casimir/combine.out","L_IN_10"],
-             "LIN10": ["../casimir/leak_10.out","L_IN"], "LAX10": ["../casimir/leak_10.out","L_AX"], "LWL10": ["../casimir/leak_10.out","L_WL"]},
- "links": [["C1", "V_CS1 / (X_DGM - X_DGP) - V_CS2", "0", "0.000000001", "leak over the circulation thread's own residual, read from its file"],
-           ["C2", "(X_DGM - X_IVAX - X_IVWL - V_CS1) / X_DGM - V_CS3", "0", "0.000000001", "closure with the leak"],
-           ["C3", "(X_DGM - X_IVAX - X_IVWL) / X_DGM - V_CS4", "0", "0.000000001", "closure without the leak"],
-           ["C4", "V_CS1 / X_DGM - V_CS5", "0", "0.000000001", "leak share"],
-           ["C5", "X_IVAX / X_DGA - 1", "0", "0.001", "Simpson on 5 snapshots agrees with the thread's trapezoid on 21 (cross-thread)"],
-           ["C6", "X_LIN10 - X_LAX10 - X_LWL10 - V_CS8", "0", "0.000000001", "ghost-row closure recomputed"],
-           ["C7", "X_CL10 - X_LIN10", "0", "0", "combine.i13 copied snapshot 10's leak with every digit"]]}
+{
+ "name": "casimir thread (CS rows, v1 + v2)",
+ "rows": [
+  "CS1",
+  "CS2",
+  "CS3",
+  "CS4",
+  "CS5",
+  "CS6",
+  "CS7",
+  "CS8",
+  "CS9",
+  "CS10",
+  "CS11",
+  "CS12",
+  "CS13",
+  "CS14",
+  "CS15",
+  "CS16"
+ ],
+ "sources": {
+  "DGM": [
+   "../circulation/budget.out",
+   "DG_MEASURED"
+  ],
+  "DGP": [
+   "../circulation/budget.out",
+   "DG_PREDICTED"
+  ],
+  "DGA": [
+   "../circulation/budget.out",
+   "DG_AXIS"
+  ],
+  "IVAX": [
+   "../casimir/combine.out",
+   "IVAX"
+  ],
+  "IVWL": [
+   "../casimir/combine.out",
+   "IVWL"
+  ],
+  "CL10": [
+   "../casimir/combine.out",
+   "L_IN_10"
+  ],
+  "LIN10": [
+   "../casimir/leak_10.out",
+   "L_IN"
+  ],
+  "LAX10": [
+   "../casimir/leak_10.out",
+   "L_AX"
+  ],
+  "LWL10": [
+   "../casimir/leak_10.out",
+   "L_WL"
+  ],
+  "NC1": [
+   "../casimir/fold_ns.out",
+   "N_C1"
+  ],
+  "NFC1": [
+   "../casimir/fold_ns.out",
+   "N_FOLD_C1"
+  ],
+  "NGH": [
+   "../casimir/fold_nh.out",
+   "N_GAM"
+  ],
+  "NFGH": [
+   "../casimir/fold_nh.out",
+   "N_FOLD_GAM"
+  ],
+  "DZ": [
+   "../casimir/fold_nh.out",
+   "D_Z"
+  ],
+  "DZAX": [
+   "../casimir/fold_nh.out",
+   "D_Z_AXIS"
+  ],
+  "DC2": [
+   "../casimir/fold_ns.out",
+   "D_C2"
+  ],
+  "DC2AX": [
+   "../casimir/fold_ns.out",
+   "D_C2_AXIS"
+  ]
+ },
+ "links": [
+  [
+   "C1",
+   "V_CS1 / (X_DGM - X_DGP) - V_CS2",
+   "0",
+   "0.000000001",
+   "leak over the circulation thread's own residual, read from its file"
+  ],
+  [
+   "C2",
+   "(X_DGM - X_IVAX - X_IVWL - V_CS1) / X_DGM - V_CS3",
+   "0",
+   "0.000000001",
+   "closure with the leak"
+  ],
+  [
+   "C3",
+   "(X_DGM - X_IVAX - X_IVWL) / X_DGM - V_CS4",
+   "0",
+   "0.000000001",
+   "closure without the leak"
+  ],
+  [
+   "C4",
+   "V_CS1 / X_DGM - V_CS5",
+   "0",
+   "0.000000001",
+   "leak share"
+  ],
+  [
+   "C5",
+   "X_IVAX / X_DGA - 1",
+   "0",
+   "0.001",
+   "Simpson on 5 snapshots agrees with the thread's trapezoid on 21 (cross-thread)"
+  ],
+  [
+   "C6",
+   "X_LIN10 - X_LAX10 - X_LWL10 - V_CS8",
+   "0",
+   "0.000000001",
+   "ghost-row closure recomputed"
+  ],
+  [
+   "C7",
+   "X_CL10 - X_LIN10",
+   "0",
+   "0",
+   "combine.i13 copied snapshot 10's leak with every digit"
+  ],
+  [
+   "C8",
+   "X_NC1 + X_NFC1",
+   "0",
+   "0.000000000000001",
+   "the fold returns exactly the ghost rows' angular-momentum flux (swirling ring)"
+  ],
+  [
+   "C9",
+   "X_NGH + X_NFGH",
+   "0",
+   "0.00000000000001",
+   "the fold returns exactly the ghost rows' circulation flux (plain ring)"
+  ],
+  [
+   "C10",
+   "V_CS12 / V_CS13",
+   "1.15",
+   "0.005",
+   "fold-back breaks plain-ring enstrophy 1.15x worse than plain J++"
+  ],
+  [
+   "C11",
+   "X_DZAX / X_DZ",
+   "1",
+   "0.00001",
+   "the enstrophy cost sits at the axis row"
+  ],
+  [
+   "C12",
+   "X_DC2AX / X_DC2",
+   "0.98",
+   "0.005",
+   "the swirl-squared cost sits at the axis row"
+  ]
+ ]
+}
