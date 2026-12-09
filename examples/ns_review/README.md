@@ -292,3 +292,31 @@ The mirrored run priced above **cannot discriminate**. The solver is symmetric u
 - Check that each of the 11 step-1 negatives is adjacent to an outflow edge node.
 - **Known-bad:** the same test with the sign of u flipped must fail.
 - **Price:** one ψ solve (about 1.1M) plus the edge pass, so about **1.3M**.
+
+## v0+4 · 2026-12-09 · are the first negatives next to outflow edges? Pre-registration (written before any run)
+
+**First principles, worked before the run, and they disagree with the brief.** The brief's mechanism, which I wrote last turn, mixed up frames.
+
+- The grid computes in the **lab** frame. In that frame the ball's surface is carried along with the ball, so u·n on it equals U·n_z: positive (outflow) on the front half, negative (inflow) on the rear half. "Outflow at the rear" holds only in the ball's own frame, where the surface is a streamline and u·n = 0.
+- Take a node just outside the rear edge, where G = 0. Its upstream neighbour (behind) is also 0, and its downstream neighbour (inside the ball) is positive. A **central** difference reads the downstream value, so −u·∂G is negative there, and the node is pushed below zero in one step. An upwind difference would read the upstream 0 and leave it at 0.
+- At the front, the outside node's upstream neighbour is the positive one, so the push is upward, with no undershoot.
+- **So first principles predict the first negatives sit next to *inflow* edges (u·n < 0, lab frame), and the brief's call should die.** I run it as written, and pre-register the counter-call alongside it.
+
+**Method.**
+
+- ψ at snapshot 0 comes from the solver's own two-program Poisson solve (`fwd`, then `tri` + `inv`), launched through `launch.py`.
+- Lab velocity is u = SGN·(−ψ_z/s, ψ_s/s), with SGN fixed inside I-13 so that the axial velocity on the axis inside the ball points the way the ball travels (+z, known from the tape).
+- Edge nodes are support nodes with a non-support 4-neighbour; the axis is not an edge. The outward normal is n = −∇χ (χ = support indicator, mirrored at the axis), and UN = u·n.
+
+| call | statement |
+|---|---|
+| O1 (brief) | all 11 step-1 negatives are adjacent (Chebyshev 1) to an edge node with UN > 0 |
+| O1b (brief, nearest form) | for all 11, the nearest edge node has UN > 0 |
+| O2 (brief) | the step-1 "both" node is adjacent to outflow on at least one side |
+| O3 (brief) | the outflow share of edge nodes is about half (0.35–0.65) |
+| **O4 (counter-call)** | at least 9 of 11 have an **inflow** (UN < 0) nearest edge node, so O1b dies |
+| O5 (mechanism) | every step-1 negative at distance 1 has stage-1 advective tendency −J(ψ,G)/s < 0, larger in size than the viscous ν·e2(G) |
+| O6 (calibration) | at least 80% of front-half edge nodes (j > 8) are outflow, as a lab-frame material surface requires |
+| KB (brief) | flip the sign of u: the outflow and inflow counts swap exactly. *Flag:* this swap is guaranteed by construction, so it checks the code path, not the physics. |
+
+**Price:** ψ in two programs, projected 0.6M each (probe the first, re-price at 1.5×), plus the analysis at about 0.1M (3 literal arrays, about 54k). **1.3M.** Stop 2.0M, guard 0.4M.
