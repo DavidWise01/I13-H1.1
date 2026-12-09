@@ -1,0 +1,16 @@
+== well 54 (300M, best)
+low: n=4 median=262.5 mean=262.25
+hotbest: n=4 median=267.5 mean=267.75
+last: n=4 median=266.5 mean=266.75
+coolfrom: n=4 median=267.5 mean=267.75
+cooled: n=4 median=267.5 mean=267.75
+end: n=4 median=267.5 mean=267.75
+end-start: n=4 median=-0.5 mean=-0.25 climbs=1
+== well 55 split (300M, last)
+low: n=4 median=262.5 mean=262.25
+hotbest: n=4 median=267.5 mean=267.75
+last: n=4 median=266.5 mean=266.75
+coolfrom: n=4 median=266.5 mean=266.75
+cooled: n=4 median=266.5 mean=266.75
+end: n=4 median=266.5 mean=266.75
+end-start: n=4 median=-1.0 mean=-1.25 climbs=0
