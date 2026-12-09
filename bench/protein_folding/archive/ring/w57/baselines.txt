@@ -1,0 +1,14 @@
+== 300M best on the 8 starts vs 200M on the old 4 (well 56)
+start                                        from    A    B  A-B
+rchive/ring/plateau267/w52/s269c_a_warm.json  267  268  268   +0
+rchive/ring/plateau268/w52/e268a_a_warm.json  268  268  267   +1
+archive/ring/plateau268/w52/f268e_warm.json   268  267  267   +0
+rchive/ring/plateau269/p269_w52_s269c_b.json  269  269  269   +0
+pairs 4: A better 1, equal 3, B better 0; mean A-B +0.250; one-sided sign test (ties dropped) p = 0.5000
+== far-side 270 trips at 900M warm
+TRIP-LOG: warmed from w56/a270a/cool.json (score 269)
+TRIP-LOG: end w56/a270a/warm.json family 269:NEW(nearest 64)
+TRIP-LOG: warmed from w56/a270c/cool.json (score 269)
+TRIP-LOG: end w56/a270c/warm.json family 269:NEW(nearest 69)
+TRIP-LOG: warmed from w56/a270d/cool.json (score 268)
+TRIP-LOG: end w56/a270d/warm.json family 269:NEW(nearest 72)
