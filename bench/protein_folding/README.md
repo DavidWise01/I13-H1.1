@@ -3852,3 +3852,39 @@ Calls committed before any run (`archive/ring/w52_calls.md`, 9d8ede5). **Scored:
 
 **LEDGER v0+153:** about 26 calls (12 waits). Runner: 6 trips × 1.62 billion tries; ~4 trips' worth of hot and warm legs rerun after a machine restart. Rust: 1 build. Referee ×2. **Waste:** the restart (about 30 minutes of trips rerun; same work, same result).
 - **Correction (v0+153, same day):** "2 of 9 stranger trips" above is wrong. Stranger trips so far: 3 in well 49, 4 in well 50, 4 in well 52 (269-C ×2, 268-C, 268-E; the two 268-A far-edge trips are home-family, not strangers) = **11, with 2 records (269, 270)**.
+
+---
+## v0+154 (2026-12-09): a doubled hot leg sinks the newcomers; checkpoints and a watchdog make restarts cheap
+
+Calls committed before any run (`archive/ring/w53_calls.md`, f56aad1). **Scored: (A) "beats 270" MISSED; "reaches 270" MISSED; "2 of 4 reach 269+" MISSED (0 of 4) [DEAD]. (B) "the longer hot leg goes lower than well 52's stranger median" HELD (261) [LIT], but the call's baseline was wrong, see below. (C) "2 of 4 end in a NEW family" MISSED (1 of 4; three ended at 264–266, scores with no known folds, so "unmapped", not "NEW") [DEAD].**
+
+### Four trips: hot 1.2 billion tries at 0.28 (doubled), cool 120M, warm 900M; pinned; checkpointed
+| start (family) | hot snapshots, in order | cooled | warm best | end family |
+|---|---|---|---|---|
+| 269-D | 269 268 267 268 268 268 269 269 269 267 | 267 | 268 | 268: NEW (nearest 82) |
+| 268-F | 264 261 265 262 261 267 265 263 266 263 | 263 | 264 | 264: unmapped |
+| 268-G | 265 267 266 267 265 264 262 261 260 263 | 263 | 265 | 265: unmapped |
+| 267-E | 262 266 261 264 265 266 266 265 264 266 | 266 | 266 | 266: unmapped |
+- Every leg did exactly its work: 1,200,001,024 / 120,000,512 / 900,001,792 tries.
+- **The doubled hot leg went lower (median low 261 vs 265 for well 52's four stranger trips) and the trips came home lower too: mean end 265.75 vs 268.25.** No trip climbed past its start; three of four ended 2–4 below it. Read [AMBER, 4 trips]: more heat is not more fuel. Well 50's 270 rose *during* a 600M hot leg; a longer leg gives a lucky rise more time to be lost again before the snapshot that gets cooled.
+- **Call (B) baseline error:** the call file says well 52's stranger median was 262.5. Recomputed: the four stranger trips' lows (261, 266, 266, 264) have median **265**; all six well-52 trips, 263. 262.5 matches neither. The call holds against both true baselines (261 is lower), and the error is recorded here.
+
+### Fix: checkpoints (runner v0+33, `--ckpt N`) [LIT]
+- Every N tries each thread writes its whole search state (random-number state, try count, current and best folds, the fold it reached after leaving the start, snapshot count, temperature) to `OUT.ckpt.tT`, by atomic rename. If that file exists when the run starts, the run resumes from it. It needs `--tries`, so the resumed run is the same run, try for try.
+- Test: a 20M-try hot leg killed at 9 s (checkpoint at 8M tries) and rerun **resumed at 8,000,000 tries and ended on the same fold and the same ten snapshots, file for file, as an uninterrupted run.** Known-bad: a checkpoint with its energy altered was refused ("checkpoint energy does not recount").
+- It refuses tidy, noble, pull and breath weights, whose running counts it does not save. Diagnostic counters (per-move statistics) restart at 0 on resume.
+- In the batch every leg wrote checkpoints every 100M tries. No restart hit the batch, so no real resume happened this well; the machine restarted only after DONE.
+
+### Fix: watchdog (`watchdog.sh` v0.1) [LIT]
+- Run on every poll: prints DONE when the batch log ends in DONE, RUNNING when the batch script is alive, otherwise relaunches it and logs the relaunch. The batch (`archive/ring/w53/well53.sh`) is restart-safe at two levels: a done marker per leg, and a checkpoint inside each leg.
+- Tests: (1) nothing running, no DONE → relaunched; (2) running → left alone, one copy; (3) killed mid-run → relaunched, one copy; (4) DONE → left alone.
+- **v0 failed test 1:** it searched for the script name and found its own command line, so it always answered RUNNING and would never have relaunched. v0.1 matches only `/bin/bash SCRIPT`.
+- No boot hook was possible: this machine's process 1 is a sandbox agent, and there is no cron or init system to start anything after a restart. The watchdog runs from each poll instead.
+
+### Family labels v0.1
+- Well 52's three NEW ends were refereed (LEGAL 268, 268, 267) and added to the reference: 268-F, 268-G, 267-E. No earlier fold's label changed.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). 269: 4 families. 268: 7 families plus 1 new fold. Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
+
+**LEDGER v0+154:** about 30 calls (9 waits). Runner: 4 trips × 2.22 billion tries. Rust: 1 build. Referee ×3. **Waste:** the wrong baseline in call (B); one wait returned no result when the machine restarted (after DONE; nothing lost).
