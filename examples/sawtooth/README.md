@@ -104,3 +104,32 @@ This issue does those three.
 - one tape, 21 snapshots, 3 cell crossings;
 - the pair tape not measured;
 - the kink meter was a third pick on the same data.
+
+## v1 call (2026-12-08): why does the ball lean forward? Plus the kink meter out of sample
+**Brief:** per snapshot of the lone tape, the core's axial skewness (third moment of w = s²·max(η, 0) about its centroid, ÷ R³) and the wake share. Calls: skewness starts at 0 and grows positive (forward lean); the wake share grows with it; skewness × R explains ≥ half the peak lead (+0.63 H). Known-bad: front-to-back mirrored snapshots flip skewness exactly (6 digits). And the kink meter unchanged on the pair tape.
+
+**Flag 1: the brief's sign is inverted.** A peak sitting *ahead* of the centroid means the bulk is forward and the long tail trails *behind*, the wake. That's **negative** skewness (tail toward −z, against the motion). So I call skewness starting at 0 and growing **negative**.
+
+**Flag 2: skewness × R is the wrong scale.** R mixes the radial spread (s²) into the size. The axial lead of the mode over the mean is set by the axial spread σ_z. Pearson's moment relation for a mildly skewed hump gives mean − mode ≈ γσ_z/2, so the predicted lead is mode − mean ≈ −γσ_z/2. I report both forms and call on the σ_z one. Being a mode-vs-mean relation, it can only be compared with the **trend** of the lead. The peak ruler's own wobble rides on top of that trend (v0).
+
+**Flag 3: "mirrored about the centroid" can't flip to 6 digits.** The centroid sits between rows, so mirroring about it needs interpolation, and interpolation smooths. Mirror instead about the nearest row or half-row line, z_m = round(2z_c/H)·H/2: rows map onto rows exactly, and the skewness of the mirrored field about *its own* centroid is exactly −γ. 6 digits holds.
+
+**Flag 4: the window.** v0 summed rows within ±8 (±1.0 in z). A wake reaching further back is clipped, which under-reads |γ|. This run uses **±12 rows** (±1.5; the period is 4, so no wrap onto the front). As a cross-check it also reports γ in the ±8 window: if the two differ by more than 30%, the tail is window-limited and γ is a lower bound.
+
+**Flag 5: "the kink meter, unchanged" on the pair needs a split.** The meter itself (mean |Δ²z| at peak-row changes over the other steps) is unchanged. The pair tape (`q_pair_P.json`, the tape where v0+28 saw drops) needs per-ring tracking:
+- peak search restricted to rows within ±6 of each ring's previous peak;
+- the p = 2 centroid (the known-bad) over the same ±6 rows, i.e. ±0.75. The ring gap is 1.75, so a window can't reach the other ring's core (radius ~0.6).
+
+**Calls:**
+
+| # | call |
+|---|---|
+| L1 | γ(step 0) = 0 to rounding (\|γ\| < 10⁻⁹); γ falls steadily, **negative** by step 20 (brief: positive) |
+| L2 | wake share (Γ behind ÷ Γ total, split at the centroid) starts 0.5 and grows with −γ |
+| L3 | trend of the peak lead at step 20 (+0.63 H) vs −γσ_z/2: the prediction is **≥ half** of it (brief's form γR reported, not called) |
+| L4 | window check: \|γ(±12)\| vs \|γ(±8)\| within 30% |
+| KB | mirrored snapshots (n = 5, 10, 20) about z_m: γ′ = −γ to 6 digits (`dg`) |
+| P1 | pair tape, each ring: kink ratio ≥ 3 (v0's 2.81 was AMBER; out of sample this decides it) |
+| P2 (KB) | pair p = 2 centroid kink ratio < 1.5 |
+
+**Cost:** lone skewness pass ±12 rows ≈ 50k per snapshot × 21 ≈ 1.05M; mirrors ≈ 0.15M; pair tracking with windowed search ≈ 50k per snapshot ≈ 1.05M. **≈ 2.3M** (brief 1.5M). Probe one snapshot of each first.
