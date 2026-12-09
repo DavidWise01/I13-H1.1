@@ -74,3 +74,24 @@ The Poiseuille numbers above were measured in Node, not I-13. They measure what 
 
 - Row 2 is misdated. The table gives "2026-08-22 → now". `git log` shows `examples/navier_stokes/` entered this repo in **e181f9b on 2026-12-05**, with 192 lines added. The 2026-08-22 date belongs to the I13-H1.1 witness commit cited in the oasis cross-reference, a different thing; I conflated the two.
 - Caught while building the ad's history chart, which had first used an estimated 900 lines for that bar. The chart now uses the measured 192, and this review commit's measured 71.
+
+## v0+1 · 2026-12-09 · the swirl ceiling: pre-registration (written before any run)
+
+**Physics at 0.** For axisymmetric flow, G = s·u_φ obeys G_t + (u·∇)G = ν(∂²_s − (1/s)∂_s + ∂²_z)G. The equation has no zeroth-order term and no source. With G = 0 on the axis and the wall, max G cannot rise and min G cannot fall: a **maximum principle**. In the solver this is the equation G_t = −J(ψ,G)/s + ν·e2(G).
+
+**Contrast built in.** u_φ = G/s has no such principle. A parcel carried toward the axis keeps its G while its s shrinks, so u_φ grows (spin-up, the skater pulling in her arms). The ceiling binds G, not the swirl speed.
+
+**Discrete caveat.** The carrying term is a central (Arakawa-type) Jacobian, which is not monotone. The grid can overshoot where the continuum cannot.
+
+**Run.** One I-13 program reads the 21 tape snapshots (`keep_spinning/q_pair_L.json`, M = 7, NZ = 32, H = 0.125; G sits at offset MN), copied as literals by `ceiling.py`. It also runs a planted-spike known-bad. Admission control through `machina/launch.py`.
+
+| call | statement | how judged |
+|---|---|---|
+| C1 | max G (G is ≥ 0 at the start) never rises from one snapshot to the next | LIT if all 20 steps are ≤ 0 |
+| C2 (AMBER guess) | any rise is below 1e-4 of max G at the start | LIT/DEAD against the largest rise |
+| C3 | min G never falls below its starting min | LIT if it holds at all 21 snapshots |
+| C4 | known-bad 1: the same order played backwards shows rises at all 20 steps | must make noise |
+| C5 | known-bad 2: +0.01 planted at one interior node of snapshot 10 is caught as a rise from 9 to 10 | must make noise |
+| C6 (AMBER guess) | max u_φ = max G/s falls too, since friction outweighs spin-up here; ratio of end to start below 1 | measured; not covered by the principle |
+
+**Price:** 21 × 3 scans of 224 nodes plus one spike scan, about 64 scans. helicity v4 cost about 8.6k steps per scan, so the projection is **0.65M**. Stop 1.5M, guard 0.5M.
