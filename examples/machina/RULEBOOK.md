@@ -276,3 +276,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Sub-grid sampling has the same lattice effect as the grid.** Refining 4 → 8 → 12 swung the impulse error +0.18%, −0.40%, +0.07%. Quote a sampled count's error as a band from at least two sub-grid sizes, never one.
 - **The axis strip s < H/2 belongs to no cell:** add ~1.6% to a plain ball's circulation before comparing with exact (0.02% for impulse).
 - **Speed budgets are bound as one row per factor** (BS20–BS24), so "closed" can be re-checked.
+
+## v0+43 (2026-12-08), from sawtooth v0–v1
+- **The peak ruler is retired from speed and gap work.** It wobbles 5–8× more than every centroid ruler (0.149 H vs 0.019–0.029 H) and makes the cell-crossing drops in any gap built from two of them. Keep it only as a deliberately bad ruler for known-bads.
+- **Any meter that cuts the field at a point is cell-locked unless the cut row is split by fraction.** sawtooth v1's wake share (split at the centroid, whole rows) jumped every time the centroid crossed a row.
+- **A meter chosen after two others died on the same data is AMBER before it runs.** Write that down in the call.
+- **Planted known-bads take their per-snapshot factors as parameters.** Recomputing a sine series per cell cost 236k per snapshot instead of 58k.
+- **Mirror known-bads mirror about a row or half-row line,** so rows map onto rows and the flip is exact (10⁻¹⁶), not interpolated.
