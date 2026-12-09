@@ -133,3 +133,46 @@ This issue does those three.
 | P2 (KB) | pair p = 2 centroid kink ratio < 1.5 |
 
 **Cost:** lone skewness pass ±12 rows ≈ 50k per snapshot × 21 ≈ 1.05M; mirrors ≈ 0.15M; pair tracking with windowed search ≈ 50k per snapshot ≈ 1.05M. **≈ 2.3M** (brief 1.5M). Probe one snapshot of each first.
+
+## v1 result (2026-12-08)
+**Runs:**
+
+| run | VM steps |
+|---|---|
+| lean probe | 79,359 |
+| `lean_run.i13` | 1,717,642 |
+| pair probe | 41,211 |
+| `pairkink_run.i13` | 1,026,452 |
+| **total** | **2.86M** (priced 2.3M; brief 1.5M) |
+
+**Lone tape, the lean:**
+
+| snapshot | 0 | 5 | 10 | 15 | 20 |
+|---|---|---|---|---|---|
+| γ (axial skewness of w) | 0.0000 | −0.0170 | −0.0594 | −0.1096 | **−0.1619** |
+| wake share (split at the centroid, whole rows) | 0.415 | 0.450 | 0.488 | 0.536 | 0.427 |
+
+| # | call | result | stamp |
+|---|---|---|---|
+| L1 (mine) | γ(0) = 0, then falls steadily negative | 0 → −0.162, monotone from step 2 | **LIT** |
+| L1 (brief) | grows positive | negative | **DEAD** (sign flagged before running) |
+| L2 | wake share grows with −γ | sawtooth 0.41–0.57, jumping at steps 1, 7, 14 | **DEAD**: the meter is cell-locked |
+| L3 (mine) | −γσ_z/2 ≥ half the lead trend (0.633 H) | 0.179 H = **28%** | **DEAD** |
+| L3 (brief form, not called) | −γR | 0.673 H = 106% | **AMBER**: matches, but no derivation; could be coincidence |
+| L4 | γ(±12) / γ(±8) within 30% | 1.003 | **LIT** (window not limiting) |
+| KB | mirror flips γ to 6 digits | sums 1.6 × 10⁻¹⁶, 5.3 × 10⁻¹⁶, −5.3 × 10⁻¹⁶ | **LIT** |
+
+**Pair tape (u = 0.5), the kink meter out of sample:**
+
+| # | call | result | stamp |
+|---|---|---|---|
+| P1 | kink ratio ≥ 3, each ring | back **3.42**, front **2.50** (4 crossings each) | **split: AMBER stays** |
+| P2 (KB) | p = 2 centroid kink ratio < 1.5 | 0.74, 0.75 | **LIT** |
+| (v0 open item a) | v0+28's peak-gap drops reproduced in I-13 | drops at 10→11 (1.7533 → 1.7513) and 18→19 (1.7571 → 1.7554); end 1.7557 = v0+28 | **LIT** |
+
+**Reading:**
+1. **The ball really does lean, and backwards in skew.** Its axial skewness, measured with no peak at all, falls steadily from 0 to −0.162. The mirror known-bad shows the meter flips exactly. A negative skew is a tail trailing behind, a wake, with the bulk forward. That's the direction the peak lead implied. **LIT.**
+2. **How big the lean is in position isn't settled.** The scale I derived (−γσ_z/2, Pearson's mode–mean relation) gives only 28% of the peak lead's trend. The brief's −γR gives 106%, but R includes the radial spread and has no derivation here. The peak of ω in one cell and the mode of an axial marginal are different objects, so neither relation is exact. **AMBER.**
+3. **My wake-share meter reproduced the very artefact this thread is about.** Splitting at the centroid assigns whole rows to one side, so the share jumps each time the centroid crosses a row (steps 1, 7, 14: one row every ~6.7 steps at 0.15 H per step). Any cut at a point on a cell grid is cell-locked unless the cut row is split by fraction. **Rule-worthy.**
+4. **v0+28's drops are now shown in the house language.** In the pair, both rings change row together, because the gap 1.75 = 14 rows exactly. Their peak-ruler biases jump at the same step, and the gap shows the difference as a drop. The lone tape's single ruler shows kinks rather than drops (v0). The two observations are the same mechanism seen through one ruler or through a difference of two.
+5. **The kink ratio stays AMBER:** 3.42 and 2.50 out of sample straddle the call. The p = 2 known-bad stays quiet everywhere.
