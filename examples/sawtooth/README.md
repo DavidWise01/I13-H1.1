@@ -65,3 +65,42 @@ This issue does those three.
 - **R3:** the same phase projection applied to the p = 2 ruler's own residual explains much less of a much smaller residual: amplitude < 0.03 H.
 
 **Cost:** the series are already in `breathe_run.out`; the rethink runs on them alone, about 0.05M.
+
+### Rethink result, and one more meter (written before running it)
+`phase.i13` (103,599 steps): grid phase explains **16.5%** of d's residual variance (amplitude 0.050 H, d rms 0.088 H). **R1 DEAD.** KB R2: period-5 explains 6.8% (< 30%, **LIT**: quiet). R3: the p = 2 ruler's phase-locked amplitude is 0.0037 H (< 0.03 H, **LIT**). The slow lead of the peak over the centroid is +0.63 H by step 20 (trend).
+
+**Third meter, flagged as a forking path:** two mechanism meters have now died on the same 21 points, so any third one is chosen after seeing the data. **It's stamped AMBER whatever it shows.**
+- **Meter:** the kink ratio. Mean |Δ²z_peak| on steps where the peak's row changes, over the mean on the other steps.
+- **Call:** ≥ 3.
+- **Known-bad:** the same ratio for the p = 2 ruler must be < 1.5.
+
+## v0 result (2026-12-08)
+**Runs:**
+
+| run | VM steps |
+|---|---|
+| probes | 367,451 + 4 profiling runs 359,515 + single-pass probe 99,527 |
+| `breathe_run.i13` | 2,512,011 |
+| `phase.i13` (with kink meter) | 107,271 (first pass 103,599) |
+| **total** | **3.55M** (brief 1.6M; my re-price after probing 2.35M + rethinks) |
+
+| meter | result | stamp |
+|---|---|---|
+| kink ratio, peak ruler | **2.81** (call ≥ 3) | **AMBER** (forking path, and short of the call) |
+| kink ratio, p = 2 ruler (KB) | 0.74 (< 1.5) | **LIT** (quiet) |
+
+**Answer to the brief's question: the ruler, not breathing.**
+1. **No breathing.** The core radius grows smoothly, 0.454 → 0.519 (+14%, viscous spreading). After a quadratic trend its residual is 0.16% and its period-5 amplitude 0.016%. The same meter finds planted ±3% breathing at 3.13% (195×). **LIT.**
+2. **The wobble lives in the peak ruler.** Its residual is 5–8× every centroid ruler's (0.149 H vs 0.019–0.029 H). The p-weighted centroids agree with each other within 1.18×, so **the brief's across-p test can't see the ruler effect** (DEAD as a detector, as flagged). The centroid rulers are clean: their grid-locked part is 0.004 H. **LIT.**
+3. **The peak ruler's mechanism is only partly pinned down:**
+   - not drops at crossings (S2 DEAD);
+   - not a clean once-per-cell sinusoid (R1 DEAD, 16%);
+   - kinks in its speed sit at crossings 2.8× more than elsewhere (AMBER).
+   - Best reading: each time the brightest cell changes, the three-point parabola's stencil jumps, so the ruler's *speed* jumps. Its position doesn't.
+4. **A physical finding underneath (AMBER):** the ω peak runs ahead of the core's centroid by a trend reaching +0.63 H at step 20. The ball grows fore-aft asymmetric as it travels. That's consistent with the wake reading of keep_spinning v0+28 (AMBER there too). Not ruler error: it is smooth and survives detrending only as the trend.
+5. **Not retracted:** v0+28's "drops at cell crossings" was seen in the **pair** tape's *gap*. This issue measured the **lone** tape's position. The two needn't share a shape; the pair tape is untested here.
+
+**What it can't see:**
+- one tape, 21 snapshots, 3 cell crossings;
+- the pair tape not measured;
+- the kink meter was a third pick on the same data.

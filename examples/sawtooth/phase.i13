@@ -1,0 +1,55 @@
+// sawtooth v0 rethink (+ kink meter, AMBER by rule): is the peak ruler's wobble locked to the grid's sub-cell phase? Series from breathe_run.out (copied verbatim).
+// d = z_peak - z_p2; remove a quadratic trend; least-squares fit a cos(2 pi phi) + b sin(2 pi phi); phi = z_p2 / H (grid phase) or n / 5 (known-bad).
+I H <- 0.125
+I PI <- 3.141592653589793
+I NSN <- 21
+I ZPK <- [1, 1.0196258428643583, 1.0405464725884004, 1.0624305104426242, 1.0963589835718617, 1.132713165673466, 1.1703164738869658, 1.2031614562199149, 1.2313284275313974, 1.2595703301563406, 1.2884269555058, 1.3144229679309376, 1.3245590039863657, 1.335973704838402, 1.348794344418347, 1.3632957424818786, 1.3799521347992325, 1.3994715788194592, 1.4228034674352061, 1.4453287582149308, 1.4624850423378044]
+I ZP2 <- [1, 1.0170625943446514, 1.0348520873089715, 1.0531762852592814, 1.071887103069789, 1.0908694249340598, 1.110032242143268, 1.1293016203325552, 1.1486159521441681, 1.1679228291230914, 1.1871770162777657, 1.2063391575703826, 1.225374927815397, 1.2442544402880638, 1.2629518023987525, 1.2814447478480948, 1.2997143145117627, 1.317744565260026, 1.3355223860274077, 1.3530373434752243, 1.3702810624199067]
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def md(I a, I n) { -> ((a % n) + n) % n }
+def fl(I x) { -> x - md(x, 1) }
+def sn(I x, I t, I k, I acc) { if k > 14 { -> acc } I tt <- t * (0 - x * x) / ((2 * k) * (2 * k + 1)) -> sn(x, tt, k + 1, acc + tt) }
+def cs(I x, I t, I k, I acc) { if k > 14 { -> acc } I tt <- t * (0 - x * x) / ((2 * k - 1) * (2 * k)) -> cs(x, tt, k + 1, acc + tt) }
+def red(I x) { -> x - 2 * PI * fl((x + PI) / (2 * PI)) }
+def sinx(I x) { I y <- red(x) -> sn(y, y, 1, y) }
+def cosx(I x) { I y <- red(x) -> cs(y, 1, 1, 1) }
+def nw(I x, I y, I k) { if k > 30 { -> y } -> nw(x, 0.5 * (y + x / y), k + 1) }
+def sqr(I x) { if x <= 0 { -> 0 } -> nw(x, 1 + x, 0) }
+// series selector: 0 = d (peak minus p2), 1 = p2 itself; in units of H
+def y(I q, I n) { if q == 0 { -> (ZPK[n] - ZP2[n]) / H } -> ZP2[n] / H }
+def pwr(I t, I p) { if p == 0 { -> 1 } -> t * pwr(t, p - 1) }
+def mom(I q, I p, I w, I n, I acc) { if n >= NSN { -> acc } I v <- 1  if w == 1 { v <- y(q, n) } -> mom(q, p, w, n + 1, acc + pwr(n / 20, p) * v) }
+def det3(I a, I b, I c, I d, I e, I f, I g, I h, I i) { -> a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g) }
+def coef(I q) { I s0 <- mom(q, 0, 0, 0, 0)  I s1 <- mom(q, 1, 0, 0, 0)  I s2 <- mom(q, 2, 0, 0, 0)  I s3 <- mom(q, 3, 0, 0, 0)  I s4 <- mom(q, 4, 0, 0, 0)
+  I y0 <- mom(q, 0, 1, 0, 0)  I y1 <- mom(q, 1, 1, 0, 0)  I y2 <- mom(q, 2, 1, 0, 0)  I D <- det3(s0, s1, s2, s1, s2, s3, s2, s3, s4)
+  -> [det3(y0, s1, s2, y1, s2, s3, y2, s3, s4) / D, det3(s0, y0, s2, s1, y1, s3, s2, y2, s4) / D, det3(s0, s1, y0, s1, s2, y1, s2, s3, y2) / D] }
+def res(I q, I C, I n) { I t <- n / 20 -> y(q, n) - (C[0] + C[1] * t + C[2] * t * t) }
+// phase: mode 0 grid phase z_p2 / H, mode 1 snapshot n / 5
+def ph(I mode, I n) { if mode == 0 { -> 2 * PI * ZP2[n] / H } -> 2 * PI * n / 5 }
+// normal-equation sums: [cc, cs, ss, rc, rs, rr]
+def sums(I q, I C, I mode, I n, I O) { if n >= NSN { -> O } I r <- res(q, C, n)  I c <- cosx(ph(mode, n))  I s <- sinx(ph(mode, n))
+  O[0] <- O[0] + c * c  O[1] <- O[1] + c * s  O[2] <- O[2] + s * s  O[3] <- O[3] + r * c  O[4] <- O[4] + r * s  O[5] <- O[5] + r * r -> sums(q, C, mode, n + 1, O) }
+// explained fraction and amplitude of the best a cos + b sin
+def fit(I O) { I D <- O[0] * O[2] - O[1] * O[1]  I a <- (O[3] * O[2] - O[4] * O[1]) / D  I b <- (O[0] * O[4] - O[1] * O[3]) / D
+  I expl <- a * O[3] + b * O[4] -> [expl / O[5], sqr(a * a + b * b), sqr(O[5] / NSN)] }
+I CD <- coef(0)
+I CZ <- coef(1)
+I FG <- fit(sums(0, CD, 0, 0, [0, 0, 0, 0, 0, 0]))
+I FK <- fit(sums(0, CD, 1, 0, [0, 0, 0, 0, 0, 0]))
+I FZ <- fit(sums(1, CZ, 0, 0, [0, 0, 0, 0, 0, 0]))
+I R1_GRID_PHASE_EXPLAINED <- FG[0]
+I R1_AMPLITUDE_H <- FG[1]
+I D_RESIDUAL_RMS_H <- FG[2]
+I R2_KB_PERIOD5_EXPLAINED <- FK[0]
+I R3_P2_PHASE_AMPLITUDE_H <- FZ[1]
+I R3_P2_RESIDUAL_RMS_H <- FZ[2]
+I LEAD_START_H <- y(0, 0)
+I LEAD_TREND_END_H <- CD[0] + CD[1] + CD[2]
+I GRID_CYCLES <- (ZP2[20] - ZP2[0]) / H
+I JPK <- [8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12]
+// kink ratio: mean |second difference| at steps n where the peak row changed between n-1 and n, over the mean at the other steps (n = 1..19)
+def zz(I q, I n) { if q == 0 { -> ZPK[n] / H } -> ZP2[n] / H }
+def kr(I q, I n, I sx, I nx, I so, I no) { if n >= NSN - 1 { -> (sx / nx) / (so / no) } I k <- ab(zz(q, n + 1) - 2 * zz(q, n) + zz(q, n - 1))
+  if JPK[n] != JPK[n - 1] { -> kr(q, n + 1, sx + k, nx + 1, so, no) } -> kr(q, n + 1, sx, nx, so + k, no + 1) }
+I KINK_RATIO_PEAK <- kr(0, 1, 0, 0, 0, 0)
+I KINK_RATIO_P2_KB <- kr(1, 1, 0, 0, 0, 0)
