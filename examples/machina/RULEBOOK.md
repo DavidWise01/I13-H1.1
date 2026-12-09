@@ -372,3 +372,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Estimate quadrature error by Richardson on the samples you have** (|S_h − S_2h|/15 for Simpson). On the helicity budget it fell from ~1% (5 points) to ~1e-6 (21 points), and the clock's share appeared: −0.105% of each loss, the grid over-damping.
 - **Sign arguments from isolated linear cases can fail on the coupled system.** Pure decay and pure rotation both said Heun under-damps; the coupled run over-damps. Test the scaling (×4 per dt halving) before trusting a mechanism.
 - **"Every digit" claims across differently ordered sums fail in the last digit.** State them as "to summation-order rounding".
+
+## v0+60 (2026-12-09), from helicity v3
+- **Read the prior record for signs, not just topics.** casimir v0's tilting −613 reversed the brief's guess before the run, and the reversal held: tilting removes spin-squared (3.3% of the loss), friction removes 96.7%.
+- **A z-symmetric start silences every J of z-symmetric fields** (T = 1e-14 at t = 0). Never call "at every snapshot" across a symmetric start.
+- **Write budget links with the sign convention of the residual.** A residual over |Δ| with Δ < 0 flips the sign in the identity. The link checker caught mine before the guard did.

@@ -241,3 +241,43 @@
 ### Price (launch(); snapshot 0 as the probe)
 - ≈ 0.25M per snapshot (one Arakawa J plus e2w per cell, plus the literal) × 11 ≈ 2.75M.
 - Guard ≈ 0.8M. **≈ 3.6M in total. Hard stop 4.5M.**
+
+## v3 result, 2026-12-09
+
+### Re-pricing, recorded as a deviation
+- The probe (snapshot 0) cost **382,875 against 250,000** (1.53×), so the 1.5× rule fired.
+- Re-projected, 11 snapshots ≈ 4.7M with the guard, past the 4.5M stop. Simpson over 20 steps needs an even number of intervals, so the only grids are 11 points or 5.
+- **Dropped to 5 points** (0, 5, 10, 15, 20). The remaining four ran in one program: 1,437,695 (1.01× its projection).
+- Cost of the deviation: the quadrature haze is back at ~1% (as in v1), so the clock's share is **not** resolved this time.
+
+### Terms (zbud_probe.out, zbud_rest.out)
+
+| snapshot | tilting T | friction F | Z |
+|---|---|---|---|
+| 0 | **−1.1e-14** (zero: the z-symmetric start silences it) | −2319.9 | 2554.5 |
+| 5 | −6.41 | −1658.3 | 2166.5 |
+| 10 | −48.51 | −1330.7 | 1864.9 |
+| 15 | −88.73 | −1110.5 | 1607.6 |
+| 20 | −110.17 | −936.4 | 1382.8 |
+
+### Budget (zbud_combine.out)
+
+| call | result | stamp |
+|---|---|---|
+| Z1: T < 0 at every snapshot | **T < 0 at every snapshot after the start**; exactly 0 at t = 0 by symmetry | LIT after t = 0; the "every snapshot" wording failed at the symmetric start |
+| the brief's guess: tilting builds Z, then Z falls | tilting *removes* Z | **DEAD** (the reversal, called from casimir v0's data, holds) |
+| Z2: Z monotone decreasing | yes, −45.9% | LIT |
+| Z3: closes within Q + 0.3% | residual **+0.029%**, Q = 1.13% | LIT |
+| Z4 (reading): shares of the loss | friction **96.7%**, tilting **3.3%** | reading |
+| drop T (a size readout, not a test) | misses by 3.3% | as expected by construction |
+
+### Reading
+1. **Friction removes almost all of the spin-squared** (96.7%). Tilting removes the rest (3.3%), and it grows from zero as the ball loses its z-symmetry.
+2. **Why tilting removes Z here:** T = 2Σ η·J(G, G/s²). The swirl's centrifugal push J(G, G/s²) drives spin of the *opposite* sign to the existing η where the two overlap, so tilting eats into spin-squared once the shape tilts. The sign is measured (LIT); the mechanism is AMBER.
+3. **AMBER (noticed, not called):** spin-squared (−45.9%), helicity (−46.0%) and swirl-squared (−44.8%) all fall by about the same fraction over this run. One reading is a single dominant viscous timescale (the ball's thinnest feature) setting all three. That's untested. It's worth a look only if cheap.
+
+### Binding
+- Rows HL17–HL22 and links H14–H17.
+- The first close **refused my own link H15** (I wrote share_T + share_F + RES = 1; RES is defined over |ΔZ| with ΔZ < 0, so the identity is share_T + share_F − RES = 1). Link fixed; nothing about the data changed. Chain: 22/22 rows, 17/17 links.
+- One tampered digit of SHARE_T breaks HL18, H15 and H16.
+- Seals S118–S122.

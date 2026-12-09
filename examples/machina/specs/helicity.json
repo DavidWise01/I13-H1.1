@@ -1,5 +1,5 @@
 {
- "name": "helicity thread (HL rows, v0 + v1 + v2)",
+ "name": "helicity thread (HL rows, v0-v3)",
  "rows": [
   "HL1",
   "HL2",
@@ -16,7 +16,13 @@
   "HL13",
   "HL14",
   "HL15",
-  "HL16"
+  "HL16",
+  "HL17",
+  "HL18",
+  "HL19",
+  "HL20",
+  "HL21",
+  "HL22"
  ],
  "sources": {
   "H0": [
@@ -110,6 +116,26 @@
   "DC2B": [
    "../helicity/clock_combine.out",
    "DC2"
+  ],
+  "Z0": [
+   "../helicity/zbud_probe.out",
+   "Z_0"
+  ],
+  "Z20": [
+   "../helicity/zbud_rest.out",
+   "Z_20"
+  ],
+  "ZIT": [
+   "../helicity/zbud_combine.out",
+   "IT"
+  ],
+  "ZIF": [
+   "../helicity/zbud_combine.out",
+   "IF"
+  ],
+  "ZDZ": [
+   "../helicity/zbud_combine.out",
+   "DZ"
   ]
  },
  "links": [
@@ -203,6 +229,34 @@
    "0.971",
    "0.002",
    "the two clock shares agree (ratio)"
+  ],
+  [
+   "H14",
+   "(X_Z20 - X_Z0) / X_Z0 - V_HL17",
+   "0",
+   "0.000000001",
+   "Z change recomputed from the two runner files"
+  ],
+  [
+   "H15",
+   "V_HL18 + V_HL19 - V_HL20 - 1",
+   "0",
+   "0.000000001",
+   "tilting + friction shares, less the residual (defined over |dZ|, dZ < 0), make the whole loss"
+  ],
+  [
+   "H16",
+   "X_ZIT / X_ZDZ - V_HL18",
+   "0",
+   "0.000000001",
+   "tilting share recomputed"
+  ],
+  [
+   "H17",
+   "(X_ZDZ - X_ZIT - X_ZIF) / (0 - X_ZDZ) - V_HL20",
+   "0",
+   "0.000000001",
+   "residual recomputed"
   ]
  ]
 }

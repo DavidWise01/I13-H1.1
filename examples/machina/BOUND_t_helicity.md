@@ -21,3 +21,11 @@ HL14 | helicity v2: clock's share, swirl squared (measured - 21-point Simpson fr
 HL15 | helicity v2: clock's share, helicity | ../helicity/clock_combine.out | R_HD | dg | -0.00107 | LIT | helicity v2
 HL16 | helicity v2: e2-only helicity rate at snapshot 0 (v1 identity, equals v1's two-operator rate) | ../helicity/clock_probe.out | RHD_0 | dg | -18.62245002731509 | LIT | helicity v2
 <!-- /ROWS -->
+<!-- ROWS -->
+HL17 | helicity v3: spin-squared Z = sum s eta^2, relative change over the run | ../helicity/zbud_combine.out | DZ_REL | dg | -0.459 | LIT | helicity v3
+HL18 | helicity v3: tilting's share of the Z loss (tilting removes spin-squared) | ../helicity/zbud_combine.out | SHARE_T | dg | 0.033 | LIT | helicity v3
+HL19 | helicity v3: friction's share of the Z loss | ../helicity/zbud_combine.out | SHARE_F | dg | 0.967 | LIT | helicity v3
+HL20 | helicity v3: Z budget residual / loss (inside the quadrature haze) | ../helicity/zbud_combine.out | RES | dg | 0.0003 | LIT | helicity v3
+HL21 | helicity v3: quadrature uncertainty (Simpson - trapezoid, 5 points) / loss | ../helicity/zbud_combine.out | Q | dg | 0.011 | LIT | helicity v3
+HL22 | helicity v3: tilting rate at the z-symmetric start (zero by symmetry) | ../helicity/zbud_probe.out | T_0 | dg | 0.0000000000000 | LIT | helicity v3
+<!-- /ROWS -->

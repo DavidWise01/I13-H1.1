@@ -1,0 +1,33 @@
+// helicity v3: generated, spin-squared budget from zbud_probe.out and zbud_rest.out (values copied by program)
+I T_0 <- -0.000000000000010658141036401503
+I F_0 <- -2319.940551746259
+I Z_0 <- 2554.506223444679
+I T_5 <- -6.411036199122147
+I F_5 <- -1658.2624674710573
+I Z_5 <- 2166.4851523154784
+I T_10 <- -48.508552328188586
+I F_10 <- -1330.7164313544617
+I Z_10 <- 1864.8730144435194
+I T_15 <- -88.72851926001113
+I F_15 <- -1110.5234717338826
+I Z_15 <- 1607.5533699808182
+I T_20 <- -110.16893713105735
+I F_20 <- -936.3854948840188
+I Z_20 <- 1382.8019304377624
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+I HS <- 0.2
+def simp(I a, I b, I c, I d, I e) { -> HS / 3 * (a + 4 * b + 2 * c + 4 * d + e) }
+def trap(I a, I b, I c, I d, I e) { -> HS * (a / 2 + b + c + d + e / 2) }
+I DZ <- Z_20 - Z_0
+I IT <- simp(T_0, T_5, T_10, T_15, T_20)
+I IF <- simp(F_0, F_5, F_10, F_15, F_20)
+I IT_T <- trap(T_0, T_5, T_10, T_15, T_20)
+I IF_T <- trap(F_0, F_5, F_10, F_15, F_20)
+I RES <- (DZ - IT - IF) / ab(DZ)
+I Q <- ab(IT + IF - IT_T - IF_T) / ab(DZ)
+I SHARE_T <- IT / DZ
+I SHARE_F <- IF / DZ
+I DZ_REL <- DZ / Z_0
+I KB_MISS <- (DZ - IF) / ab(DZ)
+I MONO <- 0
+if Z_5 < Z_0 { if Z_10 < Z_5 { if Z_15 < Z_10 { if Z_20 < Z_15 { MONO <- 1 } } } }

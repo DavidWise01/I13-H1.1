@@ -170,3 +170,10 @@ S115 | ../helicity/clock_b.out | ck | 28520168 | helicity v2
 S116 | ../link_audit/helicity3.out | ck | 124099014 | helicity v2
 S117 | ../link_audit/helicity3_kb.out | ck | 126145257 | helicity v2
 <!-- /SEAL -->
+<!-- SEAL -->
+S118 | ../helicity/zbud_combine.out | ck | 15799421 | helicity v3
+S119 | ../helicity/zbud_probe.out | ck | 1434777 | helicity v3
+S120 | ../helicity/zbud_rest.out | ck | 5488354 | helicity v3
+S121 | ../link_audit/helicity4.out | ck | 201350896 | helicity v3
+S122 | ../link_audit/helicity4_kb.out | ck | 206508530 | helicity v3
+<!-- /SEAL -->
