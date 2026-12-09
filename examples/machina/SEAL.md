@@ -177,3 +177,8 @@ S120 | ../helicity/zbud_rest.out | ck | 5488354 | helicity v3
 S121 | ../link_audit/helicity4.out | ck | 201350896 | helicity v3
 S122 | ../link_audit/helicity4_kb.out | ck | 206508530 | helicity v3
 <!-- /SEAL -->
+<!-- SEAL -->
+S123 | ../helicity/rho.out | ck | 252787262 | helicity v4
+S124 | ../link_audit/helicity5.out | ck | 291922717 | helicity v4
+S125 | ../link_audit/helicity5_kb.out | ck | 289622071 | helicity v4
+<!-- /SEAL -->

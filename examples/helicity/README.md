@@ -302,3 +302,36 @@ The message carried only the prior-check line ("relative helicity", "Cauchy-Schw
 - One program: 21 literals (≈ 0.45M) + Z, Hd, C2 and the 21 cross sums (≈ 0.05M) ≈ 0.5M.
 - Guard ≈ 0.8M. **≈ 1.3M in total. Hard stop 2.2M** (launch()).
 - Then a closing block for this thread.
+
+## v4 result, 2026-12-09
+
+### Relative helicity ρ = Hd/√(C2·Z) over 21 moments (rho.out; one program, 903,983 steps, 1.74× its projection)
+0.86674, **0.86708**, 0.86699, 0.86657, 0.86592, 0.86513, 0.86425, 0.86332, 0.86238, 0.86147, 0.86059, 0.85977, 0.85902, 0.85834, 0.85775, 0.85725, 0.85683, 0.85651, 0.85628, 0.85613, 0.85606
+
+| call | result | stamp |
+|---|---|---|
+| R1: within 2% of the start at all 21 moments | largest deviation **1.23%** | LIT |
+| R2: monotone decline | **one rise at step 1** (+0.04%), monotone after | **DEAD** (as worded) |
+| endpoint ratio from the bound endpoints | 0.98768, predicted 0.988 (link H21: v0 and v3 rows predict it to 1e-6) | LIT |
+| KB: misaligned pairing spreads > 2% | **42%** | LIT, the known-bad makes noise |
+| built-in check: the pairing at n = 10 is aligned | difference **0** exactly | LIT |
+| cross-check with v0's series | Hd at moments 0 and 20, every digit | LIT |
+
+### Reading
+1. **Swirl and spin stay ~86% aligned throughout** (Cauchy-Schwarz ratio 0.867 → 0.856), so helicity, swirl-squared and spin-squared fade almost together. That is the "~45% each" coincidence explained: their *ratio* barely moves.
+2. **The one rise is at the first step.** The ball's sharp initial edge is smoothed by friction there, and alignment briefly *improves*. My R2 ("monotone, no dip") missed it. The decline after that flattens toward ~0.856, consistent with the ball settling into a fixed decaying shape (AMBER: that shape isn't computed).
+
+## Closing (2026-12-09): the helicity thread
+
+| part | finding | rows |
+|---|---|---|
+| v0 | the grid keeps helicity Hd = Σ s·G·η **exactly** (4e-17); J++ breaks it (5e-3). The real ball loses **46%** at ν = 0.01, tracking swirl-squared, not circulation | HL1–HL6 |
+| v1 | all of it is friction (residual < 0.07%); helicity's two friction routes are **identically equal** (E² is self-adjoint under weight 1/s) | HL7–HL12 |
+| v2 | the clock's share: **−0.104% / −0.107%** of the loss (the grid over-damps; my sign call was DEAD) | HL13–HL16 |
+| v3 | spin-squared: friction **96.7%**, tilting **3.3%**, tilting only removes (my casimir-informed reversal LIT) | HL17–HL22 |
+| v4 | swirl and spin stay **86% aligned**; that is why all three fade ~45% together | HL23–HL27 |
+
+- **Open (AMBER):**
+  - the clock's over-damping mechanism (decisive test ~88M, declined);
+  - the late flattening of ρ (a decaying eigen-shape, not computed).
+- **Standing practice:** the grid's exact quadratics are energy, Σ s·G² and Hd; the friction operator is self-adjoint under weight 1/s; budgets report physics, quadrature and residual columns.

@@ -29,3 +29,10 @@ HL20 | helicity v3: Z budget residual / loss (inside the quadrature haze) | ../h
 HL21 | helicity v3: quadrature uncertainty (Simpson - trapezoid, 5 points) / loss | ../helicity/zbud_combine.out | Q | dg | 0.011 | LIT | helicity v3
 HL22 | helicity v3: tilting rate at the z-symmetric start (zero by symmetry) | ../helicity/zbud_probe.out | T_0 | dg | 0.0000000000000 | LIT | helicity v3
 <!-- /ROWS -->
+<!-- ROWS -->
+HL23 | helicity v4: relative helicity rho = Hd/sqrt(C2 Z), largest deviation from its start over 21 moments | ../helicity/rho.out | DEV | dg | 0.0123 | LIT | helicity v4
+HL24 | helicity v4: rho at the end / rho at the start | ../helicity/rho.out | END_RATIO | dg | 0.988 | LIT | helicity v4
+HL25 | helicity v4: relative helicity at the start (swirl and spin 87% aligned) | ../helicity/rho.out | RHO_0 | dg | 0.867 | LIT | helicity v4
+HL26 | helicity v4: known-bad, misaligned pairing (n vs 20 - n), spread / rho_0 | ../helicity/rho.out | KB_SPREAD | dg | 0.42 | LIT | helicity v4
+HL27 | helicity v4: misaligned pairing at n = 10 equals the aligned value (built-in check) | ../helicity/rho.out | KB10_CHECK | dg | 0 | LIT | helicity v4
+<!-- /ROWS -->

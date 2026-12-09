@@ -1,5 +1,5 @@
 {
- "name": "helicity thread (HL rows, v0-v3)",
+ "name": "helicity thread (HL rows, v0-v4)",
  "rows": [
   "HL1",
   "HL2",
@@ -22,7 +22,12 @@
   "HL19",
   "HL20",
   "HL21",
-  "HL22"
+  "HL22",
+  "HL23",
+  "HL24",
+  "HL25",
+  "HL26",
+  "HL27"
  ],
  "sources": {
   "H0": [
@@ -136,6 +141,30 @@
   "ZDZ": [
    "../helicity/zbud_combine.out",
    "DZ"
+  ],
+  "RH0": [
+   "../helicity/rho.out",
+   "RHO_0"
+  ],
+  "RH20": [
+   "../helicity/rho.out",
+   "RHO_20"
+  ],
+  "RHD0": [
+   "../helicity/rho.out",
+   "HD_0"
+  ],
+  "SHD0": [
+   "../helicity/hel_series.out",
+   "HD_0"
+  ],
+  "RHD20": [
+   "../helicity/rho.out",
+   "HD_20"
+  ],
+  "SHD20": [
+   "../helicity/hel_series.out",
+   "HD_20"
   ]
  },
  "links": [
@@ -257,6 +286,34 @@
    "0",
    "0.000000001",
    "residual recomputed"
+  ],
+  [
+   "H18",
+   "X_RHD0 - X_SHD0",
+   "0",
+   "0",
+   "v4 helicity at moment 0 equals v0's series, every digit"
+  ],
+  [
+   "H19",
+   "X_RHD20 - X_SHD20",
+   "0",
+   "0",
+   "\u2026and at moment 20"
+  ],
+  [
+   "H20",
+   "X_RH20 / X_RH0 - V_HL24",
+   "0",
+   "0.000000000001",
+   "end ratio recomputed"
+  ],
+  [
+   "H21",
+   "(1 + V_HL3) * (1 + V_HL3) / ((1 + V_HL6) * (1 + V_HL17)) - V_HL24 * V_HL24",
+   "0",
+   "0.000001",
+   "cross-version: v0's helicity and swirl-squared changes and v3's spin-squared change predict v4's end ratio"
   ]
  ]
 }

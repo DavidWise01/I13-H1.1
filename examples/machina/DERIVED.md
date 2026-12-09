@@ -40,6 +40,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | HL7–HL12 budgets | helicity/combine.i13 from budget_NN.out (copied by program) | none | helicity H5–H8 |
 | HL13–HL16 clock share | helicity/clock_combine.i13 from clock_*.out and budget_NN.out (copied by program) | none | helicity H9–H13 |
 | HL17–HL22 spin-squared budget | helicity/zbud_combine.i13 from zbud_probe.out, zbud_rest.out (copied by program) | none | helicity H14–H17 |
+| HL23–HL27 relative helicity | helicity/rho.i13 (tape snapshots copied by program) | none | helicity H18–H21 (H21 cross-version) |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.

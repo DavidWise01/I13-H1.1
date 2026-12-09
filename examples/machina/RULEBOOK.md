@@ -377,3 +377,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Read the prior record for signs, not just topics.** casimir v0's tilting −613 reversed the brief's guess before the run, and the reversal held: tilting removes spin-squared (3.3% of the loss), friction removes 96.7%.
 - **A z-symmetric start silences every J of z-symmetric fields** (T = 1e-14 at t = 0). Never call "at every snapshot" across a symmetric start.
 - **Write budget links with the sign convention of the residual.** A residual over |Δ| with Δ < 0 flips the sign in the identity. The link checker caught mine before the guard did.
+
+## v0+61 (2026-12-09), from helicity v4 (thread closed)
+- **When several quadratics fade by the same fraction, test their alignment ratio before inventing a shared clock.** Here ρ = Hd/√(C2·Z) held within 1.2% (0.867 → 0.856), and that alone explains the matching ~45% losses.
+- **Sharp initial edges make a first-step transient.** ρ rose 0.04% at step 1 and declined after. Carve the first step out of monotonicity calls, as with symmetric starts.
+- **Price a series program by literals and by every per-snapshot pass.** The cross sums and a 60-iteration square root ran the program to 1.74× its projection.
