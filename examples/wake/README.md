@@ -34,3 +34,27 @@
 | KB (brief) | whole-row split: largest jump ≥ 3× the median |
 
 **Cost:** one moment pass and one split pass per snapshot, as v1's lean run: ~75k per snapshot × 21 ≈ **1.6M**. Probe one snapshot first. Binding (upgrade) ~0.8M. **≈ 2.4M.**
+
+## v0 interim (2026-12-08), written after the main run and before the radial check
+`wake_run.i13`, 2,023,412 steps (probe 97,159).
+
+| # | call | result | stamp |
+|---|---|---|---|
+| W0 | step-0 fractional share = 0.5 exactly | 0.5 (dev 0) | **LIT** |
+| W1 | no sawtooth: max jump < 3× median | 2.0× | **LIT** |
+| KB | whole-row split sawtooths: max ≥ 3× median | 5.5× | **LIT** |
+| W2 | the share's rise tracks −γ, corr > 0.9 | corr **−0.994**: the share **falls**, 0.500 → 0.474 | **DEAD** (strong link, opposite sign) |
+| W3 (brief) | Γ falls 0.4% | −15.78% | **DEAD** |
+| W3 (mine) | Γ falls 15–16.5% | −15.78% (circulation v1: 15.7%) | **LIT** |
+| W4 | Γ₋ < 1% of Γ₊ | 0.74% at step 20 | **LIT** |
+
+**Rethink (W2 DEAD).**
+- The skew is of w = s²·η, which weights outer radii. The circulation share weights s·η, which gives the near-axis spin relatively more say.
+- Outer spin trailing (the s² tail) while circulation shifts forward means the fore-aft imbalance **changes sign with radius**.
+- One mechanism fits the record: the axis loss (16%, circulation thread) takes spin from the cells next to the axis. If it takes more from the back than from the front, the inner spin's balance moves forward.
+
+**Radial check, called before running (snapshots 0, 10, 20 only).** Fractional fore-aft shares of circulation in two bands, inner s ≤ 0.25 (cells 1–2) and outer s ≥ 0.375 (cells 3–7):
+- **X1:** step 0: both bands 0.5 exactly.
+- **X2:** step 20: inner share < 0.5 (front-heavy) and outer share > 0.5 (tail-heavy); the sign flips with radius.
+- **X3 (KB):** the s²-weighted share over all radii at step 20 is > 0.5, consistent with γ < 0. If it isn't, the skew and the share disagree about the same weight, and one of the meters is wrong.
+- **Cost:** 3 snapshots × ~95k ≈ **0.3M**.
