@@ -4001,3 +4001,4 @@ Last turn I wrote that the 270 trip "a" was sent home because its best snapshot 
 - **Ring 32 × 4 × 4: 270** (BOOK 35). Cube: 256. Wide ring 16 × 4 × 8: 258. Two-tie family: 261.
 
 **LEDGER v0+157:** about 40 calls (21 waits). Runner: 4 hot legs at 300M + 2 at 300M for the 270, 4 at 200M; 14 cool+warm legs; 1 copy (a270b). Referee ×5. **Saved:** 6 hot legs reused or shared and one full cool+warm copied. **Cost note:** the largest batch so far (about 22 billion tries).
+- **Correction (v0+157 ledger, same day):** recounted in code: 13 cool+warm legs at 300M-start (8 new-start trips + 5 on the 270), not 14, plus 4 full 200M trips; total ≈ 19.9 billion tries, not "about 22 billion".
