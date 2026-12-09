@@ -366,3 +366,29 @@ The support at snapshot 0 has 11 edge nodes:
 **Rethink on O1/O2 (house rule).** My v0+3 mechanism said "carried out of its support at the rear, in the ball's frame". The grid has no ball frame. Its stencil sees lab-frame velocities, and the undershoot is decided by which neighbour the central difference reads. The right statement: **a central difference applied where the flow enters a sharp-edged region reads the downstream value, and overshoots below the upstream 0.** That is a local, frame-specific mechanism. It is now measured (O4, O5), not AMBER.
 
 Bound: NR29–NR38 (three DEAD, all brief calls), links N16–N20 (20/20 in the chain). Tamper caught (OK_NR34, OK_L_N17, OK_L_N18). Seals S140–S145. RULEBOOK v0+65.
+
+## v0+5 · 2026-12-09 · does upwind remove the leak? Pre-registration (written before any run), then the closing table
+
+**Method.** One Euler stage from snapshot 0, G* = G0 + DT·(A + V), with ψ from `psi0.json` (saved last turn, so the solve is not repeated). V = ν·e2(G) is the solver's own term, the same in all three schemes. A comes three ways:
+
+- **central:** the solver's −J(ψ,G)/s (Arakawa);
+- **upwind:** −(u_s·∂_sG + u_z·∂_zG), each derivative one-sided toward the upstream neighbour, as chosen by the sign of the lab-frame velocity component;
+- **downwind** (known-bad): the same, one-sided toward the downstream neighbour.
+
+The lab-frame u comes from ψ by central differences, with SGN = +1 (bound NR29).
+
+**First principles before the run.**
+
+1. **Positivity of upwind is a theorem, given a margin.** On the 5-point stencil, G* is a weighted sum of G0 values. The centre weight is 1 − c_s − c_z − 4ν·DT/h², where c = |u|·DT/h. Every neighbour weight is ≥ 0, including the −(1/s)∂_s part of e2: its weights are ν·DT/h²·(1 ∓ h/2s), and h/2s ≤ 1/2. So if the smallest centre weight over all nodes is ≥ 0, upwind **cannot** make a negative from G0 ≥ 0. I compute that margin rather than trust the brief's estimate of 0.55.
+2. **Flag on the brief's downwind call.** Arakawa's J includes the diagonal neighbours; the 5-point upwind and downwind stencils do not. From the v0+4 table, 3 of the 7 central negatives touch the ball only diagonally: (2,3) through (1,4), (3,4) through (2,5), and (4,5) through (3,6). Downwind cannot reach those, so its count may well **not** exceed central's, even though each of its pushes is twice as hard (−c·G_down against central's −c·G_down/2). I keep the brief's count call and add a depth call.
+
+| call | statement |
+|---|---|
+| U1 | central gives exactly 7 negatives, the same set as v0+4's distance-1 step-1 negatives (7 of 7 matched, none extra) |
+| U2 | upwind gives 0 negatives |
+| U2m | the positivity margin, the smallest centre weight 1 − c_s − c_z − 4ν·DT/h² over all nodes, is ≥ 0 (the reason U2 must hold) |
+| U3 (brief) | downwind gives more negatives than central |
+| U3d (added) | downwind's deepest value is below central's deepest (its push is twice as hard) |
+| U4 | exactly 3 of central's negatives touch the support only diagonally |
+
+**Price:** S0, S1 and ψ literals (about 54k), plus per node three advection forms, e2 and a 9-point support check (about 1k steps per node), about **0.3M**. Stop 0.6M, guard 0.2M.
