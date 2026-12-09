@@ -1,0 +1,71 @@
+# ns_review — everything Navier–Stokes in the owner's history
+
+## v0 · 2026-12-09 · the review (frozen at v0; later material is appended as v0+n)
+
+Scope as asked: the full DavidWise01 Git history and 0root.ai, for anything Navier–Stokes. Method:
+
+- GitHub code search, repository search and commit search for `navier` and `stokes` under `user:DavidWise01`.
+- The file list of every hit commit, and a read of each file that makes a claim.
+- 0root.ai home page and `/llms.txt`, plus THE INDEX (`ud0/the-index.html`, all four 100k-character parts).
+- This repo's own threads, through `machina/prior.py`.
+
+### Ambiguity, flagged and decided (CONTINUANCE)
+
+"Everything Navier–Stokes" could mean pages that name the equation, or every fluid-flow computation. I take the wide reading.
+The axisymmetric solver threads in this repo are Navier–Stokes work even where they never say the name, so they are listed.
+
+### Inventory
+
+| # | when | where | what it is | what it claims | review stamp |
+|---|---|---|---|---|---|
+| 1 | 2026-08-11 | ud0 `world2/the-navier-stokes.html` (+9 sister spheres: Bernoulli, continuity, Reynolds, Poiseuille, Stokes drag, vorticity, drag equation, Kutta–Joukowski, terminal velocity) | OCHO red/blue sphere. The engine checks plane Poiseuille, the Euler and Stokes limits, and that convection is quadratic. | Residual G + μv″ "vanishes to 1e-9 at every y". The WALL panel says plainly that this verifies one known solution, not NS in general. | **LIT, one fault.** Measured in Node: the self-check point gives 1.69e-10, so it passes. Over the sliders, 6 of 20,280 settings show a correct solution as **UNBALANCED** (e.g. μ = 0.15, G = 3.4, H = 1.4 → 1.12e-9). Cause: a fixed 1e-9 tolerance against rounding that grows as ε·v_max/h². A false alarm, not a false pass. |
+| 2 | 2026-08-22 → now | this repo, `navier_stokes/` | 2D periodic NS in vorticity–streamfunction form, all in I-13. Arakawa Jacobian, a spectral Poisson solve in I-13, Heun stepping. | Taylor–Green hits its own discrete closed form to 1e-15. Error ratio 3.95 from 8 to 16 points. dE/dt = −2νZ to 8.8e-5. | **LIT** (its own tables). |
+| 3 | 2026-08 → 12 | this repo: `swirl_ring`, `ring_wide`, `keep_spinning`, `wake`, `circulation`, `casimir`, `psi_mms`, `visc_mms`, `helicity`, `ring_tilt`, `ring_melt` | Axisymmetric NS with swirl (η = ω_φ/s, G = s·u_φ). An exact energy budget on the grid, measured orders, exact quadratic invariants. | See each thread. | **LIT** (bound). swirl_ring's "Not done here: Hill's vortex decaying under viscosity" was later done by ring_wide and keep_spinning, so that note is stale (reported here, not edited). |
+| 4 | 2026-10-08 | oasis `audits/` (3 files) | Audits of the OpenAI forced-blowup release: the core/annulus figures, a test of a proposed six-hop "relay", and a cross-reference of the time-distillation clocks. | "AXIAL OUTFLOW CONFIRMED / GEOMETRIC-FAILURE CLAIM UNPROVEN". Relay: 3 of 6 surfaces found, 0 of 5 edges proven. "OpenAI use of DavidWise01 design: NOT ESTABLISHED." | **LIT as audits.** They keep observed and unproven apart. One physics note in them is right and worth keeping: a uniform conservative body force can be absorbed into the pressure gradient. |
+| 5 | 2026-10-16 | mayhem `spheres/stokes/` (24 pages + index) | Everything named Stokes: Kelvin–Stokes and generalized Stokes theorems, Stokes drag, Stokes flow, Stokes shift and parameters, Millikan, the Millennium Prize page, the Navier–Stokes page. | "numeric identities proved on load". | **AMBER**: inventoried; I did not open the pages. Most are not fluid mechanics, which is a name collision, not a fault. |
+| 6 | 2026-10-27 | toph-cortex `research/navier-stokes-scientificamerican-20261027.json` | A provenance record for news coverage. | Four claims kept apart: a public report, an attributed allegation, an attributed denial, and NOT_ESTABLISHED for "a hash or commit proves priority". `content_sha256: null`, by design. | **LIT as a record.** It refuses to fake a digest. |
+| 7 | 2026-11-20 | convergence `evidence/candidates/` (2 files + INDEX) | Records of the Alpöge–Buckmaster unforced-blowup claim and the same-day cluster. | The repository was observed. The mathematics is UNKNOWN. A full reproduction is NOT_ESTABLISHED (certificate absent, Lean patch not rebuilt). | **LIT as a record.** |
+| 8 | 2026-12-05 | mayhem `spheres/navier-stokes/` (14 sheets, "braces, boxes, rings") | Live JS solvers with self-checks. Opened: Taylor–Green. Its checks include Poiseuille flux Gh³/12μ, the impulsive plate (erfc, thickness ∝ √t), a projection to zero divergence, d'Alembert drag 0 (top speed 2U), Taylor–Green e^(−2νt), and dE/dt = −2νZ. | Taylor–Green at t = 2, ν = 0.1, N = 32: amplitude 0.670320 against e^(−0.4) = 0.670320. Claiming e^(−νt) is caught. | **LIT on first principles.** The vorticity is 2 sin x sin y, an eigenfunction of −Δ with eigenvalue 2, so it decays as e^(−2νt), and e^(−0.4) = 0.670320. The other 13 are inventoried, not opened (AMBER). |
+| 9 | 2026-12-06 | ud0 `world5/` (13 pictures + `outside-stokes.html` critic, 14 jpgs, 14 seals) | "World V: navier stokes, six terms, the water ring, six rooms, critic outside." The six terms appear as plain-word pictures: time change, carrying, pressure, smear, shove, quiet room. | The critic page says the set is "not a census and not a solution", that "nothing here was measured in a fluid", and keeps the same four report categories as #6. | **LIT as honest labelling.** The water ring's check is a walk on 8 marks, and the page says so. Hidden fail banners read as "FAILED" in a text-only fetch; the script passes. |
+| 10 | 0root.ai | home page, `/llms.txt` | — | No line mentions Navier, Stokes or fluid. | Recorded. |
+| 11 | THE INDEX | `ud0/the-index.html` (331,585 characters) | — | It lists the 10 World II fluid spheres and the Vortex Ring (TOROIDAL). World V shows **31** spheres, none of the Stokes set. | **AMBER — index lag.** The 14 World V Stokes pages (2026-12-06) are not in THE INDEX. The mayhem sheets aren't either, which may be by design: mayhem sits outside the palindrome. |
+
+The search also found nothing outside these: 0 repositories are named for it, and code search indexes only toph-cortex.
+
+### What the history says, taken together
+
+1. **The equation itself:** three independent implementations exist.
+   - World II: a JavaScript finite-difference check of one exact solution.
+   - mayhem: JavaScript pseudo-spectral solvers.
+   - This repo: I-13 finite differences in 2D periodic and axisymmetric-with-swirl form.
+   - Where they overlap (Taylor–Green, dE/dt = −2νZ), they agree with first principles.
+2. **The prize question:** every record keeps observation and proof apart. None of them claims a solution, and none claims priority. The World V critic page and the toph-cortex record use the same four categories.
+3. **The gap:** nothing in the history tests a property of the 3D-type (axisymmetric with swirl) flow that the blowup question turns on. The tape already exists for it.
+
+### STOP-FLAG-INFORM (concepts)
+
+- **"six terms"** (World V). The incompressible momentum equation has **four** terms (time change, convection, pressure gradient, viscous diffusion), plus a forcing term when there is one, plus the constraint ∇·u = 0. "Six" counts the forcing and the constraint as terms; the quiet room is ∇·u = 0. That is a constraint, not a term of the momentum balance. The right word is "four terms, one force, one constraint". The flag matters because the constraint is what makes the pressure non-local, so it behaves unlike the others.
+- **"solved" for Navier–Stokes** (in outside coverage, which the records quote). The Clay problem has outcomes A–D. A forced blowup answers one of the disproof options (C/D, which allow a force). An **unforced** blowup is the version most read as decisive. The records already keep this apart. Use "claimed blowup (forced or unforced)", not "solved".
+- **"ring" / "torroid"**. In this repo the "ring" is a swirling **Hill's spherical vortex**, a ball-shaped region with no hole. A ring with a hole is a **vortex ring** (THE INDEX's Vortex Ring sphere). The two have different topologies; flagged in earlier threads and repeated here.
+
+### External status (named, detail held per the standing rule)
+
+As of the search on this date:
+
+- The 2026-09-08 forced result and the 2026-11-20 unforced claim are public, and coverage reports a credit dispute.
+- I found no independent verification of the unforced claim.
+- The repo's own records stand as written.
+
+### Deviation
+
+The Poiseuille numbers above were measured in Node, not I-13. They measure what a JavaScript page computes, so the page's own arithmetic had to be rerun as written. Recorded as a deviation from "compute in I-13".
+
+### Recommendation pre-registered for v0+1 (not run)
+
+**The swirl ceiling.** In axisymmetric viscous flow, G = s·u_φ obeys a maximum principle: the equation for G has advection and diffusion but no source. So max|G| over the domain can never rise.
+
+- **Test:** compute max|G| for all 21 tape snapshots in I-13 (`keep_spinning/q_pair_L.json`, M = 7, NZ = 32). It must be non-increasing.
+- **Guess (AMBER):** the central Jacobian is not monotone, so tiny overshoots of order 1e-4 relative are possible on the grid even though the continuum forbids them.
+- **Known-bad:** the same snapshots in reverse time order must show increases.
+- **prior.py:** "maximum principle", "swirl ceiling", "max|G|" and "Lamb-Oseen" have 0 hits outside this thread. keep_spinning recorded the peak swirl only at the start and end (0.771 → 0.195), so per-snapshot monotonicity is new.
+- **Price:** about 21 × 224 values and one comparison chain, well under 1M VM steps, with no regeneration.
