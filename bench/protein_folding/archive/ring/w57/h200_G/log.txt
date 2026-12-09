@@ -1,0 +1,22 @@
+TRIP-LOG: start archive/ring/plateau267/w54/n268g_warm.json family 267:267-G
+codons (tries/accepted/better/no-change): U pull 50009812/112543/284/0 | C pull@H 49997912/871/319/0 | A regrow 49993517/360381/1642/6775027 | G regrow@H 50002342/231821/962/7487079
+thread 0: start -267 best -267 | 200003584 tries, 705616 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w57/h200_G/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/h200_G/hot.json + archive/ring/w57/h200_G/hot.line
+TRIP-LOG: hot snapshot scores in order: 267 267 267 266 267 267 267 267 267 267 266 265 266 265 267 267 266 266 267 267 
+TRIP-LOG: hot leg lowest snapshot score 265
+TRIP-LOG: last snapshot archive/ring/w57/h200_G/snaps/snap19.json (score 267)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w57/h200_G/snaps/snap19.json (score 267; 30 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 30003126/62600/0/0 | C pull@H 29999479/0/0/0 | A regrow 30000849/206877/0/4073380 | G regrow@H 29997057/133562/0/4506424
+thread 0: start -267 best -267 | 120000512 tries, 403039 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/h200_G/cool.json + archive/ring/w57/h200_G/cool.line
+TRIP-LOG: warmed from archive/ring/w57/h200_G/cool.json (score 267)
+codons (tries/accepted/better/no-change): U pull 224989796/1220804/19700/0 | C pull@H 224978329/152257/23408/0 | A regrow 225034980/4682636/114940/30891536 | G regrow@H 224998686/3428969/90914/33324225
+thread 0: start -267 best -267 | 900001792 tries, 9484666 accepted
+thread 0: best after leaving the start -267 -> archive/ring/w57/h200_G/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/h200_G/warm.json + archive/ring/w57/h200_G/warm.line
+TRIP-LOG: end archive/ring/w57/h200_G/warm.json family 267:267-G

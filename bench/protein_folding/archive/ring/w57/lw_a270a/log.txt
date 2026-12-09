@@ -16,3 +16,9 @@ thread 0: best after leaving the start -266 -> archive/ring/w56/a270a/warm.t0.js
 NO MOVEMENT: the best fold is the start fold, bead for bead
 best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w56/a270a/warm.json + archive/ring/w56/a270a/warm.line
 TRIP-LOG: well 57: hot, snapshots and cool copied from w56/a270a; warm rerun with 1.8B tries (was 900M)
+codons (tries/accepted/better/no-change): U pull 450029235/3408308/52938/0 | C pull@H 450010519/431501/61761/0 | A regrow 450004454/11409386/287633/57126486 | G regrow@H 449959375/8219378/220187/61214040
+thread 0: start -269 best -269 | 1800003584 tries, 23468573 accepted
+thread 0: best after leaving the start -266 -> archive/ring/w57/lw_a270a/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/lw_a270a/warm.json + archive/ring/w57/lw_a270a/warm.line
+TRIP-LOG: end archive/ring/w57/lw_a270a/warm.json family 269:269-F

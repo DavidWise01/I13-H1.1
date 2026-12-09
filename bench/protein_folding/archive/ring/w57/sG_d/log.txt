@@ -1,0 +1,21 @@
+TRIP-LOG: start archive/ring/plateau269/p269_w56_a270d.json family 269:269-G
+codons (tries/accepted/better/no-change): U pull 50004806/222344/887/0 | C pull@H 50001131/4380/602/0 | A regrow 49995826/600594/4373/6186378 | G regrow@H 50001820/409489/3632/6653221
+thread 0: start -269 best -270 | 200003584 tries, 1236807 accepted
+thread 0: best after leaving the start -269 -> archive/ring/w57/sG_d/hot.t0.json
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/sG_d/hot.json + archive/ring/w57/sG_d/hot.line
+TRIP-LOG: hot snapshot scores in order: 269 269 268 268 269 268 266 261 261 263 264 262 261 264 264 265 265 265 266 267 
+TRIP-LOG: hot leg lowest snapshot score 261
+TRIP-LOG: last snapshot archive/ring/w57/sG_d/snaps/snap19.json (score 267)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w57/sG_d/snaps/snap04.json (score 269; 24 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 30009345/106512/0/0 | C pull@H 29998413/0/0/0 | A regrow 29992808/182742/0/3825518 | G regrow@H 29999945/124871/0/4095023
+thread 0: start -269 best -269 | 120000512 tries, 414125 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/sG_d/cool.json + archive/ring/w57/sG_d/cool.line
+TRIP-LOG: warmed from archive/ring/w57/sG_d/cool.json (score 269)
+codons (tries/accepted/better/no-change): U pull 225016862/1244318/21341/0 | C pull@H 225008324/200807/25788/0 | A regrow 225007245/5185609/133118/37746466 | G regrow@H 224969360/3781571/106805/40014498
+thread 0: start -269 best -269 | 900001792 tries, 10412305 accepted
+thread 0: best after leaving the start -269 -> archive/ring/w57/sG_d/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/sG_d/warm.json + archive/ring/w57/sG_d/warm.line
+TRIP-LOG: end archive/ring/w57/sG_d/warm.json family 269:269-G

@@ -4002,3 +4002,27 @@ Last turn I wrote that the 270 trip "a" was sent home because its best snapshot 
 
 **LEDGER v0+157:** about 40 calls (21 waits). Runner: 4 hot legs at 300M + 2 at 300M for the 270, 4 at 200M; 14 cool+warm legs; 1 copy (a270b). Referee ×5. **Saved:** 6 hot legs reused or shared and one full cool+warm copied. **Cost note:** the largest batch so far (about 22 billion tries).
 - **Correction (v0+157 ledger, same day):** recounted in code: 13 cool+warm legs at 300M-start (8 new-start trips + 5 on the 270), not 14, plus 4 full 200M trips; total ≈ 19.9 billion tries, not "about 22 billion".
+
+---
+## v0+158 (2026-12-09): the new 269 families hold at 269; 200M never loses to 300M in 8 pairs; a longer warm does not help the far-side trips
+
+Calls committed before any run (`archive/ring/w57_calls.md`, 989a0dc). **Scored: (1) "beats 270" MISSED; "reaches 270" MISSED [DEAD]; "mean end at least 268.5" HELD (269.0) [LIT]. (2) "200M better in more pairs than worse" HELD (3 vs 0) [LIT]; "sign test p < 0.05" correctly unlikely (p = 0.125). (3) "a 1.8B warm ends higher than its 900M warm" MISSED (0 of 3) [DEAD]; "reaches 270" MISSED [DEAD].**
+
+### (1) Long trips from the new 269 families (200M hot, best snapshot)
+- 269-F ×2: both ended 269, both back in 269-F. 269-G ×2: both ended 269, both back in 269-G. All refereed LEGAL 269.
+- Their hot legs reached 269 often (trip G-c: 15 of 20 snapshots at 269) but never 270. These families sit one hug under the record and fall back into themselves.
+
+### (2) 200M vs 300M hot, paired over 8 starts (same seeds), via `tripcompare.py`
+- **200M better in 3, equal in 5, worse in 0; mean +0.375; p = 0.125.** Together with well 56: on the four old starts 200M also never lost. 200M becomes the default hot leg [AMBER: not significant at 8 pairs, but never worse].
+
+### (3) Far-side 270 trips, warm 1.8B instead of 900M (same hot leg, cool file and warm seed)
+- Ends 269, 269, 268 against 269, 269, 269: better 0, equal 2, worse 1. Twice the warm work did not climb back to 270 and once lost a hug (trip d ended in a NEW 268, nearest known 86). The far side's lost hug is not a warm-length problem.
+
+### Fix: `archive/ring/tripcompare.py` v0 → v0.1 [LIT]
+- v0 pairs two arms by start file and prints the start-by-start table, wins/ties/losses, the mean and a one-sided sign test (ties dropped). Known-good before the calls: it reproduced well 56's table (5–3–0, p = 0.0312); known-bad: an arm against itself gives 0–2–0, p = 1.
+- Its guard fired on (3): three trips share the 270 as their start, so start-pairing is ambiguous ("start … twice in one arm"). v0.1 adds `--by order`. The start-paired result on well 56 is unchanged.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). Recipe now: 200M hot at 0.28, 20 snapshots, cool from the best snapshot, cool 120M, warm 900M.
+
+**LEDGER v0+158:** about 26 calls (18 waits). Runner: 8 trips at 200M (1.22B each) and 3 warm legs at 1.8B: ≈ 15.2 billion tries. Referee ×7. **Waste:** none recomputed; one tripcompare call stopped by its own guard (useful).

@@ -1,18 +1,25 @@
 # tripcompare v0 (2026-12-09): two arms, start by start, with a sign test. Pairs trips by their start file (TRIP-LOG: start).
-# Usage: python3 tripcompare.py TRIPDIR... --vs TRIPDIR...   (each TRIPDIR holds a log.txt; each start at most once per arm)
+# v0.1: --by order pairs the arms in the order given (for trips that share a start file, e.g. several trips from the 270).
+# Usage: python3 tripcompare.py [--by order] TRIPDIR... --vs TRIPDIR...   (each TRIPDIR holds a log.txt; each start at most once per arm)
 import sys,re
 from math import comb
-a=sys.argv[1:]; i=a.index('--vs'); A,B=a[:i],a[i+1:]
+a=sys.argv[1:]; BY='start'
+if a[:2]==['--by','order']: BY='order'; a=a[2:]
+i=a.index('--vs'); A,B=a[:i],a[i+1:]
 def read(dirs):
     out={}
     for d in dirs:
         t=open(d.rstrip('/')+'/log.txt').read()
         s=re.search(r'TRIP-LOG: start (\S+) family (\d+)',t); e=re.search(r'TRIP-LOG: end \S+ family (\d+)',t)
         if not (s and e): print(f'SKIP {d}: no start or no end line'); continue
-        assert s.group(1) not in out, f'start {s.group(1)} twice in one arm'
-        out[s.group(1)]=(int(s.group(2)),int(e.group(1)),d)
+        key=s.group(1) if BY=='start' else f'#{len(out):02d} {d.rstrip("/").split("/")[-1]}'
+        assert key not in out, f'start {key} twice in one arm (use --by order)'
+        out[key]=(int(s.group(2)),int(e.group(1)),d)
     return out
-RA,RB=read(A),read(B); keys=sorted(set(RA)&set(RB))
+RA,RB=read(A),read(B)
+if BY=='order':
+    RB={a:RB[b] for a,b in zip(sorted(RA),sorted(RB))}
+keys=sorted(set(RA)&set(RB))
 for k in sorted(set(RA)^set(RB)): print(f'UNPAIRED {k}')
 print(f'{"start":44} {"from":>4} {"A":>4} {"B":>4} {"A-B":>4}')
 d=[]

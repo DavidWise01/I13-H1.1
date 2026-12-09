@@ -1,0 +1,21 @@
+TRIP-LOG: start archive/ring/plateau268/w55/sp_s269d_warm.json family 268:268-J
+codons (tries/accepted/better/no-change): U pull 49998270/184998/990/0 | C pull@H 49998899/9389/1055/0 | A regrow 50000982/407778/4569/6649680 | G regrow@H 50005432/267548/3563/7221321
+thread 0: start -268 best -269 | 200003584 tries, 869713 accepted
+thread 0: best after leaving the start -268 -> archive/ring/w57/h200_J/hot.t0.json
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/h200_J/hot.json + archive/ring/w57/h200_J/hot.line
+TRIP-LOG: hot snapshot scores in order: 268 268 267 268 268 267 268 267 266 269 261 266 266 267 265 264 268 264 266 264 
+TRIP-LOG: hot leg lowest snapshot score 261
+TRIP-LOG: last snapshot archive/ring/w57/h200_J/snaps/snap19.json (score 264)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w57/h200_J/snaps/snap09.json (score 269; 53 beads from the start; ok)
+codons (tries/accepted/better/no-change): U pull 29998457/65701/0/0 | C pull@H 29999777/0/0/0 | A regrow 30003731/192990/0/3735676 | G regrow@H 29998546/126093/0/3969599
+thread 0: start -269 best -269 | 120000512 tries, 384784 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/h200_J/cool.json + archive/ring/w57/h200_J/cool.line
+TRIP-LOG: warmed from archive/ring/w57/h200_J/cool.json (score 269)
+codons (tries/accepted/better/no-change): U pull 225002727/1249499/17168/0 | C pull@H 225019203/144836/22194/0 | A regrow 224985488/5079364/119444/34068074 | G regrow@H 224994373/3722561/99884/36386618
+thread 0: start -269 best -269 | 900001792 tries, 10196260 accepted
+thread 0: best after leaving the start -268 -> archive/ring/w57/h200_J/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w57/h200_J/warm.json + archive/ring/w57/h200_J/warm.line
+TRIP-LOG: end archive/ring/w57/h200_J/warm.json family 269:NEW(nearest 52)
