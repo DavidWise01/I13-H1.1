@@ -44,3 +44,47 @@ Arakawa's J has two discrete properties: Σ J(a,b) = 0 and Σ b·J(a,b) = 0. Wei
 - Old price: 2.6M, built for the redundant plan.
 - New price, stated before the run: ψ ≈ 1.0M per state ×2; sums ≈ 2M (swirl) + 1M (plain); guard and seals ≈ 1.5M. **≈ 6.5M total.**
 - Hard stop at 9M: if reached, record what's done and stop.
+
+## v0 result, 2026-12-09
+
+States: ring_wide t = 0.8 end states, narrow tube 15 × 32, ν = 0 in the tendencies.
+- ns: the swirling ring.
+- nh: the plain ring.
+
+All numbers are written by I-13 (casimir.json, ghost.json). The generated programs are sums_ns/nh.i13 and ghost_ns/nh.i13.
+
+### Calls
+Ratio = |Σ w·R| / Σ |w·R|.
+
+| call | quantity | Arakawa | plain J++ | stamp |
+|---|---|---|---|---|
+| K1 | C1 = Σ s·G (angular momentum), ns | **7.57e-5** | 2.45e-17 | **DEAD**: Arakawa leaks, J++ keeps it. My call had them the wrong way round. |
+| K2 | C2 = Σ s·G², ns | 3.48e-19 | **4.43e-4** | LIT (known-bad makes noise) |
+| K3 | Γ = Σ s·η, ns / nh | **6.31e-4 / 8.35e-4** | not computed | **DEAD** |
+| K4 | Z = Σ s·η², nh (no swirl) | 1.85e-17 | **1.55e-3** | LIT (known-bad makes noise) |
+| K5 | Z on the swirling ring | ratio 0.0324; tilting term −613.05 against advection −7.7e-15 | n/a | LIT: all of Z's change is tilting |
+| K6 | energy power, ns / nh | 1.98e-17 / 4.17e-17 | 5.77e-4 (ns) | LIT; matches ring_wide's scale (1.7e-17; known-bad 5.65e-4 there at a different state) |
+
+### Rethink after K1 and K3 died
+- The slip is in the call. Arakawa guarantees Σ a·J(a,b) = 0 and Σ b·J(a,b) = 0, because a and b vanish outside the grid. Σ J alone is the same sum weighted by the constant 1, and 1 does **not** vanish outside, so Arakawa never promised it here.
+- The flux forms J+× and J×+ are nonzero on the ghost rows: i = −1 (the axis side) and i = M (the wall). Their face fluxes use the interior ψ rather than the wall's ψ = 0.
+- Prediction, written before the next run: interior sum = −(ghost-row sum), exactly.
+
+### Ghost-row test (ghost.json)
+
+| state, field | interior Σ J_arakawa | ghost rows Σ | interior + ghost | axis : wall | J++ on ghost rows | stamp |
+|---|---|---|---|---|---|---|
+| ns, swirl advection J(ψ, G) | −3.6713e-4 | +3.6713e-4 | 9.4e-17 | 54% : 46% | 0 exactly | LIT |
+| nh, η advection J(ψ, η) | −1.02794 | +1.02794 | −2.2e-14 (relative 2e-14) | **98.6% : 1.4%** | 0 exactly | LIT |
+
+- LIT: the leak is exactly the flux the two flux forms push across the axis and the wall. J+× and J×+ carry equal shares, and plain J++ carries none.
+- LIT: the quadratic invariants (energy, C2, plain-ring Z) hold to rounding. The linear ones (angular momentum, circulation) leak. On this grid, Arakawa's Jacobian trades exact linear conservation for exact quadratic conservation at the boundaries.
+- AMBER, implication: the circulation leak sits almost entirely at the axis (98.6% for the plain ring). Earlier threads booked an axis drain of circulation as viscous (−2ν/H·η). If the ball and wake solver uses the same Arakawa Jacobian, part of that drain may be this inviscid leak. Not measured yet.
+- Not measured: C2's time-stepping drift (one Heun step ≈ 6.4M).
+
+### Spend
+- ψ solves: 2 × 1.03M.
+- Sums: 2 × 2.17M.
+- Ghost test: 2 × 0.63M.
+- **Total 7.65M**, against 6.5M priced. Over, because I hadn't priced the rethink run (1.26M).
+- Hard stop is 9M, so **binding and seals are deferred.** The orchestrators didn't keep the runner's stdout, so there are no `.out` files to bind. Both now save `.out` files. A re-run to produce them costs 5.6M.

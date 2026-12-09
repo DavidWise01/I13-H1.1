@@ -315,3 +315,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Closing a thread = binding + a spec.** Write `specs/<thread>.json` with the thread page; the guard won't accept the page without it.
 - **The hand-copy scan can't see short rounded factors** (0.84, 0.98 look like constants). Those are still caught only by link checks, so a spec's links should recompute every derived row from full-precision sources.
 - **Record of the first full scan:** 111 typed values in 20 programs. 102 exact, 7 exact up to sign, **2 truncated** (17th digit; 11 digits). All listed in DERIVED.md.
+
+## v0+49 (2026-12-09), from casimir v0
+- **Arakawa's Jacobian is not a momentum-conserving scheme at these walls.** It keeps Σ a·J(a,b) and Σ b·J(a,b), so energy, Σ s·G² and plain-ring Σ s·η² hold to rounding. Σ J itself (angular momentum Σ s·G, circulation Σ s·η) leaks through the ghost rows: about 1e-4 to 1e-3 of the gross flux, almost all at the axis for η. Plain J++ keeps the linear sums and breaks the quadratic ones. Don't claim "conserves" without naming the weight.
+- **A weight of 1 is not a field that vanishes outside.** Any conservation argument that sums by parts must check that every factor is zero on the ghost rows.
+- **Check the record before pricing a call.** The energy half of the last brief was already in ring_wide's README. Grep the thread READMEs for the quantity first.
+- **An orchestrator that throws away the runner's stdout produces results nobody can bind.** Every orchestrator keeps the `.out` file next to its `.i13` file. Python `float` values in a JSON file are not evidence.
