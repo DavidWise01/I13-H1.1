@@ -392,3 +392,47 @@ The lab-frame u comes from ψ by central differences, with SGN = +1 (bound NR29)
 | U4 | exactly 3 of central's negatives touch the support only diagonally |
 
 **Price:** S0, S1 and ψ literals (about 54k), plus per node three advection forms, e2 and a 9-point support check (about 1k steps per node), about **0.3M**. Stop 0.6M, guard 0.2M.
+
+### v0+5 results · 2026-12-09 (761,905 steps, **2.54× the 0.3M projection**; deviation below)
+
+| scheme (one Euler stage from snapshot 0) | G < 0 nodes | deepest G |
+|---|---|---|
+| central (the solver's Arakawa J) | **7**, all 7 in the tape's distance-1 set | −0.00130 |
+| **upwind** | **0** | **0** exactly |
+| downwind (known-bad) | 6 (4 shared with central + 2 new) | −0.00643 |
+
+Upwind positivity margin: the smallest centre weight is **+0.325** (largest Courant number 0.555; the smallest viscous neighbour weight, from the solver's own `ca`/`cc`, is +42.7 > 0). So upwind's 0 is guaranteed, not lucky.
+
+*Correction to the pre-registration:* it wrote the viscous centre weight as 4ν·DT/h². The solver's e2 uses face coefficients, with centre weight ν·DT·(ca + cc + 2/h²). The margin was computed with the solver's form.
+
+| call | measured | stamp |
+|---|---|---|
+| U1 central = the same 7 | 7, matched 7 of 7 | **LIT** |
+| U2 upwind gives 0 | 0, deepest exactly 0 | **LIT** |
+| U2m positivity margin ≥ 0 | +0.325 | **LIT** |
+| U3 (brief) downwind gives more than central | **6 < 7** | **DEAD** (as flagged before the run) |
+| U3d downwind goes deeper | −0.00643, 5× central | **LIT** |
+| U4 3 of central's 7 touch the ball only diagonally | 3 | **LIT** |
+
+Linked identity: downwind = central − diagonal-only + new, 6 = 7 − 3 + 2. Downwind pushes twice as hard, so it goes deeper, but its 5-point stencil can't reach the 3 diagonal nodes that Arakawa's 9-point J touches.
+
+**Deviation.** The cost was 2.54× the projection. Arakawa's J and e2 at every one of 224 nodes cost about 3.4k steps per node, against my 1k estimate. The run was inside its stop (0.6M + guard?): it was **not**. 761,905 exceeds stop 0.6M. Admission control checks the *projection* before launch, not the measured cost after, so the over-run went through. That is a gap in `launch.py`, recorded as a fix.
+
+### Closing table · ns_review · 2026-12-09 (thread closed)
+
+| stage | question | answer | stamp |
+|---|---|---|---|
+| v0 | what is in the history about Navier–Stokes? | 11 places; 3 independent solvers agree; one false alarm (6 of 20,280); the index lags; no claims of a solution | LIT (review) |
+| v0+1 | does the grid keep the swirl's maximum principle? | the ceiling holds: max G fell at every one of 20 steps. **The floor leaks**: min G fell from 0 to −0.0025, 0.9% of max | LIT / **DEAD** |
+| v0+2 | where is the negative swirl? | 38 nodes at snapshot 5; deepest 1 cell from the rear edge; spread past 2 cells and onto the wall | 3 DEAD, then corrected twice |
+| v0+3 | where is it born? | exact domain of dependence, 2 cells per step, used to the cell; 10 of 11 first negatives rear-only, 0 front-only; snapshot 5: 34 rear / 3 both / 1 front | LIT (D3 DEAD on definition) |
+| v0+4 | inflow or outflow? | **lab-frame inflow, 11 of 11** (the counter-call); outflow 0 of 11; at touching nodes advection beats viscosity 7 of 7 | brief DEAD, counter LIT |
+| v0+5 | does upwind remove it? | **yes: 0 negatives, guaranteed by a +0.325 positivity margin**; central makes exactly the 7; downwind goes 5× deeper but reaches fewer nodes | LIT (U3 DEAD as flagged) |
+
+**The finding, in one line:** the swirl solver's undershoot is a **non-monotone central-difference artifact at lab-frame inflow edges of a sharp-edged field**. It is ≤ 1% of the peak, carried backward as a dispersive wake, and absent under upwinding. The maximum principle's ceiling is untouched.
+
+**What it means for the other threads.** Nothing bound elsewhere depends on the sign of G near the ball's edge. Arakawa's exact conservation of energy, Σ s·G² and Hd (helicity thread) is the reason to keep the central scheme, and the price is this 1% floor leak. A limiter would trade those exact invariants for positivity. **Not recommended:** flag the artifact instead.
+
+**What the board can't see.** Everything here is from one tape: one ball, M = 7, H = 0.125, 20 steps. How the leak scales with h (expected O(h²) for a kink under a second-order scheme) was never measured.
+
+Bound: NR1–NR47 (12 DEAD), links N1–N25, seals S126–S149. RULEBOOK v0+62 to v0+66.

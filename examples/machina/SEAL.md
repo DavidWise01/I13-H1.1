@@ -210,3 +210,9 @@ S143 | ../ns_review/psi0_b.out | ck | 45857186 | ns_review v0+4
 S144 | ../ns_review/chain_v4.out | ck | 204608687 | ns_review v0+4
 S145 | ../ns_review/chain_v4_kb.out | ck | 205006673 | ns_review v0+4
 <!-- /SEAL -->
+<!-- SEAL -->
+S146 | ../ns_review/upwind.out | ck | 3193871 | ns_review v0+5
+S147 | ../ns_review/upwind.i13 | ck | 712718862 | ns_review v0+5
+S148 | ../ns_review/chain_v5.out | ck | 292761179 | ns_review v0+5
+S149 | ../ns_review/chain_v5_kb.out | ck | 292754794 | ns_review v0+5
+<!-- /SEAL -->

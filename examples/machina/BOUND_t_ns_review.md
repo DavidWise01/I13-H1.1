@@ -45,3 +45,14 @@ NR36 | ns_review v0+4 O5: distance-1 negatives whose stage-1 advective push is n
 NR37 | ns_review v0+4 KB: sign of u flipped, outflow-only count (must equal the true inflow-only count) | ../ns_review/outflow.out | KB_OUTONLY | dg | 11 | LIT | ns_review v0+4
 NR38 | ns_review v0+4: step-1 negatives found | ../ns_review/outflow.out | NNEG1 | dg | 11 | LIT | ns_review v0+4
 <!-- /ROWS -->
+<!-- ROWS -->
+NR39 | ns_review v0+5 U1: negatives after one central (Arakawa) Euler stage from snapshot 0 | ../ns_review/upwind.out | NC | dg | 7 | LIT | ns_review v0+5
+NR40 | ns_review v0+5 U1: of those, members of the tape's distance-1 step-1 negative set (7) | ../ns_review/upwind.out | MATCH | dg | 7 | LIT | ns_review v0+5
+NR41 | ns_review v0+5 U2: negatives after one upwind Euler stage | ../ns_review/upwind.out | NU | dg | 0 | LIT | ns_review v0+5
+NR42 | ns_review v0+5 U2m: smallest upwind centre weight over all nodes (>= 0 guarantees positivity) | ../ns_review/upwind.out | MARGIN | dg | 0.3255 | LIT | ns_review v0+5
+NR43 | ns_review v0+5: largest Courant number, (abs u_s + abs u_z) DT / H | ../ns_review/upwind.out | CMAX | dg | 0.555 | LIT | ns_review v0+5
+NR44 | ns_review v0+5 U3 (brief): negatives after one downwind Euler stage (called more than 7) | ../ns_review/upwind.out | ND | dg | 6 | DEAD | ns_review v0+5
+NR45 | ns_review v0+5 U3d: deepest G after one downwind stage (central's is -0.0013) | ../ns_review/upwind.out | MIND | dg | -0.00643 | LIT | ns_review v0+5
+NR46 | ns_review v0+5 U4: central negatives touching the ball only diagonally | ../ns_review/upwind.out | DIAG | dg | 3 | LIT | ns_review v0+5
+NR47 | ns_review v0+5: downwind negatives that central does not make | ../ns_review/upwind.out | DOWN_NEW | dg | 2 | LIT | ns_review v0+5
+<!-- /ROWS -->

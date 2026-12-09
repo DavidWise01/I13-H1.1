@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+4)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+5, closed)",
  "rows": [
   "NR1",
   "NR2",
@@ -38,7 +38,16 @@
   "NR35",
   "NR36",
   "NR37",
-  "NR38"
+  "NR38",
+  "NR39",
+  "NR40",
+  "NR41",
+  "NR42",
+  "NR43",
+  "NR44",
+  "NR45",
+  "NR46",
+  "NR47"
  ],
  "sources": {
   "GX0": [
@@ -176,6 +185,18 @@
   "NED": [
    "../ns_review/outflow.out",
    "NEDGE"
+  ],
+  "S1SET": [
+   "../ns_review/upwind.out",
+   "SET1"
+  ],
+  "MU": [
+   "../ns_review/upwind.out",
+   "MINU"
+  ],
+  "OD1": [
+   "../ns_review/outflow.out",
+   "DIST1"
   ]
  },
  "links": [
@@ -318,6 +339,41 @@
    "0",
    "0.0005",
    "outflow share recomputed from counts"
+  ],
+  [
+   "N21",
+   "X_S1SET - V_NR39",
+   "0",
+   "0",
+   "central's negatives are exactly the tape's distance-1 set: same size"
+  ],
+  [
+   "N22",
+   "V_NR40 - V_NR39",
+   "0",
+   "0",
+   "...and every one is a member: no extra, none missing"
+  ],
+  [
+   "N23",
+   "V_NR44 - V_NR47 - (V_NR39 - V_NR46)",
+   "0",
+   "0",
+   "downwind keeps every central negative except the diagonal-only ones, and adds 2: 6 = 7 - 3 + 2"
+  ],
+  [
+   "N24",
+   "X_MU",
+   "0",
+   "0",
+   "upwind's deepest value is exactly 0: nothing goes below"
+  ],
+  [
+   "N25",
+   "X_S1SET - X_OD1",
+   "0",
+   "0",
+   "the distance-1 set has the same 7 members counted in v0+4"
   ]
  ]
 }
