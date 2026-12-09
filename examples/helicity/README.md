@@ -214,3 +214,30 @@
 - Rows HL13–HL16 and links H9–H13. Chain: 16/16 rows, 13/13 links.
 - One tampered digit of R_C2 breaks HL14, H12 and H13.
 - Seals S112–S117.
+
+## v3 call, 2026-12-09, written before any run: the spin-squared budget (tilting against friction)
+
+### Prior check
+`prior.py`: "enstrophy budget", "tilting budget", "Z budget" have 0 hits outside this thread.
+
+### First principles
+- Z = Σ s·η². dZ/dt = 2Σ s·η·η_t = 2Σ η·[−J(ψ,η) + J(G, G/s²)] + 2ν·Σ η·e2w/s.
+- Σ η·J(ψ,η) = 0 exactly (Arakawa's Σ b·J(a,b) = 0), so **no ψ is needed**: dZ/dt = T + F, with
+  - T = 2Σ η·J(G, G/s²) (tilting: swirl converted into spin);
+  - F = 2ν·Σ η·e2w/s (friction).
+- **The prior record contradicts the brief's guess.** casimir v0 measured the tilting part of Z's rate on ring_wide's swirling ring (the same K = 3 swirling-ball family) at **−613**: tilting *removed* Z there.
+  - **My call is the reverse of the brief's:** T < 0 at every snapshot, so tilting and friction both remove Z, and **Z falls throughout with no rise**.
+- **The drop-T known-bad is arithmetic:** the miss equals ∫T by construction. It is reported as T's size, not as a test.
+- **The checks that can fail:**
+  - the closure (residual ≈ the clock's ~0.1%, as in v2);
+  - quadrature: Simpson against trapezoid on 11 points (h = 0.08).
+
+### Calls
+- Z1: T < 0 at all 11 snapshots (tilting removes spin-squared).
+- Z2: Z(t) is monotone decreasing over the 11 snapshots.
+- Z3: the budget closes: |measured ΔZ − Simpson(T + F)| / |ΔZ| ≤ Q + 0.3% (Q = |Simpson − trapezoid|/|ΔZ|; 0.3% allows for the clock's share, which v2 measured at ~0.1%).
+- Z4 (reading, no call): the shares of ∫T and ∫F in ΔZ.
+
+### Price (launch(); snapshot 0 as the probe)
+- ≈ 0.25M per snapshot (one Arakawa J plus e2w per cell, plus the literal) × 11 ≈ 2.75M.
+- Guard ≈ 0.8M. **≈ 3.6M in total. Hard stop 4.5M.**
