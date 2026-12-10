@@ -68,3 +68,37 @@ The formula constants were computed in I-13 (tr_cmp, with its own logarithm: ln(
 - A bound-row description first contained `|vorticity|`, which broke the chain tool's column split. It was reworded before sealing.
 
 Bound: TN1–TN17 (1 DEAD), links R1L–R3L, seals S464–S468. Spend: 7,709,368 I-13 steps (tr_ledger.json; stop 9M; red once, repriced).
+
+## v0+1 · 2026-12-10 · wall or grid? Pre-registration (before any run)
+
+**Two more rings, each set up exactly like v0** (Gaussian core, cut at 3a, z0 = 1, Γ₀ = 1, one stage):
+- **A, moved off the wall:** R = 0.35, a = 0.11. The same core, its centre 0.65 from the wall instead of 0.55. If the wall causes the slowdown, A's ratio to Kelvin–Saffman rises.
+- **B, a fatter core:** R = 0.45, a = 0.16 (2.6 cells instead of 1.8). If resolution causes it, B's ratio rises.
+
+The Kelvin–Saffman value, ln(8R/a) − 0.558 over 4πR, is computed **inside each stage program** this time, with cmp.py's logarithm moved in, so no number is copied.
+
+**Corrections to my recommendation (before any run):**
+- **Known-bad, done at 0 steps.** I'd priced re-running v0's stage (4.1M). Instead, the generalized tr.py regenerates v0's **tr_psi.i13 and tr_stage.i13 byte-for-byte** with the default R and a. A deterministic runner then gives the same 0.3714. Checked before this block was written. Saves 4.1M.
+- **Ring A's axis.** Its cut-off reaches s = 0.35 − 0.33 = 0.02, inside the first row (s = 0.0625). So A's axis row is not exactly 0; I report its vorticity there relative to the peak, and drop the exact-0 call for A.
+- **Wall distance.** "Moved off the wall" adds only 0.1 of clearance, from 0.55 to 0.65; the grid is 1 unit wide. A wall effect that falls off fast may barely show. That's why the call compares A with B, not A with Kelvin alone.
+
+**prior.py:** "core resolution" 0 hits; "wall effect" 0 hits.
+
+**Paper values:**
+
+| ring | 8R/a | ln(8R/a) | Kelvin–Saffman U/Γ |
+|---|---|---|---|
+| A | 25.45 | 3.237 | 0.6086 |
+| B | 22.5 | 3.114 | 0.4520 |
+
+| call | test | pass if |
+|---|---|---|
+| W1 (my guess) | resolution dominates | B's ratio to Kelvin–Saffman > A's |
+| W2 | B's ratio rises over v0's 0.717 | B > 0.717 |
+| W3 | B's axis row | exactly 0 (3a = 0.48 < R − H = 0.3875 fails!) — see below |
+| W4 known-bad | v0's programs regenerate byte-for-byte | done: yes |
+| W5 | A's axis leak, as vorticity on the axis row over the peak | reported, called < 1e-3 |
+
+**W3, caught while writing this table:** B's cut-off 3a = 0.48 also passes the first row (0.45 − 0.48 < 0), so B's axis isn't exactly 0 either. W3 becomes the same as W5: reported, called < 1e-3 of the peak.
+
+Price: two rings × (ψ 3.65M + stage about 4.2M) ≈ 15.7M. Ledger tr1_ledger.json, stop 24M, guard 1M.
