@@ -64,3 +64,34 @@ diag2 ran 1.68× its price and turned the ledger red. I repriced it on the recor
 **Error disclosed:** diag2's `REST_PCT` line subtracted a positive loss rate and printed −2.249%. diag3 recomputes it correctly in I-13. Only diag3's value is bound.
 
 Bound: FS1–FS15 (1 DEAD), links F1–F5, seals S275–S287. RULEBOOK v0+95.
+
+## v0+1 · 2026-12-10 · the central control. Pre-registration (before any run)
+
+**Question.** The minmod step's non-viscous energy change was −0.058%. How much of that is the limiter, and how much is the time-stepping? Run the same full Heun step with the limiter off (central, Arakawa advection for both fields) and compare.
+
+**First-principles corrections to last turn's calls, made before running.**
+1. **"Central makes at least the 12 negatives seen at one stage" is wrong as stated.** The 12 (WL7) were at time step 0.02, not 0.0166. Stage 1 is G1 = G0 + dt·R. Any node with G0 = 0 and R < 0 goes negative at every dt > 0. A node with G0 > 0 needs dt > G0/|R|. A smaller dt can therefore only lose negatives, never gain them. Corrected call: stage-1 negatives at 0.0166 are **at most 12, and at least 1**, best guess **8 to 12**.
+2. **"Central's scheme share is closer to zero" needs its mechanism stated.** Arakawa's Jacobian conserves energy exactly in space for both fields, and the swirl-to-meridional coupling is built to cancel, so the spatial scheme adds no net energy change. What is left is Heun's time error. On a purely skew (energy-conserving) operator, Heun's amplification is |1 + z + z²/2|² = 1 + |z|⁴/4 ≥ 1, a slight **gain**. Corrected call: central's non-viscous change is **≥ 0 and under +0.01%**. That makes the limiter's own cost about −0.058% minus a tiny positive number.
+3. **There is no stored fingerprint for the fine-grid arguments.** `lib_hash_before.json` holds four other argument sets. The text check is therefore:
+   - (a) re-run the stored check, 4 of 4 identical;
+   - (b) `lib(15, 64, 0.01, 0.0166)` equals `lib(..., lim='central')` exactly;
+   - (c) that text contains neither `madv(` nor `marg(`.
+
+**Method.** `fine_central.py`, a copy of `fine_step.py` with `lim='central'`. It drops the MARG lines (central has no gauge) and adds its own `mn`. Same start state and stored ψ for stage 1, fresh ψ at X1 and at X2. Then the same diagnosis: the viscous share from `dsm` at both ends, and the residual with the corrected sign, computed in I-13 in one program.
+
+**Calls.**
+- C1: text checks (a) 4/4, (b) identical, (c) 0 and 0.
+- C2: stage-1 negatives in [1, 12], best guess 8 to 12. More negatives after the full step than after stage 1.
+- C3: E0 equals the minmod run's E0 exactly (same X0, same ψ).
+- C4: central's non-viscous change in [0, +0.01%].
+- C5: the viscous share is 90 to 100% (about 95%, as with minmod).
+- Derived, no call: limiter cost = minmod's −0.058% minus central's.
+
+**prior.py "scheme share":** 0 hits.
+
+**Price, from last turn's runs on the same grid:**
+- stage programs about 3.5M each (minmod's 4.30M less its G-advection extra, about 0.8M);
+- ψ solves 3.63M × 2;
+- final energy 0.12M;
+- diagnosis 0.45M;
+- total ≈ **14.8M**; stop 18M, guard 0.5M. Calibrate on stage A; reprice on the record if it lands outside 0.67× to 1.5×.
