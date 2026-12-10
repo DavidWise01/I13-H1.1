@@ -639,3 +639,27 @@ The brief ("next") takes v0+8's default: the register (`world5/i13.json`) is Wor
 **Still the owner's call:** the 446 World V pages outside the register, the Stokes set among them.
 
 Bound: NR71–NR78, links N36–N38, seals S175–S180.
+
+## v0+10 · 2026-12-10 · register World V's sealed pages from their own seals. Pre-registration
+
+**Deviation, stated first.** While pricing this, I ran the seal check once before writing this block: all 444 `world5/seals/*.dlw` reproduce as `sha256(name|slug|blurb)`, every file name matches its slug, and every seal belongs to an unregistered page. The 2 unsealed, unregistered pages are `the-map-of-i13` and `whetstone`. The reproduction call is therefore no longer blind. It is kept as a recorded control, not counted as a prediction.
+
+**Plan.**
+
+- Append the 444 sealed pages to `world5/i13.json`, each built only from its seal: `name` as the title, the seal's `blurb`, `seal`, and `source` = its `.dlw` path.
+- They go in a **new room**, key `sealed`, named "THE SEALED", with a default blurb that says how they got there. The owner may rename it.
+- Stamp: `UNSTAMPED`. The seal proves the name, slug and blurb are what was sealed, not a LIT/AMBER/DEMO verdict, so none is invented.
+- Update `counts.spheres` from the list, then rerun `_w5_index_gen.py`. It is extended to add a room block when a new room appears, in the same markup.
+- Stacked on ud0 #2: branch from `index/world5-from-register`, pull request against that branch.
+
+| call | statement |
+|---|---|
+| R1 control (pre-run) | 444 of 444 seals reproduce; any that didn't would be left out |
+| R2 known-bad | a seal copy with one blurb character changed fails to reproduce and is excluded |
+| R3 | after registering and rebuilding, the checker reports 0 registered-but-unlisted, 0 strays, and exactly 2 unregistered pages: `the-map-of-i13` and `whetstone` |
+| R4 | the 14 Navier–Stokes pages (13 + critic) are registered and indexed: 14 of 14 |
+| R5 | the generator's 31-entry control still reproduces the original index byte for byte, after the new-room extension |
+| R6 | the rebuilt page loads with no errors; live count = 4,797 + 444 = 5,241 items |
+| R7 | none of the 639 existing register entries changes (compared field by field) |
+
+**Price:** no VM; about 15 calls.
