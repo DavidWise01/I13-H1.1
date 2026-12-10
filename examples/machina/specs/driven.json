@@ -1,5 +1,5 @@
 {
- "name": "driven thread (DV rows, v0 to v0+2)",
+ "name": "driven thread (DV rows, v0 to v0+3)",
  "rows": [
   "DV1",
   "DV2",
@@ -50,7 +50,33 @@
   "DV47",
   "DV48",
   "DV49",
-  "DV50"
+  "DV50",
+  "DV51",
+  "DV52",
+  "DV53",
+  "DV54",
+  "DV55",
+  "DV56",
+  "DV57",
+  "DV58",
+  "DV59",
+  "DV60",
+  "DV61",
+  "DV62",
+  "DV63",
+  "DV64",
+  "DV65",
+  "DV66",
+  "DV67",
+  "DV68",
+  "DV69",
+  "DV70",
+  "DV71",
+  "DV72",
+  "DV73",
+  "DV74",
+  "DV75",
+  "DV76"
  ],
  "sources": {
   "FR1": [
@@ -104,6 +130,27 @@
    "0",
    "0",
    "A1: and at 8B"
+  ],
+  [
+   "D7L",
+   "V_DV56 - 1 + V_DV54 + V_DV55",
+   "0",
+   "0.000000000001",
+   "3B upwind margin = 1 - C - V"
+  ],
+  [
+   "D8L",
+   "V_DV60 - V_DV4",
+   "0",
+   "0.000000001",
+   "3B finder margin matches the stored margin to rounding"
+  ],
+  [
+   "D9L",
+   "V_DV73 - V_DV22",
+   "0",
+   "0.000000001",
+   "8B finder margin matches the stored margin to rounding"
   ]
  ]
 }

@@ -537,3 +537,9 @@ S380 | ../driven/amarg_kb.out | ck | 1318957 | driven v0+2
 S381 | ../driven/chain_v2.out | ck | 232853893 | driven v0+2
 S382 | ../driven/chain_v2_kb.out | ck | 232708557 | driven v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S383 | ../driven/worst_3B.out | ck | 9851453 | driven v0+3
+S384 | ../driven/worst_8B.out | ck | 9817607 | driven v0+3
+S385 | ../driven/chain_v3.out | ck | 509311198 | driven v0+3
+S386 | ../driven/chain_v3_kb.out | ck | 509306917 | driven v0+3
+<!-- /SEAL -->

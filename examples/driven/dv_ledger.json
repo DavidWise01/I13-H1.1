@@ -1,5 +1,5 @@
 {
- "spent": 123297089,
+ "spent": 125569150,
  "runs": [
   [
    "st2A",
@@ -235,6 +235,16 @@
    "amarg_4",
    2457528,
    2850000
+  ],
+  [
+   "worst_3B",
+   1094223,
+   700000
+  ],
+  [
+   "worst_8B",
+   1177838,
+   1200000
   ]
  ],
  "repriced": [
@@ -249,6 +259,10 @@
   [
    "amarg_kb measured 945,717 = 2.36x its projection 400,000",
    "driven v0+2: amarg_kb measured 945,717 = 2.36x its 0.4M price: the radius-2 activity check (9 reads) runs at every node, about 0.95M per stage, not 0.3M. Repriced: 14 stages at 0.95M = 13.3M, split 4+4+3+3 to stay well under the 8M cap; stop raised 123M -> 128M on the record."
+  ],
+  [
+   "worst_3B measured 1,094,223 = 1.56x its projection 700,000",
+   "driven v0+3: worst_3B measured 1,094,223 = 1.56x its 0.7M price: the count pass evaluates the margin and act() at every node plus slopes at negative-margin nodes. 8B repriced to 1.2M (more active nodes); stop 128M stands."
   ]
  ]
 }

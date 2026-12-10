@@ -50,4 +50,30 @@ DV47 | driven v0+2 active nodes at 2A (G > 0 on the radius-2 cross) | ../driven/
 DV48 | driven v0+2 active nodes at 8B (the support spreads under forcing) | ../driven/amarg_4.out | NACT_8B | dg | 661 | LIT | driven v0+2
 DV49 | driven v0+2 A4 known-bad all nodes active: amarg less marg (must be 0) | ../driven/amarg_kb.out | DIFF | dg | 0 | LIT | driven v0+2
 DV50 | driven v0+2 A4 known-bad active nodes (must be 960) | ../driven/amarg_kb.out | NACT | dg | 960 | LIT | driven v0+2
+DV51 | driven v0+3 3B worst node radial index (0 = the row next to the axis) | ../driven/worst_3B.out | I0 | dg | 0 | LIT | driven v0+3
+DV52 | driven v0+3 3B worst node axial index | ../driven/worst_3B.out | J0 | dg | 17 | LIT | driven v0+3
+DV53 | driven v0+3 3B axial velocity at the worst node (the jet along the axis) | ../driven/worst_3B.out | UZ | dg | 2.00112 | LIT | driven v0+3
+DV54 | driven v0+3 3B Courant sum at the worst node | ../driven/worst_3B.out | C | dg | 0.534657 | LIT | driven v0+3
+DV55 | driven v0+3 3B viscous term at the worst node (largest next to the axis) | ../driven/worst_3B.out | V | dg | 0.198315 | LIT | driven v0+3
+DV56 | driven v0+3 3B K2 upwind margin 1 - C - V (called about +0.26) | ../driven/worst_3B.out | UPM | dg | 0.267029 | LIT | driven v0+3
+DV57 | driven v0+3 3B G at the worst node (positive: not at the edge of the support) | ../driven/worst_3B.out | G0 | dg | 0.0139769 | LIT | driven v0+3
+DV58 | driven v0+3 3B K1 radial slope at the upwind neighbour (the axis side) | ../driven/worst_3B.out | SLS1 | dg | 0 | LIT | driven v0+3
+DV59 | driven v0+3 3B K1 axial slope at the upwind neighbour | ../driven/worst_3B.out | SLZ1 | dg | 0 | LIT | driven v0+3
+DV60 | driven v0+3 3B K3a finder margin (called equal to stored MARG exactly; differs by reassociation rounding) | ../driven/worst_3B.out | MW | dg | -0.000299581 | DEAD | driven v0+3
+DV61 | driven v0+3 3B K3b margin one cell along j (must differ) | ../driven/worst_3B.out | MNB | dg | 0.00888957 | LIT | driven v0+3
+DV62 | driven v0+3 3B K4 active nodes with a negative margin | ../driven/worst_3B.out | NNEGACT | dg | 2 | LIT | driven v0+3
+DV63 | driven v0+3 3B K4 of those, nodes with all four upwind-relevant slopes nonzero | ../driven/worst_3B.out | NBOTH | dg | 0 | LIT | driven v0+3
+DV64 | driven v0+3 8B worst node radial index (0 = the row next to the axis) | ../driven/worst_8B.out | I0 | dg | 0 | LIT | driven v0+3
+DV65 | driven v0+3 8B worst node axial index | ../driven/worst_8B.out | J0 | dg | 18 | LIT | driven v0+3
+DV66 | driven v0+3 8B axial velocity at the worst node (the jet along the axis) | ../driven/worst_8B.out | UZ | dg | 2.02311 | LIT | driven v0+3
+DV67 | driven v0+3 8B Courant sum at the worst node | ../driven/worst_8B.out | C | dg | 0.541543 | LIT | driven v0+3
+DV68 | driven v0+3 8B viscous term at the worst node (largest next to the axis) | ../driven/worst_8B.out | V | dg | 0.198315 | LIT | driven v0+3
+DV69 | driven v0+3 8B K2 upwind margin 1 - C - V (called about +0.26) | ../driven/worst_8B.out | UPM | dg | 0.260142 | LIT | driven v0+3
+DV70 | driven v0+3 8B G at the worst node (positive: not at the edge of the support) | ../driven/worst_8B.out | G0 | dg | 0.0134036 | LIT | driven v0+3
+DV71 | driven v0+3 8B K1 radial slope at the upwind neighbour (the axis side) | ../driven/worst_8B.out | SLS1 | dg | 0 | LIT | driven v0+3
+DV72 | driven v0+3 8B K1 axial slope at the upwind neighbour | ../driven/worst_8B.out | SLZ1 | dg | 0 | LIT | driven v0+3
+DV73 | driven v0+3 8B K3a finder margin (called equal to stored MARG exactly; differs by reassociation rounding) | ../driven/worst_8B.out | MW | dg | -0.0106291 | DEAD | driven v0+3
+DV74 | driven v0+3 8B K3b margin one cell along j (must differ) | ../driven/worst_8B.out | MNB | dg | 0.00153843 | LIT | driven v0+3
+DV75 | driven v0+3 8B K4 active nodes with a negative margin | ../driven/worst_8B.out | NNEGACT | dg | 3 | LIT | driven v0+3
+DV76 | driven v0+3 8B K4 of those, nodes with all four upwind-relevant slopes nonzero | ../driven/worst_8B.out | NBOTH | dg | 1 | LIT | driven v0+3
 <!-- /ROWS -->

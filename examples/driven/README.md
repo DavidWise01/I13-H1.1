@@ -191,3 +191,36 @@ It also counts the active nodes whose full margin is negative, and how many of t
 **prior.py "worst node":** 5 hits outside this thread, in upwind_order v0+7 and v0+8, which read the worst node's Courant and viscous parts on the coarse grid. Not its slopes or its G. Read before writing.
 
 **Price:** 2 programs at about 0.7M (literals about 60k, an argmin pass, and slope reads at about 600 active nodes): about 1.4M.
+
+### v0+3 results · 2026-12-10
+
+| | 3B | 8B |
+|---|---|---|
+| worst node (i, j) | (0, 17) | (0, 18) |
+| radius s | 0.0625 (the row next to the axis) | 0.0625 |
+| u_z, u_s | 2.001, 0.0119 | 2.023, 0.0158 |
+| Courant sum C | 0.5347 | 0.5415 |
+| viscous term V | 0.1983 | 0.1983 |
+| full margin 1 − 1.5C − V | −0.00030 | −0.01063 |
+| **upwind margin 1 − C − V** | **+0.2670** | **+0.2601** |
+| G at the node | 0.0140 (inside the support) | 0.0134 |
+| upwind-neighbour slopes (radial, axial) | 0, 0 | 0, 0 |
+| active nodes with negative margin | 2 | 3 |
+| of those, all four slopes nonzero | 0 | **1** |
+
+| call | measured | stamp |
+|---|---|---|
+| K1 a zero upwind slope at the worst node (loose) | both upwind-neighbour slopes are 0 at both stages (DV58, DV59, DV71, DV72) | LIT |
+| K2 upwind margin about +0.26 | +0.2670 and +0.2601 (DV56, DV69, link D7L) | LIT |
+| K3a finder margin equals stored MARG exactly | off by about 1e-19 and 1e-16. `mg` computes 1.5·((\|u_s\|+\|u_z\|)·dt/H); the solver computes 1.5·(\|u_s\|+\|u_z\|)·dt/H, the same terms grouped differently, so the rounding differs (DV60, DV73; links D8L, D9L at 1e-9) | **DEAD** (exactness) |
+| K3b the j-neighbour's margin differs | +0.00889 and +0.00154 (DV61, DV74) | LIT |
+| K4 reported | 2 and 3 negative-margin active nodes; at 8B one has all four slopes nonzero (DV62, DV63, DV75, DV76) | reported |
+
+**What it means:**
+- **The tight spot is the axis, not the edge of the swirl.** The worst node is the first row beside the axis, where an axial jet runs at about 2 and the viscous coefficient (with its 1/s² terms) is largest. That sum depends on velocity and radius only, as first principles said; the "edge" guess had no mechanism.
+- **The node's swirl is positive, but its upwind side is the axis**, where the ghost value is 0, and the axial upwind slope is clipped to 0 by minmod. So the update there is effectively first-order upwind, which needs only 1 − C − V ≥ 0, and it has **+0.26** to spare. That is why 10 half-steps of negative margin produced 0 negatives.
+- **At 8B one node is genuinely under the 1.5 factor with a negative margin**, all four slopes nonzero, and it still produced no negative. A negative coefficient in the update only drives G below 0 if the neighbour it weights is large enough, which is a further slack the margin doesn't see.
+
+**Spend this block:** 2,272,061 steps. worst_3B ran 1.56× its price and the ledger went red; repriced on the record before 8B, which ran at 0.98×. Thread total 125,569,150.
+
+Bound: DV51–DV76 (2 DEAD), links D7L–D9L.

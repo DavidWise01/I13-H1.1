@@ -588,3 +588,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+106 (2026-12-10), from driven v0+2
 - **An appealing explanation is still a hypothesis until it's measured.** "The gauge watches empty squares" was wrong: the active-set margin equals the full margin at all 14 stages, so the worst node always sits where swirl can move. Measure the explanation before writing it into a summary as the reason.
 - **Price per-node checks at every node.** The radius-2 activity test reads 9 values at all 960 nodes whether or not the node is active, about 0.95M per stage, not the 0.3M I priced from the margin pass alone.
+
+## v0+107 (2026-12-10), from driven v0+3
+- **The positivity margin's worst node is set by velocity and radius alone.** Here it is the row beside the axis, under the axial jet and the 1/s² viscous terms, not the edge of the swirl. There the update is effectively upwind (zero upwind slopes, axis ghost value 0) with about +0.26 of upwind margin. A slope-aware margin, using factor 1 where the upwind slopes are zero and 1.5 elsewhere, would be the sharper sufficient condition.
+- **Don't call "exactly equal" between two programs that group the same arithmetic differently.** Reassociation changes the last bits (1e-19 to 1e-16 here). Call exact equality only for the identical expression; otherwise call a tolerance.
