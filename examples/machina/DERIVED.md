@@ -218,3 +218,6 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | UO75–UO77 closing check | upwind_order/summary_check.py (Python: each number in SUMMARY.md compared with the bound row it cites, at printed precision; three planted errors) | none | none |
 | WL1–WL6 limiter switch | wide_limiter: w14.out (Python sha256 of wide.lib text against lib_hash_before.json; argument guards), wl.py (wide.Sim stage A off/on through launch.py; R, N copied into wl_*_cmp.i13 with upwind_order's stored arrays) | none | wide_limiter L1 |
 | RS1–RS8 runner crash count | runner_steps: cargo build/test in a worktree off i13-h1.1 main, byte comparison against an unchanged main build, `i13 trace` of crash.i13, launch.py v0+3 classify with the new binary (s5.json); s.out written from those outputs | none | runner_steps L1–L2 |
+| WL7–WL16 limiter on the fine grid | wide_limiter/fine_lim.i13 (leak_scale's stored fine start state and ψ copied as literals; central, minmod and Fromm in one stage), fine_dt.i13 (CMAX and VMAX copied) | none | wide_limiter L2–L6 |
+| `fine_dt.i13` (wide_limiter) | 2 | 0.641577302843995 | wide_limiter/fine_lim.out CMAX | exact |
+| `fine_dt.i13` (wide_limiter) | 3 | 0.2389333333333333 | wide_limiter/fine_lim.out VMAX | exact |

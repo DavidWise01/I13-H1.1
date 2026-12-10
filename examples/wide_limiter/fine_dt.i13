@@ -1,0 +1,6 @@
+// wide_limiter v0+1: the time step at which the fine grid's sufficient margin returns to zero (literals from fine_lim.out; listed in DERIVED.md)
+I CMAX <- 0.641577302843995
+I VMAX <- 0.2389333333333333
+I DT <- 0.02
+I F <- 1 / (1.5 * CMAX + VMAX)
+I DTSAFE <- F * DT

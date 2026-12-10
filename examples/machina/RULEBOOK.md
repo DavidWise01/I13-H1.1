@@ -507,3 +507,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+88 (2026-12-10), from runner_steps v0
 - **A recursive program's clean count includes its return path.** "Crash count between the 49- and 51-iteration runs" ignored the ~50 returns a finished recursion unwinds and a crash never reaches. The right check is the trace: the printed count equals the failing instruction's step number (1023 = 1023).
 - **Build a change to a shared binary in a separate worktree and target folder.** The installed runner every thread uses stayed untouched; the change waits for the owner's merge.
+
+## v0+89 (2026-12-10), from wide_limiter v0+1
+- **Halving H and DT together keeps Courant, not diffusion.** The viscous number NU·DT/H² doubles (0.119 → 0.239). My "same regime" guess for the fine-grid margin ignored that, and the margin went to −0.20.
+- **A failed sufficient condition is not a failure.** The fine grid's minmod stage still had 0 negatives. What failed is the guarantee, and the step that restores it is computed: DT ≤ 0.01665.

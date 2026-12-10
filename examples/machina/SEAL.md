@@ -355,3 +355,9 @@ S242 | ../runner_steps/s5.json | ck | 270328 | runner_steps v0
 S243 | ../runner_steps/chain_v0.out | ck | 4798785 | runner_steps v0
 S244 | ../runner_steps/chain_v0_kb.out | ck | 4858280 | runner_steps v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S245 | ../wide_limiter/fine_lim.out | ck | 3548385 | wide_limiter v0+1
+S246 | ../wide_limiter/fine_ledger.json | ck | 364052 | wide_limiter v0+1
+S247 | ../wide_limiter/chain_v1.out | ck | 25685634 | wide_limiter v0+1
+S248 | ../wide_limiter/chain_v1_kb.out | ck | 25684703 | wide_limiter v0+1
+<!-- /SEAL -->

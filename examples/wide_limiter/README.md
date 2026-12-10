@@ -50,3 +50,26 @@ One I-13 program, three schemes on the same input:
 | F5 | the fine grid's deepest central node was diagonal-only (only its diagonal neighbours positive; leak_scale v0+1). Report minmod's value there |
 
 **Price:** leak_scale's central tendency program cost 1,524,547. Three schemes at about 1.45× per node for the two MUSCL ones gives ≈ **3.7M**. Stop 4.5M, guard 0.4M.
+
+### v0+1 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| F1 control | fine central: 12 negatives, min −0.000429847594800615, deepest node 457 (i 7, j 9), all equal to leak_scale (WL7, WL8, links L2–L4) | LIT |
+| F2 | fine minmod: **0 negatives**, min G = 0 (WL9, WL10) | LIT |
+| F3 | the sufficient margin is **−0.201**, not > 0 (WL11) | **DEAD** |
+| F4 known-bad | fine Fromm: **16 negatives**, min −0.00170 (WL12) | LIT |
+| F5 | minmod at central's deepest node is exactly 0 (WL13) | LIT |
+
+**Why F3 died (first principles):**
+- Halving both H and DT keeps the Courant number roughly fixed. Here it was 0.642, a bit above the coarse grid's 0.555 because the fine grid resolves faster flow.
+- But the viscous number NU·DT·(…)/H² doubles: **0.239 against 0.119** (WL14, WL15).
+- 1 − 1.5·0.642 − 0.239 = −0.201, and the worst Courant and worst viscous values sit at the same node (link L5).
+
+**Reading:**
+- On the fine grid the limiter still kept every node at or above zero at the leak's birth.
+- The guarantee no longer holds at DT = 0.02. It returns at **DT ≤ 0.01665** (WL16, link L6), 0.83× the step.
+- Today 0 negatives is an observation, not a promise.
+
+**Spend:** 3,499,099 steps (0.95× the price).
+Chain 16/16 rows, 6/6 links; the tamper on NM was refused. Seals S245–S248. RULEBOOK v0+89.

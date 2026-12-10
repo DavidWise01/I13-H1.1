@@ -1,6 +1,87 @@
 {
- "name": "wide_limiter thread (WL rows, v0)",
- "rows": ["WL1","WL2","WL3","WL4","WL5","WL6"],
- "sources": {"W1N": ["../wide_limiter/w14.out","W1_SETS"]},
- "links": [["L1","V_WL1 - X_W1N","0","0","every argument set checked is identical"]]
+ "name": "wide_limiter thread (WL rows, v0 to v0+1)",
+ "rows": [
+  "WL1",
+  "WL2",
+  "WL3",
+  "WL4",
+  "WL5",
+  "WL6",
+  "WL7",
+  "WL8",
+  "WL9",
+  "WL10",
+  "WL11",
+  "WL12",
+  "WL13",
+  "WL14",
+  "WL15",
+  "WL16"
+ ],
+ "sources": {
+  "W1N": [
+   "../wide_limiter/w14.out",
+   "W1_SETS"
+  ],
+  "LSM": [
+   "../leak_scale/fine_tend.out",
+   "MINF"
+  ],
+  "LSN": [
+   "../leak_scale/fine_tend.out",
+   "NNEG"
+  ],
+  "LSK": [
+   "../leak_scale/fine_tend.out",
+   "KMIN"
+  ],
+  "FK": [
+   "../wide_limiter/fine_lim.out",
+   "KMIN"
+  ]
+ },
+ "links": [
+  [
+   "L1",
+   "V_WL1 - X_W1N",
+   "0",
+   "0",
+   "every argument set checked is identical"
+  ],
+  [
+   "L2",
+   "V_WL8 - X_LSM",
+   "0",
+   "0.000000000000001",
+   "fine central min equals leak_scale's"
+  ],
+  [
+   "L3",
+   "V_WL7 - X_LSN",
+   "0",
+   "0",
+   "fine central count equals leak_scale's"
+  ],
+  [
+   "L4",
+   "X_FK - X_LSK",
+   "0",
+   "0",
+   "same deepest node (457)"
+  ],
+  [
+   "L5",
+   "1 - 1.5 * V_WL14 - V_WL15 - V_WL11",
+   "0",
+   "0.000001",
+   "the margin equals the worst Courant and viscous terms combined (both at one node)"
+  ],
+  [
+   "L6",
+   "0.02 / (1.5 * V_WL14 + V_WL15) - V_WL16",
+   "0",
+   "0.000001",
+   "safe step recomputed"
+  ]
+ ]
 }
