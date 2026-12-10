@@ -599,3 +599,24 @@ The brief ("next") follows the v0+6 recommendation. Sources: read-only clones of
 **The decision is the owner's:** what counts as a World V sphere for THE INDEX? Every page, every registry entry, or every sealed page? The checker (`index_check.py`) reports all three gaps and can be rerun after any change.
 
 Bound: NR64–NR70, links N32–N35, seals S170–S174. RULEBOOK v0+70.
+
+## v0+9 · 2026-12-10 · rebuild THE INDEX's World V section from the register. Pre-registration (written before any edit)
+
+The brief ("next") takes v0+8's default: the register (`world5/i13.json`) is World V's own declared list.
+
+**Checked before writing calls.**
+
+- **The 31 indexed entries are exactly the first 31 register entries (positions 0–30).** THE INDEX is a snapshot that stopped, not a filter. It isn't a stamp filter either: 25 of the 31 are stamped DEMO, like the 608 missing ones.
+- **The footer says THE INDEX was "read live from corpus.json + fold.json + sonia.json + i13.json".** The generator isn't in the repo, so I rebuild the World V block the same way.
+- **The register's count line is stale:** spheres 163 against 639 listed; darts 149 against 633 in the darts room. `lit: 8` has no derivable meaning, so it is left alone.
+
+| call | statement |
+|---|---|
+| X1 control | the generator fed only the first 31 register entries reproduces the current World V block **byte for byte** |
+| X2 | after the rebuild, the checker reports 0 registered-but-unlisted and 0 strays |
+| X3 known-bad | a rebuilt copy with one entry removed reports exactly 1 unlisted |
+| X4 | the rebuilt page loads in a headless browser with no page errors, and its live sphere count shows 4,789 (= 4,181 + 608) |
+| X5 | the 14 Stokes pages stay out (unregistered, 446 unregistered pages unchanged): registering pages is a separate decision |
+| X6 | the register's count line moves only `spheres` 163 → 639 and `darts` 149 → 633; nothing else in `i13.json` changes |
+
+**Delivery:** one branch on ud0, one pull request; nothing merged. **Price:** no VM.
