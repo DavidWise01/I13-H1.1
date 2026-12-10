@@ -69,4 +69,9 @@ NC66 | ns_close v0+2 G5 HEAD unchanged after the refused commit | ../ns_close/g5
 NC67 | ns_close v0+2 G5 hook exit with a good ledger staged (must be 0) | ../ns_close/g5.out | HOOK_GOOD_EXIT | dg | 0 | LIT | ns_close v0+2
 NC68 | ns_close v0+2 G5 full guard runs on a ledger-only commit (must be 0) | ../ns_close/g5.out | FULL_GUARD_RAN | dg | 0 | LIT | ns_close v0+2
 NC69 | ns_close v0+2 bound_guard4 step 8 refuse path exercised (not yet; the hook path is) | ../ns_close/g5.out | GUARD4_REFUSE_TESTED | dg | 0 | AMBER | ns_close v0+2
+NC70 | ns_close v0+3 H1 known-bad guard4 run with an unflagged replay ledger planted: exit (must be 1) | ../ns_close/h.out | H1_EXIT | dg | 1 | LIT | ns_close v0+3
+NC71 | ns_close v0+3 H1 guard4 LEDGER REFUSE lines naming the planted file (resolves NC69 AMBER) | ../ns_close/h.out | H1_LEDGER_REFUSE_LINES | dg | 1 | LIT | ns_close v0+3
+NC72 | ns_close v0+3 H2 guard4 run after removing the plant: exit (must be 0) | ../ns_close/h.out | H2_EXIT | dg | 0 | LIT | ns_close v0+3
+NC73 | ns_close v0+3 H1 guard4 steps with no new rows (called at most 1.8M) | ../ns_close/h.out | H1_STEPS | dg | 51146 | LIT | ns_close v0+3
+NC74 | ns_close v0+3 H2 guard4 steps with no new rows | ../ns_close/h.out | H2_STEPS | dg | 51146 | LIT | ns_close v0+3
 <!-- /ROWS -->

@@ -392,3 +392,8 @@ S269 | ../ns_close/g5.out | ck | 3256436 | ns_close v0+2
 S270 | ../ns_close/chain_v2.out | ck | 274957987 | ns_close v0+2
 S271 | ../ns_close/chain_v2_kb.out | ck | 275244979 | ns_close v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S272 | ../ns_close/h.out | ck | 8217690 | ns_close v0+3
+S273 | ../ns_close/chain_v3.out | ck | 317690261 | ns_close v0+3
+S274 | ../ns_close/chain_v3_kb.out | ck | 318332325 | ns_close v0+3
+<!-- /SEAL -->

@@ -531,3 +531,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Refuse the marker that proves "not real", not the one that means "uncertain".** `replayed` never ran anything, so it must sit in a flagged test ledger. `unmeasured` is a real crash billed at its estimate, so it is allowed in real ledgers and reported as an estimate. My first draft refused both, and that would have blocked an honest real crash (G4 is the known-good that guards against it).
 - **Prefer a rule that needs no exemption list.** The corrected rule passes uo2 as written, so there is no named exemption to keep up to date.
 - **AMBER, disclosed:** `bound_guard4.py`'s own step 8 has passed on clean trees. Its refuse path has not been exercised; the hook's has (NC69).
+
+## v0+94 (2026-12-10), from ns_close v0+3
+- **Test a rule in every place it lives.** The ledger rule runs in two places, the hook and `bound_guard4.py` step 8, and each copy's refusal was tried separately: G5 for the hook, H1 for the guard. A rule copied into two checks is two rules until both have refused something.
+- **Price from the matching run, not the nearest one.** I priced a direct guard run from binding-commit runs (about 1.8M), but those forge every new row. With no new rows a run costs 51,146, 35× less. Over-pricing is safe but wastes the stop's headroom; name which run the price was copied from.

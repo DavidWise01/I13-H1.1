@@ -1,5 +1,5 @@
 {
- "name": "ns_close thread (NC rows, v0 to v0+2)",
+ "name": "ns_close thread (NC rows, v0 to v0+3, closed)",
  "rows": [
   "NC1",
   "NC2",
@@ -69,7 +69,12 @@
   "NC66",
   "NC67",
   "NC68",
-  "NC69"
+  "NC69",
+  "NC70",
+  "NC71",
+  "NC72",
+  "NC73",
+  "NC74"
  ],
  "sources": {
   "CHKD": [
@@ -190,6 +195,20 @@
    "0",
    "0",
    "the refused commit left HEAD where it was"
+  ],
+  [
+   "N16",
+   "V_NC70 - V_NC71",
+   "0",
+   "0",
+   "the failing run failed on the ledger line"
+  ],
+  [
+   "N17",
+   "V_NC73 - V_NC74",
+   "0",
+   "0",
+   "planted and clean runs cost the same (the ledger rule costs no VM)"
   ]
  ]
 }

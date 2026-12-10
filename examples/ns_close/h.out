@@ -1,0 +1,9 @@
+// ns_close v0+3: bound_guard4.py run directly from machina/ against HEAD 3d03c34. H1 with wide_limiter/new_ledger.json planted (unstaged), H2 after removing it.
+// H1: GUARD4 FAIL | new/changed rows forged: 0 | steps 51146
+// H1:    LEDGER: REFUSE wide_limiter/new_ledger.json: 1 replayed entry and no "test": true flag
+// H2: GUARD4 PASS | new/changed rows forged: 0 | steps 51146
+H1_EXIT = 1
+H1_LEDGER_REFUSE_LINES = 1
+H1_STEPS = 51146
+H2_EXIT = 0
+H2_STEPS = 51146

@@ -176,3 +176,38 @@ Both runs go against HEAD with nothing else changed, so only the full-page check
 **prior.py "closing table":** hits ns_review, upwind_order and this thread's v0. Closing tables are the house form.
 
 **Price:** two guard runs, at most about 3.6M steps; stop 4.5M. No I-13 programs of my own.
+
+### v0+3 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| H1 known-bad: the inspection run with an unflagged replay ledger planted | `GUARD4 FAIL`, `LEDGER: REFUSE wide_limiter/new_ledger.json`, exit 1 (NC70, NC71) | LIT |
+| H2 the clean run after removing it | `GUARD4 PASS`, exit 0 (NC72) | LIT |
+| H3 NC69 kept as AMBER; the refusal recorded as new row NC71 | done | LIT |
+| price | 51,146 steps per run (NC73, NC74). The 1.8M ceiling was 35× too high: binding commits cost more because they forge every new row, and these runs forged none | (priced high, not over) |
+
+`git status` was clean after the runs, and the planted file never reached the index.
+
+## Closing table · ns_close · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | one page for the whole NS review | `STATUS.md`: 5 threads, 268 rows (249 LIT, 0 AMBER, 19 DEAD), 38 cited numbers checked against their rows, the planted wrong spend caught. Measured spend 36,854,625 steps, with replays and estimates shown apart. upwind_order's closing total corrected (+178,002) | 43 LIT, **1 DEAD** |
+| v0+1 | can ledgers say whether they're tests? | `Ledger(test=True)` writes `"test": true`; 4 ledgers flagged. Real charged 37,028,596 from the flag alone; grand measured unchanged to the step; unflagging one ledger moves exactly its amount | 13 LIT, **1 DEAD** |
+| v0+2 | can the commit check enforce it? | `ledger_guard.py`: a replay with no flag is refused, and an estimate in a real ledger is reported. The hook wakes on any staged json; refused a real commit, with history unmoved | 10 LIT, 1 AMBER |
+| v0+3 | does the inspection's own copy refuse? | yes: FAIL naming the file, then PASS once it was removed; 51,146 steps a run | 5 LIT |
+
+**The two DEAD rows:**
+- NC34 (C2): I forecast the total under one rule for "ledger" and counted it under another. Missed by 1,229,911, explained to the step (link N7).
+- NC47 (F2): "25 of 25 ledgers untouched" got 24. The 25th was this thread's own ledger, which the check itself appended to, keeping its old entries.
+
+**The AMBER:** NC69, kept as written. It is resolved by NC71.
+
+**Spend:** 732 I-13 steps in `close_ledger.json`. The guard runs are in no ledger: 3 binding commits at 1.46M, 1.54M and 1.78M, plus this block's 2 × 51,146.
+
+**What the board can't see:**
+- Tool calls and wall-clock time.
+- Whether other clones have installed the new hook (one `cp` each).
+- uo2's 175,000 estimate is still read from a note until runner pull request #67 is merged.
+
+Bound: NC1–NC74 (2 DEAD, 1 AMBER), links N1–N17, seals S253–S274. RULEBOOK v0+91 to v0+94. **The Navier–Stokes review is closed.**

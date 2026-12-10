@@ -229,3 +229,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `flag_a.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |
 | `flag_kb.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |
 | NC59–NC69 ledger rule | ns_close v0+2: ledger_guard.py (structural lint, no numbers computed) over the repo (g1) and over temp copies with one planted ledger each (g2 unflagged good.json copy, g3 new replayed ledger, g4 real crash estimate); g5 the real pre-commit hook end to end | none | ns_close N13–N15 |
+| NC70–NC74 guard step 8 refusal | ns_close v0+3: bound_guard4.py run directly against HEAD 3d03c34, once with G3's ledger planted unstaged in wide_limiter/, once after removing it; printed lines and step counts copied into h.out | none | ns_close N16–N17 |
