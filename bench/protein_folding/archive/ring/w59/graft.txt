@@ -1,0 +1,8 @@
+family  core-diff | 269 core + 270 tail: overlaps bond score | 270 core + 269 tail: overlaps bond score
+269-A     55     |    0 True   270                |    0 True   269
+269-B     19     |    0 True   270                |    0 True   269
+269-C     14     |    0 True   270                |    0 True   269
+269-D     21     |    0 True   270                |    0 True   269
+269-E     22     |    0 True   270                |    0 True   269
+269-F     18     |    0 True   270                |    0 True   269
+269-G     21     |    0 True   270                |    0 True   269

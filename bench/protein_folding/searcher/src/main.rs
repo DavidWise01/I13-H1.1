@@ -24,6 +24,10 @@ static TRIES: OnceLock<u64> = OnceLock::new();
 /// file exists when the run starts, resumes from it. Needs --tries (the work clock), so the resumed run is the same run, try for try.
 /// Refused with tidy, noble, pull or breath weights (their running counts are not saved). Diagnostic counters restart at 0.
 static CKPT: OnceLock<(u64, String)> = OnceLock::new();
+/// v0+34 (2026-12-10): --freeze LO HI: only beads LO..=HI may move. Any proposed move that would shift a bead outside that range
+/// is refused before it is applied (counted in FROZEN_REFUSED). Used to search the tail (beads 210-299) with the core held fixed.
+static FREEZE: OnceLock<(usize, usize)> = OnceLock::new();
+static FROZEN_REFUSED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 fn ck_coords(v: &[[i32; 3]]) -> String { v.iter().map(|q| format!("{} {} {}", q[0], q[1], q[2])).collect::<Vec<_>>().join(" ") }
 fn ck_parse(s: &str) -> Vec<[i32; 3]> { let n: Vec<i32> = s.split_whitespace().map(|x| x.parse().unwrap()).collect(); n.chunks(3).map(|c| [c[0], c[1], c[2]]).collect() }
 static CODONS: OnceLock<bool> = OnceLock::new();
@@ -813,6 +817,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         // v0+5: a re-thread that puts every bead back where it was is refused and counted, not paid for
         if proposed && what >= 2 && mv.iter().all(|&(i, q)| ch.p[i] == q) { stat[what][3] += 1; if quad { continue; } }
         if !proposed { continue; }
+        if let Some(&(lo, hi)) = FREEZE.get() { if mv.iter().any(|&(i, q)| (i < lo || i > hi) && ch.p[i] != q) { FROZEN_REFUSED.fetch_add(1, std::sync::atomic::Ordering::Relaxed); continue; } }
         moved.clear();
         for &(i, _) in &mv { moved.push(i); ch.mark[i] = true; }
         let before = ch.local(&moved);
@@ -945,6 +950,7 @@ fn main() {
     QUAD.set(q).unwrap();
     CODONS.set(q || a.iter().any(|s| s == "--codons")).unwrap();
     CKPT.set((a.iter().position(|s| s == "--ckpt").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0), a.get(3).cloned().unwrap_or_default().trim_end_matches(".json").to_string())).unwrap();
+    if let Some(i) = a.iter().position(|s| s == "--freeze") { FREEZE.set((a[i + 1].parse().unwrap(), a[i + 2].parse().unwrap())).unwrap(); }
     TRIES.set(a.iter().position(|s| s == "--tries").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0)).unwrap();
     TIDY.set(a.iter().position(|s| s == "--tidy").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     let custom = a.iter().position(|s| s == "--seq").and_then(|i| a.get(i + 1)).cloned();
@@ -994,6 +1000,7 @@ fn main() {
     let mut res: Vec<_> = hs.into_iter().map(|h| h.join().unwrap()).collect();
     for (t, r) in res.iter().enumerate() {
         eprintln!("thread {}: start {} best {} | {} tries, {} accepted", t, r.4, r.0, r.2, r.3);
+        if let Some(&(lo, hi)) = FREEZE.get() { eprintln!("thread {}: --freeze {} {}: moves refused so far (all threads) {}", t, lo, hi, FROZEN_REFUSED.load(std::sync::atomic::Ordering::Relaxed)); }
     }
     res.sort_by_key(|r| r.0);
     let (best, p, ..) = &res[0];

@@ -1,0 +1,21 @@
+beads 0-209: per-bead hugs, 270 vs mean of 13 269s, total 357 vs 357.0
+beads 210-299: total 183 vs 181.0
+sticky tail beads where the 270 has MORE hugs than the 269 average:
+  bead 284 (H): 270 has 4, 269s average 2.77 (+1.23); 269 folds with fewer: 9 of 13
+  bead 262 (H): 270 has 4, 269s average 2.85 (+1.15); 269 folds with fewer: 11 of 13
+  bead 240 (H): 270 has 4, 269s average 3.15 (+0.85); 269 folds with fewer: 8 of 13
+  bead 242 (H): 270 has 4, 269s average 3.23 (+0.77); 269 folds with fewer: 10 of 13
+  bead 276 (H): 270 has 4, 269s average 3.31 (+0.69); 269 folds with fewer: 6 of 13
+  bead 273 (H): 270 has 4, 269s average 3.31 (+0.69); 269 folds with fewer: 7 of 13
+  bead 228 (H): 270 has 4, 269s average 3.31 (+0.69); 269 folds with fewer: 7 of 13
+  bead 266 (H): 270 has 4, 269s average 3.46 (+0.54); 269 folds with fewer: 6 of 13
+  bead 256 (H): 270 has 4, 269s average 3.46 (+0.54); 269 folds with fewer: 4 of 13
+  bead 299 (H): 270 has 5, 269s average 4.54 (+0.46); 269 folds with fewer: 6 of 13
+tail beads where the 270 has FEWER:
+  bead 290 (H): 270 has 1, 269s average 3.15 (-2.15)
+  bead 226 (H): 270 has 2, 269s average 3.38 (-1.38)
+  bead 274 (H): 270 has 2, 269s average 3.23 (-1.23)
+  bead 288 (H): 270 has 3, 269s average 4.00 (-1.00)
+  bead 287 (H): 270 has 3, 269s average 3.85 (-0.85)
+  bead 234 (H): 270 has 2, 269s average 2.69 (-0.69)
+tail sequence 210-299: HHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH

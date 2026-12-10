@@ -59,7 +59,11 @@ fn main() {
     // v0.1 (2026-12-08): --focus "b1,b2,..." R — pair mode keeps only windows lying within R beads of a listed bead (both windows).
     let mut focus: Vec<usize> = Vec::new(); let mut fr: usize = 0;
     if let Some(i) = a.iter().position(|s| s == "--focus") { focus = a[i + 1].split(',').map(|x| x.parse().unwrap()).collect(); fr = a[i + 2].parse().unwrap(); a.drain(i..i + 3); }
-    let ok = |s: usize, e: usize| focus.is_empty() || focus.iter().any(|&f| f + fr >= s && f < e + fr);
+    // v0.6 (2026-12-10): env BEAD_LO / BEAD_HI keep only windows lying wholly inside beads LO..=HI (single, stream and pair modes).
+    let blo: usize = std::env::var("BEAD_LO").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let bhi: usize = std::env::var("BEAD_HI").ok().and_then(|v| v.parse().ok()).unwrap_or(usize::MAX);
+    let inr = |s: usize, e: usize| s >= blo && e <= bhi.saturating_add(1);
+    let ok = |s: usize, e: usize| inr(s, e) && (focus.is_empty() || focus.iter().any(|&f| f + fr >= s && f < e + fr));
     BX.set(bxv).unwrap(); let nc = (bxv[0] * bxv[1] * bxv[2]) as usize;
     let txt = fs::read_to_string(&a[1]).unwrap(); let k = txt.find("coords").unwrap();
     let nums: Vec<i32> = txt[k..].split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect();
@@ -73,7 +77,7 @@ fn main() {
     let mut bestpos: Option<Vec<usize>> = None;
     if a[3] == "single" {
         let lmax: usize = a[4].parse().unwrap();
-        for l in 2..=lmax { for s in 1..n - l { let e = s + l; nwin += 1;
+        for l in 2..=lmax { for s in 1..n - l { let e = s + l; if !inr(s, e) { continue; } nwin += 1;
             let beads: Vec<usize> = (s..e).collect(); for &i in &beads { inw[i] = true; }
             let old = w.local(&grid, &pos, &inw, &beads);
             let mut out = Vec::new(); w.threads(&mut grid, &mut pos, s, e, &mut out);
@@ -86,7 +90,7 @@ fn main() {
             for &i in &beads { inw[i] = false; } } }
     } else if a[3] == "stream" {
         let (lmin, lmax): (usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap());
-        for l in lmin..=lmax { for s in 1..n - l { let e = s + l; nwin += 1;
+        for l in lmin..=lmax { for s in 1..n - l { let e = s + l; if !inr(s, e) { continue; } nwin += 1;
             let beads: Vec<usize> = (s..e).collect(); for &i in &beads { inw[i] = true; }
             let old = w.local(&grid, &pos, &inw, &beads);
             let orig: Vec<usize> = beads.iter().map(|&i| pos[i]).collect();
