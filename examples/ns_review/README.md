@@ -783,3 +783,22 @@ ud0 PR #5 (stacked on #4), adds `_build_check.py`. The live pages say "built 202
 **Seen, not yet measured:** the published front door's headline and footer say **2,049 spheres**, while its index link says 5,233. These may count different things (the build's own corpus vs every world). Not yet checked.
 
 ud0 PR #6 (on main). Chain 112/112 rows, 52/52 links; the tamper on OUTPUTS_MATCH was refused. Seals S193–S195. RULEBOOK v0+75.
+
+## v0+14 · 2026-12-10 · what "2,049" and "5,233" each count. Pre-registration
+
+**Known before computing (read, not counted):**
+- In `build.py`, 2,049 is `NS = len(ALL)`: the slug-deduplicated spheres in its `BANDS`.
+- 5,233 is THE INDEX's header total "spheres + 8 stewards across 5 worlds".
+- THE INDEX has five world sections: THE CORPUS, THE FOLD, THE HALLWAY, SONIA, SONNY 5.
+
+**Ambiguity flagged:** "a subset" could mean by slug or by link. **Committed reading:** by slug. A sphere's slug is `ALL[i][0]` in the build, and the first word of `data-s` in THE INDEX.
+
+| call | statement (best guess) |
+|---|---|
+| C1 | every slug in `ALL` (2,049) appears in THE INDEX: 0 build-only slugs |
+| C2 | the 2,049 sit entirely in one section, THE CORPUS (World I), and THE CORPUS has exactly 2,049 spheres |
+| C3 | the other 3,184 (5,233 − 2,049) split cleanly by section: FOLD + HALLWAY + SONIA + SONNY 5 = 3,184, stewards excluded |
+| C4 known-bad | a made-up slug added to a scratch copy of `ALL` shows up as exactly 1 build-only slug |
+
+**Fix only if C1–C3 hold:** draft a label for the headline that says what each total counts. The wording is the owner's; I'll draft it and not push it unasked. If any call fails, report the mismatches by slug.
+**Price:** no VM, no fetch, about 12 calls.
