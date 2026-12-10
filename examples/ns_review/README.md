@@ -567,3 +567,35 @@ The brief ("next") follows the v0+6 recommendation. Sources: read-only clones of
 | I5 | every World V entry THE INDEX does list is in the registry (no strays) |
 
 **Price:** no VM; one Python checker over three files (the checker is tooling, not arithmetic).
+
+### v0+8 results · 2026-12-10 (checker only; nothing pushed to ud0)
+
+| quantity | value |
+|---|---|
+| World V pages (`world5/*.html`, excluding the room index) | 1,085 |
+| World V registry entries (`world5/i13.json` spheres) | 639 (its `counts.spheres` says **163**) |
+| World V seals (`world5/seals/*.dlw`) | 444 |
+| THE INDEX's World V entries | **31** |
+| registry spheres not in THE INDEX | **608** |
+| pages not in the registry | 446 (the 14 Stokes pages among them) |
+| registry entries with no page | 0 |
+
+| call | measured | stamp |
+|---|---|---|
+| I1 THE INDEX lists < 10% of registry spheres | **4.85%** (31 of 639) | **LIT** |
+| I2 the Stokes set is missing from the registry too | 0 of 14 in the registry (all 14 pages exist) | **LIT** |
+| I3 the registry's count disagrees with its list | 163 against 639 | **LIT** |
+| I4 known-bad: one removed entry gives +1 unlisted | 608 → 609 | **LIT** |
+| I5 no strays in THE INDEX | 0 | **LIT** |
+
+**What this means.** The lag isn't 14 pictures. It has three layers:
+
+1. THE INDEX's World V section stopped at 31.
+2. The World V registry stopped short of the pages: 446 pages are unregistered, including the Stokes set.
+3. The registry's own count field stopped at 163.
+
+**Brief's literal step, not done, on purpose.** Hand-adding 14 entries would hide the other 594 registered and 432 unregistered pages behind an index that looks current.
+
+**The decision is the owner's:** what counts as a World V sphere for THE INDEX? Every page, every registry entry, or every sealed page? The checker (`index_check.py`) reports all three gaps and can be rerun after any change.
+
+Bound: NR64–NR70, links N32–N35, seals S170–S174. RULEBOOK v0+70.

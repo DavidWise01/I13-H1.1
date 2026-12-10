@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+7)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+8)",
  "rows": [
   "NR1",
   "NR2",
@@ -63,7 +63,14 @@
   "NR60",
   "NR61",
   "NR62",
-  "NR63"
+  "NR63",
+  "NR64",
+  "NR65",
+  "NR66",
+  "NR67",
+  "NR68",
+  "NR69",
+  "NR70"
  ],
  "sources": {
   "GX0": [
@@ -233,6 +240,18 @@
   "MT": [
    "../ns_review/fix.out",
    "MAX_TOL"
+  ],
+  "RN": [
+   "../ns_review/check.out",
+   "REGISTRY_N"
+  ],
+  "IL": [
+   "../ns_review/check.out",
+   "INDEX_LISTED"
+  ],
+  "PN": [
+   "../ns_review/check.out",
+   "PAGES_N"
   ]
  },
  "links": [
@@ -452,6 +471,34 @@
    "0",
    "0",
    "the fix removes the alarm at the setting that showed it"
+  ],
+  [
+   "N32",
+   "X_RN - X_IL - V_NR65",
+   "0",
+   "0",
+   "registry = listed + unlisted (no strays)"
+  ],
+  [
+   "N33",
+   "V_NR68 - V_NR65 - 1",
+   "0",
+   "0",
+   "removing one listed entry adds exactly one unlisted"
+  ],
+  [
+   "N34",
+   "V_NR64 - 100 * X_IL / X_RN",
+   "0",
+   "0.005",
+   "listed share recomputed"
+  ],
+  [
+   "N35",
+   "X_PN - X_RN - V_NR70",
+   "0",
+   "0",
+   "pages = registry + unregistered (every registry entry has a page)"
   ]
  ]
 }

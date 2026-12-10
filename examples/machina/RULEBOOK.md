@@ -425,3 +425,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Scale a rounding tolerance with ε.** A centred second difference carries rounding of about ε·|f|/h². A tolerance written as "1e-9 × (problem scale)" without ε loosens the alarm by the scale itself, which here would have been about 4.5×10⁶.
 - **Before editing a sealed page, find out what the seal covers.** Both worlds seal `sha256(name|slug|blurb)`, so body fixes leave the seals and the Merkle root alone. Check that before every edit to someone else's corpus.
 - **Fixes to the owner's published pages go up as pull requests.** Push a branch, open the PR, leave the merge to the owner.
+
+## v0+70 (2026-12-10), from ns_review v0+8
+- **Measure a reported gap before patching it.** "14 pages missing" turned out to be 608 unlisted registry spheres, 446 unregistered pages and a stale count field. A patch sized to the report would have hidden the real gap.
+- **When the fix depends on a membership rule only the owner can set, ship the instrument, not the guess.** The checker reports every gap and reruns after any change; what to include is the owner's call.

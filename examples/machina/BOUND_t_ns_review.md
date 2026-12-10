@@ -76,3 +76,12 @@ NR61 | ns_review v0+7 P3: patched page tamper turns the witness red (headless) |
 NR62 | ns_review v0+7 P4/P6: patched Millikan page passes with its seal recomputed (headless) | ../ns_review/fix.out | MILLIKAN_PATCHED_LIT | dg | 1 | LIT | ns_review v0+7
 NR63 | ns_review v0+7 P5: Millikan copy expecting C = 1.10 fails (headless) | ../ns_review/fix.out | MILLIKAN_KB_FAIL | dg | 1 | LIT | ns_review v0+7
 <!-- /ROWS -->
+<!-- ROWS -->
+NR64 | ns_review v0+8 I1: share of World V registry spheres that THE INDEX lists, percent (checker) | ../ns_review/check.out | LISTED_SHARE_PCT | dg | 4.85 | LIT | ns_review v0+8
+NR65 | ns_review v0+8: World V registry spheres not listed in THE INDEX (checker) | ../ns_review/check.out | REG_UNLISTED | dg | 608 | LIT | ns_review v0+8
+NR66 | ns_review v0+8 I2: Stokes-set pages present in the World V registry, of 14 (checker) | ../ns_review/check.out | STOKES_IN_REG | dg | 0 | LIT | ns_review v0+8
+NR67 | ns_review v0+8 I3: the registry's own counts.spheres field (its list has 639) | ../ns_review/check.out | REGISTRY_COUNTS_SPHERES | dg | 163 | LIT | ns_review v0+8
+NR68 | ns_review v0+8 I4 known-bad: unlisted count after removing one listed entry from a copy (checker) | ../ns_review/check_kb.out | REG_UNLISTED | dg | 609 | LIT | ns_review v0+8
+NR69 | ns_review v0+8 I5: THE INDEX World V entries absent from the registry (checker) | ../ns_review/check.out | LISTED_NOT_IN_REG | dg | 0 | LIT | ns_review v0+8
+NR70 | ns_review v0+8: World V pages not in the registry (checker) | ../ns_review/check.out | PAGES_NOT_IN_REG | dg | 446 | LIT | ns_review v0+8
+<!-- /ROWS -->

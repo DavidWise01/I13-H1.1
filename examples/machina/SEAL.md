@@ -242,3 +242,10 @@ S167 | ../ns_review/fix_run.json | ck | 118174222 | ns_review v0+7
 S168 | ../ns_review/chain_v7.out | ck | 487586914 | ns_review v0+7
 S169 | ../ns_review/chain_v7_kb.out | ck | 487582789 | ns_review v0+7
 <!-- /SEAL -->
+<!-- SEAL -->
+S170 | ../ns_review/check.out | ck | 4591302 | ns_review v0+8
+S171 | ../ns_review/check_kb.out | ck | 4592155 | ns_review v0+8
+S172 | ../ns_review/index_check.py | ck | 79314051 | ns_review v0+8
+S173 | ../ns_review/chain_v8.out | ck | 589172105 | ns_review v0+8
+S174 | ../ns_review/chain_v8_kb.out | ck | 590493040 | ns_review v0+8
+<!-- /SEAL -->
