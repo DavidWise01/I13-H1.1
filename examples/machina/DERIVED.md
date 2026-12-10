@@ -243,3 +243,6 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `c_diag.i13` (fine_step) | 81 | 0.5583544251787753 | fine_step/c_stA.out E | exact |
 | `c_diag.i13` (fine_step) | 82 | 0.5522306907803407 | fine_step/c_efin.out E2 | exact |
 | `c_diag.i13` (fine_step) | 83 | -0.05762950375370046 | fine_step/diag3.out NUM_PCT | exact |
+| FS33–FS37 fine_step closing | fine_step v0+2: machina/closing_check.py (text check of the closing table against BOUND_t_fine_step.md; known-bad copy without FS29's reason); spend_sum.i13 (ledger totals summed in I-13) | none | fine_step F12 |
+| `spend_sum.i13` (fine_step) | 2 | 16893446 | fine_step/fs_ledger.json spent | exact |
+| `spend_sum.i13` (fine_step) | 3 | 16069745 | fine_step/fc_ledger.json spent (before the sum ran) | exact |

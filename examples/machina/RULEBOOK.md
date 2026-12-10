@@ -545,3 +545,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Check that a call's bands can all hold at once.** I called the central residual at 0 to +0.01% *and* its viscous share at 90 to 100%. A positive residual makes the share exceed 100%, so the two calls could not both pass. The residual came in at +0.000234% and the share at 100.02%. Before freezing a pre-registration, derive each band from the others where they're linked.
 - **A smaller time step can only lose first-stage negatives.** G1 = G0 + dt·R, so a node with G0 = 0 and R < 0 is negative at any dt, and every other node needs dt > G0/|R|. So the 12 at DT 0.02 bounds the count at 0.0166 from above. It came in at exactly 12: every one is a G0 = 0 node.
 - **Heun on an energy-conserving operator gains energy, slightly** (|1 + z + z²/2|² = 1 + |z|⁴/4). Central came in at +0.000234% per step, so the limiter's own energy cost is −0.0579% per step.
+
+## v0+97 (2026-12-10), from fine_step v0+2
+- **A closing table is checked against its page by `machina/closing_check.py`** (generic, for any thread): every DEAD row needs a `- ID: reason` line of 20+ characters, and a `**Stamps:**` line must match the page's counts. The known-bad (one reason removed) must fail and name the row.
+- **Binding the check changes what it checks.** The closing rows added 5 to the page, so the stamps line had to state the post-binding count, and both checks were re-run after binding. Likewise, summing a ledger through that ledger adds the sum's own steps (8 here). State the figure before and after.

@@ -32,4 +32,9 @@ FS29 | fine_step v0+1 C5 central viscous share (called 0.90 to 1.00) | ../fine_s
 FS30 | fine_step v0+1 the limiter own energy cost per step in percent (minmod residual less central) | ../fine_step/c_diag.out | LIMITER_PCT | dg | -0.0578639 | LIT | fine_step v0+1
 FS31 | fine_step v0+1 stage-1 central negatives on G0 = 0 nodes (negative at any DT) | ../fine_step/c_zero.out | NEG_G0_ZERO | dg | 12 | LIT | fine_step v0+1
 FS32 | fine_step v0+1 stage-1 central negatives on G0 > 0 nodes (must be 0 for the claim) | ../fine_step/c_zero.out | NEG_G0_POS | dg | 0 | LIT | fine_step v0+1
+FS33 | fine_step v0+2 K2 DEAD rows listed with a reason in the closing table (of 2) | ../fine_step/fs_close.out | DEAD_LISTED | dg | 2 | LIT | fine_step v0+2
+FS34 | fine_step v0+2 K1 closing table stamp counts match the page | ../fine_step/fs_close.out | COUNTS_MATCH | dg | 1 | LIT | fine_step v0+2
+FS35 | fine_step v0+2 K4 known-bad FS29 reason removed: DEAD rows still listed (must be 1) | ../fine_step/fs_close_kb.out | DEAD_LISTED | dg | 1 | LIT | fine_step v0+2
+FS36 | fine_step v0+2 K4 known-bad checker exit (must be 1) | ../fine_step/fs_close_kb.out | EXIT | dg | 1 | LIT | fine_step v0+2
+FS37 | fine_step v0+2 K3 thread spend summed in I-13 before the sum ran (called 32963191) | ../fine_step/spend_sum.out | SPEND | dg | 32963191 | LIT | fine_step v0+2
 <!-- /ROWS -->

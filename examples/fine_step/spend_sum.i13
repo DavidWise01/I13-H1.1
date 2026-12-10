@@ -1,0 +1,4 @@
+// fine_step v0+2: the thread spend; ledger totals copied from fs_ledger.json and fc_ledger.json (listed in DERIVED.md)
+I FS <- 16893446
+I FC <- 16069745
+I SPEND <- FS + FC

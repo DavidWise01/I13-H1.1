@@ -138,3 +138,37 @@ Bound: FS16–FS30 (1 DEAD), links F6–F10, seals S288–S298. RULEBOOK v0+96.
 **prior.py "closing table":** hits ns_review, upwind_order and ns_close. It's the house form.
 
 **Price:** one tiny I-13 sum (under 100 steps). About 10 calls.
+
+### v0+2 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| K1 the counts on the table match the page | 37 rows after binding (32 science + 5 closing), 35 LIT, 0 AMBER, 2 DEAD; `COUNTS_MATCH = 1` (fs_close.out) | LIT |
+| K2 both DEAD rows listed with reasons | 2 of 2 (FS9, FS29) | LIT |
+| K3 spend summed in I-13 | **32,963,191** (spend_sum.out) | LIT |
+| K4 known-bad: FS29's reason removed | checker exit 1, `MISSING reason for FS29`, 1 of 2 listed (fs_close_kb.out) | LIT |
+| K5 ledger check passes with the new ledgers | see the commit line (32 ledgers, 0 refused) | LIT |
+
+*Disclosed:* the 8-step sum program itself ran through `fc_ledger.json`, so that ledger now reads 16,069,753 and the thread total is 32,963,199. K3's called figure is the total before the sum ran.
+
+## Closing table · fine_step · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | Does the limiter keep G ≥ 0 over a full fine-grid Heun step at time step 0.0166? | Yes. Stage margins +0.0029216 (matching wide_limiter to every digit) and +0.0052862 (fresh solve); 0 negatives after either stage. The old step of 0.02 is still −0.2013 exactly. Energy −1.153%, of which 95% is the solver's own viscous loss; non-viscous −0.058% | 14 LIT, 1 DEAD |
+| v0+1 | What does the limiter buy and cost? (central control) | Limiter off: 12, then 20 negatives. All 12 first-stage negatives sit on G0 = 0 nodes, so no step size saves them. Central's non-viscous change is +0.000234% (Heun's gain on a conserving scheme), so **the limiter costs −0.0579% of the energy per step** | 16 LIT, 1 DEAD |
+
+**Stamps:** 37 rows, 35 LIT, 0 AMBER, 2 DEAD (FS1–FS32 for the science; FS33–FS37 for this closing check)
+
+**The DEAD rows:**
+- FS9: the energy call (within 0.5%) was borrowed from the coarse grid. The fine grid resolves sharper gradients that viscosity removes faster; the measured −1.153% is 95% viscous.
+- FS29: the viscous-share band (90 to 100%) contradicted my own C4. A positive residual forces the share above 100%, and it measured 100.02%.
+
+**Spend:** 32,963,199 I-13 steps (fs 16,893,446 + fc 16,069,753). Commit-time inspections are in no ledger.
+
+**What the board can't see:**
+- One step from one stored start state. The margin over many steps, or from a later state, isn't measured.
+- The limiter's energy cost on the coarse grid wasn't split the same way.
+- Wall-clock time and tool calls.
+
+Bound: FS1–FS37, links F1–F12. RULEBOOK v0+95 to v0+97. **The solver track is closed.**

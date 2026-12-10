@@ -430,3 +430,10 @@ S299 | ../fine_step/c_zero.out | ck | 606233 | fine_step v0+1
 S300 | ../fine_step/chain_v1b.out | ck | 115039272 | fine_step v0+1
 S301 | ../fine_step/chain_v1b_kb.out | ck | 115133561 | fine_step v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S302 | ../fine_step/fs_close.out | ck | 292870 | fine_step v0+2
+S303 | ../fine_step/fs_close_kb.out | ck | 479128 | fine_step v0+2
+S304 | ../fine_step/spend_sum.out | ck | 295731 | fine_step v0+2
+S305 | ../fine_step/chain_v2.out | ck | 140145178 | fine_step v0+2
+S306 | ../fine_step/chain_v2_kb.out | ck | 140140713 | fine_step v0+2
+<!-- /SEAL -->

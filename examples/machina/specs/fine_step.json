@@ -1,5 +1,5 @@
 {
- "name": "fine_step thread (FS rows, v0 to v0+1)",
+ "name": "fine_step thread (FS rows, v0 to v0+2, closed)",
  "rows": [
   "FS1",
   "FS2",
@@ -32,7 +32,12 @@
   "FS29",
   "FS30",
   "FS31",
-  "FS32"
+  "FS32",
+  "FS33",
+  "FS34",
+  "FS35",
+  "FS36",
+  "FS37"
  ],
  "sources": {
   "WL18": [
@@ -125,6 +130,13 @@
    "0",
    "0",
    "every stage-1 central negative is accounted for"
+  ],
+  [
+   "F12",
+   "V_FS33 - V_FS35 - 1",
+   "0",
+   "0",
+   "removing one reason drops exactly one listed DEAD"
   ]
  ]
 }
