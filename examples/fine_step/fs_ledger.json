@@ -1,0 +1,70 @@
+{
+ "spent": 16893446,
+ "runs": [
+  [
+   "kb_dt02",
+   330347,
+   300000
+  ],
+  [
+   "stA",
+   4303806,
+   3000000
+  ],
+  [
+   "p1_fwd",
+   1477210,
+   1500000
+  ],
+  [
+   "p1_inv",
+   2154351,
+   2200000
+  ],
+  [
+   "stB",
+   4303800,
+   4450000
+  ],
+  [
+   "p2_fwd",
+   1477222,
+   1500000
+  ],
+  [
+   "p2_inv",
+   2154413,
+   2200000
+  ],
+  [
+   "efin",
+   121234,
+   100000
+  ],
+  [
+   "diag",
+   152012,
+   150000
+  ],
+  [
+   "diag2",
+   419021,
+   250000
+  ],
+  [
+   "diag3",
+   30,
+   2000
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "stA measured 4,303,806 = 1.43x its 3.0M price (minmod G advection plus 3,840 printed values cost more than my add-up). stB repriced 3.1M -> 4.45M (same program plus 3,840 literals); rest stands (fwd/inv from leak_scale measured). Remaining 11.95M + spent 4.63M = 16.6M > stop 16M: stop raised to 18M on the record."
+  ],
+  [
+   "diag2 measured 419,021 = 1.68x its projection 250,000",
+   "diag2 measured 419,021 = 1.68x its 250k price: dsm over 960 nodes twice costs about 0.13M each, more than the gs loop I scaled from. One small correction program (about 1k) remains; stop 18M stands."
+  ]
+ ]
+}

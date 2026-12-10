@@ -230,3 +230,12 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `flag_kb.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |
 | NC59–NC69 ledger rule | ns_close v0+2: ledger_guard.py (structural lint, no numbers computed) over the repo (g1) and over temp copies with one planted ledger each (g2 unflagged good.json copy, g3 new replayed ledger, g4 real crash estimate); g5 the real pre-commit hook end to end | none | ns_close N13–N15 |
 | NC70–NC74 guard step 8 refusal | ns_close v0+3: bound_guard4.py run directly against HEAD 3d03c34, once with G3's ledger planted unstaged in wide_limiter/, once after removing it; printed lines and step counts copied into h.out | none | ns_close N16–N17 |
+| FS1–FS15 full fine step | fine_step: fine_step.py (wide.lib(15, 64, lim='minmod') at DT 0.0166; stage A from leak_scale's stored fine_init/fine_inv; fresh psi at X1 and X2), kb_dt02 (marg at DT 0.02), diag/diag2/diag3 (energy split, viscous share, sign-corrected residual) | none | fine_step F1–F5 |
+| `diag.i13` (fine_step) | 97 | 0.5583544251787753 | fine_step/stA.out E | exact |
+| `diag.i13` (fine_step) | 98 | 0.5519150865649819 | fine_step/efin.out E2 | exact |
+| `diag2.i13` (fine_step) | 96 | 0.5583544251787753 | fine_step/stA.out E | exact |
+| `diag2.i13` (fine_step) | 97 | 0.5519150865649819 | fine_step/efin.out E2 | exact |
+| `diag3.i13` (fine_step) | 3 | -1.1532708121246926 | fine_step/diag.out DE_PCT | exact |
+| `diag3.i13` (fine_step) | 4 | 1.0956413083709922 | fine_step/diag2.out VISC_PCT | exact |
+| `diag3.i13` (fine_step) | 7 | -0.8376133853993089 | fine_step/diag.out DM_PCT | exact |
+| `diag3.i13` (fine_step) | 8 | -0.3156574267253863 | fine_step/diag.out DG_PCT | exact |

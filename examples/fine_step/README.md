@@ -33,3 +33,34 @@
 - Calibration: stage A runs first and is priced at 3.0M. If it lands outside 0.67× to 1.5×, I reprice the rest on the record.
 
 **prior.py "full fine step":** 0 hits. A full step on the fine grid has never been run.
+
+### v0 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| S1 stage-1 margin equals wide_limiter M2 | **+0.0029215912925596443**, every digit (FS1, link F1) | LIT |
+| S2 stage-2 margin ≥ 0 (fresh ψ at X1; called 0 to 0.01) | **+0.0052862419418138185** (FS4) | LIT |
+| S3 no negatives | 0 after stage 1 and 0 after the full step; min G 0 both times (FS2, FS3, FS5, FS6) | LIT |
+| S4 energy change within ±0.5% | **−1.153%** (FS9) | **DEAD** |
+| S5 known-bad margin at DT 0.02 | **−0.20129928759932567**, = WL20 exactly (FS15, link F2) | LIT |
+
+**The guarantee holds for a full step.** Both Euler stages of the Heun step have a positive margin, so the step can create no new negatives, and the run shows none. Stage 2's margin is larger than stage 1's: the velocity field eased slightly over the step.
+
+**Why S4 died: the call was wrong, not the solver.**
+- I scaled the call from the coarse grid. The fine start state carries steeper gradients at fine resolution, and viscous loss goes as ν|∇|².
+- The solver's own dissipation rate, DIS = 0.3748 at the start and 0.3623 at the end, integrated over the step predicts a **1.096%** loss. That is **95%** of the measured 1.153% (FS10, FS12).
+- What's left for the scheme, limiter plus time-stepping together, is **−0.058%** per step (FS11, link F3).
+- By part: swirl −0.316%, meridional −0.838% (FS13, FS14; link F4). Most of the loss is meridional, which the limiter doesn't touch.
+- **Not run:** a central-scheme control of the same step. It would split the 0.058% between the limiter and time-stepping, at about 16M steps.
+
+**Spend** (fs_ledger.json): **16,893,446** steps.
+- stage A 4.30M, at 1.43× its price, so I repriced on the record and raised the stop from 16M to 18M;
+- two solves of 3.63M each;
+- stage B 4.30M (0.97× after the reprice);
+- final energy 0.12M; known-bad 0.33M; diagnosis 0.57M.
+
+diag2 ran 1.68× its price and turned the ledger red. I repriced it on the record before the 30-step correction program.
+
+**Error disclosed:** diag2's `REST_PCT` line subtracted a positive loss rate and printed −2.249%. diag3 recomputes it correctly in I-13. Only diag3's value is bound.
+
+Bound: FS1–FS15 (1 DEAD), links F1–F5, seals S275–S287. RULEBOOK v0+95.

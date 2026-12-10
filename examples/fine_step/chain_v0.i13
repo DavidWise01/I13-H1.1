@@ -1,0 +1,69 @@
+// chain_tool: fine_step thread (FS rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_FS1 <- 0.0029215912925596443
+I B_FS1 <- 0.00292159
+I OK_FS1 <- ok(V_FS1, B_FS1, 0.5 / 100000000)
+I V_FS2 <- 0
+I B_FS2 <- 0
+I OK_FS2 <- ok(V_FS2, B_FS2, 0.5)
+I V_FS3 <- 0
+I B_FS3 <- 0
+I OK_FS3 <- ok(V_FS3, B_FS3, 0.5)
+I V_FS4 <- 0.0052862419418138185
+I B_FS4 <- 0.00528624
+I OK_FS4 <- ok(V_FS4, B_FS4, 0.5 / 100000000)
+I V_FS5 <- 0
+I B_FS5 <- 0
+I OK_FS5 <- ok(V_FS5, B_FS5, 0.5)
+I V_FS6 <- 0
+I B_FS6 <- 0
+I OK_FS6 <- ok(V_FS6, B_FS6, 0.5)
+I V_FS7 <- 0.5583544251787753
+I B_FS7 <- 0.558354
+I OK_FS7 <- ok(V_FS7, B_FS7, 0.5 / 1000000)
+I V_FS8 <- 0.5519150865649819
+I B_FS8 <- 0.551915
+I OK_FS8 <- ok(V_FS8, B_FS8, 0.5 / 1000000)
+I V_FS9 <- -1.1532708121246926
+I B_FS9 <- -1.15327
+I OK_FS9 <- ok(V_FS9, B_FS9, 0.5 / 100000)
+I V_FS10 <- 1.0956413083709922
+I B_FS10 <- 1.09564
+I OK_FS10 <- ok(V_FS10, B_FS10, 0.5 / 100000)
+I V_FS11 <- -0.05762950375370046
+I B_FS11 <- -0.0576295
+I OK_FS11 <- ok(V_FS11, B_FS11, 0.5 / 10000000)
+I V_FS12 <- 0.9500295133217422
+I B_FS12 <- 0.95003
+I OK_FS12 <- ok(V_FS12, B_FS12, 0.5 / 100000)
+I V_FS13 <- -0.3156574267253863
+I B_FS13 <- -0.315657
+I OK_FS13 <- ok(V_FS13, B_FS13, 0.5 / 1000000)
+I V_FS14 <- -0.8376133853993089
+I B_FS14 <- -0.837613
+I OK_FS14 <- ok(V_FS14, B_FS14, 0.5 / 1000000)
+I V_FS15 <- -0.20129928759932567
+I B_FS15 <- -0.201299
+I OK_FS15 <- ok(V_FS15, B_FS15, 0.5 / 1000000)
+I X_WL18 <- 0.0029215912925596443
+I X_WL20 <- -0.20129928759932567
+// F1: stage-1 margin equals wide_limiter M2 exactly
+I LK_F1 <- V_FS1 - X_WL18
+I OK_L_F1 <- ok(LK_F1, 0, 0)
+// F2: known-bad margin at DT 0.02 equals WL20 exactly
+I LK_F2 <- V_FS15 - X_WL20
+I OK_L_F2 <- ok(LK_F2, 0, 0)
+// F3: scheme change = measured change + viscous loss
+I LK_F3 <- V_FS11 - V_FS9 - V_FS10
+I OK_L_F3 <- ok(LK_F3, 0, 0.000000000001)
+// F4: swirl part + meridional part = whole change
+I LK_F4 <- V_FS13 + V_FS14 - V_FS9
+I OK_L_F4 <- ok(LK_F4, 0, 0.000000000001)
+// F5: the percent change follows from the two energies
+I LK_F5 <- 100 * (V_FS8 - V_FS7) / V_FS7 - V_FS9
+I OK_L_F5 <- ok(LK_F5, 0, 0.000000000001)
+I A_ALL <- OK_FS1 + OK_FS2 + OK_FS3 + OK_FS4 + OK_FS5 + OK_FS6 + OK_FS7 + OK_FS8 + OK_FS9 + OK_FS10 + OK_FS11 + OK_FS12 + OK_FS13 + OK_FS14 + OK_FS15
+I A_OF <- 15
+I B_ALL <- OK_L_F1 + OK_L_F2 + OK_L_F3 + OK_L_F4 + OK_L_F5
+I B_OF <- 5

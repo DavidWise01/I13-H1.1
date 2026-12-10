@@ -1,0 +1,67 @@
+{
+ "name": "fine_step thread (FS rows, v0)",
+ "rows": [
+  "FS1",
+  "FS2",
+  "FS3",
+  "FS4",
+  "FS5",
+  "FS6",
+  "FS7",
+  "FS8",
+  "FS9",
+  "FS10",
+  "FS11",
+  "FS12",
+  "FS13",
+  "FS14",
+  "FS15"
+ ],
+ "sources": {
+  "WL18": [
+   "../wide_limiter/marg2_a.out",
+   "MARG"
+  ],
+  "WL20": [
+   "../wide_limiter/marg2_b.out",
+   "MARG"
+  ]
+ },
+ "links": [
+  [
+   "F1",
+   "V_FS1 - X_WL18",
+   "0",
+   "0",
+   "stage-1 margin equals wide_limiter M2 exactly"
+  ],
+  [
+   "F2",
+   "V_FS15 - X_WL20",
+   "0",
+   "0",
+   "known-bad margin at DT 0.02 equals WL20 exactly"
+  ],
+  [
+   "F3",
+   "V_FS11 - V_FS9 - V_FS10",
+   "0",
+   "0.000000000001",
+   "scheme change = measured change + viscous loss"
+  ],
+  [
+   "F4",
+   "V_FS13 + V_FS14 - V_FS9",
+   "0",
+   "0.000000000001",
+   "swirl part + meridional part = whole change"
+  ],
+  [
+   "F5",
+   "100 * (V_FS8 - V_FS7) / V_FS7 - V_FS9",
+   "0",
+   "0.000000000001",
+   "the percent change follows from the two energies"
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+// fine_step v0: diag2's REST_PCT line subtracted; DIS is printed as a positive loss rate, so the viscous change is -VISC.
+// Values copied from diag2.out and diag.out (listed in DERIVED.md).
+I DE_PCT <- -1.1532708121246926
+I VISC_PCT <- 1.0956413083709922
+I NUM_PCT <- DE_PCT + VISC_PCT
+I VISC_SHARE_POS <- VISC_PCT / (0 - DE_PCT)
+I DM_PCT <- -0.8376133853993089
+I DG_PCT <- -0.3156574267253863
+I SPLIT_CHECK <- DM_PCT + DG_PCT - DE_PCT

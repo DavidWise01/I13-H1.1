@@ -535,3 +535,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+94 (2026-12-10), from ns_close v0+3
 - **Test a rule in every place it lives.** The ledger rule runs in two places, the hook and `bound_guard4.py` step 8, and each copy's refusal was tried separately: G5 for the hook, H1 for the guard. A rule copied into two checks is two rules until both have refused something.
 - **Price from the matching run, not the nearest one.** I priced a direct guard run from binding-commit runs (about 1.8M), but those forge every new row. With no new rows a run costs 51,146, 35× less. Over-pricing is safe but wastes the stop's headroom; name which run the price was copied from.
+
+## v0+95 (2026-12-10), from fine_step v0
+- **Halving the grid sharpens the gradients the start state carries, so energy calls can't be carried over from the coarse grid.** I called the fine step's energy loss at under 0.5% by scaling the coarse step's −0.41%. The fine grid resolves steeper gradients, and viscous dissipation goes as ν|∇|², so the loss was −1.15%. 95% of it is the solver's own viscous dissipation (DIS at both ends, trapezoid); the scheme's own share is −0.058%. Before calling an energy change, compute the viscous loss from DIS first. It costs about 0.4M steps.
+- **Heun is two Euler steps and an average, so positivity needs both stage margins.** Stage 2's margin, from the fresh ψ at X1, was +0.0053, larger than stage 1's +0.0029. The guarantee holds for the whole step.
+- **A sign convention can mislead one derived line.** DIS prints as a positive loss rate. diag2's REST line subtracted it from a negative change and printed −2.25%. diag3 corrects it in I-13 (−0.058%), and the wrong line is kept in diag2.out, not bound.
