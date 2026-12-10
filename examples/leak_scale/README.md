@@ -73,3 +73,57 @@ The new gate fired on this thread's first program. `fine_init` measured 602,592 
 - **Cause:** I priced the 960-node initialisation and forgot its 1,920-value output block, about 0.2M.
 - **Re-pricing (rule: re-project everything):** fwd 1.75M and inv 2.5M stand, because they are scaled from measured coarse runs whose outputs were included. The tendency program's 3.5M stands (3.4k/node measured, plus 160k of literals). New total 8.35M, under the 11M stop.
 - **Override recorded** in `fine_ledger.json` with `reprice()`. A4 in practice, not only in the test.
+
+### v0 results · 2026-12-10 (fine run 5,758,726 steps in total: init 602,592, fwd 1,477,174, inv 2,154,413, tendency 1,524,547; the first went 1.51× and the gate caught it)
+
+**Part A (gate):**
+
+| call | result | stamp |
+|---|---|---|
+| A1 replay of ns_review v0+5 turns red | red, with both reasons (2.54×, spent 761,905 > stop 600,000) | **LIT** |
+| A2 next launch refused, nothing runs | refused, no `.out` written | **LIT** |
+| A3 an in-price replay stays green and launches | green, ran | **LIT** |
+| A4 reprice lets launches resume, on record | ran, override recorded | **LIT**, and used for real on `fine_init` |
+
+**Part B (birth amplitude, one Euler stage from t = 0):**
+
+| grid | H | DT | min G after the stage | where | negatives |
+|---|---|---|---|---|---|
+| coarse (ns_review v0+5) | 0.125 | 0.04 | −0.0012967 | (2, 4): s 0.375, z 0.5 | 7 |
+| coarse, DT halved (exactly linear) | 0.125 | 0.02 | −0.00064836 | same | 7 |
+| **fine** | 0.0625 | 0.02 | **−0.00042985** | (7, 9): s 0.5, z 0.5625 | 12 |
+
+| call | measured | stamp |
+|---|---|---|
+| B0 nested nodes agree exactly | max difference **0** (G and η); fine max G = coarse max G = 0.27736 | **LIT** |
+| B0-KB shifted one fine cell | 11.7 | **LIT** (noise made) |
+| B1 (brief, O(h²)) ratio at fixed Courant ≥ 3 | **3.02** | **LIT** (barely) |
+| **B2 (counter-call, O(h)) ratio in [1.4, 2.8]** | 3.02 | **DEAD** |
+| B3 (O(1) at fixed DT) ratio in [0.6, 1.6] | 1.51 | **LIT** |
+| B4 10–20 negatives on the fine grid | 12 | **LIT** |
+
+**Rethink (house rule after a failure).**
+
+1. **My bands were inconsistent with each other.** B3 allowed up to 1.6 at fixed DT. Fixed Courant is exactly 2× the fixed-DT ratio here (the coarse value is linear in DT), so B3's band maps to up to 3.2, but B2 stopped at 2.8. I wrote two bands for one quantity that didn't agree. That's an error in the pre-registration, recorded.
+2. **One ratio from two grids cannot fix an order when there is O(1) alignment scatter.** log₂ 3.02 = 1.59 sits between first and second order. "B1 LIT" says the brief's threshold was cleared, not that the leak is O(h²).
+3. **The likely physics (first principles, AMBER):**
+   - ns_review v0+4 measured the coarse minimum as a small difference of two large pushes: advection −0.1045 against viscosity +0.0720, net −0.0325 (31% of the advection).
+   - At fixed Courant, the diffusion number ν·DT/h² **doubles** under refinement (0.0256 → 0.0512). The smoothing grows relative to the push, and the net shrinks faster than either part.
+   - So the measured ratio mixes an advective birth (expected O(h) from the kink) with a viscous cancellation that refines differently. The 3.02 is a composite, not an order.
+
+**Test that separates them (v0+1, below):** advection alone at the edge-adjacent nodes on both grids, with an alignment correction taken from the edge values themselves.
+
+## v0+1 · 2026-12-10 · separating advection from viscosity, with alignment measured. Pre-registration (written before any run)
+
+**First principles.** At a node just outside the support, the advective push is about u·G_edge/(2h), where G_edge is the value at the nearest inside node. A linear kink gives G_edge ≈ g′·δ, with δ the edge-to-node distance, set by alignment. At fixed Courant (DT ∝ h), the advective birth DT·A is ∝ G_edge.
+
+| call | statement |
+|---|---|
+| C1 | advection-only birth ratio (coarse/fine min of DT·A over edge-adjacent outside nodes, fixed Courant) is within 25% of the edge-G ratio (mean G over support boundary nodes, coarse/fine). The kink model, alignment included. |
+| C2 | the kink is O(h): the edge-G ratio is in [1.4, 2.8] |
+| C3 | the viscous share V/\|A\| at each grid's min node is larger on the fine grid than the coarse one's 0.69 (the diffusion number doubled) |
+| C4 control | the full (A + V) min reproduces −0.0012967 (coarse) and −0.00042985 (fine) exactly |
+
+**Method.** Only outside nodes with a support node within Chebyshev 1 are computed, since only they can change sign in one stage. The coarse grid uses snapshot 0 + `psi0.json`, DT = 0.04. The fine grid uses the saved `fine_init`/`fine_inv` arrays, DT = 0.02. Support boundary nodes are support nodes with a non-support 4-neighbour (the axis is not an edge).
+
+**Price:** coarse about 0.2M (literals 32k + ~30 nodes × 3.4k + an edge pass); fine about 0.45M (literals 140k + ~60 nodes × 3.4k + an edge pass). **0.65M**, stop 1.0M, guard 0.2M, under the checked ledger.
