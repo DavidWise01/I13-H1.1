@@ -89,3 +89,26 @@ Spend: 0 machine steps. Bound: CA1–CA10 (3 DEAD), links A1L–A2L, seals S307�
 - the check that enforces this reads the last closing section, so later threads can do the same.
 
 Spend: 0 machine steps. Bound: CA11–CA18, links A3L–A6L, seals S317–S323.
+
+## v0+2 · 2026-12-10 · the closing check at the commit door. Pre-registration (after listing which threads would trigger, before any change)
+
+**Change.**
+- New `machina/closing_gate.py`. For each thread it's given, if the thread's README has a line *starting* with `## Closing table` and the thread has a bound page, it runs `closing_check.py` and reports a refusal naming the thread on failure.
+- The pre-commit hook runs it on every staged `examples/<thread>/README.md`.
+- `bound_guard4.py` gains step 9, which runs it on all threads. That's the second copy of the rule, so it gets its own refusal test (RULEBOOK v0+94).
+
+**First-principles correction to last turn's trigger.** I recommended triggering on a README that "contains `(thread closed)` or `## Closing table`". A substring trigger catches close_audit, whose pre-registration *mentions* the heading in prose (line 56) without being closed. Run on close_audit, the check would refuse a thread that is still open. The trigger is therefore the line-start heading the check itself reads. Measured before any change:
+- exactly 7 READMEs have it (fine_step, leak_scale, ns_close, ns_review, runner_steps, upwind_order, wide_limiter);
+- all 7 pass today;
+- close_audit has 0.
+
+**Calls.**
+- D1: `closing_gate.py` over every thread: 7 triggered, 7 pass, 0 refused; close_audit is not triggered.
+- D2 (known-bad, end to end): stage ns_review's README with NR44's appended reason line removed, then `git commit`. It is refused, the message names ns_review, and HEAD is unchanged. The working tree is restored from HEAD afterwards.
+- D3 (known-good): stage close_audit's README (open thread, with the heading only in prose) and run the hook. Exit 0, and no closing check runs on it.
+- D4 (known-bad, the inspection's own copy): with the same NR44 removal unstaged in the working tree, run `bound_guard4.py`: `GUARD4 FAIL` with a `CLOSING:` line naming ns_review.
+- D5: after restoring, `bound_guard4.py` passes.
+
+**prior.py "thread closed":** many hits, all in the closing lines themselves. The door rule is new.
+
+**Price:** 2 direct guard runs at about 51k steps each (the matching run: close_audit… ns_close v0+3 H1/H2). No I-13 programs of my own. About 14 calls.
