@@ -23,3 +23,9 @@
 **prior.py "driven" / "growing":** 0 hits.
 
 **Price:** 3 steps × 15.9M = 47.7M (fine_run's measured per-step cost, plus one multiply per node); stop 52M, guard 1M. Calibrate on stage 2A.
+
+*Correction to the prior.py line above, appended before any run:* I wrote "0 hits" before reading the output. The real output:
+- "driven": 9 hits outside this thread, mostly keep_spinning v0+1 to v0+10 (2026-12-06), which drove the ring's **swirl** to keep the toroid spinning (dark half vs light half, about 250M steps), and ns_review v0+6;
+- "growing": 5 hits, in fine_run's closing table, machina v0+24 and sawtooth v1.
+
+None of them measured the positivity gauge's margin under forcing, so the question here is new. keep_spinning is the nearest prior: it forced the swirl, and this thread forces ω.
