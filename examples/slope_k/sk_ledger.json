@@ -1,0 +1,61 @@
+{
+ "spent": 15639736,
+ "runs": [
+  [
+   "sk_kb",
+   68385,
+   150000
+  ],
+  [
+   "sk_id",
+   2059004,
+   1600000
+  ],
+  [
+   "sk_1",
+   1433050,
+   4000000
+  ],
+  [
+   "sk_2",
+   1611156,
+   4000000
+  ],
+  [
+   "sk_3",
+   1782648,
+   4000000
+  ],
+  [
+   "sk_4",
+   1939117,
+   4000000
+  ],
+  [
+   "sk_5",
+   2093929,
+   4000000
+  ],
+  [
+   "sk_6",
+   2248793,
+   4000000
+  ],
+  [
+   "sk_7",
+   2403639,
+   4000000
+  ],
+  [
+   "sk_id_scaled",
+   15,
+   200
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "slope_k v0: sk_id measured 2,059,004 for one stage (k at every active node costs more than the margin pass). Repriced the scan to about 2.0M per stage: 14 stages = 28M, in 7 programs of 2 stages (a 4-stage program could pass the 8M cap); stop raised 18M -> 32M on the record."
+  ]
+ ]
+}

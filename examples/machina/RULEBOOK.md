@@ -595,3 +595,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 
 ## v0+108 (2026-12-10), from driven v0+4
 - **A table cell can contain an escaped bar (`\|`).** Splitting a markdown row on `|` without protecting `\|` cuts formulas like `\|u_s\|` into pieces. The closing extractor must protect escaped bars before splitting. driven's K3a reasons were caught and regenerated before the commit, by reading the printed reason lines.
+
+## v0+109 (2026-12-10), from slope_k v0
+- **The minmod update along an axis is G_i − c·k·Δ, with k = 1 ± (φ − ψ)/2 ∈ [½, 3/2].** φ is the node's own limited slope, ψ the upwind neighbour's. A zero upwind slope does not make the update upwind. The node's own slope can still put k at 1.5. Checked to 7.8e-18 against the solver's `madv`.
+- **Positivity can hold with a negative self-coefficient** when the swirl is flat along the flow: G_new = G − c·k·(G − G_up) stays positive if G_up ≈ G. A coefficient bound cannot see that; only the update's value can.
+- **Third mid-line comment bug.** An edit that appends a comment to a line must check that nothing follows on that line. This one cost no VM steps; the next might not.

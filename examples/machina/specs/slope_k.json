@@ -1,0 +1,74 @@
+{
+ "name": "slope_k thread (SK rows, v0)",
+ "rows": [
+  "SK1",
+  "SK2",
+  "SK3",
+  "SK4",
+  "SK5",
+  "SK6",
+  "SK7",
+  "SK8",
+  "SK9",
+  "SK10",
+  "SK11",
+  "SK12",
+  "SK13",
+  "SK14",
+  "SK15",
+  "SK16",
+  "SK17",
+  "SK18",
+  "SK19",
+  "SK20",
+  "SK21",
+  "SK22",
+  "SK23",
+  "SK24",
+  "SK25",
+  "SK26",
+  "SK27",
+  "SK28",
+  "SK29",
+  "SK30",
+  "SK31",
+  "SK32",
+  "SK33",
+  "SK34",
+  "SK35",
+  "SK36"
+ ],
+ "sources": {
+  "M3B": [
+   "../driven/st3B.out",
+   "MARG"
+  ],
+  "M8B": [
+   "../driven/st8B.out",
+   "MARG"
+  ]
+ },
+ "links": [
+  [
+   "K1L",
+   "V_SK7 - X_M3B",
+   "0",
+   "0.000000000001",
+   "3B: exact self-coefficient equals the solver's margin (k = 1.5 on the dominant axis)"
+  ],
+  [
+   "K2L",
+   "V_SK17 - X_M8B",
+   "0",
+   "0.000000000001",
+   "8B: likewise"
+  ],
+  [
+   "K3L",
+   "V_SK1 - 3 * V_SK2",
+   "0",
+   "0",
+   "the two stencils span k's range [1/2, 3/2]"
+  ]
+ ]
+}

@@ -31,3 +31,32 @@ So the stage update is G_new = G_i·(1 − c_s·k_s − c_z·k_z − V) + c_s·k
 - P5: tiny.
 
 Ledger `sk_ledger.json`; stop 18M.
+
+### v0 results · 2026-12-10
+
+| stage | 2A | 2B | 3A | 3B | 4A | 4B | 5A | 5B | 6A | 6B | 7A | 7B | 8A | 8B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| min exact self-coefficient SC (×10⁻³) | +5.47 | +2.28 | +2.48 | −0.30 | −0.08 | −2.40 | −2.16 | −4.01 | −3.76 | **−4.29** | **−4.05** | −7.71 | −7.46 | −10.63 |
+| solver margin (×10⁻³) | +5.47 | +2.28 | +2.48 | −0.30 | −0.08 | −2.40 | −2.16 | −4.01 | −3.76 | −5.16 | −4.92 | −7.71 | −7.46 | −10.63 |
+| active nodes with SC < 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| min node (i, j) | (0,17) | (0,17) | (0,17) | (0,17) | (0,17) | (0,17) | (0,17) | (0,17) | (0,17) | (0,18) | (0,18) | (0,18) | (0,18) | (0,18) |
+
+| call | measured | stamp |
+|---|---|---|
+| P1 the derivation reproduces the solver's update | max difference **7.8e-18** over every active node at 8B (SK3) | LIT |
+| P2 k_z = 1.5 at the 3B worst node, so SC there = the margin | k_z = 1.5 (SK32); SC = −0.00029958 = the margin to 1e-12 (link K1L) | LIT |
+| P3 SC ≥ margin at all 14 stages, negative at the same stages | 14 of 14; equal except at 6B and 7A, where the margin's worst node (j = 17) has k < 1.5 and SC's minimum moves to j = 18 (SK4–SK17); first negative at 3B, as with the margin | LIT |
+| P4 the upwind difference over G at the 8B minimum node is small | **axial** 0.0108 (SK34). **Radial** 1.0 (SK35), because the upwind side is the axis ghost value 0. The call did not name an axis | AMBER |
+| P5 known-bad stencils | k = 1.5 and 0.5 exactly (SK1, SK2, link K3L) | LIT |
+
+**What it means, and what it corrects:**
+- **The solver's margin is not loose at its worst node.** The axial k there is exactly 1.5 at every stage, so the exact self-coefficient equals the margin. driven v0+3's "plain upwind, +0.26 to spare" was wrong, and a correction is appended there.
+- **Only one node** in the whole active set ever has a negative self-coefficient: the axis row under the jet.
+- **No negatives appear because the swirl is flat along the jet.** At that node the axial upwind difference is only 0.2–1.6% of G. So G_new = G − c_z·k_z·Δ_z − c_s·k_s·Δ_s + viscous terms differs from G by about 1% in the axial term; the radial term is small because c_s ≈ 0.004. A negative weight on G itself is harmless when the neighbour it's traded against is almost equal.
+- **The tool for that is the update's actual value, not its coefficient.** A margin that bounds the coefficient cannot see flatness.
+
+**Disclosed:**
+- A third mid-line comment bug: my reprice edit appended `# repriced …` before `; src=''` on the same line, and all 7 scan programs failed in Python before launching anything (0 VM steps). I removed the comment and re-ran.
+- The scan had been repriced to 28M after the identity run cost 2.06M. It used **15,639,721** in total: the scan programs did less than the identity check per stage (0.36× to 0.60×).
+
+Bound: SK1–SK35 (1 AMBER), links K1L–K3L, seals S387–S397.

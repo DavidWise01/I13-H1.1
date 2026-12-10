@@ -543,3 +543,21 @@ S384 | ../driven/worst_8B.out | ck | 9817607 | driven v0+3
 S385 | ../driven/chain_v3.out | ck | 509311198 | driven v0+3
 S386 | ../driven/chain_v3_kb.out | ck | 509306917 | driven v0+3
 <!-- /SEAL -->
+<!-- SEAL -->
+S387 | ../slope_k/sk_kb.out | ck | 732697 | slope_k v0
+S388 | ../slope_k/sk_id.out | ck | 1041831 | slope_k v0
+S389 | ../slope_k/sk_1.out | ck | 5334878 | slope_k v0
+S390 | ../slope_k/sk_2.out | ck | 5328473 | slope_k v0
+S391 | ../slope_k/sk_3.out | ck | 5422592 | slope_k v0
+S392 | ../slope_k/sk_4.out | ck | 5418371 | slope_k v0
+S393 | ../slope_k/sk_5.out | ck | 5409589 | slope_k v0
+S394 | ../slope_k/sk_6.out | ck | 5411224 | slope_k v0
+S395 | ../slope_k/sk_7.out | ck | 5359828 | slope_k v0
+S396 | ../slope_k/chain_v0.out | ck | 104591458 | slope_k v0
+S397 | ../slope_k/chain_v0_kb.out | ck | 104587600 | slope_k v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S398 | ../slope_k/sk_id_scaled.out | ck | 541976 | slope_k v0
+S399 | ../slope_k/chain_v0b.out | ck | 104528646 | slope_k v0
+S400 | ../slope_k/chain_v0b_kb.out | ck | 104526691 | slope_k v0
+<!-- /SEAL -->

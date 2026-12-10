@@ -246,3 +246,5 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | FS33–FS37 fine_step closing | fine_step v0+2: machina/closing_check.py (text check of the closing table against BOUND_t_fine_step.md; known-bad copy without FS29's reason); spend_sum.i13 (ledger totals summed in I-13) | none | fine_step F12 |
 | `spend_sum.i13` (fine_step) | 2 | 16893446 | fine_step/fs_ledger.json spent | exact |
 | `spend_sum.i13` (fine_step) | 3 | 16069745 | fine_step/fc_ledger.json spent (before the sum ran) | exact |
+| SK1–SK36 exact self-coefficient | slope_k: sk.py (k and SC from the solver's own slopes at the 14 stored driven stage inputs; identity check at 8B; synthetic stencils); sk_id_scaled.i13 (SK3 scaled ×1e18 so a one-digit forgery is visible) | none | slope_k K1L–K3L |
+| `sk_id_scaled.i13` (slope_k) | 2 | 0.000000000000000007806255641895632 | slope_k/sk_id.out MAXDIFF | exact |

@@ -1,0 +1,5 @@
+// slope_k v0: SK3 as a forge-detectable figure. MAXDIFF copied from sk_id.out (listed in DERIVED.md).
+I MAXDIFF <- 0.000000000000000007806255641895632
+I ID_E18 <- MAXDIFF * 1000000000000000000
+I ID_OK <- 0
+if MAXDIFF < 0.000000000001 { ID_OK <- 1 }
