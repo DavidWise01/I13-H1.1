@@ -12,11 +12,11 @@ def sinr(I t) { I x <- red(t)  -> x * sin_h(x * x, 1, 16) }
 def ab(I x) { if x < 0 { -> 0 - x } -> x }
 def mx(I a, I b) { if a > b { -> a } -> b }
 def zeros(I A, I k) { if k >= N { -> A } A[k] <- 0 -> zeros(A, k + 1) }
-def uu(I x) { -> 0.3 + sinr(2 * PI * x) }
-def setup(I T, I k) { if k >= N { -> T } I x <- k * H  I u <- uu(x)
-  T[k] <- u  T[N + k] <- sinr(2 * PI * x)  T[2 * N + k] <- 0.3 * cosr(4 * PI * x + 1)
-  T[3 * N + k] <- u * 2 * PI * cosr(2 * PI * x)  T[4 * N + k] <- 0 - u * 1.2 * PI * sinr(4 * PI * x + 1)
-  -> setup(T, k + 1) }
+def rot(I T, I k, I c1, I s1, I c, I sn, I cA, I sA) { if k >= N { -> T }
+  I u <- 0.3 + sn  I c2 <- c * c - sn * sn  I s2 <- 2 * c * sn  I cb <- c2 * cA - s2 * sA  I sb <- s2 * cA + c2 * sA
+  T[k] <- u  T[N + k] <- sn  T[2 * N + k] <- 0.3 * cb  T[3 * N + k] <- u * 2 * PI * c  T[4 * N + k] <- 0 - u * 1.2 * PI * sb  T[5 * N + k] <- 2 * PI * c - 1.2 * PI * sb
+  -> rot(T, k + 1, c1, s1, c * c1 - sn * s1, sn * c1 + c * s1, cA, sA) }
+def setup(I T, I k) { -> rot(T, 0, cosr(2 * PI * H), sinr(2 * PI * H), 1, 0, cosr(1), sinr(1)) }
 def dx(I G, I i, I u) { I ip <- i + 1  if ip >= N { ip <- 0 } I im <- i - 1  if im < 0 { im <- N - 1 }
   if K == 1 { if u > 0 { -> (G[i] - G[im]) / H } -> (G[ip] - G[i]) / H }
   if K == 2 { -> (G[ip] - G[im]) / (2 * H) - 0.25 * (G[ip] - 2 * G[i] + G[im]) / H }
@@ -34,9 +34,8 @@ def hstep(I G, I R1, I R2, I GS, I i) { if i >= N { -> G } G[i] <- G[i] + 0.5 * 
 def init(I G, I T, I i) { if i >= N { -> G } G[i] <- T[N + i] + T[2 * N + i] -> init(G, T, i + 1) }
 def err(I G, I T, I i, I c, I mxe, I ss) { if i >= N { -> [mxe, ss / N] } I e <- G[i] - (T[N + i] * c + T[2 * N + i]) -> err(G, T, i + 1, c, mx(mxe, ab(e)), ss + e * e) }
 def trunc(I T, I GE, I i, I m) { if i >= N { -> m } I u <- T[i]
-  I exact <- 2 * PI * cosr(2 * PI * i * H) - 1.2 * PI * sinr(4 * PI * i * H + 1)
-  -> trunc(T, GE, i + 1, mx(m, ab(u * (dx(GE, i, u) - exact)))) }
-I T <- setup(zeros([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], N), 0)
+  -> trunc(T, GE, i + 1, mx(m, ab(u * (dx(GE, i, u) - T[5 * N + i])))) }
+I T <- setup(zeros([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], N), 0)
 I G0 <- init([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], T, 0)
 I TRUNC <- trunc(T, init([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], T, 0), 0, 0)
 I EV <- 0

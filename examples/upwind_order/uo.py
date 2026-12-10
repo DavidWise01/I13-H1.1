@@ -56,6 +56,6 @@ if __name__=='__main__':
     res=json.load(open('uo.json')) if __import__('os').path.exists('uo.json') else {}
     for K,N,EV,proj in plan:
         tag=f'{K}_{N}' if EV else f't{K}_{N}'
-        v,n=L.launch(f'uo_{tag}'+('b' if EV and K==0 and N==16 else ''),prog(K,N,EV),proj)
-        res[tag+('b' if EV and K==0 and N==16 else '')]=dict(EMAX=v['EMAX'],EMS=v['EMS'],TRUNC=v['TRUNC'],vm=n); print(K,N,EV,res[tag+('b' if EV and K==0 and N==16 else '')],flush=True)
+        v,n=L.launch(f'uo_{tag}'+(__import__('os').environ.get('SUF','') if EV and K==0 and N==16 else ''),prog(K,N,EV),proj)
+        res[tag+(__import__('os').environ.get('SUF','') if EV and K==0 and N==16 else '')]=dict(EMAX=v['EMAX'],EMS=v['EMS'],TRUNC=v['TRUNC'],vm=n); print(K,N,EV,res[tag+(__import__('os').environ.get('SUF','') if EV and K==0 and N==16 else '')],flush=True)
         json.dump(res,open('uo.json','w'),indent=1)

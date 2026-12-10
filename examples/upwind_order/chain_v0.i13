@@ -1,0 +1,63 @@
+// chain_tool: upwind_order thread (UO rows, v0 to v0+4) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_UO1 <- 3.976406839744502
+I B_UO1 <- 3.97641
+I OK_UO1 <- ok(V_UO1, B_UO1, 0.5 / 100000)
+I V_UO2 <- 1.976114999849663
+I B_UO2 <- 1.97611
+I OK_UO2 <- ok(V_UO2, B_UO2, 0.5 / 100000)
+I V_UO3 <- 1.958277105414654
+I B_UO3 <- 1.95828
+I OK_UO3 <- ok(V_UO3, B_UO3, 0.5 / 100000)
+I V_UO4 <- 4.739911757293421
+I B_UO4 <- 4.73991
+I OK_UO4 <- ok(V_UO4, B_UO4, 0.5 / 100000)
+I V_UO5 <- 1.6211504022077177
+I B_UO5 <- 1.62115
+I OK_UO5 <- ok(V_UO5, B_UO5, 0.5 / 100000)
+I V_UO6 <- 7.479447651306807
+I B_UO6 <- 7.47945
+I OK_UO6 <- ok(V_UO6, B_UO6, 0.5 / 100000)
+I V_UO7 <- 0.016905893892637025
+I B_UO7 <- 0.0169059
+I OK_UO7 <- ok(V_UO7, B_UO7, 0.5 / 10000000)
+I V_UO8 <- 0.1264467483685261
+I B_UO8 <- 0.126447
+I OK_UO8 <- ok(V_UO8, B_UO8, 0.5 / 1000000)
+I V_UO9 <- 0.08013244522926527
+I B_UO9 <- 0.0801324
+I OK_UO9 <- ok(V_UO9, B_UO9, 0.5 / 10000000)
+I V_UO10 <- 0.08013244522926588
+I B_UO10 <- 0.0801324
+I OK_UO10 <- ok(V_UO10, B_UO10, 0.5 / 10000000)
+I V_UO11 <- 0.11113145655169344
+I B_UO11 <- 0.111131
+I OK_UO11 <- ok(V_UO11, B_UO11, 0.5 / 1000000)
+I V_UO12 <- 0.027954994045304053
+I B_UO12 <- 0.027955
+I OK_UO12 <- ok(V_UO12, B_UO12, 0.5 / 1000000)
+I V_UO13 <- 1.0335257410866123
+I B_UO13 <- 1.03353
+I OK_UO13 <- ok(V_UO13, B_UO13, 0.5 / 100000)
+I V_UO14 <- 0.5294544059390133
+I B_UO14 <- 0.529454
+I OK_UO14 <- ok(V_UO14, B_UO14, 0.5 / 1000000)
+I X_C16 <- 0.08013244522926588
+I X_C16C <- 0.08013244522926527
+// U1: rotation tables reproduce the original-trig run
+I LK_U1 <- V_UO9 - V_UO10
+I OK_L_U1 <- ok(LK_U1, 0, 0.000000000000001)
+// U2: U3 ratio recomputed from the two bound N 32 errors
+I LK_U2 <- V_UO8 / V_UO7 - V_UO6
+I OK_L_U2 <- ok(LK_U2, 0, 0.00001)
+// U3: central TRUNC 32 to 64 is already second order
+I LK_U3 <- V_UO11 / V_UO12
+I OK_L_U3 <- ok(LK_U3, 3.97538, 0.0001)
+// U4: upwind TRUNC 32 to 64 is already first order
+I LK_U4 <- V_UO13 / V_UO14
+I OK_L_U4 <- ok(LK_U4, 1.95207, 0.0001)
+I A_ALL <- OK_UO1 + OK_UO2 + OK_UO3 + OK_UO4 + OK_UO5 + OK_UO6 + OK_UO7 + OK_UO8 + OK_UO9 + OK_UO10 + OK_UO11 + OK_UO12 + OK_UO13 + OK_UO14
+I A_OF <- 14
+I B_ALL <- OK_L_U1 + OK_L_U2 + OK_L_U3 + OK_L_U4
+I B_OF <- 4

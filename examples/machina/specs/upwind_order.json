@@ -1,0 +1,11 @@
+{
+ "name": "upwind_order thread (UO rows, v0 to v0+4)",
+ "rows": ["UO1","UO2","UO3","UO4","UO5","UO6","UO7","UO8","UO9","UO10","UO11","UO12","UO13","UO14"],
+ "sources": {"C16": ["../upwind_order/uo_0_16.out","EMAX"], "C16C": ["../upwind_order/uo_0_16c.out","EMAX"]},
+ "links": [
+  ["U1", "V_UO9 - V_UO10", "0", "0.000000000000001", "rotation tables reproduce the original-trig run"],
+  ["U2", "V_UO8 / V_UO7 - V_UO6", "0", "0.00001", "U3 ratio recomputed from the two bound N 32 errors"],
+  ["U3", "V_UO11 / V_UO12", "3.97538", "0.0001", "central TRUNC 32 to 64 is already second order"],
+  ["U4", "V_UO13 / V_UO14", "1.95207", "0.0001", "upwind TRUNC 32 to 64 is already first order"]
+ ]
+}

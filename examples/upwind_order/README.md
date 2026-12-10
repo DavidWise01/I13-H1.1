@@ -72,3 +72,27 @@ About 40 VM steps per cell per stage, so ≈ 80·N² per run: N = 16 → 20k, 32
 - **Control:** the rotated tables must reproduce `uo_0_16`'s EMAX to 1e-12 (the rotation's rounding grows like N·1e-16).
 - **New price:** TRUNC ≈ 150·N; evolved ≈ 465·N², so central 32 + upwind 16 + upwind 32 ≈ 1.07M, plus TRUNC ≈ 0.1M. Available: 3.0M − 0.43M spent − 0.3M guard = 2.27M.
 - **Ignore EMAX/EMS in TRUNC-only runs:** they compare the untouched start with the T = 0.25 solution, which is meaningless (uo_t0_32 shows EMAX = 1.0).
+
+## v0+4 · 2026-12-10 · RED a fourth time (2.29×, 13.7k against 6k)
+TRUNC-only measures about **430·N**, not 150·N (the 0.1M stop is unaffected; the absolute miss is 7.7k). Repriced at 450·N for the remaining truncation runs. No change to the plan or the calls.
+
+### v0 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| U1 upwind, TRUNC 64→128 | ratio **1.976** (order 0.98); already 1.952 on 32→64 (UO2, link U4) | LIT |
+| U1 upwind, evolved 16→32 | ratio **1.621** (order 0.70) (UO5) | **DEAD** |
+| U2 central, TRUNC 64→128 | ratio **3.976** (order 1.99); already 3.975 on 32→64 (UO1, link U3) | LIT |
+| U2 central, evolved 16→32 | ratio **4.740** (order 2.24) (UO4) | **DEAD** |
+| U3 | at N = 32, upwind error is **7.48×** central's (0.126 vs 0.0169) (UO6–UO8, link U2) | LIT |
+| U4 known-bad | "central" plus a hidden 0.25·h·u·G_xx term: TRUNC ratio **1.958**. The label can't hide first order (UO3) | LIT |
+| control | rotation tables reproduce the original-trig run to 6e-16 (UO9, UO10, link U1) | LIT |
+
+**Reading:**
+- **What the stencils give:** upwind is first order and central is second order. The operator shows it cleanly at every grid from 32 up.
+- **The upwind fix's accuracy cost:** at N = 32, upwind's evolved error is 7.5× central's, and the gap doubles with every halving of h.
+- **Why the evolved 16→32 ratios missed the bands:** both sit outside, on opposite sides. That is the pattern of a coarse pair not yet in the asymptotic range: at N = 16 the 4πx mode has k·h = 0.79. Upwind's error there is partly saturated damping of that mode. This explanation is **AMBER (not tested)**: confirming it needs N = 64 evolved runs at about 1.74M each, more than the remaining budget.
+- **What this says about the swirl solver:** this is 1-D only. It measures the stencils. The 2-D Arakawa scheme, the s-weighting and viscosity were not tested.
+
+**Spend:** 1,615,649 VM steps against a 3.0M stop (repriced 2.5M → 3.0M on the record); 4 reds, each caught before the next launch.
+Chain 14/14 rows, 4/4 links; the tamper on R32 was refused. Seals S205–S208. RULEBOOK v0+79.

@@ -295,3 +295,9 @@ S202 | ../ns_review/shared.out | ck | 10925670 | ns_review v0+16
 S203 | ../ns_review/chain_v16.out | ck | 899871908 | ns_review v0+16
 S204 | ../ns_review/chain_v16_kb.out | ck | 901422735 | ns_review v0+16
 <!-- /SEAL -->
+<!-- SEAL -->
+S205 | ../upwind_order/combine.out | ck | 5627078 | upwind_order v0
+S206 | ../upwind_order/uo_ledger.json | ck | 75442722 | upwind_order v0
+S207 | ../upwind_order/chain_v0.out | ck | 32596382 | upwind_order v0
+S208 | ../upwind_order/chain_v0_kb.out | ck | 33688138 | upwind_order v0
+<!-- /SEAL -->

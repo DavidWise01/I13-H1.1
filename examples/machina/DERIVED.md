@@ -185,3 +185,14 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | NR113–NR123 two totals | ns_review/counts.out (slug lists: build.py's ALL dumped by a scratch copy stopped after NS; the-index.html parsed by section; set differences; tooling) | none | ns_review N53–N56 |
 | NR124–NR130 index links | ns_review/links.out (counts from _index_links_check.py on ud0 main: link resolution against git ls-tree names, plus a planted known-bad; tooling) | none | ns_review N57–N59 |
 | NR131–NR144 repeated names | ns_review/shared.out (counts from grouping THE INDEX entries by name, section, title and resolved page; stewards separated; a planted known-bad; tooling) | none | ns_review N60–N66 |
+| UO1–UO14 upwind accuracy | upwind_order: uo_*.i13 (manufactured solution, Heun, all arithmetic in I-13), combine.i13 (ratios of copied runner outputs) | none | upwind_order U1–U4 |
+| `combine.i13` (upwind_order) | 2 | 0.027954994045304053 | upwind_order/uo_t0_64.out TRUNC | exact |
+| `combine.i13` (upwind_order) | 3 | 0.007030214757175164 | upwind_order/uo_t0_128.out TRUNC | exact |
+| `combine.i13` (upwind_order) | 4 | 0.5294544059390133 | upwind_order/uo_t1_64.out TRUNC | exact |
+| `combine.i13` (upwind_order) | 5 | 0.2679269202345474 | upwind_order/uo_t1_128.out TRUNC | exact |
+| `combine.i13` (upwind_order) | 6 | 0.2600819728101687 | upwind_order/uo_t2_64.out TRUNC | exact |
+| `combine.i13` (upwind_order) | 7 | 0.13281162920765385 | upwind_order/uo_t2_128.out TRUNC | exact |
+| `combine.i13` (upwind_order) | 8 | 0.08013244522926527 | upwind_order/uo_0_16c.out EMAX | exact |
+| `combine.i13` (upwind_order) | 9 | 0.016905893892637025 | upwind_order/uo_0_32.out EMAX | exact |
+| `combine.i13` (upwind_order) | 10 | 0.20498919697549414 | upwind_order/uo_1_16.out EMAX | exact |
+| `combine.i13` (upwind_order) | 11 | 0.1264467483685261 | upwind_order/uo_1_32.out EMAX | exact |
