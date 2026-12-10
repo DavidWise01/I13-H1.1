@@ -66,4 +66,12 @@ UO63 | upwind_order H5 control central negatives at stored step 1 | ../upwind_or
 UO64 | upwind_order H4 central negatives at stored step 6 (first-10 high) | ../upwind_order/sw3_scan.out | C6 | dg | 41 | LIT | upwind_order v0+9
 UO65 | upwind_order H4 central negatives at stored step 20 (the true peak; called within first 10) | ../upwind_order/sw3_scan.out | C20 | dg | 53 | DEAD | upwind_order v0+9
 UO66 | upwind_order central deepest min G over the 20 steps (step 5) | ../upwind_order/sw3_scan.out | M5 | dg | -0.00248379 | LIT | upwind_order v0+9
+UO67 | upwind_order R1 ring centre difference minmod vs central after step 3 (called under 0.01) | ../upwind_order/ring3.out | DC3 | dg | 0.000315574 | LIT | upwind_order v0+10
+UO68 | upwind_order R2 relative ring radius difference after step 3 (called under 1 percent) | ../upwind_order/ring3.out | DR3 | dg | 2.4758e-05 | LIT | upwind_order v0+10
+UO69 | upwind_order R3 known-bad: central ring travel over 3 steps | ../upwind_order/ring3.out | TRAV | dg | 0.063141 | LIT | upwind_order v0+10
+UO70 | upwind_order R3 travel over the minmod difference (called over 10) | ../upwind_order/ring3.out | SEP | dg | 200.083 | LIT | upwind_order v0+10
+UO71 | upwind_order R4 control central tracked radius at snapshot 0 | ../upwind_order/ring3.out | R0 | dg | 0.409182 | LIT | upwind_order v0+10
+UO72 | upwind_order ring centre difference after step 1 | ../upwind_order/ring3.out | DC1 | dg | 3.59445e-05 | LIT | upwind_order v0+10
+UO73 | upwind_order central ring centre after step 3 | ../upwind_order/ring3.out | CC3 | dg | 1.06314 | LIT | upwind_order v0+10
+UO74 | upwind_order minmod ring centre after step 3 | ../upwind_order/ring3.out | CM3 | dg | 1.06346 | LIT | upwind_order v0+10
 <!-- /ROWS -->

@@ -319,3 +319,21 @@ Chain 66/66 rows, 16/16 links; the tamper on G3 was refused. Seals S225–S228. 
 | R4 control | central's tracked centre at snapshot 3 equals pair_anal.out's lone-ring track at index 3 (same code, same data) |
 
 **Price:** the tracker cost about 34k per snapshot (1,414,537 for 42); 7 snapshots plus about 6 × 448 literal values ≈ **0.3M**. Stop 0.6M.
+
+### v0+10 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| R1 | centre difference after step 3: **3.2e-4** (under 0.01; 0.25% of a cell) (UO67, link U19) | LIT |
+| R2 | radius difference after step 3: **0.0025%** (UO68) | LIT |
+| R3 known-bad | the ring travels 0.0631 in 3 steps, **200×** the minmod difference (UO69, UO70, link U20) | LIT |
+| R4 control (amended) | pair_anal.out printed only the lone ring's first and last values, so the control is snapshot 0. Centre 1 and radius 0.40918230859795063 are reproduced exactly (UO71, links U17, U18) | LIT |
+| seen | the centre gap grows from 3.6e-5 after step 1 to 3.2e-4 after step 3, about 9× in 3× the steps. The minmod ring runs very slightly *ahead* (UO72–UO74) | noted |
+
+**Reading:**
+- Over 3 steps the limiter changes the ring's position by 1/200 of its travel and its radius by 1 part in 40,000.
+- For the ring's dynamics, the floor fix is close to free.
+- The gap's faster-than-linear growth is the one thing to watch over longer runs. A 20-step comparison would cost about 60M.
+
+**Spend:** 217,232 steps (0.72× the price).
+Chain 74/74 rows, 20/20 links; the tamper on DC3 was refused (3 places). Seals S229–S232. RULEBOOK v0+85.

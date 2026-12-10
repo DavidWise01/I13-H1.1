@@ -1,5 +1,5 @@
 {
- "name": "upwind_order thread (UO rows, v0 to v0+9)",
+ "name": "upwind_order thread (UO rows, v0 to v0+10)",
  "rows": [
   "UO1",
   "UO2",
@@ -66,7 +66,15 @@
   "UO63",
   "UO64",
   "UO65",
-  "UO66"
+  "UO66",
+  "UO67",
+  "UO68",
+  "UO69",
+  "UO70",
+  "UO71",
+  "UO72",
+  "UO73",
+  "UO74"
  ],
  "sources": {
   "C16": [
@@ -100,6 +108,18 @@
   "SM1": [
    "../upwind_order/sw3_scan.out",
    "M1"
+  ],
+  "PAR0": [
+   "../keep_spinning/pair_anal.out",
+   "R_LONE_0"
+  ],
+  "PAC0": [
+   "../keep_spinning/pair_anal.out",
+   "C_LONE_0"
+  ],
+  "RC0": [
+   "../upwind_order/ring3.out",
+   "C0"
   ]
  },
  "links": [
@@ -214,6 +234,34 @@
    "0",
    "0.000001",
    "gap growth slows by 3.8e-4 from step 2 to step 3"
+  ],
+  [
+   "U17",
+   "V_UO71 - X_PAR0",
+   "0",
+   "0.000000000000001",
+   "the copied tracker reproduces keep_spinning's lone-ring radius at snapshot 0"
+  ],
+  [
+   "U18",
+   "X_RC0 - X_PAC0",
+   "0",
+   "0",
+   "and its centre"
+  ],
+  [
+   "U19",
+   "V_UO74 - V_UO73 - V_UO67",
+   "0",
+   "0.000001",
+   "the centre difference recomputed from the two centres"
+  ],
+  [
+   "U20",
+   "V_UO69 / V_UO67 - V_UO70",
+   "0",
+   "0.01",
+   "separation recomputed"
   ]
  ]
 }

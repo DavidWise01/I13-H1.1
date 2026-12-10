@@ -491,3 +491,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Count it two ways before naming a peak.** Central's leak, counted in nodes, kept growing to the last stored step (53 at step 20). Its depth peaked at step 5 (−0.00248) and then healed by more than half. "The leak peaks early" is true of the depth and false of the count.
 - **Literal arrays cost about 20 steps per value to build.** Price a scan of stored snapshots by values copied, not by the loop.
 - **When a Python error kills a run between programs, reuse the finished I-13 outputs.** Don't rerun them. The ψ for stage 2A was read back from its own `.out` file.
+
+## v0+85 (2026-12-10), from upwind_order v0+10
+- **Check what an earlier run actually printed before naming it as a control.** pair_anal.out kept only the lone ring's first and last values, so R4 compared snapshot 0, not snapshot 3. That's disclosed with the result.
+- **A difference is meaningful only next to the motion.** The minmod-vs-central centre gap (3.2e-4) means something because it sits beside the ring's own travel (0.063): a separation of 200×.

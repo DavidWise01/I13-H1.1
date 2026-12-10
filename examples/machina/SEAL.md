@@ -331,3 +331,9 @@ S226 | ../upwind_order/swirl3_ledger.json | ck | 41060000 | upwind_order v0+9
 S227 | ../upwind_order/chain_v9.out | ck | 464514305 | upwind_order v0+9
 S228 | ../upwind_order/chain_v9_kb.out | ck | 464507286 | upwind_order v0+9
 <!-- /SEAL -->
+<!-- SEAL -->
+S229 | ../upwind_order/ring3.out | ck | 4750565 | upwind_order v0+10
+S230 | ../upwind_order/ring_ledger.json | ck | 145614 | upwind_order v0+10
+S231 | ../upwind_order/chain_v10.out | ck | 618501150 | upwind_order v0+10
+S232 | ../upwind_order/chain_v10_kb.out | ck | 628499092 | upwind_order v0+10
+<!-- /SEAL -->
