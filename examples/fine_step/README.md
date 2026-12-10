@@ -118,3 +118,5 @@ Bound: FS1–FS15 (1 DEAD), links F1–F5, seals S275–S287. RULEBOOK v0+95.
 - final energy 0.12M; diagnosis 0.42M.
 
 Bound: FS16–FS30 (1 DEAD), links F6–F10, seals S288–S298. RULEBOOK v0+96.
+
+*Correction to the paragraph above, appended:* "every one of them is a node where G0 = 0" was written **before it was measured**. Equal counts at both step sizes only show that each node's threshold G0/|R| is below 0.0166. A 41,755-step I-13 count then checked it against the stored arrays: **12 of 12** negatives sit on G0 = 0 nodes and **0** on G0 > 0 (FS31, FS32, link F11). So the claim holds, now by measurement.

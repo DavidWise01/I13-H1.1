@@ -425,3 +425,8 @@ S296 | ../fine_step/c_diag.out | ck | 5449268 | fine_step v0+1
 S297 | ../fine_step/chain_v1.out | ck | 104497126 | fine_step v0+1
 S298 | ../fine_step/chain_v1_kb.out | ck | 104512444 | fine_step v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S299 | ../fine_step/c_zero.out | ck | 606233 | fine_step v0+1
+S300 | ../fine_step/chain_v1b.out | ck | 115039272 | fine_step v0+1
+S301 | ../fine_step/chain_v1b_kb.out | ck | 115133561 | fine_step v0+1
+<!-- /SEAL -->

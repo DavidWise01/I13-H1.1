@@ -30,4 +30,6 @@ FS27 | fine_step v0+1 central viscous loss in percent from dsm | ../fine_step/c_
 FS28 | fine_step v0+1 C4 central non-viscous change in percent (called 0 to 0.01) | ../fine_step/c_diag.out | NUM_PCT | dg | 0.000234409 | LIT | fine_step v0+1
 FS29 | fine_step v0+1 C5 central viscous share (called 0.90 to 1.00) | ../fine_step/c_diag.out | VISC_SHARE | dg | 1.00021 | DEAD | fine_step v0+1
 FS30 | fine_step v0+1 the limiter own energy cost per step in percent (minmod residual less central) | ../fine_step/c_diag.out | LIMITER_PCT | dg | -0.0578639 | LIT | fine_step v0+1
+FS31 | fine_step v0+1 stage-1 central negatives on G0 = 0 nodes (negative at any DT) | ../fine_step/c_zero.out | NEG_G0_ZERO | dg | 12 | LIT | fine_step v0+1
+FS32 | fine_step v0+1 stage-1 central negatives on G0 > 0 nodes (must be 0 for the claim) | ../fine_step/c_zero.out | NEG_G0_POS | dg | 0 | LIT | fine_step v0+1
 <!-- /ROWS -->

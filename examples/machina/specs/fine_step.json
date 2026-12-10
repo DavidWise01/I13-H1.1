@@ -30,7 +30,9 @@
   "FS27",
   "FS28",
   "FS29",
-  "FS30"
+  "FS30",
+  "FS31",
+  "FS32"
  ],
  "sources": {
   "WL18": [
@@ -116,6 +118,13 @@
    "0",
    "0.000000000001",
    "central percent change follows from its two energies"
+  ],
+  [
+   "F11",
+   "V_FS31 + V_FS32 - V_FS20",
+   "0",
+   "0",
+   "every stage-1 central negative is accounted for"
   ]
  ]
 }
