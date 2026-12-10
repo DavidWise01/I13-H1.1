@@ -153,3 +153,26 @@ Bound: NC45–NC58 (1 DEAD), links N8–N12 (12/12 in the chain), known-bad caug
 The G2–G4 planted files lived only in `/tmp` copies. G5's planted files were unstaged and deleted after the run, and `git status` was clean apart from this block's own files.
 
 Thread spend this block: 0 VM steps. Bound: NC59–NC69 (1 AMBER), links N13–N15 (15/15 in the chain), known-bad caught (OK_NC59, OK_L_N14), seals S265–S271. RULEBOOK v0+93.
+
+## v0+3 · 2026-12-10 · the inspection's own refusal, then close. Pre-registration (before any run)
+
+**Question.** Does `bound_guard4.py` step 8 refuse an unflagged replay ledger by itself, without the hook? This resolves NC69 (AMBER). Then the thread gets its closing table.
+
+**Method.**
+1. Plant G3's ledger (one `replayed` entry, no flag) at `examples/wide_limiter/new_ledger.json` in the working tree, unstaged.
+2. Run `bound_guard4.py` directly from `machina/`.
+3. Remove the file and run it again.
+
+Both runs go against HEAD with nothing else changed, so only the full-page checks run.
+
+**Calls.**
+- H1 (known-bad): the planted run prints `GUARD4 FAIL` with the line `LEDGER: REFUSE wide_limiter/new_ledger.json` and exits 1.
+- H2: the clean run prints `GUARD4 PASS` and exits 0.
+- H3: NC69 stays as written (AMBER); a new row records the refusal as LIT.
+- H4: the closing table lists every block (v0 to v0+3) and both DEAD rows (C2 = NC34, F2 = NC47), each with its one-line reason.
+
+**Ambiguity, best guess committed.** The price assumed about 1.8M steps per run, the size of the binding-commit runs. Those runs also forged new rows. A run with no new rows should cost less, so I take 1.8M as the ceiling. The run's printed step count is the measurement.
+
+**prior.py "closing table":** hits ns_review, upwind_order and this thread's v0. Closing tables are the house form.
+
+**Price:** two guard runs, at most about 3.6M steps; stop 4.5M. No I-13 programs of my own.
