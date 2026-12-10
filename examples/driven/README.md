@@ -224,3 +224,20 @@ It also counts the active nodes whose full margin is negative, and how many of t
 **Spend this block:** 2,272,061 steps. worst_3B ran 1.56× its price and the ledger went red; repriced on the record before 8B, which ran at 0.98×. Thread total 125,569,150.
 
 Bound: DV51–DV76 (2 DEAD), links D7L–D9L.
+
+## v0+4 · 2026-12-10 · closing. Pre-registration
+
+**Test.** Append the standard closing block:
+- a closing table covering v0 to v0+3;
+- the stamps line read from BOUND_t_driven.md;
+- one `- ID: reason` line per DEAD row.
+
+Each reason is quoted from a **result-table line** (starting with `|`) in that row's own version block, as close_audit v0+3 requires, cleaned the same way. Then commit it through the door.
+
+**Calls.**
+- C1: `closing_check.py driven` passes.
+- C2: every quoted reason's source line starts with `|`, all of them.
+- C3 (known-bad): a copy without one reason line fails, naming that row.
+- C4: at the commit, the door checks driven (1 triggered, 1 passed), and `closing_gate.py --all` gives 10 of 10.
+
+**Price:** no I-13 physics. About 10 calls plus the commit's inspection.
