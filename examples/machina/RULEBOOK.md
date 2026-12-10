@@ -459,3 +459,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+77 (2026-12-10), from ns_review v0+15
 - **Test the property you care about, not a pattern standing in for it.** A "clean name" regex called two entries broken. The property that matters is whether the link opens a page, and both do.
 - **A name that looks like a path may be the owner's choice.** `../the-4096` is in the owner's own `fold.json`. Read the source before proposing a fix to it.
+
+## v0+78 (2026-12-10), from ns_review v0+16
+- **A comparison rule must fit both sides' conventions.** World I's link text is its repo slug (`the-adsr`), so "titles match ignoring case and spacing" could almost never hold against `THE ADSR`. The registered measure gave 14.5%; read with hyphens as spaces it gave 90.3%. The rule I registered measured a formatting difference, not whether the spheres are the same. The post-hoc reading is disclosed as such.
+- **Don't let control rows sit inside a key you count.** The 8 stewards' search texts start with the word "the", so they show up as one name listed 7 times. They are separated before any sphere count.

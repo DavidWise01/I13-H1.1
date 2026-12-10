@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+15)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+16)",
  "rows": [
   "NR1",
   "NR2",
@@ -130,7 +130,21 @@
   "NR127",
   "NR128",
   "NR129",
-  "NR130"
+  "NR130",
+  "NR131",
+  "NR132",
+  "NR133",
+  "NR134",
+  "NR135",
+  "NR136",
+  "NR137",
+  "NR138",
+  "NR139",
+  "NR140",
+  "NR141",
+  "NR142",
+  "NR143",
+  "NR144"
  ],
  "sources": {
   "GX0": [
@@ -328,6 +342,14 @@
   "BKB": [
    "../ns_review/frontdoor.out",
    "BUILD_KIX_LINKS"
+  ],
+  "SPA": [
+   "../ns_review/shared.out",
+   "SAME_PAGE_ALL"
+  ],
+  "CLA": [
+   "../ns_review/shared.out",
+   "COLL_ALL"
   ]
  },
  "links": [
@@ -743,6 +765,55 @@
    "0",
    "0",
    "the planted link is the only unresolved one"
+  ],
+  [
+   "N60",
+   "V_NR134 + V_NR135 - V_NR132",
+   "0",
+   "0",
+   "every repeated sphere name is a pair or a triple"
+  ],
+  [
+   "N61",
+   "2*V_NR134 + 3*V_NR135 - V_NR133",
+   "0",
+   "0",
+   "entries = 2 x pairs + 3 x triples"
+  ],
+  [
+   "N62",
+   "V_NR136 + V_NR135 - 131",
+   "0",
+   "0",
+   "World I x FOLD names = the 131 of v0+14"
+  ],
+  [
+   "N63",
+   "V_NR136 + V_NR137 + V_NR138 + V_NR135 - V_NR132",
+   "0",
+   "0",
+   "the four section combinations cover every repeated sphere name"
+  ],
+  [
+   "N64",
+   "V_NR140 + V_NR141 - V_NR132",
+   "0",
+   "0",
+   "post hoc twins + differing = all"
+  ],
+  [
+   "N65",
+   "V_NR143 - X_SPA - 1",
+   "0",
+   "0",
+   "the planted same-page pair adds exactly 1"
+  ],
+  [
+   "N66",
+   "V_NR144 - X_CLA - 1",
+   "0",
+   "0",
+   "the planted differing-title pair adds exactly 1"
   ]
  ]
 }

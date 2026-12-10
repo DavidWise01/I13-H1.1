@@ -148,4 +148,18 @@ NR127 | ns_review v0+15 L1: site links that name no file in the main tree | ../n
 NR128 | ns_review v0+15 L2: the two flagged entries that resolve to real pages | ../ns_review/links.out | FLAGGED_RESOLVED | dg | 2 | LIT | ns_review v0+15
 NR129 | ns_review v0+15 L3 known-bad: unresolved with one planted world2/../x.html link | ../ns_review/links.out | KB_UNRESOLVED | dg | 1 | LIT | ns_review v0+15
 NR130 | ns_review v0+15 L3 known-bad: checker exit | ../ns_review/links.out | KB_EXIT | dg | 1 | LIT | ns_review v0+15
+NR131 | ns_review v0+16 names THE INDEX lists more than once (incl. the stewards' word 'the') | ../ns_review/shared.out | REP_NAMES_ALL | dg | 414 | LIT | ns_review v0+16
+NR132 | ns_review v0+16 repeated names among spheres only | ../ns_review/shared.out | REP_SPHERE_NAMES | dg | 413 | LIT | ns_review v0+16
+NR133 | ns_review v0+16 entries carrying those sphere names | ../ns_review/shared.out | REP_SPHERE_ENTRIES | dg | 867 | LIT | ns_review v0+16
+NR134 | ns_review v0+16 T1 sphere names listed exactly twice | ../ns_review/shared.out | SPHERE_PAIRS | dg | 372 | LIT | ns_review v0+16
+NR135 | ns_review v0+16 T1 sphere names listed three times (I x FOLD x V) | ../ns_review/shared.out | SPHERE_TRIPLES | dg | 41 | LIT | ns_review v0+16
+NR136 | ns_review v0+16 T2 names shared by World I and THE FOLD only | ../ns_review/shared.out | I_X_FOLD_ONLY | dg | 90 | LIT | ns_review v0+16
+NR137 | ns_review v0+16 T2 names shared by SONNY 5 and World I only | ../ns_review/shared.out | V_X_I_ONLY | dg | 233 | LIT | ns_review v0+16
+NR138 | ns_review v0+16 T2 names shared by SONNY 5 and THE FOLD only | ../ns_review/shared.out | V_X_FOLD_ONLY | dg | 49 | LIT | ns_review v0+16
+NR139 | ns_review v0+16 T3 as registered: sphere names whose titles match ignoring case and spacing | ../ns_review/shared.out | TWIN_STRICT | dg | 60 | LIT | ns_review v0+16
+NR140 | ns_review v0+16 T3 post hoc (hyphen read as space): matching titles | ../ns_review/shared.out | TWIN_POSTHOC | dg | 373 | LIT | ns_review v0+16
+NR141 | ns_review v0+16 T3 post hoc: titles still differing | ../ns_review/shared.out | COLL_POSTHOC | dg | 40 | LIT | ns_review v0+16
+NR142 | ns_review v0+16 T4 sphere names whose entries open the same page | ../ns_review/shared.out | SAME_PAGE_SPHERES | dg | 0 | LIT | ns_review v0+16
+NR143 | ns_review v0+16 T5 known-bad: same-page names (all entries) after the planted pair | ../ns_review/shared.out | KB_SAME_PAGE_ALL | dg | 2 | LIT | ns_review v0+16
+NR144 | ns_review v0+16 T5 known-bad: differing-title names (all entries) after the planted pair | ../ns_review/shared.out | KB_COLL_ALL | dg | 355 | LIT | ns_review v0+16
 <!-- /ROWS -->

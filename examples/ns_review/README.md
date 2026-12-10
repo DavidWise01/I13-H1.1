@@ -872,3 +872,17 @@ Separately, I record whether the two entries open the same page.
 
 **Fix only if T4 finds true duplicates:** then 5,233 overcounts, and I report by how many. Twins and collisions are reported, not changed.
 **Price:** no VM, nothing fetched, about 12 calls.
+
+### v0+16 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| T1 | not "each exactly twice": among spheres, 372 names twice and **41 three times** (World I × FOLD × V); 413 names, 867 entries (NR132–NR135, N60, N61). The 414th is the stewards' word "the", ×7 | **DEAD** |
+| T2 | World I × FOLD = 90 + 41 = **131**, as in v0+14 (N62). Every other repeat involves SONNY 5: 233 with World I, 49 with FOLD (N63) | LIT |
+| T3 | as registered, 60 of 413 match (14.5%, not ≥80%) (NR139) | **DEAD** |
+| T3 post hoc | World I's link text is its slug, so read hyphens as spaces: 373 match (90.3%) and 40 differ (NR140, NR141, N64). The 40 look like longer titles for the same subject ("THE ADSR" vs "THE ADSR ENVELOPE"), not clashes. I haven't checked them against page content | AMBER |
+| T4 | 0 sphere names whose entries open the same page (NR142): **5,233 has no double-listed sphere** | LIT |
+| T5 known-bad | a planted same-page, different-title pair adds exactly 1 to each count (NR143, NR144, N65, N66) | LIT |
+
+**Reading:** the repeats are spheres retold. World I's repo, THE FOLD's page and World V's page are distinct pages that share a name, usually with the same subject. They are not duplicate listings. No fix.
+Chain 144/144 rows, 66/66 links; the tamper on SPHERE_TRIPLES was refused (5 places). Seals S202–S204. RULEBOOK v0+78.

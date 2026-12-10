@@ -1,0 +1,18 @@
+// ns_review v0+16: repeated names in THE INDEX (tooling; the-index.html on ud0 main parsed by section; name = first word of data-s; title = link text; page = resolved link; stewards separated; known-bad planted in a scratch copy)
+REP_NAMES_ALL = 414
+REP_SPHERE_NAMES = 413
+REP_SPHERE_ENTRIES = 867
+SPHERE_PAIRS = 372
+SPHERE_TRIPLES = 51
+I_X_FOLD_ONLY = 90
+V_X_I_ONLY = 233
+V_X_FOLD_ONLY = 49
+TWIN_STRICT = 60
+COLL_STRICT = 353
+TWIN_POSTHOC = 373
+COLL_POSTHOC = 40
+SAME_PAGE_SPHERES = 0
+SAME_PAGE_ALL = 1
+KB_SAME_PAGE_ALL = 2
+KB_COLL_ALL = 355
+COLL_ALL = 354

@@ -290,3 +290,8 @@ S199 | ../ns_review/links.out | ck | 4105921 | ns_review v0+15
 S200 | ../ns_review/chain_v15.out | ck | 568762719 | ns_review v0+15
 S201 | ../ns_review/chain_v15_kb.out | ck | 569149300 | ns_review v0+15
 <!-- /SEAL -->
+<!-- SEAL -->
+S202 | ../ns_review/shared.out | ck | 10925670 | ns_review v0+16
+S203 | ../ns_review/chain_v16.out | ck | 899871908 | ns_review v0+16
+S204 | ../ns_review/chain_v16_kb.out | ck | 901422735 | ns_review v0+16
+<!-- /SEAL -->

@@ -1,0 +1,688 @@
+// chain_tool: ns_review thread (NR rows, v0+1 to v0+16) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_NR1 <- 0.27735527402835475
+I B_NR1 <- 0.2774
+I OK_NR1 <- ok(V_NR1, B_NR1, 0.5 / 10000)
+I V_NR2 <- 0
+I B_NR2 <- 0
+I OK_NR2 <- ok(V_NR2, B_NR2, 0.5)
+I V_NR3 <- -0.002141123957690033
+I B_NR3 <- -0.0021
+I OK_NR3 <- ok(V_NR3, B_NR3, 0.5 / 10000)
+I V_NR4 <- -0.0024837911311193657
+I B_NR4 <- -0.0025
+I OK_NR4 <- ok(V_NR4, B_NR4, 0.5 / 10000)
+I V_NR5 <- 20
+I B_NR5 <- 20
+I OK_NR5 <- ok(V_NR5, B_NR5, 0.5)
+I V_NR6 <- 0
+I B_NR6 <- 0
+I OK_NR6 <- ok(V_NR6, B_NR6, 0.5)
+I V_NR7 <- 1
+I B_NR7 <- 1
+I OK_NR7 <- ok(V_NR7, B_NR7, 0.5)
+I V_NR8 <- 0.000017455463470884336
+I B_NR8 <- 0.0000175
+I OK_NR8 <- ok(V_NR8, B_NR8, 0.5 / 10000000)
+I V_NR9 <- 0.7314936806003273
+I B_NR9 <- 0.731
+I OK_NR9 <- ok(V_NR9, B_NR9, 0.5 / 1000)
+I V_NR10 <- 0.6820437433736924
+I B_NR10 <- 0.682
+I OK_NR10 <- ok(V_NR10, B_NR10, 0.5 / 1000)
+I V_NR11 <- 38
+I B_NR11 <- 38
+I OK_NR11 <- ok(V_NR11, B_NR11, 0.5)
+I V_NR12 <- 24
+I B_NR12 <- 24
+I OK_NR12 <- ok(V_NR12, B_NR12, 0.5)
+I V_NR13 <- 7
+I B_NR13 <- 7
+I OK_NR13 <- ok(V_NR13, B_NR13, 0.5)
+I V_NR14 <- 1
+I B_NR14 <- 1
+I OK_NR14 <- ok(V_NR14, B_NR14, 0.5)
+I V_NR15 <- -5
+I B_NR15 <- -5
+I OK_NR15 <- ok(V_NR15, B_NR15, 0.5)
+I V_NR16 <- 0
+I B_NR16 <- 0
+I OK_NR16 <- ok(V_NR16, B_NR16, 0.5)
+I V_NR17 <- -0.04045681376454978
+I B_NR17 <- -0.0405
+I OK_NR17 <- ok(V_NR17, B_NR17, 0.5 / 10000)
+I V_NR18 <- 25
+I B_NR18 <- 25
+I OK_NR18 <- ok(V_NR18, B_NR18, 0.5)
+I V_NR19 <- 7
+I B_NR19 <- 7
+I OK_NR19 <- ok(V_NR19, B_NR19, 0.5)
+I V_NR20 <- 0
+I B_NR20 <- 0
+I OK_NR20 <- ok(V_NR20, B_NR20, 0.5)
+I V_NR21 <- 10
+I B_NR21 <- 10
+I OK_NR21 <- ok(V_NR21, B_NR21, 0.5)
+I V_NR22 <- 0
+I B_NR22 <- 0
+I OK_NR22 <- ok(V_NR22, B_NR22, 0.5)
+I V_NR23 <- 2
+I B_NR23 <- 2
+I OK_NR23 <- ok(V_NR23, B_NR23, 0.5)
+I V_NR24 <- 1
+I B_NR24 <- 1
+I OK_NR24 <- ok(V_NR24, B_NR24, 0.5)
+I V_NR25 <- 34
+I B_NR25 <- 34
+I OK_NR25 <- ok(V_NR25, B_NR25, 0.5)
+I V_NR26 <- 1
+I B_NR26 <- 1
+I OK_NR26 <- ok(V_NR26, B_NR26, 0.5)
+I V_NR27 <- 13
+I B_NR27 <- 13
+I OK_NR27 <- ok(V_NR27, B_NR27, 0.5)
+I V_NR28 <- 3
+I B_NR28 <- 3
+I OK_NR28 <- ok(V_NR28, B_NR28, 0.5)
+I V_NR29 <- 1
+I B_NR29 <- 1
+I OK_NR29 <- ok(V_NR29, B_NR29, 0.5)
+I V_NR30 <- 0.5454545454545454
+I B_NR30 <- 0.545
+I OK_NR30 <- ok(V_NR30, B_NR30, 0.5 / 1000)
+I V_NR31 <- 1
+I B_NR31 <- 1
+I OK_NR31 <- ok(V_NR31, B_NR31, 0.5)
+I V_NR32 <- 0
+I B_NR32 <- 0
+I OK_NR32 <- ok(V_NR32, B_NR32, 0.5)
+I V_NR33 <- 0
+I B_NR33 <- 0
+I OK_NR33 <- ok(V_NR33, B_NR33, 0.5)
+I V_NR34 <- 11
+I B_NR34 <- 11
+I OK_NR34 <- ok(V_NR34, B_NR34, 0.5)
+I V_NR35 <- 0
+I B_NR35 <- 0
+I OK_NR35 <- ok(V_NR35, B_NR35, 0.5)
+I V_NR36 <- 7
+I B_NR36 <- 7
+I OK_NR36 <- ok(V_NR36, B_NR36, 0.5)
+I V_NR37 <- 11
+I B_NR37 <- 11
+I OK_NR37 <- ok(V_NR37, B_NR37, 0.5)
+I V_NR38 <- 11
+I B_NR38 <- 11
+I OK_NR38 <- ok(V_NR38, B_NR38, 0.5)
+I V_NR39 <- 7
+I B_NR39 <- 7
+I OK_NR39 <- ok(V_NR39, B_NR39, 0.5)
+I V_NR40 <- 7
+I B_NR40 <- 7
+I OK_NR40 <- ok(V_NR40, B_NR40, 0.5)
+I V_NR41 <- 0
+I B_NR41 <- 0
+I OK_NR41 <- ok(V_NR41, B_NR41, 0.5)
+I V_NR42 <- 0.3254615114809783
+I B_NR42 <- 0.3255
+I OK_NR42 <- ok(V_NR42, B_NR42, 0.5 / 10000)
+I V_NR43 <- 0.555071821852355
+I B_NR43 <- 0.555
+I OK_NR43 <- ok(V_NR43, B_NR43, 0.5 / 1000)
+I V_NR44 <- 6
+I B_NR44 <- 6
+I OK_NR44 <- ok(V_NR44, B_NR44, 0.5)
+I V_NR45 <- -0.006432211189836132
+I B_NR45 <- -0.00643
+I OK_NR45 <- ok(V_NR45, B_NR45, 0.5 / 100000)
+I V_NR46 <- 3
+I B_NR46 <- 3
+I OK_NR46 <- ok(V_NR46, B_NR46, 0.5)
+I V_NR47 <- 2
+I B_NR47 <- 2
+I OK_NR47 <- ok(V_NR47, B_NR47, 0.5)
+I V_NR48 <- 14
+I B_NR48 <- 14
+I OK_NR48 <- ok(V_NR48, B_NR48, 0.5)
+I V_NR49 <- 25
+I B_NR49 <- 25
+I OK_NR49 <- ok(V_NR49, B_NR49, 0.5)
+I V_NR50 <- 1
+I B_NR50 <- 1
+I OK_NR50 <- ok(V_NR50, B_NR50, 0.5)
+I V_NR51 <- 1
+I B_NR51 <- 1
+I OK_NR51 <- ok(V_NR51, B_NR51, 0.5)
+I V_NR52 <- 108.39779005524859
+I B_NR52 <- 108.40
+I OK_NR52 <- ok(V_NR52, B_NR52, 0.5 / 100)
+I V_NR53 <- 1.0854760025657657
+I B_NR53 <- 1.0855
+I OK_NR53 <- ok(V_NR53, B_NR53, 0.5 / 10000)
+I V_NR54 <- 117.66319983613435
+I B_NR54 <- 117.66
+I OK_NR54 <- ok(V_NR54, B_NR54, 0.5 / 100)
+I V_NR55 <- 2.7182818284590455
+I B_NR55 <- 2.718281828459
+I OK_NR55 <- ok(V_NR55, B_NR55, 0.5 / 1000000000000)
+I V_NR56 <- 0
+I B_NR56 <- 0
+I OK_NR56 <- ok(V_NR56, B_NR56, 0.5)
+I V_NR57 <- 20280
+I B_NR57 <- 20280
+I OK_NR57 <- ok(V_NR57, B_NR57, 0.5)
+I V_NR58 <- 0.00000007993605777301127
+I B_NR58 <- 0.00000008
+I OK_NR58 <- ok(V_NR58, B_NR58, 0.5 / 100000000)
+I V_NR59 <- 1
+I B_NR59 <- 1
+I OK_NR59 <- ok(V_NR59, B_NR59, 0.5)
+I V_NR60 <- 0
+I B_NR60 <- 0
+I OK_NR60 <- ok(V_NR60, B_NR60, 0.5)
+I V_NR61 <- 1
+I B_NR61 <- 1
+I OK_NR61 <- ok(V_NR61, B_NR61, 0.5)
+I V_NR62 <- 1
+I B_NR62 <- 1
+I OK_NR62 <- ok(V_NR62, B_NR62, 0.5)
+I V_NR63 <- 1
+I B_NR63 <- 1
+I OK_NR63 <- ok(V_NR63, B_NR63, 0.5)
+I V_NR64 <- 4.85
+I B_NR64 <- 4.85
+I OK_NR64 <- ok(V_NR64, B_NR64, 0.5 / 100)
+I V_NR65 <- 608
+I B_NR65 <- 608
+I OK_NR65 <- ok(V_NR65, B_NR65, 0.5)
+I V_NR66 <- 0
+I B_NR66 <- 0
+I OK_NR66 <- ok(V_NR66, B_NR66, 0.5)
+I V_NR67 <- 163
+I B_NR67 <- 163
+I OK_NR67 <- ok(V_NR67, B_NR67, 0.5)
+I V_NR68 <- 609
+I B_NR68 <- 609
+I OK_NR68 <- ok(V_NR68, B_NR68, 0.5)
+I V_NR69 <- 0
+I B_NR69 <- 0
+I OK_NR69 <- ok(V_NR69, B_NR69, 0.5)
+I V_NR70 <- 446
+I B_NR70 <- 446
+I OK_NR70 <- ok(V_NR70, B_NR70, 0.5)
+I V_NR71 <- 1
+I B_NR71 <- 1
+I OK_NR71 <- ok(V_NR71, B_NR71, 0.5)
+I V_NR72 <- 0
+I B_NR72 <- 0
+I OK_NR72 <- ok(V_NR72, B_NR72, 0.5)
+I V_NR73 <- 0
+I B_NR73 <- 0
+I OK_NR73 <- ok(V_NR73, B_NR73, 0.5)
+I V_NR74 <- 1
+I B_NR74 <- 1
+I OK_NR74 <- ok(V_NR74, B_NR74, 0.5)
+I V_NR75 <- 4797
+I B_NR75 <- 4797
+I OK_NR75 <- ok(V_NR75, B_NR75, 0.5)
+I V_NR76 <- 4189
+I B_NR76 <- 4189
+I OK_NR76 <- ok(V_NR76, B_NR76, 0.5)
+I V_NR77 <- 446
+I B_NR77 <- 446
+I OK_NR77 <- ok(V_NR77, B_NR77, 0.5)
+I V_NR78 <- 1
+I B_NR78 <- 1
+I OK_NR78 <- ok(V_NR78, B_NR78, 0.5)
+I V_NR79 <- 444
+I B_NR79 <- 444
+I OK_NR79 <- ok(V_NR79, B_NR79, 0.5)
+I V_NR80 <- 1
+I B_NR80 <- 1
+I OK_NR80 <- ok(V_NR80, B_NR80, 0.5)
+I V_NR81 <- 639
+I B_NR81 <- 639
+I OK_NR81 <- ok(V_NR81, B_NR81, 0.5)
+I V_NR82 <- 0
+I B_NR82 <- 0
+I OK_NR82 <- ok(V_NR82, B_NR82, 0.5)
+I V_NR83 <- 2
+I B_NR83 <- 2
+I OK_NR83 <- ok(V_NR83, B_NR83, 0.5)
+I V_NR84 <- 14
+I B_NR84 <- 14
+I OK_NR84 <- ok(V_NR84, B_NR84, 0.5)
+I V_NR85 <- 5241
+I B_NR85 <- 5241
+I OK_NR85 <- ok(V_NR85, B_NR85, 0.5)
+I V_NR86 <- 1
+I B_NR86 <- 1
+I OK_NR86 <- ok(V_NR86, B_NR86, 0.5)
+I V_NR87 <- 1
+I B_NR87 <- 1
+I OK_NR87 <- ok(V_NR87, B_NR87, 0.5)
+I V_NR88 <- 5233
+I B_NR88 <- 5233
+I OK_NR88 <- ok(V_NR88, B_NR88, 0.5)
+I V_NR89 <- 5233
+I B_NR89 <- 5233
+I OK_NR89 <- ok(V_NR89, B_NR89, 0.5)
+I V_NR90 <- 1
+I B_NR90 <- 1
+I OK_NR90 <- ok(V_NR90, B_NR90, 0.5)
+I V_NR91 <- 1
+I B_NR91 <- 1
+I OK_NR91 <- ok(V_NR91, B_NR91, 0.5)
+I V_NR92 <- 0
+I B_NR92 <- 0
+I OK_NR92 <- ok(V_NR92, B_NR92, 0.5)
+I V_NR93 <- 0
+I B_NR93 <- 0
+I OK_NR93 <- ok(V_NR93, B_NR93, 0.5)
+I V_NR94 <- 5
+I B_NR94 <- 5
+I OK_NR94 <- ok(V_NR94, B_NR94, 0.5)
+I V_NR95 <- 1018
+I B_NR95 <- 1018
+I OK_NR95 <- ok(V_NR95, B_NR95, 0.5)
+I V_NR96 <- 42
+I B_NR96 <- 42
+I OK_NR96 <- ok(V_NR96, B_NR96, 0.5)
+I V_NR97 <- 2
+I B_NR97 <- 2
+I OK_NR97 <- ok(V_NR97, B_NR97, 0.5)
+I V_NR98 <- 1
+I B_NR98 <- 1
+I OK_NR98 <- ok(V_NR98, B_NR98, 0.5)
+I V_NR99 <- 2
+I B_NR99 <- 2
+I OK_NR99 <- ok(V_NR99, B_NR99, 0.5)
+I V_NR100 <- 1
+I B_NR100 <- 1
+I OK_NR100 <- ok(V_NR100, B_NR100, 0.5)
+I V_NR101 <- 0
+I B_NR101 <- 0
+I OK_NR101 <- ok(V_NR101, B_NR101, 0.5)
+I V_NR102 <- 1
+I B_NR102 <- 1
+I OK_NR102 <- ok(V_NR102, B_NR102, 0.5)
+I V_NR103 <- 0
+I B_NR103 <- 0
+I OK_NR103 <- ok(V_NR103, B_NR103, 0.5)
+I V_NR104 <- 67
+I B_NR104 <- 67
+I OK_NR104 <- ok(V_NR104, B_NR104, 0.5)
+I V_NR105 <- 67
+I B_NR105 <- 67
+I OK_NR105 <- ok(V_NR105, B_NR105, 0.5)
+I V_NR106 <- 0
+I B_NR106 <- 0
+I OK_NR106 <- ok(V_NR106, B_NR106, 0.5)
+I V_NR107 <- 64
+I B_NR107 <- 64
+I OK_NR107 <- ok(V_NR107, B_NR107, 0.5)
+I V_NR108 <- 64
+I B_NR108 <- 64
+I OK_NR108 <- ok(V_NR108, B_NR108, 0.5)
+I V_NR109 <- 1
+I B_NR109 <- 1
+I OK_NR109 <- ok(V_NR109, B_NR109, 0.5)
+I V_NR110 <- 66
+I B_NR110 <- 66
+I OK_NR110 <- ok(V_NR110, B_NR110, 0.5)
+I V_NR111 <- 1
+I B_NR111 <- 1
+I OK_NR111 <- ok(V_NR111, B_NR111, 0.5)
+I V_NR112 <- 5233
+I B_NR112 <- 5233
+I OK_NR112 <- ok(V_NR112, B_NR112, 0.5)
+I V_NR113 <- 2049
+I B_NR113 <- 2049
+I OK_NR113 <- ok(V_NR113, B_NR113, 0.5)
+I V_NR114 <- 2049
+I B_NR114 <- 2049
+I OK_NR114 <- ok(V_NR114, B_NR114, 0.5)
+I V_NR115 <- 2048
+I B_NR115 <- 2048
+I OK_NR115 <- ok(V_NR115, B_NR115, 0.5)
+I V_NR116 <- 0
+I B_NR116 <- 0
+I OK_NR116 <- ok(V_NR116, B_NR116, 0.5)
+I V_NR117 <- 53
+I B_NR117 <- 53
+I OK_NR117 <- ok(V_NR117, B_NR117, 0.5)
+I V_NR118 <- 1083
+I B_NR118 <- 1083
+I OK_NR118 <- ok(V_NR118, B_NR118, 0.5)
+I V_NR119 <- 8
+I B_NR119 <- 8
+I OK_NR119 <- ok(V_NR119, B_NR119, 0.5)
+I V_NR120 <- 2
+I B_NR120 <- 2
+I OK_NR120 <- ok(V_NR120, B_NR120, 0.5)
+I V_NR121 <- 0
+I B_NR121 <- 0
+I OK_NR121 <- ok(V_NR121, B_NR121, 0.5)
+I V_NR122 <- 0
+I B_NR122 <- 0
+I OK_NR122 <- ok(V_NR122, B_NR122, 0.5)
+I V_NR123 <- 1
+I B_NR123 <- 1
+I OK_NR123 <- ok(V_NR123, B_NR123, 0.5)
+I V_NR124 <- 5389
+I B_NR124 <- 5389
+I OK_NR124 <- ok(V_NR124, B_NR124, 0.5)
+I V_NR125 <- 3340
+I B_NR125 <- 3340
+I OK_NR125 <- ok(V_NR125, B_NR125, 0.5)
+I V_NR126 <- 2049
+I B_NR126 <- 2049
+I OK_NR126 <- ok(V_NR126, B_NR126, 0.5)
+I V_NR127 <- 0
+I B_NR127 <- 0
+I OK_NR127 <- ok(V_NR127, B_NR127, 0.5)
+I V_NR128 <- 2
+I B_NR128 <- 2
+I OK_NR128 <- ok(V_NR128, B_NR128, 0.5)
+I V_NR129 <- 1
+I B_NR129 <- 1
+I OK_NR129 <- ok(V_NR129, B_NR129, 0.5)
+I V_NR130 <- 1
+I B_NR130 <- 1
+I OK_NR130 <- ok(V_NR130, B_NR130, 0.5)
+I V_NR131 <- 414
+I B_NR131 <- 414
+I OK_NR131 <- ok(V_NR131, B_NR131, 0.5)
+I V_NR132 <- 413
+I B_NR132 <- 413
+I OK_NR132 <- ok(V_NR132, B_NR132, 0.5)
+I V_NR133 <- 867
+I B_NR133 <- 867
+I OK_NR133 <- ok(V_NR133, B_NR133, 0.5)
+I V_NR134 <- 372
+I B_NR134 <- 372
+I OK_NR134 <- ok(V_NR134, B_NR134, 0.5)
+I V_NR135 <- 51
+I B_NR135 <- 41
+I OK_NR135 <- ok(V_NR135, B_NR135, 0.5)
+I V_NR136 <- 90
+I B_NR136 <- 90
+I OK_NR136 <- ok(V_NR136, B_NR136, 0.5)
+I V_NR137 <- 233
+I B_NR137 <- 233
+I OK_NR137 <- ok(V_NR137, B_NR137, 0.5)
+I V_NR138 <- 49
+I B_NR138 <- 49
+I OK_NR138 <- ok(V_NR138, B_NR138, 0.5)
+I V_NR139 <- 60
+I B_NR139 <- 60
+I OK_NR139 <- ok(V_NR139, B_NR139, 0.5)
+I V_NR140 <- 373
+I B_NR140 <- 373
+I OK_NR140 <- ok(V_NR140, B_NR140, 0.5)
+I V_NR141 <- 40
+I B_NR141 <- 40
+I OK_NR141 <- ok(V_NR141, B_NR141, 0.5)
+I V_NR142 <- 0
+I B_NR142 <- 0
+I OK_NR142 <- ok(V_NR142, B_NR142, 0.5)
+I V_NR143 <- 2
+I B_NR143 <- 2
+I OK_NR143 <- ok(V_NR143, B_NR143, 0.5)
+I V_NR144 <- 355
+I B_NR144 <- 355
+I OK_NR144 <- ok(V_NR144, B_NR144, 0.5)
+I X_GX0 <- 0.27735527402835475
+I X_GX20 <- 0.18916842934273534
+I X_GX9 <- 0.23093596583816978
+I X_GX10 <- 0.2260737879247018
+I X_UX0 <- 0.7396140640756127
+I X_UX20 <- 0.5410230139544362
+I X_SGX9 <- 0.23093596583816978
+I X_SP10 <- 0.23607378792470182
+I X_SGN5 <- -0.0024837911311193657
+I X_SGX5 <- 0.2511113488029067
+I X_CGN5 <- -0.0024837911311193657
+I X_CGX5 <- 0.2511113488029067
+I X_KBAX <- 2
+I X_NAX <- 1
+I X_RELG <- -0.00989119425689061
+I X_VIOL1 <- 0
+I X_VIOL2 <- 0
+I X_VIOL3 <- 0
+I X_VIOL4 <- 0
+I X_VIOL5 <- 0
+I X_DMAX1 <- 2
+I X_DMAX2 <- 4
+I X_DMAX3 <- 6
+I X_DMAX4 <- 8
+I X_BE5 <- 0
+I X_NE5 <- 0
+I X_NNEG5 <- 38
+I X_SMNEG <- 38
+I X_ON1 <- 11
+I X_BN <- 0
+I X_AW <- 7
+I X_D1 <- 7
+I X_NOE <- 6
+I X_NED <- 11
+I X_S1SET <- 7
+I X_MU <- 0
+I X_OD1 <- 7
+I X_NSN <- 14
+I X_STN <- 25
+I X_NSP <- 14
+I X_STP <- 25
+I X_MT <- 0.000000015987211554602254
+I X_RN <- 639
+I X_IL <- 31
+I X_PN <- 1085
+I X_RT <- 1083
+I X_FDO <- 4180
+I X_BKL <- 8
+I X_BKB <- 3
+I X_SPA <- 1
+I X_CLA <- 354
+// N1: end/start ratio of max G recomputed from the two snapshot maxima
+I LK_N1 <- X_GX20 / X_GX0 - V_NR10
+I OK_L_N1 <- ok(LK_N1, 0, 0.0005)
+// N2: end/start ratio of max u_phi recomputed
+I LK_N2 <- X_UX20 / X_UX0 - V_NR9
+I OK_L_N2 <- ok(LK_N2, 0, 0.0005)
+// N3: snapshot 9's max G agrees across the two programs
+I LK_N3 <- X_SGX9 - X_GX9
+I OK_L_N3 <- ok(LK_N3, 0, 0)
+// N4: the fix spike lands on the top node: spiked max = max + 0.01 exactly
+I LK_N4 <- X_SP10 - X_GX10 - 0.01
+I OK_L_N4 <- ok(LK_N4, 0, 0.000000000001)
+// N5: every one of the 20 steps falls forward and rises backward
+I LK_N5 <- V_NR5 + V_NR2 - 20
+I OK_L_N5 <- ok(LK_N5, 0, 0)
+// N6: snapshot 5's min G agrees across the two programs
+I LK_N6 <- X_SGN5 - X_CGN5
+I OK_L_N6 <- ok(LK_N6, 0, 0)
+// N7: snapshot 5's max G agrees across the two programs
+I LK_N7 <- X_SGX5 - X_CGX5
+I OK_L_N7 <- ok(LK_N7, 0, 0)
+// N8: the planted axis node adds exactly one outside-band node
+I LK_N8 <- V_NR18 - V_NR12 - 1
+I OK_L_N8 <- ok(LK_N8, 0, 0)
+// N9: the planted axis node adds exactly one axis-row node
+I LK_N9 <- X_KBAX - X_NAX - 1
+I OK_L_N9 <- ok(LK_N9, 0, 0)
+// N10: G's relative undershoot recomputed from its two extremes
+I LK_N10 <- X_SGN5 / X_SGX5 - X_RELG
+I OK_L_N10 <- ok(LK_N10, 0, 0.000000000001)
+// N11: no nonzero G outside the exact domain of dependence at any of snapshots 1-5
+I LK_N11 <- X_VIOL1 + X_VIOL2 + X_VIOL3 + X_VIOL4 + X_VIOL5
+I OK_L_N11 <- ok(LK_N11, 0, 0)
+// N12: the support's reach is exactly 2, 4, 6, 8 cells: full stencil speed every step
+I LK_N12 <- X_DMAX1 + X_DMAX2 + X_DMAX3 + X_DMAX4 - 20
+I OK_L_N12 <- ok(LK_N12, 0, 0)
+// N13: the five categories partition the snapshot-5 negatives
+I LK_N13 <- V_NR25 + V_NR26 + V_NR28 + X_BE5 + X_NE5 - X_NNEG5
+I OK_L_N13 <- ok(LK_N13, 0, 0)
+// N14: snapshot 5 has the same 38 negatives in the sign-map program
+I LK_N14 <- X_NNEG5 - X_SMNEG
+I OK_L_N14 <- ok(LK_N14, 0, 0)
+// N15: last turn's 37 'rear' = 34 rear-only + 3 reachable from both
+I LK_N15 <- V_NR25 + V_NR28 - 37
+I OK_L_N15 <- ok(LK_N15, 0, 0)
+// N16: the same 11 step-1 negatives as the origin program
+I LK_N16 <- V_NR38 - X_ON1
+I OK_L_N16 <- ok(LK_N16, 0, 0)
+// N17: outflow-only, inflow-only and tied partition the 11
+I LK_N17 <- V_NR33 + V_NR34 + X_BN - V_NR38
+I OK_L_N17 <- ok(LK_N17, 0, 0)
+// N18: flipping u swaps the classes exactly (code-path check, by construction)
+I LK_N18 <- V_NR37 - V_NR34
+I OK_L_N18 <- ok(LK_N18, 0, 0)
+// N19: every distance-1 negative: advection pushes down and beats viscosity
+I LK_N19 <- X_AW - X_D1
+I OK_L_N19 <- ok(LK_N19, 0, 0)
+// N20: outflow share recomputed from counts
+I LK_N20 <- X_NOE / X_NED - V_NR30
+I OK_L_N20 <- ok(LK_N20, 0, 0.0005)
+// N21: central's negatives are exactly the tape's distance-1 set: same size
+I LK_N21 <- X_S1SET - V_NR39
+I OK_L_N21 <- ok(LK_N21, 0, 0)
+// N22: ...and every one is a member: no extra, none missing
+I LK_N22 <- V_NR40 - V_NR39
+I OK_L_N22 <- ok(LK_N22, 0, 0)
+// N23: downwind keeps every central negative except the diagonal-only ones, and adds 2: 6 = 7 - 3 + 2
+I LK_N23 <- V_NR44 - V_NR47 - (V_NR39 - V_NR46)
+I OK_L_N23 <- ok(LK_N23, 0, 0)
+// N24: upwind's deepest value is exactly 0: nothing goes below
+I LK_N24 <- X_MU
+I OK_L_N24 <- ok(LK_N24, 0, 0)
+// N25: the distance-1 set has the same 7 members counted in v0+4
+I LK_N25 <- X_S1SET - X_OD1
+I OK_L_N25 <- ok(LK_N25, 0, 0)
+// N26: every Navier-Stokes sheet passed
+I LK_N26 <- X_NSP - X_NSN
+I OK_L_N26 <- ok(LK_N26, 0, 0)
+// N27: every Stokes page passed
+I LK_N27 <- X_STP - X_STN
+I OK_L_N27 <- ok(LK_N27, 0, 0)
+// N28: corrected speed = page speed x slip factor
+I LK_N28 <- V_NR54 / V_NR52 - V_NR53
+I OK_L_N28 <- ok(LK_N28, 0, 0.0001)
+// N29: the series control matches e
+I LK_N29 <- V_NR55 - 2.718281828459045
+I OK_L_N29 <- ok(LK_N29, 0, 0.000000000001)
+// N30: tolerance ratio recomputed from the largest tolerance
+I LK_N30 <- X_MT / 0.2 - V_NR58
+I OK_L_N30 <- ok(LK_N30, 0, 0.000000000001)
+// N31: the fix removes the alarm at the setting that showed it
+I LK_N31 <- V_NR59 - V_NR60 - 1
+I OK_L_N31 <- ok(LK_N31, 0, 0)
+// N32: registry = listed + unlisted (no strays)
+I LK_N32 <- X_RN - X_IL - V_NR65
+I OK_L_N32 <- ok(LK_N32, 0, 0)
+// N33: removing one listed entry adds exactly one unlisted
+I LK_N33 <- V_NR68 - V_NR65 - 1
+I OK_L_N33 <- ok(LK_N33, 0, 0)
+// N34: listed share recomputed
+I LK_N34 <- V_NR64 - 100 * X_IL / X_RN
+I OK_L_N34 <- ok(LK_N34, 0, 0.005)
+// N35: pages = registry + unregistered (every registry entry has a page)
+I LK_N35 <- X_PN - X_RN - V_NR70
+I OK_L_N35 <- ok(LK_N35, 0, 0)
+// N36: the live count rose by exactly the 608 registered-but-unlisted spheres
+I LK_N36 <- V_NR75 - V_NR76 - V_NR65
+I OK_L_N36 <- ok(LK_N36, 0, 0)
+// N37: one removed entry gives exactly one unlisted
+I LK_N37 <- V_NR74 - V_NR72 - 1
+I OK_L_N37 <- ok(LK_N37, 0, 0)
+// N38: the 446 unregistered pages are untouched by the rebuild
+I LK_N38 <- V_NR77 - V_NR70
+I OK_L_N38 <- ok(LK_N38, 0, 0)
+// N39: register = 639 existing + 444 sealed
+I LK_N39 <- X_RT - V_NR81 - V_NR79
+I OK_L_N39 <- ok(LK_N39, 0, 0)
+// N40: live count rose by exactly the 444 registered
+I LK_N40 <- V_NR85 - V_NR75 - V_NR79
+I OK_L_N40 <- ok(LK_N40, 0, 0)
+// N41: 446 unregistered = 444 now registered + 2 without seals
+I LK_N41 <- V_NR77 - V_NR79 - V_NR83
+I OK_L_N41 <- ok(LK_N41, 0, 0)
+// N42: front door equals THE INDEX
+I LK_N42 <- V_NR88 - V_NR89
+I OK_L_N42 <- ok(LK_N42, 0, 0)
+// N43: drift = live links - build links
+I LK_N43 <- X_BKL - X_BKB - V_NR94
+I OK_L_N43 <- ok(LK_N43, 0, 0)
+// N44: the count moved by the 1,052 newly indexed pages + 1 the live page lagged
+I LK_N44 <- V_NR88 - X_FDO - 1053
+I OK_L_N44 <- ok(LK_N44, 0, 0)
+// N45: the template patch removed exactly one difference (the 5 links)
+I LK_N45 <- V_NR97 - V_NR98 - 1
+I OK_L_N45 <- ok(LK_N45, 0, 0)
+// N46: dropping one link adds back exactly one difference
+I LK_N46 <- V_NR99 - V_NR98 - 1
+I OK_L_N46 <- ok(LK_N46, 0, 0)
+// N47: the check fails on the known-bad and passes on the patch
+I LK_N47 <- V_NR100 - V_NR101 - 1
+I OK_L_N47 <- ok(LK_N47, 0, 0)
+// N48: every output matches
+I LK_N48 <- V_NR104 - V_NR105
+I OK_L_N48 <- ok(LK_N48, 0, 0)
+// N49: outputs = 64 keeper pages + 3 root pages
+I LK_N49 <- V_NR105 - V_NR107 - 3
+I OK_L_N49 <- ok(LK_N49, 0, 0)
+// N50: no orphans either way
+I LK_N50 <- V_NR107 - V_NR108
+I OK_L_N50 <- ok(LK_N50, 0, 0)
+// N51: the known-bad fails exactly one output
+I LK_N51 <- V_NR105 - V_NR110 - 1
+I OK_L_N51 <- ok(LK_N51, 0, 0)
+// N52: published count = the count bound in v0+11
+I LK_N52 <- V_NR112 - V_NR88
+I OK_L_N52 <- ok(LK_N52, 0, 0)
+// N53: C2: THE CORPUS is exactly the build's ALL
+I LK_N53 <- V_NR114 - V_NR113
+I OK_L_N53 <- ok(LK_N53, 0, 0)
+// N54: C3: the five sections sum to THE INDEX total
+I LK_N54 <- V_NR114 + V_NR115 + V_NR116 + V_NR117 + V_NR118 - V_NR89
+I OK_L_N54 <- ok(LK_N54, 0, 0)
+// N55: C4: the made-up slug is the only build-only slug
+I LK_N55 <- V_NR123 - V_NR121 - 1
+I OK_L_N55 <- ok(LK_N55, 0, 0)
+// N56: seen: THE FOLD is one sphere short of World I
+I LK_N56 <- V_NR113 - V_NR115 - 1
+I OK_L_N56 <- ok(LK_N56, 0, 0)
+// N57: every link is either into the site or elsewhere
+I LK_N57 <- V_NR125 + V_NR126 - V_NR124
+I OK_L_N57 <- ok(LK_N57, 0, 0)
+// N58: links elsewhere = the 2,049 World I sphere repos
+I LK_N58 <- V_NR126 - V_NR113
+I OK_L_N58 <- ok(LK_N58, 0, 0)
+// N59: the planted link is the only unresolved one
+I LK_N59 <- V_NR129 - V_NR127 - 1
+I OK_L_N59 <- ok(LK_N59, 0, 0)
+// N60: every repeated sphere name is a pair or a triple
+I LK_N60 <- V_NR134 + V_NR135 - V_NR132
+I OK_L_N60 <- ok(LK_N60, 0, 0)
+// N61: entries = 2 x pairs + 3 x triples
+I LK_N61 <- 2*V_NR134 + 3*V_NR135 - V_NR133
+I OK_L_N61 <- ok(LK_N61, 0, 0)
+// N62: World I x FOLD names = the 131 of v0+14
+I LK_N62 <- V_NR136 + V_NR135 - 131
+I OK_L_N62 <- ok(LK_N62, 0, 0)
+// N63: the four section combinations cover every repeated sphere name
+I LK_N63 <- V_NR136 + V_NR137 + V_NR138 + V_NR135 - V_NR132
+I OK_L_N63 <- ok(LK_N63, 0, 0)
+// N64: post hoc twins + differing = all
+I LK_N64 <- V_NR140 + V_NR141 - V_NR132
+I OK_L_N64 <- ok(LK_N64, 0, 0)
+// N65: the planted same-page pair adds exactly 1
+I LK_N65 <- V_NR143 - X_SPA - 1
+I OK_L_N65 <- ok(LK_N65, 0, 0)
+// N66: the planted differing-title pair adds exactly 1
+I LK_N66 <- V_NR144 - X_CLA - 1
+I OK_L_N66 <- ok(LK_N66, 0, 0)
+I A_ALL <- OK_NR1 + OK_NR2 + OK_NR3 + OK_NR4 + OK_NR5 + OK_NR6 + OK_NR7 + OK_NR8 + OK_NR9 + OK_NR10 + OK_NR11 + OK_NR12 + OK_NR13 + OK_NR14 + OK_NR15 + OK_NR16 + OK_NR17 + OK_NR18 + OK_NR19 + OK_NR20 + OK_NR21 + OK_NR22 + OK_NR23 + OK_NR24 + OK_NR25 + OK_NR26 + OK_NR27 + OK_NR28 + OK_NR29 + OK_NR30 + OK_NR31 + OK_NR32 + OK_NR33 + OK_NR34 + OK_NR35 + OK_NR36 + OK_NR37 + OK_NR38 + OK_NR39 + OK_NR40 + OK_NR41 + OK_NR42 + OK_NR43 + OK_NR44 + OK_NR45 + OK_NR46 + OK_NR47 + OK_NR48 + OK_NR49 + OK_NR50 + OK_NR51 + OK_NR52 + OK_NR53 + OK_NR54 + OK_NR55 + OK_NR56 + OK_NR57 + OK_NR58 + OK_NR59 + OK_NR60 + OK_NR61 + OK_NR62 + OK_NR63 + OK_NR64 + OK_NR65 + OK_NR66 + OK_NR67 + OK_NR68 + OK_NR69 + OK_NR70 + OK_NR71 + OK_NR72 + OK_NR73 + OK_NR74 + OK_NR75 + OK_NR76 + OK_NR77 + OK_NR78 + OK_NR79 + OK_NR80 + OK_NR81 + OK_NR82 + OK_NR83 + OK_NR84 + OK_NR85 + OK_NR86 + OK_NR87 + OK_NR88 + OK_NR89 + OK_NR90 + OK_NR91 + OK_NR92 + OK_NR93 + OK_NR94 + OK_NR95 + OK_NR96 + OK_NR97 + OK_NR98 + OK_NR99 + OK_NR100 + OK_NR101 + OK_NR102 + OK_NR103 + OK_NR104 + OK_NR105 + OK_NR106 + OK_NR107 + OK_NR108 + OK_NR109 + OK_NR110 + OK_NR111 + OK_NR112 + OK_NR113 + OK_NR114 + OK_NR115 + OK_NR116 + OK_NR117 + OK_NR118 + OK_NR119 + OK_NR120 + OK_NR121 + OK_NR122 + OK_NR123 + OK_NR124 + OK_NR125 + OK_NR126 + OK_NR127 + OK_NR128 + OK_NR129 + OK_NR130 + OK_NR131 + OK_NR132 + OK_NR133 + OK_NR134 + OK_NR135 + OK_NR136 + OK_NR137 + OK_NR138 + OK_NR139 + OK_NR140 + OK_NR141 + OK_NR142 + OK_NR143 + OK_NR144
+I A_OF <- 144
+I B_ALL <- OK_L_N1 + OK_L_N2 + OK_L_N3 + OK_L_N4 + OK_L_N5 + OK_L_N6 + OK_L_N7 + OK_L_N8 + OK_L_N9 + OK_L_N10 + OK_L_N11 + OK_L_N12 + OK_L_N13 + OK_L_N14 + OK_L_N15 + OK_L_N16 + OK_L_N17 + OK_L_N18 + OK_L_N19 + OK_L_N20 + OK_L_N21 + OK_L_N22 + OK_L_N23 + OK_L_N24 + OK_L_N25 + OK_L_N26 + OK_L_N27 + OK_L_N28 + OK_L_N29 + OK_L_N30 + OK_L_N31 + OK_L_N32 + OK_L_N33 + OK_L_N34 + OK_L_N35 + OK_L_N36 + OK_L_N37 + OK_L_N38 + OK_L_N39 + OK_L_N40 + OK_L_N41 + OK_L_N42 + OK_L_N43 + OK_L_N44 + OK_L_N45 + OK_L_N46 + OK_L_N47 + OK_L_N48 + OK_L_N49 + OK_L_N50 + OK_L_N51 + OK_L_N52 + OK_L_N53 + OK_L_N54 + OK_L_N55 + OK_L_N56 + OK_L_N57 + OK_L_N58 + OK_L_N59 + OK_L_N60 + OK_L_N61 + OK_L_N62 + OK_L_N63 + OK_L_N64 + OK_L_N65 + OK_L_N66
+I B_OF <- 66
