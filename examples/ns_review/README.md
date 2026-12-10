@@ -720,3 +720,19 @@ Bound: NR79–NR86, links N39–N41, seals S181–S186. RULEBOOK v0+72.
 | found | `build.py` writes 3 key-row links, the live page has 8: drift of 5 (NR94, N43) | LIT (reported, not fixed) |
 
 ud0 PR #4 (stacked on #3). Chain 94/94 rows, 44/44 links; tamper on FD_NEW refused (NR88, N42, N44). Seals S187–S189. RULEBOOK v0+73.
+
+## v0+12 · 2026-12-10 · make build.py rebuild the live front door. Pre-registration
+
+**Correction to v0+11 (first principles, measured while pricing):** the drift is not "5 links". A scratch build differs from the live front door by **1,018 diff lines**, because the scratch folder lacked the build's own inputs: domain medallion PNGs, `witness.png`, `ada-portrait.jpg` and `dlw-chain.json` (sealed badges, chain head). From the root tree, without downloading content: 42 input files, 2.7 MB. The v0+11 row NR94 (5 links) stays LIT as a count of the key row only. It was never a count of all drift, and v0+11's text overstated it as "the" drift.
+
+**Plan:** fetch only those inputs into the sparse checkout, rebuild in a scratch copy, then classify every remaining difference.
+
+| call | statement (best guess) |
+|---|---|
+| D1 | with inputs present, what remains vs the live page is: the 5 key-row links, the build date, and possibly the chain head (if `dlw-chain.json` moved after the page was built). Nothing else. |
+| D2 | after adding the 5 links to the template, the build equals the live page except the build date (and the head, if D1 finds it moved) |
+| D3 known-bad | drop one of the 5 links from the patched template: the comparison fails and names that link |
+| D4 | `keepers.html` and `corpus.json` from the same build are compared with the live copies; drift reported, not fixed |
+
+**Stop rule:** if D1 finds differences in more than these places, I report the classes and do not patch the template.
+**Price:** about 2.7 MB fetched, no VM, about 15 calls.
