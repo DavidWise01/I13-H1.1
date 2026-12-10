@@ -1,0 +1,41 @@
+st5A: 4,333,499 [ok] (projected 4,300,000, 1.01x) spent 52,053,496
+5 A {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.0021634941672774577', 'E': '0.5547326383467974'}
+p5_1_fwd: 1,477,378 [ok] (projected 1,500,000, 0.98x) spent 53,530,874
+p5_1_inv: 2,154,693 [ok] (projected 2,200,000, 0.98x) spent 55,685,567
+STAGE 5A NNEG=0
+st5B: 4,334,129 [ok] (projected 4,300,000, 1.01x) spent 60,019,696
+5 B {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.004007292301676846', 'E': None}
+p5_2_fwd: 1,477,394 [ok] (projected 1,500,000, 0.98x) spent 61,497,090
+p5_2_inv: 2,154,695 [ok] (projected 2,200,000, 0.98x) spent 63,651,785
+STAGE 5B NNEG=0
+st6A: 4,339,176 [ok] (projected 4,300,000, 1.01x) spent 67,990,961
+6 A {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.003764285499187836', 'E': '0.5559284206262389'}
+p6_1_fwd: 1,477,416 [ok] (projected 1,500,000, 0.98x) spent 69,468,377
+p6_1_inv: 2,154,699 [ok] (projected 2,200,000, 0.98x) spent 71,623,076
+STAGE 6A NNEG=0
+st6B: 4,339,886 [ok] (projected 4,300,000, 1.01x) spent 75,962,962
+6 B {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.0051643691964283756', 'E': None}
+p6_2_fwd: 1,477,418 [ok] (projected 1,500,000, 0.98x) spent 77,440,380
+p6_2_inv: 2,154,701 [ok] (projected 2,200,000, 0.98x) spent 79,595,081
+STAGE 6B NNEG=0
+st7A: 4,344,851 [ok] (projected 4,300,000, 1.01x) spent 83,939,932
+7 A {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.004924231295561521', 'E': '0.5572306043426344'}
+p7_1_fwd: 1,477,444 [ok] (projected 1,500,000, 0.98x) spent 85,417,376
+p7_1_inv: 2,154,699 [ok] (projected 2,200,000, 0.98x) spent 87,572,075
+STAGE 7A NNEG=0
+st7B: 4,345,607 [ok] (projected 4,300,000, 1.01x) spent 91,917,682
+7 B {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.007711493538639536', 'E': None}
+p7_2_fwd: 1,477,450 [ok] (projected 1,500,000, 0.98x) spent 93,395,132
+p7_2_inv: 2,154,695 [ok] (projected 2,200,000, 0.98x) spent 95,549,827
+STAGE 7B NNEG=0
+st8A: 4,350,526 [ok] (projected 4,300,000, 1.01x) spent 99,900,353
+8 A {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.007464342483482045', 'E': '0.5586304246230172'}
+p8_1_fwd: 1,477,462 [ok] (projected 1,500,000, 0.98x) spent 101,377,815
+p8_1_inv: 2,154,693 [ok] (projected 2,200,000, 0.98x) spent 103,532,508
+STAGE 8A NNEG=0
+st8B: 4,351,341 [ok] (projected 4,300,000, 1.01x) spent 107,883,849
+8 B {'NNEG': '0', 'NMIN': '0', 'MARG': '-0.010629067644365331', 'E': None}
+p8_2_fwd: 1,477,482 [ok] (projected 1,500,000, 0.98x) spent 109,361,331
+p8_2_inv: 2,154,695 [ok] (projected 2,200,000, 0.98x) spent 111,516,026
+STAGE 8B NNEG=0
+STOP no negative through 8B

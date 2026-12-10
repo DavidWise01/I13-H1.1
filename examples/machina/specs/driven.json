@@ -1,5 +1,5 @@
 {
- "name": "driven thread (DV rows, v0)",
+ "name": "driven thread (DV rows, v0 to v0+1)",
  "rows": [
   "DV1",
   "DV2",
@@ -14,7 +14,25 @@
   "DV11",
   "DV12",
   "DV13",
-  "DV14"
+  "DV14",
+  "DV15",
+  "DV16",
+  "DV17",
+  "DV18",
+  "DV19",
+  "DV20",
+  "DV21",
+  "DV22",
+  "DV23",
+  "DV24",
+  "DV25",
+  "DV26",
+  "DV27",
+  "DV28",
+  "DV29",
+  "DV30",
+  "DV31",
+  "DV32"
  ],
  "sources": {
   "FR1": [
@@ -40,6 +58,13 @@
    "0.00594773",
    "0.0000001",
    "the forcing lowered stage 2B's margin by this much against fine_run"
+  ],
+  [
+   "D3L",
+   "V_DV15 - V_DV6",
+   "0.000235",
+   "0.00001",
+   "5A sits at the same time as 4B: a fresh psi raises it slightly, as every A-after-B pair does"
   ]
  ]
 }

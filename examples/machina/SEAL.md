@@ -516,3 +516,15 @@ S363 | ../driven/st4B.out | ck | 415013169 | driven v0
 S364 | ../driven/chain_v0.out | ck | 22193945 | driven v0
 S365 | ../driven/chain_v0_kb.out | ck | 22193058 | driven v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S366 | ../driven/st5A.out | ck | 455564627 | driven v0+1
+S367 | ../driven/st5B.out | ck | 31866323 | driven v0+1
+S368 | ../driven/st6A.out | ck | 496690038 | driven v0+1
+S369 | ../driven/st6B.out | ck | 877591594 | driven v0+1
+S370 | ../driven/st7A.out | ck | 321504976 | driven v0+1
+S371 | ../driven/st7B.out | ck | 708368146 | driven v0+1
+S372 | ../driven/st8A.out | ck | 32111113 | driven v0+1
+S373 | ../driven/st8B.out | ck | 810705281 | driven v0+1
+S374 | ../driven/chain_v1.out | ck | 88771720 | driven v0+1
+S375 | ../driven/chain_v1_kb.out | ck | 88677893 | driven v0+1
+<!-- /SEAL -->

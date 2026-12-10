@@ -14,4 +14,22 @@ DV11 | driven V4 step 4 stage A negatives | ../driven/st4A.out | NNEG | dg | 0 |
 DV12 | driven V4 step 4 stage B negatives | ../driven/st4B.out | NNEG | dg | 0 | LIT | driven v0
 DV13 | driven energy at the start of step 3 (forcing adds energy) | ../driven/st3A.out | E | dg | 0.552708 | LIT | driven v0
 DV14 | driven energy at the start of step 4 | ../driven/st4A.out | E | dg | 0.553654 | LIT | driven v0
+DV15 | driven v0+1 W1 step 5 stage A margin (forecast -0.0022, within 0.002) | ../driven/st5A.out | MARG | dg | -0.00216349 | LIT | driven v0+1
+DV16 | driven v0+1 W1 step 5 stage B margin (forecast -0.0045, within 0.002) | ../driven/st5B.out | MARG | dg | -0.00400729 | LIT | driven v0+1
+DV17 | driven v0+1 W1 step 6 stage A margin (forecast -0.0043, within 0.002) | ../driven/st6A.out | MARG | dg | -0.00376429 | LIT | driven v0+1
+DV18 | driven v0+1 W1 step 6 stage B margin (forecast -0.0066, within 0.002) | ../driven/st6B.out | MARG | dg | -0.00516437 | LIT | driven v0+1
+DV19 | driven v0+1 W1 step 7 stage A margin (forecast -0.0064, within 0.002) | ../driven/st7A.out | MARG | dg | -0.00492423 | LIT | driven v0+1
+DV20 | driven v0+1 W1 step 7 stage B margin (forecast -0.0087, within 0.002) | ../driven/st7B.out | MARG | dg | -0.00771149 | LIT | driven v0+1
+DV21 | driven v0+1 W1 step 8 stage A margin (forecast -0.0085, within 0.002) | ../driven/st8A.out | MARG | dg | -0.00746434 | LIT | driven v0+1
+DV22 | driven v0+1 W1 step 8 stage B margin (forecast -0.011, within 0.002) | ../driven/st8B.out | MARG | dg | -0.0106291 | LIT | driven v0+1
+DV23 | driven v0+1 W3 step 5 stage A negatives (the run stops at the first non-zero) | ../driven/st5A.out | NNEG | dg | 0 | LIT | driven v0+1
+DV24 | driven v0+1 W3 step 5 stage B negatives (the run stops at the first non-zero) | ../driven/st5B.out | NNEG | dg | 0 | LIT | driven v0+1
+DV25 | driven v0+1 W3 step 6 stage A negatives (the run stops at the first non-zero) | ../driven/st6A.out | NNEG | dg | 0 | LIT | driven v0+1
+DV26 | driven v0+1 W2 negatives after step 6 (called the first real negative by step 6) | ../driven/st6B.out | NNEG | dg | 0 | DEAD | driven v0+1
+DV27 | driven v0+1 W3 step 7 stage A negatives (the run stops at the first non-zero) | ../driven/st7A.out | NNEG | dg | 0 | LIT | driven v0+1
+DV28 | driven v0+1 W3 step 7 stage B negatives (the run stops at the first non-zero) | ../driven/st7B.out | NNEG | dg | 0 | LIT | driven v0+1
+DV29 | driven v0+1 W3 step 8 stage A negatives (the run stops at the first non-zero) | ../driven/st8A.out | NNEG | dg | 0 | LIT | driven v0+1
+DV30 | driven v0+1 W3 step 8 stage B negatives (the run stops at the first non-zero) | ../driven/st8B.out | NNEG | dg | 0 | LIT | driven v0+1
+DV31 | driven v0+1 step 5 stage A min G (exactly 0: nodes with G = 0 stay at 0) | ../driven/st5A.out | NMIN | dg | 0 | LIT | driven v0+1
+DV32 | driven v0+1 step 8 stage B min G (exactly 0: nodes with G = 0 stay at 0) | ../driven/st8B.out | NMIN | dg | 0 | LIT | driven v0+1
 <!-- /ROWS -->

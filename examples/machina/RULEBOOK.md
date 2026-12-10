@@ -579,3 +579,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **"The first step is the tightest" holds only while the flow decays.** Growing the meridional vorticity at rate 0.45 turned fine_run's rising margin (+0.003 per dt) into a falling one (−0.003 per dt). The gauge crossed zero at stage 3B, as forecast from fine_run's own numbers. In a driven run, the gauge has to be read every stage.
 - **A negative margin is a warning, not a failure.** Three stages ran with a negative margin and produced 0 negatives. The bound is sufficient, not necessary.
 - **Read prior.py's output before writing it into the record.** I wrote "0 hits" in the pre-registration before the command had printed. The real output had 14 hits. The correction was appended before any run.
+
+## v0+105 (2026-12-10), from driven v0+1
+- **Count time in steps, not stages.** Stage B of step n and stage A of step n+1 use the same moment's state. My first run-on forecast treated each half-step as a full dt and doubled the slope. The corrected forecast held within 0.002 at all 8 stages.
+- **The positivity margin can be very conservative.** Ten half-steps ran with it negative, down to −0.0106, and produced 0 negatives. The margin is a worst case over every node, including nodes with no swirl, where minmod keeps G exactly 0. A margin restricted to nodes that can actually undershoot is the sharper gauge, untested here.
+- **A stop-on-event run needs a lower bound stated for when the event never comes.** Here: lead > 10 half-steps, with W2 DEAD.

@@ -86,3 +86,27 @@ Bound: DV1–DV14, links D1L–D2L.
 **prior.py:** "lead time" → 0 hits; "first real negative" → 0 hits. Both read before this line was written.
 
 **Price:** about 15.9M per step, up to 63.6M for 4 steps; stop 118M cumulative. It stops early on the first negative.
+
+### v0+1 results · 2026-12-10
+
+| stage | 5A | 5B | 6A | 6B | 7A | 7B | 8A | 8B |
+|---|---|---|---|---|---|---|---|---|
+| corrected forecast | −0.0022 | −0.0045 | −0.0043 | −0.0066 | −0.0064 | −0.0087 | −0.0085 | −0.011 |
+| **measured margin** | **−0.00216** | **−0.00401** | **−0.00376** | **−0.00516** | **−0.00492** | **−0.00771** | **−0.00746** | **−0.01063** |
+| negative nodes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| call | measured | stamp |
+|---|---|---|
+| W1 margins within ±0.002 of the corrected forecast | 8 of 8; largest gap 0.0015, at 7A (DV15–DV22) | LIT |
+| W2 first real negative by step 6 | **none through 8B** (DV26 records step 6's 0) | **DEAD** |
+| W3 known-bad: no negative while the margin is ≥ 0 | not tested here (every margin was negative); 0 negatives at all 8 stages (DV23–DV30) | LIT (vacuous for the ≥ 0 part) |
+| lead | **more than 10 half-steps** (4A to 8B, all after the first negative margin at 3B, with 0 negatives) | lower bound |
+
+**What it means:**
+- The gauge's warning came at least 10 half-steps early here, with the margin reaching −0.0106. The bound is far more conservative than I guessed.
+- **A likely reason, not yet tested:** min G stays *exactly* 0 at every stage (DV31, DV32). Nodes with G = 0 and flat surroundings stay exactly 0 under minmod, because both slopes are zero. The margin, though, takes its worst case over **every** node, including nodes where there is no swirl to undershoot. If the worst node sits in the swirl-free region, the margin can go negative where nothing can happen.
+- The 5A-after-4B rise is +0.000235 (link D3L), the same fresh-ψ step up seen at every A-after-B pair.
+
+**Spend this block:** 63,796,029 steps against 63.6M (1.003×); the thread total is 111,516,026 (dv_ledger.json, stop raised to 118M on the record). Sealed S366–S375 in 5 programs.
+
+Bound: DV15–DV32 (1 DEAD), link D3L.

@@ -4,7 +4,7 @@ fine_run.py kb (marg at DT 0.02 from the final psi). Every program goes through 
 import sys,json,os,re
 sys.path.insert(0,'../ring_wide'); sys.path.insert(0,'../machina'); import wide; from wide import arr,outs,rd; from launch import Ledger
 M,NZ=15,64; MN=M*NZ; DT=0.0166
-LG=Ledger('dv_ledger.json',52.0e6,1.0e6)
+LG=Ledger('dv_ledger.json',118.0e6,1.0e6)
 PRICE=json.load(open('price.json')) if os.path.exists('price.json') else {'stA':4.3e6,'stB':4.3e6,'fwd':1.5e6,'inv':2.2e6,'kb':0.35e6,'diag':1.0e6}
 NNEG='def nneg(I N, I k, I c, I m) { if k >= MN { -> [c, m] } I v <- N[MN + k]  I cc2 <- c  if v < 0 { cc2 <- c + 1 } -> nneg(N, k + 1, cc2, mn(m, v)) }\n'
 OLDW='O[k] <- (0 - ja(P, 0, X, 0, i, j) + ja(X, MN, GQ, 0, i, j)) / s + NU * e2w(X, i, j) / (s * s)'
