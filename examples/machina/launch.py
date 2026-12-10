@@ -10,7 +10,9 @@ RUN OK with a count only on success; errors print error[E....]. E05xx is runtime
 projection, record kind 'unmeasured', set the ledger amber (launches allowed; every summary says how many estimates it
 holds; cleared by reprice). Any other error code is compile-time (no step ran): charge 0, kind 'compile-error'.
 v0+3 (2026-12-10, runner_steps): a runner that prints 'RUN ERROR · N step(s)' (the i13-h1.1 change in review) has measured
-its crash: charge N, kind 'runtime-error', ledger stays green. Without that line, v0+2's rules apply unchanged."""
+its crash: charge N, kind 'runtime-error', ledger stays green. Without that line, v0+2's rules apply unchanged.
+v0+4 (2026-12-10, ns_close v0+1): Ledger(..., test=True) marks a ledger built to test the gate: it writes "test": true, and
+spend totals leave it out of real spend (reported apart). Default test=False writes no key, so ordinary ledgers are unchanged."""
 import json,os,re,subprocess,sys
 I13='/home/claude/i13-h1.1/target/release/i13'
 def classify(out,projected):
@@ -23,9 +25,10 @@ def classify(out,projected):
     if codes and not any(c.startswith('05') for c in codes): return 'compile-error',0
     return 'unmeasured',int(round(projected))
 class Ledger:
-    def __init__(s,path,stop,guard,cap=7.0e6):
+    def __init__(s,path,stop,guard,cap=7.0e6,test=False):
         s.path,s.stop,s.guard,s.cap=path,stop,guard,cap
         s.d=json.load(open(path)) if os.path.exists(path) else {'spent':0,'runs':[]}
+        if test: s.d['test']=True
     def save(s): json.dump(s.d,open(s.path,'w'),indent=1)
     def check(s,stem):
         r=[x for x in s.d['runs'] if x[0]==stem][-1]; why=[]

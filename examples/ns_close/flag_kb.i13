@@ -1,0 +1,10 @@
+// ns_close v0+1 flag_kb: ledger sums split by the test flag (unflagged: leak_scale/kb.json); literals listed in DERIVED.md
+I REALCH <- 37790503
+I EST_REAL <- 175000
+I MEAS_REAL <- REALCH - EST_REAL
+I TESTCH <- 469027
+I TESTMEAS <- 1027
+I MEAS_GRAND <- MEAS_REAL + TESTMEAS
+I CH_GRAND <- REALCH + TESTCH
+I V0_MEAS <- 36854625
+I DIFF_V0 <- MEAS_GRAND - V0_MEAS

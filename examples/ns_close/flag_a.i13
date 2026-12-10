@@ -1,0 +1,10 @@
+// ns_close v0+1 flag_a: ledger sums split by the test flag; literals listed in DERIVED.md
+I REALCH <- 37028596
+I EST_REAL <- 175000
+I MEAS_REAL <- REALCH - EST_REAL
+I TESTCH <- 1230934
+I TESTMEAS <- 1029
+I MEAS_GRAND <- MEAS_REAL + TESTMEAS
+I CH_GRAND <- REALCH + TESTCH
+I V0_MEAS <- 36854625
+I DIFF_V0 <- MEAS_GRAND - V0_MEAS

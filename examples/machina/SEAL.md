@@ -375,3 +375,11 @@ S256 | ../ns_close/kb2_check.out | ck | 395843 | ns_close v0
 S257 | ../ns_close/chain_v0.out | ck | 108116433 | ns_close v0
 S258 | ../ns_close/chain_v0_kb.out | ck | 108208238 | ns_close v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S259 | ../ns_close/f1.out | ck | 517814 | ns_close v0+1
+S260 | ../ns_close/f2.out | ck | 561767 | ns_close v0+1
+S261 | ../ns_close/flag_a.out | ck | 1389112 | ns_close v0+1
+S262 | ../ns_close/flag_kb.out | ck | 1433117 | ns_close v0+1
+S263 | ../ns_close/chain_v1.out | ck | 199773393 | ns_close v0+1
+S264 | ../ns_close/chain_v1_kb.out | ck | 202505466 | ns_close v0+1
+<!-- /SEAL -->

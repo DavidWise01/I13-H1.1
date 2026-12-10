@@ -1,0 +1,6 @@
+F2_SAME = 24
+F2_OF = 25
+// changed: ['ns_close/close_ledger.json']
+F2_CHANGED_IS_CLOSE = 1
+F2_PREFIX_KEPT = 1
+F2_APPENDED = 2

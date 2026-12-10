@@ -225,3 +225,6 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | NC1–NC44 closing status page | ns_close: status_build.py reads the five review threads' BOUND pages and every ledger .json in their folders (spent, replayed, unmeasured and estimate-leaving corrections) into status.i13 as literals; totals, splits and gaps summed in I-13 (status4.out); status_check.py checks STATUS.md's 38 citations | none | ns_close N1–N7 |
 | `status.i13` (ns_close) | 61 | 16907004 | upwind_order/README.md line 374 (closing spend line) | exact |
 | `status.i13` (ns_close) | 62 | 37029619 | ns_close/README.md v0 pre-registration, call C2 | exact |
+| NC45–NC58 test-ledger flag | ns_close v0+1: launch.py v0+4 test=True tried on two throwaway ledgers (f1.out); sha256 of the 25 non-test ledgers before/after (f2.out); status_flag.py reads every ledger in the five review threads, splits by its "test" flag, sums in I-13 (flag_a.out; flag_kb.out with kb.json read as unflagged) | none | ns_close N8–N12 |
+| `flag_a.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |
+| `flag_kb.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |

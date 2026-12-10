@@ -74,3 +74,16 @@ psi_mms, visc_mms, helicity, wake, circulation, casimir, ball_line, two_ring and
 ## What this page can't see
 
 Tool calls and wall-clock cost are in no ledger. This page also can't tell whether a LIT call was well chosen, only that it held.
+
+## v0+1 (appended): spend split by each ledger's own test flag
+
+From `launch.py` v0+4 onwards, a ledger built to test the launcher carries `"test": true`. Four do: leak_scale's `good.json` and `kb.json`, upwind_order's `g2.json` and runner_steps' `s5.json`. The real-side total now comes from the flag alone.
+
+| measure | steps |
+|---|---|
+| real ledgers, charged | 37,028,596 (NC50) |
+| of which a crash estimate still read from a note (uo2, made before pull request #67) | 175,000 (NC51) |
+| real ledgers, measured | 36,853,596 (NC52) |
+| test ledgers, charged | 1,230,934 (NC53) |
+| test ledgers, measured | 1,029 (NC54) |
+| **grand measured** | **36,854,625** (NC55), the same as above; difference 0 (NC56) |

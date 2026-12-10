@@ -7,5 +7,6 @@
    3000,
    "runtime-error"
   ]
- ]
+ ],
+ "test": true
 }

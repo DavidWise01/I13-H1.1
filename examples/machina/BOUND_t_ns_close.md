@@ -44,4 +44,18 @@ NC41 | ns_close C5 cited numbers that mismatch their row (must be 0) | ../ns_clo
 NC42 | ns_close cited numbers checked | ../ns_close/status_check.out | NUMBERS_CHECKED | dg | 38 | LIT | ns_close v0
 NC43 | ns_close C4 known-bad: planted upwind_order spend 16723006 mismatches (must be 1) | ../ns_close/kb_check.out | MISMATCHES | dg | 1 | LIT | ns_close v0
 NC44 | ns_close known-bad 2: UO16 reason stripped leaves DEAD listed at (must be 18) | ../ns_close/kb2_check.out | DEAD_LISTED | dg | 18 | LIT | ns_close v0
+NC45 | ns_close v0+1 F1 Ledger(test=True) writes the test flag | ../ns_close/f1.out | F1_TEST_FLAG | dg | 1 | LIT | ns_close v0+1
+NC46 | ns_close v0+1 F1 default Ledger writes no test key (must be 0) | ../ns_close/f1.out | F1_PLAIN_HAS_KEY | dg | 0 | LIT | ns_close v0+1
+NC47 | ns_close v0+1 F2 non-test ledgers byte-identical (called 25 of 25) | ../ns_close/f2.out | F2_SAME | dg | 24 | DEAD | ns_close v0+1
+NC48 | ns_close v0+1 F2 the one changed ledger is ns_close close_ledger.json (this turn appends to it) | ../ns_close/f2.out | F2_CHANGED_IS_CLOSE | dg | 1 | LIT | ns_close v0+1
+NC49 | ns_close v0+1 F2 close_ledger.json old runs kept as a prefix (append-only) | ../ns_close/f2.out | F2_PREFIX_KEPT | dg | 1 | LIT | ns_close v0+1
+NC50 | ns_close v0+1 F3 real charged spend from the flag alone (called 37028596) | ../ns_close/flag_a.out | REALCH | dg | 37028596 | LIT | ns_close v0+1
+NC51 | ns_close v0+1 real-side estimate still read from a note (uo2 crash before PR 67) | ../ns_close/flag_a.out | EST_REAL | dg | 175000 | LIT | ns_close v0+1
+NC52 | ns_close v0+1 real measured spend (called 36853596) | ../ns_close/flag_a.out | MEAS_REAL | dg | 36853596 | LIT | ns_close v0+1
+NC53 | ns_close v0+1 F4 test ledgers charged (called 1230934) | ../ns_close/flag_a.out | TESTCH | dg | 1230934 | LIT | ns_close v0+1
+NC54 | ns_close v0+1 F4 test ledgers measured steps (called 1029) | ../ns_close/flag_a.out | TESTMEAS | dg | 1029 | LIT | ns_close v0+1
+NC55 | ns_close v0+1 F4 grand measured (called 36854625 as v0) | ../ns_close/flag_a.out | MEAS_GRAND | dg | 36854625 | LIT | ns_close v0+1
+NC56 | ns_close v0+1 F4 grand measured less v0 measured (must be 0) | ../ns_close/flag_a.out | DIFF_V0 | dg | 0 | LIT | ns_close v0+1
+NC57 | ns_close v0+1 F5 known-bad real charged with kb.json unflagged | ../ns_close/flag_kb.out | REALCH | dg | 37790503 | LIT | ns_close v0+1
+NC58 | ns_close v0+1 F5 known-bad grand measured drift from v0 (must be nonzero) | ../ns_close/flag_kb.out | DIFF_V0 | dg | 761905 | LIT | ns_close v0+1
 <!-- /ROWS -->

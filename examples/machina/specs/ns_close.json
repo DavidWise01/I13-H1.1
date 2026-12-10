@@ -1,5 +1,5 @@
 {
- "name": "ns_close thread (NC rows, v0: closing status page of the NS review)",
+ "name": "ns_close thread (NC rows, v0 to v0+1)",
  "rows": [
   "NC1",
   "NC2",
@@ -44,7 +44,21 @@
   "NC41",
   "NC42",
   "NC43",
-  "NC44"
+  "NC44",
+  "NC45",
+  "NC46",
+  "NC47",
+  "NC48",
+  "NC49",
+  "NC50",
+  "NC51",
+  "NC52",
+  "NC53",
+  "NC54",
+  "NC55",
+  "NC56",
+  "NC57",
+  "NC58"
  ],
  "sources": {
   "CHKD": [
@@ -53,7 +67,8 @@
   ]
  },
  "consts": {
-  "UOC": "16907004"
+  "UOC": "16907004",
+  "C2": "37029619"
  },
  "links": [
   [
@@ -104,6 +119,41 @@
    "0",
    "0",
    "C2 miss = replays + g2.json + two 2-step tests"
+  ],
+  [
+   "N8",
+   "V_NC57 - V_NC50 - 761907",
+   "0",
+   "0",
+   "unflagging kb.json moves exactly its spent"
+  ],
+  [
+   "N9",
+   "V_NC55 - V_NC33",
+   "0",
+   "0",
+   "grand measured by flag equals v0's measured by notes"
+  ],
+  [
+   "N10",
+   "V_NC52 + V_NC54 - V_NC55",
+   "0",
+   "0",
+   "real measured + test measured = grand"
+  ],
+  [
+   "N11",
+   "V_NC50 + V_NC53 - V_NC29",
+   "0",
+   "0",
+   "real + test charged = ledger total"
+  ],
+  [
+   "N12",
+   "V_NC50 - K_C2 + 1023",
+   "0",
+   "0",
+   "flag-only real total = C2's dead forecast less s5"
   ]
  ]
 }

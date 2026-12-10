@@ -1,0 +1,4 @@
+f1a: 4 [ok] (projected 50, 0.08x) spent 4
+f1b: 4 [ok] (projected 50, 0.08x) spent 4
+F1_TEST_FLAG = 1
+F1_PLAIN_HAS_KEY = 0

@@ -95,3 +95,21 @@ Bound: NC1–NC44 (1 DEAD), links N1–N7 (7/7), known-bad caught (OK_NC40, OK_L
 **prior.py "test ledger":** the only hit is this thread's v0. The flag is new.
 
 **Price:** three tiny I-13 programs, about 900 steps in total; stop 3,000.
+
+### v0+1 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| F1 `test=True` writes the flag; the default writes no key | 1 / 0 (NC45, NC46) | LIT |
+| F2 25 of 25 non-test ledgers byte-identical | **24 of 25** (NC47). The one change is this thread's own `close_ledger.json`, which gained the 2 runs of this check, with old runs kept as a prefix (NC48, NC49) | **DEAD** as called, append-only in fact |
+| F3 real charged from the flag alone, 37,028,596 | 37,028,596 (NC50) = C2's dead forecast − 1,023 (link N12) | LIT |
+| F4 test charged 1,230,934, measured 1,029; grand measured 36,854,625 | exact on all three (NC53–NC56); real measured 36,853,596 (NC52) | LIT |
+| F5 known-bad: `kb.json` read as unflagged | real charged jumps exactly 761,907 (link N8); grand measured drifts 761,905 from v0, so it makes noise (NC58) | LIT |
+
+**The edits:** `launch.py` v0+4 gains `test=` (default off). Four ledgers gained one key each, `"test": true`, and nothing else in them changed (git diff: 1 line per file plus the comma). F1's throwaway ledgers were deleted after the run; f1.out keeps the result. STATUS.md has a v0+1 section, and its checker still passes (45 cited numbers, 0 mismatches, status_check_v1.out).
+
+**Still read from a note:** uo2's 175,000 crash estimate (NC51). It disappears from future totals only in the sense that no new ones arise once pull request #67 is merged.
+
+Thread spend this block: 60 VM steps (f1 4 + 4, flag_a 26, flag_kb 26).
+
+Bound: NC45–NC58 (1 DEAD), links N8–N12 (12/12 in the chain), known-bad caught (OK_NC50, OK_L_N8, OK_L_N11, OK_L_N12), seals S259–S264. RULEBOOK v0+92.
