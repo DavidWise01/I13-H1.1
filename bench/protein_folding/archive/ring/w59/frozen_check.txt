@@ -1,0 +1,8 @@
+0 core moved 0 tail moved 1
+1 core moved 0 tail moved 2
+2 core moved 0 tail moved 2
+3 core moved 0 tail moved 1
+4 core moved 0 tail moved 6
+5 core moved 0 tail moved 2
+6 core moved 0 tail moved 8
+7 core moved 0 tail moved 7

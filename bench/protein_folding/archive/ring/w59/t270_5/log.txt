@@ -1,0 +1,25 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A seed 2250000
+codons (tries/accepted/better/no-change): U pull 50002497/70983/419/0 | C pull@H 49994070/2938/433/0 | A regrow 50009927/120934/1668/6225169 | G regrow@H 49997089/96435/1649/6688615
+thread 0: start -270 best -270 | 200003584 tries, 291290 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 18346914
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w59/t270_5/hot.json + archive/ring/w59/t270_5/hot.line
+TRIP-LOG: hot snapshot scores in order: 270 270 270 270 270 270 270 270 270 269 270 269 270 270 269 268 267 268 269 269 
+TRIP-LOG: hot leg lowest snapshot score 267
+TRIP-LOG: last snapshot archive/ring/w59/t270_5/snaps/snap19.json (score 269)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w59/t270_5/snaps/snap13.json (score 270; 2 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+codons (tries/accepted/better/no-change): U pull 29997568/38240/0/0 | C pull@H 30005455/0/0/0 | A regrow 29993487/69158/0/3755994 | G regrow@H 30004001/54766/0/4051641
+thread 0: start -270 best -270 | 120000512 tries, 162164 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 11111624
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w59/t270_5/cool.json + archive/ring/w59/t270_5/cool.line
+TRIP-LOG: warmed from archive/ring/w59/t270_5/cool.json (score 270)
+codons (tries/accepted/better/no-change): U pull 224993681/169731/2506/0 | C pull@H 224989293/14657/3007/0 | A regrow 225021939/1282515/25342/30027154 | G regrow@H 224996878/1144895/23866/32712812
+thread 0: start -270 best -270 | 900001792 tries, 2611798 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 80897501
+thread 0: best after leaving the start -268 -> archive/ring/w59/t270_5/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w59/t270_5/warm.json + archive/ring/w59/t270_5/warm.line
+TRIP-LOG: end archive/ring/w59/t270_5/warm.json family 270:270-A

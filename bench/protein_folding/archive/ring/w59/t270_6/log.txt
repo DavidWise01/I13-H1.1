@@ -1,0 +1,25 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A seed 2260000
+codons (tries/accepted/better/no-change): U pull 49988897/70487/279/0 | C pull@H 50003537/740/218/0 | A regrow 50008207/123439/1082/6245778 | G regrow@H 50002942/98184/1009/6727884
+thread 0: start -270 best -270 | 200003584 tries, 292850 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 18487907
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w59/t270_6/hot.json + archive/ring/w59/t270_6/hot.line
+TRIP-LOG: hot snapshot scores in order: 269 270 269 270 270 269 270 270 270 270 270 270 270 270 268 270 270 270 270 270 
+TRIP-LOG: hot leg lowest snapshot score 268
+TRIP-LOG: last snapshot archive/ring/w59/t270_6/snaps/snap19.json (score 270)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w59/t270_6/snaps/snap19.json (score 270; 8 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+codons (tries/accepted/better/no-change): U pull 30003735/38802/0/0 | C pull@H 29997872/0/0/0 | A regrow 29998392/69320/0/3761381 | G regrow@H 30000512/54508/0/4047843
+thread 0: start -270 best -270 | 120000512 tries, 162630 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 11108929
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w59/t270_6/cool.json + archive/ring/w59/t270_6/cool.line
+TRIP-LOG: warmed from archive/ring/w59/t270_6/cool.json (score 270)
+codons (tries/accepted/better/no-change): U pull 225009492/258538/4873/0 | C pull@H 225001014/32534/5708/0 | A regrow 224993130/779895/21490/29624792 | G regrow@H 224998155/655698/19075/31852881
+thread 0: start -270 best -270 | 900001792 tries, 1726665 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 81275030
+thread 0: best after leaving the start -270 -> archive/ring/w59/t270_6/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w59/t270_6/warm.json + archive/ring/w59/t270_6/warm.line
+TRIP-LOG: end archive/ring/w59/t270_6/warm.json family 270:270-A

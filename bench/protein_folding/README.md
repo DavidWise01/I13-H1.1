@@ -4053,3 +4053,37 @@ Calls committed before any run (`archive/ring/w58_calls.md`, b9808e3). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35). The 270-A island (35 folds) and every 269 family return to themselves under hot 200M / best snapshot / cool / warm.
 
 **LEDGER v0+159:** about 32 calls (16 waits). Runner: 8 trips at 200M (1.22B each) + 4 cool+warm legs (1.02B each) ≈ 13.8 billion tries, plus the part of two warm legs redone after the restart up to the 300M checkpoint (nothing before it). Region analysis: 48 folds. Referee: none new (no new folds).
+
+---
+## v0+160 (2026-12-10): core and tail swap freely; the score is set by the tail alone; the tail-only search barely moves
+
+Calls committed before any run (`archive/ring/w59_calls.md`, 464ea3a). **Scored: (T) "beats 270" correctly unlikely (none); "all 8 end at 269+" HELD (8 × 270) [LIT]; "a NEW 270 family" MISSED [DEAD]. (W) "tail-only windows of 15-16 find a gain" MISSED (0) [DEAD].**
+
+### Graft test — `archive/ring/w59/graft.py` [LIT]
+- For each 269 family, the 270 was slid onto the 269's core (the slide with the fewest core beads in different cells, 14–55 beads still different), and the two halves exchanged at bead 210.
+- **14 of 14 hybrids are legal (no overlaps, bond 209–210 intact). Every 269 core + the 270's tail scores 270; the 270's core + every 269 tail scores 269.** The seven new 270s were refereed LEGAL 270 by the house-language judge (all fall in 270-A). Kept as `w59/graft_*.json`.
+- So the 90-bead tail carries the whole difference, and any of the known cores accepts any of the known tails.
+
+### Per-bead tail hugs — `archive/ring/w59/tailbeads.py` [LIT]
+- Beads 0–209: 357 hug ends in the 270 and in every 269 (mean 357.0). Beads 210–299: 183 vs 181.0.
+- The 270's tail gives a fourth hug to beads 284, 262, 240 and 242 (each beaten by 9, 11, 8 and 10 of the 13 269s), and pays at bead 290 (1 hug vs 3.15) and bead 226 (2 vs 3.38).
+
+### New tools [LIT]
+- **Runner v0+34 `--freeze LO HI`:** only beads LO..HI may move; any other move is refused before it is applied. Test: 20M hot tries with `--freeze 210 299` moved 0 core beads; without it, 22–31.
+- **`windows_any` v0.6 `BEAD_LO`/`BEAD_HI`:** windows restricted to a bead range. Known-bad `known_bad/r270_tail_dent.json` (the 270 dented at tail beads 233 and 250, 270 → 264): tail-only stream 2–10 repaired it to 268; core-only found 0.
+- **`post_prions.py` v0+3:** refuses an ad number already on the remote rack (known-bad: a copy posted as 361 was refused, naming the ad that holds 361); a failed push now undoes the local commit and stops [AMBER: that path not exercised].
+
+### (T) Eight tail-only trips from the 270 (`--freeze 210 299`, 200M hot, best snapshot)
+- All eight ended at 270 in 270-A. **Core beads moved: 0 in all eight. Tail beads moved: 1–8.** 81 million moves were refused by the freeze in one trip alone. With the core held, the tail hardly changes: the hot legs dipped to 267–269 and came straight back to (nearly) the same tail.
+- A first launch of this batch ran unfrozen (the script read FREEZE once at start); caught from the process list before any trip finished, killed, fixed (FREEZE read at call time), relaunched.
+
+### (W) Tail-only polish of the 270, windows of 15 and 16 beads (after the trips)
+- Known-bad first: tail-dent 264 → 268. The 270: **gain 0** at 15 (128 million re-threadings, 75 windows) and 16 (318 million, 74 windows); both runs completed.
+
+### Read [AMBER]
+- The core is interchangeable and the tail decides the score, but the record's tail is locally tight: every window up to 16 beads inside it is already optimal, and a frozen-core annealer cannot move it more than 8 beads.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35).
+
+**LEDGER v0+160:** about 34 calls (10 waits). Runner: 8 frozen trips (1.22B tries each ≈ 9.8 billion) + one aborted unfrozen launch (a few seconds). Polisher: 446 million tail re-threadings + known-bad checks. Graft + per-bead analysis: 13 folds. Referee ×7. **Waste:** the unfrozen launch.
