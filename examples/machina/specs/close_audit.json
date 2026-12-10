@@ -1,5 +1,5 @@
 {
- "name": "close_audit thread (CA rows, v0 to v0+2)",
+ "name": "close_audit thread (CA rows, v0 to v0+3, closed)",
  "rows": [
   "CA1",
   "CA2",
@@ -29,7 +29,15 @@
   "CA26",
   "CA27",
   "CA28",
-  "CA29"
+  "CA29",
+  "CA30",
+  "CA31",
+  "CA32",
+  "CA33",
+  "CA34",
+  "CA35",
+  "CA36",
+  "CA37"
  ],
  "sources": {
   "ALL": [
@@ -123,6 +131,27 @@
    "0",
    "0",
    "planted and clean inspection runs cost the same"
+  ],
+  [
+   "A11L",
+   "V_CA30 - V_CA31",
+   "0",
+   "0",
+   "every staged-mode check passes"
+  ],
+  [
+   "A12L",
+   "V_CA33 - V_CA34",
+   "0",
+   "0",
+   "the refused commit left HEAD where it was"
+  ],
+  [
+   "A13L",
+   "V_CA37 - V_CA31 - 1",
+   "0",
+   "0",
+   "closing this thread adds exactly one passing thread"
   ]
  ]
 }

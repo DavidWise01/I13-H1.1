@@ -467,3 +467,11 @@ S328 | ../close_audit/d5.out | ck | 1089208 | close_audit v0+2
 S329 | ../close_audit/chain_v2.out | ck | 53300621 | close_audit v0+2
 S330 | ../close_audit/chain_v2_kb.out | ck | 53299266 | close_audit v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S331 | ../close_audit/e1.out | ck | 59610 | close_audit v0+3
+S332 | ../close_audit/e2.out | ck | 1965312 | close_audit v0+3
+S333 | ../close_audit/e3.out | ck | 4378583 | close_audit v0+3
+S334 | ../close_audit/e5.out | ck | 59647 | close_audit v0+3
+S335 | ../close_audit/chain_v3.out | ck | 83748547 | close_audit v0+3
+S336 | ../close_audit/chain_v3_kb.out | ck | 83745125 | close_audit v0+3
+<!-- /SEAL -->

@@ -1,10 +1,12 @@
 r"""closing_check (fine_step v0+2, 2026-12-10): check a thread's closing table against its bound page.
-Usage: python3 closing_check.py THREAD [README]. The closing section is everything from the LAST line starting '## Closing table' to the end (v0+1; v0 read the first).
+Usage: python3 closing_check.py THREAD [README] [BOUND_PAGE]. The closing section is everything from the LAST line starting '## Closing table' to the end (v0+1; v0 read the first).
 Exit 0 only if every DEAD row id on BOUND_t_<thread>.md appears there as '- ID: <reason of 20+ chars>' and the section's line
 '**Stamps:** R rows, L LIT, A AMBER, D DEAD' matches the page. Text check only; prints KEY = value lines."""
 import re,sys,os
 th=sys.argv[1]; rd=sys.argv[2] if len(sys.argv)>2 else f'../{th}/README.md'
-rows=[[x.strip() for x in l.split('|')] for l in open(f'BOUND_t_{th}.md')]
+# v0+2 (close_audit v0+3): optional third argument, the bound page to read (closing_gate --staged passes the index copy)
+bp=sys.argv[3] if len(sys.argv)>3 else f'BOUND_t_{th}.md'
+rows=[[x.strip() for x in l.split('|')] for l in open(bp)]
 rows=[p for p in rows if len(p)==8 and re.match(r'[A-Z]+\d+$',p[0])]
 c={s:sum(p[6]==s for p in rows) for s in ('LIT','AMBER','DEAD')}
 # v0+1 (close_audit): read the LAST closing section, so an appended standard block wins

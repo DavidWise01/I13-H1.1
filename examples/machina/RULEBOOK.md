@@ -562,3 +562,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A trigger should match the structure the check reads, not a word that also appears in prose.** "Contains `## Closing table`" would have refused close_audit, an open thread whose pre-registration quotes the heading. A line that *starts* with the heading matched exactly the 7 closed threads.
 - **After editing the inspection itself, reseal before testing it.** `bound_guard4.py` seals its own file (SEAL_META M16), so the first planted run failed twice, and only one failure was the one under test. Run `reseal_meta.py`, then test, so the known-bad fails for one reason only.
 - **A direct inspection run costs more when the inspection file changed** (237,273 steps against 51,146): it re-checks its own seal. Price from a run with the same files changed.
+
+## v0+101 (2026-12-10), from close_audit v0+3
+- **A pre-commit check reads the index, not the working tree.** The commit records the staged bytes. With a bad copy staged and a good working tree, the working-tree mode passed it (E2) and the index mode refused the real commit (E3). `closing_gate.py --staged` uses `git show :path` for the README and the bound page.
+- **When quoting a reason, quote the result, not the forecast.** Pre-registered calls often contain the word DEAD ("every DEAD id …"), so an extractor that takes the first line naming the label and DEAD can quote the call instead of its verdict. Restrict extraction to result-table lines, and read every quoted line once before committing.

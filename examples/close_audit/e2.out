@@ -1,0 +1,6 @@
+// close_audit v0+3 E2: index holds ns_review README without NR44's reason; working tree restored to the good file. Old gate mode (working tree):
+// TRIGGERED = 1
+// PASSED = 1
+// REFUSED = 0
+OLD_MODE_EXIT = 0
+OLD_MODE_TRIGGERED = 1

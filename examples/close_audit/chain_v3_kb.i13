@@ -1,0 +1,162 @@
+// chain_tool: close_audit thread (CA rows, v0 to v0+3, closed) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_CA1 <- 0
+I B_CA1 <- 0
+I OK_CA1 <- ok(V_CA1, B_CA1, 0.5)
+I V_CA2 <- 0
+I B_CA2 <- 0
+I OK_CA2 <- ok(V_CA2, B_CA2, 0.5)
+I V_CA3 <- 0
+I B_CA3 <- 0
+I OK_CA3 <- ok(V_CA3, B_CA3, 0.5)
+I V_CA4 <- 0
+I B_CA4 <- 0
+I OK_CA4 <- ok(V_CA4, B_CA4, 0.5)
+I V_CA5 <- 0
+I B_CA5 <- 0
+I OK_CA5 <- ok(V_CA5, B_CA5, 0.5)
+I V_CA6 <- 0
+I B_CA6 <- 0
+I OK_CA6 <- ok(V_CA6, B_CA6, 0.5)
+I V_CA7 <- 9
+I B_CA7 <- 9
+I OK_CA7 <- ok(V_CA7, B_CA7, 0.5)
+I V_CA8 <- 19
+I B_CA8 <- 19
+I OK_CA8 <- ok(V_CA8, B_CA8, 0.5)
+I V_CA9 <- 21
+I B_CA9 <- 21
+I OK_CA9 <- ok(V_CA9, B_CA9, 0.5)
+I V_CA10 <- 0
+I B_CA10 <- 0
+I OK_CA10 <- ok(V_CA10, B_CA10, 0.5)
+I V_CA11 <- 0
+I B_CA11 <- 0
+I OK_CA11 <- ok(V_CA11, B_CA11, 0.5)
+I V_CA12 <- 7
+I B_CA12 <- 7
+I OK_CA12 <- ok(V_CA12, B_CA12, 0.5)
+I V_CA13 <- 0
+I B_CA13 <- 0
+I OK_CA13 <- ok(V_CA13, B_CA13, 0.5)
+I V_CA14 <- 63
+I B_CA14 <- 63
+I OK_CA14 <- ok(V_CA14, B_CA14, 0.5)
+I V_CA15 <- 9
+I B_CA15 <- 9
+I OK_CA15 <- ok(V_CA15, B_CA15, 0.5)
+I V_CA16 <- 1
+I B_CA16 <- 1
+I OK_CA16 <- ok(V_CA16, B_CA16, 0.5)
+I V_CA17 <- 21
+I B_CA17 <- 21
+I OK_CA17 <- ok(V_CA17, B_CA17, 0.5)
+I V_CA18 <- 21
+I B_CA18 <- 21
+I OK_CA18 <- ok(V_CA18, B_CA18, 0.5)
+I V_CA19 <- 7
+I B_CA19 <- 7
+I OK_CA19 <- ok(V_CA19, B_CA19, 0.5)
+I V_CA20 <- 7
+I B_CA20 <- 7
+I OK_CA20 <- ok(V_CA20, B_CA20, 0.5)
+I V_CA21 <- 1
+I B_CA21 <- 1
+I OK_CA21 <- ok(V_CA21, B_CA21, 0.5)
+I V_CA22 <- 1
+I B_CA22 <- 1
+I OK_CA22 <- ok(V_CA22, B_CA22, 0.5)
+I V_CA23 <- 1
+I B_CA23 <- 1
+I OK_CA23 <- ok(V_CA23, B_CA23, 0.5)
+I V_CA24 <- 0
+I B_CA24 <- 0
+I OK_CA24 <- ok(V_CA24, B_CA24, 0.5)
+I V_CA25 <- 0
+I B_CA25 <- 0
+I OK_CA25 <- ok(V_CA25, B_CA25, 0.5)
+I V_CA26 <- 1
+I B_CA26 <- 1
+I OK_CA26 <- ok(V_CA26, B_CA26, 0.5)
+I V_CA27 <- 0
+I B_CA27 <- 0
+I OK_CA27 <- ok(V_CA27, B_CA27, 0.5)
+I V_CA28 <- 0
+I B_CA28 <- 0
+I OK_CA28 <- ok(V_CA28, B_CA28, 0.5)
+I V_CA29 <- 237273
+I B_CA29 <- 237273
+I OK_CA29 <- ok(V_CA29, B_CA29, 0.5)
+I V_CA30 <- 7
+I B_CA30 <- 7
+I OK_CA30 <- ok(V_CA30, B_CA30, 0.5)
+I V_CA31 <- 7
+I B_CA31 <- 7
+I OK_CA31 <- ok(V_CA31, B_CA31, 0.5)
+I V_CA32 <- 0
+I B_CA32 <- 0
+I OK_CA32 <- ok(V_CA32, B_CA32, 0.5)
+I V_CA33 <- 1
+I B_CA33 <- 1
+I OK_CA33 <- ok(V_CA33, B_CA33, 0.5)
+I V_CA34 <- 1
+I B_CA34 <- 1
+I OK_CA34 <- ok(V_CA34, B_CA34, 0.5)
+I V_CA35 <- 1
+I B_CA35 <- 1
+I OK_CA35 <- ok(V_CA35, B_CA35, 0.5)
+I V_CA36 <- 0
+I B_CA36 <- 0
+I OK_CA36 <- ok(V_CA36, B_CA36, 0.5)
+I V_CA37 <- 9
+I B_CA37 <- 8
+I OK_CA37 <- ok(V_CA37, B_CA37, 0.5)
+I X_ALL <- 21
+I X_ONLY <- 2
+I X_B2OF <- 7
+I X_B5OF <- 21
+I X_D5S <- 237273
+// A1L: every DEAD row of the six threads has a written reason
+I LK_A1L <- V_CA9 - X_ALL
+I OK_L_A1L <- ok(LK_A1L, 0, 0)
+// A2L: the label scan plus the two only the id scan found make the union
+I LK_A2L <- V_CA8 + X_ONLY - V_CA9
+I OK_L_A2L <- ok(LK_A2L, 0, 0)
+// A3L: every thread passes
+I LK_A3L <- V_CA12 - X_B2OF
+I OK_L_A3L <- ok(LK_A3L, 0, 0)
+// A4L: every reason copied verbatim
+I LK_A4L <- V_CA17 - X_B5OF
+I OK_L_A4L <- ok(LK_A4L, 0, 0)
+// A5L: the 21 reasons found in v0 are the 21 appended
+I LK_A5L <- V_CA17 - V_CA9
+I OK_L_A5L <- ok(LK_A5L, 0, 0)
+// A6L: removing one reason drops exactly one
+I LK_A6L <- V_CA15 + 1 - 10
+I OK_L_A6L <- ok(LK_A6L, 0, 0)
+// A7L: every triggered thread passes
+I LK_A7L <- V_CA19 - V_CA20
+I OK_L_A7L <- ok(LK_A7L, 0, 0)
+// A8L: the gate triggers on exactly the 7 threads v0+1 made pass
+I LK_A8L <- V_CA19 - V_CA12
+I OK_L_A8L <- ok(LK_A8L, 0, 0)
+// A9L: the refused commit left HEAD where it was
+I LK_A9L <- V_CA21 - V_CA22
+I OK_L_A9L <- ok(LK_A9L, 0, 0)
+// A10L: planted and clean inspection runs cost the same
+I LK_A10L <- V_CA29 - X_D5S
+I OK_L_A10L <- ok(LK_A10L, 0, 0)
+// A11L: every staged-mode check passes
+I LK_A11L <- V_CA30 - V_CA31
+I OK_L_A11L <- ok(LK_A11L, 0, 0)
+// A12L: the refused commit left HEAD where it was
+I LK_A12L <- V_CA33 - V_CA34
+I OK_L_A12L <- ok(LK_A12L, 0, 0)
+// A13L: closing this thread adds exactly one passing thread
+I LK_A13L <- V_CA37 - V_CA31 - 1
+I OK_L_A13L <- ok(LK_A13L, 0, 0)
+I A_ALL <- OK_CA1 + OK_CA2 + OK_CA3 + OK_CA4 + OK_CA5 + OK_CA6 + OK_CA7 + OK_CA8 + OK_CA9 + OK_CA10 + OK_CA11 + OK_CA12 + OK_CA13 + OK_CA14 + OK_CA15 + OK_CA16 + OK_CA17 + OK_CA18 + OK_CA19 + OK_CA20 + OK_CA21 + OK_CA22 + OK_CA23 + OK_CA24 + OK_CA25 + OK_CA26 + OK_CA27 + OK_CA28 + OK_CA29 + OK_CA30 + OK_CA31 + OK_CA32 + OK_CA33 + OK_CA34 + OK_CA35 + OK_CA36 + OK_CA37
+I A_OF <- 37
+I B_ALL <- OK_L_A1L + OK_L_A2L + OK_L_A3L + OK_L_A4L + OK_L_A5L + OK_L_A6L + OK_L_A7L + OK_L_A8L + OK_L_A9L + OK_L_A10L + OK_L_A11L + OK_L_A12L + OK_L_A13L
+I B_OF <- 13

@@ -29,4 +29,12 @@ CA26 | close_audit v0+2 D4 inspection CLOSING refusal lines for ns_review | ../c
 CA27 | close_audit v0+2 D4 inspection failures other than the closing one (must be 0) | ../close_audit/d4.out | OTHER_FAIL_LINES | dg | 0 | LIT | close_audit v0+2
 CA28 | close_audit v0+2 D5 clean inspection exit (must be 0) | ../close_audit/d5.out | GUARD4_EXIT | dg | 0 | LIT | close_audit v0+2
 CA29 | close_audit v0+2 direct inspection steps (called about 51k from ns_close v0+3) | ../close_audit/d4.out | STEPS | dg | 237273 | LIT | close_audit v0+2
+CA30 | close_audit v0+3 E1 staged-mode gate: closed threads triggered from the index | ../close_audit/e1.out | TRIGGERED | dg | 7 | LIT | close_audit v0+3
+CA31 | close_audit v0+3 E1 staged-mode gate: closed threads passing from the index | ../close_audit/e1.out | PASSED | dg | 7 | LIT | close_audit v0+3
+CA32 | close_audit v0+3 E2 the gap: old working-tree mode exit with a bad copy staged and a good working tree (called 0) | ../close_audit/e2.out | OLD_MODE_EXIT | dg | 0 | LIT | close_audit v0+3
+CA33 | close_audit v0+3 E3 real git commit exit in the same state with the staged-mode hook (must be 1) | ../close_audit/e3.out | COMMIT_EXIT | dg | 1 | LIT | close_audit v0+3
+CA34 | close_audit v0+3 E3 HEAD unchanged after the refused commit | ../close_audit/e3.out | HEAD_UNCHANGED | dg | 1 | LIT | close_audit v0+3
+CA35 | close_audit v0+3 E3 refusal names ns_review | ../close_audit/e3.out | NAMES_NS_REVIEW | dg | 1 | LIT | close_audit v0+3
+CA36 | close_audit v0+3 E4 ns_review README changes left after the test (must be 0) | ../close_audit/e3.out | NS_REVIEW_CHANGES_AFTER | dg | 0 | LIT | close_audit v0+3
+CA37 | close_audit v0+3 E5 closed threads passing at the gate after close_audit closes (called 8) | ../close_audit/e5.out | PASSED | dg | 8 | LIT | close_audit v0+3
 <!-- /ROWS -->

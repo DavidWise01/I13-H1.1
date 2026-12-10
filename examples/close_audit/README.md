@@ -148,3 +148,23 @@ Spend: 0 machine steps. Bound: CA11–CA18, links A3L–A6L, seals S317–S323.
 **prior.py "staged copy":** 1 hit, the v0+2 disclosure this fixes.
 
 **Price:** no I-13 programs. The binding commit runs the inspection (about 1M steps). About 14 calls.
+
+## Closing table · close_audit · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | do the older closing tables meet the new check, and is every DEAD reason written? | every one of the 21 reasons is written (19 by call label, 2 by row id); every failure was format only | 7 LIT, 3 DEAD |
+| v0+1 | tidy them without editing frozen text | standard blocks appended to six threads: 63 lines added, 0 deleted, 21 reasons verbatim; 7 of 7 pass | 8 LIT |
+| v0+2 | enforce it at the commit door | closing_gate.py wakes on the line-start heading; a real commit missing a reason is refused; the inspection's own copy refuses too | 11 LIT |
+| v0+3 | check the staged copy, not the working tree | the old mode passed a bad staged copy (the gap); the staged-mode door refused the real commit | 8 LIT |
+
+**Stamps:** 37 rows, 34 LIT, 0 AMBER, 3 DEAD
+
+**The DEAD rows, each reason quoted from this README's own v0 result-table lines** (a first extraction took CA7's reason from the pre-registered call line, which also contains "DEAD"; corrected to the result line before this block was committed):
+- CA3: A2 the four older tables fail on format only — upwind_order and ns_close: section found, counts line missing (CA5, CA6). ns_review and leak_scale: section not found (CA3, CA4). Their tables sit under `### Closing table`, and the check looks only for `## Closing table` — DEAD (2 of 4)
+- CA4: A2 the four older tables fail on format only — upwind_order and ns_close: section found, counts line missing (CA5, CA6). ns_review and leak_scale: section not found (CA3, CA4). Their tables sit under `### Closing table`, and the check looks only for `## Closing table` — DEAD (2 of 4)
+- CA7: A3 every DEAD id mentioned in its thread's text, 21 of 21 — 9 of 21 by row id (CA7). Older threads write their reasons under call labels (C3, E1, O1b …), not row ids — DEAD
+
+**What the board can't see:** whether other clones have installed the hook (the inspection enforces the closing rule everywhere regardless); threads closed before any of this that never had a bound page; tool calls and wall-clock time.
+
+Bound: CA1–CA37, links A1L–A10L. RULEBOOK v0+98 to v0+101.
