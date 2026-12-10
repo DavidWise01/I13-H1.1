@@ -647,3 +647,11 @@ S466 | ../thin_ring/tr_cmp.out | ck | 2472175 | thin_ring v0
 S467 | ../thin_ring/chain_v0.out | ck | 28968016 | thin_ring v0
 S468 | ../thin_ring/chain_v0_kb.out | ck | 30852484 | thin_ring v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S469 | ../thin_ring/tr_psi_A.out | ck | 761329620 | thin_ring v0+1
+S470 | ../thin_ring/tr_stage_A.out | ck | 5492846 | thin_ring v0+1
+S471 | ../thin_ring/tr_psi_B.out | ck | 625692990 | thin_ring v0+1
+S472 | ../thin_ring/tr_stage_B.out | ck | 5929661 | thin_ring v0+1
+S473 | ../thin_ring/chain_v1.out | ck | 87659262 | thin_ring v0+1
+S474 | ../thin_ring/chain_v1_kb.out | ck | 89446310 | thin_ring v0+1
+<!-- /SEAL -->

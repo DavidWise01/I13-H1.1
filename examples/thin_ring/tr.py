@@ -43,4 +43,14 @@ I ZB1 <- C1[0] / C1[1]
 I U <- (ZB1 - ZB0) / DT
 I UG <- U / GAM
 '''
-    v2,_=LG.launch('tr_stage'+TAG,L+src,2.5e6); print({k:v2[k] for k in ('GAM','AXW','UZAX','ZB0','ZB1','U','UG')})
+    if TAG: src+='''def pkw(I X, I k, I m) { if k >= MN { -> m } -> pkw(X, k + 1, mx(m, ab(X[k] * sv((k - k % NZ) / NZ)))) }
+def ath(I y, I y2, I t, I k, I acc) { if k > 60 { -> acc } -> ath(y, y2, t * y2, k + 2, acc + t / k) }
+def lnm(I m) { I y <- (m - 1) / (m + 1) -> 2 * ath(y, y * y, y, 1, 0) }
+def lnx(I x, I k) { if x >= 2 { -> lnx(x / 2, k + 1) } -> k * lnm(2) + lnm(x) }
+I PK <- pkw(X, 0, 0)
+I AXR <- AXW / PK
+I LN8 <- lnx(8 * RR / AA, 0)
+I KG <- (LN8 - 0.558) / (4 * PI * RR)
+I RG <- UG / KG
+'''
+    v2,_=LG.launch('tr_stage'+TAG,L+src,4.3e6 if TAG else 2.5e6); print({k:v2[k] for k in ('GAM','AXW','UZAX','ZB0','ZB1','U','UG')+(('PK','AXR','LN8','KG','RG') if TAG else ())})

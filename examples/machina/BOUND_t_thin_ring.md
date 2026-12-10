@@ -17,4 +17,16 @@ TN14 | thin_ring K3 slower than Gaussian Kelvin (1 = yes; called 1) | ../thin_ri
 TN15 | thin_ring K4 known-bad: the 2D pair formula misses by more than 25% (1 = yes) | ../thin_ring/tr_cmp.out | K4 | dg | 1 | LIT | thin_ring v0
 TN16 | thin_ring measured over the 2D pair formula | ../thin_ring/tr_cmp.out | RP | dg | 2.10011 | LIT | thin_ring v0
 TN17 | thin_ring exponential helper at -1 (true 0.36787944) | ../thin_ring/tr_psi.out | EX1 | dg | 0.367879 | LIT | thin_ring v0
+TN18 | thin_ring v0+1 ring A (R 0.35, a 0.11): grid circulation | ../thin_ring/tr_stage_A.out | GAM | dg | 0.999879 | LIT | thin_ring v0+1
+TN19 | thin_ring v0+1 ring A (R 0.35, a 0.11): speed U, +z | ../thin_ring/tr_stage_A.out | U | dg | 0.474649 | LIT | thin_ring v0+1
+TN20 | thin_ring v0+1 ring A (R 0.35, a 0.11): U / Gamma | ../thin_ring/tr_stage_A.out | UG | dg | 0.474707 | LIT | thin_ring v0+1
+TN21 | thin_ring v0+1 ring A (R 0.35, a 0.11): Kelvin-Saffman U/Gamma in-program | ../thin_ring/tr_stage_A.out | KG | dg | 0.609085 | LIT | thin_ring v0+1
+TN22 | thin_ring v0+1 ring A (R 0.35, a 0.11): measured over Kelvin-Saffman | ../thin_ring/tr_stage_A.out | RG | dg | 0.779377 | LIT | thin_ring v0+1
+TN23 | thin_ring v0+1 ring A (R 0.35, a 0.11): axis-row vorticity over the peak (W5 called < 0.001) | ../thin_ring/tr_stage_A.out | AXR | dg | 0.00113691 | DEAD | thin_ring v0+1
+TN24 | thin_ring v0+1 ring B (R 0.45, a 0.16): grid circulation | ../thin_ring/tr_stage_B.out | GAM | dg | 0.9998 | LIT | thin_ring v0+1
+TN25 | thin_ring v0+1 ring B (R 0.45, a 0.16): speed U, +z | ../thin_ring/tr_stage_B.out | U | dg | 0.289422 | LIT | thin_ring v0+1
+TN26 | thin_ring v0+1 ring B (R 0.45, a 0.16): U / Gamma | ../thin_ring/tr_stage_B.out | UG | dg | 0.28948 | LIT | thin_ring v0+1
+TN27 | thin_ring v0+1 ring B (R 0.45, a 0.16): Kelvin-Saffman U/Gamma in-program | ../thin_ring/tr_stage_B.out | KG | dg | 0.451914 | LIT | thin_ring v0+1
+TN28 | thin_ring v0+1 ring B (R 0.45, a 0.16): measured over Kelvin-Saffman (W1 called B > A; W2 called B > 0.717) | ../thin_ring/tr_stage_B.out | RG | dg | 0.640563 | DEAD | thin_ring v0+1
+TN29 | thin_ring v0+1 ring B (R 0.45, a 0.16): axis-row vorticity over the peak (W3 called < 0.001) | ../thin_ring/tr_stage_B.out | AXR | dg | 0.00285303 | DEAD | thin_ring v0+1
 <!-- /ROWS -->

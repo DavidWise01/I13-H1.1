@@ -642,3 +642,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Read the owner's own definition before naming what his word means.** "Torroid" was defined in toroidal_flow ("a torroidal flow not a dougnat"); the map's C12 had it wrong.
 - **No `|` in a bound-row description:** it splits the row's columns.
 - **A stage that reads arrays as literals costs more than one that prints them:** about 4.1M for 1,920 inputs plus the rhs.
+
+## v0+118 (2026-12-10), from thin_ring v0+1
+- **Ring speed over Kelvin–Saffman falls as the core nears the wall:** 0.779, 0.717, 0.641 for outer edges at 0.68, 0.78 and 0.93 of the tube radius. A fatter core came out slower, against the resolution guess.
+- **Change one variable per comparison.** Fattening the core also moved its edge to the wall and raised a/R. Four of five calls died on a confounded design. The clean wall test keeps the ring fixed and moves the wall (more radial rows).
+- **A byte-for-byte regeneration is a 0-step known-bad** for a deterministic runner. Twice now it has replaced a priced re-run.

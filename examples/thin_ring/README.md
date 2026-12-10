@@ -102,3 +102,33 @@ The Kelvin–Saffman value, ln(8R/a) − 0.558 over 4πR, is computed **inside e
 **W3, caught while writing this table:** B's cut-off 3a = 0.48 also passes the first row (0.45 − 0.48 < 0), so B's axis isn't exactly 0 either. W3 becomes the same as W5: reported, called < 1e-3 of the peak.
 
 Price: two rings × (ψ 3.65M + stage about 4.2M) ≈ 15.7M. Ledger tr1_ledger.json, stop 24M, guard 1M.
+
+### v0+1 results · 2026-12-10
+
+| ring | R | a | a/R | outer edge R+3a | U/Γ | Kelvin–Saffman (in-program) | ratio |
+|---|---|---|---|---|---|---|---|
+| v0 | 0.45 | 0.11 | 0.24 | 0.78 | 0.3714 | 0.5182 | **0.717** |
+| A | 0.35 | 0.11 | 0.31 | 0.68 | 0.4747 | 0.6091 | **0.779** |
+| B | 0.45 | 0.16 | 0.36 | 0.93 | 0.2895 | 0.4519 | **0.641** |
+
+(The pre-registration's paper value for A, 0.6086, was 0.0005 low; the in-program 0.6091 governs.)
+
+| call | measured | stamp |
+|---|---|---|
+| W1 resolution dominates: B's ratio > A's | B 0.641 < A 0.779 (TN28, TN22) | DEAD |
+| W2 B's ratio > v0's 0.717 | 0.641 (TN28) | DEAD |
+| W3 B's axis leak < 1e-3 of the peak | 2.85e-3 (TN29) | DEAD |
+| W4 known-bad: v0 regenerates byte-for-byte | both programs identical, before any run | LIT |
+| W5 A's axis leak < 1e-3 of the peak | 1.14e-3 (TN23) | DEAD |
+
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+
+**What it means, and the design flaw:**
+- **The ratio tracks the wall, not the core.** Ordered by outer edge, the rings go 0.68 (A): 0.779; 0.78 (v0): 0.717; 0.93 (B): 0.641. The closer the core reaches toward the wall at s = 1, the slower the ring, relative to open space. Fattening B's core made it *slower*, the opposite of the resolution story.
+- **But my test was confounded.** Each new ring changed two things. B's fatter core also pushed its edge to within 0.07 of the wall. Both A and B also raised a/R (0.31, 0.36), where the thin-core formula itself loses accuracy. So the data *favour* the wall but don't *isolate* it. Four of five calls DEAD; the stamps stand.
+- **The clean test keeps the ring fixed and moves the wall:** the same v0 ring on a grid with more radial rows (M = 20 puts the wall at s = 1.3125 with the same H). That's the next recommendation.
+- The axis leaks are small (0.1–0.3% of the peak) and come from the 3a cut-off reaching the first row, as disclosed before the run. I called them under 0.1% and missed.
+
+Bound: TN18–TN29 (3 DEAD), links R4L–R5L, seals S469–S474. Spend: 15,522,539 I-13 steps (tr1_ledger.json; stop 24M; both stages 0.96× their projection, the v0 lesson applied).

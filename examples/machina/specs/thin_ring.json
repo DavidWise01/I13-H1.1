@@ -1,5 +1,5 @@
 {
- "name": "thin_ring thread (TN rows, v0)",
+ "name": "thin_ring thread (TN rows, v0 and v0+1)",
  "rows": [
   "TN1",
   "TN2",
@@ -17,7 +17,19 @@
   "TN14",
   "TN15",
   "TN16",
-  "TN17"
+  "TN17",
+  "TN18",
+  "TN19",
+  "TN20",
+  "TN21",
+  "TN22",
+  "TN23",
+  "TN24",
+  "TN25",
+  "TN26",
+  "TN27",
+  "TN28",
+  "TN29"
  ],
  "sources": {},
  "links": [
@@ -41,6 +53,20 @@
    "0",
    "0.000000001",
    "U from the two centroids over DT"
+  ],
+  [
+   "R4L",
+   "V_TN22 - V_TN20 / V_TN21",
+   "0",
+   "0.000000000001",
+   "A: RG = UG / KG"
+  ],
+  [
+   "R5L",
+   "V_TN28 - V_TN26 / V_TN27",
+   "0",
+   "0.000000000001",
+   "B: RG = UG / KG"
   ]
  ]
 }
