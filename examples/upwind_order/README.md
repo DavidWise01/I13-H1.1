@@ -140,3 +140,27 @@ Chain 14/14 rows, 4/4 links; the tamper on R32 was refused. Seals S205–S208. R
 
 **Spend:** 749,763 steps against the 1.0M stop, plus two phantom cap charges corrected by appended entries. The runtime failure's real cost is estimated at its 175k projection; its successful rerun cost 197,863.
 Chain 21/21 rows, 6/6 links; the tamper on RM was refused. Seals S209–S212. RULEBOOK v0+80.
+
+## v0+6 · 2026-12-10 · the launcher charges a crash what it cost. Pre-registration (before any change)
+
+**Read from the runner's source (`i13-h1.1/src/bin/i13.rs`):**
+- Only the `Ok` arm prints `RUN OK · N step(s)`. An error returns diagnostics with no count.
+- A compile error and a runtime error both print `error[E….]`.
+- They differ by family: `E03xx` are compile-time (here `ivm/semantics`, before any step runs). `E05xx` are runtime (`runtime/execution`, after steps ran).
+
+**Today's launcher** (`machina/launch.py` v0+1) charges its 7M cap whenever no count is printed. That produced the two phantom charges corrected by hand in v0+5.
+
+**Change (launch.py v0+2):**
+- **Compile error** (no `RUN OK`, the first error code is `E0` + not 5): charge **0**, record the run as `compile-error`, and leave the light green.
+- **Runtime error** (`E05xx`, or anything else without a count): charge the run's **projection**, record it as `unmeasured`, and set the ledger **amber**. Amber launches normally, but every summary line carries "(includes N unmeasured estimates)". It clears only through `reprice()`.
+- **Good run:** unchanged.
+
+| call | statement |
+|---|---|
+| G1 | v0+5's compile failure replayed → charged 0, kind `compile-error`, ledger green |
+| G2 | v0+5's runtime failure replayed → charged 175,000 (its projection), kind `unmeasured`, ledger amber |
+| G3 | a good run (tiny program) → charged its measured count, unchanged from v0+1 |
+| G4 known-bad | a fresh program that divides by zero halfway through a loop must not come back green and must not charge 7M |
+| G5 control | v0+1's own gate tests (leak_scale/gate_test.py) still pass under v0+2 |
+
+**Price:** two tiny real programs (a few hundred steps), about 10 calls.
