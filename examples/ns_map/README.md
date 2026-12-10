@@ -54,3 +54,5 @@ The map is `MAP.md`; the check is `map_check.py`.
 No bound rows: this is a text map, like close_audit's checks. Evidence sealed below. Spend: 0 machine steps, plus one seal program and the commit inspection.
 
 *Correction, appended after the commit:* A3's "38 citations" was typed, not counted. Counted from MAP.md it is **32**: C1 5, C3 12, C5 7, C8 2, C9 2, C11 4. All 32 resolve; the 0-fault result stands. This is the second number in this block written before it was counted (after the 6/6 prose). Fix proposed: map_check.py should print CITES = n, so the number is never hand-typed.
+
+*Correction, appended:* row C12 misread "torroid". The owner's own brief (toroidal_flow) says "a torroidal flow not a dougnat": the word names the circulation, which Hill's vortex is, not a ring with a hole. The correction is appended to MAP.md. The untouched count drops to 6 in substance. The table is left as written, per the append-only rule.

@@ -24,3 +24,7 @@ What the 15 closed threads say about each item in the owner's Navier–Stokes ma
 - **Settled:** the parts of your history that make **checkable numerical claims** (C1, C5, C8, C9, C11, and C3 with its failures). Every fault found there is fixed, except the two whose fixes are open pull requests on your repos (ud0 #1, mayhem #36).
 - **Untouched by design:** the **records** (C4, C6, C7), which make no computation to re-test; the home page (C10), which has nothing to test; and "solved" (C13), which this grid can't reach.
 - **Untouched, and the next real topics:** C2, your 2D solver, never cross-checked against the axisymmetric line; and C12, a true **vortex ring with a hole**, which is what your word "torroid" names and what no thread has built.
+
+## Correction · 2026-12-10 (appended; the table above stays as written)
+
+**Row C12 misreads the owner's word.** The owner defined it himself in toroidal_flow's brief: *"its a torroidal flow not a dougnat"*. "Torroid" names the **toroidal circulation**, fluid up the core, out over the top, down the outside and back in, which Hill's spherical vortex is. It does not name a ring with a hole. So the 14 solver threads (C3) **did** run the owner's toroidal flow. C12 should read: *settled, via C3's citations; a thin-cored ring with a hole is a different member of the same family and is untested*. Found by prior.py while pre-registering the next thread, before any run.
