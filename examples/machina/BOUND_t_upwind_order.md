@@ -40,4 +40,16 @@ UO37 | upwind_order control upwind margin (v0+5 value) | ../upwind_order/mm2d.ou
 UO38 | upwind_order largest Courant sum over nodes | ../upwind_order/mm2d.out | CMAX | dg | 0.555072 | LIT | upwind_order v0+7
 UO39 | upwind_order D5 mean abs stage difference minmod vs upwind | ../upwind_order/mm2d.out | MEAN_MU | dg | 0.000382969 | LIT | upwind_order v0+7
 UO40 | upwind_order D5 mean abs stage difference minmod vs central | ../upwind_order/mm2d.out | MEAN_MC | dg | 0.000496874 | LIT | upwind_order v0+7
+UO41 | upwind_order F1 control central full step vs stored snapshot 1 max abs difference | ../upwind_order/swC_cmp.out | DMAX | dg | 0 | LIT | upwind_order v0+8
+UO42 | upwind_order known-bad central stage A negatives (watcher must see 7) | ../upwind_order/swC_stA.out | NNEG | dg | 7 | LIT | upwind_order v0+8
+UO43 | upwind_order central negatives after the full step | ../upwind_order/swC_stB.out | NNEG | dg | 11 | LIT | upwind_order v0+8
+UO44 | upwind_order central min G after the full step | ../upwind_order/swC_stB.out | NMIN | dg | -0.00106481 | LIT | upwind_order v0+8
+UO45 | upwind_order F2 minmod negatives after stage A | ../upwind_order/swM_stA.out | NNEG | dg | 0 | LIT | upwind_order v0+8
+UO46 | upwind_order F2 minmod negatives after stage B | ../upwind_order/swM_stB.out | NNEG | dg | 0 | LIT | upwind_order v0+8
+UO47 | upwind_order F3 minmod min G after stage A | ../upwind_order/swM_stA.out | NMIN | dg | 0 | LIT | upwind_order v0+8
+UO48 | upwind_order F3 minmod min G after stage B | ../upwind_order/swM_stB.out | NMIN | dg | 0 | LIT | upwind_order v0+8
+UO49 | upwind_order F4 minmod margin at stage A input | ../upwind_order/swM_stA.out | MARG | dg | 0.0479256 | LIT | upwind_order v0+8
+UO50 | upwind_order F4 minmod margin at stage B input | ../upwind_order/swM_stB.out | MARG | dg | 0.0511534 | LIT | upwind_order v0+8
+UO51 | upwind_order F5 E after the minmod step | ../upwind_order/swE_e.out | EM | dg | 0.502521 | LIT | upwind_order v0+8
+UO52 | upwind_order F5 relative E change minmod vs central step (called within 1 percent) | ../upwind_order/swE_e.out | REL | dg | -0.00414746 | LIT | upwind_order v0+8
 <!-- /ROWS -->

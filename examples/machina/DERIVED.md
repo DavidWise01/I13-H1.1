@@ -205,3 +205,5 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `combine2.i13` (upwind_order) | 7 | 0.003493814795460526 | upwind_order/uo2_m4_128_0.out TRUNC | exact |
 | UO22–UO29 launcher v0+2 | upwind_order/gate2_test.py (Python tooling test of launch.py's run classifier; four small I-13 programs, child processes), gate2_summary.out written from gate2.json; G5 reran leak_scale/gate_test.py | none | upwind_order U7 |
 | UO30–UO40 2-D limiter stage | upwind_order/mm2d.i13 (one Euler stage of G from snapshot 0 with central, upwind, minmod and Fromm; snapshot and ψ copied as literals from keep_spinning/q_pair_L.json and ns_review/psi0.json, as in ns_review v0+5) | none | upwind_order U8–U10 |
+| UO41–UO52 full swirl step | upwind_order/swirl1.py (wide.Sim's ψ solve and Heun stages copied; G advection central or minmod; snapshot 0 of keep_spinning/q_pair_L.json and stage arrays copied between programs), swirl1_e.py (ψ + esum of the minmod state) | none | upwind_order U11–U13 |
+| `swE_e.i13` (upwind_order) | 81 | 0.504613579139483 | keep_spinning/q_pair_L.json E[1] | exact |

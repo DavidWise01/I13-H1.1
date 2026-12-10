@@ -319,3 +319,9 @@ S218 | ../upwind_order/mm2d_ledger.json | ck | 143758 | upwind_order v0+7
 S219 | ../upwind_order/chain_v7.out | ck | 187272795 | upwind_order v0+7
 S220 | ../upwind_order/chain_v7_kb.out | ck | 190039183 | upwind_order v0+7
 <!-- /SEAL -->
+<!-- SEAL -->
+S221 | ../upwind_order/swM_stB.out | ck | 139846338 | upwind_order v0+8
+S222 | ../upwind_order/swirl1_ledger.json | ck | 14345599 | upwind_order v0+8
+S223 | ../upwind_order/chain_v8.out | ck | 298298192 | upwind_order v0+8
+S224 | ../upwind_order/chain_v8_kb.out | ck | 298294944 | upwind_order v0+8
+<!-- /SEAL -->

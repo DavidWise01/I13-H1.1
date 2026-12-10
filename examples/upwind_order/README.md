@@ -244,3 +244,23 @@ Chain 40/40 rows, 10/10 links; the tamper on MARGM was refused. Seals S217–S22
 | F5 | the minmod step changes the energy-like sum E by less than 1% relative to central's step: a sanity check that the limiter didn't wreck the dynamics |
 
 **Known-bad for this run:** the central control itself. Its stage-A output must show v0+7's 7 negatives in G. A floor watcher that reports 0 there would be blind.
+
+### v0+8 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| F1 control | central, through the copied machinery, reproduces snapshot 1 **exactly** (max |Δ| = 0, both fields) (UO41) | LIT |
+| known-bad | the watcher sees central's 7 negatives at stage A (UO42) and **11** after the full step, min −0.00106 (UO43, UO44) | LIT |
+| F2 | minmod: **0 negatives** after both stages (UO45, UO46) | LIT |
+| F3 | minmod: min G = 0 after both stages (UO47, UO48) | LIT |
+| F4 | minmod margin +0.0479 at stage A (equal to v0+7's, link U11) and **+0.0512** at stage B (UO49, UO50) | LIT |
+| F5 | E after the minmod step 0.50252 vs central's 0.50461: **−0.41%**, within 1% (UO51, UO52, link U13) | LIT |
+
+**Reading:**
+- Over one full Heun step of the real solver, from the snapshot where the leak was born, central's negatives grow from 7 to 11, and minmod keeps every node at or above zero.
+- The margin rises slightly at stage B (+0.051).
+- Minmod takes 0.4% more energy-like content out of the step than central. That's the limiter's added dissipation, and it's small.
+
+**Not tested:** more than one step. At about 3.0M per step, a 5-step run costs about 15M.
+**Spend:** 6,663,203 steps against the 7.5M stop. Every program ran inside its price.
+Chain 52/52 rows, 13/13 links; the tamper on NNEG was refused. Seals S221–S224. RULEBOOK v0+83.

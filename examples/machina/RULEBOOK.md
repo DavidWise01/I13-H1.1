@@ -482,3 +482,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 
 ## v0+82 (2026-12-10), from upwind_order v0+7
 - **Check a guessed number against its own reasoning before writing it down.** v0+6's "margin about +0.16 via a factor-2 bound" was arithmetically −0.23 under that bound. The right bound (1.5ν for MUSCL-minmod in incremental form) gives +0.048, and I-13 measured 0.0479.
+
+## v0+83 (2026-12-10), from upwind_order v0+8
+- **Price from the run you are repeating, not from a figure in another thread.** "1.35M per Heun step" came from a different setup. The leak's own run records 3.0M per step at its grid. The scope was cut before launch, not after a red.
+- **A floor watcher needs a case where it must fire.** The central control's stage A had to report v0+7's 7 negatives, and it did. A watcher that only ever reports 0 has not been tested.
