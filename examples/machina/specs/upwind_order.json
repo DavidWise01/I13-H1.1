@@ -1,5 +1,5 @@
 {
- "name": "upwind_order thread (UO rows, v0 to v0+8)",
+ "name": "upwind_order thread (UO rows, v0 to v0+9)",
  "rows": [
   "UO1",
   "UO2",
@@ -52,7 +52,21 @@
   "UO49",
   "UO50",
   "UO51",
-  "UO52"
+  "UO52",
+  "UO53",
+  "UO54",
+  "UO55",
+  "UO56",
+  "UO57",
+  "UO58",
+  "UO59",
+  "UO60",
+  "UO61",
+  "UO62",
+  "UO63",
+  "UO64",
+  "UO65",
+  "UO66"
  ],
  "sources": {
   "C16": [
@@ -82,6 +96,10 @@
   "EC1": [
    "../upwind_order/swE_e.out",
    "EC"
+  ],
+  "SM1": [
+   "../upwind_order/sw3_scan.out",
+   "M1"
   ]
  },
  "links": [
@@ -175,6 +193,27 @@
    "0",
    "0.000000000001",
    "relative change recomputed from the bound energies"
+  ],
+  [
+   "U14",
+   "V_UO63 - V_UO43",
+   "0",
+   "0",
+   "the scan's stored step 1 equals v0+8's central full step count"
+  ],
+  [
+   "U15",
+   "X_SM1 - V_UO44",
+   "0",
+   "0.000000000000001",
+   "the scan's step 1 min equals v0+8's"
+  ],
+  [
+   "U16",
+   "V_UO61 - V_UO62 - 0.000380439",
+   "0",
+   "0.000001",
+   "gap growth slows by 3.8e-4 from step 2 to step 3"
   ]
  ]
 }

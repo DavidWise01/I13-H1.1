@@ -283,3 +283,22 @@ Chain 52/52 rows, 13/13 links; the tamper on NNEG was refused. Seals S221–S224
 | H3 | energy gap to central after 3 steps is negative and smaller in size than 1.2% (3 × 0.41% if it simply added up) |
 | H4 | central's negatives over the 20 stored steps peak within the first 10 steps (a guess, written down so it can die) |
 | H5 control | central snapshot 1's scan gives v0+8's 11 negatives and min −0.0010648104605218518 |
+
+### v0+9 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| H1 | minmod: 0 negatives at all 4 new stages, so **6 of 6** clean (UO53–UO56) | LIT |
+| H2 | margins at the stage inputs: +0.048, +0.051, **+0.052, +0.058, +0.059, +0.067**. They rise step by step (UO57, UO58) | LIT |
+| H3 | energy gap to central: −0.41%, −0.79%, **−1.12%** after 3 steps, under the 1.2% straight-line bound. The growth per step falls from 0.370% to 0.332% (UO59–UO62, link U16) | LIT |
+| H4 | central's negative **count** over 20 steps: 11, 24, 27, 33, 38, 41, 40, 37, 36, 37, 36, 36, 40, 41, 42, 44, 45, 49, 50, **53**. It peaks at the last step, not within 10 (UO65) | **DEAD** |
+| H4 aside | central's **depth** (min G) peaks at step 5 (−0.00248) and heals to −0.00101 by step 20 (UO66) | LIT |
+| H5 control | the scan's step 1 equals v0+8: 11 negatives, min −0.0010648 (UO63, links U14, U15) | LIT |
+
+**Reading:**
+- **Minmod holds the floor through 3 full steps,** and its safety margin *grows* (+0.048 → +0.067).
+- **The price is a slowly compounding energy deficit:** about −0.37% a step and easing.
+- **Under central, the leak spreads to more nodes but gets shallower.** By step 20 it covers 53 of 224 nodes, at a depth less than half its step-5 worst.
+
+**Spend:** 6,821,454 steps; 1 red (the snapshot scan priced at 60k, measured 185,817), repriced on the record. A Python key error after the 2A ψ solve wasted no I-13 work: the ψ was reused from its output.
+Chain 66/66 rows, 16/16 links; the tamper on G3 was refused. Seals S225–S228. RULEBOOK v0+84.

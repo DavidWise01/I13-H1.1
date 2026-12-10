@@ -52,4 +52,18 @@ UO49 | upwind_order F4 minmod margin at stage A input | ../upwind_order/swM_stA.
 UO50 | upwind_order F4 minmod margin at stage B input | ../upwind_order/swM_stB.out | MARG | dg | 0.0511534 | LIT | upwind_order v0+8
 UO51 | upwind_order F5 E after the minmod step | ../upwind_order/swE_e.out | EM | dg | 0.502521 | LIT | upwind_order v0+8
 UO52 | upwind_order F5 relative E change minmod vs central step (called within 1 percent) | ../upwind_order/swE_e.out | REL | dg | -0.00414746 | LIT | upwind_order v0+8
+UO53 | upwind_order H1 minmod negatives stage 2A | ../upwind_order/sw3_st2A.out | NNEG | dg | 0 | LIT | upwind_order v0+9
+UO54 | upwind_order H1 minmod negatives stage 2B | ../upwind_order/sw3_st2B.out | NNEG | dg | 0 | LIT | upwind_order v0+9
+UO55 | upwind_order H1 minmod negatives stage 3A | ../upwind_order/sw3_st3A.out | NNEG | dg | 0 | LIT | upwind_order v0+9
+UO56 | upwind_order H1 minmod negatives stage 3B | ../upwind_order/sw3_st3B.out | NNEG | dg | 0 | LIT | upwind_order v0+9
+UO57 | upwind_order H2 minmod margin stage 2A input | ../upwind_order/sw3_st2A.out | MARG | dg | 0.0522043 | LIT | upwind_order v0+9
+UO58 | upwind_order H2 minmod margin stage 3B input | ../upwind_order/sw3_st3B.out | MARG | dg | 0.0666565 | LIT | upwind_order v0+9
+UO59 | upwind_order H3 energy gap after step 3 (called negative and smaller than 1.2 percent) | ../upwind_order/sw3_egap.out | G3 | dg | -0.0111739 | LIT | upwind_order v0+9
+UO60 | upwind_order energy gap after step 2 | ../upwind_order/sw3_egap.out | G2 | dg | -0.00785088 | LIT | upwind_order v0+9
+UO61 | upwind_order gap growth step 1 to 2 | ../upwind_order/sw3_egap.out | D12 | dg | 0.00370342 | LIT | upwind_order v0+9
+UO62 | upwind_order gap growth step 2 to 3 (smaller: sublinear) | ../upwind_order/sw3_egap.out | D23 | dg | 0.00332298 | LIT | upwind_order v0+9
+UO63 | upwind_order H5 control central negatives at stored step 1 | ../upwind_order/sw3_scan.out | C1 | dg | 11 | LIT | upwind_order v0+9
+UO64 | upwind_order H4 central negatives at stored step 6 (first-10 high) | ../upwind_order/sw3_scan.out | C6 | dg | 41 | LIT | upwind_order v0+9
+UO65 | upwind_order H4 central negatives at stored step 20 (the true peak; called within first 10) | ../upwind_order/sw3_scan.out | C20 | dg | 53 | DEAD | upwind_order v0+9
+UO66 | upwind_order central deepest min G over the 20 steps (step 5) | ../upwind_order/sw3_scan.out | M5 | dg | -0.00248379 | LIT | upwind_order v0+9
 <!-- /ROWS -->

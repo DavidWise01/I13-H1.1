@@ -207,3 +207,10 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | UO30–UO40 2-D limiter stage | upwind_order/mm2d.i13 (one Euler stage of G from snapshot 0 with central, upwind, minmod and Fromm; snapshot and ψ copied as literals from keep_spinning/q_pair_L.json and ns_review/psi0.json, as in ns_review v0+5) | none | upwind_order U8–U10 |
 | UO41–UO52 full swirl step | upwind_order/swirl1.py (wide.Sim's ψ solve and Heun stages copied; G advection central or minmod; snapshot 0 of keep_spinning/q_pair_L.json and stage arrays copied between programs), swirl1_e.py (ψ + esum of the minmod state) | none | upwind_order U11–U13 |
 | `swE_e.i13` (upwind_order) | 81 | 0.504613579139483 | keep_spinning/q_pair_L.json E[1] | exact |
+| UO53–UO66 three-step run | upwind_order/swirl3.py (steps 2–3 from v0+8's step-1 state; wide.Sim machinery copied; ψ of 2A reused from its first, aborted pass), sw3_scan.i13 (central's 21 stored snapshots copied as literals), sw3_egap.i13 (energies copied) | none | upwind_order U14–U16 |
+| `sw3_egap.i13` (upwind_order) | 4 | 0.504613579139483 | keep_spinning/q_pair_L.json E[1] | exact |
+| `sw3_egap.i13` (upwind_order) | 5 | 0.4916679522163659 | keep_spinning/q_pair_L.json E[2] | exact |
+| `sw3_egap.i13` (upwind_order) | 6 | 0.4792952587128665 | keep_spinning/q_pair_L.json E[3] | exact |
+| `sw3_egap.i13` (upwind_order) | 7 | 0.5025207159832409 | upwind_order/swE_e.out EM | exact |
+| `sw3_egap.i13` (upwind_order) | 8 | 9.93754151230066 | upwind_order/sw3_st3A.out E | exact |
+| `sw3_egap.i13` (upwind_order) | 9 | 0.4739396829073348 | upwind_order/sw3_efin.out EM | exact |
