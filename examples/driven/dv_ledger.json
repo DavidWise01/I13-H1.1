@@ -1,5 +1,5 @@
 {
- "spent": 111516026,
+ "spent": 123297089,
  "runs": [
   [
    "st2A",
@@ -210,12 +210,45 @@
    "p8_2_inv",
    2154695,
    2200000
+  ],
+  [
+   "amarg_kb",
+   945717,
+   400000
+  ],
+  [
+   "amarg_1",
+   2930510,
+   3800000
+  ],
+  [
+   "amarg_2",
+   3057958,
+   3800000
+  ],
+  [
+   "amarg_3",
+   2389350,
+   2850000
+  ],
+  [
+   "amarg_4",
+   2457528,
+   2850000
   ]
  ],
  "repriced": [
   [
    null,
    "driven v0+1: stop raised 52M -> 118M on the record for the run-on to the first real negative (up to 4 steps at 15.9M; 47.72M already spent)."
+  ],
+  [
+   null,
+   "driven v0+2: stop raised 118M -> 123M on the record for the active-set margin (about 4.8M)."
+  ],
+  [
+   "amarg_kb measured 945,717 = 2.36x its projection 400,000",
+   "driven v0+2: amarg_kb measured 945,717 = 2.36x its 0.4M price: the radius-2 activity check (9 reads) runs at every node, about 0.95M per stage, not 0.3M. Repriced: 14 stages at 0.95M = 13.3M, split 4+4+3+3 to stay well under the 8M cap; stop raised 123M -> 128M on the record."
   ]
  ]
 }

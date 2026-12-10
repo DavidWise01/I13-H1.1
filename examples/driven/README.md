@@ -137,3 +137,27 @@ Each program computes the full `marg` (as the solver does) and `amarg`. The know
 **prior.py "active set":** 0 hits, read before this line.
 
 **Price:** about 0.3M per stage (2,880 literals plus two passes over 960 nodes): 2 programs of about 2.2M, plus the known-bad at about 0.35M. About 4.8M in all; stop 123M cumulative on dv_ledger, raised on the record.
+
+### v0+2 results · 2026-12-10
+
+| stage | 2A | 2B | 3A | 3B | 4A | 4B | 5A | 5B | 6A | 6B | 7A | 7B | 8A | 8B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| full margin = active-set margin | +0.00547 | +0.00228 | +0.00248 | −0.00030 | −0.00008 | −0.00240 | −0.00216 | −0.00401 | −0.00376 | −0.00516 | −0.00492 | −0.00771 | −0.00746 | −0.01063 |
+| active nodes (of 960) | 257 | 292 | 329 | 361 | 391 | 421 | 451 | 481 | 511 | 541 | 571 | 601 | 631 | 661 |
+
+| call | measured | stamp |
+|---|---|---|
+| A1 recomputed full margin equals the stored margin | 14 of 14, exactly (links D4L–D6L at 2A, 3B, 8B) | LIT |
+| A2 active-set margin ≥ full margin | 14 of 14, and **equal** at every stage (DV33–DV46) | LIT |
+| A3 the active-set margin crosses zero later than 3B | it crosses **at 3B**, the same stage (DV36) | **DEAD** |
+| A4 known-bad: every node active gives amarg = marg | difference 0, 960 active (DV49, DV50) | LIT |
+
+**What it means: last turn's explanation was wrong.**
+- The gauge's worst node is always inside the active set, where swirl can move. Its caution does not come from empty squares; it is real conservatism in the bound.
+- The active set grows by exactly **30 nodes per stage**, from 257 to 661, as the forcing spreads the swirl's support.
+
+**A new, untested reading.** The bound's factor 1.5 comes from the limiter's reconstruction (Courant × (1 + ½ slope)). At the edge of the support, minmod of a zero and a positive difference is 0, so the update there is plain first-order upwind. Upwind stays positive up to Courant 1, not 1/1.5. If the worst node sits where the slope is zero, the bound is tighter than it needs to be by about that factor. Locating the worst node and its slope state would test this.
+
+**Spend this block:** 11,781,063 steps; thread total 123,297,089 (stop raised 118M → 123M → 128M on the record). amarg_kb ran 2.36× its price, because the activity check reads 9 values at every node, so the ledger went red; I repriced before the four stage programs, which then ran at 0.77× to 0.86×.
+
+Bound: DV33–DV50 (1 DEAD), links D4L–D6L.

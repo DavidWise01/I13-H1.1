@@ -584,3 +584,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Count time in steps, not stages.** Stage B of step n and stage A of step n+1 use the same moment's state. My first run-on forecast treated each half-step as a full dt and doubled the slope. The corrected forecast held within 0.002 at all 8 stages.
 - **The positivity margin can be very conservative.** Ten half-steps ran with it negative, down to −0.0106, and produced 0 negatives. The margin is a worst case over every node, including nodes with no swirl, where minmod keeps G exactly 0. A margin restricted to nodes that can actually undershoot is the sharper gauge, untested here.
 - **A stop-on-event run needs a lower bound stated for when the event never comes.** Here: lead > 10 half-steps, with W2 DEAD.
+
+## v0+106 (2026-12-10), from driven v0+2
+- **An appealing explanation is still a hypothesis until it's measured.** "The gauge watches empty squares" was wrong: the active-set margin equals the full margin at all 14 stages, so the worst node always sits where swirl can move. Measure the explanation before writing it into a summary as the reason.
+- **Price per-node checks at every node.** The radius-2 activity test reads 9 values at all 960 nodes whether or not the node is active, about 0.95M per stage, not the 0.3M I priced from the margin pass alone.

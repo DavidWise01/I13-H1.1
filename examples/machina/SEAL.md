@@ -528,3 +528,12 @@ S373 | ../driven/st8B.out | ck | 810705281 | driven v0+1
 S374 | ../driven/chain_v1.out | ck | 88771720 | driven v0+1
 S375 | ../driven/chain_v1_kb.out | ck | 88677893 | driven v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S376 | ../driven/amarg_1.out | ck | 5289100 | driven v0+2
+S377 | ../driven/amarg_2.out | ck | 5423675 | driven v0+2
+S378 | ../driven/amarg_3.out | ck | 3763833 | driven v0+2
+S379 | ../driven/amarg_4.out | ck | 3721265 | driven v0+2
+S380 | ../driven/amarg_kb.out | ck | 1318957 | driven v0+2
+S381 | ../driven/chain_v2.out | ck | 232853893 | driven v0+2
+S382 | ../driven/chain_v2_kb.out | ck | 232708557 | driven v0+2
+<!-- /SEAL -->

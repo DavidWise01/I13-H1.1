@@ -1,5 +1,5 @@
 {
- "name": "driven thread (DV rows, v0 to v0+1)",
+ "name": "driven thread (DV rows, v0 to v0+2)",
  "rows": [
   "DV1",
   "DV2",
@@ -32,7 +32,25 @@
   "DV29",
   "DV30",
   "DV31",
-  "DV32"
+  "DV32",
+  "DV33",
+  "DV34",
+  "DV35",
+  "DV36",
+  "DV37",
+  "DV38",
+  "DV39",
+  "DV40",
+  "DV41",
+  "DV42",
+  "DV43",
+  "DV44",
+  "DV45",
+  "DV46",
+  "DV47",
+  "DV48",
+  "DV49",
+  "DV50"
  ],
  "sources": {
   "FR1": [
@@ -65,6 +83,27 @@
    "0.000235",
    "0.00001",
    "5A sits at the same time as 4B: a fresh psi raises it slightly, as every A-after-B pair does"
+  ],
+  [
+   "D4L",
+   "V_DV33 - V_DV1",
+   "0",
+   "0",
+   "A1: active-set margin at 2A equals the stored full margin"
+  ],
+  [
+   "D5L",
+   "V_DV36 - V_DV4",
+   "0",
+   "0",
+   "A1: at 3B, the first negative, they are equal too"
+  ],
+  [
+   "D6L",
+   "V_DV46 - V_DV22",
+   "0",
+   "0",
+   "A1: and at 8B"
   ]
  ]
 }

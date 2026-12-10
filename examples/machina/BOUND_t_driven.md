@@ -32,4 +32,22 @@ DV29 | driven v0+1 W3 step 8 stage A negatives (the run stops at the first non-z
 DV30 | driven v0+1 W3 step 8 stage B negatives (the run stops at the first non-zero) | ../driven/st8B.out | NNEG | dg | 0 | LIT | driven v0+1
 DV31 | driven v0+1 step 5 stage A min G (exactly 0: nodes with G = 0 stay at 0) | ../driven/st5A.out | NMIN | dg | 0 | LIT | driven v0+1
 DV32 | driven v0+1 step 8 stage B min G (exactly 0: nodes with G = 0 stay at 0) | ../driven/st8B.out | NMIN | dg | 0 | LIT | driven v0+1
+DV33 | driven v0+2 A2 active-set margin at 2A (equals the full margin) | ../driven/amarg_1.out | MA_2A | dg | 0.00547035 | LIT | driven v0+2
+DV34 | driven v0+2 A2 active-set margin at 2B (equals the full margin) | ../driven/amarg_1.out | MA_2B | dg | 0.00227936 | LIT | driven v0+2
+DV35 | driven v0+2 A2 active-set margin at 3A (equals the full margin) | ../driven/amarg_1.out | MA_3A | dg | 0.00247519 | LIT | driven v0+2
+DV36 | driven v0+2 A3 active-set margin at 3B (called still >= 0: crossing later than 3B) | ../driven/amarg_1.out | MA_3B | dg | -0.000299581 | DEAD | driven v0+2
+DV37 | driven v0+2 A2 active-set margin at 4A (equals the full margin) | ../driven/amarg_2.out | MA_4A | dg | -7.89205e-05 | LIT | driven v0+2
+DV38 | driven v0+2 A2 active-set margin at 4B (equals the full margin) | ../driven/amarg_2.out | MA_4B | dg | -0.00239873 | LIT | driven v0+2
+DV39 | driven v0+2 A2 active-set margin at 5A (equals the full margin) | ../driven/amarg_2.out | MA_5A | dg | -0.00216349 | LIT | driven v0+2
+DV40 | driven v0+2 A2 active-set margin at 5B (equals the full margin) | ../driven/amarg_2.out | MA_5B | dg | -0.00400729 | LIT | driven v0+2
+DV41 | driven v0+2 A2 active-set margin at 6A (equals the full margin) | ../driven/amarg_3.out | MA_6A | dg | -0.00376429 | LIT | driven v0+2
+DV42 | driven v0+2 A2 active-set margin at 6B (equals the full margin) | ../driven/amarg_3.out | MA_6B | dg | -0.00516437 | LIT | driven v0+2
+DV43 | driven v0+2 A2 active-set margin at 7A (equals the full margin) | ../driven/amarg_3.out | MA_7A | dg | -0.00492423 | LIT | driven v0+2
+DV44 | driven v0+2 A2 active-set margin at 7B (equals the full margin) | ../driven/amarg_4.out | MA_7B | dg | -0.00771149 | LIT | driven v0+2
+DV45 | driven v0+2 A2 active-set margin at 8A (equals the full margin) | ../driven/amarg_4.out | MA_8A | dg | -0.00746434 | LIT | driven v0+2
+DV46 | driven v0+2 A2 active-set margin at 8B (equals the full margin) | ../driven/amarg_4.out | MA_8B | dg | -0.0106291 | LIT | driven v0+2
+DV47 | driven v0+2 active nodes at 2A (G > 0 on the radius-2 cross) | ../driven/amarg_1.out | NACT_2A | dg | 257 | LIT | driven v0+2
+DV48 | driven v0+2 active nodes at 8B (the support spreads under forcing) | ../driven/amarg_4.out | NACT_8B | dg | 661 | LIT | driven v0+2
+DV49 | driven v0+2 A4 known-bad all nodes active: amarg less marg (must be 0) | ../driven/amarg_kb.out | DIFF | dg | 0 | LIT | driven v0+2
+DV50 | driven v0+2 A4 known-bad active nodes (must be 960) | ../driven/amarg_kb.out | NACT | dg | 960 | LIT | driven v0+2
 <!-- /ROWS -->
