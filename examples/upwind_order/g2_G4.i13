@@ -1,0 +1,2 @@
+def f(I k, I a) { if k >= 100 { -> a } I d <- 50 - k  -> f(k + 1, a + 1 / d) }
+I S <- f(0, 0)

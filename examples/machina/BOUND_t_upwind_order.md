@@ -21,4 +21,12 @@ UO18 | upwind_order M3 minmod positivity run running min G at N 16 | ../upwind_o
 UO19 | upwind_order M4 known-bad Fromm positivity run running min G at N 16 | ../upwind_order/uo2_m4_16_2.out | GMIN | dg | -0.00880738 | LIT | upwind_order v0+5
 UO20 | upwind_order M5 control central TRUNC N 32 through the new code | ../upwind_order/uo2_m0_32_0.out | TRUNC | dg | 0.111131 | LIT | upwind_order v0+5
 UO21 | upwind_order M5 control upwind TRUNC N 32 through the new code | ../upwind_order/uo2_m1_32_0.out | TRUNC | dg | 1.03353 | LIT | upwind_order v0+5
+UO22 | upwind_order G1 compile failure charged (was 7M cap) | ../upwind_order/gate2_summary.out | G1_CHARGED | dg | 0 | LIT | upwind_order v0+6
+UO23 | upwind_order G1 recorded as compile-error | ../upwind_order/gate2_summary.out | G1_COMPILE | dg | 1 | LIT | upwind_order v0+6
+UO24 | upwind_order G2 runtime failure charged its projection | ../upwind_order/gate2_summary.out | G2_CHARGED | dg | 175000 | LIT | upwind_order v0+6
+UO25 | upwind_order G2 ledger amber after the runtime failure | ../upwind_order/gate2_summary.out | G2_AMBER | dg | 1 | LIT | upwind_order v0+6
+UO26 | upwind_order G3 good run charged its measured count | ../upwind_order/gate2_summary.out | G3_CHARGED | dg | 2 | LIT | upwind_order v0+6
+UO27 | upwind_order G4 known-bad division by zero halfway: charged its projection | ../upwind_order/gate2_summary.out | G4_CHARGED | dg | 3000 | LIT | upwind_order v0+6
+UO28 | upwind_order G4 known-bad came back green (must be 0) | ../upwind_order/gate2_summary.out | G4_GREEN | dg | 0 | LIT | upwind_order v0+6
+UO29 | upwind_order G5 control: v0+1 gate tests give the same results under v0+2 | ../upwind_order/gate2_summary.out | G5_SAME | dg | 1 | LIT | upwind_order v0+6
 <!-- /ROWS -->

@@ -1,0 +1,7 @@
+
+// runner stderr (v0+2 keeps errors in the record):
+error[E0501] runtime/execution: division by zero
+ --> g2_G4.i13:1:71
+  |
+1 | def f(I k, I a) { if k >= 100 { -> a } I d <- 50 - k  -> f(k + 1, a + 1 / d) }
+  |                                                                       ^~~~~

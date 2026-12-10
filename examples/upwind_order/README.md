@@ -164,3 +164,18 @@ Chain 21/21 rows, 6/6 links; the tamper on RM was refused. Seals S209–S212. RU
 | G5 control | v0+1's own gate tests (leak_scale/gate_test.py) still pass under v0+2 |
 
 **Price:** two tiny real programs (a few hundred steps), about 10 calls.
+
+### v0+6 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| G1 | compile failure (declaration inside a top-level `if`, E0301): charged **0**, kind `compile-error`, ledger green (UO22, UO23) | LIT |
+| G2 | runtime failure (array of arrays, E0501): charged **175,000**, kind `unmeasured`, ledger **amber** (UO24, UO25, link U7) | LIT |
+| G3 | good run: charged its measured **2** steps (UO26) | LIT |
+| G4 known-bad | division by zero at k = 50 of 100: charged its 3,000 projection, `unmeasured`, amber, **not green, not 7M** (UO27, UO28) | LIT |
+| G5 control | leak_scale's v0+1 gate tests give the same results under v0+2 (UO29) | LIT |
+| also | `.out` files now keep the runner's error text: E0301 "cannot resolve assignment target", E0501 "division by zero" | LIT |
+
+**Disclosed:** G1 and G2 recreate v0+5's two failure classes in small programs. The originals were overwritten by their successful reruns.
+**Not fixed here:** the runner itself drops the step count on a runtime error (`i13.rs` prints it only in the `Ok` arm). Exposing it would make `unmeasured` measured. That's a change to the trunk, so it's left for the owner.
+Chain 29/29 rows, 7/7 links; the tamper on G2_CHARGED was refused. Seals S213–S216. RULEBOOK v0+81.

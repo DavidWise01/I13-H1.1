@@ -1,0 +1,34 @@
+{
+ "G1": {
+  "rc": 1,
+  "charged": 0,
+  "kind": "compile-error",
+  "amber": 0,
+  "red": 0,
+  "spent": 0
+ },
+ "G2": {
+  "rc": 1,
+  "charged": 175000,
+  "kind": "unmeasured",
+  "amber": 1,
+  "red": 0,
+  "spent": 175000
+ },
+ "G3": {
+  "rc": 0,
+  "charged": 2,
+  "kind": "ok",
+  "amber": 1,
+  "red": 0,
+  "spent": 175002
+ },
+ "G4": {
+  "rc": 1,
+  "charged": 3000,
+  "kind": "unmeasured",
+  "amber": 2,
+  "red": 0,
+  "spent": 178002
+ }
+}

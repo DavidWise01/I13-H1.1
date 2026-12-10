@@ -1,0 +1,3 @@
+def two(I a) { -> [a, a] }
+def pack(I A, I m) { -> [A, m] }
+I P <- pack(two(1), 3)

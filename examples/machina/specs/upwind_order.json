@@ -1,5 +1,5 @@
 {
- "name": "upwind_order thread (UO rows, v0 to v0+5)",
+ "name": "upwind_order thread (UO rows, v0 to v0+6)",
  "rows": [
   "UO1",
   "UO2",
@@ -21,7 +21,15 @@
   "UO18",
   "UO19",
   "UO20",
-  "UO21"
+  "UO21",
+  "UO22",
+  "UO23",
+  "UO24",
+  "UO25",
+  "UO26",
+  "UO27",
+  "UO28",
+  "UO29"
  ],
  "sources": {
   "C16": [
@@ -75,6 +83,13 @@
    "0",
    "0.000000000000001",
    "new code reproduces v0 upwind TRUNC at N 32"
+  ],
+  [
+   "U7",
+   "V_UO24 - 175000",
+   "0",
+   "0",
+   "the runtime failure is booked at v0+5's estimate, not the 7M cap"
   ]
  ]
 }

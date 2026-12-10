@@ -1,0 +1,13 @@
+
+// runner stderr (v0+2 keeps errors in the record):
+error[E0301] ivm/semantics: cannot resolve assignment target `HR`
+ --> g2_G1.i13:2:14
+  |
+2 | if EV == 0 { I HR <- 1 }
+  |              ^~~~~~~~~
+
+error[E0301] ivm/semantics: unbound name `HR`
+ --> g2_G1.i13:3:8
+  |
+3 | I X <- HR
+  |        ^~

@@ -1,0 +1,7 @@
+
+// runner stderr (v0+2 keeps errors in the record):
+error[E0501] runtime/execution: MakeArray requires numeric operands, got an array
+ --> g2_G2.i13:2:25
+  |
+2 | def pack(I A, I m) { -> [A, m] }
+  |                         ^~~~~~

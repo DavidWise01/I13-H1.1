@@ -472,3 +472,10 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+80 (2026-12-10), from upwind_order v0+5
 - **A run that dies before printing a step count isn't worth 7M.** `launch.py` charges its cap when no count is printed. Twice this turn it booked a phantom 7M: once for a compile error (0 steps run), once for a runtime error at the very end (real steps unknown, booked at the 175k projection). Both corrections are appended entries, not edits. Fix in the launcher: a compile error should charge 0, and a runtime error should be flagged "unmeasured", not charged the cap.
 - **I-13 has no top-level `if` with declarations and no arrays of arrays.** Choose the program shape in the generator, and return a scalar from its own function.
+
+## v0+81 (2026-12-10), from upwind_order v0+6
+- **launch.py v0+2: a run is charged what it cost, or flagged as unknown.**
+  - Compile errors (any code but E05xx) cost 0.
+  - Runtime errors (E05xx) cost their projection and turn the ledger amber, so every summary says how many estimates it holds; `reprice()` clears it.
+  - Run records now keep the runner's error text. Before this, `.out` files held stdout only, and the diagnostics were lost.
+- **Recreating a failure class from a small program counts as evidence.** Saying so counts too: the original failing programs had been overwritten by their successful reruns.

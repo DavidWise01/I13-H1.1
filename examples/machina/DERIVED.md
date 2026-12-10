@@ -203,3 +203,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `combine2.i13` (upwind_order) | 5 | 0.0006305755666454607 | upwind_order/uo2_m3_128_0.out TMS | exact |
 | `combine2.i13` (upwind_order) | 6 | 0.01398545409118736 | upwind_order/uo2_m4_64_0.out TRUNC | exact |
 | `combine2.i13` (upwind_order) | 7 | 0.003493814795460526 | upwind_order/uo2_m4_128_0.out TRUNC | exact |
+| UO22–UO29 launcher v0+2 | upwind_order/gate2_test.py (Python tooling test of launch.py's run classifier; four small I-13 programs, child processes), gate2_summary.out written from gate2.json; G5 reran leak_scale/gate_test.py | none | upwind_order U7 |

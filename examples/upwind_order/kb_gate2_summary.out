@@ -1,0 +1,10 @@
+// upwind_order v0+6: written from gate2.json (Python tooling test of launch.py v0+2, not I-13 arithmetic)
+G1_CHARGED = 0
+G1_COMPILE = 1
+G2_CHARGED = 275000
+G2_AMBER = 1
+G3_CHARGED = 2
+G4_CHARGED = 3000
+G4_GREEN = 0
+G4_CAP = 0
+G5_SAME = 1
