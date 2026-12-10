@@ -529,3 +529,19 @@ The brief ("next") follows the v0+6 recommendation. Sources: read-only clones of
 | P7 | pushing needs write access to ud0 and mayhem. If it's granted, push; if not, deliver both patched pages as files |
 
 **Price:** no VM; Node sweeps and two headless reruns.
+
+### v0+7 results · 2026-12-10 (no VM; one Node sweep, two headless reruns)
+
+| call | measured | stamp |
+|---|---|---|
+| P1 patched pipe page: 0 false alarms in 20,280 settings | **0 of 20,280** (worst rounding ratio 1.26, so k = 8) | **LIT** |
+| P2 largest tolerance below 1% of the smallest tampered residual | max tol 1.6e-8; tol / 0.2 = 8e-8 | **LIT** |
+| P3 patched pipe page: loads LIT; tamper turns the witness red | LIT on load; tamper gives "✗ WITNESS — broken", residual 2.000. The original page at μ 0.15, G 3.4, H 1.4 shows "UNBALANCED · residual = 0.000"; the patched page shows BALANCED | **LIT** |
+| P4 patched Millikan page loads LIT and reports the slip | "… with slip (Cunningham C = 1.0855, Kn = 0.068) v_t = 117.7 µm/s" | **LIT** |
+| P5 known-bad: a copy expecting C = 1.10 fails | "FAIL slip 1.0854760025657657" | **LIT** |
+| P6 seals untouched | "seal recomputed" on the patched Millikan page; both diffs leave name, slug and blurb alone | **LIT** |
+| P7 push | write access granted. Branches pushed and pull requests opened: **ud0 #1** `fix/poiseuille-rounding-tolerance` (873a172), **mayhem #36** `fix/millikan-slip-note` (335f275). Not merged: the live pages change when the pull requests are merged | **LIT** (open for review) |
+
+**STOP-FLAG kept:** the brief's `1e-9·max(1, μ·v_max/h²)` would have loosened the alarm about 4.5×10⁶-fold, to about 5×10⁻³, because it leaves out ε. The shipped tolerance is ε-scaled.
+
+**With both fixes merged, every fault the review found is fixed.** Still open: the index lag (World V's 14 Stokes pictures missing from THE INDEX) and the "six terms" naming, both reported in v0 and not changed here.

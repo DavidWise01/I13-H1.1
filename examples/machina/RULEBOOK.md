@@ -420,3 +420,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A page check that restates its input is definitional.** Ampère summing the B it assumed, or a round-trip inversion, can only fail on a typo. Stamp such badges LIT for arithmetic and AMBER as evidence; count them separately.
 - **Read the physics a check leaves out, not just the check.** Millikan's page passes its own check and still misses the slip correction, which is 8.5% at 1 µm in air. Passing your own test is not the same as being complete.
 - **An alternating series for e^(−x) at large x is a trap.** 40 terms at x = 16.2 gave 1.107 where 1.0855 was right. Use 1/e^(+x), and keep a control that reproduces e.
+
+## v0+69 (2026-12-10), from ns_review v0+7
+- **Scale a rounding tolerance with ε.** A centred second difference carries rounding of about ε·|f|/h². A tolerance written as "1e-9 × (problem scale)" without ε loosens the alarm by the scale itself, which here would have been about 4.5×10⁶.
+- **Before editing a sealed page, find out what the seal covers.** Both worlds seal `sha256(name|slug|blurb)`, so body fixes leave the seals and the Merkle root alone. Check that before every edit to someone else's corpus.
+- **Fixes to the owner's published pages go up as pull requests.** Push a branch, open the PR, leave the merge to the owner.

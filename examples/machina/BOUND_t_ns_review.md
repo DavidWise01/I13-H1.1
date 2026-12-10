@@ -66,3 +66,13 @@ NR53 | ns_review v0+6 M3: slip (Cunningham) factor at R = 1 um in air, not on th
 NR54 | ns_review v0+6 M3: slip-corrected terminal speed (um/s) | ../ns_review/cunningham.out | VT_CORR | dg | 117.66 | LIT | ns_review v0+6
 NR55 | ns_review v0+6: control, the exponential series gives e | ../ns_review/cunningham.out | E1 | dg | 2.718281828459 | LIT | ns_review v0+6
 <!-- /ROWS -->
+<!-- ROWS -->
+NR56 | ns_review v0+7 P1: false alarms in the patched pipe page over all slider settings (Node sweep) | ../ns_review/fix.out | FALSE_ALARMS | dg | 0 | LIT | ns_review v0+7
+NR57 | ns_review v0+7 P1: slider settings swept | ../ns_review/fix.out | SWEEP_N | dg | 20280 | LIT | ns_review v0+7
+NR58 | ns_review v0+7 P2: largest tolerance over the sliders over the smallest tampered residual | ../ns_review/fix.out | TOL_OVER_MIN_TAMPER | dg | 0.00000008 | LIT | ns_review v0+7
+NR59 | ns_review v0+7 P3: original page at mu 0.15, G 3.4, H 1.4 shows the false alarm (headless) | ../ns_review/fix.out | ORIG_WORST_SETTING_ALARM | dg | 1 | LIT | ns_review v0+7
+NR60 | ns_review v0+7 P3: patched page at the same setting (headless) | ../ns_review/fix.out | PATCHED_WORST_SETTING_ALARM | dg | 0 | LIT | ns_review v0+7
+NR61 | ns_review v0+7 P3: patched page tamper turns the witness red (headless) | ../ns_review/fix.out | PATCHED_TAMPER_RED | dg | 1 | LIT | ns_review v0+7
+NR62 | ns_review v0+7 P4/P6: patched Millikan page passes with its seal recomputed (headless) | ../ns_review/fix.out | MILLIKAN_PATCHED_LIT | dg | 1 | LIT | ns_review v0+7
+NR63 | ns_review v0+7 P5: Millikan copy expecting C = 1.10 fails (headless) | ../ns_review/fix.out | MILLIKAN_KB_FAIL | dg | 1 | LIT | ns_review v0+7
+<!-- /ROWS -->

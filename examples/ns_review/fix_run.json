@@ -1,0 +1,44 @@
+{
+ "pipe_patched": {
+  "errs": [],
+  "proof": null,
+  "lit": "✓ LIT · self-check passed on load",
+  "audit": "✓ WITNESS — holds\nPoiseuille residual: 0.000 (want 0)  ·  Euler μ=0 → 0: true  ·  ratio=Re: true  ·  conv ∝ a²: true",
+  "fail": null,
+  "verdict": "BALANCED · residual ≈ 0",
+  "after": {
+   "audit": "✗ WITNESS — broken\nPoiseuille residual: 2.000 (want 0)  ·  Euler μ=0 → 0: true  ·  ratio=Re: true  ·  conv ∝ a²: true   ",
+   "verdict": "UNBALANCED · residual = 2.000"
+  },
+  "worstSetting": "BALANCED · residual ≈ 0"
+ },
+ "pipe_original": {
+  "errs": [],
+  "proof": null,
+  "lit": "✓ LIT · self-check passed on load",
+  "audit": "✓ WITNESS — holds\nPoiseuille residual: 0.000 (want 0)  ·  Euler μ=0 → 0: true  ·  ratio=Re: true  ·  conv ∝ a²: true",
+  "fail": null,
+  "verdict": "BALANCED · residual ≈ 0",
+  "after": {
+   "audit": "✗ WITNESS — broken\nPoiseuille residual: 2.000 (want 0)  ·  Euler μ=0 → 0: true  ·  ratio=Re: true  ·  conv ∝ a²: true   ",
+   "verdict": "UNBALANCED · residual = 2.000"
+  },
+  "worstSetting": "UNBALANCED · residual = 0.000"
+ },
+ "millikan_patched": {
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; v_t = 108.4 µm/s → R = 1.000 µm; with slip (Cunningham C = 1.0855, Kn = 0.068) v_t = 117.7 µm/s; target scores 1, inverse lower; 200 rounds 0.191 → 0.406; workspace loop logged 5 entries; both BUILDER and WEAVER contribu",
+  "lit": null,
+  "audit": null,
+  "fail": null
+ },
+ "millikan_KB": {
+  "errs": [
+   "slip 1.0854760025657657"
+  ],
+  "proof": "FAIL slip 1.0854760025657657",
+  "lit": null,
+  "audit": null,
+  "fail": null
+ }
+}

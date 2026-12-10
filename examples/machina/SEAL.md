@@ -236,3 +236,9 @@ S163 | ../ns_review/cunningham_bad.out | ck | 1693745 | ns_review v0+6
 S164 | ../ns_review/chain_v6.out | ck | 399599829 | ns_review v0+6
 S165 | ../ns_review/chain_v6_kb.out | ck | 399762369 | ns_review v0+6
 <!-- /SEAL -->
+<!-- SEAL -->
+S166 | ../ns_review/fix.out | ck | 5764115 | ns_review v0+7
+S167 | ../ns_review/fix_run.json | ck | 118174222 | ns_review v0+7
+S168 | ../ns_review/chain_v7.out | ck | 487586914 | ns_review v0+7
+S169 | ../ns_review/chain_v7_kb.out | ck | 487582789 | ns_review v0+7
+<!-- /SEAL -->

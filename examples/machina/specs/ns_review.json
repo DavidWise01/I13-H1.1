@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+6)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+7)",
  "rows": [
   "NR1",
   "NR2",
@@ -55,7 +55,15 @@
   "NR52",
   "NR53",
   "NR54",
-  "NR55"
+  "NR55",
+  "NR56",
+  "NR57",
+  "NR58",
+  "NR59",
+  "NR60",
+  "NR61",
+  "NR62",
+  "NR63"
  ],
  "sources": {
   "GX0": [
@@ -221,6 +229,10 @@
   "STP": [
    "../ns_review/audit.out",
    "ST_PASS"
+  ],
+  "MT": [
+   "../ns_review/fix.out",
+   "MAX_TOL"
   ]
  },
  "links": [
@@ -426,6 +438,20 @@
    "0",
    "0.000000000001",
    "the series control matches e"
+  ],
+  [
+   "N30",
+   "X_MT / 0.2 - V_NR58",
+   "0",
+   "0.000000000001",
+   "tolerance ratio recomputed from the largest tolerance"
+  ],
+  [
+   "N31",
+   "V_NR59 - V_NR60 - 1",
+   "0",
+   "0",
+   "the fix removes the alarm at the setting that showed it"
   ]
  ]
 }
