@@ -1,0 +1,10 @@
+// upwind_order v0+5: limiter ratios from runner outputs (literals copied from the named .out, listed in DERIVED.md)
+I A64 <- 0.4794322668903308
+I A128 <- 0.20634593955548652
+I Q64 <- 0.005532999596987134
+I Q128 <- 0.0006305755666454607
+I F64 <- 0.01398545409118736
+I F128 <- 0.003493814795460526
+I RM <- A64 / A128
+I RQ <- Q64 / Q128
+I RF <- F64 / F128

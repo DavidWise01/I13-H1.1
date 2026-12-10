@@ -301,3 +301,9 @@ S206 | ../upwind_order/uo_ledger.json | ck | 75442722 | upwind_order v0
 S207 | ../upwind_order/chain_v0.out | ck | 32596382 | upwind_order v0
 S208 | ../upwind_order/chain_v0_kb.out | ck | 33688138 | upwind_order v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S209 | ../upwind_order/combine2.out | ck | 2107336 | upwind_order v0+5
+S210 | ../upwind_order/uo2_ledger.json | ck | 81695949 | upwind_order v0+5
+S211 | ../upwind_order/chain_v5.out | ck | 66498745 | upwind_order v0+5
+S212 | ../upwind_order/chain_v5_kb.out | ck | 66497175 | upwind_order v0+5
+<!-- /SEAL -->

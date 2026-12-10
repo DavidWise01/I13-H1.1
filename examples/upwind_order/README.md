@@ -120,3 +120,23 @@ Chain 14/14 rows, 4/4 links; the tamper on R32 was refused. Seals S205–S208. R
 - **Calibration run:** truncation-only for scheme 3 at N = 32, projected at 25k.
 - **The rest, scaled from the measured cost:** truncation at N = 64 and 128, then the two positivity runs at **N = 24** (each about 0.33M by v0's 424·N², times about 1.3 for the limiter).
 - **Total ≈ 0.85M**, under a new ledger stop of 1.0M (guard 0.15M). The gate is unchanged.
+
+**v0+5 amendment (before the positivity runs):** the limiter costs 1.45× central per truncation call (17,510 against 12,092 at N = 32), so an evolved run at N = 24 is about 0.39M and two of them would breach the 1.0M stop (0.22M spent). The positivity runs move to **N = 16** (about 0.17M each). Positivity is a property of every step, not of the grid limit. Also on record: one compile failure (a declaration inside a top-level `if`) was charged the launcher's 7M cap with no steps run; an appended correction entry removes it.
+
+### v0+5 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| M1 | minmod max-norm truncation ratio 64→128 = **2.32** (order 1.22), inside [0.8, 1.3] (UO15) | LIT |
+| M2 | minmod RMS ratio = **2.96** (order 1.57); band [1.6, 2.1], checked as the mean-square ratio 8.77 against [9.19, 18.38] (UO16) | **DEAD** (just under) |
+| M3 | minmod positivity run: running min G = **+7.9e-8** over every stage (UO18) | LIT |
+| M4 known-bad | Fromm (limiter off): running min G = **−0.0088** (UO19). The limiter is what holds the floor | LIT |
+| M5 control | central and upwind truncation at N = 32 through the new code equal v0's exactly (UO20, UO21, links U5, U6) | LIT |
+| also | Fromm's truncation ratio is 4.003, so the unlimited reconstruction is second order (UO17) | LIT |
+
+**Reading:**
+- **The limiter keeps positivity and recovers part of the order.** In max norm it's order 1.2, against upwind's 1.0. In RMS it's 1.57, short of my 1.6 floor. So more cells are clipped than "a few" (M2 died by 0.03 in order).
+- **Fromm is the warning case.** It's second order everywhere and goes negative, which is the same trade that Godunov's theorem predicts.
+
+**Spend:** 749,763 steps against the 1.0M stop, plus two phantom cap charges corrected by appended entries. The runtime failure's real cost is estimated at its 175k projection; its successful rerun cost 197,863.
+Chain 21/21 rows, 6/6 links; the tamper on RM was refused. Seals S209–S212. RULEBOOK v0+80.

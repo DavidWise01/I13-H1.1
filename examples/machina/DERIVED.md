@@ -196,3 +196,10 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `combine.i13` (upwind_order) | 9 | 0.016905893892637025 | upwind_order/uo_0_32.out EMAX | exact |
 | `combine.i13` (upwind_order) | 10 | 0.20498919697549414 | upwind_order/uo_1_16.out EMAX | exact |
 | `combine.i13` (upwind_order) | 11 | 0.1264467483685261 | upwind_order/uo_1_32.out EMAX | exact |
+| UO15–UO21 limiter | upwind_order v0+5: uo2_*.i13 (minmod MUSCL and Fromm, positivity mode; all arithmetic in I-13), combine2.i13 (ratios of copied runner outputs) | none | upwind_order U5–U6 |
+| `combine2.i13` (upwind_order) | 2 | 0.4794322668903308 | upwind_order/uo2_m3_64_0.out TRUNC | exact |
+| `combine2.i13` (upwind_order) | 3 | 0.20634593955548652 | upwind_order/uo2_m3_128_0.out TRUNC | exact |
+| `combine2.i13` (upwind_order) | 4 | 0.005532999596987134 | upwind_order/uo2_m3_64_0.out TMS | exact |
+| `combine2.i13` (upwind_order) | 5 | 0.0006305755666454607 | upwind_order/uo2_m3_128_0.out TMS | exact |
+| `combine2.i13` (upwind_order) | 6 | 0.01398545409118736 | upwind_order/uo2_m4_64_0.out TRUNC | exact |
+| `combine2.i13` (upwind_order) | 7 | 0.003493814795460526 | upwind_order/uo2_m4_128_0.out TRUNC | exact |

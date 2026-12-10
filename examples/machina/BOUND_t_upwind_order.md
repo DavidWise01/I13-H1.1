@@ -14,4 +14,11 @@ UO11 | upwind_order central TRUNC at N 32 | ../upwind_order/uo_t0_32.out | TRUNC
 UO12 | upwind_order central TRUNC at N 64 | ../upwind_order/uo_t0_64.out | TRUNC | dg | 0.027955 | LIT | upwind_order v0+4
 UO13 | upwind_order upwind TRUNC at N 32 | ../upwind_order/uo_t1_32.out | TRUNC | dg | 1.03353 | LIT | upwind_order v0+4
 UO14 | upwind_order upwind TRUNC at N 64 | ../upwind_order/uo_t1_64.out | TRUNC | dg | 0.529454 | LIT | upwind_order v0+4
+UO15 | upwind_order M1 minmod max TRUNC ratio 64 to 128 (called 1.74 to 2.46) | ../upwind_order/combine2.out | RM | dg | 2.32344 | LIT | upwind_order v0+5
+UO16 | upwind_order M2 minmod mean-square TRUNC ratio 64 to 128 (called 9.19 to 18.38) | ../upwind_order/combine2.out | RQ | dg | 8.77452 | DEAD | upwind_order v0+5
+UO17 | upwind_order Fromm max TRUNC ratio 64 to 128 (second order) | ../upwind_order/combine2.out | RF | dg | 4.00292 | LIT | upwind_order v0+5
+UO18 | upwind_order M3 minmod positivity run running min G at N 16 | ../upwind_order/uo2_m3_16_2.out | GMIN | dg | 7.86896e-08 | LIT | upwind_order v0+5
+UO19 | upwind_order M4 known-bad Fromm positivity run running min G at N 16 | ../upwind_order/uo2_m4_16_2.out | GMIN | dg | -0.00880738 | LIT | upwind_order v0+5
+UO20 | upwind_order M5 control central TRUNC N 32 through the new code | ../upwind_order/uo2_m0_32_0.out | TRUNC | dg | 0.111131 | LIT | upwind_order v0+5
+UO21 | upwind_order M5 control upwind TRUNC N 32 through the new code | ../upwind_order/uo2_m1_32_0.out | TRUNC | dg | 1.03353 | LIT | upwind_order v0+5
 <!-- /ROWS -->

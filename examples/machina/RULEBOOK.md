@@ -468,3 +468,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Price I-13 from a measured unit cost, never from an op count in your head.** Four reds in one thread: 40 steps per cell guessed against about 600 measured; trig at about 400 steps each; a trim that saved 4% when I projected 40%. The gate caught every one before the spend ran away.
 - **Calculate the grid's trig by rotation.** One cos/sin pair plus angle addition replaces N range-reduced series, about 8× cheaper, and it reproduced the original run to 6e-16.
 - **An order from the two coarsest grids is not an order.** The truncation error was asymptotic by N = 32 (ratios 3.98 and 1.95), but the evolved error on 16→32 was not (4.74 and 1.62). Measure the operator first; it costs about 1/100 of an evolved run.
+
+## v0+80 (2026-12-10), from upwind_order v0+5
+- **A run that dies before printing a step count isn't worth 7M.** `launch.py` charges its cap when no count is printed. Twice this turn it booked a phantom 7M: once for a compile error (0 steps run), once for a runtime error at the very end (real steps unknown, booked at the 175k projection). Both corrections are appended entries, not edits. Fix in the launcher: a compile error should charge 0, and a runtime error should be flagged "unmeasured", not charged the cap.
+- **I-13 has no top-level `if` with declarations and no arrays of arrays.** Choose the program shape in the generator, and return a scalar from its own function.

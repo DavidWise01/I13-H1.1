@@ -1,0 +1,87 @@
+{
+ "spent": 749763,
+ "runs": [
+  [
+   "uo2_m3_32_0",
+   7000000,
+   25000
+  ],
+  [
+   "correction_uo2_m3_32_0",
+   -7000000,
+   0,
+   "compile error (E0301: declaration inside a top-level if); no VM steps ran; the launcher charges its 7M cap when no step count is printed"
+  ],
+  [
+   "uo2_m3_32_0",
+   17510,
+   25000
+  ],
+  [
+   "uo2_m0_32_0",
+   12092,
+   18000
+  ],
+  [
+   "uo2_m1_32_0",
+   11819,
+   18000
+  ],
+  [
+   "uo2_m3_64_0",
+   33194,
+   35000
+  ],
+  [
+   "uo2_m3_128_0",
+   64591,
+   70000
+  ],
+  [
+   "uo2_m4_64_0",
+   27905,
+   35000
+  ],
+  [
+   "uo2_m4_128_0",
+   53900,
+   70000
+  ],
+  [
+   "uo2_m3_16_2",
+   7000000,
+   175000
+  ],
+  [
+   "correction_uo2_m3_16_2",
+   -6825000,
+   0,
+   "runtime error at the end of the run (arrays cannot hold arrays); real steps unknown because no count is printed on error; charged at its 175k projection (estimate) instead of the 7M cap"
+  ],
+  [
+   "uo2_m3_16_2",
+   197863,
+   175000
+  ],
+  [
+   "uo2_m4_16_2",
+   155865,
+   175000
+  ],
+  [
+   "combine2",
+   24,
+   200
+  ]
+ ],
+ "repriced": [
+  [
+   "uo2_m3_32_0 measured 7,000,000 = 280.00x its projection 25,000; spent 7,000,000 > stop 1,000,000",
+   "v0+5: phantom 7M from a compile failure removed by an appended correction entry; no projection was missed"
+  ],
+  [
+   "uo2_m3_16_2 measured 7,000,000 = 40.00x its projection 175,000; spent 7,221,011 > stop 1,000,000",
+   "v0+5: runtime failure charged at projection (estimate, not measured); fix: heunp returns the running minimum as a scalar"
+  ]
+ ]
+}
