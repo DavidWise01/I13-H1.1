@@ -1,0 +1,28 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A seed 2420000
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 600 2420000 archive/ring/w60/x_2/hot.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/best_ring32_270.json --thi 0.45 --tlo 0.45 --cycles 1 --snap 20 archive/ring/w60/x_2/snaps --tries 200000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 49994380/79436/3591/0 | C pull@H 50011273/21424/4166/0 | A regrow 49998416/322818/16953/6693787 | G regrow@H 49999514/302022/15942/7251196
+thread 0: start -270 best -270 | 200003584 tries, 725700 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 17506776
+thread 0: best after leaving the start -269 -> archive/ring/w60/x_2/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_2/hot.json + archive/ring/w60/x_2/hot.line
+TRIP-LOG: hot snapshot scores in order: 262 264 265 261 260 266 257 265 258 262 264 266 264 262 266 261 254 258 265 260 
+TRIP-LOG: hot leg lowest snapshot score 254
+TRIP-LOG: last snapshot archive/ring/w60/x_2/snaps/snap19.json (score 260)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w60/x_2/snaps/snap14.json (score 266; 70 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 120 2420001 archive/ring/w60/x_2/cool.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/x_2/snaps/snap14.json --thi 0.1 --tlo 0.02 --cycles 1 --tries 120000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 29999872/22144/0/0 | C pull@H 30000595/2616/0/0 | A regrow 30002094/60051/0/4047410 | G regrow@H 29997950/50888/0/4470885
+thread 0: start -266 best -266 | 120000512 tries, 135699 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 10781989
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -266 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_2/cool.json + archive/ring/w60/x_2/cool.line
+TRIP-LOG: warmed from archive/ring/w60/x_2/cool.json (score 266)
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 900 2420002 archive/ring/w60/x_2/warm.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/x_2/cool.json --thi 0.4 --tries 900000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 224995253/228152/6390/0 | C pull@H 224993446/47161/9181/0 | A regrow 225005308/1171564/30973/30264569 | G regrow@H 225007784/1108740/31217/32891667
+thread 0: start -266 best -268 | 900001792 tries, 2555617 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 78318162
+thread 0: best after leaving the start -268 -> archive/ring/w60/x_2/warm.t0.json
+best -268 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_2/warm.json + archive/ring/w60/x_2/warm.line
+TRIP-LOG: end archive/ring/w60/x_2/warm.json family 268:NEW(nearest 96)

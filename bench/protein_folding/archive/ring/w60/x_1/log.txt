@@ -1,0 +1,29 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A seed 2410000
+TRIP-LOG: cmd taskset -c 0 searcher/target/release/hp-searcher 600 2410000 archive/ring/w60/x_1/hot.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/best_ring32_270.json --thi 0.45 --tlo 0.45 --cycles 1 --snap 20 archive/ring/w60/x_1/snaps --tries 200000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 50005896/84107/3908/0 | C pull@H 49996673/22316/4186/0 | A regrow 50004741/334748/15331/6548779 | G regrow@H 49996273/322455/15072/7090254
+thread 0: start -270 best -270 | 200003584 tries, 763626 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 17408432
+thread 0: best after leaving the start -270 -> archive/ring/w60/x_1/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_1/hot.json + archive/ring/w60/x_1/hot.line
+TRIP-LOG: hot snapshot scores in order: 266 266 265 269 261 260 263 264 266 263 263 261 260 263 264 262 261 264 258 260 
+TRIP-LOG: hot leg lowest snapshot score 258
+TRIP-LOG: last snapshot archive/ring/w60/x_1/snaps/snap19.json (score 260)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w60/x_1/snaps/snap03.json (score 269; 52 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+TRIP-LOG: cmd taskset -c 0 searcher/target/release/hp-searcher 120 2410001 archive/ring/w60/x_1/cool.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/x_1/snaps/snap03.json --thi 0.1 --tlo 0.02 --cycles 1 --tries 120000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 30005900/11232/0/0 | C pull@H 30001120/0/0/0 | A regrow 29996057/85839/0/3841263 | G regrow@H 29997434/69271/0/4158636
+thread 0: start -269 best -269 | 120000512 tries, 166342 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 10705066
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_1/cool.json + archive/ring/w60/x_1/cool.line
+TRIP-LOG: warmed from archive/ring/w60/x_1/cool.json (score 269)
+TRIP-LOG: cmd taskset -c 0 searcher/target/release/hp-searcher 900 2410002 archive/ring/w60/x_1/warm.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/x_1/cool.json --thi 0.4 --tries 900000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 225008285/285695/4682/0 | C pull@H 225011263/43617/5380/0 | A regrow 224998162/1139747/27264/29723125 | G regrow@H 224984081/1010375/26008/32288825
+thread 0: start -269 best -269 | 900001792 tries, 2479434 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 79660086
+thread 0: best after leaving the start -269 -> archive/ring/w60/x_1/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_1/warm.json + archive/ring/w60/x_1/warm.line
+TRIP-LOG: end archive/ring/w60/x_1/warm.json family 269:NEW(nearest 65)

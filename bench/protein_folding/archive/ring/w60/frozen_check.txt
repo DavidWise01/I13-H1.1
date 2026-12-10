@@ -1,0 +1,8 @@
+x_0 core moved 0 tail cells differing from the 270 73
+x_1 core moved 0 tail cells differing from the 270 52
+x_2 core moved 0 tail cells differing from the 270 68
+x_3 core moved 0 tail cells differing from the 270 76
+g_0 core moved 0 tail cells differing from the 270 68
+g_1 core moved 0 tail cells differing from the 270 73
+g_2 core moved 0 tail cells differing from the 270 74
+g_3 core moved 0 tail cells differing from the 270 73

@@ -1,0 +1,29 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A seed 2430000
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 600 2430000 archive/ring/w60/x_3/hot.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/best_ring32_270.json --thi 0.45 --tlo 0.45 --cycles 1 --snap 20 archive/ring/w60/x_3/snaps --tries 200000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 50006772/75017/4211/0 | C pull@H 50006370/21412/4655/0 | A regrow 49995341/255737/14931/6427375 | G regrow@H 49995100/246568/14699/6906867
+thread 0: start -270 best -270 | 200003584 tries, 598734 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 17692948
+thread 0: best after leaving the start -270 -> archive/ring/w60/x_3/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_3/hot.json + archive/ring/w60/x_3/hot.line
+TRIP-LOG: hot snapshot scores in order: 265 266 261 264 261 255 264 262 259 264 264 268 269 265 263 267 256 260 268 259 
+TRIP-LOG: hot leg lowest snapshot score 255
+TRIP-LOG: last snapshot archive/ring/w60/x_3/snaps/snap19.json (score 259)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w60/x_3/snaps/snap12.json (score 269; 76 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 120 2430001 archive/ring/w60/x_3/cool.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/x_3/snaps/snap12.json --thi 0.1 --tlo 0.02 --cycles 1 --tries 120000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 30005771/0/0/0 | C pull@H 29996216/0/0/0 | A regrow 29999255/21328/1/3711857 | G regrow@H 29999269/15240/0/3970569
+thread 0: start -269 best -269 | 120000512 tries, 36568 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 10758042
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_3/cool.json + archive/ring/w60/x_3/cool.line
+TRIP-LOG: warmed from archive/ring/w60/x_3/cool.json (score 269)
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 900 2430002 archive/ring/w60/x_3/warm.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/x_3/cool.json --thi 0.4 --tries 900000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 225005215/127551/3495/0 | C pull@H 224998395/18249/3867/0 | A regrow 225012346/468827/10369/29102840 | G regrow@H 224985835/453227/10068/31494273
+thread 0: start -269 best -269 | 900001792 tries, 1067854 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 76969718
+thread 0: best after leaving the start -269 -> archive/ring/w60/x_3/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/x_3/warm.json + archive/ring/w60/x_3/warm.line
+TRIP-LOG: end archive/ring/w60/x_3/warm.json family 269:NEW(nearest 82)

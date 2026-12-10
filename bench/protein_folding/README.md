@@ -4087,3 +4087,33 @@ Calls committed before any run (`archive/ring/w59_calls.md`, 464ea3a). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35).
 
 **LEDGER v0+160:** about 34 calls (10 waits). Runner: 8 frozen trips (1.22B tries each ≈ 9.8 billion) + one aborted unfrozen launch (a few seconds). Polisher: 446 million tail re-threadings + known-bad checks. Graft + per-bead analysis: 13 folds. Referee ×7. **Waste:** the unfrozen launch.
+
+---
+## v0+161 (2026-12-10): no tail can pass 282 on this core; tails grown from scratch climb from 247 to 269; a hotter frozen trip leaves the record's tail and loses a hug or two
+
+Calls committed before any run (`archive/ring/w60_calls.md`, e8e3de5). **Scored: (G) "a regrown-tail trip reaches 268+" HELD (268, 269, 267, 268) [LIT]; "reaches 270" MISSED [DEAD]; "mean end at least 260" HELD (268.0) [LIT]. (X) "tail moves more than 8 beads in 3 of 4" HELD (4 of 4: 52-76 tail cells changed) [LIT]; "beats 270" correctly unlikely; "all 4 end at 269+" MISSED (268, 269, 268, 269) [DEAD].**
+
+### Upper bound — `archive/ring/w60/tailbound.py` v0 [LIT for the arithmetic, AMBER as a bound: loose]
+- The 32 × 4 × 4 wrap-around lattice is bipartite, so every hug joins an even-index bead to an odd-index one. With the core (beads 0–209) fixed: score = core-internal + tail-internal + core–tail. A tail sticky bead can hug at most 4 (the last bead 5); core–tail hugs are capped by the free faces of core sticky beads, split by the parity of the tail bead that could sit there.
+- **On the 270's core: no tail can score above 282.** The 270 itself is 167 + 80 + 23 = 270. On the seven 269 cores: 282–285.
+- Known-good: cut at bead 300 (nothing to regrow) gives exactly 270; cut at 0 gives 301, the whole-chain ceiling recorded earlier.
+- Read: the bound leaves at most 12 hugs of room and does not prove 270 optimal; it ignores that the tail must be one connected path.
+
+### Tails grown from scratch — `archive/ring/w60/regrow.py` v0 [LIT]
+- Grows beads 210–299 bead by bead into free cells on the fixed core, each step weighted by exp(weight × new hugs), avoiding dead ends; the mirror agrees with its counts. 20,000 attempts per weight, ~43% trapped. Best tails: 240 (weight 1), 246 (2), 247 (3 and 5).
+- **Four frozen-core trips (hot 0.45) from the four best regrown tails (247, 246, 246, 246) ended at 268, 269, 267, 268: +21 to +23 each.** The 269 (g_1) is a NEW 269 family (nearest known 80), refereed LEGAL 269. Their tails share little with the record's (68–74 of 90 tail cells differ).
+
+### (X) Frozen-core trips from the 270, hot 0.45 (well 59 used 0.28)
+- At 0.45 the tail does leave: 52–76 of 90 tail cells changed (at 0.28: 1–8 beads). But all four came back lower: 268, 269, 268, 269. Both 269s are NEW families (nearest 65 and 82), refereed LEGAL 269.
+
+### Fix: the command line in the log [LIT]
+- Each leg now writes `TRIP-LOG: cmd …` with the exact command it runs. Known-good: a FREEZE test trip showed `--freeze 210 299` on all 3 legs; known-bad: without FREEZE, 0 of 3. In the batch every leg's line shows the freeze and heat 0.45.
+
+### Also
+- Two machine restarts during the batch; the watchdog relaunched it both times, and two warm legs resumed from their checkpoints at 400,000,000 tries.
+- `families.json` rebuilt with the three new 269s (269-H, 269-I, 269-J); no earlier label changed.
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). Tails grown fresh and then annealed reach 269; the record's tail, heated, falls to 268–269 and does not come back.
+
+**LEDGER v0+161:** about 30 calls (10 waits). Runner: 8 frozen trips ≈ 9.8 billion tries. Regrowth: 60,000 tail attempts (~5 s each batch of 20,000). Bound: 10 evaluations. Referee ×3.

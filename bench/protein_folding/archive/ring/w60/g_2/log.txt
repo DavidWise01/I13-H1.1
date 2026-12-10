@@ -1,0 +1,27 @@
+TRIP-LOG: start archive/ring/w60/regrown/tail_02.json family 246:unmapped seed 2320000
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 600 2320000 archive/ring/w60/g_2/hot.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/regrown/tail_02.json --thi 0.45 --tlo 0.45 --cycles 1 --snap 20 archive/ring/w60/g_2/snaps --tries 200000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 49995001/107795/4808/0 | C pull@H 49996701/34242/5572/0 | A regrow 50012195/424812/19646/6349208 | G regrow@H 49999686/409626/18948/6835742
+thread 0: start -246 best -269 | 200003584 tries, 976475 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 17749174
+best -269 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/g_2/hot.json + archive/ring/w60/g_2/hot.line
+TRIP-LOG: hot snapshot scores in order: 263 263 263 264 261 263 263 253 261 262 256 256 262 261 258 261 258 258 265 262 
+TRIP-LOG: hot leg lowest snapshot score 253
+TRIP-LOG: last snapshot archive/ring/w60/g_2/snaps/snap19.json (score 262)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w60/g_2/snaps/snap18.json (score 265; 77 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 120 2320001 archive/ring/w60/g_2/cool.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/g_2/snaps/snap18.json --thi 0.1 --tlo 0.02 --cycles 1 --tries 120000000 --freeze 210 299
+codons (tries/accepted/better/no-change): U pull 30006428/67711/0/0 | C pull@H 29995864/22121/1/0 | A regrow 30002967/140632/2/3700582 | G regrow@H 29995252/106679/0/3985821
+thread 0: start -265 best -266 | 120000512 tries, 337143 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 10622250
+best -266 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/g_2/cool.json + archive/ring/w60/g_2/cool.line
+TRIP-LOG: warmed from archive/ring/w60/g_2/cool.json (score 266)
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 900 2320002 archive/ring/w60/g_2/warm.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/g_2/cool.json --thi 0.4 --tries 900000000 --freeze 210 299
+TRIP-LOG: cmd taskset -c 1 searcher/target/release/hp-searcher 900 2320002 archive/ring/w60/g_2/warm.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w60/g_2/cool.json --thi 0.4 --tries 900000000 --freeze 210 299
+thread 0: RESUMED from archive/ring/w60/g_2/warm.ckpt.t0 at 400000000 tries (energy -267, best -267)
+codons (tries/accepted/better/no-change): U pull 124991599/147515/2308/0 | C pull@H 125001186/28969/2703/0 | A regrow 125008109/535590/15304/16587306 | G regrow@H 125000897/458037/14071/17885537
+thread 0: start -266 best -267 | 900001792 tries, 2427513 accepted
+thread 0: --freeze 210 299: moves refused so far (all threads) 44229485
+thread 0: best after leaving the start -267 -> archive/ring/w60/g_2/warm.t0.json
+best -267 (claimed; not believed until the archivist re-referees it) -> archive/ring/w60/g_2/warm.json + archive/ring/w60/g_2/warm.line
+TRIP-LOG: end archive/ring/w60/g_2/warm.json family 267:NEW(nearest 120)
