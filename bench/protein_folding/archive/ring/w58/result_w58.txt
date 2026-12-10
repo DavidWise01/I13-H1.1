@@ -1,0 +1,30 @@
+== (R) eight 270-A trips at 200M
+{'trip': 'r270_0', 'well': 'aR', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 270, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_1', 'well': 'aR', 'start': 270, 'low': 265, 'hotbest': 270, 'last': 269, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_2', 'well': 'aR', 'start': 270, 'low': 262, 'hotbest': 270, 'last': 262, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_3', 'well': 'aR', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 267, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_4', 'well': 'aR', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 269, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_5', 'well': 'aR', 'start': 270, 'low': 266, 'hotbest': 270, 'last': 270, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_6', 'well': 'aR', 'start': 270, 'low': 268, 'hotbest': 270, 'last': 268, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+{'trip': 'r270_7', 'well': 'aR', 'start': 270, 'low': 265, 'hotbest': 270, 'last': 267, 'coolfrom': 270, 'cooled': 270, 'end': 270}
+end: n=8 median=270.0 mean=270.00
+end-start: n=8 median=0.0 mean=0.00 climbs=0
+TRIP-LOG: end r270_0/warm.json family 270:270-A
+TRIP-LOG: end r270_1/warm.json family 270:270-A
+TRIP-LOG: end r270_2/warm.json family 270:270-A
+TRIP-LOG: end r270_3/warm.json family 270:270-A
+TRIP-LOG: end r270_4/warm.json family 270:270-A
+TRIP-LOG: end r270_5/warm.json family 270:270-A
+TRIP-LOG: end r270_6/warm.json family 270:270-A
+TRIP-LOG: end r270_7/warm.json family 270:270-A
+== (H) cool from 0.15 vs 0.1 (well 57), same hot legs and seeds
+start                                        from    A    B  A-B
+#00 hc_sF_a                                   269  269  269   +0
+#01 hc_sF_b                                   269  269  269   +0
+#02 hc_sG_c                                   269  269  269   +0
+#03 hc_sG_d                                   269  269  269   +0
+pairs 4: A better 0, equal 4, B better 0; mean A-B +0.000; one-sided sign test (ties dropped) p = 1.0000
+TRIP-LOG: cool leg heat 0.15 -> 0.02 TRIP-LOG: end hc_sF_a/warm.json family 269:269-F 
+TRIP-LOG: cool leg heat 0.15 -> 0.02 TRIP-LOG: end hc_sF_b/warm.json family 269:269-F 
+TRIP-LOG: cool leg heat 0.15 -> 0.02 TRIP-LOG: end hc_sG_c/warm.json family 269:269-G 
+TRIP-LOG: cool leg heat 0.15 -> 0.02 TRIP-LOG: end hc_sG_d/warm.json family 269:269-G 

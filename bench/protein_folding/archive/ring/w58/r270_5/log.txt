@@ -1,0 +1,23 @@
+TRIP-LOG: start archive/ring/w51/c270_2/snaps/snap00.json family 270:270-A seed 2150000
+codons (tries/accepted/better/no-change): U pull 50001565/148451/483/0 | C pull@H 50000458/2088/498/0 | A regrow 50002308/269511/2045/6487042 | G regrow@H 49999252/184419/1789/6966252
+thread 0: start -270 best -270 | 200003584 tries, 604469 accepted
+thread 0: best after leaving the start -270 -> archive/ring/w58/r270_5/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w58/r270_5/hot.json + archive/ring/w58/r270_5/hot.line
+TRIP-LOG: hot snapshot scores in order: 270 270 268 269 270 270 268 270 266 267 267 268 267 266 267 268 270 269 270 270 
+TRIP-LOG: hot leg lowest snapshot score 266
+TRIP-LOG: last snapshot archive/ring/w58/r270_5/snaps/snap19.json (score 270)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w58/r270_5/snaps/snap19.json (score 270; 33 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+codons (tries/accepted/better/no-change): U pull 30001472/76809/0/0 | C pull@H 29993244/0/0/0 | A regrow 30000271/140894/0/3909384 | G regrow@H 30005524/96428/0/4212092
+thread 0: start -270 best -270 | 120000512 tries, 314131 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w58/r270_5/cool.json + archive/ring/w58/r270_5/cool.line
+TRIP-LOG: warmed from archive/ring/w58/r270_5/cool.json (score 270)
+codons (tries/accepted/better/no-change): U pull 224993243/1366940/17268/0 | C pull@H 225006952/154282/21218/0 | A regrow 224996097/5116118/110153/33812997 | G regrow@H 225005499/3732527/86406/36842897
+thread 0: start -270 best -270 | 900001792 tries, 10369867 accepted
+thread 0: best after leaving the start -270 -> archive/ring/w58/r270_5/warm.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w58/r270_5/warm.json + archive/ring/w58/r270_5/warm.line
+TRIP-LOG: end archive/ring/w58/r270_5/warm.json family 270:270-A

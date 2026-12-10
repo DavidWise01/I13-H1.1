@@ -4026,3 +4026,30 @@ Calls committed before any run (`archive/ring/w57_calls.md`, 989a0dc). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35). Recipe now: 200M hot at 0.28, 20 snapshots, cool from the best snapshot, cool 120M, warm 900M.
 
 **LEDGER v0+158:** about 26 calls (18 waits). Runner: 8 trips at 200M (1.22B each) and 3 warm legs at 1.8B: ≈ 15.2 billion tries. Referee ×7. **Waste:** none recomputed; one tripcompare call stopped by its own guard (useful).
+
+---
+## v0+159 (2026-12-10): the hugs that matter are all in the tail; the 270's island and the 269 families are closed to this recipe
+
+Calls committed before any run (`archive/ring/w58_calls.md`, b9808e3). **Scored: (R) "beats 270" correctly unlikely (none); "6 of 8 end at 270" HELD (8 of 8) [LIT]; "a NEW 270 family" MISSED [DEAD]. (H) "reaches 270" MISSED [DEAD]; "ends in a different 269 family" MISSED [DEAD]; "mean end at least 269.0" HELD, by a tie [LIT].**
+
+### Measured first: where the hugs are — `archive/ring/regions.py` v0 [LIT]
+- Recounts a fold's hugs itself (must equal the mirror's score, or it stops; known-bad: a fold with two beads swapped makes it stop, not count), then reports hugs per 30-bead block, a block-by-block hug matrix, and sticky beads with unused room.
+- Over all 35 known 270-A folds and all 13 known 269 folds (`w58/regions_compare.txt`):
+  - **Beads 0–209 (blocks 0–6) give the same hug counts in every 269 and 270 fold: 39, 38, 59, 47, 50, 33, 30** (269 family averages within 0.7). The coordinates are not the same (14–55 beads differ from the 270 there, `w58/core_vs_tail.txt`), but the hug bookkeeping is.
+  - **All the difference is in the tail, beads 210–299.** The 270 has 18 hugs inside beads 240–269 (the 269s average 14.5) and 8 between 210–239 and 240–269 (269s: 11.1). All 35 270-A folds share one per-block vector.
+  - Sticky beads with unused room: 270-A 54, the 269s 56.4.
+- Read [AMBER]: the search has solved the first 210 beads the same way every time; the record is decided in the last 90. That is the next place to aim.
+
+### (R) Eight 200M trips from eight different 270-A folds
+- All eight ended at 270, all in 270-A, 13–29 beads from the record; hot legs fell as low as 262 and came back. Two trips were interrupted by a machine restart and **resumed from their warm-leg checkpoints at 300,000,000 tries** (the first real resume; the watchdog relaunched the batch twice).
+
+### (H) The stuck 269s, cool leg from 0.15 instead of 0.1 (same hot legs and seeds as well 57)
+- 0 better, 4 equal, 0 worse. **All four ended on exactly the same fold as well 57 (distance 0 after the best slide).** The cool leg's starting heat in this range changes nothing that survives the warm leg.
+
+### Fix: the seed on the start line; `tripcompare.py` v0.2 [LIT]
+- Start lines now read `TRIP-LOG: start FILE family F seed S`. tripcompare pairs by start + seed when the logs carry it; on older logs it pairs as before (well 56's pair gives the same line).
+
+### Standing
+- **Ring 32 × 4 × 4: 270** (BOOK 35). The 270-A island (35 folds) and every 269 family return to themselves under hot 200M / best snapshot / cool / warm.
+
+**LEDGER v0+159:** about 32 calls (16 waits). Runner: 8 trips at 200M (1.22B each) + 4 cool+warm legs (1.02B each) ≈ 13.8 billion tries, plus the part of two warm legs redone after the restart up to the 300M checkpoint (nothing before it). Region analysis: 48 folds. Referee: none new (no new folds).
