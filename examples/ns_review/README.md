@@ -851,3 +851,24 @@ Chain 123/123 rows, 56/56 links; the tamper on CORPUS was refused (NR114, N53, N
 
 **Retracted (v0+14):** "two entries whose search text isn't a name". Both are legitimate. The pattern was the defect.
 Chain 130/130 rows, 59/59 links; the tamper on UNRESOLVED was refused. Seals S199–S201. RULEBOOK v0+77.
+
+## v0+16 · 2026-12-10 · the 414 names THE INDEX lists more than once. Pre-registration
+
+**Known before computing:** in v0+15's pricing, 414 search-text first words occur more than once among THE INDEX's 5,241 entries. Their split by section has not been looked at.
+
+**Ambiguity flagged:** "the same sphere" could mean the same title, the same page, or the same seal. **Committed reading:** an entry's *title* is its link text and its *page* is its resolved link. A shared name is:
+- (a) a **twin** if the titles match ignoring case and spacing;
+- (b) a **collision** if the titles differ.
+
+Separately, I record whether the two entries open the same page.
+
+| call | statement (best guess) |
+|---|---|
+| T1 | the 414 names account for 828 entries: each repeated name occurs exactly twice, none three or more times |
+| T2 | most of them, at least 131, are World I × THE FOLD pairs (the 131 shared slugs of v0+14); the rest pair World V with an older world |
+| T3 | the majority are twins (a): best guess at least 80% share a title |
+| T4 | no two entries with a shared name open the same page. A same-page pair would be a true duplicate listing, counted twice in 5,233 |
+| T5 known-bad | a made-up pair (same name, different titles) planted in a scratch copy lands in (b), and a same-page pair lands in T4's count |
+
+**Fix only if T4 finds true duplicates:** then 5,233 overcounts, and I report by how many. Twins and collisions are reported, not changed.
+**Price:** no VM, nothing fetched, about 12 calls.
