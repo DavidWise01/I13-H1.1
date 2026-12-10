@@ -6,12 +6,11 @@
 # well 55: COOLFROM=best|last per trip; HOT_T per trip; REUSE=dir copies an earlier identical hot leg (same start, seed, tries). Restart-safe at two levels. Each leg has its own done marker; an interrupted leg resumes from its checkpoint (--ckpt).
 cd /home/claude/i13-h1.1/bench/protein_folding
 S=$(python3 -c "import seqhelp;print(seqhelp.chain(1201,300))"); R0=searcher/target/release/hp-searcher; W=archive/ring/w59; mkdir -p $W
-R(){ taskset -c ${CORE:?lane core not set} $R0 "$@"; }
+R(){ taskset -c ${CORE:?lane core not set} $R0 "$@" ${FREEZE:+--freeze $FREEZE}; }  # v59: FREEZE read at call time (v0 of this script read it once at start and never applied it)
 score(){ python3 book_mirror_v0p1.py ring $1 32 4 4 300; }
 bestof(){ b=0; bf=; for f in "$@"; do [ -f $f ] || continue; c=$(score $f); [ "$c" != ILLEGAL ] && [ $c -gt $b ] && b=$c && bf=$f; done; echo $bf; }
 fam(){ python3 archive/ring/famlabel.py label $1; }
 C="--seq $S --torus3 32 4 4 --quad --bigloops --ckpt 100000000"
-[ -n "$FREEZE" ] && C="$C --freeze $FREEZE"
 trip(){ d=$W/$1; start=$2; seed=$3; [ -f $d/done ] && return; mkdir -p $d/snaps
   [ -f $d/log.txt ] || echo "TRIP-LOG: start $start family $(fam $start) seed $seed" > $d/log.txt
   if [ -n "$REUSE" ] && [ ! -f $d/hot.done ]; then [ -f $REUSE/hot.done ] || [ -f $REUSE/done ] || { echo "TRIP-LOG: waiting: $REUSE has no finished hot leg" >> $d/log.txt; return; }
