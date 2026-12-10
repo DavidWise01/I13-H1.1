@@ -21,12 +21,11 @@ if not bad: sys.exit('CLOSE FAIL known-bad: tampered digit passed the chain')
 print('known-bad: one digit of',tk,'->',bad)
 seal=open('SEAL.md').read(); n=max(int(x) for x in re.findall(r'^S(\d+) \|',seal,re.M))
 ev=new+[out+'.out',out+'_kb.out']
-tmp='<!-- SEAL -->\n'+''.join(f'S{n+1+i} | {p} | ck | 0 | {earned}\n' for i,p in enumerate(ev))+'<!-- /SEAL -->\n'
-open('_close.md','w').write(tmp); subprocess.run(['python3','seal_check.py','_close.md'],capture_output=True)
-ck=dict(re.findall(r'^CK_(S\d+) = (\d+)$',open('_close_check.out').read(),re.M))
-open('SEAL.md','a').write('<!-- SEAL -->\n'+''.join(f'S{n+1+i} | {p} | ck | {ck[f"S{n+1+i}"]} | {earned}\n' for i,p in enumerate(ev))+'<!-- /SEAL -->\n')
-for f in ('_close.md','_close_check.i13','_close_check.out'): os.path.exists(f) and os.remove(f)
-print(f'sealed S{n+1}..S{n+len(ev)}')
+# v1 (fine_run v0+1): checksums through seal_batch, grouped to stay under the VM's 8M-step cap per program
+import seal_batch
+cks,ng=seal_batch.checksums(ev)
+open('SEAL.md','a').write('<!-- SEAL -->\n'+''.join(f'S{n+1+i} | {p} | ck | {cks[p]} | {earned}\n' for i,p in enumerate(ev))+'<!-- /SEAL -->\n')
+print(f'sealed S{n+1}..S{n+len(ev)} in {ng} program(s)')
 page='BOUND_t_'+os.path.basename(spec).replace('.json','.md'); meta=open('SEAL_META.md').read()
 if f'| {page} |' not in meta:
     k=max(int(x) for x in re.findall(r'^M(\d+) \|',meta,re.M)); i=meta.rindex('<!-- /SEAL -->')

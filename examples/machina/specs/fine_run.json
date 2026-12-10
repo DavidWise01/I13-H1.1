@@ -1,5 +1,5 @@
 {
- "name": "fine_run thread (FR rows, v0)",
+ "name": "fine_run thread (FR rows, v0 to v0+1, closed)",
  "rows": [
   "FR1",
   "FR2",
@@ -25,7 +25,13 @@
   "FR22",
   "FR23",
   "FR24",
-  "FR25"
+  "FR25",
+  "FR26",
+  "FR27",
+  "FR28",
+  "FR29",
+  "FR30",
+  "FR31"
  ],
  "sources": {
   "FSE2": [
@@ -54,6 +60,13 @@
    "0",
    "0.000001",
    "the largest residual is step 2's"
+  ],
+  [
+   "R4L",
+   "V_FR28 - V_FR26",
+   "0",
+   "0",
+   "every recorded seal reproduced by the batched checksums"
   ]
  ]
 }

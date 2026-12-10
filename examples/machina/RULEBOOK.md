@@ -570,3 +570,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+102 (2026-12-10), from fine_run v0
 - **Seal big evidence in batches.** `close_thread.py` checksums every new evidence file in one I-13 program, and the VM caps a program at 8M steps. Twelve files of about 54 KB of printed stage values went over the cap. Four batches of at most about 220 KB each passed. A crash there writes nothing, so it's safe to retry in smaller batches.
 - **The floor margin grows as the flow decays.** Over five fine steps at DT 0.0166 the minimum stage margin rose by about +0.0035 per stage, from +0.0029 to +0.0196. So step 1 is the tightest, and a run that is safe at step 1 has more headroom afterwards, at least while the swirl is decaying.
+
+## v0+103 (2026-12-10), from fine_run v0+1
+- **`close_thread.py` seals through `seal_batch.py`.** Evidence is grouped to at most 200 KB per I-13 checksum program. The bound is measured: about 20 steps per byte literal plus the checksum work, against the 8M cap. The batched path reproduced 18 recorded seals exactly; the one-program path still fails.
+- **A thread can close with 0 DEAD.** When every call holds, the closing block says so in a sentence instead of listing reasons, and the check passes on the stamps line alone.

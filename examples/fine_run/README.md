@@ -68,3 +68,34 @@ Bound: FR1–FR25, links R1L–R3L. RULEBOOK v0+102.
 **prior.py "seal batch":** 0 hits.
 
 **Price:** G1 is about 4 seal programs (the same work as the manual batches, about 5M steps in total). G2 runs to the 8M cap. No physics programs. About 14 calls.
+
+### v0+1 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| G1 batched checksums reproduce the recorded seals | 18 of 18 files (563,959 bytes) in 4 programs, every value equal to S337–S354 (FR26–FR29, link R4L) | LIT |
+| G2 known-bad: one program for all of it | fails with `E0502 … exceeded 8000000 steps` (FR30, FR31) | LIT |
+| G3 close through the door | see the closing commit: fine_run is checked at the door, 9 of 9 closed threads pass (g3.out) | LIT |
+| G4 stamps line from the page at closing | 31 rows, 31 LIT, 0 AMBER, 0 DEAD | LIT |
+
+`close_thread.py` v1 now seals through `seal_batch.py`; this block's own seals went through it ("sealed S355..S357 in 1 program"). The 200 KB limit is a measured bound, not a derived one: about 20 VM steps per byte literal plus the checksum work.
+
+## Closing table · fine_run · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | Does the limiter's floor hold over several fine-grid steps at time step 0.0166? | Yes. All 8 new stage margins are positive and rising (+0.00547 to +0.01961), with 0 negatives. With step 1, the margin climbs about +0.0035 per half-step: the first step is the tightest. The non-viscous energy share shrinks from −0.0525 to −0.0437 percentage points per step. At step 5 the gauge at time step 0.02 still reads −0.181 | 25 LIT |
+| v0+1 | Can sealing big evidence stop hitting the 8M cap? | `seal_batch.py` groups files to at most 200 KB per program. It reproduced all 18 recorded seals in 4 programs, and one program still fails | 6 LIT |
+
+**Stamps:** 31 rows, 31 LIT, 0 AMBER, 0 DEAD
+
+No DEAD rows: every call in this thread held.
+
+**Spend:** 65,155,020 I-13 steps for the physics (fr_ledger.json), plus the seal programs. Commit-time inspections are in no ledger.
+
+**What the board can't see:**
+- steps past 5;
+- any time step other than 0.0166 and 0.02;
+- a state where the swirl is growing rather than decaying, where the first step might not be the tightest.
+
+Bound: FR1–FR31, links R1L–R4L. RULEBOOK v0+102 to v0+103.

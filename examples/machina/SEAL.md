@@ -501,3 +501,8 @@ S352 | ../fine_run/diag.out | ck | 18795332 | fine_run v0
 S353 | ../fine_run/chain_v0d.out | ck | 59459903 | fine_run v0
 S354 | ../fine_run/chain_v0d_kb.out | ck | 59459566 | fine_run v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S355 | ../fine_run/g12.out | ck | 3745022 | fine_run v0+1
+S356 | ../fine_run/chain_v1.out | ck | 81368804 | fine_run v0+1
+S357 | ../fine_run/chain_v1_kb.out | ck | 81448081 | fine_run v0+1
+<!-- /SEAL -->

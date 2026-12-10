@@ -25,4 +25,10 @@ FR22 | fine_run R4 known-bad margin at DT 0.02 from the step-5 psi (must be nega
 FR23 | fine_run energy at the start of step 2 recomputed in diag | ../fine_run/diag.out | E0 | dg | 0.551915 | LIT | fine_run v0
 FR24 | fine_run energy at the end of step 2 recomputed in diag | ../fine_run/diag.out | E1 | dg | 0.545698 | LIT | fine_run v0
 FR25 | fine_run energy at the start of step 3 from stage 3A | ../fine_run/st3A.out | E | dg | 0.545698 | LIT | fine_run v0
+FR26 | fine_run v0+1 G1 sealed evidence files re-checksummed from copies | ../fine_run/g12.out | G1_FILES | dg | 18 | LIT | fine_run v0+1
+FR27 | fine_run v0+1 G1 I-13 programs seal_batch used for them | ../fine_run/g12.out | G1_PROGRAMS | dg | 4 | LIT | fine_run v0+1
+FR28 | fine_run v0+1 G1 batched checksums equal to the recorded seals S337-S354 (of 18) | ../fine_run/g12.out | G1_MATCH | dg | 18 | LIT | fine_run v0+1
+FR29 | fine_run v0+1 G1 total bytes checksummed | ../fine_run/g12.out | G1_BYTES | dg | 563959 | LIT | fine_run v0+1
+FR30 | fine_run v0+1 G2 known-bad the same files in one program fail (must be 1) | ../fine_run/g12.out | G2_FAILED | dg | 1 | LIT | fine_run v0+1
+FR31 | fine_run v0+1 G2 the failure is the 8M-step cap | ../fine_run/g12.out | G2_CAP_ERROR | dg | 1 | LIT | fine_run v0+1
 <!-- /ROWS -->

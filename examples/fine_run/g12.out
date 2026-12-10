@@ -1,0 +1,8 @@
+// fine_run v0+1 G1/G2: copies of the 18 files sealed at S337-S354, checksummed in I-13 through seal_batch
+G1_FILES = 18
+G1_PROGRAMS = 4
+G1_MATCH = 18
+G1_BYTES = 563959
+// seal group 0 (18 files, 563959 bytes) failed: error[E0502] runtime/resource: reference VM exceeded 8000000 steps
+G2_FAILED = 1
+G2_CAP_ERROR = 1
