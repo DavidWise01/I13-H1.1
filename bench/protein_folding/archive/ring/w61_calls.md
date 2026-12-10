@@ -11,3 +11,5 @@
 - (K) Known-bad: a fold with bead 5 set onto bead 9 must be reported illegal by the scorer; known-good: the untouched fold scores 270 in the scorer and in the house-language referee.
 ## v0+1 call (added after (1)-(3) ran, before the walk)
 - (4) Level walk: from the 270, step by any one turn or segment turn that keeps the score at 269 or more, never revisit a fold, up to 30,000 folds per start. Any fold beats 270, ~6%. Distinct 270 folds found exceeds 1,000, ~60%.
+## v0+2 call (after the 269-floor walk closed at 16-32 folds, before the deeper walks)
+- (5) Same walk with the floor dropped to 265 and then 260 (30,000-fold cap): any fold beats 270, ~4%; the 260 walk hits the cap, ~75%.
