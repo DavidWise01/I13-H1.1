@@ -1,4 +1,5 @@
 # tripcompare v0 (2026-12-09): two arms, start by start, with a sign test. Pairs trips by their start file (TRIP-LOG: start).
+# v0.2: when a start line carries 'seed N', the pairing key is start + seed (well 58 on).
 # v0.1: --by order pairs the arms in the order given (for trips that share a start file, e.g. several trips from the 270).
 # Usage: python3 tripcompare.py [--by order] TRIPDIR... --vs TRIPDIR...   (each TRIPDIR holds a log.txt; each start at most once per arm)
 import sys,re
@@ -12,7 +13,8 @@ def read(dirs):
         t=open(d.rstrip('/')+'/log.txt').read()
         s=re.search(r'TRIP-LOG: start (\S+) family (\d+)',t); e=re.search(r'TRIP-LOG: end \S+ family (\d+)',t)
         if not (s and e): print(f'SKIP {d}: no start or no end line'); continue
-        key=s.group(1) if BY=='start' else f'#{len(out):02d} {d.rstrip("/").split("/")[-1]}'
+        sd=re.search(r'TRIP-LOG: start \S+ family \d+ seed (\d+)',t)
+        key=(s.group(1)+(' seed '+sd.group(1) if sd else '')) if BY=='start' else f'#{len(out):02d} {d.rstrip("/").split("/")[-1]}'
         assert key not in out, f'start {key} twice in one arm (use --by order)'
         out[key]=(int(s.group(2)),int(e.group(1)),d)
     return out

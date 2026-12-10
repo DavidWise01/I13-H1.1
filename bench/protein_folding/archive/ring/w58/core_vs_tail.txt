@@ -1,0 +1,7 @@
+269-A beads 0-209 differ: 55  beads 210-299 differ: 63  whole: 118
+269-B beads 0-209 differ: 19  beads 210-299 differ: 72  whole: 91
+269-C beads 0-209 differ: 14  beads 210-299 differ: 57  whole: 71
+269-D beads 0-209 differ: 21  beads 210-299 differ: 49  whole: 70
+269-E beads 0-209 differ: 22  beads 210-299 differ: 58  whole: 80
+269-F beads 0-209 differ: 18  beads 210-299 differ: 40  whole: 58
+269-G beads 0-209 differ: 21  beads 210-299 differ: 31  whole: 52

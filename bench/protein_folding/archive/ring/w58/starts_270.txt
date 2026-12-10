@@ -1,0 +1,8 @@
+archive/ring/plateau270/p270_w50_t2_warm.json
+archive/ring/w51/c270_0/snaps/snap00.json
+archive/ring/w51/c270_0/snaps/snap05.json
+archive/ring/w51/c270_1/snaps/snap00.json
+archive/ring/w51/c270_1/snaps/snap05.json
+archive/ring/w51/c270_2/snaps/snap00.json
+archive/ring/w51/c270_2/snaps/snap05.json
+archive/ring/plateau270/p270_w55_r270a.json
