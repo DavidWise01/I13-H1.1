@@ -73,3 +73,22 @@ One I-13 program, three schemes on the same input:
 
 **Spend:** 3,499,099 steps (0.95× the price).
 Chain 16/16 rows, 6/6 links; the tamper on NM was refused. Seals S245–S248. RULEBOOK v0+89.
+
+## v0+2 · 2026-12-10 · the switch reports its own margin; the corrected step on the fine grid. Pre-registration (before any change or run)
+
+**Arithmetic correction before running.** The recommendation predicted "≈ +0.0005" at DT = 0.0166. Both the Courant and the viscous parts scale linearly with DT, so margin(DT) = 1 − 1.201299 × DT/0.02. At DT = 0.0166 that is **+0.00292**, not +0.0005. The 0.0005 compared the two step sizes instead of computing the margin.
+
+**Change:**
+- In `lim='minmod'` mode, `lib()` gains `marg(P, k, m)`, the worst-node sufficient margin 1 − 1.5·(|u_s| + |u_z|)·DT/H − NU·DT·(ca + cc + 2/H²).
+- `Sim.stage` computes `I MARG <- marg(P, 0, 1000000)` in each stage program and appends it to `Sim.margins`, with no change to `stage`'s return values.
+- Central mode: no change to the text.
+
+| call | statement |
+|---|---|
+| M1 | central `lib()` text byte-identical for the same 4 argument sets (hashes from v0) |
+| M2 | fine grid, minmod-only stage at DT = 0.0166 (stored start state and ψ): MARG in [+0.0028, +0.0030], ≥ 0 |
+| M3 | 0 negatives at DT = 0.0166 |
+| M4 known-bad | the same program at DT = 0.02 reports MARG = −0.20129928759932567 to 1e-12 (v0+1's value) and still 0 negatives |
+| M5 | `Sim(..., lim='minmod')` on a tiny grid (3 × 8) runs a stage A and appends exactly one value to `Sim.margins`; central `Sim` has no `MARG` in its program |
+
+**Price:** two minmod-only fine stages ≈ 1.1M each plus the tiny-grid smoke run, ≈ **2.3M**; stop 2.8M, guard 0.3M.
