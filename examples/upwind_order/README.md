@@ -264,3 +264,22 @@ Chain 40/40 rows, 10/10 links; the tamper on MARGM was refused. Seals S217–S22
 **Not tested:** more than one step. At about 3.0M per step, a 5-step run costs about 15M.
 **Spend:** 6,663,203 steps against the 7.5M stop. Every program ran inside its price.
 Chain 52/52 rows, 13/13 links; the tamper on NNEG was refused. Seals S221–S224. RULEBOOK v0+83.
+
+## v0+9 · 2026-12-10 · minmod over three steps, and central's whole saved history. Pre-registration (before any run)
+
+**A saving, registered first:**
+- Step 1 of minmod is the v0+8 run itself: same input, same code, and the copied engine has been shown to reproduce bit for bit.
+- So step 1's end state is **reused from `swirl1_M.json`**, not recomputed (saves about 3.0M).
+- New compute:
+  - steps 2 and 3 (4 stages);
+  - one ψ + energy program for the state after step 3;
+  - a scan of central's 21 stored snapshots.
+- **Price ≈ 6.7M**, stop 7.5M, guard 0.4M.
+
+| call | statement |
+|---|---|
+| H1 | minmod has 0 negatives at all 4 new stages (and v0+8's 2), so 6 of 6 stages are clean |
+| H2 | the minmod margin stays > 0 at every stage input |
+| H3 | energy gap to central after 3 steps is negative and smaller in size than 1.2% (3 × 0.41% if it simply added up) |
+| H4 | central's negatives over the 20 stored steps peak within the first 10 steps (a guess, written down so it can die) |
+| H5 control | central snapshot 1's scan gives v0+8's 11 negatives and min −0.0010648104605218518 |
