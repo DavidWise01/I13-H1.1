@@ -205,3 +205,22 @@ Chain 29/29 rows, 7/7 links; the tamper on G2_CHARGED was refused. Seals S213–
 | D5 | minmod changes G less than upwind does where G is smooth: mean absolute stage increment |ΔG| between upwind and minmod reported, not called |
 
 **Price:** v0+5's three-scheme stage cost 761,905 steps. Minmod's slope work is about 1.45× per node (v0+5 of this thread). Central + minmod + Fromm ≈ **1.1M**. Ledger stop 1.6M, guard 0.2M, under launch.py v0+2's rules.
+
+### v0+7 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| D1 control | central reproduces ns_review v0+5 exactly: 7 negatives, min −0.0012966722178497686 (UO30, UO31, link U8); upwind's margin too (UO37, link U9) | LIT |
+| D2 | **minmod: 0 negatives**, min G = 0 (UO32, UO33) | LIT |
+| D3 | minmod margin **+0.0479**, inside [0.03, 0.07]; equals 1 − 1.5·0.555 − 0.119 at the worst node (UO34, link U10) | LIT |
+| D4 known-bad | **Fromm: 8 negatives**, min −0.00141 (UO35, UO36) | LIT |
+| D5 | mean |ΔG| over the stage: minmod vs upwind 3.8e-4, minmod vs central 5.0e-4. On this coarse grid minmod sits a little nearer upwind than central (UO39, UO40) | reported |
+
+**Reading:** at the stage and snapshot where the leak was born, minmod keeps every node at zero or above while recovering second order away from extrema (v0+5, 1-D). The limiter off goes negative at 8 nodes, one more than central's 7.
+
+**Limits:**
+- **The margin is thin:** +0.048 against upwind's +0.325, so a step about 1.06× larger at this resolution would lose the sufficient condition.
+- **This is one Euler stage from one snapshot,** not a full Heun run over time.
+
+**Spend:** 839,703 steps (0.76× the price).
+Chain 40/40 rows, 10/10 links; the tamper on MARGM was refused. Seals S217–S220. RULEBOOK v0+82.

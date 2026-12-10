@@ -29,4 +29,15 @@ UO26 | upwind_order G3 good run charged its measured count | ../upwind_order/gat
 UO27 | upwind_order G4 known-bad division by zero halfway: charged its projection | ../upwind_order/gate2_summary.out | G4_CHARGED | dg | 3000 | LIT | upwind_order v0+6
 UO28 | upwind_order G4 known-bad came back green (must be 0) | ../upwind_order/gate2_summary.out | G4_GREEN | dg | 0 | LIT | upwind_order v0+6
 UO29 | upwind_order G5 control: v0+1 gate tests give the same results under v0+2 | ../upwind_order/gate2_summary.out | G5_SAME | dg | 1 | LIT | upwind_order v0+6
+UO30 | upwind_order D1 control central negatives after the 2-D stage | ../upwind_order/mm2d.out | NC | dg | 7 | LIT | upwind_order v0+7
+UO31 | upwind_order D1 control central min G | ../upwind_order/mm2d.out | MINC | dg | -0.00129667 | LIT | upwind_order v0+7
+UO32 | upwind_order D2 minmod negatives after the 2-D stage | ../upwind_order/mm2d.out | NM | dg | 0 | LIT | upwind_order v0+7
+UO33 | upwind_order D2 minmod min G | ../upwind_order/mm2d.out | MINM | dg | 0 | LIT | upwind_order v0+7
+UO34 | upwind_order D3 minmod sufficient margin min over nodes (called 0.03 to 0.07) | ../upwind_order/mm2d.out | MARGM | dg | 0.0479256 | LIT | upwind_order v0+7
+UO35 | upwind_order D4 known-bad Fromm negatives | ../upwind_order/mm2d.out | NF | dg | 8 | LIT | upwind_order v0+7
+UO36 | upwind_order D4 known-bad Fromm min G | ../upwind_order/mm2d.out | MINF | dg | -0.00141478 | LIT | upwind_order v0+7
+UO37 | upwind_order control upwind margin (v0+5 value) | ../upwind_order/mm2d.out | MARGU | dg | 0.325462 | LIT | upwind_order v0+7
+UO38 | upwind_order largest Courant sum over nodes | ../upwind_order/mm2d.out | CMAX | dg | 0.555072 | LIT | upwind_order v0+7
+UO39 | upwind_order D5 mean abs stage difference minmod vs upwind | ../upwind_order/mm2d.out | MEAN_MU | dg | 0.000382969 | LIT | upwind_order v0+7
+UO40 | upwind_order D5 mean abs stage difference minmod vs central | ../upwind_order/mm2d.out | MEAN_MC | dg | 0.000496874 | LIT | upwind_order v0+7
 <!-- /ROWS -->

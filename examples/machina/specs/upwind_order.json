@@ -1,5 +1,5 @@
 {
- "name": "upwind_order thread (UO rows, v0 to v0+6)",
+ "name": "upwind_order thread (UO rows, v0 to v0+7)",
  "rows": [
   "UO1",
   "UO2",
@@ -29,7 +29,18 @@
   "UO26",
   "UO27",
   "UO28",
-  "UO29"
+  "UO29",
+  "UO30",
+  "UO31",
+  "UO32",
+  "UO33",
+  "UO34",
+  "UO35",
+  "UO36",
+  "UO37",
+  "UO38",
+  "UO39",
+  "UO40"
  ],
  "sources": {
   "C16": [
@@ -39,6 +50,18 @@
   "C16C": [
    "../upwind_order/uo_0_16c.out",
    "EMAX"
+  ],
+  "MINC5": [
+   "../ns_review/upwind.out",
+   "MINC"
+  ],
+  "MARG5": [
+   "../ns_review/upwind.out",
+   "MARGIN"
+  ],
+  "VMX": [
+   "../upwind_order/mm2d.out",
+   "VMAX"
   ]
  },
  "links": [
@@ -90,6 +113,27 @@
    "0",
    "0",
    "the runtime failure is booked at v0+5's estimate, not the 7M cap"
+  ],
+  [
+   "U8",
+   "V_UO31 - X_MINC5",
+   "0",
+   "0.000000000000001",
+   "central min G equals ns_review v0+5's bound value"
+  ],
+  [
+   "U9",
+   "V_UO37 - X_MARG5",
+   "0",
+   "0.000000000000001",
+   "upwind margin equals ns_review v0+5's"
+  ],
+  [
+   "U10",
+   "1 - 1.5 * V_UO38 - X_VMX - V_UO34",
+   "0",
+   "0.000001",
+   "minmod margin = 1 - 1.5 x Courant - viscous at the worst node"
   ]
  ]
 }

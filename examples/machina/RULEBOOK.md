@@ -479,3 +479,6 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
   - Runtime errors (E05xx) cost their projection and turn the ledger amber, so every summary says how many estimates it holds; `reprice()` clears it.
   - Run records now keep the runner's error text. Before this, `.out` files held stdout only, and the diagnostics were lost.
 - **Recreating a failure class from a small program counts as evidence.** Saying so counts too: the original failing programs had been overwritten by their successful reruns.
+
+## v0+82 (2026-12-10), from upwind_order v0+7
+- **Check a guessed number against its own reasoning before writing it down.** v0+6's "margin about +0.16 via a factor-2 bound" was arithmetically −0.23 under that bound. The right bound (1.5ν for MUSCL-minmod in incremental form) gives +0.048, and I-13 measured 0.0479.
