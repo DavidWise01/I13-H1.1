@@ -586,3 +586,17 @@ S419 | ../value_margin/vm_tally.out | ck | 799004 | value_margin v0
 S420 | ../value_margin/chain_v0.out | ck | 394307037 | value_margin v0
 S421 | ../value_margin/chain_v0_kb.out | ck | 394336698 | value_margin v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S422 | ../headroom/hr_1.out | ck | 5539142 | headroom v0
+S423 | ../headroom/hr_2.out | ck | 5521394 | headroom v0
+S424 | ../headroom/hr_3.out | ck | 5486219 | headroom v0
+S425 | ../headroom/hr_4.out | ck | 5499156 | headroom v0
+S426 | ../headroom/hr_5.out | ck | 5541762 | headroom v0
+S427 | ../headroom/hr_6.out | ck | 5536169 | headroom v0
+S428 | ../headroom/hr_7.out | ck | 5541319 | headroom v0
+S429 | ../headroom/hr_kb.out | ck | 3090742 | headroom v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S430 | ../headroom/chain_v0.out | ck | 465241114 | headroom v0
+S431 | ../headroom/chain_v0_kb.out | ck | 465418734 | headroom v0
+<!-- /SEAL -->

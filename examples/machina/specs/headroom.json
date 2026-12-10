@@ -1,0 +1,238 @@
+{
+ "name": "headroom thread (HD rows, v0)",
+ "rows": [
+  "HD1",
+  "HD2",
+  "HD3",
+  "HD4",
+  "HD5",
+  "HD6",
+  "HD7",
+  "HD8",
+  "HD9",
+  "HD10",
+  "HD11",
+  "HD12",
+  "HD13",
+  "HD14",
+  "HD15",
+  "HD16",
+  "HD17",
+  "HD18",
+  "HD19",
+  "HD20",
+  "HD21",
+  "HD22",
+  "HD23",
+  "HD24",
+  "HD25",
+  "HD26",
+  "HD27",
+  "HD28",
+  "HD29",
+  "HD30",
+  "HD31",
+  "HD32",
+  "HD33",
+  "HD34",
+  "HD35",
+  "HD36",
+  "HD37",
+  "HD38",
+  "HD39",
+  "HD40",
+  "HD41",
+  "HD42",
+  "HD43",
+  "HD44",
+  "HD45",
+  "HD46",
+  "HD47",
+  "HD48",
+  "HD49",
+  "HD50",
+  "HD51",
+  "HD52",
+  "HD53",
+  "HD54",
+  "HD55",
+  "HD56",
+  "HD57",
+  "HD58",
+  "HD59",
+  "HD60",
+  "HD61"
+ ],
+ "sources": {
+  "VM2A": [
+   "../value_margin/vm_1.out",
+   "VM_2A"
+  ],
+  "VM2B": [
+   "../value_margin/vm_1.out",
+   "VM_2B"
+  ],
+  "VM3A": [
+   "../value_margin/vm_2.out",
+   "VM_3A"
+  ],
+  "VM3B": [
+   "../value_margin/vm_2.out",
+   "VM_3B"
+  ],
+  "VM4A": [
+   "../value_margin/vm_3.out",
+   "VM_4A"
+  ],
+  "VM4B": [
+   "../value_margin/vm_3.out",
+   "VM_4B"
+  ],
+  "VM5A": [
+   "../value_margin/vm_4.out",
+   "VM_5A"
+  ],
+  "VM5B": [
+   "../value_margin/vm_4.out",
+   "VM_5B"
+  ],
+  "VM6A": [
+   "../value_margin/vm_5.out",
+   "VM_6A"
+  ],
+  "VM6B": [
+   "../value_margin/vm_5.out",
+   "VM_6B"
+  ],
+  "VM7A": [
+   "../value_margin/vm_6.out",
+   "VM_7A"
+  ],
+  "VM7B": [
+   "../value_margin/vm_6.out",
+   "VM_7B"
+  ],
+  "VM8A": [
+   "../value_margin/vm_7.out",
+   "VM_8A"
+  ],
+  "VM8B": [
+   "../value_margin/vm_7.out",
+   "VM_8B"
+  ]
+ },
+ "links": [
+  [
+   "H1L",
+   "V_HD15 - X_VM2A",
+   "0",
+   "0.000000000001",
+   "2A: the line form at lambda = 1 equals value_margin VM_2A"
+  ],
+  [
+   "H2L",
+   "V_HD16 - X_VM2B",
+   "0",
+   "0.000000000001",
+   "2B: the line form at lambda = 1 equals value_margin VM_2B"
+  ],
+  [
+   "H3L",
+   "V_HD17 - X_VM3A",
+   "0",
+   "0.000000000001",
+   "3A: the line form at lambda = 1 equals value_margin VM_3A"
+  ],
+  [
+   "H4L",
+   "V_HD18 - X_VM3B",
+   "0",
+   "0.000000000001",
+   "3B: the line form at lambda = 1 equals value_margin VM_3B"
+  ],
+  [
+   "H5L",
+   "V_HD19 - X_VM4A",
+   "0",
+   "0.000000000001",
+   "4A: the line form at lambda = 1 equals value_margin VM_4A"
+  ],
+  [
+   "H6L",
+   "V_HD20 - X_VM4B",
+   "0",
+   "0.000000000001",
+   "4B: the line form at lambda = 1 equals value_margin VM_4B"
+  ],
+  [
+   "H7L",
+   "V_HD21 - X_VM5A",
+   "0",
+   "0.000000000001",
+   "5A: the line form at lambda = 1 equals value_margin VM_5A"
+  ],
+  [
+   "H8L",
+   "V_HD22 - X_VM5B",
+   "0",
+   "0.000000000001",
+   "5B: the line form at lambda = 1 equals value_margin VM_5B"
+  ],
+  [
+   "H9L",
+   "V_HD23 - X_VM6A",
+   "0",
+   "0.000000000001",
+   "6A: the line form at lambda = 1 equals value_margin VM_6A"
+  ],
+  [
+   "H10L",
+   "V_HD24 - X_VM6B",
+   "0",
+   "0.000000000001",
+   "6B: the line form at lambda = 1 equals value_margin VM_6B"
+  ],
+  [
+   "H11L",
+   "V_HD25 - X_VM7A",
+   "0",
+   "0.000000000001",
+   "7A: the line form at lambda = 1 equals value_margin VM_7A"
+  ],
+  [
+   "H12L",
+   "V_HD26 - X_VM7B",
+   "0",
+   "0.000000000001",
+   "7B: the line form at lambda = 1 equals value_margin VM_7B"
+  ],
+  [
+   "H13L",
+   "V_HD27 - X_VM8A",
+   "0",
+   "0.000000000001",
+   "8A: the line form at lambda = 1 equals value_margin VM_8A"
+  ],
+  [
+   "H14L",
+   "V_HD28 - X_VM8B",
+   "0",
+   "0.000000000001",
+   "8B: the line form at lambda = 1 equals value_margin VM_8B"
+  ],
+  [
+   "H15L",
+   "V_HD60 - V_HD14",
+   "0",
+   "0",
+   "8B: lambda* the same in both programs"
+  ],
+  [
+   "H16L",
+   "V_HD61 - V_HD56",
+   "0",
+   "0",
+   "8B: the first negative above lambda* is lambda*'s own node"
+  ]
+ ]
+}

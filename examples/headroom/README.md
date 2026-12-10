@@ -27,3 +27,30 @@ Opened 2026-12-10 from value_margin v0, which found the swirl's next value never
 | H5 (best guess) | λ\* between 1.5 and 10 at every stage | 14 of 14 |
 
 Price: value_margin's scans measured 0.82–1.39M steps per stage. I project 1.5M per stage, 7 programs of 2 stages (3M each), plus the 8B bracket program (headroom plus 2 direct scans) at 4.5M. Total about 25.5M; ledger stop 30M, guard 1M. The first program calibrates.
+
+### v0 results · 2026-12-10
+
+| stage | 2A | 2B | 3A | 3B | 4A | 4B | 5A | 5B | 6A | 6B | 7A | 7B | 8A | 8B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| headroom λ\* | 4.29 | 5.09 | 4.80 | 5.62 | 5.37 | 6.13 | 5.93 | 6.65 | 6.48 | 7.16 | 7.03 | 7.69 | 7.58 | **8.22** |
+| coefficient zero λ_c | 1.007 | 1.003 | 1.003 | 1.000 | 1.000 | 0.997 | 0.997 | 0.995 | 0.995 | 0.994 | 0.994 | 0.990 | 0.991 | 0.987 |
+| λ\* / λ_c | 4.26 | 5.08 | 4.79 | 5.62 | 5.37 | 6.15 | 5.94 | 6.68 | 6.51 | 7.21 | 7.08 | 7.76 | 7.65 | 8.32 |
+| λ\* node (i, j) | (5,9) at every stage |
+
+| call | measured | stamp |
+|---|---|---|
+| H1 λ\* > 1 at every stage | 14 of 14, **4.29 → 8.22** (HD1–HD14) | LIT |
+| H2 the line form at λ = 1 gives back VM | 14 of 14 links within 1e-12 (H1L–H14L; largest gap 1e-16 at 3B and 4B, grouping) | LIT |
+| H3 λ\* ≥ 3·λ_c at 8B | **8.32** (HD57) | LIT |
+| H4 known-bad bracket at 8B | ψ × 1.01·λ\*: **1** negative, at λ\*'s own node (HD58, link H16L); ψ × 0.99·λ\*: **0** (HD59) | LIT |
+| H5 λ\* between 1.5 and 10 | 14 of 14 | LIT |
+
+**What it means:**
+- **The run is 4 to 8 times slower than the speed at which a real negative would first appear,** and the margin widens as it goes. The old gauge puts the limit at about 1×: it reaches zero at roughly the run's own speed (λ_c drops below 1 from 3B on, which is exactly where it went negative).
+- **The first node to fail is fixed:** (5, 9), mid-radius at the bottom of the ring, at all 14 stages. It is neither the coefficient's worst node (0, 17/18) nor the value margin's worst (1–3, 8–9). The value margin measures how far a node is from zero at today's speed; λ\* measures how fast its margin is being eaten as speed rises. The two can point at different nodes.
+- **The bracket is sharp:** 1% either side of λ\* flips the count from 0 to 1, at the predicted node. The line is exact, not an estimate.
+- Frozen state only: stage B's input was not recomputed at the faster speed, and a faster flow would also steepen its own profile. λ\* is the headroom of these states, not of a faster run.
+
+Bound: HD1–HD61 (0 DEAD), links H1L–H16L, seals S422–S431. Spend: 23,649,674 I-13 steps (hr_ledger.json; stop 30M; calibration 1.09×, every run under 1.5×).
+
+*Disclosed before commit:* the first inspection (run by hand) refused the rows as HR1–HR61, because those IDs already exist on BOUND.md. They were renamed HD1–HD61 throughout, and the two chain seals were dropped and recomputed (S430–S431). The second inspection passed: 61 rows forged, all caught. No commit was refused.

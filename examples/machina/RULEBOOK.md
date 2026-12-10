@@ -612,3 +612,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A value margin, E/G of each Euler stage computed before stepping, sees what a coefficient margin can't.** In the driven run it stays at 0.78–0.89 and rises, while the coefficient margin falls to −0.0106. Heun's step is non-negative whenever both of its Euler stages are (strong stability preservation), so this is a real positivity margin. It is exact, not a bound: it's the stage's own value, predicted.
 - **The worst value sits where flow is slow and swirl steep along it,** not where swirl is empty and not where the coefficient is worst. Two calls about its location failed, one on paper and one in the run (V4).
 - **A workspace can lose folders between turns.** Restore from the branch, rebuild the runner, and before trusting either, re-run stored programs for identical step counts and regenerate stored sources byte-for-byte.
+
+## v0+112 (2026-12-10), from headroom v0
+- **For a fixed state the minmod update is linear in the velocity scale.** Face values depend on u only through its sign, and slopes not at all, so E(λ) = (G + DT·ν·e2) + λ·DT·madv per node. The first zero of that line, minimized over nodes, is the exact speed headroom.
+- **The driven run sits 4.3 to 8.2 times below its first real negative, and the headroom grows.** The coefficient margin's limit is about 1×. The 1% bracket either side of λ* flips 0 → 1 negative, at the predicted node.
+- **Three questions, three different worst nodes:** the coefficient's (0,17/18), the value's (1–3,8–9), the headroom's (5,9). Say which margin a "worst node" belongs to.
+- **Run the inspection by hand before the commit** when a thread adds many rows. A refused commit costs a full extra inspection.
