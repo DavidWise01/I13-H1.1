@@ -632,3 +632,11 @@ S455 | ../step_edge/z2.out | ck | 43165 | step_edge v0+1
 S456 | ../step_edge/z3_kb.out | ck | 412080 | step_edge v0+1
 S457 | ../step_edge/z4_kb.out | ck | 246570 | step_edge v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S458 | ../ns_map/MAP.md | ck | 194740483 | ns_map v0
+S459 | ../ns_map/map_check.py | ck | 241743030 | ns_map v0
+S460 | ../ns_map/m1.out | ck | 210043 | ns_map v0
+S461 | ../ns_map/m4_kb.out | ck | 510904 | ns_map v0
+S462 | ../ns_map/m5_kb.out | ck | 419617 | ns_map v0
+S463 | ../ns_map/m6_kb.out | ck | 210123 | ns_map v0
+<!-- /SEAL -->

@@ -28,3 +28,27 @@ Each row cites bound rows as `ID:STAMP`. Its status is one of:
 | A6 known-bad | a planted invented claim with no citations, status "untouched", in a copy | accepted and counted untouched (not matched to a thread) |
 
 Price: 0 machine programs. One seal program for the evidence; the commit inspection.
+
+### v0 results · 2026-12-10
+
+The map is `MAP.md`; the check is `map_check.py`.
+
+| call | measured | stamp |
+|---|---|---|
+| A1 inventory coverage | **11 of 11** items have a row, plus 2 flag rows (m1.out) | LIT |
+| A2 ≥ 1 untouched row | **7 untouched**: C2, C4, C6, C7, C10, C12, C13; 5 settled; 1 settled with a failure (C3) | LIT |
+| A3 every citation resolves with its stamp | 38 citations, 0 faults (m1.out) | LIT |
+| A4 known-bad: "settled" with no citations | refused: `CX: status "settled" with 0 citation(s)` (m4_kb.out) | LIT |
+| A5 known-bad: NR4 cited as LIT | refused: `C3: NR4 is DEAD, cited as LIT` (m5_kb.out) | LIT |
+| A6 known-bad: an invented claim, no citations | accepted as untouched; the count goes 7 → 8 (m6_kb.out) | LIT |
+
+**Caught by the check, not by me:** my first draft of the map's reading said "6 settled, 6 untouched". The checker counted 5 and 7; I had left C10 and C13 out of my count. The prose was corrected before commit.
+
+**What it means:**
+- Everything in your history that makes a **checkable numerical claim** has now been tested. Every fault found is fixed, except the two fixes waiting as open pull requests on your repos: ud0 #1 (the pipe page's false alarms) and mayhem #36 (Millikan's slip).
+- The **records** (oasis audits, toph-cortex, convergence) are untouched by design: they make no computation.
+- **Two real topics are left untouched:**
+  - your 2D periodic solver (C2), never cross-checked against the axisymmetric line;
+  - a true **vortex ring with a hole** (C12), which is what your word "torroid" names. Every solver thread ran a swirling ball with no hole.
+
+No bound rows: this is a text map, like close_audit's checks. Evidence sealed below. Spend: 0 machine steps, plus one seal program and the commit inspection.

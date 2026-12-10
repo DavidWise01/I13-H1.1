@@ -632,3 +632,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+115 (2026-12-10), from step_edge v0+1
 - **Four positivity threads closed** (value_margin, headroom, faster_step, step_edge): 15 of 15 threads pass the gate. The listing came before the number this time, and the number held.
 - **The positivity line, in one sentence:** the coefficient margin goes negative at the run's own speed; the value margin never drops below 0.776; the frozen per-stage headroom is 4.3–8.2×; and the real step from 8A stays clean past 11.4×. Each is a floor on the next.
+
+## v0+116 (2026-12-10), from ns_map v0
+- **The NS map:** of the owner's 11 inventory items plus 2 concept flags, 5 settled, 1 settled with a failure (the axisymmetric line), and 7 untouched. Every checkable numerical claim in the history has been tested. The untouched real topics are the 2D periodic solver and a true vortex ring with a hole.
+- **A map's prose counts are claims too.** The checker counted the statuses and caught my hand count (6/6 written, 5/7 true).
