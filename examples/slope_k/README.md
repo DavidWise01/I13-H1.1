@@ -60,3 +60,5 @@ Ledger `sk_ledger.json`; stop 18M.
 - The scan had been repriced to 28M after the identity run cost 2.06M. It used **15,639,721** in total: the scan programs did less than the identity check per stage (0.36× to 0.60×).
 
 Bound: SK1–SK35 (1 AMBER), links K1L–K3L, seals S387–S397.
+
+*Appended after the first binding commit was refused:* the full inspection forged one digit of SK3 (value 7.8e-18) and the chain still passed. The value is far below the check's tolerance, so the row couldn't detect tampering. SK3 is now bound in a forge-detectable form, **ID_E18 = 7.80626** (MAXDIFF × 10¹⁸), plus SK36 **ID_OK = 1** (MAXDIFF < 1e-12), both from `sk_id_scaled.i13`, whose copied literal is listed in DERIVED.md. The resubmitted commit passed: 36 rows forged, all caught.
