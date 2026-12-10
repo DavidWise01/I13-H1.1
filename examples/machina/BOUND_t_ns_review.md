@@ -121,4 +121,13 @@ NR100 | ns_review v0+12 D3 known-bad: exit of _build_check.py with one link drop
 NR101 | ns_review v0+12 _build_check.py exit on the patched template | ../ns_review/drift.out | GOOD_CHECK_EXIT | dg | 0 | LIT | ns_review v0+12
 NR102 | ns_review v0+12 D4: keepers.html differences (the date only) | ../ns_review/drift.out | KEEPERS_HUNKS | dg | 1 | LIT | ns_review v0+12
 NR103 | ns_review v0+12 D4: corpus.json differences | ../ns_review/drift.out | CORPUS_HUNKS | dg | 0 | LIT | ns_review v0+12
+NR104 | ns_review v0+13 K1: outputs that match a scratch rebuild on main | ../ns_review/keepers.out | OUTPUTS_MATCH | dg | 67 | LIT | ns_review v0+13
+NR105 | ns_review v0+13 K1: outputs compared (3 root pages + 64 keeper pages) | ../ns_review/keepers.out | OUTPUTS_COMPARED | dg | 67 | LIT | ns_review v0+13
+NR106 | ns_review v0+13 K1: checker exit on main | ../ns_review/keepers.out | K1_EXIT | dg | 0 | LIT | ns_review v0+13
+NR107 | ns_review v0+13 K4: keeper pages live in d/ | ../ns_review/keepers.out | LIVE_D | dg | 64 | LIT | ns_review v0+13
+NR108 | ns_review v0+13 K4: keeper pages the build writes | ../ns_review/keepers.out | BUILT_D | dg | 64 | LIT | ns_review v0+13
+NR109 | ns_review v0+13 K3 known-bad: checker exit with one character changed in one keeper page | ../ns_review/keepers.out | K3_EXIT | dg | 1 | LIT | ns_review v0+13
+NR110 | ns_review v0+13 K3 known-bad: outputs still matching (one named page fails) | ../ns_review/keepers.out | K3_MATCH | dg | 66 | LIT | ns_review v0+13
+NR111 | ns_review v0+13 K4 known-bad: checker exit with a stray page in d/ | ../ns_review/keepers.out | ORPHAN_EXIT | dg | 1 | LIT | ns_review v0+13
+NR112 | ns_review v0+13 the published front door after the merges shows this INDEX count | ../ns_review/keepers.out | PAGES_INDEX_COUNT | dg | 5233 | LIT | ns_review v0+13
 <!-- /ROWS -->

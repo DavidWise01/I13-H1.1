@@ -275,3 +275,8 @@ S190 | ../ns_review/drift.out | ck | 6151646 | ns_review v0+12
 S191 | ../ns_review/chain_v12.out | ck | 52063658 | ns_review v0+12
 S192 | ../ns_review/chain_v12_kb.out | ck | 52051536 | ns_review v0+12
 <!-- /SEAL -->
+<!-- SEAL -->
+S193 | ../ns_review/keepers.out | ck | 5866780 | ns_review v0+13
+S194 | ../ns_review/chain_v13.out | ck | 220407881 | ns_review v0+13
+S195 | ../ns_review/chain_v13_kb.out | ck | 220710576 | ns_review v0+13
+<!-- /SEAL -->

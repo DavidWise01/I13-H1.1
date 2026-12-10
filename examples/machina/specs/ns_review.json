@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+12)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+13)",
  "rows": [
   "NR1",
   "NR2",
@@ -103,7 +103,16 @@
   "NR100",
   "NR101",
   "NR102",
-  "NR103"
+  "NR103",
+  "NR104",
+  "NR105",
+  "NR106",
+  "NR107",
+  "NR108",
+  "NR109",
+  "NR110",
+  "NR111",
+  "NR112"
  ],
  "sources": {
   "GX0": [
@@ -632,6 +641,41 @@
    "0",
    "0",
    "the check fails on the known-bad and passes on the patch"
+  ],
+  [
+   "N48",
+   "V_NR104 - V_NR105",
+   "0",
+   "0",
+   "every output matches"
+  ],
+  [
+   "N49",
+   "V_NR105 - V_NR107 - 3",
+   "0",
+   "0",
+   "outputs = 64 keeper pages + 3 root pages"
+  ],
+  [
+   "N50",
+   "V_NR107 - V_NR108",
+   "0",
+   "0",
+   "no orphans either way"
+  ],
+  [
+   "N51",
+   "V_NR105 - V_NR110 - 1",
+   "0",
+   "0",
+   "the known-bad fails exactly one output"
+  ],
+  [
+   "N52",
+   "V_NR112 - V_NR88",
+   "0",
+   "0",
+   "published count = the count bound in v0+11"
   ]
  ]
 }

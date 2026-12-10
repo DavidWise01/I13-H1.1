@@ -765,3 +765,21 @@ ud0 PR #5 (stacked on #4), adds `_build_check.py`. The live pages say "built 202
 
 **Stop rule:** if K1 finds content differences, I report them by page and class and do not change the template.
 **Price:** 1.8 MB fetched, no VM, one pull request, about 15 calls.
+
+### v0+13 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| K1 | on `main`, 67 of 67 outputs match a scratch rebuild; exit 0 (NR104–NR106, N48, N49) | LIT |
+| K2 | root pages still match after the merges (included in K1) | LIT |
+| K3 known-bad | one character in `d/exereunesis.html` → exit 1, 66 of 67, names the page and line (NR109, NR110, N51) | LIT |
+| K4 | 64 live, 64 built, no orphans (NR107, NR108, N50); a stray page → exit 1, named (NR111) | LIT |
+| also | keeper pages carry no build date: they match byte for byte | LIT |
+
+**Published check:** davidwise01.github.io/ud0/ shows "THE INDEX 5,233 SPHERES" with all 8 key-row links (NR112, N52).
+
+**Correction (link):** earlier turns linked **0root.ai** as this front door. ud0 has no CNAME; its Pages site is davidwise01.github.io/ud0/. A stored copy of 0root.ai (dated 2026-12-09) shows a different page whose index link reads "4,176 spheres": the old literal. Its source repo is not attached to this session. AMBER: not verified live.
+
+**Seen, not yet measured:** the published front door's headline and footer say **2,049 spheres**, while its index link says 5,233. These may count different things (the build's own corpus vs every world). Not yet checked.
+
+ud0 PR #6 (on main). Chain 112/112 rows, 52/52 links; the tamper on OUTPUTS_MATCH was refused. Seals S193–S195. RULEBOOK v0+75.

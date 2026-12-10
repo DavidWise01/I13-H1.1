@@ -1,0 +1,12 @@
+// ns_review v0+13: the 64 keeper pages in d/ (tooling; _build_check.py runs on ud0 main fc4aceb: clean, one character changed in d/exereunesis.html, one stray d/ page; GitHub Pages fetch of davidwise01.github.io/ud0/)
+OUTPUTS_COMPARED = 67
+OUTPUTS_MATCH = 77
+K1_EXIT = 0
+LIVE_D = 64
+BUILT_D = 64
+D_PAGES_WITH_DATE = 0
+K3_EXIT = 1
+K3_MATCH = 66
+ORPHAN_EXIT = 1
+ORPHAN_LIVE_D = 65
+PAGES_INDEX_COUNT = 5233

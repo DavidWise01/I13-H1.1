@@ -447,3 +447,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Measure drift only with the generator's real inputs.** Without its images and chain file the build looked 1,018 lines off; with them it was 2 differences. A comparison run without the inputs measures the missing inputs, not the drift.
 - **Price a fetch from metadata first.** Tree sizes said 42 files and 2.7 MB before anything was downloaded. An unpriced `ls-tree -l` on a partial clone started downloading the whole repo and had to be stopped.
 - **Insert rows at the last block, never with a global replace.** (v0+11's ×10 duplicate rows.)
+
+## v0+75 (2026-12-10), from ns_review v0+13
+- **Check which host actually serves a page before linking it as "live".** For three turns this thread linked 0root.ai as the ud0 front door. ud0 is published at davidwise01.github.io/ud0/ and has no CNAME. 0root.ai serves a different page.
+- **A checker needs a known-bad for each way it can fail.** Here there are two: a changed page and an orphan page. Each was tested on its own.
