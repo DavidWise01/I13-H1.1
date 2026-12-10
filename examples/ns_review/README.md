@@ -440,3 +440,43 @@ Bound: NR1–NR47 (12 DEAD), links N1–N25, seals S126–S149. RULEBOOK v0+62 t
 *Clarification of the v0+5 deviation sentence above (appended):* at launch, spent 0 + projected 0.3M + guard 0.2M = 0.5M ≤ stop 0.6M, so the run was admitted. It then measured 0.762M, above the stop. The launcher has no post-run check, so nothing refused it.
 
 *Correction to the closing table's binding line (appended):* the bound rows NR1–NR47 hold **10 DEAD**, not 12. Per version: v0+1 2, v0+2 3, v0+3 1, v0+4 3, v0+5 1. Counted from BOUND_t_ns_review.md while building the ad's chart. 37 rows are LIT.
+
+## v0+6 · 2026-12-10 · the review's AMBER rows: the 13 unopened sheets and the 24 Stokes pages. Pre-registration (written before any page is run)
+
+Reopened for rows 5 and 8 of the v0 inventory only; the closing table above stands. Source: a read-only shallow clone of DavidWise01/mayhem at `c90af32` (public), kept outside this repo. **Deviation:** these pages are JavaScript, so their checks are run in a headless browser as written, not in I-13.
+
+**What reading before running found.**
+
+- **The physics checks are shared.** All 14 Navier–Stokes sheets carry the same set of 14 physics check functions; 13 of the sheets each call their own one on load. The 14th, big-whirls, is a 4,539-line page with its own cascade check.
+- **I worked each claimed constant from first principles before running anything:**
+  - Poiseuille Q = Gh³/12μ and u_max = Gh²/8μ;
+  - impulsive plate: erfc profile, thickness ∝ √t;
+  - d'Alembert: top speed 2U, drag 0;
+  - Taylor–Green decays as e^(−2νt);
+  - dE/dt = −2νZ;
+  - 2D inviscid flow keeps E and Z;
+  - Taylor–Couette: u = Ar + B/r and torque 4πμr₁²r₂²Ω/(r₂² − r₁²);
+  - Lamb–Oseen core 2√(νt);
+  - Kelvin's polygon turns at (N − 1)Γ/4πR², stable for N ≤ 6, and the page stays silent on N = 7, which is correct;
+  - Ekman surface turning 45° and profile 1 − e^(−z/δ)cos(z/δ);
+  - Burgers core √(4ν/α).
+
+  All match. The lid-driven-cavity numbers (centre (0.6172, 0.7344), centreline u_min −0.2109) are the standard Re = 100 benchmark values the page itself names.
+- **Each of the 24 Stokes pages has one `fact()`** that throws on mismatch. Read before running:
+  - **5 are definitional** and can only fail on a typo: Ampère (sums the answer it assumes), generalized Stokes (hard-codes the one edge it integrates), Millikan (inverts its own formula), Millennium (7 − 1 = 6) and the index (24 = 10 + 7 + 3 + 2 + 1 + 1). George Stokes' dates are arithmetic on stated years.
+  - **1 page leaves a physics correction unflagged: Millikan.** It uses plain Stokes drag for a 1 µm oil drop in air. At that size the air's mean free path (about 0.068 µm) makes the drop slip. The correction factor 1 + Kn·(1.257 + 0.4e^(−1.1/Kn)) is **1.085**, so the page's terminal speed (108.4 µm/s) is about 8.5% low. The page never mentions slip.
+  - The Millennium page *does* flag it: "still unsolved as of 2026 … claimed proofs appear regularly".
+- **Classification of the 24 Stokes pages (index excluded):**
+  - **9 fluid mechanics:** falling sphere, Millikan, Navier–Stokes, Reynolds number, Stokes drag, Stokes flow, Stokes waves, circulation, Millennium prize;
+  - **9 vector calculus:** Kelvin–Stokes, generalized Stokes, Green, divergence, curl, differential forms, wedge product, FTC, Ampère;
+  - **6 name-only:** Stokes shift, Stokes parameters, Poincaré sphere, Stokes phenomenon, Airy function, George Stokes.
+
+| call | statement |
+|---|---|
+| M1 | all 14 Navier–Stokes sheets show their self-check passed when loaded as written (no page error, a LIT proof line) |
+| M2 | all 24 Stokes pages load with no thrown error (their `fact()` passes) |
+| M3 (brief) | at least one claimed constant or limit in the 38 pages is wrong or unflagged: the Millikan slip, read before running |
+| M4 known-bad | Taylor–Green's `claimRate` 2 → 1 in a copy makes that sheet's self-check fail visibly; Stokes drag's 2.658e-5 → 2.758e-5 in a copy makes its page throw |
+| M5 | the split is 9 fluid / 9 vector calculus / 6 name-only (stated above; reported, not tested) |
+
+**Price:** no VM steps. 38 page loads plus 2 tampered copies in one headless-browser script.
