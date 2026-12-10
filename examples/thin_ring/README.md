@@ -31,3 +31,40 @@ Opened 2026-12-10 from ns_map. Framing corrected before writing (see ns_map's ap
 | K5 | the ring travels in the direction its vorticity sense implies | sign of U matches the induced velocity on the ring's centre line |
 
 Price: program 1, set-up + ψ (fwd + inv) ≈ 3.9M; program 2, one stage A plus the centroids ≈ 2.5M. Ledger stop 9M, guard 0.5M.
+
+### v0 results · 2026-12-10
+
+| quantity | value |
+|---|---|
+| grid circulation Γ | 0.99988 (TN1) |
+| impulse centroid before → after one stage | 1.0000 → 1.00616 (TN4, TN5) |
+| **measured U/Γ** | **0.3714** (TN7), in +z |
+| Kelvin–Saffman, Gaussian core | 0.5182 (TN9); measured/predicted **0.717** (TN12) |
+| Kelvin, uniform core | 0.5726 (TN10) |
+| 2D vortex pair (known-bad) | 0.1768 (TN11); measured/pair 2.10 (TN16) |
+
+The formula constants were computed in I-13 (tr_cmp, with its own logarithm: ln(8R/a) = 3.48821) and agree with the paper values above to 3 figures.
+
+| call | measured | stamp |
+|---|---|---|
+| K1 axis-row vorticity exactly 0 | 0 (TN2) | LIT |
+| K2 within 25% of Kelvin–Saffman | **0.717: 28.3% slow** (TN12, TN13) | DEAD |
+| K3 slower than the formula (the wall) | yes (TN14) | LIT |
+| K4 known-bad: the 2D pair formula misses by > 25% | by 110% (TN15, TN16) | LIT |
+| K5 travel direction | +z, the same sign as the flow through the hole, u_z = +1.04 (TN3, TN6) | LIT |
+
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+
+**What it means:**
+- **The solver carries a thin ring the right way, at the right order of speed,** and the logarithm matters: the 2D pair formula, which drops it, is off by a factor of 2.1. But the ring runs 28% slow against open-space Kelvin–Saffman.
+- **Two suspects, not separated here (AMBER):**
+  - **the wall at s = 1**, at about one ring radius away, whose image vorticity slows a ring;
+  - **a core only 1.8 cells wide.** The finite-difference Poisson solve can't resolve the velocity inside the core, which acts like a fatter core. Matching 0.3714 needs an effective a of 0.25, 2.3 times the set core.
+- One stage measures the starting speed, before the core relaxes from its Gaussian start.
+
+**Disclosed:**
+- The stage ran at **1.63×** its 2.5M price, because reading 1,920 literal inputs costs more than the driven stages I priced from. The ledger went red and was repriced on the record before the comparison program ran.
+- The exponential helper is good to 3e-7 (TN17). It only shapes the starting core; Γ is measured from the grid.
+- A bound-row description first contained `|vorticity|`, which broke the chain tool's column split. It was reworded before sealing.
+
+Bound: TN1–TN17 (1 DEAD), links R1L–R3L, seals S464–S468. Spend: 7,709,368 I-13 steps (tr_ledger.json; stop 9M; red once, repriced).

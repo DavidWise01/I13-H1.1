@@ -636,3 +636,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+116 (2026-12-10), from ns_map v0
 - **The NS map:** of the owner's 11 inventory items plus 2 concept flags, 5 settled, 1 settled with a failure (the axisymmetric line), and 7 untouched. Every checkable numerical claim in the history has been tested. The untouched real topics are the 2D periodic solver and a true vortex ring with a hole.
 - **A map's prose counts are claims too.** The checker counted the statuses and caught my hand count (6/6 written, 5/7 true).
+
+## v0+117 (2026-12-10), from thin_ring v0
+- **A thin Gaussian vortex ring (R 0.45, a 0.11) travels in +z at U/Γ = 0.371, 72% of open-space Kelvin–Saffman** (0.518). The logarithm is real: the 2D pair formula is off by a factor of 2.1. The slowdown has two candidate causes, the wall and a 1.8-cell core; separating them needs two more rings.
+- **Read the owner's own definition before naming what his word means.** "Torroid" was defined in toroidal_flow ("a torroidal flow not a dougnat"); the map's C12 had it wrong.
+- **No `|` in a bound-row description:** it splits the row's columns.
+- **A stage that reads arrays as literals costs more than one that prints them:** about 4.1M for 1,920 inputs plus the rhs.

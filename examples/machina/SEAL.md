@@ -640,3 +640,10 @@ S461 | ../ns_map/m4_kb.out | ck | 510904 | ns_map v0
 S462 | ../ns_map/m5_kb.out | ck | 419617 | ns_map v0
 S463 | ../ns_map/m6_kb.out | ck | 210123 | ns_map v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S464 | ../thin_ring/tr_psi.out | ck | 563985178 | thin_ring v0
+S465 | ../thin_ring/tr_stage.out | ck | 2874651 | thin_ring v0
+S466 | ../thin_ring/tr_cmp.out | ck | 2472175 | thin_ring v0
+S467 | ../thin_ring/chain_v0.out | ck | 28968016 | thin_ring v0
+S468 | ../thin_ring/chain_v0_kb.out | ck | 30852484 | thin_ring v0
+<!-- /SEAL -->

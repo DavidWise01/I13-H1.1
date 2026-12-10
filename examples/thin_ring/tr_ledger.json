@@ -1,0 +1,26 @@
+{
+ "spent": 7709368,
+ "runs": [
+  [
+   "tr_psi",
+   3644901,
+   3900000
+  ],
+  [
+   "tr_stage",
+   4062985,
+   2500000
+  ],
+  [
+   "tr_cmp",
+   1482,
+   20000
+  ]
+ ],
+ "repriced": [
+  [
+   "tr_stage measured 4,062,985 = 1.63x its projection 2,500,000",
+   "tr_stage ran 1.63x: the 1,920 literal inputs (eta and psi) plus rhs over all 960 nodes cost about 4.1M, not the 2.5M I priced from driven stages that print outputs instead of reading them. No further launch in v0; a stage that reads two arrays costs about 4.1M."
+  ]
+ ]
+}

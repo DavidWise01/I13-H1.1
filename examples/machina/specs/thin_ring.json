@@ -1,0 +1,46 @@
+{
+ "name": "thin_ring thread (TN rows, v0)",
+ "rows": [
+  "TN1",
+  "TN2",
+  "TN3",
+  "TN4",
+  "TN5",
+  "TN6",
+  "TN7",
+  "TN8",
+  "TN9",
+  "TN10",
+  "TN11",
+  "TN12",
+  "TN13",
+  "TN14",
+  "TN15",
+  "TN16",
+  "TN17"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "R1L",
+   "V_TN12 - V_TN7 / V_TN9",
+   "0",
+   "0.000000000001",
+   "RG = UG / KG"
+  ],
+  [
+   "R2L",
+   "V_TN7 - V_TN6 / V_TN1",
+   "0",
+   "0.000000000001",
+   "UG = U / Gamma"
+  ],
+  [
+   "R3L",
+   "V_TN6 - (V_TN5 - V_TN4) / 0.0166",
+   "0",
+   "0.000000001",
+   "U from the two centroids over DT"
+  ]
+ ]
+}
