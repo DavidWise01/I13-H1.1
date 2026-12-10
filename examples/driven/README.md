@@ -29,3 +29,31 @@
 - "growing": 5 hits, in fine_run's closing table, machina v0+24 and sawtooth v1.
 
 None of them measured the positivity gauge's margin under forcing, so the question here is new. keep_spinning is the nearest prior: it forced the swirl, and this thread forces ω.
+
+### v0 results · 2026-12-10
+
+| stage | 2A | 2B | 3A | 3B | 4A | 4B |
+|---|---|---|---|---|---|---|
+| predicted margin | +0.0055 | +0.0025 | +0.0025 | −0.0005 | −0.0005 | −0.0035 |
+| **measured margin** | **+0.00547** | **+0.00228** | **+0.00248** | **−0.00030** | **−0.00008** | **−0.00240** |
+| fine_run, unforced | +0.00547 | +0.00823 | +0.00843 | +0.01161 | +0.01181 | +0.01541 |
+| negatives | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| call | measured | stamp |
+|---|---|---|
+| V1 control: 2A equals fine_run exactly | 0.005470349893733961, every digit (DV1, link D1L) | LIT |
+| V2 each A/B pair below the previous pair | 3A < 2A, 3B < 2B, 4A < 3A, 4B < 3B, 4 of 4 (DV1–DV6). Within a pair, A after B rises slightly, as in fine_run, because the same time is measured with a fresh ψ | LIT |
+| V3 known-bad: the gauge goes negative under growth, first at 3B or 4A | first negative at **3B** (−0.00030) (DV4) | LIT |
+| V4 0 negatives wherever the margin was ≥ 0 | 0 at 2A, 2B and 3A. Also **0 at 3B, 4A and 4B**, where the guarantee had lapsed (DV7–DV12) | LIT |
+
+**What it means:**
+- **"The first step is the tightest" is a property of decaying flows, not of the scheme.** With the meridional vorticity growing at rate 0.45, the margin falls about 0.003 per dt, against fine_run's rise of about +0.003. The forecast from fine_run's own numbers (the 0.8·A·t estimate) was within about 0.001 at every stage.
+- **The gauge makes noise when it should.** It went negative at the stage predicted.
+- **The guarantee is sufficient, not necessary.** At the three stages with a negative margin, no node actually went negative. The margin is a worst-case bound on one Euler step; real negatives need a node where G is small *and* the bound is tight. In a growing flow, the gauge's first negative is a warning, not yet a failure.
+- **Energy now rises** (0.55192, 0.55271, 0.55365), because the forcing feeds it. No energy call was made.
+
+**Spend** (dv_ledger.json): **47,719,997** steps against 47.7M (1.0004×). Sealed through seal_batch, S358–S365, in 3 programs.
+
+**Not run:** what A, or how many steps, makes a real negative appear.
+
+Bound: DV1–DV14, links D1L–D2L.

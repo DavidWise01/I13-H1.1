@@ -506,3 +506,13 @@ S355 | ../fine_run/g12.out | ck | 3745022 | fine_run v0+1
 S356 | ../fine_run/chain_v1.out | ck | 81368804 | fine_run v0+1
 S357 | ../fine_run/chain_v1_kb.out | ck | 81448081 | fine_run v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S358 | ../driven/st2A.out | ck | 37671411 | driven v0
+S359 | ../driven/st2B.out | ck | 691127967 | driven v0
+S360 | ../driven/st3A.out | ck | 160658620 | driven v0
+S361 | ../driven/st3B.out | ck | 263793319 | driven v0
+S362 | ../driven/st4A.out | ck | 572486417 | driven v0
+S363 | ../driven/st4B.out | ck | 415013169 | driven v0
+S364 | ../driven/chain_v0.out | ck | 22193945 | driven v0
+S365 | ../driven/chain_v0_kb.out | ck | 22193058 | driven v0
+<!-- /SEAL -->

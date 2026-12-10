@@ -1,0 +1,57 @@
+// chain_tool: driven thread (DV rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_DV1 <- 0.005470349893733961
+I B_DV1 <- 0.00547035
+I OK_DV1 <- ok(V_DV1, B_DV1, 0.5 / 100000000)
+I V_DV2 <- 0.0022793613915667033
+I B_DV2 <- 0.00227936
+I OK_DV2 <- ok(V_DV2, B_DV2, 0.5 / 100000000)
+I V_DV3 <- 0.002475192730098552
+I B_DV3 <- 0.00247519
+I OK_DV3 <- ok(V_DV3, B_DV3, 0.5 / 100000000)
+I V_DV4 <- -0.0002995805835649401
+I B_DV4 <- -0.000299581
+I OK_DV4 <- ok(V_DV4, B_DV4, 0.5 / 1000000000)
+I V_DV5 <- -0.0000789204588566017
+I B_DV5 <- -0.0000789205
+I OK_DV5 <- ok(V_DV5, B_DV5, 0.5 / 1000000000)
+I V_DV6 <- -0.002398730381876324
+I B_DV6 <- -0.00239873
+I OK_DV6 <- ok(V_DV6, B_DV6, 0.5 / 100000000)
+I V_DV7 <- 0
+I B_DV7 <- 0
+I OK_DV7 <- ok(V_DV7, B_DV7, 0.5)
+I V_DV8 <- 0
+I B_DV8 <- 0
+I OK_DV8 <- ok(V_DV8, B_DV8, 0.5)
+I V_DV9 <- 0
+I B_DV9 <- 0
+I OK_DV9 <- ok(V_DV9, B_DV9, 0.5)
+I V_DV10 <- 0
+I B_DV10 <- 0
+I OK_DV10 <- ok(V_DV10, B_DV10, 0.5)
+I V_DV11 <- 0
+I B_DV11 <- 0
+I OK_DV11 <- ok(V_DV11, B_DV11, 0.5)
+I V_DV12 <- 0
+I B_DV12 <- 0
+I OK_DV12 <- ok(V_DV12, B_DV12, 0.5)
+I V_DV13 <- 0.5527082282300545
+I B_DV13 <- 0.552708
+I OK_DV13 <- ok(V_DV13, B_DV13, 0.5 / 1000000)
+I V_DV14 <- 0.5536542499863685
+I B_DV14 <- 0.553654
+I OK_DV14 <- ok(V_DV14, B_DV14, 0.5 / 1000000)
+I X_FR1 <- 0.005470349893733961
+I X_FR2 <- 0.008227087317860482
+// D1L: the forcing has not acted at stage 2A: margin identical to fine_run
+I LK_D1L <- V_DV1 - X_FR1
+I OK_L_D1L <- ok(LK_D1L, 0, 0)
+// D2L: the forcing lowered stage 2B's margin by this much against fine_run
+I LK_D2L <- X_FR2 - V_DV2
+I OK_L_D2L <- ok(LK_D2L, 0.00594773, 0.0000001)
+I A_ALL <- OK_DV1 + OK_DV2 + OK_DV3 + OK_DV4 + OK_DV5 + OK_DV6 + OK_DV7 + OK_DV8 + OK_DV9 + OK_DV10 + OK_DV11 + OK_DV12 + OK_DV13 + OK_DV14
+I A_OF <- 14
+I B_ALL <- OK_L_D1L + OK_L_D2L
+I B_OF <- 2

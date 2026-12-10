@@ -1,0 +1,45 @@
+{
+ "name": "driven thread (DV rows, v0)",
+ "rows": [
+  "DV1",
+  "DV2",
+  "DV3",
+  "DV4",
+  "DV5",
+  "DV6",
+  "DV7",
+  "DV8",
+  "DV9",
+  "DV10",
+  "DV11",
+  "DV12",
+  "DV13",
+  "DV14"
+ ],
+ "sources": {
+  "FR1": [
+   "../fine_run/st2A.out",
+   "MARG"
+  ],
+  "FR2": [
+   "../fine_run/st2B.out",
+   "MARG"
+  ]
+ },
+ "links": [
+  [
+   "D1L",
+   "V_DV1 - X_FR1",
+   "0",
+   "0",
+   "the forcing has not acted at stage 2A: margin identical to fine_run"
+  ],
+  [
+   "D2L",
+   "X_FR2 - V_DV2",
+   "0.00594773",
+   "0.0000001",
+   "the forcing lowered stage 2B's margin by this much against fine_run"
+  ]
+ ]
+}

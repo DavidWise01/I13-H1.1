@@ -574,3 +574,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+103 (2026-12-10), from fine_run v0+1
 - **`close_thread.py` seals through `seal_batch.py`.** Evidence is grouped to at most 200 KB per I-13 checksum program. The bound is measured: about 20 steps per byte literal plus the checksum work, against the 8M cap. The batched path reproduced 18 recorded seals exactly; the one-program path still fails.
 - **A thread can close with 0 DEAD.** When every call holds, the closing block says so in a sentence instead of listing reasons, and the check passes on the stamps line alone.
+
+## v0+104 (2026-12-10), from driven v0
+- **"The first step is the tightest" holds only while the flow decays.** Growing the meridional vorticity at rate 0.45 turned fine_run's rising margin (+0.003 per dt) into a falling one (−0.003 per dt). The gauge crossed zero at stage 3B, as forecast from fine_run's own numbers. In a driven run, the gauge has to be read every stage.
+- **A negative margin is a warning, not a failure.** Three stages ran with a negative margin and produced 0 negatives. The bound is sufficient, not necessary.
+- **Read prior.py's output before writing it into the record.** I wrote "0 hits" in the pre-registration before the command had printed. The real output had 14 hits. The correction was appended before any run.
