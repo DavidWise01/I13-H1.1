@@ -241,3 +241,33 @@ Each reason is quoted from a **result-table line** (starting with `|`) in that r
 - C4: at the commit, the door checks driven (1 triggered, 1 passed), and `closing_gate.py --all` gives 10 of 10.
 
 **Price:** no I-13 physics. About 10 calls plus the commit's inspection.
+
+## Closing table · driven · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does the gauge see a flow whose velocity grows? | yes: with ω forced at rate 0.45 the margin fell (+0.00547, +0.00228, +0.00248, −0.00030 …) and crossed zero at 3B as forecast; 0 negatives | 14 LIT |
+| v0+1 | how much warning before a real negative? | none appeared through 8B while the margin reached −0.0106: lead > 10 half-steps, a lower bound; the corrected forecast held within 0.002 at 8 of 8 | 17 LIT, 1 DEAD |
+| v0+2 | is the caution about empty squares? | no: the active-set margin equals the full margin at all 14 stages; the active set grows +35, +37, +32, then +30 per stage | 17 LIT, 1 DEAD |
+| v0+3 | where is the worst node? | the row beside the axis under the jet (u_z about 2); upwind slopes 0, upwind margin +0.267 / +0.260; one 8B node under the full factor stayed clean | 24 LIT, 2 DEAD |
+
+**Stamps:** 76 rows, 72 LIT, 0 AMBER, 4 DEAD
+
+**The DEAD rows, each reason quoted from a result-table line in its own version block:**
+- DV26: W2 first real negative by step 6 — none through 8B (DV26 records step 6's 0) — DEAD
+- DV36: A3 the active-set margin crosses zero later than 3B — it crosses at 3B, the same stage (DV36) — DEAD
+- DV60: K3a finder margin equals stored MARG exactly — off by about 1e-19 and 1e-16. `mg` computes 1.5·((|u_s|+|u_z|)·dt/H); the solver computes 1.5·(|u_s|+|u_z|)·dt/H, the same terms grouped differently, so the rounding differs (DV60, DV73; links D8L, D9L at 1e-9) — DEAD (exactness)
+- DV73: K3a finder margin equals stored MARG exactly — off by about 1e-19 and 1e-16. `mg` computes 1.5·((|u_s|+|u_z|)·dt/H); the solver computes 1.5·(|u_s|+|u_z|)·dt/H, the same terms grouped differently, so the rounding differs (DV60, DV73; links D8L, D9L at 1e-9) — DEAD (exactness)
+
+**Spend:** 125,569,150 I-13 steps (dv_ledger.json; the stop was raised on the record from 52M to 118M, 123M and 128M before the blocks that needed it). Commit-time inspections are in no ledger.
+
+**What the board can't see:** the real lead (only its floor); a slope-aware positivity bound (it needs a derivation before any run); any forcing other than ω × 0.45; grids other than 15 × 64.
+
+Bound: DV1–DV76, links D1L–D9L. RULEBOOK v0+104 to v0+107.
+
+*Closing checks* (evidence files, not bound rows, so the stamps line above stays the science count):
+- `c1.out`: the check passes, 4 of 4 DEAD listed;
+- `c2.out`: 4 of 4 reasons quoted from result-table lines;
+- `c3_kb.out`: with DV36's reason removed, the check fails and names it.
+
+Disclosed: a first extraction split the K3a formula on its escaped bars. It was regenerated with `\|` protected before this commit (RULEBOOK v0+108).

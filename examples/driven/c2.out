@@ -1,0 +1,3 @@
+// driven v0+4 C2: closing reasons quoted from result-table lines
+C2_TABLE_SOURCES = 4
+C2_OF = 4

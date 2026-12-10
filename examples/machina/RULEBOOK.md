@@ -592,3 +592,6 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+107 (2026-12-10), from driven v0+3
 - **The positivity margin's worst node is set by velocity and radius alone.** Here it is the row beside the axis, under the axial jet and the 1/s² viscous terms, not the edge of the swirl. There the update is effectively upwind (zero upwind slopes, axis ghost value 0) with about +0.26 of upwind margin. A slope-aware margin, using factor 1 where the upwind slopes are zero and 1.5 elsewhere, would be the sharper sufficient condition.
 - **Don't call "exactly equal" between two programs that group the same arithmetic differently.** Reassociation changes the last bits (1e-19 to 1e-16 here). Call exact equality only for the identical expression; otherwise call a tolerance.
+
+## v0+108 (2026-12-10), from driven v0+4
+- **A table cell can contain an escaped bar (`\|`).** Splitting a markdown row on `|` without protecting `\|` cuts formulas like `\|u_s\|` into pieces. The closing extractor must protect escaped bars before splitting. driven's K3a reasons were caught and regenerated before the commit, by reading the printed reason lines.
