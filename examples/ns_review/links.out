@@ -1,0 +1,10 @@
+// ns_review v0+15: do THE INDEX's links resolve (tooling; _index_links_check.py on ud0 main fc4aceb against git ls-tree names; planted known-bad in a scratch copy of the-index.html)
+LINKS_TOTAL = 5389
+LINKS_SITE = 3340
+LINKS_ELSEWHERE = 2049
+UNRESOLVED = 0
+L1_EXIT = 0
+FLAGGED_RESOLVED = 2
+KB_UNRESOLVED = 1
+KB_EXIT = 1
+TREE_FILES = 4343

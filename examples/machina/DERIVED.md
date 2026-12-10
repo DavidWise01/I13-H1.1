@@ -183,3 +183,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | NR95–NR103 build drift | ns_review/drift.out (counts from scratch builds of build.py with and without its inputs, a template patch and a known-bad, _build_check.py exits, GitHub tree sizes; tooling) | none | ns_review N45–N47 |
 | NR104–NR112 keeper pages | ns_review/keepers.out (counts from _build_check.py runs on ud0 main: clean, one changed character, one stray page; a fetch of the published front door; tooling) | none | ns_review N48–N52 |
 | NR113–NR123 two totals | ns_review/counts.out (slug lists: build.py's ALL dumped by a scratch copy stopped after NS; the-index.html parsed by section; set differences; tooling) | none | ns_review N53–N56 |
+| NR124–NR130 index links | ns_review/links.out (counts from _index_links_check.py on ud0 main: link resolution against git ls-tree names, plus a planted known-bad; tooling) | none | ns_review N57–N59 |

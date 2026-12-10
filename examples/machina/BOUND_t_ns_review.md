@@ -141,4 +141,11 @@ NR120 | ns_review v0+14 C1 exact case: build slugs not in THE INDEX (Akasha, The
 NR121 | ns_review v0+14 C1 case-folded: build slugs not in THE INDEX | ../ns_review/counts.out | BUILD_ONLY_FOLDED | dg | 0 | LIT | ns_review v0+14
 NR122 | ns_review v0+14 THE INDEX data-s strings with any uppercase | ../ns_review/counts.out | UPPER_DATA_S | dg | 0 | LIT | ns_review v0+14
 NR123 | ns_review v0+14 C4 known-bad: build-only slugs with one made-up slug added | ../ns_review/counts.out | KB_BUILD_ONLY | dg | 1 | LIT | ns_review v0+14
+NR124 | ns_review v0+15 THE INDEX links in total | ../ns_review/links.out | LINKS_TOTAL | dg | 5389 | LIT | ns_review v0+15
+NR125 | ns_review v0+15 links into this site (checked) | ../ns_review/links.out | LINKS_SITE | dg | 3340 | LIT | ns_review v0+15
+NR126 | ns_review v0+15 links to other repos (counted not checked) | ../ns_review/links.out | LINKS_ELSEWHERE | dg | 2049 | LIT | ns_review v0+15
+NR127 | ns_review v0+15 L1: site links that name no file in the main tree | ../ns_review/links.out | UNRESOLVED | dg | 0 | LIT | ns_review v0+15
+NR128 | ns_review v0+15 L2: the two flagged entries that resolve to real pages | ../ns_review/links.out | FLAGGED_RESOLVED | dg | 2 | LIT | ns_review v0+15
+NR129 | ns_review v0+15 L3 known-bad: unresolved with one planted world2/../x.html link | ../ns_review/links.out | KB_UNRESOLVED | dg | 1 | LIT | ns_review v0+15
+NR130 | ns_review v0+15 L3 known-bad: checker exit | ../ns_review/links.out | KB_EXIT | dg | 1 | LIT | ns_review v0+15
 <!-- /ROWS -->

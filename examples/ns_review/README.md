@@ -838,3 +838,16 @@ Chain 123/123 rows, 56/56 links; the tamper on CORPUS was refused (NR114, N53, N
 | L4 | the check runs from the tree listing alone (no page content fetched) and goes in ud0 as `_index_links_check.py`, one pull request |
 
 **Price:** no VM, nothing fetched, about 12 calls.
+
+### v0+15 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| L1 | 3,340 site links, 0 unresolved; exit 0 (NR125, NR127) | LIT |
+| L2 | `the-4096.html` and `world5/-we-.html` both exist (NR128) | LIT |
+| L3 known-bad | planted `world2/../x.html` → 1 unresolved, named, exit 1 (NR129, NR130, N59) | LIT |
+| L4 | runs from `git ls-tree` names only; ud0 PR #7 | LIT |
+| also | the 2,049 links to other repos are exactly the World I sphere repos (N58) | LIT |
+
+**Retracted (v0+14):** "two entries whose search text isn't a name". Both are legitimate. The pattern was the defect.
+Chain 130/130 rows, 59/59 links; the tamper on UNRESOLVED was refused. Seals S199–S201. RULEBOOK v0+77.

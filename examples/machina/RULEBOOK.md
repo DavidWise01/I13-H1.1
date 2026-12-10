@@ -455,3 +455,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+76 (2026-12-10), from ns_review v0+14
 - **Before calling a mismatch, check whether the two sides store the key the same way.** THE INDEX keeps lowercase search strings (0 of 5,241 contain an uppercase letter); the build keeps 2 slugs capitalised. The exact match said 2 missing; the case-folded match said 0. Case folding was decided after seeing the 2, so it is disclosed as a reading, backed by the uppercase count.
 - **A near-match between two counts is not a relation until the members are compared.** THE FOLD (2,048) is one short of World I (2,049), but only 131 slugs are shared. They are different sets, not a fold of one another.
+
+## v0+77 (2026-12-10), from ns_review v0+15
+- **Test the property you care about, not a pattern standing in for it.** A "clean name" regex called two entries broken. The property that matters is whether the link opens a page, and both do.
+- **A name that looks like a path may be the owner's choice.** `../the-4096` is in the owner's own `fold.json`. Read the source before proposing a fix to it.
