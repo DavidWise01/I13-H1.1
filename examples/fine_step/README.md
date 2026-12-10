@@ -172,3 +172,5 @@ Bound: FS16–FS30 (1 DEAD), links F6–F10, seals S288–S298. RULEBOOK v0+96.
 - Wall-clock time and tool calls.
 
 Bound: FS1–FS37, links F1–F12. RULEBOOK v0+95 to v0+97. **The solver track is closed.**
+
+*Correction to K5, appended after the closing commit (efb53af):* the ledger check printed **31 ledgers**, 0 refused, not the 32 I called. The repo held 29 ledgers before this thread, `ns_close/close_ledger.json` included, and fine_step added 2. K5 is **DEAD on its count** and LIT on "0 refused". It was never bound as a row: the commit line it cites is the only evidence, so the closing table's stamp counts (bound rows only) don't include it. That makes 3 missed calls in this thread, 2 of them bound.
