@@ -511,3 +511,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+89 (2026-12-10), from wide_limiter v0+1
 - **Halving H and DT together keeps Courant, not diffusion.** The viscous number NU·DT/H² doubles (0.119 → 0.239). My "same regime" guess for the fine-grid margin ignored that, and the margin went to −0.20.
 - **A failed sufficient condition is not a failure.** The fine grid's minmod stage still had 0 negatives. What failed is the guarantee, and the step that restores it is computed: DT ≤ 0.01665.
+
+## v0+90 (2026-12-10), from wide_limiter v0+2
+- **A smoke run of the shared object is not optional after editing it.** My trailing `#` comment, inserted mid-line in `Sim.__init__`, silently commented out `s.vm=0; s.nsl=nsl; s.peak=0`. That broke every `Sim`, central included. The text-hash check could not see it, because it only checks `lib()`. The 3 × 8 smoke run did. It was fixed before commit.
+- **Linear in the step means one point predicts the rest.** The margin is 1 − c·DT, so margin(0.0166) follows from margin(0.02) exactly (link L8). The pre-registered "+0.0005" was a ratio of steps mistaken for a margin, corrected before running.

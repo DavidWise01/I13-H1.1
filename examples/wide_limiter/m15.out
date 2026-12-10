@@ -1,0 +1,4 @@
+// wide_limiter v0+2 M1/M5: Python checks of wide.lib/Sim text after the margin change
+M1_IDENTICAL = 4
+M5_CENTRAL_HAS_MARG = 0
+M5_MINMOD_HAS_MARG = 1

@@ -1,0 +1,60 @@
+{
+ "spent": 3586063,
+ "runs": [
+  [
+   "marg2_a",
+   1636544,
+   1100000
+  ],
+  [
+   "marg2_b",
+   1636544,
+   1650000
+  ],
+  [
+   "marg2_smoke_0",
+   15061,
+   60000
+  ],
+  [
+   "marg2_smoke_0",
+   15061,
+   60000
+  ],
+  [
+   "marg2_smoke_1",
+   19782,
+   60000
+  ],
+  [
+   "marg2_smoke_2",
+   114114,
+   60000
+  ],
+  [
+   "marg2_smokeB_0",
+   15061,
+   130000
+  ],
+  [
+   "marg2_smokeB_1",
+   19782,
+   130000
+  ],
+  [
+   "marg2_smokeB_2",
+   114114,
+   130000
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "v0+2: madv per node and 2,880 literals cost more than priced (a: 1.64M vs 1.1M); stop 2.8M -> 4.0M; b repriced 1.65M; a kept, not rerun"
+  ],
+  [
+   "marg2_smoke_2 measured 114,114 = 1.90x its projection 60,000",
+   "v0+2 smoke: a 3x8 stage program measured 114,114 vs a flat 60k smoke price; smoke programs repriced at 130k; the aborted smoke pass is rerun whole"
+  ]
+ ]
+}

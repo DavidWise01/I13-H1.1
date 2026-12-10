@@ -361,3 +361,9 @@ S246 | ../wide_limiter/fine_ledger.json | ck | 364052 | wide_limiter v0+1
 S247 | ../wide_limiter/chain_v1.out | ck | 25685634 | wide_limiter v0+1
 S248 | ../wide_limiter/chain_v1_kb.out | ck | 25684703 | wide_limiter v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S249 | ../wide_limiter/marg2_a.out | ck | 1057902 | wide_limiter v0+2
+S250 | ../ring_wide/wide.py | ck | 67912718 | wide_limiter v0+2
+S251 | ../wide_limiter/chain_v2.out | ck | 50916587 | wide_limiter v0+2
+S252 | ../wide_limiter/chain_v2_kb.out | ck | 50165532 | wide_limiter v0+2
+<!-- /SEAL -->

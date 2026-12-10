@@ -221,3 +221,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | WL7–WL16 limiter on the fine grid | wide_limiter/fine_lim.i13 (leak_scale's stored fine start state and ψ copied as literals; central, minmod and Fromm in one stage), fine_dt.i13 (CMAX and VMAX copied) | none | wide_limiter L2–L6 |
 | `fine_dt.i13` (wide_limiter) | 2 | 0.641577302843995 | wide_limiter/fine_lim.out CMAX | exact |
 | `fine_dt.i13` (wide_limiter) | 3 | 0.2389333333333333 | wide_limiter/fine_lim.out VMAX | exact |
+| WL17–WL23 margin in the switch | wide_limiter: m15.out (Python text checks), marg2.py (wide.lib(lim='minmod')'s marg() on leak_scale's stored fine state and ψ at DT 0.0166 and 0.02; a 3 × 8 Sim smoke stage through launch.py) | none | wide_limiter L7–L8 |

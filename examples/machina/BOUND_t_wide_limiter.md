@@ -16,4 +16,11 @@ WL13 | wide_limiter F5 minmod value at central's deepest node | ../wide_limiter/
 WL14 | wide_limiter fine largest Courant sum | ../wide_limiter/fine_lim.out | CMAX | dg | 0.641577 | LIT | wide_limiter v0+1
 WL15 | wide_limiter fine largest viscous coefficient (double the coarse grid's) | ../wide_limiter/fine_lim.out | VMAX | dg | 0.238933 | LIT | wide_limiter v0+1
 WL16 | wide_limiter fine time step restoring the sufficient margin (bound from the worst values) | ../wide_limiter/fine_dt.out | DTSAFE | dg | 0.0166486 | LIT | wide_limiter v0+1
+WL17 | wide_limiter M1 central lib text identical after the margin change (of 4) | ../wide_limiter/m15.out | M1_IDENTICAL | dg | 4 | LIT | wide_limiter v0+2
+WL18 | wide_limiter M2 fine minmod margin at DT 0.0166 (called 0.0028 to 0.0030) | ../wide_limiter/marg2_a.out | MARG | dg | 0.00292159 | LIT | wide_limiter v0+2
+WL19 | wide_limiter M3 fine minmod negatives at DT 0.0166 | ../wide_limiter/marg2_a.out | NNEG | dg | 0 | LIT | wide_limiter v0+2
+WL20 | wide_limiter M4 known-bad fine minmod margin at DT 0.02 (must equal v0+1) | ../wide_limiter/marg2_b.out | MARG | dg | -0.201299 | LIT | wide_limiter v0+2
+WL21 | wide_limiter M4 fine minmod negatives at DT 0.02 | ../wide_limiter/marg2_b.out | NNEG | dg | 0 | LIT | wide_limiter v0+2
+WL22 | wide_limiter M5 tiny-grid Sim minmod stage reports a margin | ../wide_limiter/marg2_smokeB_2.out | MARG | dg | 0.759158 | LIT | wide_limiter v0+2
+WL23 | wide_limiter M5 central Sim program text contains marg (must be 0) | ../wide_limiter/m15.out | M5_CENTRAL_HAS_MARG | dg | 0 | LIT | wide_limiter v0+2
 <!-- /ROWS -->

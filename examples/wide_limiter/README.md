@@ -92,3 +92,21 @@ Chain 16/16 rows, 6/6 links; the tamper on NM was refused. Seals S245–S248. RU
 | M5 | `Sim(..., lim='minmod')` on a tiny grid (3 × 8) runs a stage A and appends exactly one value to `Sim.margins`; central `Sim` has no `MARG` in its program |
 
 **Price:** two minmod-only fine stages ≈ 1.1M each plus the tiny-grid smoke run, ≈ **2.3M**; stop 2.8M, guard 0.3M.
+
+**v0+2 reprice (before the rest runs):** marg2_a measured 1,636,544 against 1.1M (1.49×, just under the red line). The price left out the madv evaluation per node, which costs more than the central tendency, and the 2,880 literal values (about 20 steps each). The b-stage was refused by the stop (1.64M + 1.1M + 0.3M > 2.8M). The stop is raised to 4.0M on the record, and b is repriced at 1.65M. a is not rerun: its output is kept.
+
+### v0+2 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| M1 | central `lib()` text still byte-identical, 4 of 4 (WL17) | LIT |
+| M2 | fine grid, DT = 0.0166: the solver's own `marg()` reports **+0.0029216**, ≥ 0 (WL18, link L8: exactly 1 − 0.83·(1 + 0.201299)) | LIT |
+| M3 | 0 negatives at DT = 0.0166 (WL19) | LIT |
+| M4 known-bad | at DT = 0.02 it reports **−0.20129928759932567**, v0+1's value exactly (WL20, link L7); still 0 negatives (WL21) | LIT |
+| M5 | a 3 × 8 `Sim(lim='minmod')` stage program reports MARG = 0.759 (WL22); central `Sim` text has no `marg` (WL23) | LIT |
+| M5 (part) | `Sim.margins` append: the stage program ran, and the append follows it in code, but the smoke pass's last program (the reduce) was refused by the stop before the script could print the list | AMBER |
+
+**Found by the smoke run, fixed before commit:** my first edit put a `#` comment mid-line in `Sim.__init__`. That disabled `s.vm`, `s.nsl` and `s.peak` for every `Sim`, central included. The lib-text hash check (M1) could not see it.
+
+**Spend:** 3,586,063 steps; one reprice raised the stop 2.8M → 4.0M (fine stages cost 1.64M each, priced 1.1M), one smoke red (114k vs 60k).
+Chain 23/23 rows, 8/8 links; the tamper on MARG was refused. Seals S249–S252. RULEBOOK v0+90.

@@ -1,5 +1,5 @@
 {
- "name": "wide_limiter thread (WL rows, v0 to v0+1)",
+ "name": "wide_limiter thread (WL rows, v0 to v0+2)",
  "rows": [
   "WL1",
   "WL2",
@@ -16,7 +16,14 @@
   "WL13",
   "WL14",
   "WL15",
-  "WL16"
+  "WL16",
+  "WL17",
+  "WL18",
+  "WL19",
+  "WL20",
+  "WL21",
+  "WL22",
+  "WL23"
  ],
  "sources": {
   "W1N": [
@@ -82,6 +89,20 @@
    "0",
    "0.000001",
    "safe step recomputed"
+  ],
+  [
+   "L7",
+   "V_WL20 - V_WL11",
+   "0",
+   "0.000000000000001",
+   "the solver's own marg() reproduces v0+1's fine-grid margin"
+  ],
+  [
+   "L8",
+   "1 - (1 - V_WL20) * 0.83 - V_WL18",
+   "0",
+   "0.000000000001",
+   "the margin is linear in DT: margin(0.0166) from margin(0.02)"
   ]
  ]
 }

@@ -1,0 +1,105 @@
+// chain_tool: wide_limiter thread (WL rows, v0 to v0+2) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_WL1 <- 4
+I B_WL1 <- 4
+I OK_WL1 <- ok(V_WL1, B_WL1, 0.5)
+I V_WL2 <- 2
+I B_WL2 <- 2
+I OK_WL2 <- ok(V_WL2, B_WL2, 0.5)
+I V_WL3 <- 0
+I B_WL3 <- 0
+I OK_WL3 <- ok(V_WL3, B_WL3, 0.5)
+I V_WL4 <- 0
+I B_WL4 <- 0
+I OK_WL4 <- ok(V_WL4, B_WL4, 0.5)
+I V_WL5 <- 0
+I B_WL5 <- 0
+I OK_WL5 <- ok(V_WL5, B_WL5, 0.5)
+I V_WL6 <- 0
+I B_WL6 <- 0
+I OK_WL6 <- ok(V_WL6, B_WL6, 0.5)
+I V_WL7 <- 12
+I B_WL7 <- 12
+I OK_WL7 <- ok(V_WL7, B_WL7, 0.5)
+I V_WL8 <- -0.000429847594800615
+I B_WL8 <- -0.000429848
+I OK_WL8 <- ok(V_WL8, B_WL8, 0.5 / 1000000000)
+I V_WL9 <- 0
+I B_WL9 <- 0
+I OK_WL9 <- ok(V_WL9, B_WL9, 0.5)
+I V_WL10 <- 0
+I B_WL10 <- 0
+I OK_WL10 <- ok(V_WL10, B_WL10, 0.5)
+I V_WL11 <- -0.20129928759932567
+I B_WL11 <- -0.201299
+I OK_WL11 <- ok(V_WL11, B_WL11, 0.5 / 1000000)
+I V_WL12 <- 16
+I B_WL12 <- 16
+I OK_WL12 <- ok(V_WL12, B_WL12, 0.5)
+I V_WL13 <- 0
+I B_WL13 <- 0
+I OK_WL13 <- ok(V_WL13, B_WL13, 0.5)
+I V_WL14 <- 0.641577302843995
+I B_WL14 <- 0.641577
+I OK_WL14 <- ok(V_WL14, B_WL14, 0.5 / 1000000)
+I V_WL15 <- 0.2389333333333333
+I B_WL15 <- 0.238933
+I OK_WL15 <- ok(V_WL15, B_WL15, 0.5 / 1000000)
+I V_WL16 <- 0.016648640523185498
+I B_WL16 <- 0.0166486
+I OK_WL16 <- ok(V_WL16, B_WL16, 0.5 / 10000000)
+I V_WL17 <- 4
+I B_WL17 <- 4
+I OK_WL17 <- ok(V_WL17, B_WL17, 0.5)
+I V_WL18 <- 0.0029215912925596443
+I B_WL18 <- 0.00292159
+I OK_WL18 <- ok(V_WL18, B_WL18, 0.5 / 100000000)
+I V_WL19 <- 0
+I B_WL19 <- 0
+I OK_WL19 <- ok(V_WL19, B_WL19, 0.5)
+I V_WL20 <- -0.20129928759932567
+I B_WL20 <- -0.201299
+I OK_WL20 <- ok(V_WL20, B_WL20, 0.5 / 1000000)
+I V_WL21 <- 0
+I B_WL21 <- 0
+I OK_WL21 <- ok(V_WL21, B_WL21, 0.5)
+I V_WL22 <- 0.759157638984907
+I B_WL22 <- 0.759158
+I OK_WL22 <- ok(V_WL22, B_WL22, 0.5 / 1000000)
+I V_WL23 <- 0
+I B_WL23 <- 0
+I OK_WL23 <- ok(V_WL23, B_WL23, 0.5)
+I X_W1N <- 4
+I X_LSM <- -0.000429847594800615
+I X_LSN <- 12
+I X_LSK <- 457
+I X_FK <- 457
+// L1: every argument set checked is identical
+I LK_L1 <- V_WL1 - X_W1N
+I OK_L_L1 <- ok(LK_L1, 0, 0)
+// L2: fine central min equals leak_scale's
+I LK_L2 <- V_WL8 - X_LSM
+I OK_L_L2 <- ok(LK_L2, 0, 0.000000000000001)
+// L3: fine central count equals leak_scale's
+I LK_L3 <- V_WL7 - X_LSN
+I OK_L_L3 <- ok(LK_L3, 0, 0)
+// L4: same deepest node (457)
+I LK_L4 <- X_FK - X_LSK
+I OK_L_L4 <- ok(LK_L4, 0, 0)
+// L5: the margin equals the worst Courant and viscous terms combined (both at one node)
+I LK_L5 <- 1 - 1.5 * V_WL14 - V_WL15 - V_WL11
+I OK_L_L5 <- ok(LK_L5, 0, 0.000001)
+// L6: safe step recomputed
+I LK_L6 <- 0.02 / (1.5 * V_WL14 + V_WL15) - V_WL16
+I OK_L_L6 <- ok(LK_L6, 0, 0.000001)
+// L7: the solver's own marg() reproduces v0+1's fine-grid margin
+I LK_L7 <- V_WL20 - V_WL11
+I OK_L_L7 <- ok(LK_L7, 0, 0.000000000000001)
+// L8: the margin is linear in DT: margin(0.0166) from margin(0.02)
+I LK_L8 <- 1 - (1 - V_WL20) * 0.83 - V_WL18
+I OK_L_L8 <- ok(LK_L8, 0, 0.000000000001)
+I A_ALL <- OK_WL1 + OK_WL2 + OK_WL3 + OK_WL4 + OK_WL5 + OK_WL6 + OK_WL7 + OK_WL8 + OK_WL9 + OK_WL10 + OK_WL11 + OK_WL12 + OK_WL13 + OK_WL14 + OK_WL15 + OK_WL16 + OK_WL17 + OK_WL18 + OK_WL19 + OK_WL20 + OK_WL21 + OK_WL22 + OK_WL23
+I A_OF <- 23
+I B_ALL <- OK_L_L1 + OK_L_L2 + OK_L_L3 + OK_L_L4 + OK_L_L5 + OK_L_L6 + OK_L_L7 + OK_L_L8
+I B_OF <- 8

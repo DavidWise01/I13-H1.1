@@ -141,10 +141,13 @@ def gxz(I A, I u, I i, I j) { if u > 0 { -> ((g(A, i, j) + slz(A, i, j) * H / 2)
 def madv(I X, I P, I i, I j, I s) {
   I uz <- (at(P, 0, i + 1, j) - at(P, 0, i - 1, j)) / (2 * H) / s  I us <- 0 - (at(P, 0, i, j + 1) - at(P, 0, i, j - 1)) / (2 * H) / s
   -> 0 - (us * gxs(X, us, i, j) + uz * gxz(X, uz, i, j)) }
+def marg(I P, I k, I m) { if k >= MN { -> m } I i <- (k - k % NZ) / NZ  I j <- k % NZ  I s <- sv(i)
+  I uz <- (at(P, 0, i + 1, j) - at(P, 0, i - 1, j)) / (2 * H) / s  I us <- 0 - (at(P, 0, i, j + 1) - at(P, 0, i, j - 1)) / (2 * H) / s
+  -> marg(P, k + 1, mn(m, 1 - 1.5 * (ab(us) + ab(uz)) * DT / H - NU * DT * (ca(i) + cc(i) + 2 / (H * H)))) }
 '''
 class Sim:
     def __init__(s,M,NZ,nu,dt,bad=False,nsl=1,lim='central'):
-        s.M,s.NZ,s.MN,s.NH=M,NZ,M*NZ,NZ//2+1; s.L=lib(M,NZ,nu,dt,bad,lim)+SQ; s.vm=0; s.nsl=nsl; s.peak=0
+        s.M,s.NZ,s.MN,s.NH=M,NZ,M*NZ,NZ//2+1; s.L=lib(M,NZ,nu,dt,bad,lim)+SQ; s.vm=0; s.nsl=nsl; s.peak=0; s.lim=lim; s.margins=[]  # margins: minmod mode's worst-node positivity margin per stage (>= 0 guarantees no new negatives; wide_limiter v0+2)
     def go(s,src):
         v,n=run(s.L+src); s.vm+=n; s.peak=max(s.peak,n); return v
     def psi(s,Xs):
@@ -163,10 +166,12 @@ class Sim:
                 src+=f'I N <- ax2(X, R, DT, Y, {a}, {b})\nI E <- esum(X, P, {a}, 0, {b})\nI POW <- psum(X, P, R, {a}, 0, {b})\nI DIS <- dsm(X, {a}, 0, {b})\nI ZZ <- zc(X, {a}, 0, 0, {b})\nI ZA <- ZZ[0]\nI ZB <- ZZ[1]\n'
             else:
                 src+=f'I X0 <- {arr(X)}\nI R1 <- {arr(R1)}\nI N <- ax2(ax2(X0, R1, DT / 2, Y, {a}, {b}), R, DT / 2, Y, {a}, {b})\n'
+            if s.lim=='minmod' and a==0: src+='I MARG <- marg(P, 0, 1000000)\n'
             idx=list(range(a,b))+list(range(MN+a,MN+b))
             src+=''.join(f'I r{q} <- R[{q}]\nI n{q} <- N[{q}]\n' for q in idx)
             v=s.go(src)
             for q in idx: R[q]=float(v[f'r{q}']); N[q]=float(v[f'n{q}'])
+            if s.lim=='minmod' and a==0: s.margins.append(float(v['MARG']))
             if mode=='A': parts.append([float(v[k]) for k in ('E','POW','DIS','ZA','ZB')])
         if mode=='A':
             # reduce the partial sums in I-13
