@@ -84,3 +84,46 @@ Bound: SK1–SK35 (1 AMBER), links K1L–K3L, seals S387–S397.
 | L5 | closing_gate.py --all | 12 triggered, 12 passed (11 earlier threads + slope_k) |
 
 Price: 0 machine programs for the checks; seals ≈ 1 seal_batch program; commit inspections are extra and in no ledger.
+
+### v0+1 · L1 result, and a re-run pre-registered before it
+
+**L1 DEAD:** 202 files, **2 flags**, where I called 0. Both are prose in whole-line comments:
+- psi_mms/mms2.py:52 `# A: …; overhead_7 = A_old_7 - A_new_7`
+- push_pull/orbit.py:94 `# 2. the Sun's orbit: …; dt = 0.5 Myr, …`
+
+**Rethink.** The bug needs code *before* the `#` on the same line: an edit appends a comment to a line that already has code. A whole-line comment has nothing on its line to swallow. So the pattern was right and the scope was too wide.
+
+**L1b (called before running):** flag only comments that follow a code token on the same line. Over the same 202 files: 0 flags. L2 and L3 are unchanged; all three real bugs were inline comments, so they must still be flagged.
+
+### v0+1 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| L1 0 flags over every tracked `.py` | **2 flags**, both prose in whole-line comments (cl1.out) | DEAD |
+| L1b 0 flags, inline comments only (called before running) | 202 files, **0 flags** (cl1b.out) | LIT |
+| L2 3 of 3 rebuilt bad lines flagged | **3 of 3**, each with its file and line (cl2_kb.out; copies in kb_lint/ as `.pykb`, so the door doesn't refuse its own evidence) | LIT |
+| L3 a rebuilt bad file is refused at the door | **3 of 3** refused, each naming the file; a clean commit accepted (cl3_door.out, throwaway clone) | LIT |
+| L4 slope_k's closing block passes closing_check.py | passes: section found, counts match, 0 DEAD to list (c1.out); known-bad: SK35 restamped DEAD with no reason line fails and names it (c3_kb.out) | LIT |
+| L5 closing_gate --all: 12 triggered, 12 passed | **11 triggered, 11 passed** (c2.out). Every closed thread passes, but my count was wrong: 10 threads were closed before slope_k, not 11 (the same count, without this block, gives 10 of 10). The "11 of 11" in last turn's recommendation was the same miscount | DEAD |
+
+## Closing table · slope_k · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | why does the worst-node margin go negative with no negative swirl? | the minmod update is exactly G − c·k·Δ with k = 1 ± (φ − ψ)/2 (checked to 7.8e-18); at the worst node k_z = 1.5 at every stage, so the margin is exact there; one node is ever negative, saved because the swirl is flat along the jet (axial difference 0.2–1.6% of G) | 35 LIT, 1 AMBER |
+| v0+1 | can the door stop code swallowed by a mid-line comment? | yes, for inline comments: 0 flags over 202 files, 3 of 3 real bugs refused at the door; the first, wider scope flagged 2 prose lines (DEAD, not a bound row) | evidence files only |
+
+**Stamps:** 36 rows, 35 LIT, 1 AMBER, 0 DEAD
+
+**The AMBER row:** SK35, the radial upwind difference over G is 1.0, because the upwind side is the axis ghost value 0. My call didn't name an axis; the axial one, which carries the flow, is 0.0108.
+
+**Spend:** 15,639,736 I-13 steps (sk_ledger.json; the stop was set at 32M, and the scan repriced on the record to 28M after the identity run cost 2.06M for one stage). v0+1 spent 0 machine steps on its checks. Commit-time inspections are in no ledger.
+
+**What the board can't see:** a positivity bound that uses flatness (a value bound, not a coefficient bound); forcings other than ω × 0.45; grids other than 15 × 64; and, for the door check, swallowed code that doesn't start like a statement (for example `; return x` or `; if …`). Keywords are not matched.
+
+Bound: SK1–SK36, links K1L–K3L. RULEBOOK v0+109, v0+110.
+
+*Closing checks* (evidence files, not bound rows, so the stamps line above stays the science count):
+- `c1.out`: closing_check.py on this thread;
+- `c2.out`: closing_gate.py --all;
+- `c3_kb.out`: with SK35 restamped DEAD in a copy of the bound page and no reason line, the check fails and names it.

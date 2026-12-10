@@ -601,3 +601,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Positivity can hold with a negative self-coefficient** when the swirl is flat along the flow: G_new = G − c·k·(G − G_up) stays positive if G_up ≈ G. A coefficient bound cannot see that; only the update's value can.
 - **Third mid-line comment bug.** An edit that appends a comment to a line must check that nothing follows on that line. This one cost no VM steps; the next might not.
 - **Bind tiny numbers in a scaled form.** A row valued at about 1e-18 can't detect a one-digit forgery under an absolute tolerance, and the inspection refuses it. Scale it into an ordinary range (×1e18), or bind the yes/no fact it supports (under 1e-12 → 1).
+
+## v0+110 (2026-12-10), from slope_k v0+1
+- **The door now refuses code swallowed by an inline comment** (comment_lint.py, in the pre-commit hook for staged `.py` files). It flags a `#` comment that follows code on its line and holds `; name =` (or `+=`-style, `.`, `(`, `[`). Over 202 files: 0 flags; the three real bugs, rebuilt: 3 of 3 refused at the door.
+- **Scope a lint by the mechanism of the bug, not by its surface pattern.** The first run also looked at whole-line comments and flagged 2 prose lines. A comment can only swallow code that is on its own line, so only inline comments count.
+- **Count the set before calling a number about it.** I called 12 closed threads (11 earlier); there were 10 earlier. Every thread passed, but the call was DEAD. A count belongs in the pre-registration only after it's been listed.
+- **Known blind spot:** swallowed statements that start with a keyword (`; return x`, `; if …`) are not matched.

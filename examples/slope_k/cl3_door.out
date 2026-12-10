@@ -1,0 +1,13 @@
+CLEAN_ACCEPTED = 1
+// FLAG examples/ring_wide/wide.py:150: # library plus the square-root helper; s.vm=0; s.nsl=nsl; s.peak=0; s.lim=lim; s.margins=[]
+FLAGS = 1
+comment_lint refused this commit
+REFUSED_wide_bad = 1
+// FLAG examples/machina/closing_check.py:13: # v0+2: the LAST closing section; sec=txt[i:] if i>=0 else ''
+FLAGS = 1
+comment_lint refused this commit
+REFUSED_closing_bad = 1
+// FLAG examples/slope_k/sk.py:46: # repriced to 2M per stage, 7 programs of 2 stages; src=''
+FLAGS = 1
+comment_lint refused this commit
+REFUSED_sk_bad = 1

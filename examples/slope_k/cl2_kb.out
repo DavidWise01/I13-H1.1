@@ -1,0 +1,5 @@
+// FLAG slope_k/kb_lint/closing_bad.pykb:13: # v0+2: the LAST closing section; sec=txt[i:] if i>=0 else ''
+// FLAG slope_k/kb_lint/sk_bad.pykb:46: # repriced to 2M per stage, 7 programs of 2 stages; src=''
+// FLAG slope_k/kb_lint/wide_bad.pykb:150: # library plus the square-root helper; s.vm=0; s.nsl=nsl; s.peak=0; s.lim=lim; s.margins=[]
+FILES = 3
+FLAGS = 3

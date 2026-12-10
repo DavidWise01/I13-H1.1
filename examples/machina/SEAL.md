@@ -561,3 +561,15 @@ S398 | ../slope_k/sk_id_scaled.out | ck | 541976 | slope_k v0
 S399 | ../slope_k/chain_v0b.out | ck | 104528646 | slope_k v0
 S400 | ../slope_k/chain_v0b_kb.out | ck | 104526691 | slope_k v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S401 | ../slope_k/cl1.out | ck | 2506242 | slope_k v0+1
+S402 | ../slope_k/cl1b.out | ck | 12709 | slope_k v0+1
+S403 | ../slope_k/cl2_kb.out | ck | 5351252 | slope_k v0+1
+S404 | ../slope_k/cl3_door.out | ck | 12495427 | slope_k v0+1
+S405 | ../slope_k/c1.out | ck | 246452 | slope_k v0+1
+S406 | ../slope_k/c2.out | ck | 43005 | slope_k v0+1
+S407 | ../slope_k/c3_kb.out | ck | 419079 | slope_k v0+1
+S408 | ../slope_k/kb_lint/wide_bad.pykb | ck | 962572064 | slope_k v0+1
+S409 | ../slope_k/kb_lint/closing_bad.pykb | ck | 131975463 | slope_k v0+1
+S410 | ../slope_k/kb_lint/sk_bad.pykb | ck | 700124506 | slope_k v0+1
+<!-- /SEAL -->

@@ -1,0 +1,4 @@
+// FLAG psi_mms/mms2.py:52: # A: v0's measured A_31 minus v0's trig overhead scaled; overhead_7 = A_old_7 - A_new_7
+// FLAG push_pull/orbit.py:94: # 2. the Sun's orbit: 2 galactic years ~ 438 Myr; dt = 0.5 Myr, 876 steps = 73 chunks x 12
+FILES = 202
+FLAGS = 2
