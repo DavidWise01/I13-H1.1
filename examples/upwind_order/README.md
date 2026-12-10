@@ -55,3 +55,11 @@ About 40 VM steps per cell per stage, so ≈ 80·N² per run: N = 16 → 20k, 32
 | U4 known-bad | ratio in [1.80, 2.22] on TRUNC 64→128 and evolved 16→32 |
 
 **Ledger:** the stop goes from 2.5M to 3.0M, recorded through `reprice()`. The uo_0_16 result stands as the old-loop control: the trimmed loop must reproduce its EMAX to 1e-12.
+
+## v0+2 · 2026-12-10 · RED again (1.60×): the trim saved 4%, not 40%. Reprice (before further runs)
+
+- **The control held:** the trimmed loop reproduces the first run's EMAX exactly (difference 0.0), so trimming changed the cost and not the arithmetic.
+- **Measured cost:** 156,891 steps at N = 16, about **610 steps per cell per time step**. Neighbour indexing was never the cost. Each time step does two right-hand sides, a stage update and a final update, and every one of them is a step-counted expression.
+- **Price from measurement:** evolved ≈ 610·N², so N = 32 ≈ 630k. TRUNC-only ≈ 800·N, calibrated on its first run.
+- **Cut to fit the 3.0M stop** (320k spent, 0.3M guard): evolved central 32, upwind 16 and 32 (≈ 1.41M); TRUNC for central and upwind at 32, 64, 128 and for the known-bad at 64, 128 (≈ 0.51M).
+- **U4 (known-bad) is now judged on TRUNC 64→128 only.** The evolved known-bad is dropped.

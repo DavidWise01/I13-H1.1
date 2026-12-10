@@ -1,11 +1,22 @@
 {
- "spent": 163325,
+ "spent": 320216,
  "runs": [
   [
    "uo_0_16",
    163325,
    20000
+  ],
+  [
+   "uo_0_16b",
+   156891,
+   98000
   ]
  ],
- "red": "uo_0_16 measured 163,325 = 8.17x its projection 20,000"
+ "repriced": [
+  [
+   "uo_0_16 measured 163,325 = 8.17x its projection 20,000",
+   "v0+1: price model was 40 steps/cell-stage, measured ~300; plan cut to TRUNC to N=128 + evolved 16->32; stop raised 2.5M -> 3.0M on the record"
+  ]
+ ],
+ "red": "uo_0_16b measured 156,891 = 1.60x its projection 98,000"
 }
