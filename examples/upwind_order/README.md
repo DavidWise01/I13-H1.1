@@ -96,3 +96,27 @@ TRUNC-only measures about **430·N**, not 150·N (the 0.1M stop is unaffected; t
 
 **Spend:** 1,615,649 VM steps against a 3.0M stop (repriced 2.5M → 3.0M on the record); 4 reds, each caught before the next launch.
 Chain 14/14 rows, 4/4 links; the tamper on R32 was refused. Seals S205–S208. RULEBOOK v0+79.
+
+## v0+5 · 2026-12-10 · a minmod-limited stencil: positivity and order. Pre-registration (before any run)
+
+**Scheme 3 (MUSCL-minmod, advective form).**
+- Slope σ_i = minmod((G_i − G_{i−1})/h, (G_{i+1} − G_i)/h).
+- Where u > 0: G_x ≈ [(G_i + σ_i h/2) − (G_{i−1} + σ_{i−1} h/2)]/h. Where u < 0, the mirror: [(G_{i+1} − σ_{i+1} h/2) − (G_i − σ_i h/2)]/h.
+- **Why it should hold (first principles):** written in increments, each update is a convex combination with coefficients ≤ 2ν. So it stays positive under Heun (a strong-stability-preserving step) when the Courant number is ≤ 0.5. Ours is ≤ 0.325.
+
+**Scheme 4 (known-bad):** the same reconstruction with the limiter off, σ_i = (G_{i+1} − G_{i−1})/2h. That is Fromm's scheme: second order, not monotone.
+
+**Positivity run.** S = 0, G₀ = ((1 + cos 2πx)/2)⁴. That is ≥ 0, touches 0 at x = ½, and has steep shoulders. Same u, Heun, T = 0.25, N steps. Record the running minimum of G over every step.
+
+| call | statement |
+|---|---|
+| M1 | minmod, max-norm truncation order on 64→128 in [0.8, 1.3]: clipping at the peaks costs order there |
+| M2 | minmod, RMS truncation order on 64→128 in [1.6, 2.1]: only a few cells are clipped |
+| M3 | minmod positivity run: running min G ≥ −1e-12 |
+| M4 known-bad | Fromm (limiter off) positivity run: running min G < −1e-6 |
+| M5 control | central and upwind max truncation at N = 32 reproduce v0's UO11 and UO13 exactly (the new code doesn't disturb the old schemes) |
+
+**Price, calibrated first:**
+- **Calibration run:** truncation-only for scheme 3 at N = 32, projected at 25k.
+- **The rest, scaled from the measured cost:** truncation at N = 64 and 128, then the two positivity runs at **N = 24** (each about 0.33M by v0's 424·N², times about 1.3 for the limiter).
+- **Total ≈ 0.85M**, under a new ledger stop of 1.0M (guard 0.15M). The gate is unchanged.
