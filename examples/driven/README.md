@@ -57,3 +57,32 @@ None of them measured the positivity gauge's margin under forcing, so the questi
 **Not run:** what A, or how many steps, makes a real negative appear.
 
 Bound: DV1–DV14, links D1L–D2L.
+
+## v0+1 · 2026-12-10 · run on to the first real negative: the warning's lead. Pre-registration (after reading prior.py, before any run)
+
+**Question.** The gauge first went negative at 3B with no negatives anywhere. How many half-steps of warning does it give before a node actually goes negative?
+
+**First-principles correction to my own forecast, made before running.** The recommendation said "about −0.0054 at 5A and −0.0084 at 6A", which treats each half-step as a full time step.
+- Stages B of step n and A of step n+1 sit at the **same time**: both use the state at the end of step n, once from the stage-B input and once with a fresh ψ.
+- Measured per full step: 2B→3B is −0.00258 and 3B→4B is −0.00210, a mean of −0.0023 per dt (slowing slightly).
+- Corrected forecast:
+
+| stage | 5A | 5B | 6A | 6B | 7A | 7B | 8A | 8B |
+|---|---|---|---|---|---|---|---|---|
+| margin | −0.0022 | −0.0045 | −0.0043 | −0.0066 | −0.0064 | −0.0087 | −0.0085 | −0.011 |
+
+**Method.**
+- `driven.py` unchanged, continuing from `step4.json` with the same forcing (AF = 0.45).
+- A wrapper runs one half at a time and stops after the first stage whose output has a negative node (NNEG > 0), or after step 8.
+- The ledger stop rises from 52M to 118M on the record: this block's 70M on top of 47.72M spent.
+
+**Calls.**
+- W1: margins follow the corrected forecast within ±0.002 at each stage run.
+- W2: the first real negative appears at step 5 or 6. That's my best guess, held loosely; the bound's slack is the unknown being measured.
+- W3 (known-bad, the guarantee itself): no stage whose margin is ≥ 0 produces a negative. Here every remaining margin is predicted negative, so a violation would be a fault in the gauge or the limiter, and it fails the thread.
+- Lead = the number of half-steps from 3B (the first negative margin) to the first stage with a negative node.
+- If no negative appears by 8B, the lead is "more than 10 half-steps": reported as a lower bound, and W2 is DEAD.
+
+**prior.py:** "lead time" → 0 hits; "first real negative" → 0 hits. Both read before this line was written.
+
+**Price:** about 15.9M per step, up to 63.6M for 4 steps; stop 118M cumulative. It stops early on the first negative.
