@@ -302,3 +302,20 @@ Chain 52/52 rows, 13/13 links; the tamper on NNEG was refused. Seals S221–S224
 
 **Spend:** 6,821,454 steps; 1 red (the snapshot scan priced at 60k, measured 185,817), repriced on the record. A Python key error after the 2A ψ solve wasted no I-13 work: the ψ was reused from its output.
 Chain 66/66 rows, 16/16 links; the tamper on G3 was refused. Seals S225–S228. RULEBOOK v0+84.
+
+## v0+10 · 2026-12-10 · does the limiter move the ring? Pre-registration (before any run)
+
+**Tool:** keep_spinning/pair_anal.py's tracker, copied unchanged for the lone ring. Centre = s³η-weighted mean z offset, iterated from the previous snapshot's centre; radius = s³η-weighted mean s. Only η (the first 224 values) enters, so G affects the ring only through its coupling term in η's equation.
+
+**Sequences (all in one I-13 program):**
+- central: stored snapshots 0, 1, 2, 3;
+- minmod: snapshot 0, v0+8's step-1 state, v0+9's step-3 state. The step-2 state wasn't saved. The tracker iterates from the previous centre, so skipping one snapshot only changes the starting guess, and centres move well under a cell per step (v0+23: V_LONE above).
+
+| call | statement |
+|---|---|
+| R1 | after step 3, \|centre_minmod − centre_central\| < 0.01 (less than a tenth of a cell at H = 0.125) |
+| R2 | after step 3, \|radius_minmod − radius_central\| / radius_central < 1% |
+| R3 known-bad | the tracker must see the ring move: \|centre_central(3) − centre_central(0)\| > 10× whatever R1 measures. If it can't separate travel from the R1 difference, R1 means nothing |
+| R4 control | central's tracked centre at snapshot 3 equals pair_anal.out's lone-ring track at index 3 (same code, same data) |
+
+**Price:** the tracker cost about 34k per snapshot (1,414,537 for 42); 7 snapshots plus about 6 × 448 literal values ≈ **0.3M**. Stop 0.6M.
