@@ -1,0 +1,6 @@
+// ns_close v0+2 G5: the real pre-commit hook, end to end (known-bad: git commit with wide_limiter/new_ledger.json staged; good: hook script run with a real-crash ledger staged, no BOUND file)
+COMMIT_EXIT = 1
+HEAD_UNCHANGED = 1
+HOOK_GOOD_EXIT = 0
+FULL_GUARD_RAN = 0
+GUARD4_REFUSE_TESTED = 0

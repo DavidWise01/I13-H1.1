@@ -58,4 +58,15 @@ NC55 | ns_close v0+1 F4 grand measured (called 36854625 as v0) | ../ns_close/fla
 NC56 | ns_close v0+1 F4 grand measured less v0 measured (must be 0) | ../ns_close/flag_a.out | DIFF_V0 | dg | 0 | LIT | ns_close v0+1
 NC57 | ns_close v0+1 F5 known-bad real charged with kb.json unflagged | ../ns_close/flag_kb.out | REALCH | dg | 37790503 | LIT | ns_close v0+1
 NC58 | ns_close v0+1 F5 known-bad grand measured drift from v0 (must be nonzero) | ../ns_close/flag_kb.out | DIFF_V0 | dg | 761905 | LIT | ns_close v0+1
+NC59 | ns_close v0+2 G1 ledgers scanned in the repo | ../ns_close/g1.out | LEDGERS | dg | 29 | LIT | ns_close v0+2
+NC60 | ns_close v0+2 G1 ledgers refused in the repo (must be 0) | ../ns_close/g1.out | REFUSED | dg | 0 | LIT | ns_close v0+2
+NC61 | ns_close v0+2 G2 known-bad good.json copy without its flag refused | ../ns_close/g2.out | REFUSED | dg | 1 | LIT | ns_close v0+2
+NC62 | ns_close v0+2 G3 known-bad new ledger with a replayed entry and no flag refused | ../ns_close/g3.out | REFUSED | dg | 1 | LIT | ns_close v0+2
+NC63 | ns_close v0+2 G4 known-good real ledger with an unmeasured entry refused (must be 0) | ../ns_close/g4.out | REFUSED | dg | 0 | LIT | ns_close v0+2
+NC64 | ns_close v0+2 G4 estimates reported in real ledgers | ../ns_close/g4.out | ESTIMATES_REAL | dg | 1 | LIT | ns_close v0+2
+NC65 | ns_close v0+2 G5 git commit exit with the bad ledger staged (must be 1) | ../ns_close/g5.out | COMMIT_EXIT | dg | 1 | LIT | ns_close v0+2
+NC66 | ns_close v0+2 G5 HEAD unchanged after the refused commit | ../ns_close/g5.out | HEAD_UNCHANGED | dg | 1 | LIT | ns_close v0+2
+NC67 | ns_close v0+2 G5 hook exit with a good ledger staged (must be 0) | ../ns_close/g5.out | HOOK_GOOD_EXIT | dg | 0 | LIT | ns_close v0+2
+NC68 | ns_close v0+2 G5 full guard runs on a ledger-only commit (must be 0) | ../ns_close/g5.out | FULL_GUARD_RAN | dg | 0 | LIT | ns_close v0+2
+NC69 | ns_close v0+2 bound_guard4 step 8 refuse path exercised (not yet; the hook path is) | ../ns_close/g5.out | GUARD4_REFUSE_TESTED | dg | 0 | AMBER | ns_close v0+2
 <!-- /ROWS -->

@@ -228,3 +228,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | NC45–NC58 test-ledger flag | ns_close v0+1: launch.py v0+4 test=True tried on two throwaway ledgers (f1.out); sha256 of the 25 non-test ledgers before/after (f2.out); status_flag.py reads every ledger in the five review threads, splits by its "test" flag, sums in I-13 (flag_a.out; flag_kb.out with kb.json read as unflagged) | none | ns_close N8–N12 |
 | `flag_a.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |
 | `flag_kb.i13` (ns_close) | 8 | 36854625 | ns_close/status4.out MEAS_ALL | exact |
+| NC59–NC69 ledger rule | ns_close v0+2: ledger_guard.py (structural lint, no numbers computed) over the repo (g1) and over temp copies with one planted ledger each (g2 unflagged good.json copy, g3 new replayed ledger, g4 real crash estimate); g5 the real pre-commit hook end to end | none | ns_close N13–N15 |

@@ -1,5 +1,5 @@
 {
- "name": "ns_close thread (NC rows, v0 to v0+1)",
+ "name": "ns_close thread (NC rows, v0 to v0+2)",
  "rows": [
   "NC1",
   "NC2",
@@ -58,12 +58,27 @@
   "NC55",
   "NC56",
   "NC57",
-  "NC58"
+  "NC58",
+  "NC59",
+  "NC60",
+  "NC61",
+  "NC62",
+  "NC63",
+  "NC64",
+  "NC65",
+  "NC66",
+  "NC67",
+  "NC68",
+  "NC69"
  ],
  "sources": {
   "CHKD": [
    "../ns_close/status_check.out",
    "DEAD_IDS"
+  ],
+  "G2L": [
+   "../ns_close/g2.out",
+   "LEDGERS"
   ]
  },
  "consts": {
@@ -154,6 +169,27 @@
    "0",
    "0",
    "flag-only real total = C2's dead forecast less s5"
+  ],
+  [
+   "N13",
+   "V_NC61 + V_NC62 - 2",
+   "0",
+   "0",
+   "both known-bads refused"
+  ],
+  [
+   "N14",
+   "X_G2L - V_NC59 - 1",
+   "0",
+   "0",
+   "the known-bad tree is the repo plus exactly one planted ledger"
+  ],
+  [
+   "N15",
+   "V_NC65 - V_NC66",
+   "0",
+   "0",
+   "the refused commit left HEAD where it was"
   ]
  ]
 }

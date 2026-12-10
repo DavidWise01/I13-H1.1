@@ -133,3 +133,23 @@ Bound: NC45–NC58 (1 DEAD), links N8–N12 (12/12 in the chain), known-bad caug
 **prior.py "hook":** it hits visc_mms v1 and others where the word "hook" appears; none is about ledgers. The ledger rule is new.
 
 **Price:** no I-13 programs for the rule; it is a structural lint like the guard's step 3. The binding commit runs the full guard once, about 1.5M steps, as every binding commit does. About 14 calls.
+
+### v0+2 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| G1 the repo passes | 29 ledgers, 0 refused, 0 estimates in real ledgers (NC59, NC60) | LIT |
+| G2 known-bad: good.json copy with the flag removed | refused, naming `leak_scale/good_copy.json` (NC61) | LIT |
+| G3 known-bad: new ledger, one replayed entry, no flag | refused, naming `wide_limiter/new_ledger.json` (NC62) | LIT |
+| G4 known-good: real crash estimate, no flag | passes; 1 estimate reported (NC63, NC64) | LIT |
+| G5 the real hook, end to end | `git commit` with G3's file staged exits 1 and HEAD is unchanged (NC65, NC66). With a good ledger staged the hook exits 0, and the full guard does not run (NC67, NC68) | LIT |
+| guard4 step 8 refuse path | wired, and passes clean trees; its refusal has not been exercised (the hook's has) | AMBER (NC69) |
+
+**The changes:**
+- `machina/ledger_guard.py` (new).
+- `machina/hooks/pre-commit` runs it on any staged `examples/**/*.json`. It is installed in this clone; other clones need the one-line `cp` from the hook's header.
+- `bound_guard4.py` gains step 8, which runs the same rule.
+
+The G2–G4 planted files lived only in `/tmp` copies. G5's planted files were unstaged and deleted after the run, and `git status` was clean apart from this block's own files.
+
+Thread spend this block: 0 VM steps. Bound: NC59–NC69 (1 AMBER), links N13–N15 (15/15 in the chain), known-bad caught (OK_NC59, OK_L_N14), seals S265–S271. RULEBOOK v0+93.

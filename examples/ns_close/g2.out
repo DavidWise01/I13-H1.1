@@ -1,0 +1,5 @@
+// REFUSE leak_scale/good_copy.json: 1 replayed entry and no "test": true flag
+LEDGERS = 30
+REFUSED = 1
+ESTIMATES_REAL = 0
+EXIT = 1

@@ -383,3 +383,12 @@ S262 | ../ns_close/flag_kb.out | ck | 1433117 | ns_close v0+1
 S263 | ../ns_close/chain_v1.out | ck | 199773393 | ns_close v0+1
 S264 | ../ns_close/chain_v1_kb.out | ck | 202505466 | ns_close v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S265 | ../ns_close/g1.out | ck | 84075 | ns_close v0+2
+S266 | ../ns_close/g2.out | ck | 615572 | ns_close v0+2
+S267 | ../ns_close/g3.out | ck | 648082 | ns_close v0+2
+S268 | ../ns_close/g4.out | ck | 517599 | ns_close v0+2
+S269 | ../ns_close/g5.out | ck | 3256436 | ns_close v0+2
+S270 | ../ns_close/chain_v2.out | ck | 274957987 | ns_close v0+2
+S271 | ../ns_close/chain_v2_kb.out | ck | 275244979 | ns_close v0+2
+<!-- /SEAL -->

@@ -525,3 +525,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A ledger says what it is.** `Ledger(..., test=True)` writes `"test": true`. Totals split real from test by that flag, not by reading words inside entries. The real charged total (37,028,596) now depends on no note. One old figure still does: uo2's 175,000 crash estimate, made before the runner printed steps on error.
 - **Excluding a test ledger whole also drops the real steps it measured** (1,029 here). So the grand measured total adds the test side back, and it matches the note-reading total exactly (link N9).
 - **"Byte-identical before and after" must exclude the ledger the check itself writes to.** F2 called 25 of 25 and got 24, because this thread's own ledger gained two runs while the check ran. That difference is append-only (old runs kept as a prefix), but the call as written is DEAD.
+
+## v0+93 (2026-12-10), from ns_close v0+2
+- **A rule only bites where its trigger fires.** The pre-commit hook ran the guard only when BOUND or SEAL files were staged, so a ledger-only commit would have skipped any ledger rule. The hook now runs `ledger_guard.py` whenever an `examples/**/*.json` is staged. It is cheap, needs no VM, and does not start the full guard.
+- **Refuse the marker that proves "not real", not the one that means "uncertain".** `replayed` never ran anything, so it must sit in a flagged test ledger. `unmeasured` is a real crash billed at its estimate, so it is allowed in real ledgers and reported as an estimate. My first draft refused both, and that would have blocked an honest real crash (G4 is the known-good that guards against it).
+- **Prefer a rule that needs no exemption list.** The corrected rule passes uo2 as written, so there is no named exemption to keep up to date.
+- **AMBER, disclosed:** `bound_guard4.py`'s own step 8 has passed on clean trees. Its refuse path has not been exercised; the hook's has (NC69).

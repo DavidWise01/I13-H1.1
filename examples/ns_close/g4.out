@@ -1,0 +1,5 @@
+// NOTE wide_limiter/real_crash.json: 1 estimate(s) in a real ledger
+LEDGERS = 30
+REFUSED = 0
+ESTIMATES_REAL = 1
+EXIT = 0
