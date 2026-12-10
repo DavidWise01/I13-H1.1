@@ -749,3 +749,19 @@ ud0 PR #4 (stacked on #3). Chain 94/94 rows, 44/44 links; tamper on FD_NEW refus
 | not checked | the 64 keeper pages in `d/` (outside the checkout) | — |
 
 ud0 PR #5 (stacked on #4), adds `_build_check.py`. The live pages say "built 2026-08-12". Chain 103/103 rows, 47/47 links; the tamper on D1_HUNKS was refused. Seals S190–S192. RULEBOOK v0+74.
+
+## v0+13 · 2026-12-10 · the 64 keeper pages in `d/`. Pre-registration
+
+**Observed at resumption:** ud0 #1–#5 were all merged by the owner (2026-12-10 12:40–12:41 UTC). `main` (fc4aceb) carries `resTol`, the rebuilt World V index (5,233), the sealed register, the front-door count (5,233), the template's 5 links and `_build_check.py`. mayhem #36 is still open. From here the work runs on `main`; no stacking.
+
+**Priced before fetching (GitHub tree):** `d/` has 64 files, 1,780,189 bytes.
+
+| call | statement (best guess) |
+|---|---|
+| K1 | with `d/` added to `_build_check.py`, a scratch rebuild on `main` differs from the 64 live keeper pages only by the `built` date (masked), so the check exits 0 |
+| K2 | the 3 root outputs still match on `main` after the merges (exit 0 includes them) |
+| K3 known-bad | one character changed in one live keeper page (a scratch copy): the check fails, exit 1, and names that page |
+| K4 | `build.py` writes exactly 64 pages into `d/` and the live `d/` has exactly 64: no orphans either way |
+
+**Stop rule:** if K1 finds content differences, I report them by page and class and do not change the template.
+**Price:** 1.8 MB fetched, no VM, one pull request, about 15 calls.
