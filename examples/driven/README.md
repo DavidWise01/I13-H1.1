@@ -161,3 +161,5 @@ Each program computes the full `marg` (as the solver does) and `amarg`. The know
 **Spend this block:** 11,781,063 steps; thread total 123,297,089 (stop raised 118M → 123M → 128M on the record). amarg_kb ran 2.36× its price, because the activity check reads 9 values at every node, so the ledger went red; I repriced before the four stage programs, which then ran at 0.77× to 0.86×.
 
 Bound: DV33–DV50 (1 DEAD), links D4L–D6L.
+
+*Correction to the v0+2 results above, appended:* "grows by exactly 30 nodes per stage" is wrong for the first three steps. The increments are +35, +37, +32 (2A→2B→3A→3B), then exactly **+30** at every stage from 3B→4A to 8A→8B (10 in a row). The bound rows (DV47, DV48) carry only the end points, 257 and 661, which are correct.
