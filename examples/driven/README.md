@@ -163,3 +163,31 @@ Each program computes the full `marg` (as the solver does) and `amarg`. The know
 Bound: DV33–DV50 (1 DEAD), links D4L–D6L.
 
 *Correction to the v0+2 results above, appended:* "grows by exactly 30 nodes per stage" is wrong for the first three steps. The increments are +35, +37, +32 (2A→2B→3A→3B), then exactly **+30** at every stage from 3B→4A to 8A→8B (10 in a row). The bound rows (DV47, DV48) carry only the end points, 257 and 661, which are correct.
+
+## v0+3 · 2026-12-10 · where is the worst node, and is the limiter's slope zero there? Pre-registration (after reading prior.py, before any run)
+
+**Question.** At 3B (the first negative margin) and at 8B (the most negative), what does the worst node look like: its G, its neighbours' G, and its minmod slopes? Is the scheme plain upwind there, so that the 1.5 factor overstates the risk?
+
+**First-principles corrections to last turn's recommendation, made before running.**
+1. **The guess "at the edge of the support, zero slope" has no mechanism behind it.** The margin is 1 − 1.5·C(i, j) − ν·dt·(ca(i) + cc(i) + 2/H²). It uses the velocity and the radius, never G. So the worst node is wherever that sum peaks, independent of where the swirl is. v0+2 showed it lies inside the active set, but it can sit anywhere in it. I keep the call, held loosely: the worst node has a zero slope in the upwind direction of at least one axis.
+2. **Last turn's known-bad was a tautology.** "upwind margin − full margin = 0.5·C" holds by construction, so it can't fail. Replaced by:
+   - (a) the found node's own margin must equal the stored MARG exactly;
+   - (b) the node next to it, one index along j, must **not** equal it. That checks the finder is reading the right node.
+
+**Method.** `worst.py`: one I-13 program per stage, reading the stored inputs as in v0+2. It finds the argmin k of the margin, then prints:
+- i, j, s, u_s, u_z, the Courant sum C, the viscous term V;
+- G at the node and its four neighbours;
+- the minmod slopes sls, slz at the node and at its upwind neighbours (chosen by the signs of u_s, u_z);
+- UPM = 1 − C − V, the margin first-order upwind would need.
+
+It also counts the active nodes whose full margin is negative, and how many of those have **both** upwind-direction slopes nonzero: the nodes where the 1.5 factor really applies.
+
+**Calls.**
+- K1: the worst node at 3B and 8B has at least one zero upwind slope (loose).
+- K2: UPM > 0 at both stages, predicted about +0.26 (with 1.5·C ≈ 0.81, so C ≈ 0.54).
+- K3 (known-bad): the found margin equals stored MARG exactly; the j-neighbour's margin differs.
+- K4 (reported, no call): at 8B, the count of active negative-margin nodes, and how many of them have both slopes nonzero.
+
+**prior.py "worst node":** 5 hits outside this thread, in upwind_order v0+7 and v0+8, which read the worst node's Courant and viscous parts on the coarse grid. Not its slopes or its G. Read before writing.
+
+**Price:** 2 programs at about 0.7M (literals about 60k, an argmin pass, and slope reads at about 600 active nodes): about 1.4M.
