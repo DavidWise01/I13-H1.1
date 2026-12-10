@@ -1,0 +1,128 @@
+{
+ "NR4": {
+  "thread": "ns_review",
+  "label": "C3",
+  "source": "| C3 min G never below its start (0) | falls to **−0.0025** at snapshot 5 (0.9% of max G), then recovers to −0.0010 by snapshot 20; below 0 at all 20 later snapshots | **DEAD** |",
+  "reason": "C3 min G never below its start (0) — falls to −0.0025 at snapshot 5 (0.9% of max G), then recovers to −0.0010 by snapshot 20; below 0 at all 20 later snapshots — DEAD"
+ },
+ "NR6": {
+  "thread": "ns_review",
+  "label": "C5",
+  "source": "| C5 known-bad: spike at k = 3·NZ + 16 | silent: that node's G is 1.7e-5, so the max never moved | **DEAD** (design fault) |",
+  "reason": "C5 known-bad: spike at k = 3·NZ + 16 — silent: that node's G is 1.7e-5, so the max never moved — DEAD (design fault)"
+ },
+ "NR12": {
+  "thread": "ns_review",
+  "label": "E1",
+  "source": "| E1 every G < 0 within 2 cells of the ball | 38 negative nodes, **24** farther than 2 cells | **DEAD** |",
+  "reason": "E1 every G < 0 within 2 cells of the ball — 38 negative nodes, 24 farther than 2 cells — DEAD"
+ },
+ "NR13": {
+  "thread": "ns_review",
+  "label": "E2",
+  "source": "| E2 none on the axis row or the wall row | axis 1, wall **7** | **DEAD** |",
+  "reason": "E2 none on the axis row or the wall row — axis 1, wall 7 — DEAD"
+ },
+ "NR15": {
+  "thread": "ns_review",
+  "label": "E4",
+  "source": "| E4 the most negative is on the travel side | **dj = −5**: behind the ball | **DEAD** |",
+  "reason": "E4 the most negative is on the travel side — dj = −5: behind the ball — DEAD"
+ },
+ "NR25": {
+  "thread": "ns_review",
+  "label": "D3",
+  "source": "| D3 snapshot 5 = 37 rear / 1 front | 34 rear only + 3 both, 1 front only | **DEAD** (37 = 34 + 3; the front count stands) |",
+  "reason": "D3 snapshot 5 = 37 rear / 1 front — 34 rear only + 3 both, 1 front only — DEAD (37 = 34 + 3; the front count stands)"
+ },
+ "NR32": {
+  "thread": "ns_review",
+  "label": "O1",
+  "source": "| O1 (brief) all 11 adjacent to an outflow edge | **0** | **DEAD** |",
+  "reason": "O1 (brief) all 11 adjacent to an outflow edge — 0 — DEAD"
+ },
+ "NR33": {
+  "thread": "ns_review",
+  "label": "O1b",
+  "source": "| O1b (brief) nearest edge is outflow for all 11 | **0** | **DEAD** |",
+  "reason": "O1b (brief) nearest edge is outflow for all 11 — 0 — DEAD"
+ },
+ "NR35": {
+  "thread": "ns_review",
+  "label": "O2",
+  "source": "| O2 (brief) the \"both\" node is adjacent to outflow | 0 | **DEAD** |",
+  "reason": "O2 (brief) the \"both\" node is adjacent to outflow — 0 — DEAD"
+ },
+ "NR44": {
+  "thread": "ns_review",
+  "label": "U3",
+  "source": "| U3 (brief) downwind gives more than central | **6 < 7** | **DEAD** (as flagged before the run) |",
+  "reason": "U3 (brief) downwind gives more than central — 6 < 7 — DEAD (as flagged before the run)"
+ },
+ "LS8": {
+  "thread": "leak_scale",
+  "label": "B2",
+  "source": "| **B2 (counter-call, O(h)) ratio in [1.4, 2.8]** | 3.02 | **DEAD** |",
+  "reason": "B2 (counter-call, O(h)) ratio in [1.4, 2.8] — 3.02 — DEAD"
+ },
+ "LS13": {
+  "thread": "leak_scale",
+  "label": "C1",
+  "source": "| C1 advective ratio within 25% of the boundary-G ratio | −44% | **DEAD** |",
+  "reason": "C1 advective ratio within 25% of the boundary-G ratio — −44% — DEAD"
+ },
+ "LS14": {
+  "thread": "leak_scale",
+  "label": "C3",
+  "source": "| C3 viscous share bigger on the fine grid | 0 (the fine minimum sits where viscosity can't reach) | **DEAD** |",
+  "reason": "C3 viscous share bigger on the fine grid — 0 (the fine minimum sits where viscosity can't reach) — DEAD"
+ },
+ "UO4": {
+  "thread": "upwind_order",
+  "label": "U2",
+  "source": "| U2 central, evolved 16→32 | ratio **4.740** (order 2.24) (UO4) | **DEAD** |",
+  "reason": "U2 central, evolved 16→32 — ratio 4.740 (order 2.24) (UO4) — DEAD"
+ },
+ "UO5": {
+  "thread": "upwind_order",
+  "label": "U1",
+  "source": "| U1 upwind, evolved 16→32 | ratio **1.621** (order 0.70) (UO5) | **DEAD** |",
+  "reason": "U1 upwind, evolved 16→32 — ratio 1.621 (order 0.70) (UO5) — DEAD"
+ },
+ "UO16": {
+  "thread": "upwind_order",
+  "label": "M2",
+  "source": "| M2 | minmod RMS ratio = **2.96** (order 1.57); band [1.6, 2.1], checked as the mean-square ratio 8.77 against [9.19, 18.38] (UO16) | **DEAD** (just under) |",
+  "reason": "M2 — minmod RMS ratio = 2.96 (order 1.57); band [1.6, 2.1], checked as the mean-square ratio 8.77 against [9.19, 18.38] (UO16) — DEAD (just under)"
+ },
+ "UO65": {
+  "thread": "upwind_order",
+  "label": "H4",
+  "source": "| H4 | central's negative **count** over 20 steps: 11, 24, 27, 33, 38, 41, 40, 37, 36, 37, 36, 36, 40, 41, 42, 44, 45, 49, 50, **53**. It peaks at the last step, not within 10 (UO65) | **DEAD** |",
+  "reason": "H4 — central's negative count over 20 steps: 11, 24, 27, 33, 38, 41, 40, 37, 36, 37, 36, 36, 40, 41, 42, 44, 45, 49, 50, 53. It peaks at the last step, not within 10 (UO65) — DEAD"
+ },
+ "NC34": {
+  "thread": "ns_close",
+  "label": "C2",
+  "source": "| C2 total spend 37,029,619 | ledger total **38,259,530** (NC34), off by 1,229,911 (NC35) | **DEAD** |",
+  "reason": "C2 total spend 37,029,619 — ledger total 38,259,530 (NC34), off by 1,229,911 (NC35) — DEAD"
+ },
+ "NC47": {
+  "thread": "ns_close",
+  "label": "F2",
+  "source": "| F2 25 of 25 non-test ledgers byte-identical | **24 of 25** (NC47). The one change is this thread's own `close_ledger.json`, which gained the 2 runs of this check, with old runs kept as a prefix (NC48, NC49) | **DEAD** as called, append-only in fact |",
+  "reason": "F2 25 of 25 non-test ledgers byte-identical — 24 of 25 (NC47). The one change is this thread's own `close_ledger.json`, which gained the 2 runs of this check, with old runs kept as a prefix (NC48, NC49) — DEAD as called, append-only in fact"
+ },
+ "WL11": {
+  "thread": "wide_limiter",
+  "label": "F3",
+  "source": "| F3 | the sufficient margin is **−0.201**, not > 0 (WL11) | **DEAD** |",
+  "reason": "F3 — the sufficient margin is −0.201, not > 0 (WL11) — DEAD"
+ },
+ "RS3": {
+  "thread": "runner_steps",
+  "label": "S3",
+  "source": "| S3 | crash count **1023** is *not* between the clean 49- and 51-iteration counts (1042, 1084). Those include the return unwinding a crash never reaches (RS3, RS4) | **DEAD** |",
+  "reason": "S3 — crash count 1023 is *not* between the clean 49- and 51-iteration counts (1042, 1084). Those include the return unwinding a crash never reaches (RS3, RS4) — DEAD"
+ }
+}

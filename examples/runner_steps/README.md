@@ -40,3 +40,11 @@
 
 **Pull request:** https://github.com/DavidWise01/I13-H1.1/pull/67 (`runner/steps-on-error` → main), for the owner to review and merge. Until the binary is rebuilt, launch.py v0+3 behaves exactly like v0+2.
 Chain 8/8 rows, 2/2 links; the tamper on S5_CHARGED was refused. Seals S241–S244. RULEBOOK v0+88.
+
+## Closing table (standard form) · runner_steps · 2026-12-10
+
+*Appended by close_audit v0+1. The original closing text above is unchanged; this block restates it in the form `machina/closing_check.py` reads. Each reason is the thread's own line, with table cells joined by " — " and bold marks removed.*
+
+**Stamps:** 8 rows, 7 LIT, 0 AMBER, 1 DEAD
+
+- RS3: S3 — crash count 1023 is *not* between the clean 49- and 51-iteration counts (1042, 1084). Those include the return unwinding a crash never reaches (RS3, RS4) — DEAD

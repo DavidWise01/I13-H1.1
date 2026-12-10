@@ -553,3 +553,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+98 (2026-12-10), from close_audit v0
 - **Look at the data before predicting its format.** I called "the older tables fail on counts" without opening them. Two of the four use a `###` heading, so the check never found them. A 10-second grep (`grep -n 'Closing table'`) would have caught that.
 - **A reason can be keyed by call label or by row id, so a check should know both.** The older threads write "C3 … DEAD"; the row is NR4. A row's description names its call label, so map through the description before calling a reason missing. Finding a reason by id alone gave 9 of 21; by label 19; by both 21.
+
+## v0+99 (2026-12-10), from close_audit v0+1
+- **Never put a `#` comment mid-line, in any file.** This is the second time: the comment swallowed the statement after it (`sec = …`), and the check crashed on its first run. Comments go on their own line. Run the edited file once before anything depends on it.
+- **To standardise old records, append a restatement in the new form, with reasons quoted from the record's own lines.** Then prove two things: the quotes are verbatim (each source line existed before the turn), and the diff deleted nothing.

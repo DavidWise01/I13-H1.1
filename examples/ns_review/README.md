@@ -886,3 +886,20 @@ Separately, I record whether the two entries open the same page.
 
 **Reading:** the repeats are spheres retold. World I's repo, THE FOLD's page and World V's page are distinct pages that share a name, usually with the same subject. They are not duplicate listings. No fix.
 Chain 144/144 rows, 66/66 links; the tamper on SPHERE_TRIPLES was refused (5 places). Seals S202–S204. RULEBOOK v0+78.
+
+## Closing table (standard form) · ns_review · 2026-12-10
+
+*Appended by close_audit v0+1. The original closing text above is unchanged; this block restates it in the form `machina/closing_check.py` reads. Each reason is the thread's own line, with table cells joined by " — " and bold marks removed.*
+
+**Stamps:** 144 rows, 134 LIT, 0 AMBER, 10 DEAD
+
+- NR4: C3 min G never below its start (0) — falls to −0.0025 at snapshot 5 (0.9% of max G), then recovers to −0.0010 by snapshot 20; below 0 at all 20 later snapshots — DEAD
+- NR6: C5 known-bad: spike at k = 3·NZ + 16 — silent: that node's G is 1.7e-5, so the max never moved — DEAD (design fault)
+- NR12: E1 every G < 0 within 2 cells of the ball — 38 negative nodes, 24 farther than 2 cells — DEAD
+- NR13: E2 none on the axis row or the wall row — axis 1, wall 7 — DEAD
+- NR15: E4 the most negative is on the travel side — dj = −5: behind the ball — DEAD
+- NR25: D3 snapshot 5 = 37 rear / 1 front — 34 rear only + 3 both, 1 front only — DEAD (37 = 34 + 3; the front count stands)
+- NR32: O1 (brief) all 11 adjacent to an outflow edge — 0 — DEAD
+- NR33: O1b (brief) nearest edge is outflow for all 11 — 0 — DEAD
+- NR35: O2 (brief) the "both" node is adjacent to outflow — 0 — DEAD
+- NR44: U3 (brief) downwind gives more than central — 6 < 7 — DEAD (as flagged before the run)

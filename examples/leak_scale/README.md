@@ -171,3 +171,13 @@ The combine was refused before launch (spend + guard > stop) and ran after a rec
 **What the board can't see:** the leak at later times on the fine grid (only the birth was measured), and any third grid.
 
 Bound: LS1–LS16 (3 DEAD; LS8 and LS9 are the same number under the two rival calls), links L1–L4, seals S150–S159. RULEBOOK v0+67.
+
+## Closing table (standard form) · leak_scale · 2026-12-10
+
+*Appended by close_audit v0+1. The original closing text above is unchanged; this block restates it in the form `machina/closing_check.py` reads. Each reason is the thread's own line, with table cells joined by " — " and bold marks removed.*
+
+**Stamps:** 16 rows, 13 LIT, 0 AMBER, 3 DEAD
+
+- LS8: B2 (counter-call, O(h)) ratio in [1.4, 2.8] — 3.02 — DEAD
+- LS13: C1 advective ratio within 25% of the boundary-G ratio — −44% — DEAD
+- LS14: C3 viscous share bigger on the fine grid — 0 (the fine minimum sits where viscosity can't reach) — DEAD

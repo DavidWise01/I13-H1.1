@@ -1,0 +1,5 @@
+// each appended "- ID: reason" line equals the cleaned scan line in reasons.json
+B5_VERBATIM = 31
+B5_OF = 21
+// each source line exists, whole, in that thread README as committed before this turn (HEAD)
+B5_SOURCE_IN_HEAD = 21

@@ -1,5 +1,5 @@
 {
- "name": "close_audit thread (CA rows, v0)",
+ "name": "close_audit thread (CA rows, v0 to v0+1)",
  "rows": [
   "CA1",
   "CA2",
@@ -10,7 +10,15 @@
   "CA7",
   "CA8",
   "CA9",
-  "CA10"
+  "CA10",
+  "CA11",
+  "CA12",
+  "CA13",
+  "CA14",
+  "CA15",
+  "CA16",
+  "CA17",
+  "CA18"
  ],
  "sources": {
   "ALL": [
@@ -20,6 +28,14 @@
   "ONLY": [
    "../close_audit/union.out",
    "ONLY_ID_SCAN"
+  ],
+  "B2OF": [
+   "../close_audit/b2.out",
+   "B2_OF"
+  ],
+  "B5OF": [
+   "../close_audit/b5.out",
+   "B5_OF"
   ]
  },
  "links": [
@@ -36,6 +52,34 @@
    "0",
    "0",
    "the label scan plus the two only the id scan found make the union"
+  ],
+  [
+   "A3L",
+   "V_CA12 - X_B2OF",
+   "0",
+   "0",
+   "every thread passes"
+  ],
+  [
+   "A4L",
+   "V_CA17 - X_B5OF",
+   "0",
+   "0",
+   "every reason copied verbatim"
+  ],
+  [
+   "A5L",
+   "V_CA17 - V_CA9",
+   "0",
+   "0",
+   "the 21 reasons found in v0 are the 21 appended"
+  ],
+  [
+   "A6L",
+   "V_CA15 + 1 - 10",
+   "0",
+   "0",
+   "removing one reason drops exactly one"
   ]
  ]
 }

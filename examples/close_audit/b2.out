@@ -1,0 +1,3 @@
+// close_audit v0+1 B2: closing_check.py v0+1 exit 0 across the seven threads
+B2_PASS = 7
+B2_OF = 7

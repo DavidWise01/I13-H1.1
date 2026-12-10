@@ -110,3 +110,11 @@ Chain 16/16 rows, 6/6 links; the tamper on NM was refused. Seals S245–S248. RU
 
 **Spend:** 3,586,063 steps; one reprice raised the stop 2.8M → 4.0M (fine stages cost 1.64M each, priced 1.1M), one smoke red (114k vs 60k).
 Chain 23/23 rows, 8/8 links; the tamper on MARG was refused. Seals S249–S252. RULEBOOK v0+90.
+
+## Closing table (standard form) · wide_limiter · 2026-12-10
+
+*Appended by close_audit v0+1. The original closing text above is unchanged; this block restates it in the form `machina/closing_check.py` reads. Each reason is the thread's own line, with table cells joined by " — " and bold marks removed.*
+
+**Stamps:** 23 rows, 22 LIT, 0 AMBER, 1 DEAD
+
+- WL11: F3 — the sufficient margin is −0.201, not > 0 (WL11) — DEAD

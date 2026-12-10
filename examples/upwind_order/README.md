@@ -372,3 +372,14 @@ Two phantom 7M charges were corrected by appended entries.
 **What the board can't see:** runs past three steps, other grids, other viscosities, and whether the ring gap's faster-than-linear growth continues.
 
 Bound: UO1–UO77 (4 DEAD), links U1–U20. Total VM spend across the thread: 16,907,004 steps (sum of the six ledgers; uo2 includes the 175k estimate for its crashed run).
+
+## Closing table (standard form) · upwind_order · 2026-12-10
+
+*Appended by close_audit v0+1. The original closing text above is unchanged; this block restates it in the form `machina/closing_check.py` reads. Each reason is the thread's own line, with table cells joined by " — " and bold marks removed.*
+
+**Stamps:** 77 rows, 73 LIT, 0 AMBER, 4 DEAD
+
+- UO4: U2 central, evolved 16→32 — ratio 4.740 (order 2.24) (UO4) — DEAD
+- UO5: U1 upwind, evolved 16→32 — ratio 1.621 (order 0.70) (UO5) — DEAD
+- UO16: M2 — minmod RMS ratio = 2.96 (order 1.57); band [1.6, 2.1], checked as the mean-square ratio 8.77 against [9.19, 18.38] (UO16) — DEAD (just under)
+- UO65: H4 — central's negative count over 20 steps: 11, 24, 27, 33, 38, 41, 40, 37, 36, 37, 36, 36, 40, 41, 42, 44, 45, 49, 50, 53. It peaks at the last step, not within 10 (UO65) — DEAD

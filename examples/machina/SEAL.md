@@ -449,3 +449,12 @@ S314 | ../close_audit/cc_fine_step.out | ck | 292870 | close_audit v0
 S315 | ../close_audit/chain_v0.out | ck | 6505645 | close_audit v0
 S316 | ../close_audit/chain_v0_kb.out | ck | 6554716 | close_audit v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S317 | ../close_audit/b1_after.out | ck | 292870 | close_audit v0+1
+S318 | ../close_audit/b2.out | ck | 382069 | close_audit v0+1
+S319 | ../close_audit/b3.out | ck | 24065 | close_audit v0+1
+S320 | ../close_audit/b4_kb.out | ck | 500962 | close_audit v0+1
+S321 | ../close_audit/b5.out | ck | 2066543 | close_audit v0+1
+S322 | ../close_audit/chain_v1.out | ck | 21696425 | close_audit v0+1
+S323 | ../close_audit/chain_v1_kb.out | ck | 21779959 | close_audit v0+1
+<!-- /SEAL -->

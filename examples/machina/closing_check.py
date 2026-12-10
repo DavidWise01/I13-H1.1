@@ -1,5 +1,5 @@
 r"""closing_check (fine_step v0+2, 2026-12-10): check a thread's closing table against its bound page.
-Usage: python3 closing_check.py THREAD [README]. The closing section is everything from the line starting '## Closing table' to the end.
+Usage: python3 closing_check.py THREAD [README]. The closing section is everything from the LAST line starting '## Closing table' to the end (v0+1; v0 read the first).
 Exit 0 only if every DEAD row id on BOUND_t_<thread>.md appears there as '- ID: <reason of 20+ chars>' and the section's line
 '**Stamps:** R rows, L LIT, A AMBER, D DEAD' matches the page. Text check only; prints KEY = value lines."""
 import re,sys,os
@@ -7,7 +7,8 @@ th=sys.argv[1]; rd=sys.argv[2] if len(sys.argv)>2 else f'../{th}/README.md'
 rows=[[x.strip() for x in l.split('|')] for l in open(f'BOUND_t_{th}.md')]
 rows=[p for p in rows if len(p)==8 and re.match(r'[A-Z]+\d+$',p[0])]
 c={s:sum(p[6]==s for p in rows) for s in ('LIT','AMBER','DEAD')}
-txt=open(rd).read(); i=txt.find('\n## Closing table'); sec=txt[i:] if i>=0 else ''
+# v0+1 (close_audit): read the LAST closing section, so an appended standard block wins
+txt=open(rd).read(); i=txt.rfind('\n## Closing table'); sec=txt[i:] if i>=0 else ''
 dead=[p[0] for p in rows if p[6]=='DEAD']; listed=[d for d in dead if re.search(rf'^- {d}: .{{20,}}',sec,re.M)]
 m=re.search(r'\*\*Stamps:\*\* (\d+) rows, (\d+) LIT, (\d+) AMBER, (\d+) DEAD',sec)
 counts_ok=int(bool(m) and tuple(map(int,m.groups()))==(len(rows),c['LIT'],c['AMBER'],c['DEAD']))

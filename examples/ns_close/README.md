@@ -211,3 +211,12 @@ Both runs go against HEAD with nothing else changed, so only the full-page check
 - uo2's 175,000 estimate is still read from a note until runner pull request #67 is merged.
 
 Bound: NC1–NC74 (2 DEAD, 1 AMBER), links N1–N17, seals S253–S274. RULEBOOK v0+91 to v0+94. **The Navier–Stokes review is closed.**
+
+## Closing table (standard form) · ns_close · 2026-12-10
+
+*Appended by close_audit v0+1. The original closing text above is unchanged; this block restates it in the form `machina/closing_check.py` reads. Each reason is the thread's own line, with table cells joined by " — " and bold marks removed.*
+
+**Stamps:** 74 rows, 71 LIT, 1 AMBER, 2 DEAD
+
+- NC34: C2 total spend 37,029,619 — ledger total 38,259,530 (NC34), off by 1,229,911 (NC35) — DEAD
+- NC47: F2 25 of 25 non-test ledgers byte-identical — 24 of 25 (NC47). The one change is this thread's own `close_ledger.json`, which gained the 2 runs of this check, with old runs kept as a prefix (NC48, NC49) — DEAD as called, append-only in fact

@@ -70,3 +70,22 @@ Spend: 0 machine steps. Bound: CA1–CA10 (3 DEAD), links A1L–A2L, seals S307�
 **prior.py "closing block":** 2 hits, both in closing tables I wrote earlier.
 
 **Price:** 0 machine steps, about 14 calls.
+
+### v0+1 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| B1 fine_step passes before and after the checker change | exit 0, then exit 0 (CA11), after one fix (below) | LIT |
+| B2 all 7 threads pass | **7 of 7** (CA12) | LIT |
+| B3 append-only | 63 lines added, **0 deleted** across the six READMEs (CA13, CA14) | LIT |
+| B4 known-bad: NR44's appended reason removed | exit 1, `MISSING reason for NR44`, 9 of 10 listed (CA15, CA16) | LIT |
+| B5 reasons copied, not written | 21 of 21 appended lines equal the extracted lines (CA17). All 21 source lines were already in the READMEs, whole, before this turn (CA18) | LIT |
+
+**Caught by B1, fixed before any block was appended:** my first edit to `closing_check.py` put an inline `#` comment in the middle of a line. It swallowed `sec = …` after it, and the check crashed. That's the same mistake wide_limiter v0+2 recorded (RULEBOOK v0+90). The comment now has its own line.
+
+**The six threads' closing records now meet the standard form, and nothing that was frozen was edited:**
+- every DEAD row has its reason in the thread's own words;
+- every stamps line matches its bound page;
+- the check that enforces this reads the last closing section, so later threads can do the same.
+
+Spend: 0 machine steps. Bound: CA11–CA18, links A3L–A6L, seals S317–S323.
