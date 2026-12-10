@@ -57,10 +57,21 @@ pub fn compile(source: SourceFile) -> Result<CompileOutput, Vec<Diagnostic>> {
 }
 
 /// Reference execution: compile first, then run the validated IVM on the explicit-frame VM.
+#[allow(dead_code)] // public entry point kept for library callers; the CLI now uses run_counted
 pub fn run(source: SourceFile, config: vm::VmConfig) -> Result<(CompileOutput, vm::VmResult), Vec<Diagnostic>> {
     let output = compile(source)?;
     let result = vm::run(&output.ivm, config).map_err(|error| vec![error])?;
     Ok((output, result))
+}
+
+/// Like [`run`], but a runtime error also carries the number of steps executed before it.
+/// Compile errors carry `None`: no step ran.
+pub fn run_counted(source: SourceFile, config: vm::VmConfig) -> Result<(CompileOutput, vm::VmResult), (Vec<Diagnostic>, Option<u64>)> {
+    let output = compile(source).map_err(|errors| (errors, None))?;
+    match vm::run_counted(&output.ivm, config) {
+        (Ok(result), _) => Ok((output, result)),
+        (Err(error), steps) => Err((vec![error], Some(steps))),
+    }
 }
 
 /// Compiler-owned Wasm backend. The backend consumes validated IVM, never HIR directly.
@@ -283,5 +294,19 @@ mod tests {
         let (_compiled, wasm) = build_wasm(source).unwrap();
         assert!(wasm.len() > 8);
         assert_eq!(&wasm[..4], b"\0asm");
+    }
+
+    #[test]
+    fn run_counted_reports_steps_on_runtime_error_only() {
+        let ok = run_counted(SourceFile::new("ok.i13", "I x <- 4\n"), vm::VmConfig::default());
+        assert!(ok.is_ok());
+        match run_counted(SourceFile::new("div.i13", "I a <- 1\nI b <- a / 0\n"), vm::VmConfig::default()) {
+            Err((_, Some(steps))) => assert!(steps > 0),
+            _ => panic!("a runtime error must carry its step count"),
+        }
+        match run_counted(SourceFile::new("bad.i13", "I x <- y\n"), vm::VmConfig::default()) {
+            Err((_, None)) => {}
+            _ => panic!("a compile error must carry no step count"),
+        }
     }
 }

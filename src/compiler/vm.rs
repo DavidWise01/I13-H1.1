@@ -87,10 +87,22 @@ pub enum DebugRunResult {
 /// through the Rust host stack. The canonical active-frame ceiling is owned by
 /// I13/IVM and is shared with generated backends.
 pub fn run(program: &IvmProgram, config: VmConfig) -> Result<VmResult, Diagnostic> {
-    match run_inner(program, config, None)? {
+    match run_inner(program, config, None, &mut 0)? {
         RunOutcome::Completed(result) => Ok(result),
         RunOutcome::Quit => unreachable!("unobserved VM execution cannot request debugger quit"),
     }
+}
+
+/// Same as [`run`], but also returns how many steps had executed when the run ended.
+/// On a runtime error the count says how far execution got; a validation failure reports 0.
+pub fn run_counted(program: &IvmProgram, config: VmConfig) -> (Result<VmResult, Diagnostic>, u64) {
+    let mut steps = 0u64;
+    let result = match run_inner(program, config, None, &mut steps) {
+        Ok(RunOutcome::Completed(result)) => Ok(result),
+        Ok(RunOutcome::Quit) => unreachable!("unobserved VM execution cannot request debugger quit"),
+        Err(error) => Err(error),
+    };
+    (result, steps)
 }
 
 /// Execute the same reference VM while emitting read-only observations before
@@ -100,7 +112,7 @@ pub fn run_observed(
     config: VmConfig,
     observer: &mut dyn FnMut(&TraceEvent),
 ) -> Result<VmResult, Diagnostic> {
-    match run_inner(program, config, Some(Observer::Trace(observer)))? {
+    match run_inner(program, config, Some(Observer::Trace(observer)), &mut 0)? {
         RunOutcome::Completed(result) => Ok(result),
         RunOutcome::Quit => unreachable!("trace observers cannot request debugger quit"),
     }
@@ -113,7 +125,7 @@ pub fn run_debugged(
     config: VmConfig,
     observer: &mut dyn FnMut(&DebugSnapshot) -> DebugControl,
 ) -> Result<DebugRunResult, Diagnostic> {
-    match run_inner(program, config, Some(Observer::Debug(observer)))? {
+    match run_inner(program, config, Some(Observer::Debug(observer)), &mut 0)? {
         RunOutcome::Completed(result) => Ok(DebugRunResult::Completed(result)),
         RunOutcome::Quit => Ok(DebugRunResult::Quit),
     }
@@ -133,6 +145,7 @@ fn run_inner(
     program: &IvmProgram,
     config: VmConfig,
     mut observer: Option<Observer<'_>>,
+    steps_out: &mut u64,
 ) -> Result<RunOutcome, Diagnostic> {
     if let Err(mut errors) = validator::validate(program) {
         return Err(errors.remove(0));
@@ -179,6 +192,7 @@ fn run_inner(
         }
 
         steps += 1;
+        *steps_out = steps;
         if steps > config.step_limit {
             return Err(Diagnostic::new(
                 DiagnosticCode::VmStepLimit,
