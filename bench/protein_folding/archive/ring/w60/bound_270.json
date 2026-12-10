@@ -1,0 +1,1 @@
+{"fold": "archive/ring/best_ring32_270.json", "cut": 210, "core_internal": 167, "free_faces_by_tail_parity": {"0": 18, "1": 15}, "tail_capacity_by_parity": {"0": 112, "1": 97}, "this_fold": {"tail_internal": 80, "cross": 23, "score": 270}, "bound": {"score": 282, "at_tail_internal": 94}}
