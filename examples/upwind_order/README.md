@@ -33,3 +33,25 @@ About 40 VM steps per cell per stage, so ≈ 80·N² per run: N = 16 → 20k, 32
 - **Calibration:** the first run (central, N = 16) calibrates the price; the later ones are projected from it by N².
 - **Ledger:** stop 2.5M, guard 0.3M.
 - **Gate:** the launch.py gate refuses the rest if a run comes in over 1.5× its projection.
+
+## v0+1 · 2026-12-10 · RED on the first run: rethink and reprice (before any further run)
+
+**What happened.** The calibration run `uo_0_16` cost **163,325** steps against a projection of 20,000 (8.17×). The gate turned the ledger red, as built.
+
+**Rethink (house rule).** My price assumed about 40 VM steps per cell per stage. Measured: about **300**, because every operator, branch and call in the right-hand side is a step. Arrays are copied by value at calls, and a fill loop measured linear at about 19 steps per element (`/tmp/sem.i13`), so the cost does scale as N²: N = 64 costs about 2.6M per run. The full v0 plan would cost about **9.9M**, four times the 2.5M stop. Not proportionate.
+
+**Changes, registered before running:**
+1. **The inner loop is trimmed:** inline neighbour indices, no leftover array work. I project 0.6× the calibration cost.
+2. **Spatial order, measured cheaply:** the truncation error TRUNC = max |u·(D G_e − ∂x G_e)| at t = 0, for all three schemes at N = 16, 32, 64, 128. That costs no time stepping.
+3. **Evolved order on 16 → 32:** central and upwind, plus the known-bad at 16 and 32. This replaces 32 → 64.
+
+**Amended calls:**
+
+| call | amended statement |
+|---|---|
+| U1 | upwind ratio in [1.80, 2.22]: TRUNC on 64→128 **and** evolved EMAX on 16→32 |
+| U2 | central ratio in [3.61, 4.44]: TRUNC on 64→128 **and** evolved EMAX on 16→32 |
+| U3 | at N = 32 (evolved), upwind EMAX ≥ 5× central |
+| U4 known-bad | ratio in [1.80, 2.22] on TRUNC 64→128 and evolved 16→32 |
+
+**Ledger:** the stop goes from 2.5M to 3.0M, recorded through `reprice()`. The uo_0_16 result stands as the old-loop control: the trimmed loop must reproduce its EMAX to 1e-12.
