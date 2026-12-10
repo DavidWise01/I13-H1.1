@@ -224,3 +224,23 @@ Chain 29/29 rows, 7/7 links; the tamper on G2_CHARGED was refused. Seals S213–
 
 **Spend:** 839,703 steps (0.76× the price).
 Chain 40/40 rows, 10/10 links; the tamper on MARGM was refused. Seals S217–S220. RULEBOOK v0+82.
+
+## v0+8 · 2026-12-10 · the full swirl solver with minmod for G. Pre-registration, repriced before any run
+
+**Price correction (measured, before running).** My recommendation used keep_spinning's "about 1.35M per Heun step". That figure comes from a different setup. The leak's own run (`keep_spinning/q_pair_L.json`, M = 7, NZ = 32) records **62,042,867 steps for 20 Heun steps plus one stage**: about **3.0M per step**.
+- At that rate, the recommended plan (3 minmod steps + 1 central control) would cost about 13M, not 6.2M.
+- **Cut, registered now:** run the **cheaper path I offered**: 1 central control step plus 1 minmod step (2 stages). That's about 6.4M, stop 7.5M, guard 0.5M.
+
+**How:**
+- `wide.Sim`'s own ψ solve and stage machinery, copied into `swirl1.py`, with one change: the G advection term `−J(ψ, G)/s` becomes the minmod term from v0+7, −(u_s·∂_sG + u_z·∂_zG) with u from centred differences of ψ.
+- Every stage program also computes, in I-13: the negatives and min G of its output, and the minmod margin at the worst node of its input.
+
+| call | statement |
+|---|---|
+| F1 control | central, through the copied machinery, reproduces snapshot 1 of q_pair_L from snapshot 0 to max |Δ| ≤ 1e-12 (both fields) |
+| F2 | minmod: 0 negatives in G after each of the 2 stages |
+| F3 | minmod: min G ≥ 0 after each stage |
+| F4 | minmod margin > 0 at both stage inputs; stage 1's margin equals v0+7's +0.0479 to 1e-12, since it has the same input |
+| F5 | the minmod step changes the energy-like sum E by less than 1% relative to central's step: a sanity check that the limiter didn't wreck the dynamics |
+
+**Known-bad for this run:** the central control itself. Its stage-A output must show v0+7's 7 negatives in G. A floor watcher that reports 0 there would be blind.
