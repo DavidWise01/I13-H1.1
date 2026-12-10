@@ -1,0 +1,8 @@
+// ns_review v0+9: THE INDEX World V rebuild checks (file comparisons and headless load; Python/JS tooling)
+CONTROL_BYTE_EXACT = 1
+REBUILD_MATCHES_COMMIT = 1
+RERUN_IDEMPOTENT = 1
+LIVE_ITEMS_REBUILT = 4797
+LIVE_ITEMS_ORIGINAL = 4189
+W5_ENTRIES_REBUILT = 639
+PAGE_ERRORS = 0

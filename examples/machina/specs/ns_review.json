@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+8)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+9)",
  "rows": [
   "NR1",
   "NR2",
@@ -70,7 +70,15 @@
   "NR67",
   "NR68",
   "NR69",
-  "NR70"
+  "NR70",
+  "NR71",
+  "NR72",
+  "NR73",
+  "NR74",
+  "NR75",
+  "NR76",
+  "NR77",
+  "NR78"
  ],
  "sources": {
   "GX0": [
@@ -499,6 +507,27 @@
    "0",
    "0",
    "pages = registry + unregistered (every registry entry has a page)"
+  ],
+  [
+   "N36",
+   "V_NR75 - V_NR76 - V_NR65",
+   "0",
+   "0",
+   "the live count rose by exactly the 608 registered-but-unlisted spheres"
+  ],
+  [
+   "N37",
+   "V_NR74 - V_NR72 - 1",
+   "0",
+   "0",
+   "one removed entry gives exactly one unlisted"
+  ],
+  [
+   "N38",
+   "V_NR77 - V_NR70",
+   "0",
+   "0",
+   "the 446 unregistered pages are untouched by the rebuild"
   ]
  ]
 }

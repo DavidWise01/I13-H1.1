@@ -620,3 +620,22 @@ The brief ("next") takes v0+8's default: the register (`world5/i13.json`) is Wor
 | X6 | the register's count line moves only `spheres` 163 → 639 and `darts` 149 → 633; nothing else in `i13.json` changes |
 
 **Delivery:** one branch on ud0, one pull request; nothing merged. **Price:** no VM.
+
+### v0+9 results · 2026-12-10 (no VM; generator, checker, headless load; pull request ud0 #2)
+
+| call | measured | stamp |
+|---|---|---|
+| X1 control: the first 31 entries reproduce the old index byte for byte | identical | **LIT** |
+| X2 after the rebuild: 0 unlisted, 0 strays | 0 and 0 (639 of 639 listed) | **LIT** |
+| X3 known-bad: one removed entry gives 1 unlisted | 1 | **LIT** |
+| X4 loads clean; live count up by 608 | no page errors; 4,189 → 4,797 items (spheres + 8 stewards), so 4,181 → 4,789 spheres | **LIT** |
+| X5 the 14 Stokes pages stay out | 446 unregistered, unchanged | **LIT** |
+| X6 the register's count line moves only spheres and darts | 163 → 639, 149 → 633; `lit` untouched | **LIT** |
+
+**Caught after the first push, fixed on the same branch.** The generator hard-coded the old total "4,181", so a later rebuild would have left the corpus totals stale. It now shifts whatever the current total is. Re-tested: the control is still byte-exact, the rebuild is identical to the commit, a rerun is idempotent, and a 600-entry run lowers the total by 39.
+
+**Delivered:** ud0 pull request **#2**, branch `index/world5-from-register` (`5cdd721`, `d8db531`). It carries the rebuilt `the-index.html`, the register count fix and `_w5_index_gen.py`, so the drift can't silently recur. Not merged.
+
+**Still the owner's call:** the 446 World V pages outside the register, the Stokes set among them.
+
+Bound: NR71–NR78, links N36–N38, seals S175–S180.

@@ -429,3 +429,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+70 (2026-12-10), from ns_review v0+8
 - **Measure a reported gap before patching it.** "14 pages missing" turned out to be 608 unlisted registry spheres, 446 unregistered pages and a stale count field. A patch sized to the report would have hidden the real gap.
 - **When the fix depends on a membership rule only the owner can set, ship the instrument, not the guess.** The checker reports every gap and reruns after any change; what to include is the owner's call.
+
+## v0+71 (2026-12-10), from ns_review v0+9
+- **Before regenerating someone's page, make the generator reproduce the current page byte for byte from the old inputs.** Here 31 register entries gave the old index exactly. Only then is the rebuild a change of data, not of format.
+- **Never hard-code a total that the change itself moves.** The first generator shifted "4,181" literally, so a second run would have left the totals stale. Shift the current value, and test that a rerun is idempotent.

@@ -85,3 +85,13 @@ NR68 | ns_review v0+8 I4 known-bad: unlisted count after removing one listed ent
 NR69 | ns_review v0+8 I5: THE INDEX World V entries absent from the registry (checker) | ../ns_review/check.out | LISTED_NOT_IN_REG | dg | 0 | LIT | ns_review v0+8
 NR70 | ns_review v0+8: World V pages not in the registry (checker) | ../ns_review/check.out | PAGES_NOT_IN_REG | dg | 446 | LIT | ns_review v0+8
 <!-- /ROWS -->
+<!-- ROWS -->
+NR71 | ns_review v0+9 X1: generator fed the first 31 register entries reproduces the old index byte for byte | ../ns_review/rebuild.out | CONTROL_BYTE_EXACT | dg | 1 | LIT | ns_review v0+9
+NR72 | ns_review v0+9 X2: registered but unlisted after the rebuild (checker) | ../ns_review/check_rebuilt.out | REG_UNLISTED | dg | 0 | LIT | ns_review v0+9
+NR73 | ns_review v0+9 X2: strays after the rebuild (checker) | ../ns_review/check_rebuilt.out | LISTED_NOT_IN_REG | dg | 0 | LIT | ns_review v0+9
+NR74 | ns_review v0+9 X3 known-bad: unlisted in a rebuilt copy with one entry removed (checker) | ../ns_review/check_rebuilt_kb.out | REG_UNLISTED | dg | 1 | LIT | ns_review v0+9
+NR75 | ns_review v0+9 X4: live item count of the rebuilt index, headless (spheres + 8 stewards) | ../ns_review/rebuild.out | LIVE_ITEMS_REBUILT | dg | 4797 | LIT | ns_review v0+9
+NR76 | ns_review v0+9 X4: live item count of the old index, headless | ../ns_review/rebuild.out | LIVE_ITEMS_ORIGINAL | dg | 4189 | LIT | ns_review v0+9
+NR77 | ns_review v0+9 X5: World V pages still outside the register (unchanged) | ../ns_review/check_rebuilt.out | PAGES_NOT_IN_REG | dg | 446 | LIT | ns_review v0+9
+NR78 | ns_review v0+9: rerun of the generator on the rebuilt index changes nothing | ../ns_review/rebuild.out | RERUN_IDEMPOTENT | dg | 1 | LIT | ns_review v0+9
+<!-- /ROWS -->
