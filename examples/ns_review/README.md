@@ -736,3 +736,16 @@ ud0 PR #4 (stacked on #3). Chain 94/94 rows, 44/44 links; tamper on FD_NEW refus
 
 **Stop rule:** if D1 finds differences in more than these places, I report the classes and do not patch the template.
 **Price:** about 2.7 MB fetched, no VM, about 15 calls.
+
+### v0+12 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| correction | without the build's inputs: 1,018 diff lines (NR95). With the 42 inputs (2.7 MB, NR96) | LIT |
+| D1 | 2 differences: the 5 links and the build date; chain head matched (NR97) | LIT |
+| D2 | after the patch, 1: the date only (NR98, N45) | LIT |
+| D3 known-bad | THE LOOM dropped → 2 differences, `_build_check.py` exit 1, prints it (NR99, NR100, N46, N47) | LIT |
+| D4 | `keepers.html` differs only by date; `corpus.json` identical (NR102, NR103) | LIT |
+| not checked | the 64 keeper pages in `d/` (outside the checkout) | — |
+
+ud0 PR #5 (stacked on #4), adds `_build_check.py`. The live pages say "built 2026-08-12". Chain 103/103 rows, 47/47 links; the tamper on D1_HUNKS was refused. Seals S190–S192. RULEBOOK v0+74.

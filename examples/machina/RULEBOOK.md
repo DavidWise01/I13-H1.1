@@ -442,3 +442,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+73 (2026-12-10), from ns_review v0+11
 - **Before regenerating a page, check the generator still produces it.** Here `build.py` had drifted from the live front door by 5 links; a rebuild would have deleted them. Edit the live file and report the drift instead.
 - **A number copied from another page should be read from that page, and the build should stop if it can't be.** A missing source must fail loudly, never fall back to an old literal.
+
+## v0+74 (2026-12-10), from ns_review v0+12
+- **Measure drift only with the generator's real inputs.** Without its images and chain file the build looked 1,018 lines off; with them it was 2 differences. A comparison run without the inputs measures the missing inputs, not the drift.
+- **Price a fetch from metadata first.** Tree sizes said 42 files and 2.7 MB before anything was downloaded. An unpriced `ls-tree -l` on a partial clone started downloading the whole repo and had to be stopped.
+- **Insert rows at the last block, never with a global replace.** (v0+11's ×10 duplicate rows.)

@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+11)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+12)",
  "rows": [
   "NR1",
   "NR2",
@@ -94,7 +94,16 @@
   "NR91",
   "NR92",
   "NR93",
-  "NR94"
+  "NR94",
+  "NR95",
+  "NR96",
+  "NR97",
+  "NR98",
+  "NR99",
+  "NR100",
+  "NR101",
+  "NR102",
+  "NR103"
  ],
  "sources": {
   "GX0": [
@@ -602,6 +611,27 @@
    "0",
    "0",
    "the count moved by the 1,052 newly indexed pages + 1 the live page lagged"
+  ],
+  [
+   "N45",
+   "V_NR97 - V_NR98 - 1",
+   "0",
+   "0",
+   "the template patch removed exactly one difference (the 5 links)"
+  ],
+  [
+   "N46",
+   "V_NR99 - V_NR98 - 1",
+   "0",
+   "0",
+   "dropping one link adds back exactly one difference"
+  ],
+  [
+   "N47",
+   "V_NR100 - V_NR101 - 1",
+   "0",
+   "0",
+   "the check fails on the known-bad and passes on the patch"
   ]
  ]
 }

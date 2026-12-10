@@ -270,3 +270,8 @@ S187 | ../ns_review/frontdoor.out | ck | 5148673 | ns_review v0+11
 S188 | ../ns_review/chain_v11.out | ck | 918046506 | ns_review v0+11
 S189 | ../ns_review/chain_v11_kb.out | ck | 919670065 | ns_review v0+11
 <!-- /SEAL -->
+<!-- SEAL -->
+S190 | ../ns_review/drift.out | ck | 6151646 | ns_review v0+12
+S191 | ../ns_review/chain_v12.out | ck | 52063658 | ns_review v0+12
+S192 | ../ns_review/chain_v12_kb.out | ck | 52051536 | ns_review v0+12
+<!-- /SEAL -->

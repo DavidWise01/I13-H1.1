@@ -180,3 +180,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `split_combine.i13` (leak_scale) | 7 | 0.68966077609288 | leak_scale/split_coarse.out VSHARE | exact |
 | `split_combine.i13` (leak_scale) | 8 | 0 | leak_scale/split_fine.out VSHARE | exact |
 | NR87–NR94 front-door count | ns_review/frontdoor.out (counts from scratch runs of build.py unpatched, patched and known-bad, a one-span diff of the live index.html and a headless load; tooling) | none | ns_review N42–N44 |
+| NR95–NR103 build drift | ns_review/drift.out (counts from scratch builds of build.py with and without its inputs, a template patch and a known-bad, _build_check.py exits, GitHub tree sizes; tooling) | none | ns_review N45–N47 |

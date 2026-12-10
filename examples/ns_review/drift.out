@@ -1,0 +1,12 @@
+// ns_review v0+12: build.py vs the live front door (tooling; scratch builds without and with the build's inputs, the template patch, the known-bad, _build_check.py exits; root tree sizes from the GitHub tree API)
+DIFF_LINES_NO_INPUTS = 1018
+INPUT_FILES = 42
+INPUT_BYTES = 2694657
+D1_HUNKS = 2
+D2_HUNKS = 1
+KB_HUNKS = 2
+GOOD_CHECK_EXIT = 0
+KB_CHECK_EXIT = 1
+KEEPERS_HUNKS = 1
+CORPUS_HUNKS = 0
+LIVE_BUILT = 20260812

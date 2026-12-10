@@ -112,4 +112,13 @@ NR91 | ns_review v0+11 F3 known-bad: exit code of build.py with the total line r
 NR92 | ns_review v0+11 F3 known-bad: index.html files written by the failing build | ../ns_review/frontdoor.out | KB_INDEX_WRITTEN | dg | 0 | LIT | ns_review v0+11
 NR93 | ns_review v0+11 F4: page errors on a headless load of the edited front door | ../ns_review/frontdoor.out | PAGE_ERRORS | dg | 0 | LIT | ns_review v0+11
 NR94 | ns_review v0+11 found while pricing: key-row links on the live page that build.py does not write | ../ns_review/frontdoor.out | BUILD_DRIFT_LINKS | dg | 5 | LIT | ns_review v0+11
+NR95 | ns_review v0+12 correction: unified-diff lines between a scratch build without inputs and the live page | ../ns_review/drift.out | DIFF_LINES_NO_INPUTS | dg | 1018 | LIT | ns_review v0+12
+NR96 | ns_review v0+12 inputs the build needs at the repo root (from tree sizes) | ../ns_review/drift.out | INPUT_FILES | dg | 42 | LIT | ns_review v0+12
+NR97 | ns_review v0+12 D1: differences left with inputs present (5 links and the date) | ../ns_review/drift.out | D1_HUNKS | dg | 2 | LIT | ns_review v0+12
+NR98 | ns_review v0+12 D2: differences left after the template patch (the date only) | ../ns_review/drift.out | D2_HUNKS | dg | 1 | LIT | ns_review v0+12
+NR99 | ns_review v0+12 D3 known-bad: differences with one link dropped from the template | ../ns_review/drift.out | KB_HUNKS | dg | 2 | LIT | ns_review v0+12
+NR100 | ns_review v0+12 D3 known-bad: exit of _build_check.py with one link dropped | ../ns_review/drift.out | KB_CHECK_EXIT | dg | 1 | LIT | ns_review v0+12
+NR101 | ns_review v0+12 _build_check.py exit on the patched template | ../ns_review/drift.out | GOOD_CHECK_EXIT | dg | 0 | LIT | ns_review v0+12
+NR102 | ns_review v0+12 D4: keepers.html differences (the date only) | ../ns_review/drift.out | KEEPERS_HUNKS | dg | 1 | LIT | ns_review v0+12
+NR103 | ns_review v0+12 D4: corpus.json differences | ../ns_review/drift.out | CORPUS_HUNKS | dg | 0 | LIT | ns_review v0+12
 <!-- /ROWS -->
