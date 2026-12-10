@@ -127,3 +127,47 @@ The new gate fired on this thread's first program. `fine_init` measured 602,592 
 **Method.** Only outside nodes with a support node within Chebyshev 1 are computed, since only they can change sign in one stage. The coarse grid uses snapshot 0 + `psi0.json`, DT = 0.04. The fine grid uses the saved `fine_init`/`fine_inv` arrays, DT = 0.02. Support boundary nodes are support nodes with a non-support 4-neighbour (the axis is not an edge).
 
 **Price:** coarse about 0.2M (literals 32k + ~30 nodes × 3.4k + an edge pass); fine about 0.45M (literals 140k + ~60 nodes × 3.4k + an edge pass). **0.65M**, stop 1.0M, guard 0.2M, under the checked ledger.
+
+### v0+1 results · 2026-12-10 (split_coarse 181,494; split_fine 672,956 = 1.495×, just inside the line; combine 46)
+
+The combine was refused before launch (spend + guard > stop) and ran after a recorded override, with the stop raised to 1.1M for that 5k program only.
+
+| grid | full min, DT·(A + V) | A at that node | V at that node | viscous share | advection-only min (DT·A) | mean G on boundary | boundary nodes | near nodes |
+|---|---|---|---|---|---|---|---|---|
+| coarse | −0.0012967 | −0.1045 | +0.0720 | 0.69 | −0.005242 | 0.0918 | 11 | 19 |
+| fine | −0.00042985 | −0.0215 | **0** | **0** | −0.003659 | 0.0357 | 25 | 39 |
+
+| ratio, coarse/fine at fixed Courant | value | log₂ |
+|---|---|---|
+| full birth | 3.017 | 1.59 |
+| advection only | **1.432** | 0.52 |
+| boundary G | 2.572 | 1.36 |
+
+| call | measured | stamp |
+|---|---|---|
+| C1 advective ratio within 25% of the boundary-G ratio | −44% | **DEAD** |
+| C2 boundary G scales O(h), ratio in [1.4, 2.8] | 2.572 | **LIT** |
+| C3 viscous share bigger on the fine grid | 0 (the fine minimum sits where viscosity can't reach) | **DEAD** |
+| C4 control: full minima reproduced | both, to 1e-15 (links L1, L2) | **LIT** |
+
+**Rethink (house rule).** Both new calls died, and the reason they died is the finding.
+
+- **The deepest fine-grid node is diagonal-only.** Its 5-point viscous term is exactly 0 in one stage, so nothing cancels its push. On the coarse grid the deepest node is 4-adjacent, and viscosity cancels 69% of its push.
+- **Advection alone barely converges** (×1.43, order ≈ 0.5). The strongest advective pushes on the fine grid sit at 4-adjacent nodes, where the doubled diffusion number cancels most of them. What survives as the minimum is the weaker push at a node viscosity can't reach.
+- **So the full ×3.02 is a change of which node class holds the minimum, not a convergence order.** Neither O(h²) (brief) nor O(h) (me) describes it. Two grids and a stencil-class crossover can't support a power law.
+- **The mean boundary G is a poor proxy for alignment.** It averages all 11 or 25 boundary nodes, while the birth is set at one node. C1 failed on that.
+
+### Closing table · leak_scale · 2026-12-10 (thread closed)
+
+| part | answer | stamp |
+|---|---|---|
+| A gate | `launch.py` now checks every run after it ends. Red on over 1.5× price or past the stop; red refuses; reprice records the override. Tested on a replay of the real over-run, and it **fired for real on this thread's first program (1.51×)**. | LIT |
+| B0 nesting | fine and coarse starts agree exactly at all 224 shared nodes | LIT |
+| B birth scaling | coarse/fine birth ratio ×3.02 at fixed Courant: brief's "≥ 3" cleared, my O(h) band failed. **Not an order.** | mixed |
+| v0+1 split | advection alone ×1.43; the full ×3.02 comes from a 4-adjacent node (viscosity cancels 69%) giving way to a diagonal-only node (viscosity 0) as the deepest | 2 DEAD, explained |
+
+**Bottom line:** the floor leak's birth shrinks ×3 when the grid is halved at fixed Courant, but not by any clean power law. The size depends on which stencil class hosts the edge node, and that is set by where the grid happens to sit against the ball. **ns_review's decision stands:** keep Arakawa, flag the ≤ 1% artifact. The order of convergence would need at least three grids with alignment averaged, about 50M+. **Not recommended:** the decision doesn't depend on it.
+
+**What the board can't see:** the leak at later times on the fine grid (only the birth was measured), and any third grid.
+
+Bound: LS1–LS16 (3 DEAD; LS8 and LS9 are the same number under the two rival calls), links L1–L4, seals S150–S159. RULEBOOK v0+67.

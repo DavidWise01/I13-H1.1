@@ -1,0 +1,7 @@
+{"name":"leak_scale thread (LS rows, v0, v0+1)",
+ "rows":["LS1","LS2","LS3","LS4","LS5","LS6","LS7","LS8","LS9","LS10","LS11","LS12","LS13","LS14","LS15","LS16"],
+ "sources":{"MINF":["../leak_scale/fine_tend.out","MINF"],"MINC":["../ns_review/upwind.out","MINC"],"FF":["../leak_scale/split_fine.out","FULLMIN"],"FC":["../leak_scale/split_coarse.out","FULLMIN"]},
+ "links":[["L1","X_FF - X_MINF","0","0.000000000000001","the split program's fine min equals the tendency program's"],
+  ["L2","X_FC - X_MINC","0","0.000000000000001","the split program's coarse min equals ns_review v0+5's central MINC"],
+  ["L3","X_MINC / X_MINF - V_LS9","0","0.0005","the birth ratio recomputed from the two bound minima"],
+  ["L4","V_LS13 - (V_LS11 / V_LS12 - 1)","0","0.0005","C1's deviation recomputed from the two ratios"]]}

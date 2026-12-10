@@ -1,0 +1,26 @@
+{
+ "spent": 854496,
+ "runs": [
+  [
+   "split_coarse",
+   181494,
+   200000
+  ],
+  [
+   "split_fine",
+   672956,
+   450000
+  ],
+  [
+   "split_combine",
+   46,
+   5000
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "split_combine (5k projected) refused pre-launch: 854,450 spent + 5k + 0.2M guard > 1.0M stop. split_fine ran 1.495x (just inside the line). Stop raised to 1.1M for the 5k combine only; recorded here."
+  ]
+ ]
+}

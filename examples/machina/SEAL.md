@@ -216,3 +216,15 @@ S147 | ../ns_review/upwind.i13 | ck | 712718862 | ns_review v0+5
 S148 | ../ns_review/chain_v5.out | ck | 292761179 | ns_review v0+5
 S149 | ../ns_review/chain_v5_kb.out | ck | 292754794 | ns_review v0+5
 <!-- /SEAL -->
+<!-- SEAL -->
+S150 | ../leak_scale/gate.out | ck | 949587 | leak_scale v0+1
+S151 | ../leak_scale/fine_tend.out | ck | 2611046 | leak_scale v0+1
+S152 | ../leak_scale/split_coarse.out | ck | 3182754 | leak_scale v0+1
+S153 | ../leak_scale/split_fine.out | ck | 2695527 | leak_scale v0+1
+S154 | ../leak_scale/split_combine.out | ck | 5311396 | leak_scale v0+1
+S155 | ../leak_scale/fine_init.out | ck | 584296619 | leak_scale v0+1
+S156 | ../leak_scale/fine_fwd.out | ck | 11428240 | leak_scale v0+1
+S157 | ../leak_scale/fine_inv.out | ck | 81415007 | leak_scale v0+1
+S158 | ../leak_scale/chain_v1.out | ck | 29847855 | leak_scale v0+1
+S159 | ../leak_scale/chain_v1_kb.out | ck | 29892377 | leak_scale v0+1
+<!-- /SEAL -->

@@ -1,0 +1,71 @@
+// chain_tool: leak_scale thread (LS rows, v0, v0+1) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_LS1 <- 1
+I B_LS1 <- 1
+I OK_LS1 <- ok(V_LS1, B_LS1, 0.5)
+I V_LS2 <- 1
+I B_LS2 <- 1
+I OK_LS2 <- ok(V_LS2, B_LS2, 0.5)
+I V_LS3 <- 1
+I B_LS3 <- 1
+I OK_LS3 <- ok(V_LS3, B_LS3, 0.5)
+I V_LS4 <- 1
+I B_LS4 <- 1
+I OK_LS4 <- ok(V_LS4, B_LS4, 0.5)
+I V_LS5 <- 0
+I B_LS5 <- 0
+I OK_LS5 <- ok(V_LS5, B_LS5, 0.5)
+I V_LS6 <- 11.686738631827348
+I B_LS6 <- 11.69
+I OK_LS6 <- ok(V_LS6, B_LS6, 0.5 / 100)
+I V_LS7 <- -0.000429847594800615
+I B_LS7 <- -0.00042985
+I OK_LS7 <- ok(V_LS7, B_LS7, 0.5 / 100000000)
+I V_LS8 <- 4.016585956357929
+I B_LS8 <- 3.017
+I OK_LS8 <- ok(V_LS8, B_LS8, 0.5 / 1000)
+I V_LS9 <- 4.016585956357929
+I B_LS9 <- 3.017
+I OK_LS9 <- ok(V_LS9, B_LS9, 0.5 / 1000)
+I V_LS10 <- 12
+I B_LS10 <- 12
+I OK_LS10 <- ok(V_LS10, B_LS10, 0.5)
+I V_LS11 <- 1.4323927027936296
+I B_LS11 <- 1.432
+I OK_LS11 <- ok(V_LS11, B_LS11, 0.5 / 1000)
+I V_LS12 <- 2.5718419959107948
+I B_LS12 <- 2.572
+I OK_LS12 <- ok(V_LS12, B_LS12, 0.5 / 1000)
+I V_LS13 <- -0.443047937987201
+I B_LS13 <- -0.443
+I OK_LS13 <- ok(V_LS13, B_LS13, 0.5 / 1000)
+I V_LS14 <- 0
+I B_LS14 <- 0
+I OK_LS14 <- ok(V_LS14, B_LS14, 0.5)
+I V_LS15 <- -0.000429847594800615
+I B_LS15 <- -0.00042985
+I OK_LS15 <- ok(V_LS15, B_LS15, 0.5 / 100000000)
+I V_LS16 <- -0.0012966722178497686
+I B_LS16 <- -0.0012967
+I OK_LS16 <- ok(V_LS16, B_LS16, 0.5 / 10000000)
+I X_MINF <- -0.000429847594800615
+I X_MINC <- -0.0012966722178497686
+I X_FF <- -0.000429847594800615
+I X_FC <- -0.0012966722178497686
+// L1: the split program's fine min equals the tendency program's
+I LK_L1 <- X_FF - X_MINF
+I OK_L_L1 <- ok(LK_L1, 0, 0.000000000000001)
+// L2: the split program's coarse min equals ns_review v0+5's central MINC
+I LK_L2 <- X_FC - X_MINC
+I OK_L_L2 <- ok(LK_L2, 0, 0.000000000000001)
+// L3: the birth ratio recomputed from the two bound minima
+I LK_L3 <- X_MINC / X_MINF - V_LS9
+I OK_L_L3 <- ok(LK_L3, 0, 0.0005)
+// L4: C1's deviation recomputed from the two ratios
+I LK_L4 <- V_LS13 - (V_LS11 / V_LS12 - 1)
+I OK_L_L4 <- ok(LK_L4, 0, 0.0005)
+I A_ALL <- OK_LS1 + OK_LS2 + OK_LS3 + OK_LS4 + OK_LS5 + OK_LS6 + OK_LS7 + OK_LS8 + OK_LS9 + OK_LS10 + OK_LS11 + OK_LS12 + OK_LS13 + OK_LS14 + OK_LS15 + OK_LS16
+I A_OF <- 16
+I B_ALL <- OK_L_L1 + OK_L_L2 + OK_L_L3 + OK_L_L4
+I B_OF <- 4

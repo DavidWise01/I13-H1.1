@@ -409,3 +409,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Count calls across stencils of different reach fail on reach, not strength.** Downwind pushes twice as hard as central (5× deeper here) but makes fewer negatives, 6 against 7, because Arakawa's 9-point J touches diagonal nodes a 5-point stencil can't. Compare depth when reaches differ.
 - **Admission control checks projections, not results.** `launch.py` refuses a projection over the stop but let a run measured at 2.54× over its stop finish and record. Re-price per-node costs by measurement: Arakawa J plus e2 at a node is about 3.4k steps.
 - **No backslashes or pipes in a bound row's description.** A `|` inside the text splits the row and the chain tool can't find it.
+
+## v0+67 (2026-12-10), from leak_scale (thread closed)
+- **The launcher now checks the bill.** `Ledger.check` runs after every launch: red at over 1.5× the projection or spend past the stop; red refuses the next launch; `reprice(note)` is the only way out, and it leaves a record. It caught this thread's own first program (1.51×) within the hour it was written.
+- **"Second order" assumes smoothness.** At a kink (G linear to the edge, zero beyond) the h² bound doesn't apply. Predict the birth amplitude directly: about DT·u·G_edge/(2h).
+- **One ratio from two grids is not an order when the extreme can change hosts.** Here the minimum moved from a 4-adjacent node (viscosity cancelling 69%) to a diagonal-only node (viscosity 0), and ×3.02 came from that switch. Check that the extreme's stencil class is the same on both grids before reading log₂ of a ratio as an order.
+- **Pre-registered bands for one quantity must agree with each other.** B3's fixed-DT band mapped to 3.2 at fixed Courant while B2 stopped at 2.8. Derive every band from one model.

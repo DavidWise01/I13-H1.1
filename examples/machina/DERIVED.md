@@ -46,6 +46,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | NR19–NR28 origin of the negatives | ns_review/origin.i13 (tape snapshots 0..5 copied by program) | none | ns_review N11–N15 |
 | NR29–NR38 outflow vs inflow | ns_review/psi0 (solver's own Poisson, two programs) and outflow.i13 (snapshots 0, 1 and psi copied by program) | none | ns_review N16–N20 |
 | NR39–NR47 central / upwind / downwind | ns_review/upwind.i13 (snapshots 0, 1 and psi0 copied by program) | none | ns_review N21–N25 |
+| LS1–LS16 leak scaling | leak_scale: gate.out (Python gate test), fine_*.i13 (init in I-13; arrays copied between programs), split_*.i13 (saved arrays copied by program) | none | leak_scale L1–L4 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
 Every typed decimal of 10+ digits on a scalar line of an evidence program, traced to a printed output. π, e, ln 2, √2 are exempt.
@@ -165,3 +166,11 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `reg12.i13` (keep_spinning) | 64 | 0.0001956052837051 | keep_spinning/rad12.out DRIFT_SE2 | exact |
 | `soft2.i13` (keep_spinning) | 76 | 0.5870666853577073 | keep_spinning/even_anal.out V_LONE_PEAK | exact |
 | `lean_run.i13` (sawtooth) | 77 | 0.6329457273693091 | sawtooth/phase.out LEAD_TREND_END_H | exact |
+| `split_combine.i13` (leak_scale) | 1 | -0.0012966722178497686 | leak_scale/split_coarse.out FULLMIN | exact |
+| `split_combine.i13` (leak_scale) | 2 | -0.000429847594800615 | leak_scale/split_fine.out FULLMIN | exact |
+| `split_combine.i13` (leak_scale) | 3 | -0.005241619501341992 | leak_scale/split_coarse.out ADVMIN | exact |
+| `split_combine.i13` (leak_scale) | 4 | -0.0036593452976401903 | leak_scale/split_fine.out ADVMIN | exact |
+| `split_combine.i13` (leak_scale) | 5 | 0.09179819701764007 | leak_scale/split_coarse.out EDGEMEAN | exact |
+| `split_combine.i13` (leak_scale) | 6 | 0.035693560165670504 | leak_scale/split_fine.out EDGEMEAN | exact |
+| `split_combine.i13` (leak_scale) | 7 | 0.68966077609288 | leak_scale/split_coarse.out VSHARE | exact |
+| `split_combine.i13` (leak_scale) | 8 | 0 | leak_scale/split_fine.out VSHARE | exact |

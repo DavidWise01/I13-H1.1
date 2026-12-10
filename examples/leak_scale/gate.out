@@ -1,0 +1,7 @@
+// leak_scale A: written by gate_test.py results (Python tooling test, not I-13 arithmetic)
+RED_A1 = 1
+REFUSED_A2 = 1
+OUT_A2 = 0
+RAN_A3 = 1
+RAN_A4 = 1
+REPRICED_A4 = 1
