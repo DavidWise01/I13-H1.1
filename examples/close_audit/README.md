@@ -47,3 +47,26 @@
 (b) is the house rule's way: append, don't edit. (a) would make the check accept looser evidence.
 
 Spend: 0 machine steps. Bound: CA1–CA10 (3 DEAD), links A1L–A2L, seals S307–S316.
+
+## v0+1 · 2026-12-10 · standard closing blocks for the six older threads. Pre-registration (before any change)
+
+**Change 1: the check.** `closing_check.py` v0+1 reads the **last** `## Closing table` section (`rfind`), not the first. An appended standard block then wins over an older table above it. Nothing else in the check changes.
+
+**Change 2: the blocks.** `append_blocks.py` appends one block to the end of each of the six READMEs: ns_review, leak_scale, upwind_order, ns_close, wide_limiter, runner_steps. Each block has:
+- the heading `## Closing table (standard form) · <thread> · 2026-12-10`;
+- one line saying the block is appended and the original closing text above is unchanged;
+- the stamps line, with counts read from the thread's bound page;
+- one `- ID: reason` line per DEAD row. The reason is the line this audit's scans found (v0), with table pipes and bold marks removed and the call label kept. Nothing is paraphrased.
+
+**First-principles note.** Appending under `## Closing table` makes these blocks the "last section" the check reads. For upwind_order and ns_close, whose old tables are also under `##`, that's exactly why change 1 must land first. If it didn't, the check would read the old table and fail.
+
+**Calls.**
+- B1: before change 1, fine_step passes. After it, fine_step still passes.
+- B2: after the blocks, `closing_check.py` passes on all 7 threads (6 + fine_step).
+- B3: the blocks only add text. `git diff --numstat` shows 0 deleted lines in all six READMEs.
+- B4 (known-bad): a copy of ns_review's README with one appended reason line removed (NR44) fails, naming NR44.
+- B5: the reasons are copied, not written by me. Each appended reason line, with its `- ID: ` prefix dropped, appears verbatim in `reasons.json`, the extracted scan lines (21 of 21).
+
+**prior.py "closing block":** 2 hits, both in closing tables I wrote earlier.
+
+**Price:** 0 machine steps, about 14 calls.
