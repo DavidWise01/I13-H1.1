@@ -4,3 +4,4 @@
 - CAUSE: the record sits on a small island. The turns reach only 16-32 other 270s, no 269s, and the next ground down is 268.
 - REPLACED BY: nothing yet. Unlike the 2026-12-03 pivot grave, the turns here are not all rigid: 29 of 47 legal single turns swing 51-150 beads (the 32-long ring leaves room), so they may be worth keeping as a move inside the runner's hot trips, not as a search on their own.
 - WHY IT'S KEPT: a move can be legal, big and still useless from the top. The island's edge is a number now.
+- v0+1 (2026-12-10, well 62): RISEN as a move, still dead as a search. Inside hot trips (`--turns 0.02`, runner v0+35) four seed-paired trips ended 270 270 270 270 against the plain recipe's 270 269 270 269, and two of the turns arm's 270s are NEW families (270-B, 153 beads from 270-A; 270-C, 62 beads). From the top the turns go nowhere; from a fold loosened by heat they go far.

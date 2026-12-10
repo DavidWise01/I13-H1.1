@@ -11,7 +11,7 @@ def read(dirs):
     out={}
     for d in dirs:
         t=open(d.rstrip('/')+'/log.txt').read()
-        s=re.search(r'TRIP-LOG: start (\S+) family (\d+)',t); e=re.search(r'TRIP-LOG: end \S+ family (\d+)',t)
+        s=re.search(r'TRIP-LOG: start (\S+) family (\d+)',t); e=re.search(r'TRIP-LOG: (?:NOWARM: )?end \S+ (?:score \d+ )?family (\d+)',t)  # v0.3: well 62's no-warm trips write 'NOWARM: end FILE score N family'
         if not (s and e): print(f'SKIP {d}: no start or no end line'); continue
         sd=re.search(r'TRIP-LOG: start \S+ family \d+ seed (\d+)',t)
         key=(s.group(1)+(' seed '+sd.group(1) if sd else '')) if BY=='start' else f'#{len(out):02d} {d.rstrip("/").split("/")[-1]}'

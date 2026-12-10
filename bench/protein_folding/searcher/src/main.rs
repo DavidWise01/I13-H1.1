@@ -407,6 +407,38 @@ fn pivot(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
     }
     true
 }
+/// v0+35 (2026-12-10, well 62): --turns P. With probability P a move is one of HIS FOUR TURNS around the singlet:
+/// half the time a tail turn (pick bead k, turn every bond after it by U (x,-y,-z), B (-x,y,z), I (-x,-y,-z) or S (x,y,-z));
+/// half the time a STRETCH turn (beads i<j that share two coordinates, so they sit on one lattice line; the beads between them
+/// get one of the 3 isometries that fix that line: the half-turn about it or a mirror in one of the two planes holding it).
+/// Ends stay put in a stretch turn. Only the four sign flips: no axis swaps (the ring is 32 long and 4 wide).
+static TURNS: OnceLock<f64> = OnceLock::new();
+static TURN_TRIED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+fn turns(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>) -> bool {
+    out.clear();
+    let n = nn(); let d = dims();
+    let wrapc = |v: i32, l: i32| -> i32 { ((v % l) + l) % l };
+    if rng.below(2) == 0 {
+        let sgs = [[1, -1, -1], [-1, 1, 1], [-1, -1, -1], [1, 1, -1]];
+        let sg = sgs[rng.below(4)];
+        let k = 1 + rng.below(n - 2);
+        let step = |a: [i32; 3], b: [i32; 3]| -> [i32; 3] { let mut v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; for c in v.iter_mut() { if *c > 1 { *c = -1; } else if *c < -1 { *c = 1; } } v };
+        let mut cur = ch.p[k];
+        for j in k + 1..n { let s = step(ch.p[j - 1], ch.p[j]); cur = add(cur, [sg[0] * s[0], sg[1] * s[1], sg[2] * s[2]]); out.push((j, cur)); }
+        true
+    } else {
+        let i = rng.below(n - 2);
+        let mut cands: [usize; 64] = [0; 64]; let mut nc = 0;
+        for j in i + 2..(i + 64).min(n) { let same = (0..3).filter(|&a| ch.p[i][a] == ch.p[j][a]).count(); if same == 2 && nc < 64 { cands[nc] = j; nc += 1; } }
+        if nc == 0 { return false; }
+        let j = cands[rng.below(nc)];
+        let ax = (0..3).find(|&a| ch.p[i][a] != ch.p[j][a]).unwrap();
+        let o: Vec<usize> = (0..3).filter(|&a| a != ax).collect();
+        let k = rng.below(3);
+        for m in i + 1..j { let mut q = ch.p[m]; for (qi, &a) in o.iter().enumerate() { if k == 0 || k == qi + 1 { q[a] = wrapc(2 * ch.p[i][a] - ch.p[m][a], d[a]); } } out.push((m, q)); }
+        true
+    }
+}
 fn regrow(ch: &Chain, rng: &mut Rng, out: &mut Vec<(usize, [i32; 3])>, len: usize, sticky: bool) -> bool {
     out.clear();
     let n = nn();
@@ -808,7 +840,7 @@ fn run(start: Vec<[i32; 3]>, secs: f64, seed: u64) -> (i32, Vec<[i32; 3]>, u64, 
         let lf = LIFT.get().copied().unwrap_or(0.0);
         let islift = !isroom2 && !isaim && lf > 0.0 && rng.unit() < lf;
         let isroom = isroom2 || isaim || islift || (rm > 0.0 && rng.unit() < rm);
-        let proposed = if isroom { let ok = if isroom2 { room2(&ch, &mut rng, &mut mv, temp) } else if isaim { aim(&ch, &mut rng, &mut mv, temp) } else if islift { lift(&ch, &mut rng, &mut mv, temp) } else { room(&ch, &mut rng, &mut mv, temp) }; rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else { match what {
+        let proposed = if isroom { let ok = if isroom2 { room2(&ch, &mut rng, &mut mv, temp) } else if isaim { aim(&ch, &mut rng, &mut mv, temp) } else if islift { lift(&ch, &mut rng, &mut mv, temp) } else { room(&ch, &mut rng, &mut mv, temp) }; rst[0] += 1; if ok { rst[1] += 1; if mv.iter().any(|&(i, q)| ch.p[i] != q) { rst[2] += 1; } } ok } else if piv > 0.0 && rng.unit() < piv { pivot(&ch, &mut rng, &mut mv) } else if TURNS.get().copied().unwrap_or(0.0) > 0.0 && rng.unit() < TURNS.get().copied().unwrap_or(0.0) { TURN_TRIED.fetch_add(1, std::sync::atomic::Ordering::Relaxed); let ok = turns(&ch, &mut rng, &mut mv); ok } else { match what {
             0 => if quad { let b = quarter(&mut rng); pull(&ch, &mut rng, &mut mv, Some(b)) } else { pull(&ch, &mut rng, &mut mv, None) },
             1 => { let mut h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; let mut t = 0; while !ch.h[h] && t < 64 { h = if quad { quarter(&mut rng) } else { rng.below(nn()) }; t += 1; } pull(&ch, &mut rng, &mut mv, Some(h)) }
             2 => regrow(&ch, &mut rng, &mut mv, if big { BIGLOOP[wh] } else { LOOP[wh] }, false),
@@ -924,6 +956,7 @@ fn main() {
     AIM.set(a.iter().position(|s| s == "--aim").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM2.set(a.iter().position(|s| s == "--room2").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     ROOM.set(a.iter().position(|s| s == "--room").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
+    TURNS.set(a.iter().position(|s| s == "--turns").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     PIVOT.set(a.iter().position(|s| s == "--pivot").and_then(|i| a.get(i + 1)).and_then(|s| s.parse().ok()).unwrap_or(0.0)).unwrap();
     if let Some(i) = a.iter().position(|s| s == "--cone") {
         let v: Vec<i32> = a[i + 1].split(',').map(|x| x.parse().expect("--cone takes V,HIN,HQUAD")).collect();
@@ -1000,6 +1033,7 @@ fn main() {
     let mut res: Vec<_> = hs.into_iter().map(|h| h.join().unwrap()).collect();
     for (t, r) in res.iter().enumerate() {
         eprintln!("thread {}: start {} best {} | {} tries, {} accepted", t, r.4, r.0, r.2, r.3);
+        if TURNS.get().copied().unwrap_or(0.0) > 0.0 { eprintln!("thread {}: --turns: turn moves proposed (all threads) {}", t, TURN_TRIED.load(std::sync::atomic::Ordering::Relaxed)); }
         if let Some(&(lo, hi)) = FREEZE.get() { eprintln!("thread {}: --freeze {} {}: moves refused so far (all threads) {}", t, lo, hi, FROZEN_REFUSED.load(std::sync::atomic::Ordering::Relaxed)); }
     }
     res.sort_by_key(|r| r.0);

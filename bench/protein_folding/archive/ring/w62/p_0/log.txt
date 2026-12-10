@@ -1,0 +1,19 @@
+TRIP-LOG: start archive/ring/best_ring32_270.json family 270:270-A seed 2600000
+TRIP-LOG: cmd taskset -c 0 searcher/target/release/hp-searcher 600 2600000 archive/ring/w62/p_0/hot.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/best_ring32_270.json --thi 0.28 --tlo 0.28 --cycles 1 --snap 20 archive/ring/w62/p_0/snaps --tries 200000000  
+codons (tries/accepted/better/no-change): U pull 50004639/188429/655/0 | C pull@H 49998695/2070/348/0 | A regrow 49988990/321974/2719/6329781 | G regrow@H 50011259/215746/2389/6778254
+thread 0: start -270 best -270 | 200003584 tries, 728219 accepted
+thread 0: best after leaving the start -269 -> archive/ring/w62/p_0/hot.t0.json
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w62/p_0/hot.json + archive/ring/w62/p_0/hot.line
+TRIP-LOG: hot snapshot scores in order: 270 270 269 270 269 267 270 270 269 267 269 269 264 269 269 269 268 269 267 268 
+TRIP-LOG: hot leg lowest snapshot score 264
+TRIP-LOG: last snapshot archive/ring/w62/p_0/snaps/snap19.json (score 268)
+TRIP-LOG: COOLFROM=best
+TRIP-LOG: cooled from archive/ring/w62/p_0/snaps/snap07.json (score 270; 13 beads from the start; ok)
+TRIP-LOG: cool leg heat 0.1 -> 0.02
+TRIP-LOG: cmd taskset -c 0 searcher/target/release/hp-searcher 120 2600001 archive/ring/w62/p_0/cool.json --seq HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH --torus3 32 4 4 --quad --bigloops --ckpt 100000000 --from archive/ring/w62/p_0/snaps/snap07.json --thi 0.1 --tlo 0.02 --cycles 1 --tries 120000000  
+codons (tries/accepted/better/no-change): U pull 30001069/106596/0/0 | C pull@H 29999037/0/0/0 | A regrow 29995773/172461/2/3817591 | G regrow@H 30004632/111124/0/4080930
+thread 0: start -270 best -270 | 120000512 tries, 390181 accepted
+NO MOVEMENT: the best fold is the start fold, bead for bead
+best -270 (claimed; not believed until the archivist re-referees it) -> archive/ring/w62/p_0/cool.json + archive/ring/w62/p_0/cool.line
+TRIP-LOG: NOWARM: end archive/ring/w62/p_0/cool.json score 270 family 270:270-A
