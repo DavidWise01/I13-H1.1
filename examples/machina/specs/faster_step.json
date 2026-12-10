@@ -1,0 +1,56 @@
+{
+ "name": "faster_step thread (FT rows, v0)",
+ "rows": [
+  "FT1",
+  "FT2",
+  "FT3",
+  "FT4",
+  "FT5",
+  "FT6",
+  "FT7",
+  "FT8",
+  "FT9",
+  "FT10",
+  "FT11",
+  "FT12",
+  "FT13",
+  "FT14",
+  "FT15"
+ ],
+ "sources": {
+  "HD8A": [
+   "../headroom/hr_7.out",
+   "LS_8A"
+  ]
+ },
+ "links": [
+  [
+   "T1L",
+   "V_FT1 - X_HD8A",
+   "0",
+   "0",
+   "lambda*(8A) in-program equals headroom HD13"
+  ],
+  [
+   "T2L",
+   "V_FT14 - V_FT1",
+   "0",
+   "0",
+   "both programs compute the same lambda*"
+  ],
+  [
+   "T3L",
+   "V_FT12 - 0.95 * V_FT1",
+   "0",
+   "0.000000000001",
+   "c = 0.95 used"
+  ],
+  [
+   "T4L",
+   "V_FT13 - 1.05 * V_FT1",
+   "0",
+   "0.000000000001",
+   "c = 1.05 used"
+  ]
+ ]
+}

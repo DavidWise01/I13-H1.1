@@ -600,3 +600,13 @@ S429 | ../headroom/hr_kb.out | ck | 3090742 | headroom v0
 S430 | ../headroom/chain_v0.out | ck | 465241114 | headroom v0
 S431 | ../headroom/chain_v0_kb.out | ck | 465418734 | headroom v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S432 | ../faster_step/fsA_lo.out | ck | 308101277 | faster_step v0
+S433 | ../faster_step/fsB_lo.out | ck | 1830514 | faster_step v0
+S434 | ../faster_step/fsA_hi.out | ck | 635819663 | faster_step v0
+S435 | ../faster_step/fsB_hi.out | ck | 1867385 | faster_step v0
+S436 | ../faster_step/p_lo_inv.out | ck | 48895018 | faster_step v0
+S437 | ../faster_step/p_hi_inv.out | ck | 49777316 | faster_step v0
+S438 | ../faster_step/chain_v0.out | ck | 25124397 | faster_step v0
+S439 | ../faster_step/chain_v0_kb.out | ck | 25123438 | faster_step v0
+<!-- /SEAL -->

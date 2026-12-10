@@ -618,3 +618,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The driven run sits 4.3 to 8.2 times below its first real negative, and the headroom grows.** The coefficient margin's limit is about 1×. The 1% bracket either side of λ* flips 0 → 1 negative, at the predicted node.
 - **Three questions, three different worst nodes:** the coefficient's (0,17/18), the value's (1–3,8–9), the headroom's (5,9). Say which margin a "worst node" belongs to.
 - **Run the inspection by hand before the commit** when a thread adds many rows. A refused commit costs a full extra inspection.
+
+## v0+113 (2026-12-10), from faster_step v0
+- **Per-stage positivity is sufficient, not necessary, for the Heun step.** Run 7.2 times faster, the second Euler stage spilled (E/G = −0.114) but the averaged final value didn't. At 7.96× the average healed three stage-A negatives. Headroom from per-stage margins is a floor on the step's real headroom.
+- **The frozen line predicts the first stage exactly and says nothing about the second.** A faster flow reshapes the state within one stage; measure the second stage from its own input.
+- **Check new row IDs against every bound page before writing the page** (done here in the binding script; `FS` was taken, `FT` used).
