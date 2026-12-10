@@ -495,3 +495,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+85 (2026-12-10), from upwind_order v0+10
 - **Check what an earlier run actually printed before naming it as a control.** pair_anal.out kept only the lone ring's first and last values, so R4 compared snapshot 0, not snapshot 3. That's disclosed with the result.
 - **A difference is meaningful only next to the motion.** The minmod-vs-central centre gap (3.2e-4) means something because it sits beside the ring's own travel (0.063): a separation of 200×.
+
+## v0+86 (2026-12-10), upwind_order closed
+- **A summary page is a claim set: bind it.** Every number on the hand-off page cites its row, and a checker compares each at printed precision. The checker's first run caught my own phrasing: "53 by step 20" bound the citation to 20.
+- **Sum a thread's spend from its ledgers, never from memory.** My draft said about 15.9M; the ledgers say 16,907,004.

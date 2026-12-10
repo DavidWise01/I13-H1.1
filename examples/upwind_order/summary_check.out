@@ -1,0 +1,4 @@
+// upwind_order closing: summary_check.py on SUMMARY.md and on three planted errors (Python tooling, not I-13 arithmetic)
+CITES_CHECKED = 21
+MISMATCHES = 0
+KB_CAUGHT = 3

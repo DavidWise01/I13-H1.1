@@ -337,3 +337,38 @@ Chain 66/66 rows, 16/16 links; the tamper on G3 was refused. Seals S225–S228. 
 
 **Spend:** 217,232 steps (0.72× the price).
 Chain 74/74 rows, 20/20 links; the tamper on DC3 was refused (3 places). Seals S229–S232. RULEBOOK v0+85.
+
+## Closing table · upwind_order · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0–v0+4 | what upwind costs in accuracy (1-D) | stencil orders: upwind 0.98, central 1.99, hidden-term known-bad caught; at 32 cells upwind's error is 7.48× central's. Full-run orders on 16→32 missed both bands (grid too coarse; untested) | 5 LIT, **2 DEAD** |
+| v0+5 | does a minmod limiter keep positivity and win back order (1-D)? | yes: min +7.9e-8 where Fromm goes −0.0088. Order 1.22 at the worst cell, 1.57 averaged (call was ≥ 1.6) | 4 LIT, **1 DEAD** |
+| v0+6 | launcher bills crashes at its cap | fixed in launch.py v0+2: compile errors 0; runtime errors charged their projection and flagged amber; error text kept | 5 LIT |
+| v0+7 | minmod at the 2-D leak's birth stage | 0 negatives (central 7, Fromm 8); margin +0.0479, as derived after correcting my own forecast | 4 LIT |
+| v0+8 | one full real Heun step | control reproduces the stored step bit for bit; central 7 → 11 negatives, minmod 0, 0; energy −0.41% | 5 LIT |
+| v0+9 | three full steps | 6/6 stages clean, margin rising to +0.0667, energy −1.12% and easing. Central's stored leak keeps spreading to 53 nodes while its depth heals | 4 LIT, **1 DEAD** |
+| v0+10 | does the limiter move the ring? | 0.000316 of 0.0631 travel (1/200); radius 0.0025%. The gap grows faster than the steps | 4 LIT |
+| close | one page to hand someone | SUMMARY.md: 21 cited numbers, each checked against its bound row by `summary_check.py`; 3 planted errors all caught | LIT |
+
+**Price misses (all stopped by the gate before the spend ran away):**
+
+| run | over price | cause |
+|---|---|---|
+| first 1-D run | 8.17× | about 600 steps per cell, not 40 |
+| trimmed run | 1.60× | the trim saved 4%, not 40% |
+| truncation-only run | 4.31× | trig costs about 400 steps per call |
+| second truncation-only run | 2.29× | truncation-only runs cost about 430 per cell |
+| snapshot scan | 3.10× | each literal value costs about 20 steps |
+
+Two phantom 7M charges were corrected by appended entries.
+
+**Bottom line.** The limiter is the fix to keep:
+- it holds the floor wherever tested;
+- it wins back most of upwind's lost accuracy;
+- it costs under 0.4% energy per step;
+- it leaves the ring where it was going.
+
+**What the board can't see:** runs past three steps, other grids, other viscosities, and whether the ring gap's faster-than-linear growth continues.
+
+Bound: UO1–UO77 (4 DEAD), links U1–U20. Total VM spend across the thread: 16,907,004 steps (sum of the six ledgers; uo2 includes the 175k estimate for its crashed run).

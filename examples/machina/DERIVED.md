@@ -215,3 +215,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `sw3_egap.i13` (upwind_order) | 8 | 9.93754151230066 | upwind_order/sw3_st3A.out E | exact |
 | `sw3_egap.i13` (upwind_order) | 9 | 0.4739396829073348 | upwind_order/sw3_efin.out EM | exact |
 | UO67–UO74 ring under the limiter | upwind_order/ring3.i13 (keep_spinning/pair_anal.i13's sums/track copied unchanged; η of central snapshots 0–3 and of minmod states 0, 1, 3 copied as literal arrays) | none | upwind_order U17–U20 |
+| UO75–UO77 closing check | upwind_order/summary_check.py (Python: each number in SUMMARY.md compared with the bound row it cites, at printed precision; three planted errors) | none | none |

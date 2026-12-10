@@ -1,5 +1,5 @@
 {
- "name": "upwind_order thread (UO rows, v0 to v0+10)",
+ "name": "upwind_order thread (UO rows, v0 to v0+10, closed)",
  "rows": [
   "UO1",
   "UO2",
@@ -74,7 +74,10 @@
   "UO71",
   "UO72",
   "UO73",
-  "UO74"
+  "UO74",
+  "UO75",
+  "UO76",
+  "UO77"
  ],
  "sources": {
   "C16": [

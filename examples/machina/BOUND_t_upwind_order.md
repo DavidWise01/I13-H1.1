@@ -74,4 +74,7 @@ UO71 | upwind_order R4 control central tracked radius at snapshot 0 | ../upwind_
 UO72 | upwind_order ring centre difference after step 1 | ../upwind_order/ring3.out | DC1 | dg | 3.59445e-05 | LIT | upwind_order v0+10
 UO73 | upwind_order central ring centre after step 3 | ../upwind_order/ring3.out | CC3 | dg | 1.06314 | LIT | upwind_order v0+10
 UO74 | upwind_order minmod ring centre after step 3 | ../upwind_order/ring3.out | CM3 | dg | 1.06346 | LIT | upwind_order v0+10
+UO75 | upwind_order closing: cited numbers in SUMMARY.md checked against their rows | ../upwind_order/summary_check.out | CITES_CHECKED | dg | 21 | LIT | upwind_order close
+UO76 | upwind_order closing: mismatches | ../upwind_order/summary_check.out | MISMATCHES | dg | 0 | LIT | upwind_order close
+UO77 | upwind_order closing: planted errors caught (of 3) | ../upwind_order/summary_check.out | KB_CAUGHT | dg | 3 | LIT | upwind_order close
 <!-- /ROWS -->

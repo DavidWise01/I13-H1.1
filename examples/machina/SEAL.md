@@ -337,3 +337,9 @@ S230 | ../upwind_order/ring_ledger.json | ck | 145614 | upwind_order v0+10
 S231 | ../upwind_order/chain_v10.out | ck | 618501150 | upwind_order v0+10
 S232 | ../upwind_order/chain_v10_kb.out | ck | 628499092 | upwind_order v0+10
 <!-- /SEAL -->
+<!-- SEAL -->
+S233 | ../upwind_order/summary_check.out | ck | 1100105 | upwind_order close
+S234 | ../upwind_order/SUMMARY.md | ck | 146930964 | upwind_order close
+S235 | ../upwind_order/chain_close.out | ck | 646950457 | upwind_order close
+S236 | ../upwind_order/chain_close_kb.out | ck | 646945663 | upwind_order close
+<!-- /SEAL -->
