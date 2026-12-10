@@ -501,3 +501,31 @@ Reopened for rows 5 and 8 of the v0 inventory only; the closing table above stan
 **The v0 inventory rows 5 and 8 are now LIT.** The review is complete: every page named in the history has been opened and stamped.
 
 Bound: NR48–NR55, links N26–N29, seals S160–S165.
+
+## v0+7 · 2026-12-10 · applying the two page fixes. Pre-registration (written before any edit)
+
+The brief ("next") follows the v0+6 recommendation. Sources: read-only clones of DavidWise01/ud0 (World II only, sparse) and DavidWise01/mayhem, outside this repo.
+
+**Checked before editing: neither fix touches a seal.**
+
+- ud0's World II chain is `sha256(name|slug|blurb)`, folded into a Merkle root.
+- mayhem's `.dlw` seal is the same rule, `write: if-missing`.
+- Page bodies aren't hashed, so the fixes leave name, slug and blurb unchanged, and no seal or root moves.
+
+**STOP-FLAG on the brief's tolerance.** `1e-9·max(1, μ·v_max/h²)` leaves out machine epsilon.
+
+- μ·v_max = G·H²/2, so the factor alone is about 4.5×10⁶ at the largest sliders, which would loosen the alarm to about 5×10⁻³.
+- The rounding in a centred second difference is about ε·v/h², so the right scale is ε·G·H²/h².
+- **Fix:** tol = max(1e-9, k·ε·G·H²/h²), with k fixed from a measured sweep at 4× the worst observed ratio.
+
+| call | statement |
+|---|---|
+| P1 | patched pipe page: 0 of 20,280 slider settings flag the exact Poiseuille profile (Node sweep of the page's own functions) |
+| P2 | patched pipe page: the largest tolerance anywhere on the sliders is below 1% of the smallest tampered residual (G ≥ 0.2), so dropping the viscous term still goes red |
+| P3 | patched pipe page loads with its self-check LIT; clicking the tamper button turns the witness red (headless browser) |
+| P4 | patched Millikan page loads LIT and its fact line now reports the slip factor 1.0855 and the corrected speed 117.7 µm/s |
+| P5 known-bad | a Millikan copy whose fact expects C = 1.10 fails visibly |
+| P6 | the Millikan page's in-page seal still recomputes (LIT line says "seal recomputed"); name, slug and blurb are untouched in both diffs |
+| P7 | pushing needs write access to ud0 and mayhem. If it's granted, push; if not, deliver both patched pages as files |
+
+**Price:** no VM; Node sweeps and two headless reruns.
