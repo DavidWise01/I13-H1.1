@@ -52,3 +52,19 @@ Then `diag.i13`, one program for all four steps: DIS at the five states, the per
 **Sealing, disclosed.** One seal program over the 12 evidence files exceeded the VM's 8M-step cap, because each stage output holds about 54 KB of printed values. The program crashed before writing anything (SEAL.md was unchanged). The files were then sealed in four batches, S337–S354, each with its own chain re-run and tamper test.
 
 Bound: FR1–FR25, links R1L–R3L. RULEBOOK v0+102.
+
+## v0+1 · 2026-12-10 · automatic seal batching, then close. Pre-registration (before any change)
+
+**Change.** New `machina/seal_batch.py`, with `checksums(paths, limit=200_000)`. It groups files so that each I-13 checksum program carries at most `limit` bytes (a single larger file goes alone), runs `seal_check.py` once per group, and returns every file's checksum. `close_thread.py` v1 calls it instead of building one program.
+
+**Why 200 KB.** Byte literals cost about 20 VM steps each plus the checksum work, and the cap is 8M steps per program. The four manual batches that passed held at most about 220 KB. 200 KB leaves headroom. This is a measured bound, not a derived one, so it stays a parameter.
+
+**Calls.**
+- G1: batched checksums of temporary copies of this thread's 12 sealed evidence files (st2A … st5B, kb_dt02, diag, and the chain outputs sealed with them) equal the 18 values already recorded at S337–S354, row for row, for every file both sets cover (the comparison is by file content).
+- G2 (known-bad): the same files in one program (`limit = ∞`) still fail with `E0502 … exceeded 8000000 steps`. That shows the batching, not a changed checker, is what fixes it.
+- G3: close fine_run with its standard closing block through the door: 1 triggered, 1 passed; 9 of 9 closed threads pass the gate.
+- G4: fine_run's stamps line reads its bound page as it stands at closing (G1 and G2 add rows), with 0 DEAD and so no reason lines.
+
+**prior.py "seal batch":** 0 hits.
+
+**Price:** G1 is about 4 seal programs (the same work as the manual batches, about 5M steps in total). G2 runs to the 8M cap. No physics programs. About 14 calls.
