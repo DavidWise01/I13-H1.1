@@ -708,3 +708,15 @@ Bound: NR79–NR86, links N39–N41, seals S181–S186. RULEBOOK v0+72.
 | F4 | the patched live `index.html` loads headless with no page errors and shows "THE INDEX 5,233 SPHERES" |
 
 **Price:** no VM; scratch runs of `build.py` (about 2 s each), one pull request.
+
+### v0+11 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| F1 | live `index.html` diff is exactly one span, 4,180 → 5,233, equal to THE INDEX (NR87–NR89, N42) | LIT |
+| F2 | patched `build.py` output equals the unpatched output except that span (NR90) | LIT |
+| F3 known-bad | total line removed → exit 1, message, no `index.html` written (NR91, NR92) | LIT |
+| F4 | headless: no page errors, "THE INDEX 5,233 SPHERES", 8 key-row links (NR93) | LIT |
+| found | `build.py` writes 3 key-row links, the live page has 8: drift of 5 (NR94, N43) | LIT (reported, not fixed) |
+
+ud0 PR #4 (stacked on #3). Chain 94/94 rows, 44/44 links; tamper on FD_NEW refused (NR88, N42, N44). Seals S187–S189. RULEBOOK v0+73.

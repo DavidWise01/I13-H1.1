@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+10)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+11)",
  "rows": [
   "NR1",
   "NR2",
@@ -86,7 +86,15 @@
   "NR83",
   "NR84",
   "NR85",
-  "NR86"
+  "NR86",
+  "NR87",
+  "NR88",
+  "NR89",
+  "NR90",
+  "NR91",
+  "NR92",
+  "NR93",
+  "NR94"
  ],
  "sources": {
   "GX0": [
@@ -272,6 +280,18 @@
   "RT": [
    "../ns_review/register.out",
    "REG_TOTAL"
+  ],
+  "FDO": [
+   "../ns_review/frontdoor.out",
+   "FD_OLD"
+  ],
+  "BKL": [
+   "../ns_review/frontdoor.out",
+   "LIVE_KIX_LINKS"
+  ],
+  "BKB": [
+   "../ns_review/frontdoor.out",
+   "BUILD_KIX_LINKS"
   ]
  },
  "links": [
@@ -561,6 +581,27 @@
    "0",
    "0",
    "446 unregistered = 444 now registered + 2 without seals"
+  ],
+  [
+   "N42",
+   "V_NR88 - V_NR89",
+   "0",
+   "0",
+   "front door equals THE INDEX"
+  ],
+  [
+   "N43",
+   "X_BKL - X_BKB - V_NR94",
+   "0",
+   "0",
+   "drift = live links - build links"
+  ],
+  [
+   "N44",
+   "V_NR88 - X_FDO - 1053",
+   "0",
+   "0",
+   "the count moved by the 1,052 newly indexed pages + 1 the live page lagged"
   ]
  ]
 }

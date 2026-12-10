@@ -1,0 +1,13 @@
+// ns_review v0+11: front-door index count (tooling; scratch runs of build.py unpatched/patched/known-bad, diff of the live index.html, headless load)
+FD_SPANS_CHANGED = 1
+FD_OLD = 4180
+FD_NEW = 5233
+INDEX_TOTAL = 5233
+BUILD_LITERAL = 4176
+PATCHED_BUILD_EQ_EXCEPT_SPAN = 1
+KB_EXIT = 1
+KB_INDEX_WRITTEN = 0
+PAGE_ERRORS = 0
+LIVE_KIX_LINKS = 8
+BUILD_KIX_LINKS = 3
+BUILD_DRIFT_LINKS = 5

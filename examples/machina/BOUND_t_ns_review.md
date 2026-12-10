@@ -104,4 +104,12 @@ NR83 | ns_review v0+10 R3: World V pages still unregistered (no seal) | ../ns_re
 NR84 | ns_review v0+10 R4: Navier-Stokes pages now in THE INDEX, of 14 | ../ns_review/check_reg.out | STOKES_IN_INDEX | dg | 14 | LIT | ns_review v0+10
 NR85 | ns_review v0+10 R6: live item count of the rebuilt index, headless | ../ns_review/register.out | LIVE_ITEMS | dg | 5241 | LIT | ns_review v0+10
 NR86 | ns_review v0+10 R5: generator control still byte-exact after the new-room extension | ../ns_review/register.out | CONTROL_BYTE_EXACT | dg | 1 | LIT | ns_review v0+10
+NR87 | ns_review v0+11 F1: spans changed in the live front door | ../ns_review/frontdoor.out | FD_SPANS_CHANGED | dg | 1 | LIT | ns_review v0+11
+NR88 | ns_review v0+11 F1: front-door count after the edit | ../ns_review/frontdoor.out | FD_NEW | dg | 5233 | LIT | ns_review v0+11
+NR89 | ns_review v0+11 F1: THE INDEX total it must equal | ../ns_review/frontdoor.out | INDEX_TOTAL | dg | 5233 | LIT | ns_review v0+11
+NR90 | ns_review v0+11 F2: patched build.py equals the unpatched build except the one span | ../ns_review/frontdoor.out | PATCHED_BUILD_EQ_EXCEPT_SPAN | dg | 1 | LIT | ns_review v0+11
+NR91 | ns_review v0+11 F3 known-bad: exit code of build.py with the total line removed | ../ns_review/frontdoor.out | KB_EXIT | dg | 1 | LIT | ns_review v0+11
+NR92 | ns_review v0+11 F3 known-bad: index.html files written by the failing build | ../ns_review/frontdoor.out | KB_INDEX_WRITTEN | dg | 0 | LIT | ns_review v0+11
+NR93 | ns_review v0+11 F4: page errors on a headless load of the edited front door | ../ns_review/frontdoor.out | PAGE_ERRORS | dg | 0 | LIT | ns_review v0+11
+NR94 | ns_review v0+11 found while pricing: key-row links on the live page that build.py does not write | ../ns_review/frontdoor.out | BUILD_DRIFT_LINKS | dg | 5 | LIT | ns_review v0+11
 <!-- /ROWS -->

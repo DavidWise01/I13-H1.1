@@ -438,3 +438,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Register from the artifact's own proof, not from a summary of it.** Each new entry was built only from its seal, and only after the seal reproduced. A seal that fails is left out, not repaired.
 - **Match a file's exact formatting before rewriting it.** The register round-tripped byte for byte at indent 2 without ASCII escaping, so the diff shows only what was added.
 - **Disclose a check run before its pre-registration.** It becomes a control, not a prediction, and is stamped that way.
+
+## v0+73 (2026-12-10), from ns_review v0+11
+- **Before regenerating a page, check the generator still produces it.** Here `build.py` had drifted from the live front door by 5 links; a rebuild would have deleted them. Edit the live file and report the drift instead.
+- **A number copied from another page should be read from that page, and the build should stop if it can't be.** A missing source must fail loudly, never fall back to an old literal.

@@ -265,3 +265,8 @@ S184 | ../ns_review/w5_index_gen.py | ck | 329385968 | ns_review v0+10
 S185 | ../ns_review/chain_v10.out | ck | 795668673 | ns_review v0+10
 S186 | ../ns_review/chain_v10_kb.out | ck | 796422198 | ns_review v0+10
 <!-- /SEAL -->
+<!-- SEAL -->
+S187 | ../ns_review/frontdoor.out | ck | 5148673 | ns_review v0+11
+S188 | ../ns_review/chain_v11.out | ck | 918046506 | ns_review v0+11
+S189 | ../ns_review/chain_v11_kb.out | ck | 919670065 | ns_review v0+11
+<!-- /SEAL -->
