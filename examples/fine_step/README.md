@@ -120,3 +120,21 @@ Bound: FS1–FS15 (1 DEAD), links F1–F5, seals S275–S287. RULEBOOK v0+95.
 Bound: FS16–FS30 (1 DEAD), links F6–F10, seals S288–S298. RULEBOOK v0+96.
 
 *Correction to the paragraph above, appended:* "every one of them is a node where G0 = 0" was written **before it was measured**. Equal counts at both step sizes only show that each node's threshold G0/|R| is below 0.0166. A 41,755-step I-13 count then checked it against the stored arrays: **12 of 12** negatives sit on G0 = 0 nodes and **0** on G0 > 0 (FS31, FS32, link F11). So the claim holds, now by measurement.
+
+## v0+2 · 2026-12-10 · closing. Pre-registration
+
+**Test.**
+- Write the closing table: 2 blocks (v0 the full step, v0+1 the central control).
+- Sum the spend from both ledgers in I-13.
+- Check the table with `closing_check.py`, a small generic checker written this turn. It verifies that every DEAD row on a thread's bound page appears in the closing section as `- ID: reason`, with at least 20 characters of reason, and that every LIT/AMBER/DEAD count printed there matches the page.
+
+**Calls.**
+- K1: 32 rows, 30 LIT, 0 AMBER, 2 DEAD, and the table shows those counts.
+- K2: both DEAD rows (FS9, FS29) are listed with reasons.
+- K3: spend = 16,893,446 + 16,069,745 = **32,963,191**, summed in I-13.
+- K4 (known-bad): a copy of the README with FS29's reason line removed fails the checker (exit 1, naming FS29).
+- K5: the commit-time ledger check passes with both new ledgers (32 ledgers, 0 refused).
+
+**prior.py "closing table":** hits ns_review, upwind_order and ns_close. It's the house form.
+
+**Price:** one tiny I-13 sum (under 100 steps). About 10 calls.
