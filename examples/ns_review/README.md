@@ -819,3 +819,22 @@ ud0 PR #6 (on main). Chain 112/112 rows, 52/52 links; the tamper on OUTPUTS_MATC
 **Draft label, not pushed (the wording is the owner's):** the front door's `counts` line could read "2,049 SPHERES IN WORLD I · 64 DOMAINS · …", and its footer "64 domains · 2,049 World I spheres · …". That way the 5,233 on the index link reads as the all-worlds total.
 
 Chain 123/123 rows, 56/56 links; the tamper on CORPUS was refused (NR114, N53, N54). Seals S196–S198. RULEBOOK v0+76.
+
+## v0+15 · 2026-12-10 · THE INDEX's two "broken" entries. Pre-registration (after the source lookup; disclosed)
+
+**Disclosed deviation:** I traced both entries before writing this block. What I found changes the calls, so the lookup counts as context, not as a prediction.
+
+**Correction (first principles):** neither entry is broken.
+- **`-we-`** (SONNY 5) is a real sphere name. `world5/i13.json` registers slug and title "-we-", `world5/-we-.html` exists, and so does its seal `world5/seals/-we-.dlw`. My v0+14 "clean name" pattern `[a-z0-9][a-z0-9._-]*` was wrong to require a letter or digit first. **Retracted:** the claim in v0+14 that it is a broken entry.
+- **`../the-4096`** (THE FOLD) is deliberate. `world2/fold.json` gives the slug as `../the-4096`, so the generated link `world2/../the-4096.html` resolves to the root page `the-4096.html`, which exists. That is a cross-folder reference. "Fixing" it at the source would rewrite the owner's `fold.json` and move the link.
+
+**Decision:** no source edit. The right instrument is the one the v0+14 pattern stood in for, badly: **does every link in THE INDEX resolve to a page in the repo?**
+
+| call | statement |
+|---|---|
+| L1 | every THE INDEX link under `davidwise01.github.io/ud0/`, normalised (`..` resolved, `#` dropped), names a file in the `main` tree: 0 unresolved |
+| L2 | the two flagged entries resolve: `the-4096.html`, `world5/-we-.html` |
+| L3 known-bad | a scratch copy with a planted `world2/../x.html` entry gives exactly 1 unresolved, named |
+| L4 | the check runs from the tree listing alone (no page content fetched) and goes in ud0 as `_index_links_check.py`, one pull request |
+
+**Price:** no VM, nothing fetched, about 12 calls.
