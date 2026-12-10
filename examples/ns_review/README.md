@@ -802,3 +802,20 @@ ud0 PR #6 (on main). Chain 112/112 rows, 52/52 links; the tamper on OUTPUTS_MATC
 
 **Fix only if C1–C3 hold:** draft a label for the headline that says what each total counts. The wording is the owner's; I'll draft it and not push it unasked. If any call fails, report the mismatches by slug.
 **Price:** no VM, no fetch, about 12 calls.
+
+### v0+14 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| C1 | case-folded: 0 build slugs missing from THE INDEX (NR121). Exact case: 2, `Akasha` and `The-Garden`, case only (NR120); THE INDEX stores all 5,241 search strings in lowercase (NR122) | LIT (reading disclosed) |
+| C2 | THE CORPUS = the build's ALL, 2,049 = 2,049, the same set (NR113, NR114, N53) | LIT |
+| C3 | the rest: FOLD 2,048 + HALLWAY 0 + SONIA 53 + SONNY 5 1,083 = 3,184; with the 2,049, all five sections sum to 5,233; stewards 8 are separate (NR115–NR119, N54) | LIT |
+| C4 known-bad | one made-up slug → exactly 1 build-only slug (NR123, N55) | LIT |
+| seen | THE FOLD is 1 short of World I (N56), but they share only 131 slugs: different sets, the near-tie means nothing by itself. 2,048 = 2¹¹ | noted |
+| seen | one FOLD entry's search text begins `../the-4096` (a path, not a slug) | not measured |
+
+**So:** 2,049 is World I (THE CORPUS), the spheres `build.py` sorts into 64 domains. 5,233 is all five worlds. Both are right.
+
+**Draft label, not pushed (the wording is the owner's):** the front door's `counts` line could read "2,049 SPHERES IN WORLD I · 64 DOMAINS · …", and its footer "64 domains · 2,049 World I spheres · …". That way the 5,233 on the index link reads as the all-worlds total.
+
+Chain 123/123 rows, 56/56 links; the tamper on CORPUS was refused (NR114, N53, N54). Seals S196–S198. RULEBOOK v0+76.

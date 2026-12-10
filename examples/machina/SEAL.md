@@ -280,3 +280,8 @@ S193 | ../ns_review/keepers.out | ck | 5866780 | ns_review v0+13
 S194 | ../ns_review/chain_v13.out | ck | 220407881 | ns_review v0+13
 S195 | ../ns_review/chain_v13_kb.out | ck | 220710576 | ns_review v0+13
 <!-- /SEAL -->
+<!-- SEAL -->
+S196 | ../ns_review/counts.out | ck | 4943647 | ns_review v0+14
+S197 | ../ns_review/chain_v14.out | ck | 424785260 | ns_review v0+14
+S198 | ../ns_review/chain_v14_kb.out | ck | 426809613 | ns_review v0+14
+<!-- /SEAL -->

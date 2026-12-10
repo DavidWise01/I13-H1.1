@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+13)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+14)",
  "rows": [
   "NR1",
   "NR2",
@@ -112,7 +112,18 @@
   "NR109",
   "NR110",
   "NR111",
-  "NR112"
+  "NR112",
+  "NR113",
+  "NR114",
+  "NR115",
+  "NR116",
+  "NR117",
+  "NR118",
+  "NR119",
+  "NR120",
+  "NR121",
+  "NR122",
+  "NR123"
  ],
  "sources": {
   "GX0": [
@@ -676,6 +687,34 @@
    "0",
    "0",
    "published count = the count bound in v0+11"
+  ],
+  [
+   "N53",
+   "V_NR114 - V_NR113",
+   "0",
+   "0",
+   "C2: THE CORPUS is exactly the build's ALL"
+  ],
+  [
+   "N54",
+   "V_NR114 + V_NR115 + V_NR116 + V_NR117 + V_NR118 - V_NR89",
+   "0",
+   "0",
+   "C3: the five sections sum to THE INDEX total"
+  ],
+  [
+   "N55",
+   "V_NR123 - V_NR121 - 1",
+   "0",
+   "0",
+   "C4: the made-up slug is the only build-only slug"
+  ],
+  [
+   "N56",
+   "V_NR113 - V_NR115 - 1",
+   "0",
+   "0",
+   "seen: THE FOLD is one sphere short of World I"
   ]
  ]
 }

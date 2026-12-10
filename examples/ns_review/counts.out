@@ -1,0 +1,12 @@
+// ns_review v0+14: what 2,049 and 5,233 count (tooling; build.py on ud0 main stopped right after NS = len(ALL) to dump its slugs; the-index.html parsed by <h2> section and class="sph" data-s first word)
+ALL_SLUGS = 2049
+CORPUS = 2049
+FOLD = 2048
+HALLWAY = 0
+SONIA = 53
+SONNY5 = 1083
+STEWARDS = 8
+BUILD_ONLY_EXACT = 2
+BUILD_ONLY_FOLDED = 0
+UPPER_DATA_S = 0
+KB_BUILD_ONLY = 1

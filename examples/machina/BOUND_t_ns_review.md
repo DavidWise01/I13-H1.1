@@ -130,4 +130,15 @@ NR109 | ns_review v0+13 K3 known-bad: checker exit with one character changed in
 NR110 | ns_review v0+13 K3 known-bad: outputs still matching (one named page fails) | ../ns_review/keepers.out | K3_MATCH | dg | 66 | LIT | ns_review v0+13
 NR111 | ns_review v0+13 K4 known-bad: checker exit with a stray page in d/ | ../ns_review/keepers.out | ORPHAN_EXIT | dg | 1 | LIT | ns_review v0+13
 NR112 | ns_review v0+13 the published front door after the merges shows this INDEX count | ../ns_review/keepers.out | PAGES_INDEX_COUNT | dg | 5233 | LIT | ns_review v0+13
+NR113 | ns_review v0+14 build.py NS: slugs in ALL | ../ns_review/counts.out | ALL_SLUGS | dg | 2049 | LIT | ns_review v0+14
+NR114 | ns_review v0+14 THE INDEX section THE CORPUS (World I) spheres | ../ns_review/counts.out | CORPUS | dg | 2049 | LIT | ns_review v0+14
+NR115 | ns_review v0+14 THE INDEX section THE FOLD spheres | ../ns_review/counts.out | FOLD | dg | 2048 | LIT | ns_review v0+14
+NR116 | ns_review v0+14 THE INDEX section THE HALLWAY spheres (stewards excluded) | ../ns_review/counts.out | HALLWAY | dg | 0 | LIT | ns_review v0+14
+NR117 | ns_review v0+14 THE INDEX section SONIA spheres | ../ns_review/counts.out | SONIA | dg | 53 | LIT | ns_review v0+14
+NR118 | ns_review v0+14 THE INDEX section SONNY 5 spheres | ../ns_review/counts.out | SONNY5 | dg | 1083 | LIT | ns_review v0+14
+NR119 | ns_review v0+14 THE INDEX stewards | ../ns_review/counts.out | STEWARDS | dg | 8 | LIT | ns_review v0+14
+NR120 | ns_review v0+14 C1 exact case: build slugs not in THE INDEX (Akasha, The-Garden) | ../ns_review/counts.out | BUILD_ONLY_EXACT | dg | 2 | LIT | ns_review v0+14
+NR121 | ns_review v0+14 C1 case-folded: build slugs not in THE INDEX | ../ns_review/counts.out | BUILD_ONLY_FOLDED | dg | 0 | LIT | ns_review v0+14
+NR122 | ns_review v0+14 THE INDEX data-s strings with any uppercase | ../ns_review/counts.out | UPPER_DATA_S | dg | 0 | LIT | ns_review v0+14
+NR123 | ns_review v0+14 C4 known-bad: build-only slugs with one made-up slug added | ../ns_review/counts.out | KB_BUILD_ONLY | dg | 1 | LIT | ns_review v0+14
 <!-- /ROWS -->
