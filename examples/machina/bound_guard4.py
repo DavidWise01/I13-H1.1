@@ -2,7 +2,8 @@ r"""v0+34 incremental guard (v3 2026-12-09: all BOUND*.md pages; one-row forgery
  v4 2026-12-09: 5) HANDCOPY: a new/changed row whose evidence program types a 10+-digit decimal on a scalar line is refused unless DERIVED.md lists the row or the program (handcopy.py; GUARD_DERIVED overrides the page, for known-bads);
  6) every BOUND_t_<thread>.md needs specs/<thread>.json, and when the page or its spec changed, chain_tool must report every row and every link holding;
  7) the check files written for thread pages are removed;
- 8) (ns_close v0+2) ledger_guard.py: a ledger with a 'replayed' entry must carry "test": true). Against HEAD:
+ 8) (ns_close v0+2) ledger_guard.py: a ledger with a 'replayed' entry must carry "test": true;
+ 9) (close_audit v0+2) closing_gate.py --all: every closed thread passes closing_check.py). Against HEAD:
  1) BOUND.md checks in full (cheap, ~9k steps);
  2) seal rows (SEAL.md, SEAL_META.md) re-checked only where the row line or its file changed since HEAD;
  3) lint in full: no `ap` row except the frozen legacy R3 (which has its dg twin R3d);
@@ -82,6 +83,10 @@ for pg in sorted(_g.glob("BOUND_t_*.md")):
 o=sh("python3","ledger_guard.py")
 for l in o.splitlines():
     if l.startswith("// REFUSE"): fail.append("LEDGER: "+l[3:])
+# v4 (close_audit v0+2): 9) every closed thread (line-start '## Closing table') passes closing_check.py
+o=sh("python3","closing_gate.py","--all")
+for l in o.splitlines():
+    if l.startswith("// REFUSE"): fail.append("CLOSING: "+l[3:])
 # v4: 7) remove the check files written next to thread pages
 for x in _g.glob("BOUND_t_*_check2.*"): os.remove(x)
 print(f"GUARD4 {'FAIL' if fail else 'PASS'} | new/changed rows forged: {len(new)} | steps {steps}")

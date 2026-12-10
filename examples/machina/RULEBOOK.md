@@ -557,3 +557,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+99 (2026-12-10), from close_audit v0+1
 - **Never put a `#` comment mid-line, in any file.** This is the second time: the comment swallowed the statement after it (`sec = …`), and the check crashed on its first run. Comments go on their own line. Run the edited file once before anything depends on it.
 - **To standardise old records, append a restatement in the new form, with reasons quoted from the record's own lines.** Then prove two things: the quotes are verbatim (each source line existed before the turn), and the diff deleted nothing.
+
+## v0+100 (2026-12-10), from close_audit v0+2
+- **A trigger should match the structure the check reads, not a word that also appears in prose.** "Contains `## Closing table`" would have refused close_audit, an open thread whose pre-registration quotes the heading. A line that *starts* with the heading matched exactly the 7 closed threads.
+- **After editing the inspection itself, reseal before testing it.** `bound_guard4.py` seals its own file (SEAL_META M16), so the first planted run failed twice, and only one failure was the one under test. Run `reseal_meta.py`, then test, so the known-bad fails for one reason only.
+- **A direct inspection run costs more when the inspection file changed** (237,273 steps against 51,146): it re-checks its own seal. Price from a run with the same files changed.

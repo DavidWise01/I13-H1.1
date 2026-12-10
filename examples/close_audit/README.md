@@ -112,3 +112,19 @@ Spend: 0 machine steps. Bound: CA11–CA18, links A3L–A6L, seals S317–S323.
 **prior.py "thread closed":** many hits, all in the closing lines themselves. The door rule is new.
 
 **Price:** 2 direct guard runs at about 51k steps each (the matching run: close_audit… ns_close v0+3 H1/H2). No I-13 programs of my own. About 14 calls.
+
+### v0+2 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| D1 gate over every thread | 7 triggered, 7 passed, 0 refused; close_audit is not triggered (d1.out) | LIT |
+| D2 known-bad through the real hook | `git commit` with NR44's reason removed: exit 1, `REFUSE ns_review … MISSING reason for NR44`, HEAD unchanged (d2.out) | LIT |
+| D3 open thread at the door | close_audit's README staged, hook exit 0, `TRIGGERED = 0` (d3.out) | LIT |
+| D4 known-bad through the inspection's own copy | `GUARD4 FAIL`, one failure only: `CLOSING: REFUSE ns_review` (d4.out) | LIT |
+| D5 clean inspection | `GUARD4 PASS` (d5.out) | LIT |
+| price | **237,273** steps per direct run, not the 51k I copied from ns_close v0+3. Those runs had an unchanged `bound_guard4.py`; this one re-checks the inspection's own seal, because the inspection file itself changed | priced low, under the stop |
+
+**Disclosed:**
+- D4 was first run before `reseal_meta.py`, so it also failed on the inspection's own stale seal (M16). I resealed and re-ran it, and d4.out is the clean re-run: one failure, the closing one.
+- The gate reads each thread's working-tree README, not the staged copy. In every test above the two were identical. A commit that stages one version while the working tree holds another would be checked against the working tree. It's a known limit, not tested.
+- The ns_review README was restored from HEAD after D2 and D4; `git status` shows no change to it.

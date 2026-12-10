@@ -1,0 +1,9 @@
+// close_audit v0+2 D2: git commit with ns_review README staged, NR44 reason line removed
+// // REFUSE ns_review: closing table fails closing_check.py (MISSING reason for NR44)
+// TRIGGERED = 1
+// PASSED = 0
+// REFUSED = 1
+// closing_gate refused this commit
+COMMIT_EXIT = 1
+HEAD_UNCHANGED = 1
+NAMES_NS_REVIEW = 1

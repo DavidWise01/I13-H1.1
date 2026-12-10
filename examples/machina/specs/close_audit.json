@@ -1,5 +1,5 @@
 {
- "name": "close_audit thread (CA rows, v0 to v0+1)",
+ "name": "close_audit thread (CA rows, v0 to v0+2)",
  "rows": [
   "CA1",
   "CA2",
@@ -18,7 +18,18 @@
   "CA15",
   "CA16",
   "CA17",
-  "CA18"
+  "CA18",
+  "CA19",
+  "CA20",
+  "CA21",
+  "CA22",
+  "CA23",
+  "CA24",
+  "CA25",
+  "CA26",
+  "CA27",
+  "CA28",
+  "CA29"
  ],
  "sources": {
   "ALL": [
@@ -36,6 +47,10 @@
   "B5OF": [
    "../close_audit/b5.out",
    "B5_OF"
+  ],
+  "D5S": [
+   "../close_audit/d5.out",
+   "STEPS"
   ]
  },
  "links": [
@@ -80,6 +95,34 @@
    "0",
    "0",
    "removing one reason drops exactly one"
+  ],
+  [
+   "A7L",
+   "V_CA19 - V_CA20",
+   "0",
+   "0",
+   "every triggered thread passes"
+  ],
+  [
+   "A8L",
+   "V_CA19 - V_CA12",
+   "0",
+   "0",
+   "the gate triggers on exactly the 7 threads v0+1 made pass"
+  ],
+  [
+   "A9L",
+   "V_CA21 - V_CA22",
+   "0",
+   "0",
+   "the refused commit left HEAD where it was"
+  ],
+  [
+   "A10L",
+   "V_CA29 - X_D5S",
+   "0",
+   "0",
+   "planted and clean inspection runs cost the same"
   ]
  ]
 }

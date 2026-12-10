@@ -18,4 +18,15 @@ CA15 | close_audit v0+1 B4 known-bad NR44 reason removed: DEAD rows still listed
 CA16 | close_audit v0+1 B4 known-bad checker exit (must be 1) | ../close_audit/b4_kb.out | EXIT | dg | 1 | LIT | close_audit v0+1
 CA17 | close_audit v0+1 B5 appended reason lines equal to the extracted scan lines (of 21) | ../close_audit/b5.out | B5_VERBATIM | dg | 21 | LIT | close_audit v0+1
 CA18 | close_audit v0+1 B5 source lines present whole in the README before this turn (of 21) | ../close_audit/b5.out | B5_SOURCE_IN_HEAD | dg | 21 | LIT | close_audit v0+1
+CA19 | close_audit v0+2 D1 closed threads triggered by the line-start heading | ../close_audit/d1.out | TRIGGERED | dg | 7 | LIT | close_audit v0+2
+CA20 | close_audit v0+2 D1 closed threads passing at the gate | ../close_audit/d1.out | PASSED | dg | 7 | LIT | close_audit v0+2
+CA21 | close_audit v0+2 D2 real git commit exit with NR44 reason removed (must be 1) | ../close_audit/d2.out | COMMIT_EXIT | dg | 1 | LIT | close_audit v0+2
+CA22 | close_audit v0+2 D2 HEAD unchanged after the refused commit | ../close_audit/d2.out | HEAD_UNCHANGED | dg | 1 | LIT | close_audit v0+2
+CA23 | close_audit v0+2 D2 refusal names ns_review | ../close_audit/d2.out | NAMES_NS_REVIEW | dg | 1 | LIT | close_audit v0+2
+CA24 | close_audit v0+2 D3 open close_audit README staged: threads triggered (must be 0) | ../close_audit/d3.out | TRIGGERED | dg | 0 | LIT | close_audit v0+2
+CA25 | close_audit v0+2 D3 hook exit with an open thread staged (must be 0) | ../close_audit/d3.out | HOOK_EXIT | dg | 0 | LIT | close_audit v0+2
+CA26 | close_audit v0+2 D4 inspection CLOSING refusal lines for ns_review | ../close_audit/d4.out | CLOSING_LINES | dg | 1 | LIT | close_audit v0+2
+CA27 | close_audit v0+2 D4 inspection failures other than the closing one (must be 0) | ../close_audit/d4.out | OTHER_FAIL_LINES | dg | 0 | LIT | close_audit v0+2
+CA28 | close_audit v0+2 D5 clean inspection exit (must be 0) | ../close_audit/d5.out | GUARD4_EXIT | dg | 0 | LIT | close_audit v0+2
+CA29 | close_audit v0+2 direct inspection steps (called about 51k from ns_close v0+3) | ../close_audit/d4.out | STEPS | dg | 237273 | LIT | close_audit v0+2
 <!-- /ROWS -->

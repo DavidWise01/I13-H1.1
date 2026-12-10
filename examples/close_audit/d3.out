@@ -1,0 +1,6 @@
+// close_audit v0+2 D3: the real pre-commit hook script with only close_audit/README.md staged
+// TRIGGERED = 0
+// PASSED = 0
+// REFUSED = 0
+HOOK_EXIT = 0
+TRIGGERED = 0

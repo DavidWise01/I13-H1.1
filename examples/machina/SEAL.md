@@ -458,3 +458,12 @@ S321 | ../close_audit/b5.out | ck | 2066543 | close_audit v0+1
 S322 | ../close_audit/chain_v1.out | ck | 21696425 | close_audit v0+1
 S323 | ../close_audit/chain_v1_kb.out | ck | 21779959 | close_audit v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S324 | ../close_audit/d1.out | ck | 59610 | close_audit v0+2
+S325 | ../close_audit/d2.out | ck | 3696439 | close_audit v0+2
+S326 | ../close_audit/d3.out | ck | 980005 | close_audit v0+2
+S327 | ../close_audit/d4.out | ck | 4921166 | close_audit v0+2
+S328 | ../close_audit/d5.out | ck | 1089208 | close_audit v0+2
+S329 | ../close_audit/chain_v2.out | ck | 53300621 | close_audit v0+2
+S330 | ../close_audit/chain_v2_kb.out | ck | 53299266 | close_audit v0+2
+<!-- /SEAL -->

@@ -1,0 +1,5 @@
+// close_audit v0+2 D5: bound_guard4.py after restoring ns_review README
+// GUARD4 PASS | new/changed rows forged: 0 | steps 237273
+// EXIT = 0
+GUARD4_EXIT = 0
+STEPS = 237273
