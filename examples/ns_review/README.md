@@ -685,3 +685,26 @@ The register now holds 1,083 spheres in 7 rooms; THE INDEX lists all of them; th
 **The v0 index-lag row is now closed, pending the owner's merge of #2 and #3.**
 
 Bound: NR79–NR86, links N39–N41, seals S181–S186. RULEBOOK v0+72.
+
+## v0+11 · 2026-12-10 · the front door's index count. Pre-registration (with what pricing found)
+
+**Found while pricing (a scratch run of the committed `build.py`, disclosed):** `build.py` no longer reproduces the live front door.
+
+- The live `index.html` says "THE INDEX **4,180** SPHERES"; `build.py` writes 4,176; THE INDEX itself says 4,181.
+- The live page also has **5 more links** in its key row (THE VOLUME, THE i13 CONSTELLATION, THE LOOM, THE SUGGESTION BOX, AGENT GROUNDING) and a chain head that `build.py` doesn't produce.
+- So the live front door is maintained outside `build.py`. **Rerunning `build.py` would silently drop those 5 links.**
+
+**Decision.**
+
+- Edit the live `index.html` directly, changing **only** the count span, set to THE INDEX's own total. The branch is stacked on ud0 #3, so it reads 5,233.
+- Change `build.py` so that span is computed from `the-index.html` (fail-loud if it can't be read) instead of a literal.
+- Do **not** run `build.py` against the repo. Its drift from the live page is reported for the owner.
+
+| call | statement |
+|---|---|
+| F1 | the live `index.html` diff is exactly one span: `4,180 SPHERES` → `5,233 SPHERES` |
+| F2 | in a scratch folder, the patched `build.py` writes a front door identical to the unpatched one except that span (4,176 → THE INDEX's total) |
+| F3 known-bad | with the total line removed from a scratch `the-index.html`, the patched `build.py` exits non-zero with a message and writes no `index.html` |
+| F4 | the patched live `index.html` loads headless with no page errors and shows "THE INDEX 5,233 SPHERES" |
+
+**Price:** no VM; scratch runs of `build.py` (about 2 s each), one pull request.
