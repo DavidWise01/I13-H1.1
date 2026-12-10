@@ -1,0 +1,66 @@
+{
+ "name": "step_edge thread (SE rows, v0)",
+ "rows": [
+  "SE1",
+  "SE2",
+  "SE3",
+  "SE4",
+  "SE5",
+  "SE6",
+  "SE7",
+  "SE8",
+  "SE9",
+  "SE10",
+  "SE11",
+  "SE12",
+  "SE13",
+  "SE14"
+ ],
+ "sources": {
+  "FBHI": [
+   "../faster_step/fsB_hi.out",
+   "MARG"
+  ],
+  "HD8A": [
+   "../headroom/hr_7.out",
+   "LS_8A"
+  ]
+ },
+ "links": [
+  [
+   "E1L",
+   "V_SE10 - X_FBHI",
+   "0",
+   "0",
+   "known-bad: scan-free stage B reproduces faster_step c = 1.05 MARG exactly"
+  ],
+  [
+   "E2L",
+   "V_SE11 - X_HD8A",
+   "0",
+   "0",
+   "lambda*(8A) in-program = headroom HD13"
+  ],
+  [
+   "E3L",
+   "V_SE12 - X_HD8A",
+   "0",
+   "0",
+   "likewise at c = 1.5"
+  ],
+  [
+   "E4L",
+   "V_SE1 - 1.25 * V_SE11",
+   "0",
+   "0.000000000001",
+   "c = 1.25 used"
+  ],
+  [
+   "E5L",
+   "V_SE4 - 1.5 * V_SE12",
+   "0",
+   "0.000000000001",
+   "c = 1.5 used"
+  ]
+ ]
+}

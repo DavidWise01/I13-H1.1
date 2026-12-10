@@ -22,3 +22,30 @@ Opened 2026-12-10 from faster_step v0: at c = 0.95 and 1.05 of λ\*(8A) the seco
 | E4 known-bad | the new stage-B path on faster_step's c = 1.05 inputs | NNEG 0, NMIN 0, MARG −5.9441940480518065, exactly |
 
 Price: 2 steps × 13.7M + known-bad 4.3M + 1 bisection step 13.7M ≈ 45.4M. Ledger stop 48M, guard 1M.
+
+### v0 results · 2026-12-10
+
+| c (λ = c·7.5787) | 0.95 (7.20) | 1.05 (7.96) | 1.25 (9.47) | 1.5 (11.37) |
+|---|---|---|---|---|
+| stage A: negatives in X1 | 0 | 3 | **18** | **30** |
+| stage A: most negative G | 0 | −0.00062 | −0.0037 | **−0.0115** |
+| **final X_next: negatives** | 0 | 0 | **0** | **0** |
+
+(0.95 and 1.05 are faster_step v0's; 1.25 and 1.5 are new.)
+
+| call | measured | stamp |
+|---|---|---|
+| E1 final at c = 1.25: 0 negatives | 0 (SE3), while stage A had 18 (SE2) | LIT |
+| E2 final at c = 1.5: ≥ 1 negative | **0** (SE7), while stage A had 30, down to −0.0115 (SE5, SE6) | DEAD |
+| E3 bracket width ≤ 0.25·λ\* | no bracket: 1.5 is clean, so the rule's third branch applies, "edge above 11.4×", and I stopped (SE7) | DEAD |
+| E4 known-bad: scan-free stage B on faster_step's 1.05 inputs | NNEG 0, NMIN 0, MARG −5.9441940480518065, exactly (SE8–SE10, link E1L) | LIT |
+
+- SE7: E2 final X_next at c = 1.5 has ≥ 1 negative: 0. The averaged step stayed clean although stage A had 30 negatives; so E3 has no bracket either — DEAD
+
+**What it means:**
+- **The real step's edge is above 11.4 times the run's speed,** 1.5 times the frozen per-stage headroom. I stopped there by the rule fixed before running, with 16M of the 48M budget unspent.
+- **Stage A's damage grows fast** (0 → 3 → 18 → 30 negatives; the minimum −0.0006 → −0.0115), **and the average still clears all of it.** Where stage A dips, the clean old state X plus the second Euler stage brings the final value back above zero.
+- I called the spill at 1.5 by extrapolating from stage B's falling headroom (0.90 → 0.65). The averaging was stronger than that suggested. Two calls DEAD.
+- Frozen-state caveat still applies to the starting point: one step from the 8A state, not a sustained faster run.
+
+Bound: SE1–SE14 (1 DEAD), links E1L–E5L, seals S440–S450 (both halves of each ψ solve sealed this time). Spend: 31,628,856 I-13 steps (se_ledger.json; stop 48M; every run 0.98–1.00× its projection).

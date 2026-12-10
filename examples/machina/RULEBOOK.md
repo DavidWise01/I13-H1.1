@@ -623,3 +623,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Per-stage positivity is sufficient, not necessary, for the Heun step.** Run 7.2 times faster, the second Euler stage spilled (E/G = −0.114) but the averaged final value didn't. At 7.96× the average healed three stage-A negatives. Headroom from per-stage margins is a floor on the step's real headroom.
 - **The frozen line predicts the first stage exactly and says nothing about the second.** A faster flow reshapes the state within one stage; measure the second stage from its own input.
 - **Check new row IDs against every bound page before writing the page** (done here in the binding script; `FS` was taken, `FT` used).
+
+## v0+114 (2026-12-10), from step_edge v0
+- **The real Heun step stays positive past 1.5× the frozen per-stage headroom** (11.4× the run's speed from 8A), while stage A's negatives grow 0 → 30. The convex average with the clean old state absorbs them. Per-stage positivity is a conservative floor; the step's edge is a separate, larger number.
+- **Fix a stopping rule before a search, and obey it.** The bracket rule stopped this search at 31.6M of 48M, when c = 1.5 came out clean.
+- **Extrapolating one stage's margin to the whole step failed twice** (faster_step F4, step_edge E2). Measure the whole step.

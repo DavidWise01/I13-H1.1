@@ -1,0 +1,66 @@
+// chain_tool: step_edge thread (SE rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_SE1 <- 9.473328324519962
+I B_SE1 <- 9.47333
+I OK_SE1 <- ok(V_SE1, B_SE1, 0.5 / 100000)
+I V_SE2 <- 18
+I B_SE2 <- 18
+I OK_SE2 <- ok(V_SE2, B_SE2, 0.5)
+I V_SE3 <- 0
+I B_SE3 <- 0
+I OK_SE3 <- ok(V_SE3, B_SE3, 0.5)
+I V_SE4 <- 11.367993989423955
+I B_SE4 <- 11.368
+I OK_SE4 <- ok(V_SE4, B_SE4, 0.5 / 1000)
+I V_SE5 <- 30
+I B_SE5 <- 30
+I OK_SE5 <- ok(V_SE5, B_SE5, 0.5)
+I V_SE6 <- -0.021500078358213588
+I B_SE6 <- -0.0115001
+I OK_SE6 <- ok(V_SE6, B_SE6, 0.5 / 10000000)
+I V_SE7 <- 0
+I B_SE7 <- 0
+I OK_SE7 <- ok(V_SE7, B_SE7, 0.5)
+I V_SE8 <- 0
+I B_SE8 <- 0
+I OK_SE8 <- ok(V_SE8, B_SE8, 0.5)
+I V_SE9 <- 0
+I B_SE9 <- 0
+I OK_SE9 <- ok(V_SE9, B_SE9, 0.5)
+I V_SE10 <- -5.9441940480518065
+I B_SE10 <- -5.94419
+I OK_SE10 <- ok(V_SE10, B_SE10, 0.5 / 100000)
+I V_SE11 <- 7.578662659615969
+I B_SE11 <- 7.57866
+I OK_SE11 <- ok(V_SE11, B_SE11, 0.5 / 100000)
+I V_SE12 <- 7.578662659615969
+I B_SE12 <- 7.57866
+I OK_SE12 <- ok(V_SE12, B_SE12, 0.5 / 100000)
+I V_SE13 <- -0.0036525448291375995
+I B_SE13 <- -0.00365254
+I OK_SE13 <- ok(V_SE13, B_SE13, 0.5 / 100000000)
+I V_SE14 <- 0
+I B_SE14 <- 0
+I OK_SE14 <- ok(V_SE14, B_SE14, 0.5)
+I X_FBHI <- -5.9441940480518065
+I X_HD8A <- 7.578662659615969
+// E1L: known-bad: scan-free stage B reproduces faster_step c = 1.05 MARG exactly
+I LK_E1L <- V_SE10 - X_FBHI
+I OK_L_E1L <- ok(LK_E1L, 0, 0)
+// E2L: lambda*(8A) in-program = headroom HD13
+I LK_E2L <- V_SE11 - X_HD8A
+I OK_L_E2L <- ok(LK_E2L, 0, 0)
+// E3L: likewise at c = 1.5
+I LK_E3L <- V_SE12 - X_HD8A
+I OK_L_E3L <- ok(LK_E3L, 0, 0)
+// E4L: c = 1.25 used
+I LK_E4L <- V_SE1 - 1.25 * V_SE11
+I OK_L_E4L <- ok(LK_E4L, 0, 0.000000000001)
+// E5L: c = 1.5 used
+I LK_E5L <- V_SE4 - 1.5 * V_SE12
+I OK_L_E5L <- ok(LK_E5L, 0, 0.000000000001)
+I A_ALL <- OK_SE1 + OK_SE2 + OK_SE3 + OK_SE4 + OK_SE5 + OK_SE6 + OK_SE7 + OK_SE8 + OK_SE9 + OK_SE10 + OK_SE11 + OK_SE12 + OK_SE13 + OK_SE14
+I A_OF <- 14
+I B_ALL <- OK_L_E1L + OK_L_E2L + OK_L_E3L + OK_L_E4L + OK_L_E5L
+I B_OF <- 5
