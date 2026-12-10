@@ -64,3 +64,20 @@ Price: 7 programs of 2 stages (sk scans used about 1.1M steps per stage; adding 
 Bound: VM1–VM80 (1 DEAD), links V1L–V3L, seals S411–S421. Spend: 17,023,060 I-13 steps (vm_ledger.json; stop 40M; calibration ran at 0.55×, every program under its projection).
 
 *Appended after the first commit was refused:* the full inspection refused 77 rows. Their programs (vm_1..7.i13) pass the stored stage values inline in the scan call, which the hand-copy rule reads as typed decimals. A meta seal was also stale, because I edited DERIVED.md after resealing. The programs are now listed by name in DERIVED.md (copied by script from ../driven/step*.json), the meta seals were recomputed, and the inspection passes with 80 rows forged, all caught.
+
+## Closing table · value_margin · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | is there a positivity margin that sees flatness? | yes: E/G of each Euler stage, predicted before stepping. It stays 0.776–0.892 and rises over the 14 stages while the coefficient margin falls to −0.0106; it reproduces stored stages to 1.1e-16; known-bad −0.137. Its worst node is low in the ring (j = 8–9), not at the support edge | 79 LIT, 1 DEAD |
+
+**Stamps:** 80 rows, 79 LIT, 0 AMBER, 1 DEAD
+
+**The DEAD row, its reason quoted from the v0 results:**
+- VM71: V4 VM minimum at the support edge at ≥ 10 of 14 stages: 2 of 14. The minimum sits in the lower part of the ring (j = 8–9, i = 1–3), where the axial upwind neighbour holds 17–36% of G. That's steep but not empty, so the edge reading was wrong — DEAD
+
+**Spend:** 17,023,060 I-13 steps (vm_ledger.json; stop 40M). Commit-time inspections are in no ledger.
+
+**What the board can't see:** how far the value margin is from a real negative in speed (answered in headroom); a full step rather than a single Euler stage (answered in faster_step and step_edge); other forcings and grids.
+
+Bound: VM1–VM80, links V1L–V3L. RULEBOOK v0+111.

@@ -56,3 +56,20 @@ Price per c: stage A with an hscan about 5.7M, ψ 3.7M, stage B with an hscan ab
 - My guess F3 held: the reshaped state can't take a second stage at that speed. My follow-on F4, that the step would therefore spill, was wrong.
 
 Bound: FT1–FT15 (1 DEAD), links T1L–T4L, seals S432–S439. The new IDs were checked free on every bound page before the page was written. Spend: 29,953,330 I-13 steps (fs_ledger.json; stop 36M; every run at 0.96–1.00× its projection). The ψ solves' first halves (p_*_fwd.out) were not sealed; their second halves were.
+
+## Closing table · faster_step · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a genuinely faster step spill before the frozen headroom? | stage A matches the frozen line exactly (0 negatives at 0.95·λ\*, 3 at 1.05); stage B's own headroom falls to 0.899 and 0.647, so its Euler stage spills; the averaged final value has 0 negatives at both speeds | 14 LIT, 1 DEAD |
+
+**Stamps:** 15 rows, 14 LIT, 0 AMBER, 1 DEAD
+
+**The DEAD row, its reason quoted from the v0 results:**
+- FT8: F4 final X_next at c = 0.95 has ≥ 1 negative: 0. Heun's final value is ½·X + ½·E(X1), and the clean first-stage state outweighs the stage-B dip — DEAD
+
+**Spend:** 29,953,330 I-13 steps (fs_ledger.json; stop 36M). Commit-time inspections are in no ledger.
+
+**What the board can't see:** the step's actual edge (pursued in step_edge); more than one step at the faster speed; starting states other than 8A.
+
+Bound: FT1–FT15, links T1L–T4L. RULEBOOK v0+113.

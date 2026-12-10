@@ -73,3 +73,36 @@ Bound: SE1–SE14 (1 DEAD), links E1L–E5L, seals S440–S450 (both halves of e
 | Z4 known-bad | value_margin's stamps line claiming 80 LIT, in a copy | fails on counts |
 
 Price: 0 machine programs; one seal program for the evidence; the commit inspection.
+
+### v0+1 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| Z1 closing_check on each of the four | 4 of 4 pass (z1_*.out) | LIT |
+| Z2 closing_gate --all | **15 triggered, 15 passed** (z2.out), the 11 listed plus these 4 | LIT |
+| Z3 known-bad: SE7's reason removed | fails, `// MISSING reason for SE7` (z3_kb.out) | LIT |
+| Z4 known-bad: stamps line claims 80 LIT | fails, COUNTS_MATCH = 0 (z4_kb.out) | LIT |
+
+## Closing table · step_edge · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | where does the real step's final answer first go negative? | not by 11.37× the run's speed: final negatives 0 at 9.47× and 11.37× while stage A's grow to 18 and 30; stopped by the pre-registered rule with the edge above 11.4×; known-bad exact | 13 LIT, 1 DEAD |
+| v0+1 | close the four positivity threads | closing blocks for value_margin, headroom, faster_step and step_edge; checks in the files below | evidence files only |
+
+**Stamps:** 14 rows, 13 LIT, 0 AMBER, 1 DEAD
+
+**The DEAD row, its reason quoted from the v0 results:**
+- SE7: E2 final X_next at c = 1.5 has ≥ 1 negative: 0. The averaged step stayed clean although stage A had 30 negatives; so E3 has no bracket either — DEAD
+
+**Spend:** 31,628,856 I-13 steps (se_ledger.json; stop 48M, stopped by rule). v0+1 spent 0 machine steps on its checks. Commit-time inspections are in no ledger.
+
+**What the board can't see:** the edge itself (above 11.4×; about 27M for two more speeds would bound it); a sustained faster run over many steps; any start other than 8A.
+
+Bound: SE1–SE14, links E1L–E5L. RULEBOOK v0+114.
+
+*Closing checks* (evidence files, not bound rows):
+- `z1_<thread>.out`: closing_check.py on each of the four threads;
+- `z2.out`: closing_gate.py --all;
+- `z3_kb.out`: step_edge's block with SE7's reason removed, in a copy;
+- `z4_kb.out`: value_margin's stamps line claiming 80 LIT, in a copy.

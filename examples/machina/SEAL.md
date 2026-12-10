@@ -623,3 +623,12 @@ S448 | ../step_edge/p_c150_inv.out | ck | 816810810 | step_edge v0
 S449 | ../step_edge/chain_v0.out | ck | 22539321 | step_edge v0
 S450 | ../step_edge/chain_v0_kb.out | ck | 22488630 | step_edge v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S451 | ../step_edge/z1_value_margin.out | ck | 246640 | step_edge v0+1
+S452 | ../step_edge/z1_headroom.out | ck | 246382 | step_edge v0+1
+S453 | ../step_edge/z1_faster_step.out | ck | 246437 | step_edge v0+1
+S454 | ../step_edge/z1_step_edge.out | ck | 246410 | step_edge v0+1
+S455 | ../step_edge/z2.out | ck | 43165 | step_edge v0+1
+S456 | ../step_edge/z3_kb.out | ck | 412080 | step_edge v0+1
+S457 | ../step_edge/z4_kb.out | ck | 246570 | step_edge v0+1
+<!-- /SEAL -->

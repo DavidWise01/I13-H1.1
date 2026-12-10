@@ -628,3 +628,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The real Heun step stays positive past 1.5× the frozen per-stage headroom** (11.4× the run's speed from 8A), while stage A's negatives grow 0 → 30. The convex average with the clean old state absorbs them. Per-stage positivity is a conservative floor; the step's edge is a separate, larger number.
 - **Fix a stopping rule before a search, and obey it.** The bracket rule stopped this search at 31.6M of 48M, when c = 1.5 came out clean.
 - **Extrapolating one stage's margin to the whole step failed twice** (faster_step F4, step_edge E2). Measure the whole step.
+
+## v0+115 (2026-12-10), from step_edge v0+1
+- **Four positivity threads closed** (value_margin, headroom, faster_step, step_edge): 15 of 15 threads pass the gate. The listing came before the number this time, and the number held.
+- **The positivity line, in one sentence:** the coefficient margin goes negative at the run's own speed; the value margin never drops below 0.776; the frozen per-stage headroom is 4.3–8.2×; and the real step from 8A stays clean past 11.4×. Each is a floor on the next.

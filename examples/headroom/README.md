@@ -54,3 +54,17 @@ Price: value_margin's scans measured 0.82–1.39M steps per stage. I project 1.5
 Bound: HD1–HD61 (0 DEAD), links H1L–H16L, seals S422–S431. Spend: 23,649,674 I-13 steps (hr_ledger.json; stop 30M; calibration 1.09×, every run under 1.5×).
 
 *Disclosed before commit:* the first inspection (run by hand) refused the rows as HR1–HR61, because those IDs already exist on BOUND.md. They were renamed HD1–HD61 throughout, and the two chain seals were dropped and recomputed (S430–S431). The second inspection passed: 61 rows forged, all caught. No commit was refused.
+
+## Closing table · headroom · 2026-12-10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | how many times faster before the first real negative? | for a frozen state the minmod Euler stage is exactly linear in the speed scale. λ\* = 4.29 → 8.22 over the 14 stages, rising, against the coefficient margin's ≈ 1; a 1% bracket at 8B flips 0 → 1 negative at the predicted node (5,9) | 61 LIT |
+
+**Stamps:** 61 rows, 61 LIT, 0 AMBER, 0 DEAD
+
+**Spend:** 23,649,674 I-13 steps (hr_ledger.json; stop 30M). Commit-time inspections are in no ledger.
+
+**What the board can't see:** what a truly faster flow does to its own state (faster_step showed the second stage can spill while the step doesn't); the step's real edge (step_edge: above 11.4× from 8A).
+
+Bound: HD1–HD61, links H1L–H16L. RULEBOOK v0+112.
