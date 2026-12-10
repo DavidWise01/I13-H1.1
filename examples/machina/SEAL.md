@@ -257,3 +257,11 @@ S178 | ../ns_review/w5_index_gen.py | ck | 190190675 | ns_review v0+9
 S179 | ../ns_review/chain_v9.out | ck | 687051527 | ns_review v0+9
 S180 | ../ns_review/chain_v9_kb.out | ck | 687753068 | ns_review v0+9
 <!-- /SEAL -->
+<!-- SEAL -->
+S181 | ../ns_review/register.out | ck | 6091428 | ns_review v0+10
+S182 | ../ns_review/check_reg.out | ck | 4667318 | ns_review v0+10
+S183 | ../ns_review/w5_register_seals.py | ck | 162080862 | ns_review v0+10
+S184 | ../ns_review/w5_index_gen.py | ck | 329385968 | ns_review v0+10
+S185 | ../ns_review/chain_v10.out | ck | 795668673 | ns_review v0+10
+S186 | ../ns_review/chain_v10_kb.out | ck | 796422198 | ns_review v0+10
+<!-- /SEAL -->

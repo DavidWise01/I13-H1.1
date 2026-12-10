@@ -1,0 +1,13 @@
+// ns_review v0+10: seal registration and index rebuild checks (tooling; seal check and known-bad run by _w5_register_seals.py, control by _w5_index_gen.py, checker, headless load)
+SEALS_REPRODUCED = 444
+KB_TAMPERED_EXCLUDED = 1
+EXISTING_UNCHANGED = 639
+REG_TOTAL = 1083
+REG_UNLISTED = 0
+STRAYS = 0
+UNREGISTERED = 2
+STOKES_INDEXED = 14
+LIVE_ITEMS = 5241
+PAGE_ERRORS = 0
+SEARCH_WATER_RING = 1
+CONTROL_BYTE_EXACT = 1

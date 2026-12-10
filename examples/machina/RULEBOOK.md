@@ -433,3 +433,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+71 (2026-12-10), from ns_review v0+9
 - **Before regenerating someone's page, make the generator reproduce the current page byte for byte from the old inputs.** Here 31 register entries gave the old index exactly. Only then is the rebuild a change of data, not of format.
 - **Never hard-code a total that the change itself moves.** The first generator shifted "4,181" literally, so a second run would have left the totals stale. Shift the current value, and test that a rerun is idempotent.
+
+## v0+72 (2026-12-10), from ns_review v0+10
+- **Register from the artifact's own proof, not from a summary of it.** Each new entry was built only from its seal, and only after the seal reproduced. A seal that fails is left out, not repaired.
+- **Match a file's exact formatting before rewriting it.** The register round-tripped byte for byte at indent 2 without ASCII escaping, so the diff shows only what was added.
+- **Disclose a check run before its pre-registration.** It becomes a control, not a prediction, and is stamped that way.

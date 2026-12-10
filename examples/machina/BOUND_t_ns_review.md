@@ -95,3 +95,13 @@ NR76 | ns_review v0+9 X4: live item count of the old index, headless | ../ns_rev
 NR77 | ns_review v0+9 X5: World V pages still outside the register (unchanged) | ../ns_review/check_rebuilt.out | PAGES_NOT_IN_REG | dg | 446 | LIT | ns_review v0+9
 NR78 | ns_review v0+9: rerun of the generator on the rebuilt index changes nothing | ../ns_review/rebuild.out | RERUN_IDEMPOTENT | dg | 1 | LIT | ns_review v0+9
 <!-- /ROWS -->
+<!-- ROWS -->
+NR79 | ns_review v0+10 R1 control: World V seals that reproduce as sha256 of name, slug and blurb, of 444 (run before the block, disclosed) | ../ns_review/register.out | SEALS_REPRODUCED | dg | 444 | LIT | ns_review v0+10
+NR80 | ns_review v0+10 R2 known-bad: tampered seals excluded by the registration script | ../ns_review/register.out | KB_TAMPERED_EXCLUDED | dg | 1 | LIT | ns_review v0+10
+NR81 | ns_review v0+10 R7: existing register entries unchanged field by field, of 639 | ../ns_review/register.out | EXISTING_UNCHANGED | dg | 639 | LIT | ns_review v0+10
+NR82 | ns_review v0+10 R3: registered but unlisted after the rebuild (checker) | ../ns_review/check_reg.out | REG_UNLISTED | dg | 0 | LIT | ns_review v0+10
+NR83 | ns_review v0+10 R3: World V pages still unregistered (no seal) | ../ns_review/check_reg.out | PAGES_NOT_IN_REG | dg | 2 | LIT | ns_review v0+10
+NR84 | ns_review v0+10 R4: Navier-Stokes pages now in THE INDEX, of 14 | ../ns_review/check_reg.out | STOKES_IN_INDEX | dg | 14 | LIT | ns_review v0+10
+NR85 | ns_review v0+10 R6: live item count of the rebuilt index, headless | ../ns_review/register.out | LIVE_ITEMS | dg | 5241 | LIT | ns_review v0+10
+NR86 | ns_review v0+10 R5: generator control still byte-exact after the new-room extension | ../ns_review/register.out | CONTROL_BYTE_EXACT | dg | 1 | LIT | ns_review v0+10
+<!-- /ROWS -->

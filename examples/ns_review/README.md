@@ -663,3 +663,25 @@ Bound: NR71–NR78, links N36–N38, seals S175–S180.
 | R7 | none of the 639 existing register entries changes (compared field by field) |
 
 **Price:** no VM; about 15 calls.
+
+### v0+10 results · 2026-12-10 (no VM; pull request ud0 #3, stacked on #2)
+
+| call | measured | stamp |
+|---|---|---|
+| R1 control: seals reproduce | 444 of 444 (run before this block; disclosed) | **LIT** (control, not a prediction) |
+| R2 known-bad: a changed blurb character is excluded | added 443, excluded `the-water-ring` | **LIT** |
+| R3 after rebuild: 0 unlisted, 0 strays, 2 unregistered | 0, 0, and `the-map-of-i13` and `whetstone` (no seal) | **LIT** |
+| R4 the 14 Navier–Stokes pages registered and indexed | 14 of 14 | **LIT** |
+| R5 the 31-entry control is still byte-exact after the new-room extension | identical | **LIT** |
+| R6 loads clean; live count 5,241 | 5,241 items, no page errors; the page's own search finds "water ring" (1 match) | **LIT** |
+| R7 existing register untouched | 639 of 639 entries identical; other top-level fields unchanged; `counts` spheres 639 → 1,083, rooms 6 → 7 | **LIT** |
+
+The register now holds 1,083 spheres in 7 rooms; THE INDEX lists all of them; the corpus total moves 4,789 → 5,233.
+
+- **The new room is "THE SEALED"**, a placeholder name, stamped UNSTAMPED: a seal proves what was sealed, not a verdict.
+- **Rerunnable and idempotent:** `_w5_register_seals.py` then `_w5_index_gen.py`.
+- **The JSON is written back exactly.** The register's formatting (indent 2, UTF-8, no trailing newline) was matched before writing, so the diff holds only the additions.
+
+**The v0 index-lag row is now closed, pending the owner's merge of #2 and #3.**
+
+Bound: NR79–NR86, links N39–N41, seals S181–S186. RULEBOOK v0+72.

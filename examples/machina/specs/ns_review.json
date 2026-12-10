@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+9)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+10)",
  "rows": [
   "NR1",
   "NR2",
@@ -78,7 +78,15 @@
   "NR75",
   "NR76",
   "NR77",
-  "NR78"
+  "NR78",
+  "NR79",
+  "NR80",
+  "NR81",
+  "NR82",
+  "NR83",
+  "NR84",
+  "NR85",
+  "NR86"
  ],
  "sources": {
   "GX0": [
@@ -260,6 +268,10 @@
   "PN": [
    "../ns_review/check.out",
    "PAGES_N"
+  ],
+  "RT": [
+   "../ns_review/register.out",
+   "REG_TOTAL"
   ]
  },
  "links": [
@@ -528,6 +540,27 @@
    "0",
    "0",
    "the 446 unregistered pages are untouched by the rebuild"
+  ],
+  [
+   "N39",
+   "X_RT - V_NR81 - V_NR79",
+   "0",
+   "0",
+   "register = 639 existing + 444 sealed"
+  ],
+  [
+   "N40",
+   "V_NR85 - V_NR75 - V_NR79",
+   "0",
+   "0",
+   "live count rose by exactly the 444 registered"
+  ],
+  [
+   "N41",
+   "V_NR77 - V_NR79 - V_NR83",
+   "0",
+   "0",
+   "446 unregistered = 444 now registered + 2 without seals"
   ]
  ]
 }

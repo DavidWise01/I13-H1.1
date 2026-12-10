@@ -14,7 +14,13 @@ new=blk
 for r in d['rooms']:
     ents=[x for x in sp if x['room']==r['key']]
     pat=re.compile(r'(<b class="dt">'+re.escape(r['name'])+r'</b>.*?<span class="dn">)(\d+)(</span></summary><div class="sphs">)(.*?)(</div></details>)',re.S)
-    m=pat.search(new); assert m, r['name']
+    m=pat.search(new)
+    if not m:  # a room the index has never shown: add its block after the last room, in the same markup
+        blurb=esc(r.get('blurb','')); acc=r.get('accent','#94a3b8')
+        block=(f'<details class="dom" style="--dc:{acc}"><summary><span class="ddot"></span><b class="dt">{esc(r["name"])}</b><span class="dsub">{blurb}</span>'
+               '<a class="dlink" href="https://davidwise01.github.io/ud0/world5/" title="open the domain page" onclick="event.stopPropagation()">open &#8599;</a>'
+               '<span class="dn">0</span></summary><div class="sphs"></div></details>')
+        k=new.rindex('</details>')+len('</details>'); new=new[:k]+block+new[k:]; m=pat.search(new); assert m, r['name']
     new=new[:m.start()]+m.group(1)+str(len(ents))+m.group(3)+''.join(entry(x) for x in ents)+m.group(5)+new[m.end():]
 old_n=len(re.findall(r'<a class="sph"',blk)); n=len(sp)
 new=re.sub(r'<span class="wcount">\d+ spheres',f'<span class="wcount">{n} spheres',new)

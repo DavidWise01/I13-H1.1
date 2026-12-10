@@ -50,6 +50,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | NR56–NR63 page fixes | ns_review/fix.out (Node sweep of the patched page functions plus headless reruns, written by script) | none | ns_review N30–N31 |
 | NR64–NR70 index lag | ns_review/check.out and check_kb.out (index_check.py over THE INDEX, world5/i13.json, page and seal lists; Python tooling) | none | ns_review N32–N35 |
 | NR71–NR78 index rebuild | ns_review/rebuild.out, check_rebuilt*.out (generator, checker and headless load; tooling) | none | ns_review N36–N38 |
+| NR79–NR86 seal registration | ns_review/register.out and check_reg.out (counts from _w5_register_seals.py runs incl. the tampered-seal copy, the checker and a headless load; tooling) | none | ns_review N39–N41 |
 | LS1–LS16 leak scaling | leak_scale: gate.out (Python gate test), fine_*.i13 (init in I-13; arrays copied between programs), split_*.i13 (saved arrays copied by program) | none | leak_scale L1–L4 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
