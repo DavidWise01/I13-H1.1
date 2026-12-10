@@ -31,3 +31,22 @@
 **Use:** `wide.Sim(M, NZ, nu, dt, lim='minmod')` or `wide.lib(..., lim='minmod')`. The 57 importing scripts are unchanged unless they pass it.
 **Spend:** 3,169,039 steps (stop 3.6M), every program inside its price.
 Chain 6/6 rows, 1/1 link; the tamper on DN was refused. Seals S237–S240. RULEBOOK v0+87.
+
+## v0+1 · 2026-12-10 · the limiter on the fine grid, at the leak's birth. Pre-registration (before any run)
+
+**Setup:** leak_scale B's fine grid (M = 15, NZ = 64, H = 0.0625, DT = 0.02, NU = 0.01), its stored start state `fine_init.json` and stored ψ `fine_inv.json`. One Euler stage of G; the ψ solve is not repeated.
+
+One I-13 program, three schemes on the same input:
+- **central:** the solver's own Arakawa term; this is the control;
+- **minmod:** the same text as wide.py's `lim='minmod'`;
+- **Fromm:** the limiter off, as the known-bad.
+
+| call | statement |
+|---|---|
+| F1 control | central reproduces leak_scale's NNEG = 12 and MINF = −0.000429847594800615 exactly |
+| F2 | minmod: 0 negatives |
+| F3 | minmod's sufficient margin 1 − 1.5·Courant − viscous is > 0 at every node; best guess +0.05 (same Courant regime as the coarse grid) |
+| F4 known-bad | Fromm: at least 1 negative |
+| F5 | the fine grid's deepest central node was diagonal-only (only its diagonal neighbours positive; leak_scale v0+1). Report minmod's value there |
+
+**Price:** leak_scale's central tendency program cost 1,524,547. Three schemes at about 1.45× per node for the two MUSCL ones gives ≈ **3.7M**. Stop 4.5M, guard 0.4M.
