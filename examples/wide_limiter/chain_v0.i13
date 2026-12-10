@@ -1,0 +1,29 @@
+// chain_tool: wide_limiter thread (WL rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_WL1 <- 4
+I B_WL1 <- 4
+I OK_WL1 <- ok(V_WL1, B_WL1, 0.5)
+I V_WL2 <- 2
+I B_WL2 <- 2
+I OK_WL2 <- ok(V_WL2, B_WL2, 0.5)
+I V_WL3 <- 0
+I B_WL3 <- 0
+I OK_WL3 <- ok(V_WL3, B_WL3, 0.5)
+I V_WL4 <- 0
+I B_WL4 <- 0
+I OK_WL4 <- ok(V_WL4, B_WL4, 0.5)
+I V_WL5 <- 0
+I B_WL5 <- 0
+I OK_WL5 <- ok(V_WL5, B_WL5, 0.5)
+I V_WL6 <- 0
+I B_WL6 <- 0
+I OK_WL6 <- ok(V_WL6, B_WL6, 0.5)
+I X_W1N <- 4
+// L1: every argument set checked is identical
+I LK_L1 <- V_WL1 - X_W1N
+I OK_L_L1 <- ok(LK_L1, 0, 0)
+I A_ALL <- OK_WL1 + OK_WL2 + OK_WL3 + OK_WL4 + OK_WL5 + OK_WL6
+I A_OF <- 6
+I B_ALL <- OK_L_L1
+I B_OF <- 1

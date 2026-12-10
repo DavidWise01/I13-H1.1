@@ -499,3 +499,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+86 (2026-12-10), upwind_order closed
 - **A summary page is a claim set: bind it.** Every number on the hand-off page cites its row, and a checker compares each at printed precision. The checker's first run caught my own phrasing: "53 by step 20" bound the citation to 20.
 - **Sum a thread's spend from its ledgers, never from memory.** My draft said about 15.9M; the ledgers say 16,907,004.
+
+## v0+87 (2026-12-10), from wide_limiter v0
+- **Changing a library many scripts import: prove the default is untouched, by text and by result.** Hash the generated program text before and after for the common argument sets, then rerun one stored result bit for bit. A new mode goes behind an argument that defaults off and rejects unknown values.
+- **Price a stage with its ψ solve.** "About 1.0M per stage" left out the 0.51M fwd + inv. The correction was registered before running; measured total 3,169,039.

@@ -15,7 +15,12 @@ sys.path.insert(0,'/home/claude/infer'); from gen import lit
 I13='/home/claude/i13-h1.1/target/release/i13'
 def zarr(n): return '['+', '.join(['0']*n)+']'
 def arr(X): return '['+', '.join(lit(x) for x in X)+']'
-def lib(M,NZ,nu,dt,bad=False):
+def lib(M,NZ,nu,dt,bad=False,lim='central'):
+    if lim not in ('central','minmod'): raise ValueError(f"lim must be 'central' or 'minmod', got {lim!r}")
+    if lim=='minmod' and bad: raise ValueError("lim='minmod' with bad=True has no meaning (bad swaps the central Jacobian)")
+    if lim=='minmod': return _lib(M,NZ,nu,dt,False).replace(_GCENT,_GMM)+_MMDEFS
+    return _lib(M,NZ,nu,dt,bad)
+def _lib(M,NZ,nu,dt,bad=False):
     MN=M*NZ; NH=NZ//2+1
     jsw='jpp(P, 0, X, MN, i, j)' if bad else 'ja(P, 0, X, MN, i, j)'
     return f'''
@@ -118,9 +123,28 @@ def run(src):
 def outs(name,arrname,n): return ''.join(f'I {name}{q} <- {arrname}[{q}]\n' for q in range(n))
 
 def rd(v,name,n): return [float(v[f'{name}{q}']) for q in range(n)]
+# minmod MUSCL for G's advection (wide_limiter v0, 2026-12-10; from upwind_order v0+7/v0+8): u from centred differences of psi,
+# slopes limited per direction, face values taken upwind by the sign of u. Off unless lib(..., lim='minmod').
+_GCENT='O[MN + k] <- 0 - ja(P, 0, X, MN, i, j) / s + NU * e2(X, MN, i, j)'
+_GMM='O[MN + k] <- madv(X, P, i, j, s) + NU * e2(X, MN, i, j)'
+_MMDEFS='''def mx(I a, I b) { if a > b { -> a } -> b }
+def mn(I a, I b) { if a < b { -> a } -> b }
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def mm(I a, I b) { if a * b <= 0 { -> 0 } if ab(a) < ab(b) { -> a } -> b }
+def g(I A, I i, I j) { -> at(A, MN, i, j) }
+def sls(I A, I i, I j) { -> mm((g(A, i, j) - g(A, i - 1, j)) / H, (g(A, i + 1, j) - g(A, i, j)) / H) }
+def slz(I A, I i, I j) { -> mm((g(A, i, j) - g(A, i, j - 1)) / H, (g(A, i, j + 1) - g(A, i, j)) / H) }
+def gxs(I A, I u, I i, I j) { if u > 0 { -> ((g(A, i, j) + sls(A, i, j) * H / 2) - (g(A, i - 1, j) + sls(A, i - 1, j) * H / 2)) / H }
+  -> ((g(A, i + 1, j) - sls(A, i + 1, j) * H / 2) - (g(A, i, j) - sls(A, i, j) * H / 2)) / H }
+def gxz(I A, I u, I i, I j) { if u > 0 { -> ((g(A, i, j) + slz(A, i, j) * H / 2) - (g(A, i, j - 1) + slz(A, i, j - 1) * H / 2)) / H }
+  -> ((g(A, i, j + 1) - slz(A, i, j + 1) * H / 2) - (g(A, i, j) - slz(A, i, j) * H / 2)) / H }
+def madv(I X, I P, I i, I j, I s) {
+  I uz <- (at(P, 0, i + 1, j) - at(P, 0, i - 1, j)) / (2 * H) / s  I us <- 0 - (at(P, 0, i, j + 1) - at(P, 0, i, j - 1)) / (2 * H) / s
+  -> 0 - (us * gxs(X, us, i, j) + uz * gxz(X, uz, i, j)) }
+'''
 class Sim:
-    def __init__(s,M,NZ,nu,dt,bad=False,nsl=1):
-        s.M,s.NZ,s.MN,s.NH=M,NZ,M*NZ,NZ//2+1; s.L=lib(M,NZ,nu,dt,bad)+SQ; s.vm=0; s.nsl=nsl; s.peak=0
+    def __init__(s,M,NZ,nu,dt,bad=False,nsl=1,lim='central'):
+        s.M,s.NZ,s.MN,s.NH=M,NZ,M*NZ,NZ//2+1; s.L=lib(M,NZ,nu,dt,bad,lim)+SQ; s.vm=0; s.nsl=nsl; s.peak=0
     def go(s,src):
         v,n=run(s.L+src); s.vm+=n; s.peak=max(s.peak,n); return v
     def psi(s,Xs):

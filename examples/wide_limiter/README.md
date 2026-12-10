@@ -18,3 +18,16 @@
 | W2 | flag off: `Sim(7,32,0.01,0.04)` stage A from q_pair_L snapshot 0 reproduces upwind_order's `swC_stA.out` R and N arrays exactly (max \|Δ\| = 0, compared in I-13) |
 | W3 | flag on: `Sim(..., lim='minmod')` stage A reproduces `swM_stA.out` exactly |
 | W4 known-bad | `lim='minmode'` (misspelled) raises ValueError before any program runs; `lim='minmod', bad=True` raises too |
+
+### v0 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| W1 | default `lib()` text byte-identical for 4 of 4 argument sets (sha256 before vs after) (WL1, link L1) | LIT |
+| W2 | flag off: stage A R and N equal `swC_stA.out` exactly, max \|Δ\| = 0 (WL3, WL4) | LIT |
+| W3 | flag on (`lim='minmod'`): stage A R and N equal `swM_stA.out` exactly (WL5, WL6) | LIT |
+| W4 known-bad | `lim='minmode'` and `lim='minmod', bad=True` both raise ValueError before any program runs (WL2) | LIT |
+
+**Use:** `wide.Sim(M, NZ, nu, dt, lim='minmod')` or `wide.lib(..., lim='minmod')`. The 57 importing scripts are unchanged unless they pass it.
+**Spend:** 3,169,039 steps (stop 3.6M), every program inside its price.
+Chain 6/6 rows, 1/1 link; the tamper on DN was refused. Seals S237–S240. RULEBOOK v0+87.

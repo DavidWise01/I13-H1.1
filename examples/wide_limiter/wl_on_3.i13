@@ -1,0 +1,104 @@
+
+I PI <- 3.141592653589793
+I M <- 7
+I NZ <- 32
+I NH <- 17
+I MN <- 224
+I H <- 0.125
+I NU <- 0.01
+I DT <- 0.04
+def cos_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k - 1) * (2 * k)) * cos_h(x2, k + 1, n) }
+def sin_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k) * (2 * k + 1)) * sin_h(x2, k + 1, n) }
+def red(I t) { if t > PI { -> t - 2 * PI } -> t }
+def cosr(I t) { I x <- red(t)  -> cos_h(x * x, 1, 16) }
+def sinr(I t) { I x <- red(t)  -> x * sin_h(x * x, 1, 16) }
+def ctab(I T, I m) { if m >= NZ { -> T } T[m] <- cosr(2 * PI * m / NZ) -> ctab(T, m + 1) }
+def stab(I T, I m) { if m >= NZ { -> T } T[m] <- sinr(2 * PI * m / NZ) -> stab(T, m + 1) }
+def ktab(I CT, I T, I m) { if m >= NZ { -> T } T[m] <- (2 - 2 * CT[m]) / (H * H) -> ktab(CT, T, m + 1) }
+def sv(I i) { -> (i + 1) * H }
+def ca(I i) { -> sv(i) / ((i + 0.5) * H * H * H) }
+def cc(I i) { -> sv(i) / ((i + 1.5) * H * H * H) }
+def at(I A, I o, I i, I j) { if i < 0 { -> 0 } if i >= M { -> 0 } -> A[o + i * NZ + (j + NZ) % NZ] }
+def dsum(I F, I CT, I ST, I b, I m, I j, I ar, I ai) { if j >= NZ { -> [ar, ai] } I q <- (m * j) % NZ  I f <- F[b + j] -> dsum(F, CT, ST, b, m, j + 1, ar + f * CT[q], ai - f * ST[q]) }
+def fwd(I F, I O, I CT, I ST, I k, I ke) { if k >= ke { -> O } I i <- (k - k % NH) / NH  I R <- dsum(F, CT, ST, i * NZ, k % NH, 0, 0, 0)  O[k] <- R[0]  O[MN + k] <- R[1] -> fwd(F, O, CT, ST, k + 1, ke) }
+def isum(I P, I CT, I ST, I b, I j, I m, I acc) { if m >= NH { -> acc } I q <- (m * j) % NZ  I w <- 2  if m == 0 { w <- 1 } if m == NH - 1 { w <- 1 }
+  -> isum(P, CT, ST, b, j, m + 1, acc + w * (P[b + m] * CT[q] - P[MN + b + m] * ST[q])) }
+def inv(I P, I O, I CT, I ST, I k, I ke) { if k >= ke { -> O } I i <- (k - k % NZ) / NZ  O[k] <- isum(P, CT, ST, i * NH, k % NZ, 0, 0) / NZ -> inv(P, O, CT, ST, k + 1, ke) }
+def thf(I D, I Q, I KT, I m, I i, I cp, I dr, I di) {
+  if i >= M { -> Q }
+  I a <- ca(i)  I c <- cc(i)
+  I den <- 0 - a - c - KT[m] - a * cp
+  I c2 <- c / den  I r2 <- (D[i * NH + m] - a * dr) / den  I i2 <- (D[MN + i * NH + m] - a * di) / den
+  Q[i] <- c2  Q[M + i] <- r2  Q[2 * M + i] <- i2
+  -> thf(D, Q, KT, m, i + 1, c2, r2, i2)
+}
+def thb(I Q, I P, I m, I i, I xr, I xi) { if i < 0 { -> P } I r <- Q[M + i] - Q[i] * xr  I im <- Q[2 * M + i] - Q[i] * xi
+  P[i * NH + m] <- r  P[MN + i * NH + m] <- im -> thb(Q, P, m, i - 1, r, im) }
+def tri(I D, I P, I Q, I KT, I m) { if m >= NH { -> P } I Q2 <- thf(D, Q, KT, m, 0, 0, 0, 0) -> tri(D, thb(Q2, P, m, M - 1, 0, 0), Q, KT, m + 1) }
+def solve(I F, I CT, I ST, I KT, I Z1, I Z2, I Q) { -> inv(tri(fwd(F, Z2, CT, ST, 0, M * NH), Z2, Q, KT, 0), Z1, CT, ST, 0, MN) }
+def src(I X, I O, I k) { if k >= MN { -> O } I s <- sv((k - k % NZ) / NZ)  O[k] <- 0 - s * s * X[k] -> src(X, O, k + 1) }
+def e2(I A, I o, I i, I j) { I a <- ca(i)  I c <- cc(i)  I x <- at(A, o, i, j)
+  -> a * at(A, o, i - 1, j) + c * at(A, o, i + 1, j) - (a + c) * x + (at(A, o, i, j + 1) - 2 * x + at(A, o, i, j - 1)) / (H * H) }
+def q2(I A, I i, I j) { -> at(A, 0, i, j) * sv(i) * sv(i) }
+def e2w(I A, I i, I j) { I a <- ca(i)  I c <- cc(i)  I x <- q2(A, i, j)
+  -> a * q2(A, i - 1, j) + c * q2(A, i + 1, j) - (a + c) * x + (q2(A, i, j + 1) - 2 * x + q2(A, i, j - 1)) / (H * H) }
+def jpp(I P, I p, I W, I w, I i, I j) { -> ((at(P, p, i + 1, j) - at(P, p, i - 1, j)) * (at(W, w, i, j + 1) - at(W, w, i, j - 1)) - (at(P, p, i, j + 1) - at(P, p, i, j - 1)) * (at(W, w, i + 1, j) - at(W, w, i - 1, j))) / (4 * H * H) }
+def jpx(I P, I p, I W, I w, I i, I j) { -> (at(P, p, i + 1, j) * (at(W, w, i + 1, j + 1) - at(W, w, i + 1, j - 1)) - at(P, p, i - 1, j) * (at(W, w, i - 1, j + 1) - at(W, w, i - 1, j - 1)) - at(P, p, i, j + 1) * (at(W, w, i + 1, j + 1) - at(W, w, i - 1, j + 1)) + at(P, p, i, j - 1) * (at(W, w, i + 1, j - 1) - at(W, w, i - 1, j - 1))) / (4 * H * H) }
+def jxp(I P, I p, I W, I w, I i, I j) { -> (at(W, w, i, j + 1) * (at(P, p, i + 1, j + 1) - at(P, p, i - 1, j + 1)) - at(W, w, i, j - 1) * (at(P, p, i + 1, j - 1) - at(P, p, i - 1, j - 1)) - at(W, w, i + 1, j) * (at(P, p, i + 1, j + 1) - at(P, p, i + 1, j - 1)) + at(W, w, i - 1, j) * (at(P, p, i - 1, j + 1) - at(P, p, i - 1, j - 1))) / (4 * H * H) }
+def ja(I P, I p, I W, I w, I i, I j) { -> (jpp(P, p, W, w, i, j) + jpx(P, p, W, w, i, j) + jxp(P, p, W, w, i, j)) / 3 }
+def gq(I X, I O, I k) { if k >= MN { -> O } I s <- sv((k - k % NZ) / NZ)  O[k] <- X[MN + k] / (s * s) -> gq(X, O, k + 1) }
+def rhs(I X, I P, I GQ, I O, I k, I ke) {
+  if k >= ke { -> O }
+  I i <- (k - k % NZ) / NZ  I j <- k % NZ  I s <- sv(i)
+  O[k] <- (0 - ja(P, 0, X, 0, i, j) + ja(X, MN, GQ, 0, i, j)) / s + NU * e2w(X, i, j) / (s * s)
+  O[MN + k] <- madv(X, P, i, j, s) + NU * e2(X, MN, i, j)
+  -> rhs(X, P, GQ, O, k + 1, ke)
+}
+def ax2(I A, I B, I c, I O, I k, I ke) { if k >= ke { -> O } O[k] <- A[k] + c * B[k]  O[MN + k] <- A[MN + k] + c * B[MN + k] -> ax2(A, B, c, O, k + 1, ke) }
+def esum(I X, I P, I k, I acc, I ke) { if k >= ke { -> acc } I s <- sv((k - k % NZ) / NZ) -> esum(X, P, k + 1, acc + P[k] * s * X[k] + X[MN + k] * X[MN + k] / s, ke) }
+def psum(I X, I P, I R, I k, I acc, I ke) { if k >= ke { -> acc } I s <- sv((k - k % NZ) / NZ) -> psum(X, P, R, k + 1, acc + P[k] * s * R[k] + X[MN + k] * R[MN + k] / s, ke) }
+def dsm(I X, I k, I acc, I ke) { if k >= ke { -> acc } I i <- (k - k % NZ) / NZ  I j <- k % NZ  I s <- sv(i)  I g <- at(X, MN, i, j)
+  I df <- at(X, MN, i + 1, j) - g  I dz <- at(X, MN, i, j + 1) - g  I e <- X[k]
+  I t <- s * s * s * e * e + df * df / ((i + 1.5) * H * H * H) + dz * dz / (s * H * H)
+  if i == 0 { t <- t + g * g / (0.5 * H * H * H) }
+  -> dsm(X, k + 1, acc + t, ke) }
+def zc(I X, I k, I a, I b, I ke) { if k >= ke { -> [a, b] } I s <- sv((k - k % NZ) / NZ)  I q <- X[k] * s * s * s -> zc(X, k + 1, a + (k % NZ) * H * q, b + q, ke) }
+I CT <- ctab([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)
+I ST <- stab([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)
+I KT <- ktab(CT, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)
+I Z1 <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I Z2 <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I Q <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I Y <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+def mx(I a, I b) { if a > b { -> a } -> b }
+def mn(I a, I b) { if a < b { -> a } -> b }
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def mm(I a, I b) { if a * b <= 0 { -> 0 } if ab(a) < ab(b) { -> a } -> b }
+def g(I A, I i, I j) { -> at(A, MN, i, j) }
+def sls(I A, I i, I j) { -> mm((g(A, i, j) - g(A, i - 1, j)) / H, (g(A, i + 1, j) - g(A, i, j)) / H) }
+def slz(I A, I i, I j) { -> mm((g(A, i, j) - g(A, i, j - 1)) / H, (g(A, i, j + 1) - g(A, i, j)) / H) }
+def gxs(I A, I u, I i, I j) { if u > 0 { -> ((g(A, i, j) + sls(A, i, j) * H / 2) - (g(A, i - 1, j) + sls(A, i - 1, j) * H / 2)) / H }
+  -> ((g(A, i + 1, j) - sls(A, i + 1, j) * H / 2) - (g(A, i, j) - sls(A, i, j) * H / 2)) / H }
+def gxz(I A, I u, I i, I j) { if u > 0 { -> ((g(A, i, j) + slz(A, i, j) * H / 2) - (g(A, i, j - 1) + slz(A, i, j - 1) * H / 2)) / H }
+  -> ((g(A, i, j + 1) - slz(A, i, j + 1) * H / 2) - (g(A, i, j) - slz(A, i, j) * H / 2)) / H }
+def madv(I X, I P, I i, I j, I s) {
+  I uz <- (at(P, 0, i + 1, j) - at(P, 0, i - 1, j)) / (2 * H) / s  I us <- 0 - (at(P, 0, i, j + 1) - at(P, 0, i, j - 1)) / (2 * H) / s
+  -> 0 - (us * gxs(X, us, i, j) + uz * gxz(X, uz, i, j)) }
+def newton(I x, I y, I i) { if i >= 8 { -> y } -> newton(x, (y + x / y) / 2, i + 1) }
+def scale(I y, I k) { if k == 0 { -> y } if k > 0 { -> scale(y * 2, k - 1) } -> scale(y / 2, k + 1) }
+def sq4(I x, I k) { if x < 1 { -> sq4(x * 4, k - 1) } if x >= 4 { -> sq4(x / 4, k + 1) } -> scale(newton(x, 1.5, 0), k) }
+def sqrtz(I x) { if x <= 0 { -> 0 } -> sq4(x, 0) }
+I q0_0 <- 10.556614224528136
+I q0_1 <- -4.116084326113679
+I q0_2 <- 354.2075110791245
+I q0_3 <- 17.278061858150526
+I q0_4 <- 17.278061858150526
+I SE <- q0_0
+I SPOW <- q0_1
+I SDIS <- q0_2
+I SZA <- q0_3
+I SZB <- q0_4
+I E <- PI * SE * H * H
+I POW <- 2 * PI * SPOW * H * H
+I DIS <- 2 * PI * NU * SDIS * H * H
+I ZC <- SZA / SZB

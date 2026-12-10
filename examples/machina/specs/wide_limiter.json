@@ -1,0 +1,6 @@
+{
+ "name": "wide_limiter thread (WL rows, v0)",
+ "rows": ["WL1","WL2","WL3","WL4","WL5","WL6"],
+ "sources": {"W1N": ["../wide_limiter/w14.out","W1_SETS"]},
+ "links": [["L1","V_WL1 - X_W1N","0","0","every argument set checked is identical"]]
+}

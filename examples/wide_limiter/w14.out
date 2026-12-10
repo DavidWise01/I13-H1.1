@@ -1,0 +1,4 @@
+// wide_limiter v0 W1/W4: Python check of wide.lib program text (sha256 against hashes taken before the edit) and of the argument guards
+W1_IDENTICAL = 4
+W1_SETS = 4
+W4_RAISED = 2

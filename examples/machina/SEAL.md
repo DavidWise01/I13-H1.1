@@ -343,3 +343,9 @@ S234 | ../upwind_order/SUMMARY.md | ck | 146930964 | upwind_order close
 S235 | ../upwind_order/chain_close.out | ck | 646950457 | upwind_order close
 S236 | ../upwind_order/chain_close_kb.out | ck | 646945663 | upwind_order close
 <!-- /SEAL -->
+<!-- SEAL -->
+S237 | ../wide_limiter/wl_on_cmp.out | ck | 196960 | wide_limiter v0
+S238 | ../ring_wide/wide.py | ck | 402943166 | wide_limiter v0
+S239 | ../wide_limiter/chain_v0.out | ck | 2793452 | wide_limiter v0
+S240 | ../wide_limiter/chain_v0_kb.out | ck | 2793163 | wide_limiter v0
+<!-- /SEAL -->
