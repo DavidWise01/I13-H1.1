@@ -271,3 +271,5 @@ Bound: DV1–DV76, links D1L–D9L. RULEBOOK v0+104 to v0+107.
 - `c3_kb.out`: with DV36's reason removed, the check fails and names it.
 
 Disclosed: a first extraction split the K3a formula on its escaped bars. It was regenerated with `\|` protected before this commit (RULEBOOK v0+108).
+
+*Correction to v0+3's reading, appended 2026-12-10 (found by slope_k v0's derivation, before any run):* "the update there is effectively first-order upwind … +0.26 to spare" is **wrong**. The limited update along an axis with u > 0 is G_new = G_i − c·k·(G_i − G_{i−1}), with k = 1 + (φ_i − ψ)/2. Here φ_i is the node's **own** minmod slope and ψ the upwind neighbour's, each as a fraction of the upwind difference. A zero upwind slope makes ψ = 0, not k = 1. At the 3B worst node the axial slope is −0.0012464 and the upwind difference over H is −0.0012464, so φ_z = 1.0 and k_z = 1.5: the full factor. The bound was not loose there. The real reason no node went negative is carried on in slope_k.
