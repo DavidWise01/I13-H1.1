@@ -128,3 +128,23 @@ Spend: 0 machine steps. Bound: CA11–CA18, links A3L–A6L, seals S317–S323.
 - D4 was first run before `reseal_meta.py`, so it also failed on the inspection's own stale seal (M16). I resealed and re-ran it, and d4.out is the clean re-run: one failure, the closing one.
 - The gate reads each thread's working-tree README, not the staged copy. In every test above the two were identical. A commit that stages one version while the working tree holds another would be checked against the working tree. It's a known limit, not tested.
 - The ns_review README was restored from HEAD after D2 and D4; `git status` shows no change to it.
+
+## v0+3 · 2026-12-10 · the door reads the staged copy; then close this thread. Pre-registration (before any change)
+
+**Change.**
+- `closing_check.py` v0+2 takes an optional third argument, the bound-page path (default unchanged).
+- `closing_gate.py --staged` reads each thread's README and bound page from the **index** (`git show :path`) into a temporary folder, and checks those files.
+- The hook passes `--staged`. `bound_guard4.py` step 9 keeps reading the working tree, because it checks the tree as it stands.
+
+**First principles.** A pre-commit hook runs while the index holds exactly the bytes the commit will record. The working tree can differ: unstaged edits, or a file fixed after staging. Checking the working tree is a time-of-check/time-of-use gap. The trigger, the README and the bound page all have to come from the index.
+
+**Calls.**
+- E1: `closing_gate.py --staged --all`, with nothing staged (index = HEAD): 7 triggered, 7 pass.
+- E2 (the gap, shown before it's fixed): stage ns_review's README with NR44's reason removed, then restore the working tree to the good version. The **old** gate mode (working tree) passes it, exit 0. That's the gap.
+- E3 (TOCTOU known-bad, the fix): in the same state, the **real** `git commit` through the new hook is refused, naming ns_review, and HEAD is unchanged.
+- E4: the index is restored, and `git status` shows ns_review unchanged.
+- E5 (closing): append close_audit's standard closing block. Its DEAD rows are CA3, CA4 and CA7. Their reasons are quoted from this README's own result lines, cleaned as in v0+1. The block is committed through the door: 8 triggered, 8 pass.
+
+**prior.py "staged copy":** 1 hit, the v0+2 disclosure this fixes.
+
+**Price:** no I-13 programs. The binding commit runs the inspection (about 1M steps). About 14 calls.
