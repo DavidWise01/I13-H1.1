@@ -8,7 +8,7 @@ use std::{
     process,
 };
 
-use compiler::{build_wasm, compile, run, DumpKind, SourceFile};
+use compiler::{build_wasm, compile, DumpKind, SourceFile};
 
 fn main() {
     let args = env::args().skip(1).collect::<Vec<_>>();
@@ -55,7 +55,7 @@ fn main() {
             }
             Err(errors) => Err(errors),
         },
-        "run" => match run(source, compiler::vm::VmConfig::default()) {
+        "run" => match compiler::run_counted(source, compiler::vm::VmConfig::default()) {
             Ok((output, execution)) => {
                 println!(
                     "RUN OK · {} step(s) · peak stack {} · call depth {}",
@@ -66,7 +66,12 @@ fn main() {
                 print_numeric_globals(&output.ivm, &execution);
                 Ok(())
             }
-            Err(errors) => Err(errors),
+            Err((errors, steps)) => {
+                if let Some(n) = steps {
+                    println!("RUN ERROR · {} step(s)", n);
+                }
+                Err(errors)
+            }
         },
         "trace" => match compile(source) {
             Ok(output) => {
