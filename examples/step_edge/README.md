@@ -49,3 +49,27 @@ Price: 2 steps × 13.7M + known-bad 4.3M + 1 bisection step 13.7M ≈ 45.4M. Led
 - Frozen-state caveat still applies to the starting point: one step from the 8A state, not a sustained faster run.
 
 Bound: SE1–SE14 (1 DEAD), links E1L–E5L, seals S440–S450 (both halves of each ψ solve sealed this time). Spend: 31,628,856 I-13 steps (se_ledger.json; stop 48M; every run 0.98–1.00× its projection).
+
+## v0+1 · 2026-12-10 · close the four positivity threads. Pre-registration
+
+**Listed before any number was called:** threads closed now (a README with a line-start `## Closing table` and a bound page): close_audit, driven, fine_run, fine_step, leak_scale, ns_close, ns_review, runner_steps, slope_k, upwind_order, wide_limiter. That's **11**.
+
+**Stamp counts, read from each bound page:**
+
+| thread | rows | LIT | AMBER | DEAD (IDs) |
+|---|---|---|---|---|
+| value_margin | 80 | 79 | 0 | 1 (VM71) |
+| headroom | 61 | 61 | 0 | 0 |
+| faster_step | 15 | 14 | 0 | 1 (FT8) |
+| step_edge | 14 | 13 | 0 | 1 (SE7) |
+
+**prior.py "closing":** 111 hits; the ones shown are earlier closing tables (wide_limiter L114, L116), the standard form these blocks follow.
+
+| call | test | pass if |
+|---|---|---|
+| Z1 | closing_check.py on each of the four | 4 of 4 pass |
+| Z2 | closing_gate.py --all | 15 triggered, 15 passed |
+| Z3 known-bad | step_edge's closing block with SE7's reason line removed, in a copy | fails and names SE7 |
+| Z4 known-bad | value_margin's stamps line claiming 80 LIT, in a copy | fails on counts |
+
+Price: 0 machine programs; one seal program for the evidence; the commit inspection.
