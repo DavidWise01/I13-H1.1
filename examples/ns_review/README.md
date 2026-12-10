@@ -545,3 +545,25 @@ The brief ("next") follows the v0+6 recommendation. Sources: read-only clones of
 **STOP-FLAG kept:** the brief's `1e-9·max(1, μ·v_max/h²)` would have loosened the alarm about 4.5×10⁶-fold, to about 5×10⁻³, because it leaves out ε. The shipped tolerance is ε-scaled.
 
 **With both fixes merged, every fault the review found is fixed.** Still open: the index lag (World V's 14 Stokes pictures missing from THE INDEX) and the "six terms" naming, both reported in v0 and not changed here.
+
+## v0+8 · 2026-12-10 · the index lag. Pre-registration (written after looking, before measuring or editing)
+
+**What looking found before any call was written.**
+
+- `build.py` writes the front door (`index.html`), not THE INDEX. No script in ud0 writes `the-index.html`; `_sitemap_gen.py` only lists it.
+- World V keeps its own registry, `world5/i13.json`. It has 639 sphere entries, but its own `counts` field says 163.
+- `world5/` holds about 1,085 pages, and THE INDEX lists 31 of them.
+
+**So the brief's premise ("14 pictures missing") is too small by a wide margin.** The gap is not one batch; THE INDEX's World V section looks frozen at an early state. Hand-adding the 14 Stokes pages would make the index look current while hundreds of registered spheres stay unlisted. **I won't do that.** What THE INDEX should list for World V (the registry, every page, or only sealed pages) is the owner's rule to set.
+
+**What I do instead (CONTINUANCE):** measure the gap exactly, with a reusable checker that has a known-bad.
+
+| call | statement |
+|---|---|
+| I1 | THE INDEX lists fewer than 10% of the registry's World V spheres |
+| I2 | none of the 14 Stokes pages (13 + critic) is in the registry either; the lag starts upstream of THE INDEX |
+| I3 | the registry's own `counts.spheres` disagrees with its list length |
+| I4 known-bad | removing one listed World V entry from a copy of THE INDEX raises the checker's "registered but unlisted" count by exactly 1 |
+| I5 | every World V entry THE INDEX does list is in the registry (no strays) |
+
+**Price:** no VM; one Python checker over three files (the checker is tooling, not arithmetic).
