@@ -573,3 +573,16 @@ S408 | ../slope_k/kb_lint/wide_bad.pykb | ck | 962572064 | slope_k v0+1
 S409 | ../slope_k/kb_lint/closing_bad.pykb | ck | 131975463 | slope_k v0+1
 S410 | ../slope_k/kb_lint/sk_bad.pykb | ck | 700124506 | slope_k v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S411 | ../value_margin/vm_1.out | ck | 17603151 | value_margin v0
+S412 | ../value_margin/vm_2.out | ck | 17676929 | value_margin v0
+S413 | ../value_margin/vm_3.out | ck | 17684236 | value_margin v0
+S414 | ../value_margin/vm_4.out | ck | 17411022 | value_margin v0
+S415 | ../value_margin/vm_5.out | ck | 17551620 | value_margin v0
+S416 | ../value_margin/vm_6.out | ck | 17532790 | value_margin v0
+S417 | ../value_margin/vm_7.out | ck | 17683433 | value_margin v0
+S418 | ../value_margin/vm_kb.out | ck | 1903469 | value_margin v0
+S419 | ../value_margin/vm_tally.out | ck | 799004 | value_margin v0
+S420 | ../value_margin/chain_v0.out | ck | 394307037 | value_margin v0
+S421 | ../value_margin/chain_v0_kb.out | ck | 394336698 | value_margin v0
+<!-- /SEAL -->

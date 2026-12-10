@@ -607,3 +607,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Scope a lint by the mechanism of the bug, not by its surface pattern.** The first run also looked at whole-line comments and flagged 2 prose lines. A comment can only swallow code that is on its own line, so only inline comments count.
 - **Count the set before calling a number about it.** I called 12 closed threads (11 earlier); there were 10 earlier. Every thread passed, but the call was DEAD. A count belongs in the pre-registration only after it's been listed.
 - **Known blind spot:** swallowed statements that start with a keyword (`; return x`, `; if …`) are not matched.
+
+## v0+111 (2026-12-10), from value_margin v0
+- **A value margin, E/G of each Euler stage computed before stepping, sees what a coefficient margin can't.** In the driven run it stays at 0.78–0.89 and rises, while the coefficient margin falls to −0.0106. Heun's step is non-negative whenever both of its Euler stages are (strong stability preservation), so this is a real positivity margin. It is exact, not a bound: it's the stage's own value, predicted.
+- **The worst value sits where flow is slow and swirl steep along it,** not where swirl is empty and not where the coefficient is worst. Two calls about its location failed, one on paper and one in the run (V4).
+- **A workspace can lose folders between turns.** Restore from the branch, rebuild the runner, and before trusting either, re-run stored programs for identical step counts and regenerate stored sources byte-for-byte.

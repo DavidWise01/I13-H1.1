@@ -1,0 +1,15 @@
+I E2A <- 1
+I E2B <- 0
+I E3A <- 1
+I E3B <- 0
+I E4A <- 0
+I E4B <- 0
+I E5A <- 0
+I E5B <- 0
+I E6A <- 0
+I E6B <- 0
+I E7A <- 0
+I E7B <- 0
+I E8A <- 0
+I E8B <- 0
+I EDGE_N <- E2A + E2B + E3A + E3B + E4A + E4B + E5A + E5B + E6A + E6B + E7A + E7B + E8A + E8B
