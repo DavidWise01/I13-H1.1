@@ -26,3 +26,17 @@
 | S5 | launch.py v0+3 with the new binary charges G4's crash its printed count, kind `runtime-error`, ledger green |
 
 **Price:** no VM spend beyond test programs of a few hundred steps; one Rust build, one pull request, about 15 calls.
+
+### v0 results · 2026-12-10
+
+| call | result | stamp |
+|---|---|---|
+| S1 | `cargo test --release`: all existing tests pass, plus 1 new (`run_counted_reports_steps_on_runtime_error_only`); warning count 11, same as main (RS1) | LIT |
+| S2 known-bad | 3 of 3 successful programs give byte-identical stdout, new vs unchanged main build (RS2) | LIT |
+| S3 | crash count **1023** is *not* between the clean 49- and 51-iteration counts (1042, 1084). Those include the return unwinding a crash never reaches (RS3, RS4) | **DEAD** |
+| S3, after the fact | `i13 trace` shows the failing Div at step **1023**, equal to the printed count (RS5, link L1) | LIT |
+| S4 | a compile error prints no `RUN ERROR` line (RS6) | LIT |
+| S5 | launch.py v0+3 with the new binary charges the crash **1023**, kind `runtime-error`, ledger green (RS7, RS8, link L2) | LIT |
+
+**Pull request:** https://github.com/DavidWise01/I13-H1.1/pull/67 (`runner/steps-on-error` → main), for the owner to review and merge. Until the binary is rebuilt, launch.py v0+3 behaves exactly like v0+2.
+Chain 8/8 rows, 2/2 links; the tamper on S5_CHARGED was refused. Seals S241–S244. RULEBOOK v0+88.

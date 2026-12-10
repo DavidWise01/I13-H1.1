@@ -1,0 +1,10 @@
+// runner_steps v0: Python/shell checks of the runner change (built in a worktree off main; not I-13 arithmetic)
+S1_FAILED = 0
+S2_IDENTICAL = 3
+S3_CRASH = 1023
+S3_C49 = 1042
+S3_C51 = 1084
+S3B_TRACE_LAST = 1023
+S4_LINES = 0
+S5_CHARGED = 2023
+S5_AMBER = 0

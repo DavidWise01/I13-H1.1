@@ -349,3 +349,9 @@ S238 | ../ring_wide/wide.py | ck | 402943166 | wide_limiter v0
 S239 | ../wide_limiter/chain_v0.out | ck | 2793452 | wide_limiter v0
 S240 | ../wide_limiter/chain_v0_kb.out | ck | 2793163 | wide_limiter v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S241 | ../runner_steps/s.out | ck | 2089124 | runner_steps v0
+S242 | ../runner_steps/s5.json | ck | 270328 | runner_steps v0
+S243 | ../runner_steps/chain_v0.out | ck | 4798785 | runner_steps v0
+S244 | ../runner_steps/chain_v0_kb.out | ck | 4858280 | runner_steps v0
+<!-- /SEAL -->

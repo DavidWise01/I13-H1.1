@@ -1,0 +1,6 @@
+{
+ "name": "runner_steps thread (RS rows, v0)",
+ "rows": ["RS1","RS2","RS3","RS4","RS5","RS6","RS7","RS8"],
+ "sources": {},
+ "links": [["L1","V_RS3 - V_RS5","0","0","printed crash count = trace step of the failing instruction"],["L2","V_RS7 - V_RS3","0","0","launcher charges the printed count"]]
+}

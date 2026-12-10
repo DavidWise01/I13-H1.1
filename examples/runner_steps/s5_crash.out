@@ -1,0 +1,8 @@
+RUN ERROR · 1023 step(s)
+
+// runner stderr (v0+2 keeps errors in the record):
+error[E0501] runtime/execution: division by zero
+ --> s5_crash.i13:1:74
+  |
+1 | def f(I k, I a, I z) { if k >= 100 { -> a } I d <- z - k -> f(k + 1, a + 1 / d, z) }
+  |                                                                          ^~~~~

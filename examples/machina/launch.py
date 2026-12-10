@@ -8,13 +8,17 @@ Arakawa J + e2 at one node of the swirl grid is about 3.4k steps (ns_review v0+5
 v0+2 (2026-12-10, upwind_order v0+6): a run that prints no step count is no longer charged the cap. The runner prints
 RUN OK with a count only on success; errors print error[E....]. E05xx is runtime (steps ran, count lost): charge the
 projection, record kind 'unmeasured', set the ledger amber (launches allowed; every summary says how many estimates it
-holds; cleared by reprice). Any other error code is compile-time (no step ran): charge 0, kind 'compile-error'."""
+holds; cleared by reprice). Any other error code is compile-time (no step ran): charge 0, kind 'compile-error'.
+v0+3 (2026-12-10, runner_steps): a runner that prints 'RUN ERROR · N step(s)' (the i13-h1.1 change in review) has measured
+its crash: charge N, kind 'runtime-error', ledger stays green. Without that line, v0+2's rules apply unchanged."""
 import json,os,re,subprocess,sys
 I13='/home/claude/i13-h1.1/target/release/i13'
 def classify(out,projected):
     """(kind, steps to charge) from runner output: ok -> measured count; E05xx runtime -> projection; other error -> 0."""
     m=re.search(r'RUN OK · (\d+) step',out)
     if m: return 'ok',int(m.group(1))
+    m=re.search(r'RUN ERROR · (\d+) step',out)
+    if m: return 'runtime-error',int(m.group(1))
     codes=re.findall(r'error\[E(\d{4})\]',out)
     if codes and not any(c.startswith('05') for c in codes): return 'compile-error',0
     return 'unmeasured',int(round(projected))

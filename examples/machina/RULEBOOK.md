@@ -503,3 +503,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+87 (2026-12-10), from wide_limiter v0
 - **Changing a library many scripts import: prove the default is untouched, by text and by result.** Hash the generated program text before and after for the common argument sets, then rerun one stored result bit for bit. A new mode goes behind an argument that defaults off and rejects unknown values.
 - **Price a stage with its ψ solve.** "About 1.0M per stage" left out the 0.51M fwd + inv. The correction was registered before running; measured total 3,169,039.
+
+## v0+88 (2026-12-10), from runner_steps v0
+- **A recursive program's clean count includes its return path.** "Crash count between the 49- and 51-iteration runs" ignored the ~50 returns a finished recursion unwinds and a crash never reaches. The right check is the trace: the printed count equals the failing instruction's step number (1023 = 1023).
+- **Build a change to a shared binary in a separate worktree and target folder.** The installed runner every thread uses stayed untouched; the change waits for the owner's merge.
