@@ -1,0 +1,22 @@
+{
+ "spent": 761907,
+ "runs": [
+  [
+   "upwind",
+   761905,
+   300000,
+   "replayed"
+  ],
+  [
+   "tiny_rep",
+   2,
+   1000
+  ]
+ ],
+ "repriced": [
+  [
+   "upwind measured 761,905 = 2.54x its projection 300,000; spent 761,905 > stop 600,000",
+   "ns_review v0+5 over-run acknowledged; stop raised to 2M for the replay test"
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "spent": 602592,
+ "runs": [
+  [
+   "fine_init",
+   602592,
+   400000
+  ]
+ ],
+ "repriced": [
+  [
+   "fine_init measured 602,592 = 1.51x its projection 400,000",
+   "fine_init 1.51x: priced 400k for 960 nodes, ignored the 1920-value output block (about 0.2M). Re-priced the rest: fwd 1.75M and inv 2.5M stand (scaled from measured coarse runs, outputs included); tendency 3.5M stands (3.4k/node measured + 160k literals). New total 8.35M < stop 11M."
+  ]
+ ]
+}

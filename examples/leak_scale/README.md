@@ -65,3 +65,11 @@ So:
 | **total** | **8.2M** (stop 11M, guard 1.5M) |
 
 Under the new check, probe the init program first and re-price at 1.5×.
+
+### v0 deviation · 2026-12-10 (appended during the run)
+
+The new gate fired on this thread's first program. `fine_init` measured 602,592 against 400,000 (1.51×), so the ledger went red and `fine_fwd` was refused.
+
+- **Cause:** I priced the 960-node initialisation and forgot its 1,920-value output block, about 0.2M.
+- **Re-pricing (rule: re-project everything):** fwd 1.75M and inv 2.5M stand, because they are scaled from measured coarse runs whose outputs were included. The tendency program's 3.5M stands (3.4k/node measured, plus 160k of literals). New total 8.35M, under the 11M stop.
+- **Override recorded** in `fine_ledger.json` with `reprice()`. A4 in practice, not only in the test.
