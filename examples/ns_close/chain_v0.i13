@@ -1,0 +1,162 @@
+// chain_tool: ns_close thread (NC rows, v0: closing status page of the NS review) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_NC1 <- 144
+I B_NC1 <- 144
+I OK_NC1 <- ok(V_NC1, B_NC1, 0.5)
+I V_NC2 <- 134
+I B_NC2 <- 134
+I OK_NC2 <- ok(V_NC2, B_NC2, 0.5)
+I V_NC3 <- 10
+I B_NC3 <- 10
+I OK_NC3 <- ok(V_NC3, B_NC3, 0.5)
+I V_NC4 <- 3254169
+I B_NC4 <- 3254169
+I OK_NC4 <- ok(V_NC4, B_NC4, 0.5)
+I V_NC5 <- 16
+I B_NC5 <- 16
+I OK_NC5 <- ok(V_NC5, B_NC5, 0.5)
+I V_NC6 <- 13
+I B_NC6 <- 13
+I OK_NC6 <- ok(V_NC6, B_NC6, 0.5)
+I V_NC7 <- 3
+I B_NC7 <- 3
+I OK_NC7 <- ok(V_NC7, B_NC7, 0.5)
+I V_NC8 <- 6613226
+I B_NC8 <- 6613226
+I OK_NC8 <- ok(V_NC8, B_NC8, 0.5)
+I V_NC9 <- 1051905
+I B_NC9 <- 1051905
+I OK_NC9 <- ok(V_NC9, B_NC9, 0.5)
+I V_NC10 <- 77
+I B_NC10 <- 77
+I OK_NC10 <- ok(V_NC10, B_NC10, 0.5)
+I V_NC11 <- 73
+I B_NC11 <- 73
+I OK_NC11 <- ok(V_NC11, B_NC11, 0.5)
+I V_NC12 <- 4
+I B_NC12 <- 4
+I OK_NC12 <- ok(V_NC12, B_NC12, 0.5)
+I V_NC13 <- 16732006
+I B_NC13 <- 16732006
+I OK_NC13 <- ok(V_NC13, B_NC13, 0.5)
+I V_NC14 <- 353000
+I B_NC14 <- 353000
+I OK_NC14 <- ok(V_NC14, B_NC14, 0.5)
+I V_NC15 <- 178002
+I B_NC15 <- 178002
+I OK_NC15 <- ok(V_NC15, B_NC15, 0.5)
+I V_NC16 <- 23
+I B_NC16 <- 23
+I OK_NC16 <- ok(V_NC16, B_NC16, 0.5)
+I V_NC17 <- 22
+I B_NC17 <- 22
+I OK_NC17 <- ok(V_NC17, B_NC17, 0.5)
+I V_NC18 <- 1
+I B_NC18 <- 1
+I OK_NC18 <- ok(V_NC18, B_NC18, 0.5)
+I V_NC19 <- 10254201
+I B_NC19 <- 10254201
+I OK_NC19 <- ok(V_NC19, B_NC19, 0.5)
+I V_NC20 <- 8
+I B_NC20 <- 8
+I OK_NC20 <- ok(V_NC20, B_NC20, 0.5)
+I V_NC21 <- 7
+I B_NC21 <- 7
+I OK_NC21 <- ok(V_NC21, B_NC21, 0.5)
+I V_NC22 <- 1
+I B_NC22 <- 1
+I OK_NC22 <- ok(V_NC22, B_NC22, 0.5)
+I V_NC23 <- 1023
+I B_NC23 <- 1023
+I OK_NC23 <- ok(V_NC23, B_NC23, 0.5)
+I V_NC24 <- 268
+I B_NC24 <- 268
+I OK_NC24 <- ok(V_NC24, B_NC24, 0.5)
+I V_NC25 <- 249
+I B_NC25 <- 249
+I OK_NC25 <- ok(V_NC25, B_NC25, 0.5)
+I V_NC26 <- 0
+I B_NC26 <- 0
+I OK_NC26 <- ok(V_NC26, B_NC26, 0.5)
+I V_NC27 <- 19
+I B_NC27 <- 19
+I OK_NC27 <- ok(V_NC27, B_NC27, 0.5)
+I V_NC28 <- 0
+I B_NC28 <- 0
+I OK_NC28 <- ok(V_NC28, B_NC28, 0.5)
+I V_NC29 <- 38259530
+I B_NC29 <- 38259530
+I OK_NC29 <- ok(V_NC29, B_NC29, 0.5)
+I V_NC30 <- 1051905
+I B_NC30 <- 1051905
+I OK_NC30 <- ok(V_NC30, B_NC30, 0.5)
+I V_NC31 <- 37207625
+I B_NC31 <- 37207625
+I OK_NC31 <- ok(V_NC31, B_NC31, 0.5)
+I V_NC32 <- 353000
+I B_NC32 <- 353000
+I OK_NC32 <- ok(V_NC32, B_NC32, 0.5)
+I V_NC33 <- 36854625
+I B_NC33 <- 36854625
+I OK_NC33 <- ok(V_NC33, B_NC33, 0.5)
+I V_NC34 <- 38259530
+I B_NC34 <- 38259530
+I OK_NC34 <- ok(V_NC34, B_NC34, 0.5)
+I V_NC35 <- 1229911
+I B_NC35 <- 1229911
+I OK_NC35 <- ok(V_NC35, B_NC35, 0.5)
+I V_NC36 <- 94
+I B_NC36 <- 94
+I OK_NC36 <- ok(V_NC36, B_NC36, 0.5)
+I V_NC37 <- 93
+I B_NC37 <- 93
+I OK_NC37 <- ok(V_NC37, B_NC37, 0.5)
+I V_NC38 <- 1
+I B_NC38 <- 1
+I OK_NC38 <- ok(V_NC38, B_NC38, 0.5)
+I V_NC39 <- 5
+I B_NC39 <- 5
+I OK_NC39 <- ok(V_NC39, B_NC39, 0.5)
+I V_NC40 <- 19
+I B_NC40 <- 19
+I OK_NC40 <- ok(V_NC40, B_NC40, 0.5)
+I V_NC41 <- 0
+I B_NC41 <- 0
+I OK_NC41 <- ok(V_NC41, B_NC41, 0.5)
+I V_NC42 <- 38
+I B_NC42 <- 38
+I OK_NC42 <- ok(V_NC42, B_NC42, 0.5)
+I V_NC43 <- 1
+I B_NC43 <- 1
+I OK_NC43 <- ok(V_NC43, B_NC43, 0.5)
+I V_NC44 <- 18
+I B_NC44 <- 18
+I OK_NC44 <- ok(V_NC44, B_NC44, 0.5)
+I X_CHKD <- 19
+I K_UOC <- 16907004
+// N1: charged = ledger total less replays
+I LK_N1 <- V_NC31 - V_NC29 + V_NC30
+I OK_L_N1 <- ok(LK_N1, 0, 0)
+// N2: measured = charged less estimates
+I LK_N2 <- V_NC33 - V_NC31 + V_NC32
+I OK_L_N2 <- ok(LK_N2, 0, 0)
+// N3: every review row carries one stamp
+I LK_N3 <- V_NC24 - V_NC25 - V_NC26 - V_NC27
+I OK_L_N3 <- ok(LK_N3, 0, 0)
+// N4: every DEAD id in dead.txt is listed with a reason
+I LK_N4 <- V_NC40 - X_CHKD
+I OK_L_N4 <- ok(LK_N4, 0, 0)
+// N5: measured total = sum of the five threads
+I LK_N5 <- V_NC33 - V_NC4 - V_NC8 - V_NC13 - V_NC19 - V_NC23
+I OK_L_N5 <- ok(LK_N5, 0, 0)
+// N6: upwind_order gap = its ledgers less its closing line
+I LK_N6 <- V_NC15 - V_NC13 - V_NC14 + K_UOC
+I OK_L_N6 <- ok(LK_N6, 0, 0)
+// N7: C2 miss = replays + g2.json + two 2-step tests
+I LK_N7 <- V_NC35 - V_NC30 - V_NC15 - 4
+I OK_L_N7 <- ok(LK_N7, 0, 0)
+I A_ALL <- OK_NC1 + OK_NC2 + OK_NC3 + OK_NC4 + OK_NC5 + OK_NC6 + OK_NC7 + OK_NC8 + OK_NC9 + OK_NC10 + OK_NC11 + OK_NC12 + OK_NC13 + OK_NC14 + OK_NC15 + OK_NC16 + OK_NC17 + OK_NC18 + OK_NC19 + OK_NC20 + OK_NC21 + OK_NC22 + OK_NC23 + OK_NC24 + OK_NC25 + OK_NC26 + OK_NC27 + OK_NC28 + OK_NC29 + OK_NC30 + OK_NC31 + OK_NC32 + OK_NC33 + OK_NC34 + OK_NC35 + OK_NC36 + OK_NC37 + OK_NC38 + OK_NC39 + OK_NC40 + OK_NC41 + OK_NC42 + OK_NC43 + OK_NC44
+I A_OF <- 44
+I B_ALL <- OK_L_N1 + OK_L_N2 + OK_L_N3 + OK_L_N4 + OK_L_N5 + OK_L_N6 + OK_L_N7
+I B_OF <- 7

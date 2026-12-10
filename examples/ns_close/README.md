@@ -24,3 +24,41 @@
 **prior.py "closing table":** it hits ns_review v0+5/v0+6 and upwind_order's closing table. A page across threads is new.
 
 **Price:** no VM. About 12 calls.
+
+### v0 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| C1 all 5 threads listed | 5 of 5 (NC39) | LIT |
+| C2 total spend 37,029,619 | ledger total **38,259,530** (NC34), off by 1,229,911 (NC35) | **DEAD** |
+| C3 every DEAD listed with a reason | 19 of 19 (NC40); the known-bad with one reason stripped drops to 18 and fails (NC44) | LIT |
+| C4 known-bad planted spend | 16,732,006 → 16,723,006 caught: 1 mismatch, exit 1 (NC43) | LIT |
+| C5 real page clean; stamps 249 / 0 / 19 over 268 | 0 mismatches over 38 citations (NC41, NC42); 249 LIT, 0 AMBER, 19 DEAD over 268 rows (NC24–NC27) | LIT |
+
+**Why C2 died.** I predicted 37,029,619 from the name-only glob plus s5.json. I then counted under correction 3's rule, "any .json with `spent` and `runs`", which also picks up three gate-test ledgers:
+- leak_scale's `good.json` and `kb.json`, holding 1,051,905 of **replays** (re-bills of ns_review's real 761,905 run and of a made-up 290,000 run);
+- upwind_order's `g2.json`, holding 178,002, of which 178,000 is **estimates** charged at projection.
+
+The miss is exactly replays + g2 + two 2-step tests (link N7).
+
+**What the page now reports for spend.**
+
+| measure | steps |
+|---|---|
+| ledger total | 38,259,530 |
+| minus replays | 1,051,905 |
+| = charged | 37,207,625 |
+| of which estimates | 353,000 (g2's 178,000 plus uo2's 175,000 crash estimate) |
+| = **measured** | **36,854,625** |
+
+**Correction to upwind_order's closing line (appended here; that README stays frozen):** its 16,907,004 missed `g2.json`. Its ledgers hold 17,085,006, of which 16,732,006 were measured (NC13, NC15).
+
+**Open items, from the live API:**
+- I13-H1.1 #67: open.
+- ud0 #7: open.
+- mayhem #36: open.
+- ud0 #6: **merged** (memory had it as open).
+
+Thread spend: 680 VM steps (close_ledger.json: 4 builds of status.i13).
+
+Bound: NC1–NC44 (1 DEAD), links N1–N7 (7/7), known-bad caught (OK_NC40, OK_L_N4), seals S253–S258. RULEBOOK v0+91. The page is `STATUS.md`.

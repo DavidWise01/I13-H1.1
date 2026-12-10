@@ -1,0 +1,47 @@
+# BOUND_t_ns_close: the closing status page's bound rows (2026-12-10). Evidence: status4.out (counts and sums in I-13) and status_check.out.
+<!-- ROWS -->
+NC1 | ns_close ns_review bound rows | ../ns_close/status4.out | ROWS_NS | dg | 144 | LIT | ns_close v0
+NC2 | ns_close ns_review LIT rows | ../ns_close/status4.out | LIT_NS | dg | 134 | LIT | ns_close v0
+NC3 | ns_close ns_review DEAD rows | ../ns_close/status4.out | DEAD_NS | dg | 10 | LIT | ns_close v0
+NC4 | ns_close ns_review measured I-13 steps (ledgers) | ../ns_close/status4.out | MEAS_NS | dg | 3254169 | LIT | ns_close v0
+NC5 | ns_close leak_scale bound rows | ../ns_close/status4.out | ROWS_LS | dg | 16 | LIT | ns_close v0
+NC6 | ns_close leak_scale LIT rows | ../ns_close/status4.out | LIT_LS | dg | 13 | LIT | ns_close v0
+NC7 | ns_close leak_scale DEAD rows | ../ns_close/status4.out | DEAD_LS | dg | 3 | LIT | ns_close v0
+NC8 | ns_close leak_scale measured I-13 steps (ledgers less replays) | ../ns_close/status4.out | MEAS_LS | dg | 6613226 | LIT | ns_close v0
+NC9 | ns_close leak_scale replayed charges (gate tests good.json and kb.json) | ../ns_close/status4.out | REPLAY_LS | dg | 1051905 | LIT | ns_close v0
+NC10 | ns_close upwind_order bound rows | ../ns_close/status4.out | ROWS_UO | dg | 77 | LIT | ns_close v0
+NC11 | ns_close upwind_order LIT rows | ../ns_close/status4.out | LIT_UO | dg | 73 | LIT | ns_close v0
+NC12 | ns_close upwind_order DEAD rows | ../ns_close/status4.out | DEAD_UO | dg | 4 | LIT | ns_close v0
+NC13 | ns_close upwind_order measured I-13 steps (charged less estimates) | ../ns_close/status4.out | MEAS_UO | dg | 16732006 | LIT | ns_close v0
+NC14 | ns_close upwind_order estimated charges (g2 unmeasured 178000 and uo2 crash 175000) | ../ns_close/status4.out | EST_UO | dg | 353000 | LIT | ns_close v0
+NC15 | ns_close upwind_order ledger total less its closing line 16907004 (g2.json missed) | ../ns_close/status4.out | UO_GAP | dg | 178002 | LIT | ns_close v0
+NC16 | ns_close wide_limiter bound rows | ../ns_close/status4.out | ROWS_WL | dg | 23 | LIT | ns_close v0
+NC17 | ns_close wide_limiter LIT rows | ../ns_close/status4.out | LIT_WL | dg | 22 | LIT | ns_close v0
+NC18 | ns_close wide_limiter DEAD rows | ../ns_close/status4.out | DEAD_WL | dg | 1 | LIT | ns_close v0
+NC19 | ns_close wide_limiter measured I-13 steps (ledgers) | ../ns_close/status4.out | MEAS_WL | dg | 10254201 | LIT | ns_close v0
+NC20 | ns_close runner_steps bound rows | ../ns_close/status4.out | ROWS_RS | dg | 8 | LIT | ns_close v0
+NC21 | ns_close runner_steps LIT rows | ../ns_close/status4.out | LIT_RS | dg | 7 | LIT | ns_close v0
+NC22 | ns_close runner_steps DEAD rows | ../ns_close/status4.out | DEAD_RS | dg | 1 | LIT | ns_close v0
+NC23 | ns_close runner_steps measured I-13 steps (s5.json) | ../ns_close/status4.out | MEAS_RS | dg | 1023 | LIT | ns_close v0
+NC24 | ns_close C5 review rows over 5 threads (called 268) | ../ns_close/status4.out | ROWS_ALL | dg | 268 | LIT | ns_close v0
+NC25 | ns_close C5 review LIT rows (called 249) | ../ns_close/status4.out | LIT_ALL | dg | 249 | LIT | ns_close v0
+NC26 | ns_close C5 review AMBER rows (called 0) | ../ns_close/status4.out | AMBER_ALL | dg | 0 | LIT | ns_close v0
+NC27 | ns_close C3 review DEAD rows (called 19) | ../ns_close/status4.out | DEAD_ALL | dg | 19 | LIT | ns_close v0
+NC28 | ns_close rows with no LIT AMBER or DEAD stamp (must be 0) | ../ns_close/status4.out | CHECK_ROWS | dg | 0 | LIT | ns_close v0
+NC29 | ns_close ledger total of spent fields over 5 threads | ../ns_close/status4.out | SPEND_ALL | dg | 38259530 | LIT | ns_close v0
+NC30 | ns_close replayed charges over 5 threads | ../ns_close/status4.out | REPLAY_ALL | dg | 1051905 | LIT | ns_close v0
+NC31 | ns_close charged steps (ledger total less replays) | ../ns_close/status4.out | REAL_ALL | dg | 37207625 | LIT | ns_close v0
+NC32 | ns_close estimated charges over 5 threads | ../ns_close/status4.out | EST_ALL | dg | 353000 | LIT | ns_close v0
+NC33 | ns_close measured I-13 steps over 5 threads | ../ns_close/status4.out | MEAS_ALL | dg | 36854625 | LIT | ns_close v0
+NC34 | ns_close C2 total spend as pre-registered (called 37029619 from the name-only glob) | ../ns_close/status4.out | SPEND_ALL | dg | 38259530 | DEAD | ns_close v0
+NC35 | ns_close C2 miss: ledger total less the called 37029619 | ../ns_close/status4.out | C2_MISS | dg | 1229911 | LIT | ns_close v0
+NC36 | ns_close earlier NS threads (9) bound rows | ../ns_close/status4.out | ROWS_PRE | dg | 94 | LIT | ns_close v0
+NC37 | ns_close earlier NS threads LIT rows | ../ns_close/status4.out | LIT_PRE | dg | 93 | LIT | ns_close v0
+NC38 | ns_close earlier NS threads AMBER rows | ../ns_close/status4.out | AMBER_PRE | dg | 1 | LIT | ns_close v0
+NC39 | ns_close C1 thread names listed in the table (of 5) | ../ns_close/status_check.out | THREADS_LISTED | dg | 5 | LIT | ns_close v0
+NC40 | ns_close C3 DEAD rows listed with a reason (of 19) | ../ns_close/status_check.out | DEAD_LISTED | dg | 19 | LIT | ns_close v0
+NC41 | ns_close C5 cited numbers that mismatch their row (must be 0) | ../ns_close/status_check.out | MISMATCHES | dg | 0 | LIT | ns_close v0
+NC42 | ns_close cited numbers checked | ../ns_close/status_check.out | NUMBERS_CHECKED | dg | 38 | LIT | ns_close v0
+NC43 | ns_close C4 known-bad: planted upwind_order spend 16723006 mismatches (must be 1) | ../ns_close/kb_check.out | MISMATCHES | dg | 1 | LIT | ns_close v0
+NC44 | ns_close known-bad 2: UO16 reason stripped leaves DEAD listed at (must be 18) | ../ns_close/kb2_check.out | DEAD_LISTED | dg | 18 | LIT | ns_close v0
+<!-- /ROWS -->

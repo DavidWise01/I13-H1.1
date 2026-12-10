@@ -367,3 +367,11 @@ S250 | ../ring_wide/wide.py | ck | 67912718 | wide_limiter v0+2
 S251 | ../wide_limiter/chain_v2.out | ck | 50916587 | wide_limiter v0+2
 S252 | ../wide_limiter/chain_v2_kb.out | ck | 50165532 | wide_limiter v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S253 | ../ns_close/status4.out | ck | 28388555 | ns_close v0
+S254 | ../ns_close/status_check.out | ck | 317791 | ns_close v0
+S255 | ../ns_close/kb_check.out | ck | 767954 | ns_close v0
+S256 | ../ns_close/kb2_check.out | ck | 395843 | ns_close v0
+S257 | ../ns_close/chain_v0.out | ck | 108116433 | ns_close v0
+S258 | ../ns_close/chain_v0_kb.out | ck | 108208238 | ns_close v0
+<!-- /SEAL -->

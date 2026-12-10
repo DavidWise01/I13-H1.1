@@ -222,3 +222,6 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `fine_dt.i13` (wide_limiter) | 2 | 0.641577302843995 | wide_limiter/fine_lim.out CMAX | exact |
 | `fine_dt.i13` (wide_limiter) | 3 | 0.2389333333333333 | wide_limiter/fine_lim.out VMAX | exact |
 | WL17–WL23 margin in the switch | wide_limiter: m15.out (Python text checks), marg2.py (wide.lib(lim='minmod')'s marg() on leak_scale's stored fine state and ψ at DT 0.0166 and 0.02; a 3 × 8 Sim smoke stage through launch.py) | none | wide_limiter L7–L8 |
+| NC1–NC44 closing status page | ns_close: status_build.py reads the five review threads' BOUND pages and every ledger .json in their folders (spent, replayed, unmeasured and estimate-leaving corrections) into status.i13 as literals; totals, splits and gaps summed in I-13 (status4.out); status_check.py checks STATUS.md's 38 citations | none | ns_close N1–N7 |
+| `status.i13` (ns_close) | 61 | 16907004 | upwind_order/README.md line 374 (closing spend line) | exact |
+| `status.i13` (ns_close) | 62 | 37029619 | ns_close/README.md v0 pre-registration, call C2 | exact |

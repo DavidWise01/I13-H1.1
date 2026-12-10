@@ -5,7 +5,7 @@ Seals the results page, the evidence seal page and the checkers themselves. Same
 
 <!-- SEAL -->
 M01 | BOUND.md | ck | 380106536 | v0+34
-M02 | SEAL.md | ck | 308089905 | v0+34
+M02 | SEAL.md | ck | 895529249 | v0+34
 M03 | bound_check2.py | ck | 486929432 | v0+34
 M04 | seal_check.py | ck | 222431702 | v0+34
 M05 | bound_guard2.py | ck | 516590264 | v0+34
@@ -17,7 +17,7 @@ M10 | BOUND_t_wake.md | ck | 35919362 | v0+45
 M11 | BOUND_t_ball_line.md | ck | 84959032 | ball_line v0
 M12 | BOUND_t_two_ring.md | ck | 25849019 | link_audit v0
 M13 | BOUND_t_circulation.md | ck | 29122874 | link_audit v0
-M14 | DERIVED.md | ck | 108211767 | link_audit v0
+M14 | DERIVED.md | ck | 456728644 | link_audit v0
 M15 | chain_tool.py | ck | 342078249 | link_audit v0
 M16 | bound_guard4.py | ck | 466957779 | link_audit v1
 M17 | handcopy.py | ck | 274647039 | link_audit v1
@@ -31,4 +31,5 @@ M24 | BOUND_t_leak_scale.md | ck | 281435588 | leak_scale v0+1
 M25 | BOUND_t_upwind_order.md | ck | 126333434 | upwind_order v0
 M26 | BOUND_t_wide_limiter.md | ck | 502799168 | wide_limiter v0
 M27 | BOUND_t_runner_steps.md | ck | 76210828 | runner_steps v0
+M28 | BOUND_t_ns_close.md | ck | 292088327 | ns_close v0
 <!-- /SEAL -->

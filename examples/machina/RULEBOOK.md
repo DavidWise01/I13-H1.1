@@ -515,3 +515,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+90 (2026-12-10), from wide_limiter v0+2
 - **A smoke run of the shared object is not optional after editing it.** My trailing `#` comment, inserted mid-line in `Sim.__init__`, silently commented out `s.vm=0; s.nsl=nsl; s.peak=0`. That broke every `Sim`, central included. The text-hash check could not see it, because it only checks `lib()`. The 3 × 8 smoke run did. It was fixed before commit.
 - **Linear in the step means one point predicts the rest.** The margin is 1 − c·DT, so margin(0.0166) follows from margin(0.02) exactly (link L8). The pre-registered "+0.0005" was a ratio of steps mistaken for a margin, corrected before running.
+
+## v0+91 (2026-12-10), from ns_close v0
+- **"Sum the ledgers" needs a definition of ledger and a definition of spend.** Glob by name and you miss a test ledger (upwind_order's closing total missed g2.json's 178,002). Glob by shape and you count replays, which re-bill runs charged elsewhere (1,051,905 in leak_scale's gate tests). A closing total now reports four figures: the ledger total, minus replays, giving charged, of which estimates, giving measured.
+- **My pre-registered C2 was computed under one definition and checked under another.** That is why it died (miss 1,229,911, explained to the step by link N7). Before predicting a total, run the definition over the inputs, not over memory of them.
+- **A closing page is checked against bound rows, and the rows are re-derived from source on every check** (STALE_ROWS). So a page cannot drift away from the threads it summarises without the checker saying so.

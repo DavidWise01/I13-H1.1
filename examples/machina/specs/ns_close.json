@@ -1,0 +1,109 @@
+{
+ "name": "ns_close thread (NC rows, v0: closing status page of the NS review)",
+ "rows": [
+  "NC1",
+  "NC2",
+  "NC3",
+  "NC4",
+  "NC5",
+  "NC6",
+  "NC7",
+  "NC8",
+  "NC9",
+  "NC10",
+  "NC11",
+  "NC12",
+  "NC13",
+  "NC14",
+  "NC15",
+  "NC16",
+  "NC17",
+  "NC18",
+  "NC19",
+  "NC20",
+  "NC21",
+  "NC22",
+  "NC23",
+  "NC24",
+  "NC25",
+  "NC26",
+  "NC27",
+  "NC28",
+  "NC29",
+  "NC30",
+  "NC31",
+  "NC32",
+  "NC33",
+  "NC34",
+  "NC35",
+  "NC36",
+  "NC37",
+  "NC38",
+  "NC39",
+  "NC40",
+  "NC41",
+  "NC42",
+  "NC43",
+  "NC44"
+ ],
+ "sources": {
+  "CHKD": [
+   "../ns_close/status_check.out",
+   "DEAD_IDS"
+  ]
+ },
+ "consts": {
+  "UOC": "16907004"
+ },
+ "links": [
+  [
+   "N1",
+   "V_NC31 - V_NC29 + V_NC30",
+   "0",
+   "0",
+   "charged = ledger total less replays"
+  ],
+  [
+   "N2",
+   "V_NC33 - V_NC31 + V_NC32",
+   "0",
+   "0",
+   "measured = charged less estimates"
+  ],
+  [
+   "N3",
+   "V_NC24 - V_NC25 - V_NC26 - V_NC27",
+   "0",
+   "0",
+   "every review row carries one stamp"
+  ],
+  [
+   "N4",
+   "V_NC40 - X_CHKD",
+   "0",
+   "0",
+   "every DEAD id in dead.txt is listed with a reason"
+  ],
+  [
+   "N5",
+   "V_NC33 - V_NC4 - V_NC8 - V_NC13 - V_NC19 - V_NC23",
+   "0",
+   "0",
+   "measured total = sum of the five threads"
+  ],
+  [
+   "N6",
+   "V_NC15 - V_NC13 - V_NC14 + K_UOC",
+   "0",
+   "0",
+   "upwind_order gap = its ledgers less its closing line"
+  ],
+  [
+   "N7",
+   "V_NC35 - V_NC30 - V_NC15 - 4",
+   "0",
+   "0",
+   "C2 miss = replays + g2.json + two 2-step tests"
+  ]
+ ]
+}

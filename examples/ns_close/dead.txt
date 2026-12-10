@@ -1,0 +1,19 @@
+NR4 | ns_review | ns_review v0+1 C3: min G at snapshot 5, below the starting min 0 (the floor leaks) | -0.0025
+NR6 | ns_review | ns_review v0+1 C5: known-bad, spike planted at a low node, caught (1) or silent (0) | 0
+NR12 | ns_review | ns_review v0+2 E1: of those, nodes farther than 2 cells from the ball (inside = G > 1e-3 max) | 24
+NR13 | ns_review | ns_review v0+2 E2: G < 0 nodes on the wall row | 7
+NR15 | ns_review | ns_review v0+2 E4: periodic j offset of the most negative node from max G (negative = behind) | -5
+NR25 | ns_review | ns_review v0+3 D3: rear-only negatives at snapshot 5 (called 37) | 34
+NR32 | ns_review | ns_review v0+4 O1: step-1 negatives adjacent to an outflow edge node (brief: all 11) | 0
+NR33 | ns_review | ns_review v0+4 O1b: step-1 negatives whose nearest edge is outflow only (brief: all 11) | 0
+NR35 | ns_review | ns_review v0+4 O2: the step-1 'both' node adjacent to outflow (brief: 1) | 0
+NR44 | ns_review | ns_review v0+5 U3 (brief): negatives after one downwind Euler stage (called more than 7) | 6
+LS8 | leak_scale | leak_scale B2 counter-call: coarse/fine birth ratio at fixed Courant (called 1.4 to 2.8) | 3.017
+LS13 | leak_scale | leak_scale v0+1 C1: advective ratio over edge ratio minus 1 (called within 0.25) | -0.443
+LS14 | leak_scale | leak_scale v0+1 C3: viscous share at the fine grid's min node (called above coarse 0.69) | 0
+UO4 | upwind_order | upwind_order U2 central evolved EMAX ratio 16 to 32 (called 3.61 to 4.44) | 4.73991
+UO5 | upwind_order | upwind_order U1 upwind evolved EMAX ratio 16 to 32 (called 1.80 to 2.22) | 1.62115
+UO16 | upwind_order | upwind_order M2 minmod mean-square TRUNC ratio 64 to 128 (called 9.19 to 18.38) | 8.77452
+UO65 | upwind_order | upwind_order H4 central negatives at stored step 20 (the true peak; called within first 10) | 53
+WL11 | wide_limiter | wide_limiter F3 fine minmod sufficient margin (called above 0, about 0.05) | -0.201299
+RS3 | runner_steps | runner_steps S3 crash count (called strictly between the 49- and 51-iteration clean counts) | 1023
