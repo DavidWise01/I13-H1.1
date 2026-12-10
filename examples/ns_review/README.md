@@ -480,3 +480,24 @@ Reopened for rows 5 and 8 of the v0 inventory only; the closing table above stan
 | M5 | the split is 9 fluid / 9 vector calculus / 6 name-only (stated above; reported, not tested) |
 
 **Price:** no VM steps. 38 page loads plus 2 tampered copies in one headless-browser script.
+
+### v0+6 results · 2026-12-10 (40 page loads in a headless browser; 2 small I-13 programs, 8,312 steps)
+
+| call | measured | stamp |
+|---|---|---|
+| M1 all 14 Navier–Stokes sheets pass as written | **14 of 14**, no page errors (big-whirls re-proves all 13 shared checks in 5.2 s) | **LIT** |
+| M2 all Stokes pages pass as written | **25 of 25** (24 + index), no page errors | **LIT** |
+| M3 (brief) at least one constant or limit wrong or unflagged | **Millikan**: plain Stokes drag for a 1 µm drop in air, no slip correction. Kn = 0.068, Cunningham factor **1.0855**, so the true terminal speed is **117.7 µm/s** against the page's 108.4: the page is 7.9% low (the pre-registration's "about 8.5%" was the factor, not the shortfall) | **LIT** |
+| M4 tampered copies fail | Taylor–Green rate 1: "FAIL … amplitude 0.670320, the claim 0.818731"; Stokes drag: "FAIL f" | **LIT** (noise made) |
+| M5 classification | 9 fluid mechanics / 9 vector calculus / 6 name-only (the page's own index groups them 10 + 7 + 3 + 2 + 1 + 1 by a different scheme) | reported |
+
+**Strength of the checks.** All 14 Navier–Stokes checks are real solvers checked against closed forms or benchmarks. Of the Stokes facts:
+
+- **5 are definitional** (Ampère, generalized Stokes, Millikan's round trip, Millennium, index). They pass because they restate their inputs, not because they test anything. Their "verified on load" badge is LIT for arithmetic, AMBER as evidence.
+- The other 19 test real identities or numbers, and every one is right on first principles.
+
+**Control that caught my own bug.** The first slip computation in I-13 gave 1.107, because I summed e^(−16.2) as an alternating series cut at 40 terms, which hadn't converged. My hand value of 1.0855 disagreed, so I rewrote it as 1/e^(+16.2) over 150 positive terms. It now matches, and the series reproduces e to the last digit (row NR55). The bad run is kept as `cunningham_bad`.
+
+**The v0 inventory rows 5 and 8 are now LIT.** The review is complete: every page named in the history has been opened and stamped.
+
+Bound: NR48–NR55, links N26–N29, seals S160–S165.

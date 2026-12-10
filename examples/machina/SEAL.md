@@ -228,3 +228,11 @@ S157 | ../leak_scale/fine_inv.out | ck | 81415007 | leak_scale v0+1
 S158 | ../leak_scale/chain_v1.out | ck | 29847855 | leak_scale v0+1
 S159 | ../leak_scale/chain_v1_kb.out | ck | 29892377 | leak_scale v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S160 | ../ns_review/audit.out | ck | 1571155 | ns_review v0+6
+S161 | ../ns_review/cunningham.out | ck | 2480146 | ns_review v0+6
+S162 | ../ns_review/cunningham.i13 | ck | 23957237 | ns_review v0+6
+S163 | ../ns_review/cunningham_bad.out | ck | 1693745 | ns_review v0+6
+S164 | ../ns_review/chain_v6.out | ck | 399599829 | ns_review v0+6
+S165 | ../ns_review/chain_v6_kb.out | ck | 399762369 | ns_review v0+6
+<!-- /SEAL -->

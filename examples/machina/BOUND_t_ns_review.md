@@ -56,3 +56,13 @@ NR45 | ns_review v0+5 U3d: deepest G after one downwind stage (central's is -0.0
 NR46 | ns_review v0+5 U4: central negatives touching the ball only diagonally | ../ns_review/upwind.out | DIAG | dg | 3 | LIT | ns_review v0+5
 NR47 | ns_review v0+5: downwind negatives that central does not make | ../ns_review/upwind.out | DOWN_NEW | dg | 2 | LIT | ns_review v0+5
 <!-- /ROWS -->
+<!-- ROWS -->
+NR48 | ns_review v0+6 M1: Navier-Stokes sheets whose self-check passed as written (headless browser) | ../ns_review/audit.out | NS_PASS | dg | 14 | LIT | ns_review v0+6
+NR49 | ns_review v0+6 M2: Stokes pages (24 + index) whose fact check passed as written (headless browser) | ../ns_review/audit.out | ST_PASS | dg | 25 | LIT | ns_review v0+6
+NR50 | ns_review v0+6 M4: tampered Taylor-Green claim (rate 1) fails visibly | ../ns_review/audit.out | KB_NS_FAIL | dg | 1 | LIT | ns_review v0+6
+NR51 | ns_review v0+6 M4: tampered Stokes drag value fails visibly | ../ns_review/audit.out | KB_ST_FAIL | dg | 1 | LIT | ns_review v0+6
+NR52 | ns_review v0+6 M3: Millikan page terminal speed reproduced, plain Stokes drag (um/s) | ../ns_review/cunningham.out | VT_PAGE | dg | 108.40 | LIT | ns_review v0+6
+NR53 | ns_review v0+6 M3: slip (Cunningham) factor at R = 1 um in air, not on the page | ../ns_review/cunningham.out | CUNN | dg | 1.0855 | LIT | ns_review v0+6
+NR54 | ns_review v0+6 M3: slip-corrected terminal speed (um/s) | ../ns_review/cunningham.out | VT_CORR | dg | 117.66 | LIT | ns_review v0+6
+NR55 | ns_review v0+6: control, the exponential series gives e | ../ns_review/cunningham.out | E1 | dg | 2.718281828459 | LIT | ns_review v0+6
+<!-- /ROWS -->

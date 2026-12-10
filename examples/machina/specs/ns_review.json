@@ -1,5 +1,5 @@
 {
- "name": "ns_review thread (NR rows, v0+1 to v0+5, closed)",
+ "name": "ns_review thread (NR rows, v0+1 to v0+6)",
  "rows": [
   "NR1",
   "NR2",
@@ -47,7 +47,15 @@
   "NR44",
   "NR45",
   "NR46",
-  "NR47"
+  "NR47",
+  "NR48",
+  "NR49",
+  "NR50",
+  "NR51",
+  "NR52",
+  "NR53",
+  "NR54",
+  "NR55"
  ],
  "sources": {
   "GX0": [
@@ -197,6 +205,22 @@
   "OD1": [
    "../ns_review/outflow.out",
    "DIST1"
+  ],
+  "NSN": [
+   "../ns_review/audit.out",
+   "NS_PAGES"
+  ],
+  "STN": [
+   "../ns_review/audit.out",
+   "ST_PAGES"
+  ],
+  "NSP": [
+   "../ns_review/audit.out",
+   "NS_PASS"
+  ],
+  "STP": [
+   "../ns_review/audit.out",
+   "ST_PASS"
   ]
  },
  "links": [
@@ -374,6 +398,34 @@
    "0",
    "0",
    "the distance-1 set has the same 7 members counted in v0+4"
+  ],
+  [
+   "N26",
+   "X_NSP - X_NSN",
+   "0",
+   "0",
+   "every Navier-Stokes sheet passed"
+  ],
+  [
+   "N27",
+   "X_STP - X_STN",
+   "0",
+   "0",
+   "every Stokes page passed"
+  ],
+  [
+   "N28",
+   "V_NR54 / V_NR52 - V_NR53",
+   "0",
+   "0.0001",
+   "corrected speed = page speed x slip factor"
+  ],
+  [
+   "N29",
+   "V_NR55 - 2.718281828459045",
+   "0",
+   "0.000000000001",
+   "the series control matches e"
   ]
  ]
 }

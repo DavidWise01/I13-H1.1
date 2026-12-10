@@ -1,0 +1,7 @@
+// ns_review v0+6: page audit results, written from the headless-browser run (Playwright; pages run as JavaScript, not I-13)
+NS_PASS = 14
+NS_PAGES = 14
+ST_PASS = 25
+ST_PAGES = 25
+KB_NS_FAIL = 1
+KB_ST_FAIL = 1

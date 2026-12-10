@@ -1,0 +1,14 @@
+// ns_review v0+6 M3: the Millikan page's terminal speed (plain Stokes drag) and the slip (Cunningham) correction it leaves out.
+// Page constants: mu air 1.81e-5 Pa s, oil 900 kg/m3, g 9.81, R 1e-6 m. Mean free path of air 0.068e-6 m; slip coefficients 1.257, 0.4, 1.1.
+def ex(I x, I t, I n, I k) { if k > n { -> t } -> ex(x, t + 0, n, k + 1) }
+def expn(I x, I k, I term, I acc) { if k > 40 { -> acc } -> expn(x, k + 1, term * x / k, acc + term * x / k) }
+I MU <- 0.0000181
+I RHO <- 900
+I G <- 9.81
+I R <- 0.000001
+I LAM <- 0.000000068
+I VT_PAGE <- 2 / 9 * RHO * G * R * R / MU * 1000000
+I KN <- LAM / R
+I CUNN <- 1 + KN * (1.257 + 0.4 * expn(0 - 1.1 / KN, 1, 1, 1))
+I VT_CORR <- VT_PAGE * CUNN
+I SHORT_PCT <- (1 - 1 / CUNN) * 100

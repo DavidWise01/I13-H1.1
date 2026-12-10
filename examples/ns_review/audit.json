@@ -1,0 +1,402 @@
+[
+ {
+  "k": "ns",
+  "f": "big-whirls-nobody-stirs.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; all 13 re-proved here (5212 ms); big whirls nobody stirs: start a periodic box (64 × 64 modes) with only small whirls, wavenumbers 8 to 11; under the full Navier–Stokes equations t",
+  "lines": [
+   "LIT self-check passed: seal recomputed; all 13 re-proved here (5212 ms); big whirls nobody stirs: start a periodic box (64 × 64 modes) with only small whirls, wavenumbers 8 to 11; under the full Navier–Stokes equations the energy-weighted size moves from wavenumber 9.47 to 6.68 in 400 steps, small whirls merging into big ones that nobody drew (the 2D inverse cascade, Kraichnan 1967); the control without the flow’s push on itself (linear) stays at 9.42, ratio 0.994: the merging comes from the nonlinear term, the same term no one can yet prove stays tame in 3D; and a blind colony posing as emergent was rejected (the ledger of every earlier batch runs below)",
+   "What your equation says, and what this ledger does. Taken literally, n + (−n) = 0: a number plus its own negative cancels. Read as a running total, page 14 carries everything before it: n now = n before + this turn. This ledger does both. It re-runs every check from every earlier batch (+1 for each claim re-proved) and re-plants every known-bad fault still on file (−1 for each fault caught). What must come to zero is the unresolved column: claims that fail plus faults that slip through. It runs in the background after the page settles (about a minute and a half), so the page stays usable."
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "dalemberts-paradox.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; d’Alembert’s paradox (1752): solve flow without viscosity round a cylinder (Laplace’s equation on a 120 × 96 polar grid out to 20 radii); the surface speed peaks at 2.005 × the str",
+  "lines": [
+   "LIT self-check passed: seal recomputed; d’Alembert’s paradox (1752): solve flow without viscosity round a cylinder (Laplace’s equation on a 120 × 96 polar grid out to 20 radii); the surface speed peaks at 2.005 × the stream (2, at the sides), and adding the pressure all round gives drag -2.2e-15 and lift 1.0e-14: nothing; a fluid with no viscosity pushes as hard on the back as the front; real drag lives in the viscous term of Navier–Stokes and the wake it makes"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "kelvins-vortex-polygon.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Kelvin’s vortex polygon: equal whirls placed round a ring turn together like a wheel at (N − 1)Γ/(4πR²), measured 0.318310 for 5; nudge each by 10⁻⁴ and over 60 time units the ring",
+  "lines": [
+   "LIT self-check passed: seal recomputed; Kelvin’s vortex polygon: equal whirls placed round a ring turn together like a wheel at (N − 1)Γ/(4πR²), measured 0.318310 for 5; nudge each by 10⁻⁴ and over 60 time units the ring of 5 stays within 4.0e-5 of round while a ring of 9 breaks apart (0.95): rings of 6 or fewer are stable, 8 or more are not (J. J. Thomson, 1883; Havelock, 1931), echoed in the polygon storms at Jupiter’s poles and in superfluid vortex arrays"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "poiseuilles-channel.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Poiseuille’s channel (Poiseuille, 1840; Hagen): a pressure push G drives fluid between two still walls; solving μu″ = −G across 400 points, the speed is a parabola, fastest in the ",
+  "lines": [
+   "LIT self-check passed: seal recomputed; Poiseuille’s channel (Poiseuille, 1840; Hagen): a pressure push G drives fluid between two still walls; solving μu″ = −G across 400 points, the speed is a parabola, fastest in the middle (0.12500 = Gh²/8μ), and the flow is 0.08333 = Gh³/12μ; double the gap and it carries 8.000 times as much: the walls brace the flow, and the brace grips hardest near them"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "taylor-couette.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Taylor–Couette flow: fluid between a spinning inner cylinder and a still outer one; solving the Navier–Stokes ring equation across the gap, the swirl speed is Ar + B/r to 2e-7, not",
+  "lines": [
+   "LIT self-check passed: seal recomputed; Taylor–Couette flow: fluid between a spinning inner cylinder and a still outer one; solving the Navier–Stokes ring equation across the gap, the swirl speed is Ar + B/r to 2e-7, not a straight line, and the torque per length on the inner cylinder is 16.693 against 4πμr₁²r₂²Ω/(r₂² − r₁²) = 16.755; spin it faster and this smooth ring flow breaks into stacked doughnut-shaped Taylor vortices (Taylor, 1923)"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-burgers-vortex.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the Burgers vortex (Burgers, 1948): a whirl being stretched along its axis gets thinner and spins faster, while viscosity spreads it out; running the radial equation to steady from",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the Burgers vortex (Burgers, 1948): a whirl being stretched along its axis gets thinner and spins faster, while viscosity spreads it out; running the radial equation to steady from a top-hat start, the two balance in a Gaussian core of radius √(4ν/α) = 0.2000, matched to 0.01%: a fixed size set by the fluid, not the start, the model for the thinnest whirls in turbulence"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-ekman-spiral.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the Ekman spiral (Ekman, 1905, after Nansen saw icebergs drift to the right of the wind): on a spinning planet, friction near the ground fights the turning force; solving the rotat",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the Ekman spiral (Ekman, 1905, after Nansen saw icebergs drift to the right of the wind): on a spinning planet, friction near the ground fights the turning force; solving the rotating-frame Navier–Stokes balance up from the ground (3,000 points), the flow just above the ground is turned 44.59° from the wind aloft and spirals round to it over a layer √(2ν/f) = 14.1 m deep, matching 1 − e^(−z/δ)cos(z/δ) to 6e-6; real ground winds turn 20 to 45°"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-energy-budget.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the energy budget: in a box with no walls and no stirring, a random flow (32 × 32 modes) loses kinetic energy only through viscosity, at exactly 2ν × its enstrophy (the summed squa",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the energy budget: in a box with no walls and no stirring, a random flow (32 × 32 modes) loses kinetic energy only through viscosity, at exactly 2ν × its enstrophy (the summed squared spin): the measured rate matches −2νZ to 0.000% at every step; the flow’s push on itself moves energy between scales but never creates or destroys it"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-impulsively-started-plate.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the impulsively started plate (Stokes, 1851): a wall jerked into motion drags the fluid next to it, and the drag spreads by diffusion; the computed speed matches U·erfc(y/2√(νt)) t",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the impulsively started plate (Stokes, 1851): a wall jerked into motion drags the fluid next to it, and the drag spreads by diffusion; the computed speed matches U·erfc(y/2√(νt)) to 6.4e-5, and the dragged layer is 1.990 times thicker after 4 times as long: it grows as √(νt), not with t, why boundary layers stay thin"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-lamb-oseen-vortex.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the Lamb–Oseen vortex: a thin whirl spreading by viscosity (radial diffusion of spin, 400 points); from t = 1 to t = 4 the profile stays the Gaussian Γ/(4πνt)·e^(−r²/4νt) to 0.00% ",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the Lamb–Oseen vortex: a thin whirl spreading by viscosity (radial diffusion of spin, 400 points); from t = 1 to t = 4 the profile stays the Gaussian Γ/(4πνt)·e^(−r²/4νt) to 0.00% of its peak, its core widening 2.000 times (as √t) while its peak falls 4 times: the total spin, Γ, is kept; this is how a tornado or a bathtub vortex slowly fattens once its driving stops"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-lid-driven-cavity.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the lid-driven cavity: a square box of fluid whose lid slides at speed 1 (Reynolds number 100, vorticity–streamfunction on a 41 × 41 grid, run to steady); the main whirl settles wi",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the lid-driven cavity: a square box of fluid whose lid slides at speed 1 (Reynolds number 100, vorticity–streamfunction on a 41 × 41 grid, run to steady); the main whirl settles with its centre at (0.621, 0.742) against Ghia, Ghia and Shin’s (0.6172, 0.7344), and the slowest backflow on the centre line is -0.2074 at height 0.450 against −0.2109 at 0.453 (their 1982 benchmark, on a 129 × 129 grid): the box drives one big whirl, pushed toward the lid’s downstream corner"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-pressure-brace.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the pressure brace: an incompressible fluid cannot pile up or thin out anywhere, and pressure is what enforces it; take a messy flow (divergence up to 5.00), remove its swelling pa",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the pressure brace: an incompressible fluid cannot pile up or thin out anywhere, and pressure is what enforces it; take a messy flow (divergence up to 5.00), remove its swelling part in Fourier space (Helmholtz–Leray projection, the job pressure does every instant), and the divergence left is 7e-15; projecting again changes nothing (8e-16): pressure is not pushed from outside, it is whatever keeps the flow from piling up"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "the-taylor-green-vortex.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; the Taylor–Green vortex (Taylor and Green, 1937): a checkerboard of whirls in a periodic box, fed to a full pseudo-spectral Navier–Stokes solver (32 × 32 Fourier modes, RK4); the w",
+  "lines": [
+   "LIT self-check passed: seal recomputed; the Taylor–Green vortex (Taylor and Green, 1937): a checkerboard of whirls in a periodic box, fed to a full pseudo-spectral Navier–Stokes solver (32 × 32 Fourier modes, RK4); the whirls keep their shape exactly (the push of the flow on itself is balanced by pressure) and fade as e^(−2νt): 0.670320 at t = 2 against 0.670320: one of the few exact solutions, the standard first test of any solver"
+  ]
+ },
+ {
+  "k": "ns",
+  "f": "what-an-ideal-fluid-keeps.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; what an ideal fluid keeps: switch viscosity off in a 2D box and run 300 steps; energy holds to 1.1e-11 and enstrophy (squared spin) to 3.4e-11, both conserved, because in 2D a whir",
+  "lines": [
+   "LIT self-check passed: seal recomputed; what an ideal fluid keeps: switch viscosity off in a 2D box and run 300 steps; energy holds to 1.1e-11 and enstrophy (squared spin) to 3.4e-11, both conserved, because in 2D a whirl can’t be stretched; in 3D stretching makes enstrophy grow without bound, and whether it can blow up in finite time is the Clay Millennium problem"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "airy-function.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Ai(0) = 0.355028; Ai″(1.3) = 0.121517 = 1.3·Ai(1.3); target scores 1, inverse lower; 200 rounds 0.188 → 0.341; workspace loop logged 5 entries; both BUILDER and WEAVER contributed ",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Ai(0) = 0.355028; Ai″(1.3) = 0.121517 = 1.3·Ai(1.3); target scores 1, inverse lower; 200 rounds 0.188 → 0.341; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "amperes-law.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; ∮B·dl = 6.2832e-6 = μ0 I; target scores 1, inverse lower; 200 rounds 0.165 → 0.253; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the share",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; ∮B·dl = 6.2832e-6 = μ0 I; target scores 1, inverse lower; 200 rounds 0.165 → 0.253; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "circulation.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Γ(ellipse) = 6.283185 = 2π; target scores 1, inverse lower; 200 rounds 0.196 → 0.353; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the sha",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Γ(ellipse) = 6.283185 = 2π; target scores 1, inverse lower; 200 rounds 0.196 → 0.353; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "curl.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; |∇×∇(xyz)| = 9.7e-12; target scores 1, inverse lower; 200 rounds 0.157 → 0.310; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared re",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; |∇×∇(xyz)| = 9.7e-12; target scores 1, inverse lower; 200 rounds 0.157 → 0.310; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "differential-forms.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; ∂xy f = 2.768574 = exact 2.768574; target scores 1, inverse lower; 200 rounds 0.157 → 0.266; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to ",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; ∂xy f = 2.768574 = exact 2.768574; target scores 1, inverse lower; 200 rounds 0.157 → 0.266; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "divergence-theorem.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; flux = 12.5665 ≈ 3·(4π/3) = 12.5664; target scores 1, inverse lower; 200 rounds 0.162 → 0.257; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves t",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; flux = 12.5665 ≈ 3·(4π/3) = 12.5664; target scores 1, inverse lower; 200 rounds 0.162 → 0.257; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "falling-sphere.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; sim v = 2.5279 mm/s → analytic 2.5279 mm/s; target scores 1, inverse lower; 200 rounds 0.221 → 0.333; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted ",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; sim v = 2.5279 mm/s → analytic 2.5279 mm/s; target scores 1, inverse lower; 200 rounds 0.221 → 0.333; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "ftc-zero-stokes.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; ∫3x² = 1.0000000; target scores 1, inverse lower; 200 rounds 0.215 → 0.381; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; ∫3x² = 1.0000000; target scores 1, inverse lower; 200 rounds 0.215 → 0.381; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "generalized-stokes.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; ∮ x dy around the unit square = 1.000000 = area 1; target scores 1, inverse lower; 200 rounds 0.187 → 0.378; workspace loop logged 5 entries; both BUILDER and WEAVER contributed ac",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; ∮ x dy around the unit square = 1.000000 = area 1; target scores 1, inverse lower; 200 rounds 0.187 → 0.378; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "george-stokes.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Lucasian 54 years; PRS 5 years; lived 83 years; target scores 1, inverse lower; 200 rounds 0.163 → 0.316; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accep",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Lucasian 54 years; PRS 5 years; lived 83 years; target scores 1, inverse lower; 200 rounds 0.163 → 0.316; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "greens-theorem.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; area = 18.849556 = 6π; target scores 1, inverse lower; 200 rounds 0.195 → 0.426; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared r",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; area = 18.849556 = 6π; target scores 1, inverse lower; 200 rounds 0.195 → 0.426; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "kelvin-stokes.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; numerical ∮F·dr = 6.283185 = ∬curl·n = 6.283185; target scores 1, inverse lower; 200 rounds 0.212 → 0.420; workspace loop logged 5 entries; both BUILDER and WEAVER contributed acce",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; numerical ∮F·dr = 6.283185 = ∬curl·n = 6.283185; target scores 1, inverse lower; 200 rounds 0.212 → 0.420; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "millennium-prize.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; 7 problems, 1 solved, 6 open; $1,000,000 each; target scores 1, inverse lower; 200 rounds 0.186 → 0.278; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accept",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; 7 problems, 1 solved, 6 open; $1,000,000 each; target scores 1, inverse lower; 200 rounds 0.186 → 0.278; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "millikan-oil-drop.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; v_t = 108.4 µm/s → R = 1.000 µm; target scores 1, inverse lower; 200 rounds 0.191 → 0.406; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to th",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; v_t = 108.4 µm/s → R = 1.000 µm; target scores 1, inverse lower; 200 rounds 0.191 → 0.406; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "navier-stokes.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Taylor–Green ∇·u = 0.0e+0; target scores 1, inverse lower; 200 rounds 0.153 → 0.238; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shar",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Taylor–Green ∇·u = 0.0e+0; target scores 1, inverse lower; 200 rounds 0.153 → 0.238; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "poincare-sphere.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; ⟨cos²θ⟩ = 0.500000; target scores 1, inverse lower; 200 rounds 0.195 → 0.368; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared rewa",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; ⟨cos²θ⟩ = 0.500000; target scores 1, inverse lower; 200 rounds 0.195 → 0.368; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "reynolds-number.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Re = 10000; target scores 1, inverse lower; 200 rounds 0.172 → 0.384; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Re = 10000; target scores 1, inverse lower; 200 rounds 0.172 → 0.384; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-drag.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; F = 2.658e-5 N; target scores 1, inverse lower; 200 rounds 0.159 → 0.267; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; ",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; F = 2.658e-5 N; target scores 1, inverse lower; 200 rounds 0.159 → 0.267; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-flow.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Re(E. coli) = 6.0e-5; target scores 1, inverse lower; 200 rounds 0.203 → 0.394; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared re",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Re(E. coli) = 6.0e-5; target scores 1, inverse lower; 200 rounds 0.203 → 0.394; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-index.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; 24 = 10 + 7 + 3 + 2 + 1 + 1; target scores 1, inverse lower; 200 rounds 0.171 → 0.302; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the sh",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; 24 = 10 + 7 + 3 + 2 + 1 + 1; target scores 1, inverse lower; 200 rounds 0.171 → 0.302; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-parameters.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; S0² = 1.000000 = S1²+S2²+S3²; target scores 1, inverse lower; 200 rounds 0.156 → 0.242; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the s",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; S0² = 1.000000 = S1²+S2²+S3²; target scores 1, inverse lower; 200 rounds 0.156 → 0.242; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-phenomenon.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; Ai(5) = 1.0834e-4, asymptotic ratio 0.9913; target scores 1, inverse lower; 200 rounds 0.204 → 0.356; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted ",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; Ai(5) = 1.0834e-4, asymptotic ratio 0.9913; target scores 1, inverse lower; 200 rounds 0.204 → 0.356; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-shift.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; ΔE = 0.1181 eV (953 cm⁻¹); target scores 1, inverse lower; 200 rounds 0.199 → 0.379; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shar",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; ΔE = 0.1181 eV (953 cm⁻¹); target scores 1, inverse lower; 200 rounds 0.199 → 0.379; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "stokes-waves.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; c(100 m) = 12.495 m/s; H/λ max ≈ 0.142; target scores 1, inverse lower; 200 rounds 0.162 → 0.323; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted move",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; c(100 m) = 12.495 m/s; H/λ max ≈ 0.142; target scores 1, inverse lower; 200 rounds 0.162 → 0.323; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 10 links"
+  ]
+ },
+ {
+  "k": "st",
+  "f": "wedge-product.html",
+  "errs": [],
+  "proof": "LIT self-check passed: seal recomputed; (dx∧dy)(u,v) = 5.5 = −(dx∧dy)(v,u); target scores 1, inverse lower; 200 rounds 0.196 → 0.357; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "LIT self-check passed: seal recomputed; (dx∧dy)(u,v) = 5.5 = −(dx∧dy)(v,u); target scores 1, inverse lower; 200 rounds 0.196 → 0.357; workspace loop logged 5 entries; both BUILDER and WEAVER contributed accepted moves to the shared reward; OBJ+SVG 10 points, 9 links"
+  ]
+ },
+ {
+  "k": "ns-KB",
+  "f": "the-taylor-green-vortex.html",
+  "errs": [
+   "after t = 2 the vortex amplitude is 0.670320, the claim 0.818731"
+  ],
+  "proof": "FAIL after t = 2 the vortex amplitude is 0.670320, the claim 0.818731",
+  "lines": [
+   "FAIL after t = 2 the vortex amplitude is 0.670320, the claim 0.818731"
+  ]
+ },
+ {
+  "k": "st-KB",
+  "f": "stokes-drag.html",
+  "errs": [
+   "f"
+  ],
+  "proof": "FAIL f",
+  "lines": [
+   "LIT on load: the facts on this page are re-checked as arithmetic (it throws on mismatch), the target scores 1, 200 rounds improve, the workspace loop logs 5 entries, and the OBJ and SVG exports are consistent.",
+   "FAIL f"
+  ]
+ }
+]

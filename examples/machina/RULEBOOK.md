@@ -415,3 +415,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **"Second order" assumes smoothness.** At a kink (G linear to the edge, zero beyond) the h² bound doesn't apply. Predict the birth amplitude directly: about DT·u·G_edge/(2h).
 - **One ratio from two grids is not an order when the extreme can change hosts.** Here the minimum moved from a 4-adjacent node (viscosity cancelling 69%) to a diagonal-only node (viscosity 0), and ×3.02 came from that switch. Check that the extreme's stencil class is the same on both grids before reading log₂ of a ratio as an order.
 - **Pre-registered bands for one quantity must agree with each other.** B3's fixed-DT band mapped to 3.2 at fixed Courant while B2 stopped at 2.8. Derive every band from one model.
+
+## v0+68 (2026-12-10), from ns_review v0+6
+- **A page check that restates its input is definitional.** Ampère summing the B it assumed, or a round-trip inversion, can only fail on a typo. Stamp such badges LIT for arithmetic and AMBER as evidence; count them separately.
+- **Read the physics a check leaves out, not just the check.** Millikan's page passes its own check and still misses the slip correction, which is 8.5% at 1 µm in air. Passing your own test is not the same as being complete.
+- **An alternating series for e^(−x) at large x is a trap.** 40 terms at x = 16.2 gave 1.107 where 1.0855 was right. Use 1/e^(+x), and keep a control that reproduces e.

@@ -46,6 +46,7 @@ Checked by `chain_tool.py` (specs in `ball_line/`, `link_audit/`).
 | NR19–NR28 origin of the negatives | ns_review/origin.i13 (tape snapshots 0..5 copied by program) | none | ns_review N11–N15 |
 | NR29–NR38 outflow vs inflow | ns_review/psi0 (solver's own Poisson, two programs) and outflow.i13 (snapshots 0, 1 and psi copied by program) | none | ns_review N16–N20 |
 | NR39–NR47 central / upwind / downwind | ns_review/upwind.i13 (snapshots 0, 1 and psi0 copied by program) | none | ns_review N21–N25 |
+| NR48–NR55 page audit | ns_review/audit.out (headless-browser run of the mayhem pages, written by Python) and cunningham.i13 (constants typed from the page and first principles) | none | ns_review N26–N29 |
 | LS1–LS16 leak scaling | leak_scale: gate.out (Python gate test), fine_*.i13 (init in I-13; arrays copied between programs), split_*.i13 (saved arrays copied by program) | none | leak_scale L1–L4 |
 
 ## Hand copies by program (2026-12-09, from `handcopy.py --report`; guard v4 refuses new unlisted ones)
