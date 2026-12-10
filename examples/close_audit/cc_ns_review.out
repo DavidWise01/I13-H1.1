@@ -1,0 +1,18 @@
+// MISSING reason for NR4
+// MISSING reason for NR6
+// MISSING reason for NR12
+// MISSING reason for NR13
+// MISSING reason for NR15
+// MISSING reason for NR25
+// MISSING reason for NR32
+// MISSING reason for NR33
+// MISSING reason for NR35
+// MISSING reason for NR44
+ROWS = 144
+LIT = 134
+AMBER = 0
+DEAD = 10
+DEAD_LISTED = 0
+COUNTS_MATCH = 0
+SECTION_FOUND = 0
+EXIT = 1

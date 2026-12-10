@@ -1,0 +1,41 @@
+{
+ "name": "close_audit thread (CA rows, v0)",
+ "rows": [
+  "CA1",
+  "CA2",
+  "CA3",
+  "CA4",
+  "CA5",
+  "CA6",
+  "CA7",
+  "CA8",
+  "CA9",
+  "CA10"
+ ],
+ "sources": {
+  "ALL": [
+   "../close_audit/union.out",
+   "DEAD_ALL"
+  ],
+  "ONLY": [
+   "../close_audit/union.out",
+   "ONLY_ID_SCAN"
+  ]
+ },
+ "links": [
+  [
+   "A1L",
+   "V_CA9 - X_ALL",
+   "0",
+   "0",
+   "every DEAD row of the six threads has a written reason"
+  ],
+  [
+   "A2L",
+   "V_CA8 + X_ONLY - V_CA9",
+   "0",
+   "0",
+   "the label scan plus the two only the id scan found make the union"
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+// NR4 C3 v0+1: 1 | | C3 min G never below its start (0) | falls to **−0.0025** at snapshot 5 (0.9% of max G), then recovers to −0.0010 by snapshot 20; below 0 
+// NR6 C5 v0+1: 1 | | C5 known-bad: spike at k = 3·NZ + 16 | silent: that node's G is 1.7e-5, so the max never moved | **DEAD** (design fault) |
+// NR12 E1 v0+2: 1 | | E1 every G < 0 within 2 cells of the ball | 38 negative nodes, **24** farther than 2 cells | **DEAD** |
+// NR13 E2 v0+2: 1 | | E2 none on the axis row or the wall row | axis 1, wall **7** | **DEAD** |
+// NR15 E4 v0+2: 1 | | E4 the most negative is on the travel side | **dj = −5**: behind the ball | **DEAD** |
+// NR25 D3 v0+3: 1 | | D3 snapshot 5 = 37 rear / 1 front | 34 rear only + 3 both, 1 front only | **DEAD** (37 = 34 + 3; the front count stands) |
+// NR32 O1 v0+4: 1 | | O1 (brief) all 11 adjacent to an outflow edge | **0** | **DEAD** |
+// NR33 O1b v0+4: 1 | | O1b (brief) nearest edge is outflow for all 11 | **0** | **DEAD** |
+// NR35 O2 v0+4: 1 | | O2 (brief) the "both" node is adjacent to outflow | 0 | **DEAD** |
+// NR44 U3 v0+5: 2 | | U3 (brief) downwind gives more than central | **6 < 7** | **DEAD** (as flagged before the run) |
+DEAD = 10
+FOUND = 10

@@ -1,0 +1,45 @@
+// chain_tool: close_audit thread (CA rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_CA1 <- 0
+I B_CA1 <- 0
+I OK_CA1 <- ok(V_CA1, B_CA1, 0.5)
+I V_CA2 <- 0
+I B_CA2 <- 0
+I OK_CA2 <- ok(V_CA2, B_CA2, 0.5)
+I V_CA3 <- 0
+I B_CA3 <- 0
+I OK_CA3 <- ok(V_CA3, B_CA3, 0.5)
+I V_CA4 <- 0
+I B_CA4 <- 0
+I OK_CA4 <- ok(V_CA4, B_CA4, 0.5)
+I V_CA5 <- 0
+I B_CA5 <- 0
+I OK_CA5 <- ok(V_CA5, B_CA5, 0.5)
+I V_CA6 <- 0
+I B_CA6 <- 0
+I OK_CA6 <- ok(V_CA6, B_CA6, 0.5)
+I V_CA7 <- 9
+I B_CA7 <- 9
+I OK_CA7 <- ok(V_CA7, B_CA7, 0.5)
+I V_CA8 <- 19
+I B_CA8 <- 19
+I OK_CA8 <- ok(V_CA8, B_CA8, 0.5)
+I V_CA9 <- 21
+I B_CA9 <- 21
+I OK_CA9 <- ok(V_CA9, B_CA9, 0.5)
+I V_CA10 <- 0
+I B_CA10 <- 0
+I OK_CA10 <- ok(V_CA10, B_CA10, 0.5)
+I X_ALL <- 21
+I X_ONLY <- 2
+// A1L: every DEAD row of the six threads has a written reason
+I LK_A1L <- V_CA9 - X_ALL
+I OK_L_A1L <- ok(LK_A1L, 0, 0)
+// A2L: the label scan plus the two only the id scan found make the union
+I LK_A2L <- V_CA8 + X_ONLY - V_CA9
+I OK_L_A2L <- ok(LK_A2L, 0, 0)
+I A_ALL <- OK_CA1 + OK_CA2 + OK_CA3 + OK_CA4 + OK_CA5 + OK_CA6 + OK_CA7 + OK_CA8 + OK_CA9 + OK_CA10
+I A_OF <- 10
+I B_ALL <- OK_L_A1L + OK_L_A2L
+I B_OF <- 2

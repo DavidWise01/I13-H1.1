@@ -549,3 +549,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+97 (2026-12-10), from fine_step v0+2
 - **A closing table is checked against its page by `machina/closing_check.py`** (generic, for any thread): every DEAD row needs a `- ID: reason` line of 20+ characters, and a `**Stamps:**` line must match the page's counts. The known-bad (one reason removed) must fail and name the row.
 - **Binding the check changes what it checks.** The closing rows added 5 to the page, so the stamps line had to state the post-binding count, and both checks were re-run after binding. Likewise, summing a ledger through that ledger adds the sum's own steps (8 here). State the figure before and after.
+
+## v0+98 (2026-12-10), from close_audit v0
+- **Look at the data before predicting its format.** I called "the older tables fail on counts" without opening them. Two of the four use a `###` heading, so the check never found them. A 10-second grep (`grep -n 'Closing table'`) would have caught that.
+- **A reason can be keyed by call label or by row id, so a check should know both.** The older threads write "C3 … DEAD"; the row is NR4. A row's description names its call label, so map through the description before calling a reason missing. Finding a reason by id alone gave 9 of 21; by label 19; by both 21.

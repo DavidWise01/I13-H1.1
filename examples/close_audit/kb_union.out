@@ -1,0 +1,10 @@
+// close_audit v0: union of the id scan (lines naming the row id and DEAD) and the call-label scan (rs2)
+// id scan with DEAD on the line: ['LS8', 'NC34', 'UO16', 'UO4', 'UO5', 'WL11']
+// label scan: ['LS13', 'LS14', 'LS8', 'NC34', 'NC47', 'NR12', 'NR13', 'NR15', 'NR25', 'NR32', 'NR33', 'NR35', 'NR4', 'NR44', 'NR6', 'RS3', 'UO16', 'UO65', 'WL11']
+// neither: []
+DEAD_ALL = 21
+ID_SCAN_MENTIONED = 9
+ID_SCAN_WITH_DEAD = 6
+LABEL_SCAN_FOUND = 19
+UNION_FOUND = 31
+ONLY_ID_SCAN = 2

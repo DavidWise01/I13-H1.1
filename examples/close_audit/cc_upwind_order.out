@@ -1,0 +1,12 @@
+// MISSING reason for UO4
+// MISSING reason for UO5
+// MISSING reason for UO16
+// MISSING reason for UO65
+ROWS = 77
+LIT = 73
+AMBER = 0
+DEAD = 4
+DEAD_LISTED = 0
+COUNTS_MATCH = 0
+SECTION_FOUND = 1
+EXIT = 1

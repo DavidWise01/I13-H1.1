@@ -1,0 +1,5 @@
+// LS8 B2 v0: 1 | | **B2 (counter-call, O(h)) ratio in [1.4, 2.8]** | 3.02 | **DEAD** |
+// LS13 C1 v0+1: 1 | | C1 advective ratio within 25% of the boundary-G ratio | −44% | **DEAD** |
+// LS14 C3 v0+1: 1 | | C3 viscous share bigger on the fine grid | 0 (the fine minimum sits where viscosity can't reach) | **DEAD** |
+DEAD = 3
+FOUND = 3

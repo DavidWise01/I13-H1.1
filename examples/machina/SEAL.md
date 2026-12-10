@@ -437,3 +437,15 @@ S304 | ../fine_step/spend_sum.out | ck | 295731 | fine_step v0+2
 S305 | ../fine_step/chain_v2.out | ck | 140145178 | fine_step v0+2
 S306 | ../fine_step/chain_v2_kb.out | ck | 140140713 | fine_step v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S307 | ../close_audit/union.out | ck | 7136059 | close_audit v0
+S308 | ../close_audit/cc_ns_review.out | ck | 4599041 | close_audit v0
+S309 | ../close_audit/cc_leak_scale.out | ck | 1001819 | close_audit v0
+S310 | ../close_audit/cc_upwind_order.out | ck | 1339645 | close_audit v0
+S311 | ../close_audit/cc_ns_close.out | ck | 718660 | close_audit v0
+S312 | ../close_audit/cc_wide_limiter.out | ck | 478404 | close_audit v0
+S313 | ../close_audit/cc_runner_steps.out | ck | 457764 | close_audit v0
+S314 | ../close_audit/cc_fine_step.out | ck | 292870 | close_audit v0
+S315 | ../close_audit/chain_v0.out | ck | 6505645 | close_audit v0
+S316 | ../close_audit/chain_v0_kb.out | ck | 6554716 | close_audit v0
+<!-- /SEAL -->

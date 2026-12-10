@@ -1,0 +1,6 @@
+// UO4: 1 line(s) | | U2 central, evolved 16→32 | ratio **4.740** (order 2.24) (UO4) | **DEAD** |
+// UO5: 1 line(s) | | U1 upwind, evolved 16→32 | ratio **1.621** (order 0.70) (UO5) | **DEAD** |
+// UO16: 1 line(s) | | M2 | minmod RMS ratio = **2.96** (order 1.57); band [1.6, 2.1], checked as the mean-square ratio 8.77 against [9.19, 18.38] (UO16) | **DEAD** (just 
+// UO65: 1 line(s) | | H4 | central's negative **count** over 20 steps: 11, 24, 27, 33, 38, 41, 40, 37, 36, 37, 36, 36, 40, 41, 42, 44, 45, 49, 50, **53**. It peaks at the
+DEAD = 4
+MENTIONED = 4

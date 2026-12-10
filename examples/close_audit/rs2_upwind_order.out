@@ -1,0 +1,6 @@
+// UO4 U2 v0: 0 | -
+// UO5 U1 v0: 0 | -
+// UO16 M2 v0+5: 1 | | M2 | minmod RMS ratio = **2.96** (order 1.57); band [1.6, 2.1], checked as the mean-square ratio 8.77 against [9.19, 18.38] (UO16) | **DEA
+// UO65 H4 v0+9: 1 | | H4 | central's negative **count** over 20 steps: 11, 24, 27, 33, 38, 41, 40, 37, 36, 37, 36, 36, 40, 41, 42, 44, 45, 49, 50, **53**. It pe
+DEAD = 4
+FOUND = 2

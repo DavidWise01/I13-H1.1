@@ -1,0 +1,5 @@
+// LS8: 1 line(s) | Bound: LS1–LS16 (3 DEAD; LS8 and LS9 are the same number under the two rival calls), links L1–L4, seals S150–S159. RULEBOOK v0+67.
+// LS13: 0 line(s) | -
+// LS14: 0 line(s) | -
+DEAD = 3
+MENTIONED = 1

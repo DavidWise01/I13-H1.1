@@ -1,0 +1,4 @@
+// NC34 C2 v0: 1 | | C2 total spend 37,029,619 | ledger total **38,259,530** (NC34), off by 1,229,911 (NC35) | **DEAD** |
+// NC47 F2 v0+1: 1 | | F2 25 of 25 non-test ledgers byte-identical | **24 of 25** (NC47). The one change is this thread's own `close_ledger.json`, which gained t
+DEAD = 2
+FOUND = 2

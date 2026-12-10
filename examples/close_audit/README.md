@@ -23,3 +23,27 @@
 **prior.py "closing_check":** hits fine_step v0+2 only.
 
 **Price:** 0 machine steps, about 8 calls.
+
+### v0 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| A1 wide_limiter and runner_steps have no closing table | `SECTION_FOUND = 0` for both (CA1, CA2) | LIT |
+| A2 the four older tables fail on format only | upwind_order and ns_close: section found, counts line missing (CA5, CA6). **ns_review and leak_scale: section not found** (CA3, CA4). Their tables sit under `### Closing table`, and the check looks only for `## Closing table` | **DEAD** (2 of 4) |
+| A3 every DEAD id mentioned in its thread's text, 21 of 21 | **9 of 21** by row id (CA7). Older threads write their reasons under call labels (C3, E1, O1b …), not row ids | **DEAD** |
+| (the real question) is every DEAD reason written down? | **21 of 21** (CA9, link A1L). 19 by the call-label scan, which maps each row to its label through the row's own description and searches that version's block for a DEAD line (CA8). UO4 and UO5 were written up in a later block, after three reprices, and the id scan finds them (link A2L) | LIT |
+| A4 known-good fine_step passes | exit 0 (CA10) | LIT |
+
+**What the audit says.** No reason is missing: every one of the 21 DEAD calls across the six threads is written up beside its measured value. What fails is the *format* the new check expects:
+- two threads have no closing table at all (wide_limiter, runner_steps);
+- two have one under a `###` heading the check can't see (ns_review, leak_scale);
+- none has a `**Stamps:**` line;
+- none lists its DEAD rows as `- ID: reason`.
+
+**Two ways to fix it, for a later turn (nothing edited here):**
+- (a) Teach `closing_check.py` the older forms: accept `###` headings, and accept a reason found by call label.
+- (b) Append a short standard closing block (a stamps line and `- ID: reason` lines) to each of the six threads, without touching their frozen tables.
+
+(b) is the house rule's way: append, don't edit. (a) would make the check accept looser evidence.
+
+Spend: 0 machine steps. Bound: CA1–CA10 (3 DEAD), links A1L–A2L, seals S307–S316.
