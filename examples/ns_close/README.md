@@ -113,3 +113,23 @@ Bound: NC1–NC44 (1 DEAD), links N1–N7 (7/7), known-bad caught (OK_NC40, OK_L
 Thread spend this block: 60 VM steps (f1 4 + 4, flag_a 26, flag_kb 26).
 
 Bound: NC45–NC58 (1 DEAD), links N8–N12 (12/12 in the chain), known-bad caught (OK_NC50, OK_L_N8, OK_L_N11, OK_L_N12), seals S259–S264. RULEBOOK v0+92.
+
+## v0+2 · 2026-12-10 · the commit check refuses unflagged test ledgers. Pre-registration (after reading the hook and the guard, before any change)
+
+**Question.** Can the commit-time check make the test flag a rule, so that the next thread can't build an unflagged test ledger?
+
+**First-principles corrections to last turn's recommendation, made before any change.**
+1. **The hook would never see a ledger.** `pre-commit` runs `bound_guard4.py` only when `BOUND.md`, `SEAL.md` or `SEAL_META.md` is staged. A commit that adds only a ledger .json would skip the check entirely, so the rule would never fire. The fix is a new, cheap `ledger_guard.py` that the hook runs whenever any `examples/**/*.json` is staged, and that `bound_guard4.py` also runs as its step 8.
+2. **"unmeasured implies test" is wrong.** Under launch.py v0+2, a *real* run that crashes without a printed count is charged its projection as kind `unmeasured`. That is an estimate in a real ledger, not a test. Only `replayed` means "not real spend": a replay re-bills an old run without running it. The rule is: **a ledger with any `replayed` entry must carry `"test": true`**. Estimates in real ledgers are counted and reported, never refused.
+3. **uo2 needs no exemption.** Its 175,000 estimate is a correction note, not a replayed entry, so the corrected rule passes it as written. There is no named exemption, and so no list that someone has to keep up to date.
+
+**Calls.**
+- G1: today's repo passes: 29 ledgers, 0 refused.
+- G2 (known-bad): a copy of `good.json` with its flag removed is refused, naming the file.
+- G3 (known-bad): a new ledger with one `replayed` entry and no flag is refused, naming the file.
+- G4 (known-good, guarding against my original over-broad rule): a real ledger with one `unmeasured` entry and no flag passes, and is reported as 1 estimate.
+- G5 (end to end): through the real hook, staging G3's file and running `git commit` is refused, with HEAD unchanged. Staging a good ledger only (no BOUND files) passes, and the full guard does not run.
+
+**prior.py "hook":** it hits visc_mms v1 and others where the word "hook" appears; none is about ledgers. The ledger rule is new.
+
+**Price:** no I-13 programs for the rule; it is a structural lint like the guard's step 3. The binding commit runs the full guard once, about 1.5M steps, as every binding commit does. About 14 calls.
