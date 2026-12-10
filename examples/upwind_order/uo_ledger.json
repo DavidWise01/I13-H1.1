@@ -1,5 +1,5 @@
 {
- "spent": 320216,
+ "spent": 432256,
  "runs": [
   [
    "uo_0_16",
@@ -10,13 +10,25 @@
    "uo_0_16b",
    156891,
    98000
+  ],
+  [
+   "uo_t0_32",
+   112040,
+   26000
   ]
  ],
  "repriced": [
   [
    "uo_0_16 measured 163,325 = 8.17x its projection 20,000",
    "v0+1: price model was 40 steps/cell-stage, measured ~300; plan cut to TRUNC to N=128 + evolved 16->32; stop raised 2.5M -> 3.0M on the record"
+  ],
+  [
+   "uo_0_16b measured 156,891 = 1.60x its projection 98,000",
+   "v0+2: trim saved 4% not 40%; repriced at measured 610 steps/cell/step; evolved KB dropped"
+  ],
+  [
+   "uo_t0_32 measured 112,040 = 4.31x its projection 26,000",
+   "v0+3: trig was the cost (~400 steps each, 6 per cell); grid trig by rotation; TRUNC ~150N, evolved ~465N^2"
   ]
- ],
- "red": "uo_0_16b measured 156,891 = 1.60x its projection 98,000"
+ ]
 }

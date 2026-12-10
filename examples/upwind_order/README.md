@@ -63,3 +63,12 @@ About 40 VM steps per cell per stage, so ≈ 80·N² per run: N = 16 → 20k, 32
 - **Price from measurement:** evolved ≈ 610·N², so N = 32 ≈ 630k. TRUNC-only ≈ 800·N, calibrated on its first run.
 - **Cut to fit the 3.0M stop** (320k spent, 0.3M guard): evolved central 32, upwind 16 and 32 (≈ 1.41M); TRUNC for central and upwind at 32, 64, 128 and for the known-bad at 64, 128 (≈ 0.51M).
 - **U4 (known-bad) is now judged on TRUNC 64→128 only.** The evolved known-bad is dropped.
+
+## v0+3 · 2026-12-10 · RED a third time (4.31×). Full rethink before anything else runs
+
+- **Measured:** TRUNC-only at N = 32 cost 112,040 steps, about 3,500 per cell.
+- **The cost is the trig.** Each `sinr`/`cosr` is a 16-term recursion plus range reduction, about 400 steps, and setup plus TRUNC call it 6 times per cell. The same trig was about 38k of the 157k evolved run at N = 16. The time loop itself is about 465·N².
+- **First-principles fix:** the grid angles are k·(2πh). One `cosr`/`sinr` pair, then the angle-addition rotation cos((k+1)θ) = cosθ·cos kθ − sinθ·sin kθ, gives every grid value in a few steps. 4πx + 1 follows from the double angle and one rotation by 1 radian. The exact derivative goes into the table too, so TRUNC needs no trig.
+- **Control:** the rotated tables must reproduce `uo_0_16`'s EMAX to 1e-12 (the rotation's rounding grows like N·1e-16).
+- **New price:** TRUNC ≈ 150·N; evolved ≈ 465·N², so central 32 + upwind 16 + upwind 32 ≈ 1.07M, plus TRUNC ≈ 0.1M. Available: 3.0M − 0.43M spent − 0.3M guard = 2.27M.
+- **Ignore EMAX/EMS in TRUNC-only runs:** they compare the untouched start with the T = 0.25 solution, which is meaningless (uo_t0_32 shows EMAX = 1.0).
