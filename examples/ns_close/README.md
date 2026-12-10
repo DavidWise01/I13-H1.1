@@ -62,3 +62,36 @@ The miss is exactly replays + g2 + two 2-step tests (link N7).
 Thread spend: 680 VM steps (close_ledger.json: 4 builds of status.i13).
 
 Bound: NC1–NC44 (1 DEAD), links N1–N7 (7/7), known-bad caught (OK_NC40, OK_L_N4), seals S253–S258. RULEBOOK v0+91. The page is `STATUS.md`.
+
+## v0+1 · 2026-12-10 · test ledgers carry their own flag. Pre-registration (written after listing the ledgers, before any change or run)
+
+**Question.** Can spend totals tell test ledgers from real ones by a flag the ledger carries, instead of by reading words inside its entries?
+
+**Change.** `launch.py` v0+4 adds `Ledger(..., test=True)`, which writes `"test": true` into the ledger file. The default, `test=False`, writes no new key, so ordinary ledgers are unchanged. The ledgers built to test the gate get the flag added by hand, and this block records that edit.
+
+**Which ledgers are tests (ambiguity flagged, best guess committed).** There are 29 ledger files in the repo. Four were built to test the launcher, not to compute anything:
+- leak_scale `good.json` and `kb.json` (gate replays);
+- upwind_order `g2.json` (error-charging tests);
+- runner_steps `s5.json` (the crash-billing test).
+
+`s5.json` is a judgement call. Its 1,023 steps were really measured, but its purpose was testing the launcher, so I flag it. That does not change the grand measured total; it only moves 1,023 steps to the test side.
+
+**First-principles corrections to last turn's recommendation, made before running.**
+1. Last turn called "measured total unchanged at 36,854,625" under the flag-only rule. That is wrong as stated. Excluding the four test ledgers whole also drops the real steps they measured: 2 + 2 (leak_scale tiny runs) + 2 (g2_G3) + 0 (g2_G1) + 1,023 (s5) = **1,029**. The correct calls are:
+   - real ledgers: charged **37,028,596**; uo2's crash estimate of 175,000 is still in there; measured **36,853,596**;
+   - test ledgers: charged **1,230,934**, of which measured **1,029**;
+   - grand measured = 36,853,596 + 1,029 = **36,854,625**, unchanged.
+2. Last turn's known-bad said "removing the flag must make the total jump by exactly 1,229,907". No single ledger holds that. Removing the flag from one ledger moves exactly that ledger's `spent`. I'll unflag `kb.json`, so the predicted jump is **761,907**.
+
+**What still reads a note.** uo2's 175,000 is a crash estimate written as a correction entry before the runner printed steps on error. That one figure still comes from reading the note. New crashes can't create more of these once pull request #67 is merged.
+
+**Calls.**
+- F1: `Ledger(test=True)` writes `"test": true`; the default writes no `test` key. Tried on two throwaway ledgers.
+- F2: all 25 non-test ledgers are byte-identical before and after (sha256, 25 of 25).
+- F3: the flag-only real charged total is 37,028,596. That is also C2's dead forecast (37,029,619) minus s5's 1,023, because the name-only glob happened to pick exactly the non-test ledgers plus s5.
+- F4: test charged 1,230,934, of which measured 1,029. Grand measured 36,854,625, the same as v0.
+- F5 (known-bad): with `kb.json` read as unflagged, the real charged total jumps by exactly 761,907.
+
+**prior.py "test ledger":** the only hit is this thread's v0. The flag is new.
+
+**Price:** three tiny I-13 programs, about 900 steps in total; stop 3,000.
