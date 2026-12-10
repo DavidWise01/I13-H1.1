@@ -4117,3 +4117,15 @@ Calls committed before any run (`archive/ring/w60_calls.md`, e8e3de5). **Scored:
 - **Ring 32 × 4 × 4: 270** (BOOK 35). Tails grown fresh and then annealed reach 269; the record's tail, heated, falls to 268–269 and does not come back.
 
 **LEDGER v0+161:** about 30 calls (10 waits). Runner: 8 frozen trips ≈ 9.8 billion tries. Regrowth: 60,000 tail attempts (~5 s each batch of 20,000). Bound: 10 evaluations. Referee ×3.
+
+## v0+162 (2026-12-10): four turns around one singlet at every bead; none beats 270, and the record sits on a closed island
+Calls first: `archive/ring/w61_calls.md` (three commits, each before its runs). Tools: `archive/ring/w61/turns.c` (exhaustive single, double and segment turns), `archive/ring/w61/walk.c` (never-revisit walk above a floor). Results: `w61/depth12.txt`, `w61/walk.txt`.
+- The idea: at each bead, the rest of the chain is turned upside down, backward, inversed or shadowed, or left alone (the singlet). Inversed is upside down then backward, so the four are not independent. A real shadow (a flat projection) breaks bonds, so shadowed is the reflection in the floor.
+- Known-good / known-bad: the scorer reads 270 on the record and refuses bead 5 set onto bead 9. The house-language referee agrees: LEGAL 1, CONTACTS 270; known-bad gives LEGAL 0.
+- Single turns: 47 of 1,196 legal (3.9%), 19 of those change the score, best 270 [LIT]. 29 of the 47 swing 51-150 beads. On this ring the turns are not all rigid, unlike the cube box's pivot grave.
+- Double turns: 712,816 per fold, 0.37-0.38% legal, best 270, next 268 [LIT].
+- Segment turns (ends fixed on one lattice line, 3 isometries): 5.9-6.2% legal, best 270 [LIT].
+- Walk: floor 269 closes at 16-32 folds, all 270, no 269 anywhere. Floor 265 closes at 272-464 folds. Floor 260 closes at 1,000-3,192 folds. Top is 270 in every case [LIT].
+- Five distinct 270 folds tried: `best_ring32_270.json` and `plateau270/p270_w50_t2_warm.json` are the same fold saved twice (byte-identical inputs).
+- Calls scored: beats 270 (all ~3-6%): none, right. Single-turn legal share under 3%: WRONG (3.9%). Double under 1%: right. Segment flips exist: right. >1,000 distinct 270s on the walk: WRONG (16-32). The 260 walk hits the cap: WRONG (it closed by itself).
+- Read [AMBER]: from the top, these turns are a dead end. They may still help as a move inside hot trips, where the fold is loose. Graveyard: `graveyard/graveyard_four_turns.md`.

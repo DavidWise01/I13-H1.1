@@ -1,0 +1,30 @@
+== fold 0
+D1 tried 1196 legal 47 (3.930%) score-changing 19 best 270 (bead 0 turn U)
+D1 legal by beads swung: <=10:5 11-50:5 51-150:29 151-290:0 >290:8
+D2 tried 712816 legal 2713 (0.3806%) score-changing 1323 best 270
+SEG tried 9648 legal 602 (6.240%) score-changing 72 best 270 (beads 0-2)
+== fold 1
+D1 tried 1196 legal 47 (3.930%) score-changing 19 best 270 (bead 0 turn U)
+D1 legal by beads swung: <=10:5 11-50:5 51-150:29 151-290:0 >290:8
+D2 tried 712816 legal 2713 (0.3806%) score-changing 1323 best 270
+SEG tried 9648 legal 602 (6.240%) score-changing 72 best 270 (beads 0-2)
+== fold 2
+D1 tried 1196 legal 43 (3.595%) score-changing 15 best 270 (bead 0 turn U)
+D1 legal by beads swung: <=10:5 11-50:5 51-150:25 151-290:0 >290:8
+D2 tried 712816 legal 2573 (0.3610%) score-changing 1148 best 270
+SEG tried 9645 legal 569 (5.899%) score-changing 46 best 270 (beads 0-2)
+== fold 3
+D1 tried 1196 legal 43 (3.595%) score-changing 15 best 270 (bead 0 turn U)
+D1 legal by beads swung: <=10:5 11-50:5 51-150:25 151-290:0 >290:8
+D2 tried 712816 legal 2629 (0.3688%) score-changing 1211 best 270
+SEG tried 9657 legal 584 (6.047%) score-changing 78 best 270 (beads 0-2)
+== fold 4
+D1 tried 1196 legal 47 (3.930%) score-changing 19 best 270 (bead 0 turn U)
+D1 legal by beads swung: <=10:5 11-50:5 51-150:29 151-290:0 >290:8
+D2 tried 712816 legal 2637 (0.3699%) score-changing 1249 best 270
+SEG tried 9642 legal 567 (5.881%) score-changing 44 best 270 (beads 0-2)
+== fold 5
+D1 tried 1196 legal 46 (3.846%) score-changing 18 best 270 (bead 0 turn U)
+D1 legal by beads swung: <=10:5 11-50:5 51-150:28 151-290:0 >290:8
+D2 tried 712816 legal 2684 (0.3765%) score-changing 1243 best 270
+SEG tried 9642 legal 584 (6.057%) score-changing 46 best 270 (beads 0-2)

@@ -1,0 +1,33 @@
+== fold 0
+WALK floor 269: folds 16 expanded 16 evals 173356 best 270 |  270:16  (ran out: level ground closed)
+real	0m0.097s
+== fold 2
+WALK floor 269: folds 32 expanded 32 evals 346592 best 270 |  270:32  (ran out: level ground closed)
+real	0m0.216s
+== fold 3
+WALK floor 269: folds 16 expanded 16 evals 173464 best 270 |  270:16  (ran out: level ground closed)
+real	0m0.109s
+== fold 4
+WALK floor 269: folds 16 expanded 16 evals 173260 best 270 |  270:16  (ran out: level ground closed)
+real	0m0.097s
+== fold 5
+WALK floor 269: folds 32 expanded 32 evals 346328 best 270 |  270:32  (ran out: level ground closed)
+real	0m0.227s
+== fold 0 floor 265
+WALK floor 265: folds 336 expanded 336 evals 3638556 best 270 |  270:16 268:48 267:40 266:64 265:168  (ran out: level ground closed)
+real	0m1.816s
+== fold 2 floor 265
+WALK floor 265: folds 464 expanded 464 evals 5018384 best 270 |  270:32 268:64 267:32 266:48 265:288  (ran out: level ground closed)
+real	0m2.205s
+== fold 5 floor 265
+WALK floor 265: folds 272 expanded 272 evals 2942240 best 270 |  270:32 268:64 267:32 266:48 265:96  (ran out: level ground closed)
+real	0m1.526s
+== fold 0 floor 260
+WALK floor 260: folds 2120 expanded 2120 evals 22928684 best 270 |  270:16 268:48 267:40 266:64 265:168 264:96 263:304 262:328 261:392 260:664  (ran out: level ground closed)
+real	0m11.423s
+== fold 2 floor 260
+WALK floor 260: folds 3192 expanded 3192 evals 34476804 best 270 |  270:32 268:64 267:32 266:48 265:288 264:104 263:648 262:368 261:720 260:888  (ran out: level ground closed)
+real	0m16.668s
+== fold 5 floor 260
+WALK floor 260: folds 1000 expanded 1000 evals 10808308 best 270 |  270:32 268:64 267:32 266:48 265:96 264:72 263:168 262:112 261:208 260:168  (ran out: level ground closed)
+real	0m5.543s
