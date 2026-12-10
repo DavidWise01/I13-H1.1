@@ -110,3 +110,30 @@ Bound: DV1–DV14, links D1L–D2L.
 **Spend this block:** 63,796,029 steps against 63.6M (1.003×); the thread total is 111,516,026 (dv_ledger.json, stop raised to 118M on the record). Sealed S366–S375 in 5 programs.
 
 Bound: DV15–DV32 (1 DEAD), link D3L.
+
+## v0+2 · 2026-12-10 · the active-set margin. Pre-registration (after reading prior.py, before any run)
+
+**Question.** Is the gauge cautious because it takes its worst case over nodes that can't lose swirl?
+
+**First principles.**
+- The minmod update of G at node (i, j) reads G at i±1 and i±2, and at j±1 and j±2: the slopes at i−1 use i−2.
+- If G = 0 at every point of that radius-2 cross, every slope and every difference is 0, the viscous term is 0, and the update leaves G exactly 0, whatever the velocity. Such a node cannot go negative.
+- The **active set** is every node with G > 0 somewhere on its radius-2 cross (itself included).
+- `amarg` is `marg`'s formula, unchanged, with its minimum taken over the active set only. It is a minimum over a subset, so amarg ≥ marg always.
+- It is still a sufficient condition: every node outside the set stays exactly 0.
+
+**Method.** `amarg.py` builds two I-13 programs of 7 stages each. Each stage reads its stored input:
+- stage A: the step's start state and the previous step's end ψ (fine_step's ψ for step 2);
+- stage B: X1 and P1 from `step{n}A.json`.
+
+Each program computes the full `marg` (as the solver does) and `amarg`. The known-bad is one small program: the 8B input with every G raised by 1e-9, which makes every node active.
+
+**Calls.**
+- A1 (consistency): the recomputed full `marg` equals the stored MARG exactly at all 14 stages.
+- A2: amarg ≥ marg at all 14 stages.
+- A3: amarg crosses zero later than 3B. Best guess: not before 5B, and possibly never by 8B.
+- A4 (known-bad): with every node active, amarg = marg exactly.
+
+**prior.py "active set":** 0 hits, read before this line.
+
+**Price:** about 0.3M per stage (2,880 literals plus two passes over 960 nodes): 2 programs of about 2.2M, plus the known-bad at about 0.35M. About 4.8M in all; stop 123M cumulative on dv_ledger, raised on the record.
