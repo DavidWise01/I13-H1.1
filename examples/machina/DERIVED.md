@@ -239,3 +239,7 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `diag3.i13` (fine_step) | 4 | 1.0956413083709922 | fine_step/diag2.out VISC_PCT | exact |
 | `diag3.i13` (fine_step) | 7 | -0.8376133853993089 | fine_step/diag.out DM_PCT | exact |
 | `diag3.i13` (fine_step) | 8 | -0.3156574267253863 | fine_step/diag.out DG_PCT | exact |
+| FS16–FS30 central control | fine_step v0+1: c1_text.py (text checks); fine_central.py (wide.lib(15, 64, lim='central') full Heun step at DT 0.0166 from the stored start; fresh psi at X1 and X2; c_diag: energy change, dsm viscous share, residual, limiter cost) | none | fine_step F6–F10 |
+| `c_diag.i13` (fine_step) | 81 | 0.5583544251787753 | fine_step/c_stA.out E | exact |
+| `c_diag.i13` (fine_step) | 82 | 0.5522306907803407 | fine_step/c_efin.out E2 | exact |
+| `c_diag.i13` (fine_step) | 83 | -0.05762950375370046 | fine_step/diag3.out NUM_PCT | exact |

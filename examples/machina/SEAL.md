@@ -412,3 +412,16 @@ S285 | ../fine_step/diag3.out | ck | 2307996 | fine_step v0
 S286 | ../fine_step/chain_v0.out | ck | 31118802 | fine_step v0
 S287 | ../fine_step/chain_v0_kb.out | ck | 31117734 | fine_step v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S288 | ../fine_step/c1.out | ck | 132887 | fine_step v0+1
+S289 | ../fine_step/c_stA.out | ck | 592555757 | fine_step v0+1
+S290 | ../fine_step/c_p1_fwd.out | ck | 265114085 | fine_step v0+1
+S291 | ../fine_step/c_p1_inv.out | ck | 161562427 | fine_step v0+1
+S292 | ../fine_step/c_stB.out | ck | 350845121 | fine_step v0+1
+S293 | ../fine_step/c_p2_fwd.out | ck | 274866376 | fine_step v0+1
+S294 | ../fine_step/c_p2_inv.out | ck | 151731618 | fine_step v0+1
+S295 | ../fine_step/c_efin.out | ck | 1023783 | fine_step v0+1
+S296 | ../fine_step/c_diag.out | ck | 5449268 | fine_step v0+1
+S297 | ../fine_step/chain_v1.out | ck | 104497126 | fine_step v0+1
+S298 | ../fine_step/chain_v1_kb.out | ck | 104512444 | fine_step v0+1
+<!-- /SEAL -->

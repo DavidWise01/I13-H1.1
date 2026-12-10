@@ -1,0 +1,130 @@
+// chain_tool: fine_step thread (FS rows, v0 to v0+1) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_FS1 <- 0.0029215912925596443
+I B_FS1 <- 0.00292159
+I OK_FS1 <- ok(V_FS1, B_FS1, 0.5 / 100000000)
+I V_FS2 <- 0
+I B_FS2 <- 0
+I OK_FS2 <- ok(V_FS2, B_FS2, 0.5)
+I V_FS3 <- 0
+I B_FS3 <- 0
+I OK_FS3 <- ok(V_FS3, B_FS3, 0.5)
+I V_FS4 <- 0.0052862419418138185
+I B_FS4 <- 0.00528624
+I OK_FS4 <- ok(V_FS4, B_FS4, 0.5 / 100000000)
+I V_FS5 <- 0
+I B_FS5 <- 0
+I OK_FS5 <- ok(V_FS5, B_FS5, 0.5)
+I V_FS6 <- 0
+I B_FS6 <- 0
+I OK_FS6 <- ok(V_FS6, B_FS6, 0.5)
+I V_FS7 <- 0.5583544251787753
+I B_FS7 <- 0.558354
+I OK_FS7 <- ok(V_FS7, B_FS7, 0.5 / 1000000)
+I V_FS8 <- 0.5519150865649819
+I B_FS8 <- 0.551915
+I OK_FS8 <- ok(V_FS8, B_FS8, 0.5 / 1000000)
+I V_FS9 <- -1.1532708121246926
+I B_FS9 <- -1.15327
+I OK_FS9 <- ok(V_FS9, B_FS9, 0.5 / 100000)
+I V_FS10 <- 1.0956413083709922
+I B_FS10 <- 1.09564
+I OK_FS10 <- ok(V_FS10, B_FS10, 0.5 / 100000)
+I V_FS11 <- -0.05762950375370046
+I B_FS11 <- -0.0576295
+I OK_FS11 <- ok(V_FS11, B_FS11, 0.5 / 10000000)
+I V_FS12 <- 0.9500295133217422
+I B_FS12 <- 0.95003
+I OK_FS12 <- ok(V_FS12, B_FS12, 0.5 / 100000)
+I V_FS13 <- -0.3156574267253863
+I B_FS13 <- -0.315657
+I OK_FS13 <- ok(V_FS13, B_FS13, 0.5 / 1000000)
+I V_FS14 <- -0.8376133853993089
+I B_FS14 <- -0.837613
+I OK_FS14 <- ok(V_FS14, B_FS14, 0.5 / 1000000)
+I V_FS15 <- -0.20129928759932567
+I B_FS15 <- -0.201299
+I OK_FS15 <- ok(V_FS15, B_FS15, 0.5 / 1000000)
+I V_FS16 <- 4
+I B_FS16 <- 4
+I OK_FS16 <- ok(V_FS16, B_FS16, 0.5)
+I V_FS17 <- 1
+I B_FS17 <- 1
+I OK_FS17 <- ok(V_FS17, B_FS17, 0.5)
+I V_FS18 <- 0
+I B_FS18 <- 0
+I OK_FS18 <- ok(V_FS18, B_FS18, 0.5)
+I V_FS19 <- 0
+I B_FS19 <- 0
+I OK_FS19 <- ok(V_FS19, B_FS19, 0.5)
+I V_FS20 <- 12
+I B_FS20 <- 12
+I OK_FS20 <- ok(V_FS20, B_FS20, 0.5)
+I V_FS21 <- -0.0003567735036845104
+I B_FS21 <- -0.000356774
+I OK_FS21 <- ok(V_FS21, B_FS21, 0.5 / 1000000000)
+I V_FS22 <- 20
+I B_FS22 <- 20
+I OK_FS22 <- ok(V_FS22, B_FS22, 0.5)
+I V_FS23 <- -0.0002910783771348831
+I B_FS23 <- -0.000291078
+I OK_FS23 <- ok(V_FS23, B_FS23, 0.5 / 1000000000)
+I V_FS24 <- 0.5583544251787753
+I B_FS24 <- 0.558354
+I OK_FS24 <- ok(V_FS24, B_FS24, 0.5 / 1000000)
+I V_FS25 <- 0.5522306907803407
+I B_FS25 <- 0.552231
+I OK_FS25 <- ok(V_FS25, B_FS25, 0.5 / 1000000)
+I V_FS26 <- -1.0967468192759282
+I B_FS26 <- -1.09675
+I OK_FS26 <- ok(V_FS26, B_FS26, 0.5 / 100000)
+I V_FS27 <- 1.0969812285065426
+I B_FS27 <- 1.09698
+I OK_FS27 <- ok(V_FS27, B_FS27, 0.5 / 100000)
+I V_FS28 <- 0.00023440923061435193
+I B_FS28 <- 0.000234409
+I OK_FS28 <- ok(V_FS28, B_FS28, 0.5 / 1000000000)
+I V_FS29 <- 1.0002137313977069
+I B_FS29 <- 1.00021
+I OK_FS29 <- ok(V_FS29, B_FS29, 0.5 / 100000)
+I V_FS30 <- -0.057863912984314814
+I B_FS30 <- -0.0578639
+I OK_FS30 <- ok(V_FS30, B_FS30, 0.5 / 10000000)
+I X_WL18 <- 0.0029215912925596443
+I X_WL20 <- -0.20129928759932567
+I X_C1OF <- 4
+// F1: stage-1 margin equals wide_limiter M2 exactly
+I LK_F1 <- V_FS1 - X_WL18
+I OK_L_F1 <- ok(LK_F1, 0, 0)
+// F2: known-bad margin at DT 0.02 equals WL20 exactly
+I LK_F2 <- V_FS15 - X_WL20
+I OK_L_F2 <- ok(LK_F2, 0, 0)
+// F3: scheme change = measured change + viscous loss
+I LK_F3 <- V_FS11 - V_FS9 - V_FS10
+I OK_L_F3 <- ok(LK_F3, 0, 0.000000000001)
+// F4: swirl part + meridional part = whole change
+I LK_F4 <- V_FS13 + V_FS14 - V_FS9
+I OK_L_F4 <- ok(LK_F4, 0, 0.000000000001)
+// F5: the percent change follows from the two energies
+I LK_F5 <- 100 * (V_FS8 - V_FS7) / V_FS7 - V_FS9
+I OK_L_F5 <- ok(LK_F5, 0, 0.000000000001)
+// F6: central and minmod start from the same energy
+I LK_F6 <- V_FS24 - V_FS7
+I OK_L_F6 <- ok(LK_F6, 0, 0)
+// F7: limiter cost = minmod residual less central residual
+I LK_F7 <- V_FS30 - V_FS11 + V_FS28
+I OK_L_F7 <- ok(LK_F7, 0, 0.000000000001)
+// F8: central residual = change + viscous loss
+I LK_F8 <- V_FS28 - V_FS26 - V_FS27
+I OK_L_F8 <- ok(LK_F8, 0, 0.000000000001)
+// F9: every stored lib text still matches
+I LK_F9 <- V_FS16 - X_C1OF
+I OK_L_F9 <- ok(LK_F9, 0, 0)
+// F10: central percent change follows from its two energies
+I LK_F10 <- 100 * (V_FS25 - V_FS24) / V_FS24 - V_FS26
+I OK_L_F10 <- ok(LK_F10, 0, 0.000000000001)
+I A_ALL <- OK_FS1 + OK_FS2 + OK_FS3 + OK_FS4 + OK_FS5 + OK_FS6 + OK_FS7 + OK_FS8 + OK_FS9 + OK_FS10 + OK_FS11 + OK_FS12 + OK_FS13 + OK_FS14 + OK_FS15 + OK_FS16 + OK_FS17 + OK_FS18 + OK_FS19 + OK_FS20 + OK_FS21 + OK_FS22 + OK_FS23 + OK_FS24 + OK_FS25 + OK_FS26 + OK_FS27 + OK_FS28 + OK_FS29 + OK_FS30
+I A_OF <- 30
+I B_ALL <- OK_L_F1 + OK_L_F2 + OK_L_F3 + OK_L_F4 + OK_L_F5 + OK_L_F6 + OK_L_F7 + OK_L_F8 + OK_L_F9 + OK_L_F10
+I B_OF <- 10

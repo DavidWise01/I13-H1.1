@@ -15,4 +15,19 @@ FS12 | fine_step share of the loss that is viscous | ../fine_step/diag3.out | VI
 FS13 | fine_step swirl-part (G squared over s) energy change in percent | ../fine_step/diag.out | DG_PCT | dg | -0.315657 | LIT | fine_step v0
 FS14 | fine_step meridional-part energy change in percent | ../fine_step/diag.out | DM_PCT | dg | -0.837613 | LIT | fine_step v0
 FS15 | fine_step S5 known-bad margin at DT 0.02 from the stored psi (must equal WL20) | ../fine_step/kb_dt02.out | MARG | dg | -0.201299 | LIT | fine_step v0
+FS16 | fine_step v0+1 C1 stored lib texts still identical (of 4) | ../fine_step/c1.out | C1A_IDENTICAL | dg | 4 | LIT | fine_step v0+1
+FS17 | fine_step v0+1 C1 fine lib default equals lim central | ../fine_step/c1.out | C1B_SAME | dg | 1 | LIT | fine_step v0+1
+FS18 | fine_step v0+1 C1 madv calls in the central fine text (must be 0) | ../fine_step/c1.out | C1C_MADV | dg | 0 | LIT | fine_step v0+1
+FS19 | fine_step v0+1 C1 marg calls in the central fine text (must be 0) | ../fine_step/c1.out | C1C_MARG | dg | 0 | LIT | fine_step v0+1
+FS20 | fine_step v0+1 C2 central negatives after stage 1 at DT 0.0166 (called 1 to 12) | ../fine_step/c_stA.out | NNEG | dg | 12 | LIT | fine_step v0+1
+FS21 | fine_step v0+1 central min G after stage 1 | ../fine_step/c_stA.out | NMIN | dg | -0.000356774 | LIT | fine_step v0+1
+FS22 | fine_step v0+1 C2 central negatives after the full step (called more than stage 1) | ../fine_step/c_stB.out | NNEG | dg | 20 | LIT | fine_step v0+1
+FS23 | fine_step v0+1 central min G after the full step | ../fine_step/c_stB.out | NMIN | dg | -0.000291078 | LIT | fine_step v0+1
+FS24 | fine_step v0+1 C3 central energy at the start (must equal the minmod run) | ../fine_step/c_stA.out | E | dg | 0.558354 | LIT | fine_step v0+1
+FS25 | fine_step v0+1 central energy after the step | ../fine_step/c_efin.out | E2 | dg | 0.552231 | LIT | fine_step v0+1
+FS26 | fine_step v0+1 central energy change in percent | ../fine_step/c_diag.out | DE_PCT | dg | -1.09675 | LIT | fine_step v0+1
+FS27 | fine_step v0+1 central viscous loss in percent from dsm | ../fine_step/c_diag.out | VISC_PCT | dg | 1.09698 | LIT | fine_step v0+1
+FS28 | fine_step v0+1 C4 central non-viscous change in percent (called 0 to 0.01) | ../fine_step/c_diag.out | NUM_PCT | dg | 0.000234409 | LIT | fine_step v0+1
+FS29 | fine_step v0+1 C5 central viscous share (called 0.90 to 1.00) | ../fine_step/c_diag.out | VISC_SHARE | dg | 1.00021 | DEAD | fine_step v0+1
+FS30 | fine_step v0+1 the limiter own energy cost per step in percent (minmod residual less central) | ../fine_step/c_diag.out | LIMITER_PCT | dg | -0.0578639 | LIT | fine_step v0+1
 <!-- /ROWS -->

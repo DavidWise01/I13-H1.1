@@ -95,3 +95,26 @@ Bound: FS1–FS15 (1 DEAD), links F1–F5, seals S275–S287. RULEBOOK v0+95.
 - final energy 0.12M;
 - diagnosis 0.45M;
 - total ≈ **14.8M**; stop 18M, guard 0.5M. Calibrate on stage A; reprice on the record if it lands outside 0.67× to 1.5×.
+
+### v0+1 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| C1 text checks | the 4 stored texts are still identical (FS16, link F9); the fine default equals `lim='central'` (FS17); 0 `madv(` and 0 `marg(` (FS18, FS19) | LIT |
+| C2 negatives | 12 after stage 1, inside 1 to 12 and the guessed 8 to 12 (FS20); 20 after the full step, more than stage 1 (FS22); min G −0.000357, then −0.000291 | LIT |
+| C3 same starting energy | 0.5583544251787753, identical to the minmod run (FS24, link F6) | LIT |
+| C4 central residual in [0, +0.01%] | **+0.000234%** (FS28) | LIT |
+| C5 viscous share 90 to 100% | **100.02%** (FS29) | **DEAD**: the band contradicted C4. A positive residual forces the share above 100% |
+
+**The answer:**
+- Of minmod's −0.058% non-viscous energy change per step, the limiter accounts for **−0.0579%** (FS30, link F7). Time-stepping is a +0.0002% gain.
+- On one full fine step, the limiter costs about 0.06% of the energy and removes all 20 negatives the central scheme makes. The central scheme's undershoot is small (min −0.000357 against a peak G of order 0.1), but it is there.
+- **Why stage 1 gives exactly 12, and why more step-size cuts won't fix it:** all 12 of WL7's negatives at DT 0.02 survive at 0.0166, so every one of them is a node where G0 = 0 and R < 0. Those go negative at *any* positive step. Only a limiter, not a smaller step, removes them.
+
+**Spend** (fc_ledger.json): **16,027,990** steps.
+- stage A 4.11M (1.18×, stage B repriced 3.6M → 4.2M);
+- 4 ψ programs, 7.26M in total;
+- stage B 4.11M (0.98×);
+- final energy 0.12M; diagnosis 0.42M.
+
+Bound: FS16–FS30 (1 DEAD), links F6–F10, seals S288–S298. RULEBOOK v0+96.

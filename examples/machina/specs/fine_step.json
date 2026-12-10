@@ -1,5 +1,5 @@
 {
- "name": "fine_step thread (FS rows, v0)",
+ "name": "fine_step thread (FS rows, v0 to v0+1)",
  "rows": [
   "FS1",
   "FS2",
@@ -15,7 +15,22 @@
   "FS12",
   "FS13",
   "FS14",
-  "FS15"
+  "FS15",
+  "FS16",
+  "FS17",
+  "FS18",
+  "FS19",
+  "FS20",
+  "FS21",
+  "FS22",
+  "FS23",
+  "FS24",
+  "FS25",
+  "FS26",
+  "FS27",
+  "FS28",
+  "FS29",
+  "FS30"
  ],
  "sources": {
   "WL18": [
@@ -25,6 +40,10 @@
   "WL20": [
    "../wide_limiter/marg2_b.out",
    "MARG"
+  ],
+  "C1OF": [
+   "../fine_step/c1.out",
+   "C1A_OF"
   ]
  },
  "links": [
@@ -62,6 +81,41 @@
    "0",
    "0.000000000001",
    "the percent change follows from the two energies"
+  ],
+  [
+   "F6",
+   "V_FS24 - V_FS7",
+   "0",
+   "0",
+   "central and minmod start from the same energy"
+  ],
+  [
+   "F7",
+   "V_FS30 - V_FS11 + V_FS28",
+   "0",
+   "0.000000000001",
+   "limiter cost = minmod residual less central residual"
+  ],
+  [
+   "F8",
+   "V_FS28 - V_FS26 - V_FS27",
+   "0",
+   "0.000000000001",
+   "central residual = change + viscous loss"
+  ],
+  [
+   "F9",
+   "V_FS16 - X_C1OF",
+   "0",
+   "0",
+   "every stored lib text still matches"
+  ],
+  [
+   "F10",
+   "100 * (V_FS25 - V_FS24) / V_FS24 - V_FS26",
+   "0",
+   "0.000000000001",
+   "central percent change follows from its two energies"
   ]
  ]
 }
