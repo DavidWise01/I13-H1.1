@@ -30,3 +30,25 @@ Then `diag.i13`, one program for all four steps: DIS at the five states, the per
 - diagnosis about 1.0M (5 dsm loops at about 0.2M each); known-bad 0.33M;
 - total ≈ **64.9M**; stop 72M, guard 1M.
 - Calibrate on step 2's stage A. Reprice on the record if it lands outside 0.67× to 1.5×.
+
+### v0 results · 2026-12-10
+
+| call | measured | stamp |
+|---|---|---|
+| R1 8 new stage margins ≥ 0 (called +0.002 to +0.02) | step 2: +0.00547, +0.00823 · step 3: +0.00843, +0.01161 · step 4: +0.01181, +0.01541 · step 5: +0.01561, +0.01961 (FR1–FR8) | LIT |
+| R2 no negatives | 0 after every stage, 8 of 8 (FR9–FR16) | LIT |
+| R3 residual within ±0.1 percentage points each step | −0.0525, −0.0490, −0.0461, −0.0437 (FR17–FR20); largest magnitude 0.0525 (FR21, link R3L) | LIT |
+| R4 known-bad: the gauge at DT 0.02 on step 5's state | **−0.1810** (FR22). The unsafe step still shows as unsafe | LIT |
+
+**What the five steps say** (step 1 from fine_step, steps 2 to 5 here):
+- **The floor holds.** The guarantee holds for every stage of all five steps, and the margin **grows** steadily by about +0.0035 per stage: +0.0029 at step 1's first stage, +0.0196 at step 5's last. As the ring's swirl decays, velocities ease, and the limiter gets more room.
+- **The energy follows viscosity.** The per-step loss falls from 1.126% to 1.073%. The scheme's own share shrinks from −0.0525 to −0.0437 percentage points per step, against fine_step's −0.058 at step 1.
+- **Consistency checks:**
+  - step 2's starting energy equals fine_step's step-1 end exactly (link R1L);
+  - the diagnosis's recomputed energies equal each stage's own (link R2L).
+
+**Spend** (fr_ledger.json): **65,155,020** steps against a price of 64.9M (1.004×). Every program ran at 0.94× to 1.01× its price.
+
+**Sealing, disclosed.** One seal program over the 12 evidence files exceeded the VM's 8M-step cap, because each stage output holds about 54 KB of printed values. The program crashed before writing anything (SEAL.md was unchanged). The files were then sealed in four batches, S337–S354, each with its own chain re-run and tamper test.
+
+Bound: FR1–FR25, links R1L–R3L. RULEBOOK v0+102.

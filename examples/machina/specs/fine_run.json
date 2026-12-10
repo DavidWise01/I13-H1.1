@@ -1,0 +1,59 @@
+{
+ "name": "fine_run thread (FR rows, v0)",
+ "rows": [
+  "FR1",
+  "FR2",
+  "FR3",
+  "FR4",
+  "FR5",
+  "FR6",
+  "FR7",
+  "FR8",
+  "FR9",
+  "FR10",
+  "FR11",
+  "FR12",
+  "FR13",
+  "FR14",
+  "FR15",
+  "FR16",
+  "FR17",
+  "FR18",
+  "FR19",
+  "FR20",
+  "FR21",
+  "FR22",
+  "FR23",
+  "FR24",
+  "FR25"
+ ],
+ "sources": {
+  "FSE2": [
+   "../fine_step/efin.out",
+   "E2"
+  ]
+ },
+ "links": [
+  [
+   "R1L",
+   "V_FR23 - X_FSE2",
+   "0",
+   "0",
+   "step 2 starts at the energy fine_step's step 1 ended with"
+  ],
+  [
+   "R2L",
+   "V_FR24 - V_FR25",
+   "0",
+   "0",
+   "diag's recomputed end-of-step-2 energy equals stage 3A's own"
+  ],
+  [
+   "R3L",
+   "V_FR21 + V_FR17",
+   "0",
+   "0.000001",
+   "the largest residual is step 2's"
+  ]
+ ]
+}

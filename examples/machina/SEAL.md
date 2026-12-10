@@ -475,3 +475,29 @@ S334 | ../close_audit/e5.out | ck | 59647 | close_audit v0+3
 S335 | ../close_audit/chain_v3.out | ck | 83748547 | close_audit v0+3
 S336 | ../close_audit/chain_v3_kb.out | ck | 83745125 | close_audit v0+3
 <!-- /SEAL -->
+<!-- SEAL -->
+S337 | ../fine_run/st2A.out | ck | 35149023 | fine_run v0
+S338 | ../fine_run/st2B.out | ck | 748877914 | fine_run v0
+S339 | ../fine_run/st3A.out | ck | 221588339 | fine_run v0
+S340 | ../fine_run/st3B.out | ck | 381993949 | fine_run v0
+S341 | ../fine_run/chain_v0.out | ck | 59459903 | fine_run v0
+S342 | ../fine_run/chain_v0_kb.out | ck | 59459566 | fine_run v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S343 | ../fine_run/st4A.out | ck | 536136711 | fine_run v0
+S344 | ../fine_run/st4B.out | ck | 308602843 | fine_run v0
+S345 | ../fine_run/chain_v0b.out | ck | 59459903 | fine_run v0
+S346 | ../fine_run/chain_v0b_kb.out | ck | 59459566 | fine_run v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S347 | ../fine_run/st5A.out | ck | 373749667 | fine_run v0
+S348 | ../fine_run/st5B.out | ck | 996908943 | fine_run v0
+S349 | ../fine_run/chain_v0c.out | ck | 59459903 | fine_run v0
+S350 | ../fine_run/chain_v0c_kb.out | ck | 59459566 | fine_run v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S351 | ../fine_run/kb_dt02.out | ck | 838428 | fine_run v0
+S352 | ../fine_run/diag.out | ck | 18795332 | fine_run v0
+S353 | ../fine_run/chain_v0d.out | ck | 59459903 | fine_run v0
+S354 | ../fine_run/chain_v0d_kb.out | ck | 59459566 | fine_run v0
+<!-- /SEAL -->

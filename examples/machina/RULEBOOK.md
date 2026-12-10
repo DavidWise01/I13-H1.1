@@ -566,3 +566,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+101 (2026-12-10), from close_audit v0+3
 - **A pre-commit check reads the index, not the working tree.** The commit records the staged bytes. With a bad copy staged and a good working tree, the working-tree mode passed it (E2) and the index mode refused the real commit (E3). `closing_gate.py --staged` uses `git show :path` for the README and the bound page.
 - **When quoting a reason, quote the result, not the forecast.** Pre-registered calls often contain the word DEAD ("every DEAD id …"), so an extractor that takes the first line naming the label and DEAD can quote the call instead of its verdict. Restrict extraction to result-table lines, and read every quoted line once before committing.
+
+## v0+102 (2026-12-10), from fine_run v0
+- **Seal big evidence in batches.** `close_thread.py` checksums every new evidence file in one I-13 program, and the VM caps a program at 8M steps. Twelve files of about 54 KB of printed stage values went over the cap. Four batches of at most about 220 KB each passed. A crash there writes nothing, so it's safe to retry in smaller batches.
+- **The floor margin grows as the flow decays.** Over five fine steps at DT 0.0166 the minimum stage margin rose by about +0.0035 per stage, from +0.0029 to +0.0196. So step 1 is the tightest, and a run that is safe at step 1 has more headroom afterwards, at least while the swirl is decaying.
