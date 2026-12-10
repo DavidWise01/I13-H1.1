@@ -62,3 +62,25 @@ Ledger `sk_ledger.json`; stop 18M.
 Bound: SK1–SK35 (1 AMBER), links K1L–K3L, seals S387–S397.
 
 *Appended after the first binding commit was refused:* the full inspection forged one digit of SK3 (value 7.8e-18) and the chain still passed. The value is far below the check's tolerance, so the row couldn't detect tampering. SK3 is now bound in a forge-detectable form, **ID_E18 = 7.80626** (MAXDIFF × 10¹⁸), plus SK36 **ID_OK = 1** (MAXDIFF < 1e-12), both from `sk_id_scaled.i13`, whose copied literal is listed in DERIVED.md. The resubmitted commit passed: 36 rows forged, all caught.
+
+## v0+1 · 2026-12-10 · close slope_k, and a check at the door for code swallowed by a comment. Pre-registration
+
+**Ambiguity, with my best guess:**
+- *"Code that looks swallowed".* A comment can legitimately contain a `;`, so I commit to a narrow pattern. The text after a `;` inside a `#` comment must start like a Python statement: a name or dotted name, followed by `=` (not `==`), an augmented `+=`-style operator, `.`, `(` or `[`.
+- Comments are found with Python's `tokenize`, so a `#` inside a string is never read as a comment.
+
+**First-principles correction to the recommendation (before any run):** `; <name> =` and `; <name>.` miss swallowed calls (`; print(x)`), index assignments (`; a[0] = 1`) and augmented assignments (`; n += 1`). All three are added. `==` is excluded, because prose in comments compares things with it.
+
+**prior.py "comment"** (read before writing this): 3 hits, all inside this topic's own threads: close_audit L84, slope_k L59, wide_limiter L109. None is an earlier check for this bug.
+
+**Not computed in I-13, on purpose:** this is a text check on source files, like closing_check.py and closing_gate.py, which are also Python. It spends no machine steps. Its evidence files are sealed through I-13 checksums (seal_batch), as all evidence is.
+
+| call | test | pass if |
+|---|---|---|
+| L1 | `comment_lint.py` over every tracked `.py` under examples/ | 0 flags |
+| L2 known-bad | the three real bad lines, rebuilt from the current good lines and the rulebook's descriptions (ring_wide/wide.py `s.vm=0; …`, closing_check.py `sec=…`, sk.py `src=''`), each in a scratch copy | 3 of 3 flagged, each naming its file and line |
+| L3 known-bad at the door | one rebuilt bad file staged in a throwaway clone with the new hook | the commit is refused, naming the file |
+| L4 | slope_k's standard closing block, checked by closing_check.py | passes: 36 rows, 35 LIT, 1 AMBER, 0 DEAD |
+| L5 | closing_gate.py --all | 12 triggered, 12 passed (11 earlier threads + slope_k) |
+
+Price: 0 machine programs for the checks; seals ≈ 1 seal_batch program; commit inspections are extra and in no ledger.
