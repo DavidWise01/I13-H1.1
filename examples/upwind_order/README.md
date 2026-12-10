@@ -179,3 +179,29 @@ Chain 21/21 rows, 6/6 links; the tamper on RM was refused. Seals S209–S212. RU
 **Disclosed:** G1 and G2 recreate v0+5's two failure classes in small programs. The originals were overwritten by their successful reruns.
 **Not fixed here:** the runner itself drops the step count on a runtime error (`i13.rs` prints it only in the `Ok` arm). Exposing it would make `unmeasured` measured. That's a change to the trunk, so it's left for the owner.
 Chain 29/29 rows, 7/7 links; the tamper on G2_CHARGED was refused. Seals S213–S216. RULEBOOK v0+81.
+
+## v0+7 · 2026-12-10 · minmod in the 2-D swirl, at the leak's birth stage. Pre-registration (before any run)
+
+**Setup, reused exactly from ns_review v0+5:**
+- Snapshot S0 of `keep_spinning/q_pair_L.json` (M = 7, NZ = 32, H = 0.125), ψ from `ns_review/psi0.json`, NU 0.01, DT 0.04.
+- One Euler stage of G = s·u_φ with the same viscous term.
+- Central (Arakawa) is reproduced as the control: v0+5 found NC = 7 negatives, MINC = −0.0012967.
+
+**New schemes, each applied separately in s and in z:**
+- **minmod MUSCL** (as in v0+5 of this thread). G outside the s range is 0, from `at`. z is periodic.
+- **Fromm** (the limiter off): the known-bad.
+
+**First-principles correction to my last recommendation.** I called the minmod margin "about +0.16" using a factor-2 bound. But a factor of 2 on the Courant part gives 1 − 2·0.555 − 0.119 = **−0.23**, which would *not* guarantee positivity, so the guess and its reasoning disagreed.
+- The incremental form of MUSCL-minmod has coefficient ν·[1 + ½(φ(r_i) − φ(r_{i−1})/r_{i−1})], with 0 ≤ φ ≤ min(1, r). That keeps it in [0.5ν, **1.5ν**].
+- So the sufficient margin per node is 1 − 1.5·(|u_s| + |u_z|)·DT/H − (viscous part), and v0+5's numbers give about **+0.048**.
+- That is small, positive and node-dependent, and it is computed in I-13 at every node.
+
+| call | statement |
+|---|---|
+| D1 control | central reproduces v0+5 exactly: NC = 7, MINC = −0.0012966722178497686 |
+| D2 | minmod: 0 negatives after the stage, min G ≥ 0 |
+| D3 | minmod margin min over nodes = 1 − 1.5·CMAX − viscous, in [0.03, 0.07] and > 0 |
+| D4 known-bad | Fromm: at least 1 negative |
+| D5 | minmod changes G less than upwind does where G is smooth: mean absolute stage increment |ΔG| between upwind and minmod reported, not called |
+
+**Price:** v0+5's three-scheme stage cost 761,905 steps. Minmod's slope work is about 1.45× per node (v0+5 of this thread). Central + minmod + Fromm ≈ **1.1M**. Ledger stop 1.6M, guard 0.2M, under launch.py v0+2's rules.
