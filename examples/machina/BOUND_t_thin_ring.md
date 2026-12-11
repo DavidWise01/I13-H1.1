@@ -123,4 +123,15 @@ TN120 | thin_ring v0+9 KB known-bad: thin ring with the self-push sign flipped, 
 TN121 | thin_ring v0+9 KB flag: flipped lands further from 1 than uncorrected (1 = yes) | ../thin_ring/rs_cmb.out | KBOK | dg | 1 | LIT | thin_ring v0+9
 TN122 | thin_ring v0+9 self-push sum, v0 ring (6, 12), by the rewritten cheap program | ../thin_ring/rs_m612b.out | SC | dg | 0.00119507 | LIT | thin_ring v0+9
 TN123 | thin_ring v0+9 self-push sum, v0 ring (6, 12), by the first program (must equal TN122) | ../thin_ring/rs_m612.out | SC | dg | 0.00119507 | LIT | thin_ring v0+9
+TN124 | thin_ring v0+10 middle ring (a/R 0.12) raw continuum over Kelvin-Saffman, (6, 12) | ../thin_ring/rs_cmb10.out | RAT_Q612 | dg | 0.966153 | LIT | thin_ring v0+10
+TN125 | thin_ring v0+10 middle ring with self-drift added, (6, 12), over Kelvin-Saffman | ../thin_ring/rs_cmb10.out | RATC_Q612 | dg | 0.987016 | LIT | thin_ring v0+10
+TN126 | thin_ring v0+10 J1 middle ring corrected minus the (a/R)^2 prediction 0.986 (called under 0.005) | ../thin_ring/rs_cmb10.out | J1D | dg | 0.00101591 | LIT | thin_ring v0+10
+TN127 | thin_ring v0+10 J1 flag (1 = yes) | ../thin_ring/rs_cmb10.out | J1OK | dg | 1 | LIT | thin_ring v0+10
+TN128 | thin_ring v0+10 formula error at a/R 0.12, 1 minus TN125 | ../thin_ring/rs_cmb10.out | E12 | dg | 0.0129841 | LIT | thin_ring v0+10
+TN129 | thin_ring v0+10 J2 exponent p = ln(e(0.24)/e(0.12))/ln 2 (2 pure square law; 1.73 with the log) | ../thin_ring/rs_cmb10.out | PEXP | dg | 2.09935 | AMBER | thin_ring v0+10
+TN130 | thin_ring v0+10 KB known-bad: middle ring with self-drift sign flipped, over Kelvin-Saffman | ../thin_ring/rs_cmb10.out | RATF_Q612 | dg | 0.94529 | LIT | thin_ring v0+10
+TN131 | thin_ring v0+10 KB flag: flipped off 1 by more than 0.01 (1 = yes) | ../thin_ring/rs_cmb10.out | KBOK | dg | 1 | LIT | thin_ring v0+10
+TN132 | thin_ring v0+10 R v0 ring corrected (6, 12) recomputed from stored parts (equal to TN114) | ../thin_ring/rs_cmb10.out | RATC_M612 | dg | 0.945231 | LIT | thin_ring v0+10
+TN133 | thin_ring v0+10 pure-square prediction at a/R 0.12: 1 - e(0.24)/4 | ../thin_ring/rs_cmb10.out | PRED2 | dg | 0.98609 | LIT | thin_ring v0+10
+TN134 | thin_ring v0+10 square-with-log prediction at a/R 0.12 | ../thin_ring/rs_cmb10.out | PREDL | dg | 0.983253 | LIT | thin_ring v0+10
 <!-- /ROWS -->

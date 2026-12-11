@@ -772,3 +772,64 @@ Bound: TN1–TN123, links R1L–R30L. RULEBOOK v0+117 to v0+120, v0+124 to v0+12
 | R | the combiner reproduces v0+9's corrected v0 ring at (6, 12) from stored parts | equal to TN114 |
 
 **Price:** 36 targets × 71 calls = 2,556 calls × about 3,000 steps ≈ 7.7M in 3 programs, plus the self-drift program at about 0.25M, plus a combiner. About 8M in total. Ledger tr9, stop 9.5M, guard 0.3M.
+
+## v0+10 result · 2026-12-11 · the formula's error grows as the square of core size
+
+| call | test | result | stamp |
+|---|---|---|---|
+| J1 (my guess) | middle ring (a/R 0.12) corrected within 0.005 of 0.986 | 0.9870, 0.0010 off | **LIT** |
+| J2 | the exponent p from e(0.24) = 0.0556 and e(0.12) = 0.0130 | 2.10 (2 is the pure square law; 1.73 with the log) | **AMBER** |
+| KB known-bad | self-drift sign flipped | 0.9453, 5.5% off | **LIT** |
+| R | v0's ring corrected at (6, 12) recomputed from stored parts | 0.9452310935272143, equal to TN114 | **LIT** |
+
+| a/R | 0.05 | 0.12 | 0.24 |
+|---|---|---|---|
+| continuum over Kelvin–Saffman (self-drift added) | 0.9987 (8, 12) | 0.9870 (6, 12) | 0.9444 (8, 12) |
+| error | 0.0013 | 0.0130 | 0.0556 |
+| pure-square prediction from 0.24 | — | 0.9861 | — |
+| square-with-log prediction | — | 0.9833 | — |
+
+**Reading:**
+1. **The thin-core formula's error goes as (a/R)².** Halving the core cut the error by 4.3× (p = 2.10). The pure square prediction lands 0.0009 from the measurement; the log-corrected one misses by 0.0037. A rule of thumb: **Kelvin–Saffman is fast by about 0.97·(a/R)²** for a Gaussian ring, about 1% at a/R 0.1 and 5.6% at 0.24.
+2. **The thin ring fits too, roughly:** 0.97 × 0.05² = 0.0024, against 0.0013 measured. At that size the error is near the method's resolution (cuts agree to 0.02%, but the self-drift model is a disc approximation), so it isn't a clean third point.
+3. **Caveat on p:** e(0.24) is at (8, 12) and e(0.12) at (6, 12). v0+9 showed those cuts differ by 0.09% for v0's ring once the self-drift is added. That moves p by about 0.02.
+
+**Spend:** tr9 7,947,052 steps against about 8M priced and a 9.5M stop. One fault caught by a person (me) before it cost anything: rs.py's old `else:` branch would have run v0+9's combiner on the cmb10 job; I changed it to `elif job=='cmb'` before running.
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+10 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: the grid's ψ is about 2% strong near the core, 0.27% in the hole | 8 LIT, 3 AMBER, 2 DEAD |
+| v0+5 | is it the core's steep flow? | partly: the grid's u_z inside the core is about 6% low (0.944 fitted, 0.915 at the widest wall), 1.7% high in the hole | 10 LIT, 2 AMBER, 1 DEAD |
+| v0+6 | is it the unsettled start? | no: speed over Kelvin moves 0.0015 in one step (0.8282 → 0.8267) | 10 LIT |
+| v0+7 | is it the thin-core formula? | yes, the biggest share: with no grid the ring runs at 0.927 (0.932 extrapolated) of Kelvin–Saffman; calibration ring 0.979, not converged | 14 LIT, 2 AMBER, 2 DEAD |
+| v0+8 | does the calibration settle? | no, it has a floor shared by both rings (thin 0.984); formula alone about 6% fast at a/R 0.24 (0.943, AMBER) | 7 LIT, 1 AMBER, 1 DEAD |
+| v0+9 | can the floor be removed? | yes: the self-pushes put back; thin ring 0.9987, v0's ring 0.9444, converged; the formula is 5.6% fast at a/R 0.24 | 16 LIT |
+| v0+10 | how does the formula's error grow? | as (a/R)²: 1.3% at a/R 0.12, p = 2.10 (AMBER); the square prediction misses by 0.001 | 10 LIT, 1 AMBER |
+
+**Stamps:** 134 rows, 112 LIT, 12 AMBER, 10 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+- TN90: F0 thin ring (a/R 0.05) at (6, 12) within 1% of Kelvin–Saffman: 0.9793, 2.07% short — DEAD
+- TN93: F2 v0's ring continuum within 3% of Kelvin–Saffman: 0.9272, 7.3% short — DEAD
+- TN100: G1 thin ring (8, 12) within 1% of Kelvin–Saffman: 0.9837, 1.63% short — DEAD
+
+**The AMBER rows:** TN42–TN44, TN52, TN54, TN55, TN64, TN67: every wall fit (three points, three parameters). TN97: n_u extrapolation assuming 1/n². TN98: grid over a continuum value still converging. TN103: the cancelled share, since confirmed by TN117 (LIT). TN129: an exponent from two error points at slightly different cuts.
+
+**Spend:** 154,835,587 I-13 steps across eleven ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936; tr4 10,853,834; tr5 32,746,525; tr6 31,641,444; tr7 15,304,648; tr8 710,601; tr8b 896,125; tr9 7,947,052). Commit-time inspections are in no ledger.
+
+**What the board can't see:** the wall/grid split inside the 12% at the 20-row wall (AMBER fit only); whether the 0.97·(a/R)² coefficient holds past a/R 0.24; whether the disc model of a piece's self-drift holds for long thin patches.
+
+Bound: TN1–TN134, links R1L–R33L. RULEBOOK v0+117 to v0+120, v0+124 to v0+130.

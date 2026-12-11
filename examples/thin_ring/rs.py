@@ -7,7 +7,7 @@ from launch import Ledger
 src0=open('rk.py').read(); ns={'__name__':'rk'}; sys.argv_keep=sys.argv; sys.argv=['rk.py','none']
 exec(src0[:src0.find("job=sys.argv[1]")],ns); sys.argv=sys.argv_keep
 LIB,nodes=ns['LIB'],ns['nodes']
-LG=Ledger(os.environ.get('RSL','tr8')+'_ledger.json',{'tr8':1.0e6,'tr8b':1.2e6}[os.environ.get('RSL','tr8')],0.1e6)   # v0+9 note 2: RSL=tr8b
+LG=Ledger(os.environ.get('RSL','tr8')+'_ledger.json',{'tr8':1.0e6,'tr8b':1.2e6,'tr9':9.5e6}[os.environ.get('RSL','tr8')],{'tr9':0.3e6}.get(os.environ.get('RSL','tr8'),0.1e6))   # v0+9 note 2: RSL=tr8b
 job=sys.argv[1]
 if job=='sc':
     tag,a,nu,nt=sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5])
@@ -19,7 +19,7 @@ def sc(I c, I c1, I acc) { if c >= c1 { -> acc }
 I SC <- sc(0, NUU * NT / 2, 0)
 '''
     v,n=LG.launch(f'rs_{tag}',src,330000); print(tag,v['SC'],n)
-else:
+elif job=='cmb':
     P=lambda f:dict(re.findall(r'^(\w+) = (\S+)$',open(f).read(),re.M))
     G={'M612':(0.11,['m612a','m612b','m612c'],'m612'),'M812':(0.11,['m812a','m812b','m812c','m812d'],'m812'),
        'T612':(0.0225,['t612a','t612b','t612c'],'t612'),'T812':(0.0225,['t812a','t812b','t812c','t812d','t812e'],'t812')}
@@ -51,3 +51,30 @@ I M1D <- ab(RATC_M812 - RATC_M612) / RATC_M812
 '''
     open('rs_cmb.i13','w').write(src)
     v,_=LG.launch('rs_cmb',src,100000); print({k:v[k] for k in v if k.startswith(('RAT','SC_','H1','H2','H3','SHARE','KB','M1'))})
+# v0+10: middle ring a/R 0.12 (a = 0.054) at (6, 12); combiner cmb10
+if job=='cmb10':
+    P=lambda f:dict(re.findall(r'^(\w+) = (\S+)$',open(f).read(),re.M))
+    G={'Q612':(0.054,['q612a','q612b','q612c'],'q612'),'M612':(0.11,['m612a','m612b','m612c'],'m612'),'M812':(0.11,['m812a','m812b','m812c','m812d'],'m812')}
+    src=LIB+'I GAM <- 1 - '+repr(ns['UL'])+'\ndef ab(I x) { if x < 0 { -> 0 - x } -> x }\n'
+    for g,(a,tags,st) in G.items():
+        for q in ('NUM','DEN'): src+=f'I {q}_{g} <- '+' + '.join(P(f'rk_{t}.out')[q] for t in tags)+'\n'
+        src+=f'''I SC_{g} <- {P(f"rs_{st}.out")["SC"]}
+I K_{g} <- ks({a})
+I RAT_{g} <- NUM_{g} / DEN_{g} / GAM / K_{g}
+I RATC_{g} <- (NUM_{g} + SC_{g}) / DEN_{g} / GAM / K_{g}
+I RATF_{g} <- (NUM_{g} - SC_{g}) / DEN_{g} / GAM / K_{g}
+'''
+    src+='''I J1D <- ab(RATC_Q612 - 0.986)
+I J1OK <- 0
+if J1D < 0.005 { J1OK <- 1 }
+I E24 <- 1 - RATC_M812
+I E12 <- 1 - RATC_Q612
+I PEXP <- ln1(E24 / E12) / lnm(2)
+I KBD <- ab(RATF_Q612 - 1)
+I KBOK <- 0
+if KBD > 0.01 { KBOK <- 1 }
+I PRED2 <- 1 - E24 / 4
+I PREDL <- 1 - E24 / 4 * lnx(8 * RR / 0.054, 0) / lnx(8 * RR / 0.11, 0)
+'''
+    open('rs_cmb10.i13','w').write(src)
+    v,_=LG.launch('rs_cmb10',src,100000); print({k:v[k] for k in v if k.startswith(('RAT','J1','E2','E1','PEXP','KB','PRED'))})

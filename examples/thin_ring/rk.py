@@ -7,7 +7,7 @@ sys.path.insert(0,'../ring_wide'); sys.path.insert(0,'../machina')
 from launch import Ledger
 src0=open('rq.py').read(); ns={}; exec(src0[:src0.find("if job in ('leg','legkb')")],ns); BASE=ns['BASE']
 import os
-LG=Ledger(*{'tr6':('tr6_ledger.json',34.0e6,1.0e6),'tr7':('tr7_ledger.json',18.0e6,1.0e6)}[os.environ.get('RKL','tr6')])   # v0+8: RKL=tr7
+LG=Ledger(*{'tr6':('tr6_ledger.json',34.0e6,1.0e6),'tr7':('tr7_ledger.json',18.0e6,1.0e6),'tr9':('tr9_ledger.json',9.5e6,0.3e6)}[os.environ.get('RKL','tr6')])   # v0+8: RKL=tr7
 LIB=BASE+'''def cos_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k - 1) * (2 * k)) * cos_h(x2, k + 1, n) }
 def sin_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k) * (2 * k + 1)) * sin_h(x2, k + 1, n) }
 def red(I t) { if t > PI { -> t - 2 * PI } -> t }

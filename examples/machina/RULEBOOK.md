@@ -700,3 +700,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A floor that is common to every case is a skipped term.** Find the term and add it back: the thin ring went from 1.6% short to 0.13%. That beats cancelling the floor.
 - **Kelvin–Saffman at a/R 0.24 for a Gaussian ring is 5.6% fast** (0.944, converged to 0.09%). Cite TN117 and TN115.
 - **The guard refused the first commit.** The cut constant UL = e⁻⁹ is computed in Python by the generator and typed into every rk/rs program; it is now listed in DERIVED as a generator constant. The same literal sits unlisted in v0+7/v0+8's rk programs: the guard checks only new rows, so it missed them then. Caught by a control.
+
+## v0+130 (2026-12-11), from thin_ring v0+10
+- **Kelvin–Saffman's error for a Gaussian ring grows as (a/R)²** (p = 2.10 from a/R 0.12 and 0.24): fast by about 0.97·(a/R)². Use it to correct the formula, or to decide whether a ring is thin enough for the formula alone.
+- **A script's catch-all `else:` runs on any new job name.** Name every job branch before adding one.
