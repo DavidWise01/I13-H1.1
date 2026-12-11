@@ -691,3 +691,15 @@ S500 | ../cross_check/cx_ledger.json | ck | 101037985 | cross_check v0+1
 S501 | ../ns_map/MAP.md | ck | 217225492 | cross_check v0+1
 S502 | launch.py | ck | 938848038 | cross_check v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S503 | ../ns_map/MAP.md | ck | 942513121 | ns_map v0+1
+S504 | ../ns_map/map_check.py | ck | 279218544 | ns_map v0+1
+S505 | ../ns_map/closeout.py | ck | 422704536 | ns_map v0+1
+S506 | ../ns_map/closeout.html | ck | 853798295 | ns_map v0+1
+S507 | ../ns_map/trace_check.py | ck | 214356056 | ns_map v0+1
+S508 | ../ns_map/z1.out | ck | 362283 | ns_map v0+1
+S509 | ../ns_map/z2_kb.out | ck | 1108198 | ns_map v0+1
+S510 | ../ns_map/z3.out | ck | 48398 | ns_map v0+1
+S511 | ../ns_map/z4_kb.out | ck | 268128 | ns_map v0+1
+S512 | ../ns_map/z5_kb.out | ck | 160908 | ns_map v0+1
+<!-- /SEAL -->

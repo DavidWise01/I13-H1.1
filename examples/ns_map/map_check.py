@@ -9,7 +9,7 @@ for pg in glob.glob(os.path.join(here,'..','machina','BOUND*.md')):
         for l in blk.strip().splitlines():
             p=[x.strip() for x in l.split('|')]
             if len(p)>=7: stamp.setdefault(p[0],set()).add(p[6])
-t=open(mp).read(); body=t.split('<!-- MAP -->')[1].split('<!-- /MAP -->')[0]
+t=open(mp).read(); blocks=t.split('<!-- MAP -->')[1:]; body=blocks[-1].split('<!-- /MAP -->')[0]   # v0+1 (ns_map): the LAST table governs
 rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in body.strip().splitlines()[2:]]
 fault=[]; items=set(); n={'settled':0,'settled with a failure':0,'untouched':0}
 for r in rows:
@@ -30,5 +30,5 @@ for r in rows:
 miss=sorted(set(range(1,12))-items)
 if miss: fault.append(f'inventory items without a row: {miss}')
 for f in fault: print('// '+f)
-print(f"ROWS = {len(rows)}\nCITES = {sum(len([c for c in r[4].split(',') if c.strip()]) for r in rows)}\nITEMS_COVERED = {len(items & set(range(1,12)))}\nSETTLED = {n['settled']}\nSETTLED_FAIL = {n['settled with a failure']}\nUNTOUCHED = {n['untouched']}\nFAULTS = {len(fault)}")
+print(f"BLOCK = {len(blocks)} of {len(blocks)}\nROWS = {len(rows)}\nCITES = {sum(len([c for c in r[4].split(',') if c.strip()]) for r in rows)}\nITEMS_COVERED = {len(items & set(range(1,12)))}\nSETTLED = {n['settled']}\nSETTLED_FAIL = {n['settled with a failure']}\nUNTOUCHED = {n['untouched']}\nFAULTS = {len(fault)}")
 sys.exit(1 if fault else 0)

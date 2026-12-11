@@ -81,3 +81,22 @@ No bound rows: this is a text map, like close_audit's checks. Evidence sealed be
 | Z5 known-bad | page copy with a bare typed number inside a figures block | refused as untraced |
 
 Price: 0 machine programs; one seal program; the commit inspection.
+
+### v0+1 results · 2026-12-11
+
+| call | measured | stamp |
+|---|---|---|
+| Z1 map_check on the v0+1 table | **BLOCK = 2 of 2, ROWS = 13, CITES = 42, SETTLED = 7, SETTLED_FAIL = 1, UNTOUCHED = 5, FAULTS = 0** (z1.out) | LIT |
+| Z2 known-bad: CX13 cited as DEAD | refused: `C2: CX13 is LIT, cited as DEAD` (z2_kb.out) | LIT |
+| Z3 trace_check on closeout.html | **TRACED = 28, DATA = 28, FIGS = 4, FAULTS = 0** (z3.out) | LIT |
+| Z4 known-bad: HD14 hand-altered on a copy | refused: `HD14: page shows 8.31563, bound row says 8.21563` (z4_kb.out) | LIT |
+| Z5 known-bad: a typed number in a figures block | refused: `fig 1: untraced number "13)"` (z5_kb.out) | LIT |
+
+**Caught by the check, on its first run:** my own first draft of the page typed five labels with numbers into a figures block: the wall positions 1.0, 1.31, 1.56, "× 1e18" and "1%". trace_check refused all five, so the labels became words. The rule works on its author.
+
+**The topic, closed out:**
+- Of the owner's 11 inventory items plus 2 word-flags: 7 settled, 1 settled with a failure (the swirling solver's leaky floor, fixed), and 5 untouched (three records, the home page, "solved").
+- Every checkable numerical claim in the owner's Navier–Stokes material has been tested.
+- The close-out page is `ns_map/closeout.html`.
+
+**What the board can't see:** the thin ring's last ~10% (core resolution); advection in the cross-check; any blowup question.

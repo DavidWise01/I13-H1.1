@@ -667,3 +667,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **launch.py charges a cap hit the count the runner states** ("exceeded N steps"; kind 'cap-hit'), not the projection. Tested at 0 steps on the real stored failures; ok runs and other runtime errors unchanged. cross_check's ledger re-booked (+15M).
 - **cross_check closed; 17 of 17 at the gate.** Every checkable numerical item in the owner's NS material is now tested (ns_map).
 - **A known-bad can often run on stored evidence instead of a fresh failure.** Here that saved an 8M deliberate cap hit.
+
+## v0+123 (2026-12-11), from ns_map v0+1
+- **The Navier–Stokes topic is closed out:** map v0+1 has 7 settled, 1 settled with a failure and 5 untouched; every checkable numerical claim in the owner's NS material is tested. One close-out page, every figure traced (28 spans, 28 data values).
+- **A figure on a page is a claim:** fill it from the bound row by script and check it with trace_check. The rule caught five typed labels in its author's own first draft.
+- **map_check reads the last table** (like closing_check), so a map can be re-frozen append-only.

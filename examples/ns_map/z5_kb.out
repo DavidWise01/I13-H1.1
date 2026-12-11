@@ -1,0 +1,5 @@
+// fig 1: untraced number "13)"
+TRACED = 28
+DATA = 28
+FIGS = 4
+FAULTS = 1

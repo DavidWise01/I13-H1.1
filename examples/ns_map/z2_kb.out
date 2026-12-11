@@ -1,0 +1,10 @@
+// C2: CX13 is LIT, cited as DEAD
+// C2: cites a DEAD row but says "settled"
+BLOCK = 2 of 2
+ROWS = 13
+CITES = 42
+ITEMS_COVERED = 11
+SETTLED = 7
+SETTLED_FAIL = 1
+UNTOUCHED = 5
+FAULTS = 2
