@@ -98,3 +98,5 @@
 **What this says about the monitor:** its value converges under refinement, with a 2.3% gap at one halving (one ratio, not an order). At t = 0 the fine grid gives 7.667. The driven trajectory, which started later on the same grid, ran 7.58–7.65. That's consistent.
 
 **Price:** bk2 ledger 1,443,370 (wrong-box coarse 405,198 is the waste; real coarse 244,174; fine 793,877; comparisons 121); 3 compile failures booked as estimates; guard 2.76M; close and reseals. **About 4.3M**, against the pre-registered 3.6M.
+
+**Correction to the price line above, appended:** the 3 compile failures are in bk2_ledger.json with **0 measured steps** (a compile error runs nothing), not booked as estimates. The total stands at 1,443,370 on this ledger.
