@@ -1,0 +1,4 @@
+TRIGGERED = 1
+PASSED = 1
+REFUSED = 0
+exit 0

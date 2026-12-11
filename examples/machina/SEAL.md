@@ -1051,3 +1051,15 @@ S790 | ../bkm/lean_maxge_axioms.out | ck | 1076168 | bkm v0+14
 S791 | ../bkm/chain_v14.out | ck | 65486063 | bkm v0+14
 S792 | ../bkm/chain_v14_kb.out | ck | 65479824 | bkm v0+14
 <!-- /SEAL -->
+<!-- SEAL -->
+S793 | ../bkm/closeout.py | ck | 943972670 | bkm v0+16
+S794 | ../bkm/closeout.html | ck | 912520098 | bkm v0+16
+S795 | ../bkm/closeout_kb.html | ck | 942251099 | bkm v0+16
+S796 | ../ns_map/MAP.md | ck | 151530080 | bkm v0+16
+S797 | ../bkm/lean_nsmap2.out | ck | 1638 | bkm v0+16
+S798 | ../bkm/lean_nsmap2_kb.out | ck | 792802 | bkm v0+16
+S799 | ../bkm/lean_nsmap2_axioms.out | ck | 435180 | bkm v0+16
+S800 | ../bkm/pc_gate.out | ck | 60297 | bkm v0+16
+S801 | ../bkm/chain_v16.out | ck | 144754078 | bkm v0+16
+S802 | ../bkm/chain_v16_kb.out | ck | 144747482 | bkm v0+16
+<!-- /SEAL -->

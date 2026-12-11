@@ -5,7 +5,7 @@ Seals the results page, the evidence seal page and the checkers themselves. Same
 
 <!-- SEAL -->
 M01 | BOUND.md | ck | 380106536 | v0+34
-M02 | SEAL.md | ck | 571723450 | v0+34
+M02 | SEAL.md | ck | 948487535 | v0+34
 M03 | bound_check2.py | ck | 486929432 | v0+34
 M04 | seal_check.py | ck | 222431702 | v0+34
 M05 | bound_guard2.py | ck | 516590264 | v0+34
@@ -50,5 +50,5 @@ M43 | BOUND_t_c6_record.md | ck | 36549456 | c6_record v0
 M44 | BOUND_t_reobserve.md | ck | 526499043 | reobserve v0
 M45 | seal_dual.py | ck | 819572069 | reobserve v0+4 (dual seal checker)
 M46 | BOUND_t_precision.md | ck | 69965223 | precision v0
-M47 | BOUND_t_bkm.md | ck | 397451720 | bkm v0
+M47 | BOUND_t_bkm.md | ck | 218429427 | bkm v0
 <!-- /SEAL -->

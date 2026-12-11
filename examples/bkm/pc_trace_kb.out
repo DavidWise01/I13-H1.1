@@ -1,0 +1,6 @@
+// fig 1: untraced number "manyplanted7.9"
+TRACED = 28
+DATA = 10
+FIGS = 7
+FAULTS = 1
+exit 1

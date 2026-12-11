@@ -433,3 +433,37 @@ prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
 **Price:** text checks only (trace, map, gate: no machine steps), Lean 3 runs, guard about 3.4M. **About 3.4M**, below the brief's 4.8M because the checks are text checks, not I-13 runs.
 
 **Correction to v0+16 flag 1, appended before any build:** I wrote BK112 and BK113 for the per-mille ratios 3958 and 15597. Those IDs are v0+14's known-bad flags. The ratios are **BK81 (R1 = 3958) and BK82 (R2 = 15597)**, found by searching the bound page for their keys. The page script looks rows up by ID from the bound page, so a wrong ID would have shown the wrong value with a valid trace. Caught by checking before building.
+
+## v0+17 · 2026-12-11 · results of v0+16 (appended above the closing table)
+
+| call | result | stamp |
+|---|---|---|
+| P1 every figure on closeout.html traces | TRACED 28, data block 10, figure blocks 7, **FAULTS 0** | LIT |
+| P2 map_check with C14 | 14 rows: 11 settled, 1 settled with a failure, 2 untouched; **FAULTS 0** | LIT |
+| P3 closing gate for bkm | PASSED 1, REFUSED 0 (stamp line 125 rows, all LIT, matching the bound page) | LIT |
+| KB planted digit in a figure block | caught: FAULTS 1 | LIT |
+| Lean `NSMap2.lean` (written from pc_map.out) | 11 + 1 + 2 = 14, no axioms; known-bad (rows + 1) exit 1 | LIT |
+
+**Two slips, caught:** the pre-registration named BK112/BK113 for the per-mille ratios (they're known-bad flags; the ratios are BK81/BK82), corrected before building. And the close sealed `pc_gate.out` before the gate was re-run; `seal_check --only S800` confirms the re-run wrote identical bytes (CONFIRMED 1).
+
+**Price:** no I-13 steps (text checks); guard 2.06M; close and reseals; Lean 3 runs. **About 2.2M**, against the pre-registered 3.4M.
+
+## Closing table · bkm · 2026-12-11 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | can the BKM monitor read a real run and ring on a fake blow-up? | on the forced run the integral is linear (ratio 0.9992); the 1/(T − t) known-bad rises by ln 128 | all LIT |
+| v0+2 | do two grids agree on the peak? | within 2.28% on the analytic ring | all LIT |
+| v0+4 to v0+7 | per component? | ω_φ agrees; ω_s's gap is the edge seam (slope −1.027); ω_z's is the axis, where no node sits | all LIT |
+| v0+8 to v0+11 | the axis | ω_z = 7.5 on the axis; the two-node limit reaches it within 0.32% and 0.02%; errors fall 3.958× and 15.597× per halving | all LIT |
+| v0+12 to v0+13 | the field's true peak | a supremum at the ball's edge, about 7.854; grids read it 2.37% and 4.60% low | all LIT |
+| v0+14 to v0+15 | the corrected monitor on the run | never below the uncorrected one; the axis never wins (0 of 8) | all LIT |
+| v0+16 | close-out and map | every figure on closeout.html traced (28, 0 faults); C14 settled on the map (14 rows, 0 faults) | text checks |
+
+**Stamps:** 125 rows, 125 LIT, 0 AMBER, 0 DEAD
+
+**The rows are all LIT because they record measured values.** The calls that failed are DEAD in their blocks' call tables and listed on closeout.html: the grid checks of ω_s and ω_z (v0+4); the seam as ω_z's cause (v0+6); the smoothed-ring checks (v0+6); the matched-point 5% (v0+8); the symmetry tolerance (v0+12); and two known-bads that made no noise (v0, v0+2).
+
+**What the board can't see:** any unforced 3-D flow; whether a run can drive the BKM integral up (none here does); a grid fine enough to read the edge supremum itself; the prize question (C13).
+
+Bound: BK1–BK127, minus BK6 and BK23 (dropped before commit: last digits below double resolution).

@@ -1,0 +1,5 @@
+TRACED = 28
+DATA = 10
+FIGS = 7
+FAULTS = 0
+exit 0

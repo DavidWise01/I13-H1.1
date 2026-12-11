@@ -119,4 +119,10 @@ BK118 | bkm v0+14 corrected integral over first peak times elapsed time | ../bkm
 BK119 | bkm v0+14 three-node formula exact on a polynomial (1 = yes) | ../bkm/bk8_corr.out | T | dg | 1 | LIT | bkm v0+14
 BK120 | bkm v0+14 three-node test error | ../bkm/bk8_corr.out | TESTERR | dg | 0 | LIT | bkm v0+14
 BK121 | bkm v0+14 known-bad noise at all 8 states (1 = yes) | ../bkm/bk8_corr.out | KBALL | dg | 1 | LIT | bkm v0+14
+BK122 | bkm v0+16 close-out page: figures traced to bound rows | ../bkm/pc_trace.out | TRACED | dg | 28 | LIT | bkm v0+16
+BK123 | bkm v0+16 close-out page: untraced-number faults | ../bkm/pc_trace.out | FAULTS | dg | 0 | LIT | bkm v0+16
+BK124 | bkm v0+16 known-bad planted page: faults caught (must be at least 1) | ../bkm/pc_trace_kb.out | FAULTS | dg | 1 | LIT | bkm v0+16
+BK125 | bkm v0+16 map v0+5 table: rows (C1 to C14) | ../bkm/pc_map.out | ROWS | dg | 14 | LIT | bkm v0+16
+BK126 | bkm v0+16 map: settled rows | ../bkm/pc_map.out | SETTLED | dg | 11 | LIT | bkm v0+16
+BK127 | bkm v0+16 map: faults | ../bkm/pc_map.out | FAULTS | dg | 0 | LIT | bkm v0+16
 <!-- /ROWS -->
