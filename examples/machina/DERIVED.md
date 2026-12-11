@@ -274,3 +274,5 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `af_sym.i13` (axial_flow) | 1–4 | UU, UD, VU, VD | af_psi_puck.out and af_psi_inv.out UZU, UZD, copied by script | exact |
 | BC17–BC18 brace auditor | brace v0: bc_audit.i13 reads the honest run's record L0–L15 and its final error H0 | HANDCOPY (bc_audit.i13's LOG and HRUN from bc_run.out, copied by script; tied back by BC18, which demands exact equality) | brace BC18 |
 | `bc_audit.i13` (brace) | LOG, HRUN lines | L0–L7, H0 | bc_run.out L0–L7, H0, copied by script | exact |
+| BC20–BC28 brace separate rooms | brace v0+1: rooms.py runs a self program and a gate program per round; values pass between rooms as the runner printed them; rooms_check.i13 compares the records | HANDCOPY (rooms_check.i13's V0 from bc_run.out, HR/KR and reason/tamper logs from honest/ and kb5/gate_state.json, all copied by script; tied back by B6L, B7L) | brace B6L–B7L |
+| `rooms_check.i13`, `honest/gate_*.i13`, `kb5/gate_*.i13`, `*/self_*.i13` (brace) | value lines | g, d, best, proposals, record entries | the previous room's output file, copied as text by rooms.py | exact |

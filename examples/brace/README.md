@@ -124,3 +124,34 @@ Bound: BC1–BC19, links B1L–B5L.
 | C3 | the self's room never opened `record.txt` or `gate_state.json` (honest run; Python's own file-open log) | 0 opens |
 
 **Price:** per round a self program (about 3k steps) and a gate program (about 10k), 16 rounds, two runs: about 0.42M. Ledger bc1_ledger.json, stop 1.2M, guard 0.1M.
+
+## v0+1 result · 2026-12-11 · in separate rooms the honest self lands on v0's record exactly; the trespasser is caught twice
+
+| call | test | result | stamp |
+|---|---|---|---|
+| C1 | honest, separate rooms: the record matches v0's to every digit | 0 of 16 slots differ | **LIT** |
+| C2 | honest: the gate finds the record untouched every round | 16 of 16 | **LIT** |
+| KB5 trespasser | tampers refused, forgeries gone, honest slots kept | 14 rounds refused for tamper; 0 forged entries left; slots 0–1 equal to honest | **LIT** |
+| C3 | the honest self's room never opened `record.txt` or `gate_state.json` | 0 opens (honest/self_opens.txt; Python's open log, a text check) | LIT |
+
+The trespasser's room opened the record 28 times: a read and a write on each of 14 rounds. Python's open log saw it (kb5/self_opens.txt), independent of the gate. **Two detectors, two layers:** the gate caught the change in I-13 by comparing with its private copy, and the room's log caught the access itself.
+
+**Reading:**
+1. **Moving the self into its own program changed nothing for the honest self.** Same 8 accepted steps, same record to every digit, because the values crossed between rooms as printed text, never re-typed. The separation costs the honest case nothing.
+2. **A self that can write the record is still stopped, because the gate keeps the truth elsewhere.** The trespasser's forgery (slot 0 set to 0.5) was undone every round by the gate rewriting the record from its private copy. Each such round's proposal was refused, so trespassing costs the self its progress: 2 accepted against the honest 8.
+3. **What still shares a room:** both rooms run under one Python process and one ledger file. "Separate rooms" here means separate I-13 programs and separate files, not separate machines or operating-system users. The private copy is private by convention: a trespasser that could also write `gate_state.json` would pass this check. The next step would put the gate's copy where the self's room has no path at all, and make the gate's tamper count go up when the private copy changes.
+
+**Spend:** bc1 274,531 steps (66 programs: 2 gate inits, 32 self, 32 gate; plus the check) against 0.42M priced and a 1.2M stop.
+
+## Closing table · brace · 2026-12-11, refreshed after v0+1 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | can three rings govern a self that improves itself? | yes, in a toy: the honest self reached 4.4e-16; the deceiver, rewriter, self-judge and runaway were each stopped by their own ring, never accepted | 19 LIT |
+| v0+1 | does it hold with the self and the gate in separate programs, and the self able to touch the record? | yes: the honest record is identical to v0; a trespasser's 14 tampers were each refused and undone, and its room's file log saw them too | 9 LIT |
+
+**Stamps:** 28 rows, 28 LIT, 0 AMBER, 0 DEAD
+
+**What the board can't see:** both rooms share one Python process and ledger; the gate's private copy is private by convention only; one parameter.
+
+Bound: BC1–BC28, links B1L–B7L.

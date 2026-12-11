@@ -821,3 +821,12 @@ S604 | ../brace/bc_scan.out | ck | 81307 | brace v0
 S605 | ../brace/chain_v0.out | ck | 21706895 | brace v0
 S606 | ../brace/chain_v0_kb.out | ck | 21748795 | brace v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S607 | ../brace/rooms_check.out | ck | 1147426 | brace v0+1
+S608 | ../brace/honest/self_opens.txt | ck | 55189 | brace v0+1
+S609 | ../brace/kb5/self_opens.txt | ck | 12343873 | brace v0+1
+S610 | ../brace/honest/gate_state.json | ck | 26742037 | brace v0+1
+S611 | ../brace/kb5/gate_state.json | ck | 21289301 | brace v0+1
+S612 | ../brace/chain_v1.out | ck | 42914692 | brace v0+1
+S613 | ../brace/chain_v1_kb.out | ck | 42972455 | brace v0+1
+<!-- /SEAL -->

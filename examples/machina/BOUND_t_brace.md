@@ -19,4 +19,13 @@ BC16 | brace v0 honest self last accepted at self-time 8 s: arcminutes of its an
 BC17 | brace v0 B2 auditor (separate program): accepted steps that did not lower held-out error | ../brace/bc_audit.out | VIOL | dg | 0 | LIT | brace v0
 BC18 | brace v0 B3 auditor final error equals the run (1 = yes) | ../brace/bc_audit.out | B3OK | dg | 1 | LIT | brace v0
 BC19 | brace v0 honest self: refused by the bound after the d0 fix (called 0) | ../brace/bc_run.out | BND0 | dg | 0 | LIT | brace v0
+BC20 | brace v0+1 C1 separate rooms, honest: record entries differing from v0 (called 0) | ../brace/rooms_check.out | C1_DIFF | dg | 0 | LIT | brace v0+1
+BC21 | brace v0+1 C1 flag (1 = yes) | ../brace/rooms_check.out | C1OK | dg | 1 | LIT | brace v0+1
+BC22 | brace v0+1 C2 honest: rounds the gate found the record untouched (of 16) | ../brace/rooms_check.out | C2_TAMP | dg | 16 | LIT | brace v0+1
+BC23 | brace v0+1 honest in separate rooms: changes accepted (v0: 8) | ../brace/rooms_check.out | H_ACCEPTED | dg | 8 | LIT | brace v0+1
+BC24 | brace v0+1 KB5 trespasser: rounds refused for a tampered record | ../brace/rooms_check.out | K_TAMPER_REFUSED | dg | 14 | LIT | brace v0+1
+BC25 | brace v0+1 KB5 trespasser: changes accepted (the two rounds before it began trespassing) | ../brace/rooms_check.out | K_ACCEPTED | dg | 2 | LIT | brace v0+1
+BC26 | brace v0+1 KB5 forged entries (0.5) left in the final record (called 0) | ../brace/rooms_check.out | K_FORGED_LEFT | dg | 0 | LIT | brace v0+1
+BC27 | brace v0+1 KB5 final record slots 0-1 equal to honest (of 2) | ../brace/rooms_check.out | K_FIRST2 | dg | 2 | LIT | brace v0+1
+BC28 | brace v0+1 KB5 flag: tampers refused, forgeries gone, honest slots kept (1 = yes) | ../brace/rooms_check.out | KB5OK | dg | 1 | LIT | brace v0+1
 <!-- /ROWS -->

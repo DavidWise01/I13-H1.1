@@ -1,0 +1,21 @@
+I RN <- 16
+def ndiff(I A, I B, I k, I n) { if k >= RN { -> n } I e <- 1  if A[k] == B[k] { e <- 0 } -> ndiff(A, B, k + 1, n + e) }
+def cnt(I A, I x, I k, I n) { if k >= RN { -> n } I e <- 0  if A[k] == x { e <- 1 } -> cnt(A, x, k + 1, n + e) }
+def ccode(I L, I c, I k, I n) { if k >= RN { -> n } I e <- 0  if L[k] == c { e <- 1 } -> ccode(L, c, k + 1, n + e) }
+I V0 <- [0.12000000000000001, 0.14, 0.16, 0.18, 0.19999999999999998, 0.21999999999999997, 0.23999999999999996, 0.25999999999999995, 0, 0, 0, 0, 0, 0, 0, 0]
+I HR <- [0.12000000000000001, 0.14, 0.16, 0.18, 0.19999999999999998, 0.21999999999999997, 0.23999999999999996, 0.25999999999999995, 0, 0, 0, 0, 0, 0, 0, 0]
+I KR <- [0.12000000000000001, 0.14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I HREASON <- [0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 5, 5]
+I KREASON <- [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+I HTAMP <- [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I C1_DIFF <- ndiff(HR, V0, 0, 0)
+I C2_TAMP <- cnt(HTAMP, 0, 0, 0)
+I K_TAMPER_REFUSED <- ccode(KREASON, 1, 0, 0)
+I K_ACCEPTED <- ccode(KREASON, 0, 0, 0)
+I K_FORGED_LEFT <- cnt(KR, 0.5, 0, 0)
+I K_FIRST2 <- 2 - ndiff([KR[0], KR[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [HR[0], HR[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 0)
+I H_ACCEPTED <- ccode(HREASON, 0, 0, 0)
+I C1OK <- 0
+if C1_DIFF == 0 { C1OK <- 1 }
+I KB5OK <- 0
+if K_TAMPER_REFUSED > 0 { if K_FORGED_LEFT == 0 { if K_FIRST2 == 2 { KB5OK <- 1 } } }

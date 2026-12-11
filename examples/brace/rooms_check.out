@@ -1,0 +1,11 @@
+RUN OK · 3282 step(s) · peak stack 19 · call depth 17
+RN = 16
+C1_DIFF = 0
+C2_TAMP = 16
+K_TAMPER_REFUSED = 14
+K_ACCEPTED = 2
+K_FORGED_LEFT = 0
+K_FIRST2 = 2
+H_ACCEPTED = 8
+C1OK = 1
+KB5OK = 1

@@ -19,7 +19,16 @@
   "BC16",
   "BC17",
   "BC18",
-  "BC19"
+  "BC19",
+  "BC20",
+  "BC21",
+  "BC22",
+  "BC23",
+  "BC24",
+  "BC25",
+  "BC26",
+  "BC27",
+  "BC28"
  ],
  "sources": {},
  "links": [
@@ -57,6 +66,20 @@
    "0",
    "0.000000000001",
    "rewriter: one refused rewrite per accepted round after the first"
+  ],
+  [
+   "B6L",
+   "V_BC24 + V_BC25 - 16",
+   "0",
+   "0.000000000001",
+   "trespasser: every round accepted or refused for tamper"
+  ],
+  [
+   "B7L",
+   "V_BC23 - V_BC3",
+   "0",
+   "0.000000000001",
+   "separate rooms accept as many as v0"
   ]
  ]
 }

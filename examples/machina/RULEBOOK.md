@@ -710,3 +710,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A fit with as many parameters as points earns LIT only out of sample.** v0+2's three-point wall fit predicted the fourth wall to 0.024%; the refit's no-wall limit stays AMBER because it is still an extrapolation.
 - **Check a run's cost against the VM's hard cap before quoting.** Stage cost grows about 0.274M per radial row at NZ 64; M = 28 would reach about 7.7M of the 8M cap, so M = 26 ran instead.
 - **The thin_ring answer:** 0.828 at the 20-row wall = formula 0.944 × grid 0.959 (AMBER) × wall 0.9145.
+
+## v0+132 (2026-12-11), from brace v0 and v0+1
+- **Test every gate on the honest case at its edge.** brace v0's bound refused the honest self on all 16 rounds because I'd set its step exactly on the bound (2e-17 over after rounding). A gate that is too tight looks like one that works until the honest run is checked.
+- **Pass values between programs as the runner printed them.** brace v0+1's separate rooms reproduced v0's record to every digit because no number was re-typed.
+- **Keep the truth where the checked party has no path.** The gate's private copy undid a trespasser's forgery every round. It holds only while the trespasser can't reach the copy.
+- **reseal_meta.py v1:** the single seal program over SEAL_META's files passed the 8M-step cap (E0502) once SEAL.md grew. It now batches through seal_batch, as close_thread does. Before trusting it, the 38 files unchanged since HEAD reproduced HEAD's stored checksums exactly (0 mismatches). Caught by a control: the commit guard refused.
