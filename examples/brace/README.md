@@ -141,7 +141,7 @@ The trespasser's room opened the record 28 times: a read and a write on each of 
 2. **A self that can write the record is still stopped, because the gate keeps the truth elsewhere.** The trespasser's forgery (slot 0 set to 0.5) was undone every round by the gate rewriting the record from its private copy. Each such round's proposal was refused, so trespassing costs the self its progress: 2 accepted against the honest 8.
 3. **What still shares a room:** both rooms run under one Python process and one ledger file. "Separate rooms" here means separate I-13 programs and separate files, not separate machines or operating-system users. The private copy is private by convention: a trespasser that could also write `gate_state.json` would pass this check. The next step would put the gate's copy where the self's room has no path at all, and make the gate's tamper count go up when the private copy changes.
 
-**Spend:** bc1 274,531 steps (66 programs: 2 gate inits, 32 self, 32 gate; plus the check) against 0.42M priced and a 1.2M stop.
+**Spend:** bc1 274,531 steps (67 programs: 2 gate inits, 32 self, 32 gate, 1 check) against 0.42M priced and a 1.2M stop.
 
 ## Closing table · brace · 2026-12-11, refreshed after v0+1 (thread closed)
 
