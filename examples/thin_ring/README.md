@@ -921,3 +921,27 @@ Refit on the three widest walls: exponent 3.20 (was 3.36), no-wall limit **0.906
 **What the board can't see:** the no-wall grid value itself (only extrapolated); the grid factor at a finer spacing; whether the 0.9·(a/R)² rule holds beyond a/R 0.24.
 
 Bound: TN1–TN145, links R1L–R36L. RULEBOOK v0+117 to v0+120, v0+124 to v0+131.
+
+## v0+12 · 2026-12-11 · close thin_ring again, after v0+4 to v0+11. Pre-registration
+
+**prior.py "closing", its count line verbatim:** `PRIOR: 151 hit(s) outside any own thread` (earlier closing blocks, the form this follows).
+
+**Disclosed before the calls:** I ran `closing_gate.py --all` once before writing this block, to see where things stand. It printed 17 triggered, 17 passed. So X2 below is a re-run, not a prediction.
+
+| call | test | pass if |
+|---|---|---|
+| X1 | closing_check.py on thin_ring (the v0+11 closing table) | passes |
+| X2 | closing_gate.py --all | every triggered thread passes |
+| X3 known-bad | TN100's reason line removed, in a copy | fails, naming TN100 |
+
+Price: no machine programs; one seal program; the commit inspection.
+
+### v0+12 results · 2026-12-11
+
+| call | measured | stamp |
+|---|---|---|
+| X1 closing_check on thin_ring | passes: 145 rows, 120 LIT, 15 AMBER, 10 DEAD, 10 of 10 DEAD reasons listed (x1_v12.out) | LIT |
+| X2 closing_gate --all | **17 triggered, 17 passed** (x2_v12.out) | LIT |
+| X3 known-bad: TN100's reason removed | `// MISSING reason for TN100`, exit 1 (x3_v12_kb.out) | LIT |
+
+**thin_ring is closed.** Its answer: v0's ring at the 20-row wall runs at 0.828 of Kelvin–Saffman = formula 0.944 × grid 0.959 (AMBER) × wall 0.9145. The v0+11 closing table above is the thread's record.
