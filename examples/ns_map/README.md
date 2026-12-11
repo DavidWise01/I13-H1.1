@@ -56,3 +56,28 @@ No bound rows: this is a text map, like close_audit's checks. Evidence sealed be
 *Correction, appended after the commit:* A3's "38 citations" was typed, not counted. Counted from MAP.md it is **32**: C1 5, C3 12, C5 7, C8 2, C9 2, C11 4. All 32 resolve; the 0-fault result stands. This is the second number in this block written before it was counted (after the 6/6 prose). Fix proposed: map_check.py should print CITES = n, so the number is never hand-typed.
 
 *Correction, appended:* row C12 misread "torroid". The owner's own brief (toroidal_flow) says "a torroidal flow not a dougnat": the word names the circulation, which Hill's vortex is, not a ring with a hole. The correction is appended to MAP.md. The untouched count drops to 6 in substance. The table is left as written, per the append-only rule.
+
+## v0+1 · 2026-12-11 · close out the Navier–Stokes topic. Pre-registration
+
+**prior.py, count lines verbatim:** "close-out": `PRIOR: 0 hit(s) outside any own thread`; "summary page": `PRIOR: 0 hit(s) outside any own thread`.
+
+**What changes:**
+1. **map_check.py reads the LAST map table** (it read the first). This is the same fix closing_check got in its v0+2. It prints `BLOCK = k of n`.
+2. **A v0+1 table is appended to MAP.md** (v0's table stays, frozen):
+   - C2 moves to settled, citing cross_check;
+   - C12 moves to settled, citing C3's Hill-vortex rows (the owner's toroidal flow) plus thin_ring for the ring-with-a-hole;
+   - every other row is carried over unchanged.
+3. **One close-out page, `ns_map/closeout.html`:** a standalone art-form page in the house pentaptych (five windows, earth to water). Every figure on it is a `<span class="v" data-row="ID">` written by `closeout.py` from the bound pages, never typed.
+4. **`trace_check.py`** reads the page:
+   - every `.v` span's text must equal its bound row's value;
+   - every number inside a figures block (`.fig`) must sit in a `.v` span.
+
+| call | test | pass if |
+|---|---|---|
+| Z1 | map_check on the v0+1 table | BLOCK = 2 of 2, UNTOUCHED = 5, FAULTS = 0 |
+| Z2 known-bad | v0+1 table copy citing CX13 as DEAD (it is LIT) | refused, naming the row |
+| Z3 | trace_check on closeout.html | FAULTS = 0, TRACED = the count of spans (the tool's line, pasted) |
+| Z4 known-bad | page copy with one traced number hand-altered | refused, naming its row ID |
+| Z5 known-bad | page copy with a bare typed number inside a figures block | refused as untraced |
+
+Price: 0 machine programs; one seal program; the commit inspection.
