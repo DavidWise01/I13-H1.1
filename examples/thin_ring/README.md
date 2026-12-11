@@ -660,3 +660,25 @@ Bound: TN1–TN98, links R1L–R24L. RULEBOOK v0+117 to v0+120, v0+124 to v0+127
 **What the board can't see:** the method floor's limit; the formula's error as a function of a/R (two points); the wall/grid split inside the remaining 12%; thinner rings on the grid.
 
 Bound: TN1–TN107, links R1L–R27L. RULEBOOK v0+117 to v0+120, v0+124 to v0+128.
+
+## v0+9 · 2026-12-11 · put each piece's own push back: remove the method's floor instead of cancelling it. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "self-induc": `PRIOR: 2 hit(s) outside any own thread`. Both hits are this thread's own v0+4 and v0+5 (prior.py counts them as outside; a labelling quirk, noted).
+- "self term": `PRIOR: 0 hit(s) outside any own thread`.
+
+**Ambiguity flag, best guess:** "the piece's own push" could mean the whole patch's self-velocity or only the curvature part. Best guess: the curvature part only. The 2-D part of a symmetric patch on itself is zero (no 2-D blob moves itself), and v0+7 already relied on that.
+
+**First principles before running:**
+- **Why a piece pushes itself.** Each piece is a thin ring of mass m (circulation m·Γ) at radius s, filling a patch of area ΔA = ½a²(ln u_hi − ln u_lo)·Δθ in the (ρ, θ) plane. A thin ring pushes itself along z at m/(4πs)·(ln(8s/r_p) − 1/4), with r_p = √(ΔA/π), treating the patch as a uniform disc of the same area. That is a model, and the patch is not a disc, so the term is AMBER until the calls pass.
+- **It adds only to u_z, so only to the s² u_z part:** NUM += Σ m·m·s²·(1/(4πs))(ln(8s/r_p) − 1/4) over the same upper-half targets. No new kernel sums are needed.
+- **Expected size:** in the thin ring at (8, 12), the floor is 1.6%. Each piece is about 1/96 of the ring, and its ln(8s/r_p) is about 6 against the ring's ln(8R/a) of about 5. So I expect roughly +1 to 2%, the right size to close it.
+
+| call | test | pass if |
+|---|---|---|
+| H1 | thin ring corrected: (6, 12) and (8, 12) agree | relative difference < 0.5% |
+| H2 (my guess) | thin ring corrected at (8, 12) within 1% of Kelvin–Saffman | \|r − 1\| < 0.01 |
+| H3 | v0's ring corrected over the thin ring corrected, both (8, 12), stays within 0.005 of v0+8's 0.9426 | yes; then TN103 earns LIT |
+| KB known-bad | the correction with its sign flipped | the thin ring at (8, 12) moves further from 1 than uncorrected |
+
+**Price:** one cheap program per ring and cut (4 of them: node positions, one log each, no kernel), plus a combiner. About 0.3M. Ledger tr8, stop 1M, guard 0.1M.
