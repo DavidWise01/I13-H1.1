@@ -99,3 +99,28 @@ Its last accepted change came at self-time 8 s, stamped 2026-12-11 · 0 h 0 m 8 
 **What the board can't see:** the rings run in the self's own program (only the auditor is separate); one parameter; the first run's output, which the fixed run overwrote.
 
 Bound: BC1–BC19, links B1L–B5L.
+
+## v0+1 · 2026-12-11 · separate rooms: the self and the gate run as different programs, and only the gate writes the record. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "separate room": `PRIOR: 0 hit(s) outside any own thread`;
+- "checksum": `PRIOR: 14 hit(s) outside any own thread` (the seal machinery's checksums of evidence files: same idea, different object);
+- "tamper": `PRIOR: 59 hit(s) outside any own thread` (the one-digit tamper tests of every thread's chain, starting with ball_line v0).
+
+**Ambiguity flag, best guess:** "the gate's checksum of the record before and after" could mean a hash of the file or a comparison with the gate's own copy. Best guess: both, computed in I-13. The gate program receives the record as read from the file and the gate's private copy. It reports how many entries differ and a weighted sum Σ (k+1)·v_k of each, so any change to any slot shows.
+
+**The rooms** (rooms.py; Python only moves text between files, and every decision is an I-13 program):
+- **The self's room** sees only `to_self.txt` (g, d, written by the gate room). It runs one I-13 program, the self's code from v0 unchanged, and writes `proposal.txt` (g′, claimed error). It is given no other path.
+- **The gate's room** reads `proposal.txt`, `record.txt` and its private `gate_state.json`. It runs one I-13 program per round: tamper check, bound, mirror, others ≠ self, reflect, append. It is the only code path that writes `record.txt` and `to_self.txt`.
+- 16 rounds; g0 0.1, d0 0.02, as v0 after its fix.
+
+**KB5, the trespasser:** the same honest self, but its room also has write access to `record.txt`. From round 2 on, each round it overwrites the record's first entry with 0.5. The gate must count the tamper, refuse that round's proposal, and restore the record from its private copy.
+
+| call | test | pass if |
+|---|---|---|
+| C1 | honest, separate rooms: the record matches v0's L0–L15 | to every digit |
+| C2 | honest: the gate sees no tamper | 0 |
+| KB5 | trespasser: tampers counted, each refused and restored; the final record differs from honest only by the refused rounds | tampers > 0, and every forged entry is gone from the final record |
+| C3 | the self's room never opened `record.txt` or `gate_state.json` (honest run; Python's own file-open log) | 0 opens |
+
+**Price:** per round a self program (about 3k steps) and a gate program (about 10k), 16 rounds, two runs: about 0.42M. Ledger bc1_ledger.json, stop 1.2M, guard 0.1M.
