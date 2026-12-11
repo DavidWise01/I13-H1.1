@@ -517,3 +517,8 @@ Bound: TN1–TN80, links R1L–R21L. RULEBOOK v0+117 to v0+120, v0+124 to v0+126
 - v0's ring: (4, 8) 512 calls ≈ 1M; (6, 12) 2,592 ≈ 5M; (8, 16) 8,192 ≈ 16M.
 - Thin ring: (4, 8) ≈ 1M; (6, 12) ≈ 5M.
 - Total ≈ 28M, split into programs under 4M each. **Stop 34M**, guard 1M; ledger tr6. (8, 16) runs last, and only if the ledger still has room.
+
+**v0+7 note, after K1 and the (4, 8) runs, before any other run:**
+- **Price.** A kernel call measured 2,770 (fat ring) and 3,191 (thin ring) steps, not 2,000. At that rate (8, 16) would cost about 25M on top of about 3M already spent, which is over the 34M stop. So **F1 is replaced, before it runs:** v0's ring at (6, 12) against (8, 12).
+- **Why (8, 12):** it refines u, where midpoints converge slowly. θ is periodic, so the trapezoid rule there is already very accurate.
+- Projected 2,592 × 2,770 ≈ 7.2M (fat ring, (6, 12)) + 2,592 × 3,191 ≈ 8.3M (thin ring, (6, 12)) + 4,560 × 2,770 ≈ 12.6M (fat ring, (8, 12)), so about 31M in total against the 34M stop. Part prices now use 3,200 per call.
