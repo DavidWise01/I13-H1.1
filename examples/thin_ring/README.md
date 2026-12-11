@@ -833,3 +833,5 @@ Bound: TN1–TN123, links R1L–R30L. RULEBOOK v0+117 to v0+120, v0+124 to v0+12
 **What the board can't see:** the wall/grid split inside the 12% at the 20-row wall (AMBER fit only); whether the 0.97·(a/R)² coefficient holds past a/R 0.24; whether the disc model of a piece's self-drift holds for long thin patches.
 
 Bound: TN1–TN134, links R1L–R33L. RULEBOOK v0+117 to v0+120, v0+124 to v0+130.
+
+**v0+10 correction, after commit, caught by a person (me):** the "0.97·(a/R)²" rule of thumb above was typed, not computed. Computed: e/(a/R)² is 0.966 at a/R 0.24, 0.902 at 0.12 and 0.52 at 0.05. The coefficient isn't constant, which is the same thing as p being 2.10 rather than 2. Corrected rule of thumb: **Kelvin–Saffman is fast by about 0.9·(a/R)² for a/R between 0.12 and 0.24**, AMBER. Below 0.1 the measured error is smaller than that rule gives, and it is near the method's resolution. The table above stands; reading 1's coefficient and reading 2's "0.0024" are replaced by this note.

@@ -704,3 +704,4 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+130 (2026-12-11), from thin_ring v0+10
 - **Kelvin–Saffman's error for a Gaussian ring grows as (a/R)²** (p = 2.10 from a/R 0.12 and 0.24): fast by about 0.97·(a/R)². Use it to correct the formula, or to decide whether a ring is thin enough for the formula alone.
 - **A script's catch-all `else:` runs on any new job name.** Name every job branch before adding one.
+- **Correction to the line above:** the 0.97 coefficient was typed from one point. Computed, e/(a/R)² is 0.966 (0.24) and 0.902 (0.12), so use about 0.9·(a/R)² for 0.12 ≤ a/R ≤ 0.24, AMBER. The rule that counts come from tool output covers coefficients too.
