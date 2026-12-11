@@ -1,0 +1,16 @@
+AxisLinear_kb.lean:19:11: error: `grind` failed
+case grind
+K : Int
+h : ¬-1 * K = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬-1 * K = 0
+  [eqc] False propositions
+    [prop] -1 * K = 0
+  [cutsat] Assignment satisfying linear constraints
+    [assign] K := 1
+  [ring] Ring `Int`
+    [diseqs] Disequalities
+      [_] ¬-1 * K = 0
+exit 1

@@ -1,0 +1,79 @@
+// chain_tool: axiswin thread (KW rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_KW1 <- 7.667100615386269
+I B_KW1 <- 7.667100615386269
+I OK_KW1 <- ok(V_KW1, B_KW1, 0.5 / 1000000000000000)
+I V_KW2 <- 7.498452448859105
+I B_KW2 <- 7.498452448859105
+I OK_KW2 <- ok(V_KW2, B_KW2, 0.5 / 1000000000000000)
+I V_KW3 <- 1
+I B_KW3 <- 1
+I OK_KW3 <- ok(V_KW3, B_KW3, 0.5)
+I V_KW4 <- 978
+I B_KW4 <- 978
+I OK_KW4 <- ok(V_KW4, B_KW4, 0.5)
+I V_KW5 <- 0
+I B_KW5 <- 0
+I OK_KW5 <- ok(V_KW5, B_KW5, 0.5)
+I V_KW6 <- 206
+I B_KW6 <- 206
+I OK_KW6 <- ok(V_KW6, B_KW6, 0.5)
+I V_KW7 <- 9.525705619335346
+I B_KW7 <- 9.525705619335346
+I OK_KW7 <- ok(V_KW7, B_KW7, 0.5 / 1000000000000000)
+I V_KW8 <- 0
+I B_KW8 <- 0
+I OK_KW8 <- ok(V_KW8, B_KW8, 0.5)
+I V_KW9 <- 1049
+I B_KW9 <- 1049
+I OK_KW9 <- ok(V_KW9, B_KW9, 0.5)
+I V_KW10 <- 46
+I B_KW10 <- 46
+I OK_KW10 <- ok(V_KW10, B_KW10, 0.5)
+I V_KW11 <- 464
+I B_KW11 <- 464
+I OK_KW11 <- ok(V_KW11, B_KW11, 0.5)
+I V_KW12 <- 12.487877114607997
+I B_KW12 <- 12.487877114607997
+I OK_KW12 <- ok(V_KW12, B_KW12, 0.5 / 1000000000000000)
+I V_KW13 <- 0
+I B_KW13 <- 0
+I OK_KW13 <- ok(V_KW13, B_KW13, 0.5)
+I V_KW14 <- 1071
+I B_KW14 <- 1071
+I OK_KW14 <- ok(V_KW14, B_KW14, 0.5)
+I V_KW15 <- 66
+I B_KW15 <- 66
+I OK_KW15 <- ok(V_KW15, B_KW15, 0.5)
+I V_KW16 <- 969
+I B_KW16 <- 969
+I OK_KW16 <- ok(V_KW16, B_KW16, 0.5)
+I V_KW17 <- 13.605844864273502
+I B_KW17 <- 13.605844864273502
+I OK_KW17 <- ok(V_KW17, B_KW17, 0.5 / 1000000000000000)
+I V_KW18 <- 0
+I B_KW18 <- 0
+I OK_KW18 <- ok(V_KW18, B_KW18, 0.5)
+I V_KW19 <- 1100
+I B_KW19 <- 1100
+I OK_KW19 <- ok(V_KW19, B_KW19, 0.5)
+I V_KW20 <- 91
+I B_KW20 <- 91
+I OK_KW20 <- ok(V_KW20, B_KW20, 0.5)
+I V_KW21 <- 1939
+I B_KW21 <- 1939
+I OK_KW21 <- ok(V_KW21, B_KW21, 0.5)
+I V_KW22 <- 1
+I B_KW22 <- 1
+I OK_KW22 <- ok(V_KW22, B_KW22, 0.5)
+I V_KW23 <- 2
+I B_KW23 <- 1
+I OK_KW23 <- ok(V_KW23, B_KW23, 0.5)
+I V_KW24 <- 1
+I B_KW24 <- 1
+I OK_KW24 <- ok(V_KW24, B_KW24, 0.5)
+I A_ALL <- OK_KW1 + OK_KW2 + OK_KW3 + OK_KW4 + OK_KW5 + OK_KW6 + OK_KW7 + OK_KW8 + OK_KW9 + OK_KW10 + OK_KW11 + OK_KW12 + OK_KW13 + OK_KW14 + OK_KW15 + OK_KW16 + OK_KW17 + OK_KW18 + OK_KW19 + OK_KW20 + OK_KW21 + OK_KW22 + OK_KW23 + OK_KW24
+I A_OF <- 24
+I B_ALL <- 0
+I B_OF <- 0

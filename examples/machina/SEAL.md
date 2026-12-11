@@ -1076,3 +1076,11 @@ S811 | ../toolfix/tf_m16.out | ck | 4711666 | toolfix v0+1
 S812 | ../toolfix/chain_v1.out | ck | 15530248 | toolfix v0+1
 S813 | ../toolfix/chain_v1_kb.out | ck | 15529531 | toolfix v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S814 | ../axiswin/kring.py | ck | 93428998 | axiswin v0
+S815 | ../axiswin/lean_axis.out | ck | 1638 | axiswin v0
+S816 | ../axiswin/lean_axis_kb.out | ck | 5365769 | axiswin v0
+S817 | ../axiswin/lean_axis_axioms.out | ck | 3573465 | axiswin v0
+S818 | ../axiswin/chain_v0.out | ck | 33603147 | axiswin v0
+S819 | ../axiswin/chain_v0_kb.out | ck | 33602074 | axiswin v0
+<!-- /SEAL -->

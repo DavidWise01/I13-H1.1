@@ -1,0 +1,4 @@
+'AxisLinear.g0_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisLinear.axis_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxisLinear.axis_values' does not depend on any axioms
+'kb_refuted' depends on axioms: [propext, Quot.sound]
