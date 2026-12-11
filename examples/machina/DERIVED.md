@@ -272,3 +272,5 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `tr_pred26.i13`, `tr_refit.i13` (thin_ring) | B1–B3 lines | 1.3125, 1.5625, 1.6875 | the walls (M+1)·H with H = 0.0625: exact binary fractions | EXACT |
 | AF1–AF9 axial flow | axial_flow v0: af.py builds the swirl (puck or inverted) in I-13, one Euler stage prints the new spin, and the ψ program reads it back | HANDCOPY (af_psi_*.i13's N array from af_stage_*.out, copied by script; the mirror links A1L, A2L tie each pair) | axial_flow A1L–A2L |
 | `af_sym.i13` (axial_flow) | 1–4 | UU, UD, VU, VD | af_psi_puck.out and af_psi_inv.out UZU, UZD, copied by script | exact |
+| BC17–BC18 brace auditor | brace v0: bc_audit.i13 reads the honest run's record L0–L15 and its final error H0 | HANDCOPY (bc_audit.i13's LOG and HRUN from bc_run.out, copied by script; tied back by BC18, which demands exact equality) | brace BC18 |
+| `bc_audit.i13` (brace) | LOG, HRUN lines | L0–L7, H0 | bc_run.out L0–L7, H0, copied by script | exact |

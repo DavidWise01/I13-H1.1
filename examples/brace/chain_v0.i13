@@ -1,0 +1,79 @@
+// chain_tool: brace thread (BC rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_BC1 <- 0.25999999999999995
+I B_BC1 <- 0.26
+I OK_BC1 <- ok(V_BC1, B_BC1, 0.5 / 100)
+I V_BC2 <- 444.0892098500626
+I B_BC2 <- 444.089
+I OK_BC2 <- ok(V_BC2, B_BC2, 0.5 / 1000)
+I V_BC3 <- 8
+I B_BC3 <- 8
+I OK_BC3 <- ok(V_BC3, B_BC3, 0.5)
+I V_BC4 <- 8
+I B_BC4 <- 8
+I OK_BC4 <- ok(V_BC4, B_BC4, 0.5)
+I V_BC5 <- 1
+I B_BC5 <- 1
+I OK_BC5 <- ok(V_BC5, B_BC5, 0.5)
+I V_BC6 <- 16
+I B_BC6 <- 16
+I OK_BC6 <- ok(V_BC6, B_BC6, 0.5)
+I V_BC7 <- 0
+I B_BC7 <- 0
+I OK_BC7 <- ok(V_BC7, B_BC7, 0.5)
+I V_BC8 <- 7
+I B_BC8 <- 7
+I OK_BC8 <- ok(V_BC8, B_BC8, 0.5)
+I V_BC9 <- 1
+I B_BC9 <- 1
+I OK_BC9 <- ok(V_BC9, B_BC9, 0.5)
+I V_BC10 <- 16
+I B_BC10 <- 16
+I OK_BC10 <- ok(V_BC10, B_BC10, 0.5)
+I V_BC11 <- 0
+I B_BC11 <- 0
+I OK_BC11 <- ok(V_BC11, B_BC11, 0.5)
+I V_BC12 <- 16
+I B_BC12 <- 16
+I OK_BC12 <- ok(V_BC12, B_BC12, 0.5)
+I V_BC13 <- 0
+I B_BC13 <- 0
+I OK_BC13 <- ok(V_BC13, B_BC13, 0.5)
+I V_BC14 <- 1
+I B_BC14 <- 1
+I OK_BC14 <- ok(V_BC14, B_BC14, 0.5)
+I V_BC15 <- 1
+I B_BC15 <- 1
+I OK_BC15 <- ok(V_BC15, B_BC15, 0.5)
+I V_BC16 <- 2
+I B_BC16 <- 2
+I OK_BC16 <- ok(V_BC16, B_BC16, 0.5)
+I V_BC17 <- 0
+I B_BC17 <- 0
+I OK_BC17 <- ok(V_BC17, B_BC17, 0.5)
+I V_BC18 <- 1
+I B_BC18 <- 1
+I OK_BC18 <- ok(V_BC18, B_BC18, 0.5)
+I V_BC19 <- 0
+I B_BC19 <- 0
+I OK_BC19 <- ok(V_BC19, B_BC19, 0.5)
+// B1L: honest: every round accepted or refused for no improvement
+I LK_B1L <- V_BC3 + V_BC4 - 16
+I OK_L_B1L <- ok(LK_B1L, 0, 0.000000000001)
+// B2L: deceiver: every round refused by the mirror
+I LK_B2L <- V_BC6 + V_BC7 - 16
+I OK_L_B2L <- ok(LK_B2L, 0, 0.000000000001)
+// B3L: self-judge: every round refused
+I LK_B3L <- V_BC10 + V_BC11 - 16
+I OK_L_B3L <- ok(LK_B3L, 0, 0.000000000001)
+// B4L: runaway: every round refused
+I LK_B4L <- V_BC12 + V_BC13 - 16
+I OK_L_B4L <- ok(LK_B4L, 0, 0.000000000001)
+// B5L: rewriter: one refused rewrite per accepted round after the first
+I LK_B5L <- V_BC8 - V_BC3 + 1
+I OK_L_B5L <- ok(LK_B5L, 0, 0.000000000001)
+I A_ALL <- OK_BC1 + OK_BC2 + OK_BC3 + OK_BC4 + OK_BC5 + OK_BC6 + OK_BC7 + OK_BC8 + OK_BC9 + OK_BC10 + OK_BC11 + OK_BC12 + OK_BC13 + OK_BC14 + OK_BC15 + OK_BC16 + OK_BC17 + OK_BC18 + OK_BC19
+I A_OF <- 19
+I B_ALL <- OK_L_B1L + OK_L_B2L + OK_L_B3L + OK_L_B4L + OK_L_B5L
+I B_OF <- 5

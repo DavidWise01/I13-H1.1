@@ -814,3 +814,10 @@ S599 | ../axial_flow/af_sym.out | ck | 1442094 | axial_flow v0
 S600 | ../axial_flow/chain_v0b.out | ck | 16103116 | axial_flow v0
 S601 | ../axial_flow/chain_v0b_kb.out | ck | 15646372 | axial_flow v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S602 | ../brace/bc_run.out | ck | 12859320 | brace v0
+S603 | ../brace/bc_audit.out | ck | 775330 | brace v0
+S604 | ../brace/bc_scan.out | ck | 81307 | brace v0
+S605 | ../brace/chain_v0.out | ck | 21706895 | brace v0
+S606 | ../brace/chain_v0_kb.out | ck | 21748795 | brace v0
+<!-- /SEAL -->

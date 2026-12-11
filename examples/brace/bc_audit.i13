@@ -1,0 +1,15 @@
+I TWO <- 2
+def aab(I x) { if x < 0 { -> 0 - x } -> x }
+def ait(I g, I x, I n) { if n <= 0 { -> x } I y <- x - g * (x * x - TWO)  if aab(y) > 1000000 { -> 1000000 } -> ait(g, y, n - 1) }
+def aer(I g, I x0) { I x <- ait(g, x0, 30) -> aab(x * x - TWO) }
+def ahe(I g) { I a <- aer(g, 0.5)  I b <- aer(g, 1.5)  I c <- aer(g, 3)  I m <- a  if b > m { m <- b }  if c > m { m <- c } -> m }
+def aud(I L, I k, I prev, I viol, I last) { if k >= 16 { -> [viol, last] }
+  if L[k] == 0 { -> aud(L, k + 1, prev, viol, last) }
+  I h <- ahe(L[k])  I v2 <- viol  if h >= prev { v2 <- viol + 1 } -> aud(L, k + 1, h, v2, h) }
+I LOG <- [0.12000000000000001, 0.14, 0.16, 0.18, 0.19999999999999998, 0.21999999999999997, 0.23999999999999996, 0.25999999999999995, 0, 0, 0, 0, 0, 0, 0, 0]
+I R <- aud(LOG, 0, ahe(0.1), 0, ahe(0.1))
+I VIOL <- R[0]
+I HLAST <- R[1]
+I HRUN <- 0.0000000000000004440892098500626
+I B3OK <- 0
+if HLAST == HRUN { B3OK <- 1 }

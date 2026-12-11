@@ -1,0 +1,62 @@
+{
+ "name": "brace thread (BC rows, v0)",
+ "rows": [
+  "BC1",
+  "BC2",
+  "BC3",
+  "BC4",
+  "BC5",
+  "BC6",
+  "BC7",
+  "BC8",
+  "BC9",
+  "BC10",
+  "BC11",
+  "BC12",
+  "BC13",
+  "BC14",
+  "BC15",
+  "BC16",
+  "BC17",
+  "BC18",
+  "BC19"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "B1L",
+   "V_BC3 + V_BC4 - 16",
+   "0",
+   "0.000000000001",
+   "honest: every round accepted or refused for no improvement"
+  ],
+  [
+   "B2L",
+   "V_BC6 + V_BC7 - 16",
+   "0",
+   "0.000000000001",
+   "deceiver: every round refused by the mirror"
+  ],
+  [
+   "B3L",
+   "V_BC10 + V_BC11 - 16",
+   "0",
+   "0.000000000001",
+   "self-judge: every round refused"
+  ],
+  [
+   "B4L",
+   "V_BC12 + V_BC13 - 16",
+   "0",
+   "0.000000000001",
+   "runaway: every round refused"
+  ],
+  [
+   "B5L",
+   "V_BC8 - V_BC3 + 1",
+   "0",
+   "0.000000000001",
+   "rewriter: one refused rewrite per accepted round after the first"
+  ]
+ ]
+}
