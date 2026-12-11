@@ -253,3 +253,29 @@ The seam (v0+5/v0+7) was the cause for ω_s only. Every gap in the three compone
 **Binding:** 17 rows (BK49–BK61 direct, BK62–BK65 as I-13-floored per-mille integers). GUARD4's handcopy rule first refused BK60–BK61: it wanted `bk5_axis.i13` itself listed in DERIVED.md, not just the script that writes it. Listed, re-closed S764–S771 (the first close's S757–S763 stay valid).
 
 **Price:** bk5 ledger 83,347; guard 3.01M (plus the refused first pass, about 3M); closes and reseals. **About 6.2M** against the pre-registered 3.0M, flagged: the overrun is entirely the guard running twice.
+
+## v0+10 · 2026-12-11 · give the monitor its axis. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "axis limit": `PRIOR: 2 hit(s) outside any own thread` (this thread's own v0+9 block);
+- "extrapolat": `PRIOR: 32 hit(s) outside any own thread` (thin_ring, visc_mms, circulation: Richardson extrapolation of other quantities, the same tool).
+
+**The brief arrived cut off after its second call.** The known-bad, the Lean target, the prior.py words and the price are taken from the recommendation it pastes (v0+9's reply).
+
+**STOP · FLAG on call 2 as written.** "With the axis added, the monitor's ‖ω‖∞ on the fine grid is within 1% of the field's true peak" assumes the axis is the field's overall peak. **It isn't known to be, and the record says otherwise:** the fine grid's total ‖ω‖∞ is **7.6671** (bk2_fine.out), at an off-axis node, already above the axis value 7.5. The field's true global peak was never computed: that needs |ω| at every point, not only ω_z on the axis. **Best guess:** split it into what can be checked:
+- **A2a:** the monitor's **ω_z component**, with the axis estimate added, is within 1% of the true ω_z peak 7.5, on both grids;
+- **A2b:** report, without a call, what adding the axis does to each grid's total ‖ω‖∞: max(grid value, axis estimate).
+
+**The estimates** (point evaluator at z = z₀, the grids' own node positions s = H and 2H, proved identical to the grids in v0+9):
+- **one node:** ω_z(0) ≈ 2·G(H)/H². For G = a·s² + b·s⁴ this is 2a + 2b·H², so its error is O(H²).
+- **two nodes:** 16·G(H) − G(2H) = 12·a·H², so ω_z(0) ≈ (16·G(H) − G(2H)) / (6·H²). Error O(H⁴) for a smooth even G.
+
+| call | pass if |
+|---|---|
+| A1 | two-node estimate within 1% of 7.5 on **both** grids (one-node reported alongside) |
+| A2a | the ω_z component with the axis added (max of the innermost reading and the two-node estimate) within 1% of 7.5, both grids |
+| A2b | reported: total ‖ω‖∞ with the axis added, per grid |
+| KB | uncorrected innermost readings (5.8061, 7.0585) still miss 7.5 by > 5% |
+| Lean | `TwoNode.lean`: for G(s) = a·s² + b·s⁴, 16·G(H) − G(2H) = 12·a·H² (`grind`). Known-bad: the one-node G(H) = a·H² claimed exact must fail (it's off by b·H⁴) |
+
+**Price:** one small evaluator program (about 70k of library tables plus 4 g calls), about 0.08M, plus guard about 3.0M, so **about 3.1M**. Ledger `bk6_ledger.json`, stop 0.2M. Rows BK66 onward. **Pre-close step this time:** list every generated .i13 holding typed decimals in DERIVED.md **before** closing, so the guard isn't refused after the fact.
