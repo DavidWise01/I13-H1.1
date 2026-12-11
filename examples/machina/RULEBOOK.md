@@ -690,3 +690,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Price a kernel by running a few calls of it first, in the check program.** The chk program measured about 2,000 steps per call. That figure was 10 ψ calls (whose sums are cheap) mixed with 2 kernel calls; inside the double sum a kernel call cost 2,770 to 3,330 steps. Taking the price from the first real part, before the rest ran, kept the stop.
 - **The thin-core formula is about 7% fast at a/R = 0.24** for a Gaussian ring with no grid (0.927 measured, 0.932 extrapolated). Treat Kelvin–Saffman as a thin-limit check, not a target, for any core over about a/R = 0.1.
 - **The impulse centroid's speed has no viscous term:** L*(z s²) = 0. Any change of it in a viscous run is advection.
+
+## v0+128 (2026-12-11), from thin_ring v0+8
+- **When a calibration misses, look for a shared floor before blaming the thing calibrated.** The thin ring and v0's ring rose by the same amount per refinement (0.0043 and 0.0041). So the method's floor is common to both, and the ratio of the two cancels it: the formula is about 6% fast at a/R 0.24 (0.943), not 7.3%.
+- **A combiner that re-reads old parts must reproduce the old result** (R25L). That is the cheapest known-bad for a handcopy.

@@ -603,3 +603,60 @@ Bound: TN1–TN98, links R1L–R24L. RULEBOOK v0+117 to v0+120, v0+124 to v0+127
 | R | the combiner recomputes the thin ring (6, 12) from its stored parts | equal to TN89 |
 
 **Price:** 48 targets × 95 calls = 4,560 calls × 3,300 steps ≈ 15M, in 5 programs of about 3M each. Ledger tr7, stop 18M, guard 1M.
+
+## v0+8 result · 2026-12-11 · the method has a floor; the formula is about 6% fast at a/R 0.24
+
+| call | test | result | stamp |
+|---|---|---|---|
+| G1 | thin ring (8, 12) within 1% of Kelvin–Saffman | 0.9837, 1.63% short | **DEAD** |
+| G2 (my guess) | thin ring rises 0.002 to 0.006 from (6, 12) | +0.0043 (v0's ring rose +0.0041) | **LIT** |
+| G3 | formula share: v0's ring over the thin ring, both at (8, 12) | 0.9426 (my guess 0.93 to 0.95) | **AMBER** (assumes the same floor in both) |
+| KB known-bad | thin ring: dropping u_s moves the ratio over 1% | 22% | **LIT** |
+| R | thin ring (6, 12) recomputed from stored parts | 0.9793400435597168, equal to TN89 | **LIT** |
+
+**Reading:**
+1. **The method has a floor, and it's shared.** Both rings rise by the same amount per refinement (0.0043 and 0.0041). The pieces scale with a, so the skipped self-pairs cost the same fraction in each ring. That fraction is about 1.6% at (8, 12), still shrinking by about 0.4 points per level.
+2. **The formula's own error is the ratio, 0.943:** Kelvin–Saffman is about 6% fast for a Gaussian ring at a/R = 0.24. That is less than v0+7's raw 7.3%, which included the method's floor.
+3. **The gap at the 20-row wall, re-split:**
+   - the formula, about 6% (0.943);
+   - the grid and the wall, 0.828 / 0.943 = 0.879, about 12%;
+   - the start and the grid's ψ were cleared earlier.
+4. **Still open:** the floor's limit (the thin ring hasn't reached 1); how the formula's error grows with a/R (two points); the wall/grid split inside the 12% (v0+2's no-wall fit, AMBER).
+
+**Spend:** tr7 15,304,648 steps against 15M projected and an 18M stop. Every program came in under 1.5× its price.
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+8 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: the grid's ψ is about 2% strong near the core, 0.27% in the hole | 8 LIT, 3 AMBER, 2 DEAD |
+| v0+5 | is it the core's steep flow? | partly: the grid's u_z inside the core is about 6% low (0.944 fitted, 0.915 at the widest wall), 1.7% high in the hole | 10 LIT, 2 AMBER, 1 DEAD |
+| v0+6 | is it the unsettled start? | no: speed over Kelvin moves 0.0015 in one step (0.8282 → 0.8267) | 10 LIT |
+| v0+7 | is it the thin-core formula? | yes, the biggest share: with no grid the ring runs at 0.927 (0.932 extrapolated) of Kelvin–Saffman; calibration ring 0.979, not converged | 14 LIT, 2 AMBER, 2 DEAD |
+| v0+8 | does the calibration settle? | no, it has a floor shared by both rings (thin 0.984); formula alone about 6% fast at a/R 0.24 (0.943, AMBER) | 7 LIT, 1 AMBER, 1 DEAD |
+
+**Stamps:** 107 rows, 86 LIT, 11 AMBER, 10 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+- TN90: F0 thin ring (a/R 0.05) at (6, 12) within 1% of Kelvin–Saffman: 0.9793, 2.07% short — DEAD
+- TN93: F2 v0's ring continuum within 3% of Kelvin–Saffman: 0.9272, 7.3% short — DEAD
+- TN100: G1 thin ring (8, 12) within 1% of Kelvin–Saffman: 0.9837, 1.63% short — DEAD
+
+**The AMBER rows:** TN42–TN44, TN52, TN54, TN55, TN64, TN67: every wall fit (three points, three parameters). TN97: n_u extrapolation assuming 1/n². TN98: grid over a continuum value still converging. TN103: the formula's share, assuming an equal method floor.
+
+**Spend:** 145,281,809 I-13 steps across eight ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936; tr4 10,853,834; tr5 32,746,525; tr6 31,641,444; tr7 15,304,648). Commit-time inspections are in no ledger.
+
+**What the board can't see:** the method floor's limit; the formula's error as a function of a/R (two points); the wall/grid split inside the remaining 12%; thinner rings on the grid.
+
+Bound: TN1–TN107, links R1L–R27L. RULEBOOK v0+117 to v0+120, v0+124 to v0+128.

@@ -98,7 +98,16 @@
   "TN95",
   "TN96",
   "TN97",
-  "TN98"
+  "TN98",
+  "TN99",
+  "TN100",
+  "TN101",
+  "TN102",
+  "TN103",
+  "TN104",
+  "TN105",
+  "TN106",
+  "TN107"
  ],
  "sources": {
   "G1": [
@@ -274,6 +283,27 @@
    "0",
    "0.000001",
    "Kelvin-Saffman recomputed equals stored"
+  ],
+  [
+   "R25L",
+   "V_TN107 - V_TN89",
+   "0",
+   "0.000001",
+   "R: recomputed thin (6,12) equals stored"
+  ],
+  [
+   "R26L",
+   "V_TN101 - V_TN99 + V_TN89",
+   "0",
+   "0.000001",
+   "G2D = T812 - T612"
+  ],
+  [
+   "R27L",
+   "V_TN103 * V_TN99 - V_TN87",
+   "0",
+   "0.000001",
+   "SHARE = M812 / T812"
   ]
  ]
 }

@@ -88,7 +88,19 @@ I K_{g} <- ks({a})
 I RAT_{g} <- U_{g} / GAM / K_{g}
 I RATZ_{g} <- UZO_{g} / GAM / K_{g}
 '''
-    src+='''def ab(I x) { if x < 0 { -> 0 - x } -> x }
+    if os.environ.get('RKC')=='rk_cmb8': src+='''def ab(I x) { if x < 0 { -> 0 - x } -> x }
+I G1D <- ab(RAT_T812 - 1)
+I G1OK <- 0
+if G1D < 0.01 { G1OK <- 1 }
+I G2D <- RAT_T812 - RAT_T612
+I G2OK <- 0
+if G2D > 0.002 { if G2D < 0.006 { G2OK <- 1 } }
+I SHARE <- RAT_M812 / RAT_T812
+I KBD <- ab(RATZ_T812 - RAT_T812) / RAT_T812
+I KBOK <- 0
+if KBD > 0.01 { KBOK <- 1 }
+'''
+    else: src+='''def ab(I x) { if x < 0 { -> 0 - x } -> x }
 I F0D <- ab(RAT_T612 - 1)
 I F0OK <- 0
 if F0D < 0.01 { F0OK <- 1 }
@@ -105,4 +117,4 @@ I EXT_M <- RAT_M812 + (RAT_M812 - RAT_M612) * (1 / 64) / (1 / 36 - 1 / 64)
 I GRIDW <- 0.8282113519427158 / RAT_M812
 '''
     stem=os.environ.get('RKC','rk_cmb'); open(stem+'.i13','w').write(src)
-    v,_=LG.launch(stem,src,200000); print({k:v[k] for k in v if k.startswith(('U_','K_','RAT','F0','F1','F2','KB','EXT','GRIDW'))})
+    v,_=LG.launch(stem,src,200000); print({k:v[k] for k in v if k.startswith(('U_','K_','RAT','F0','F1','F2','KB','EXT','GRIDW','G1','G2','SHARE'))})

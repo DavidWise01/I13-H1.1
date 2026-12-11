@@ -1,0 +1,74 @@
+I PI <- 3.141592653589793
+I H <- 0.0625
+I RR <- 0.45
+I AA <- 0.11
+I Z0 <- 1.0
+def newton(I x, I y, I i) { if i >= 8 { -> y } -> newton(x, (y + x / y) / 2, i + 1) }
+def scale(I y, I k) { if k == 0 { -> y } if k > 0 { -> scale(y * 2, k - 1) } -> scale(y / 2, k + 1) }
+def sq4(I x, I k) { if x < 1 { -> sq4(x * 4, k - 1) } if x >= 4 { -> sq4(x / 4, k + 1) } -> scale(newton(x, 1.5, 0), k) }
+def sqrtz(I x) { if x <= 0 { -> 0 } -> sq4(x, 0) }
+
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def ex(I x) { if x < 0 - 0.5 { I h <- ex(x / 2) -> h * h } -> 1 + x * (1 + x / 2 * (1 + x / 3 * (1 + x / 4 * (1 + x / 5 * (1 + x / 6 * (1 + x / 7)))))) }
+def agm(I a, I b, I c, I p2, I acc, I n) { if n >= 20 { -> [a, acc] } if ab(a - b) < 0.000000000000001 { -> [a, acc] } -> agm((a + b) / 2, sqrtz(a * b), (a - b) / 2, p2 * 2, acc + p2 * ((a - b) / 2) * ((a - b) / 2), n + 1) }
+def agmbad(I a, I b, I c, I p2, I acc, I n) { if n >= 20 { -> [a, acc] } if ab(a - b) < 0.000000000000001 { -> [a, acc] } -> agmbad((a + b) / 2, sqrtz(a * b), (a - b) / 2, 1, acc + ((a - b) / 2) * ((a - b) / 2), n + 1) }
+def kf(I s, I z, I sp, I zp) { I k2 <- 4 * s * sp / ((s + sp) * (s + sp) + (z - zp) * (z - zp))  I k <- sqrtz(k2)
+  I R <- agm(1, sqrtz(1 - k2), k, 1, 0.5 * k2, 0)  I KK <- PI / (2 * R[0])  I EE <- KK * (1 - R[1])
+  -> sqrtz(s * sp) / (2 * PI) * ((2 / k - k) * KK - (2 / k) * EE) }
+def om(I sp, I zp) { I r2 <- (sp - RR) * (sp - RR) + (zp - Z0) * (zp - Z0)  if r2 < 9 * AA * AA { -> ex(0 - r2 / (AA * AA)) / (PI * AA * AA) } -> 0 }
+def sub(I s, I z, I ci, I cj, I a, I b, I ns, I acc) { if a >= ns { -> acc } if b >= ns { -> sub(s, z, ci, cj, a + 1, 0, ns, acc) }
+  I sp <- (ci + 1) * H + ((a + 0.5) / ns - 0.5) * H  I zp <- cj * H + ((b + 0.5) / ns - 0.5) * H  I w <- om(sp, zp)
+  if w > 0 { -> sub(s, z, ci, cj, a, b + 1, ns, acc + w * kf(s, z, sp, zp) * (H / ns) * (H / ns)) } -> sub(s, z, ci, cj, a, b + 1, ns, acc) }
+def cells(I s, I z, I ci, I cj, I ns, I acc) { if ci >= 15 { -> acc } if cj >= 64 { -> cells(s, z, ci + 1, 0, ns, acc) }
+  I sc <- (ci + 1) * H  I zc <- cj * H  I d2 <- (sc - RR) * (sc - RR) + (zc - Z0) * (zc - Z0)  I lim <- 3 * AA + H
+  if d2 < lim * lim { -> cells(s, z, ci, cj + 1, ns, sub(s, z, ci, cj, 0, 0, ns, acc)) } -> cells(s, z, ci, cj + 1, ns, acc) }
+def cos_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k - 1) * (2 * k)) * cos_h(x2, k + 1, n) }
+def sin_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k) * (2 * k + 1)) * sin_h(x2, k + 1, n) }
+def red(I t) { if t > PI { -> t - 2 * PI } -> t }
+def cs(I t) { I x <- red(t)  -> cos_h(x * x, 1, 16) }
+def sn(I t) { I x <- red(t)  -> x * sin_h(x * x, 1, 16) }
+def ath(I y, I y2, I t, I k, I acc) { if k > 60 { -> acc } -> ath(y, y2, t * y2, k + 2, acc + t / k) }
+def lnm(I m) { I y <- (m - 1) / (m + 1) -> 2 * ath(y, y * y, y, 1, 0) }
+def lnx(I x, I k) { if x >= 2 { -> lnx(x / 2, k + 1) } -> k * lnm(2) + lnm(x) }
+def ln1(I x) { if x >= 1 { -> lnx(x, 0) } -> 0 - lnx(1 / x, 0) }
+def ks(I a) { -> (lnx(8 * RR / a, 0) - 0.558) / (4 * PI * RR) }
+def kv(I s, I z, I sp, I zp) { I dz <- z - zp  I A <- (s + sp) * (s + sp) + dz * dz  I B <- (s - sp) * (s - sp) + dz * dz
+  I k2 <- 4 * s * sp / A  I R <- agm(1, sqrtz(1 - k2), sqrtz(k2), 1, 0.5 * k2, 0)  I KK <- PI / (2 * R[0])  I EE <- KK * (1 - R[1])
+  I q <- 2 * PI * sqrtz(A)  I uz <- (KK + (sp * sp - s * s - dz * dz) / B * EE) / q
+  I us <- dz * (0 - KK + (sp * sp + s * s + dz * dz) / B * EE) / (q * s)  -> [us, uz] }
+I GAM <- 1 - 0.00012340980408667962
+I NUM_M812 <- 0.010526509291372235 + 0.012243020445469327 + 0.01323946203715596 + 0.014013508435291354
+I NUMZ_M812 <- 0.003582535163340408 + 0.007148679623396815 + 0.010226335468462695 + 0.01302671512226891
+I DEN_M812 <- 0.026989624778164606 + 0.0260615249509532 + 0.025668514887285054 + 0.025412266873678185
+I U_M812 <- NUM_M812 / DEN_M812
+I UZO_M812 <- NUMZ_M812 / DEN_M812
+I K_M812 <- ks(0.11)
+I RAT_M812 <- U_M812 / GAM / K_M812
+I RATZ_M812 <- UZO_M812 / GAM / K_M812
+I NUM_T612 <- 0.024675219624448512 + 0.02668520776115032 + 0.027922088191136105
+I NUMZ_T612 <- 0.01482127573309217 + 0.02088055215497123 + 0.026049413050654505
+I DEN_T612 <- 0.03382744656892114 + 0.033775662110345675 + 0.03375373652944637
+I U_T612 <- NUM_T612 / DEN_T612
+I UZO_T612 <- NUMZ_T612 / DEN_T612
+I K_T612 <- ks(0.0225)
+I RAT_T612 <- U_T612 / GAM / K_T612
+I RATZ_T612 <- UZO_T612 / GAM / K_T612
+I NUM_T812 <- 0.0005634449025538881 + 0.015088318705294167 + 0.0325026565838068 + 0.007867835662704496 + 0.023611208725167462
+I NUMZ_T812 <- -0.006571184177492279 + 0.010894224440655884 + 0.028622548949235566 + 0.005887790481271981 + 0.02320809198901273
+I DEN_T812 <- 0.021605269552328957 + 0.020992761469477986 + 0.020786277941311427 + 0.02125956746033649 + 0.016714727799455924
+I U_T812 <- NUM_T812 / DEN_T812
+I UZO_T812 <- NUMZ_T812 / DEN_T812
+I K_T812 <- ks(0.0225)
+I RAT_T812 <- U_T812 / GAM / K_T812
+I RATZ_T812 <- UZO_T812 / GAM / K_T812
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+I G1D <- ab(RAT_T812 - 1)
+I G1OK <- 0
+if G1D < 0.01 { G1OK <- 1 }
+I G2D <- RAT_T812 - RAT_T612
+I G2OK <- 0
+if G2D > 0.002 { if G2D < 0.006 { G2OK <- 1 } }
+I SHARE <- RAT_M812 / RAT_T812
+I KBD <- ab(RATZ_T812 - RAT_T812) / RAT_T812
+I KBOK <- 0
+if KBD > 0.01 { KBOK <- 1 }

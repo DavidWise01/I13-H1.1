@@ -98,4 +98,13 @@ TN95 | thin_ring v0+7 KB relative move from dropping the u_s term (called over 0
 TN96 | thin_ring v0+7 KB flag (1 = yes) | ../thin_ring/rk_cmb.out | KBOK | dg | 1 | LIT | thin_ring v0+7
 TN97 | thin_ring v0+7 v0 ring continuum over Kelvin-Saffman extrapolated in n_u assuming 1/n^2 | ../thin_ring/rk_cmb.out | EXT_M | dg | 0.932437 | AMBER | thin_ring v0+7
 TN98 | thin_ring v0+7 grid (wall 1.3125) over continuum (8, 12): TN34 over TN87 | ../thin_ring/rk_cmb.out | GRIDW | dg | 0.893269 | AMBER | thin_ring v0+7
+TN99 | thin_ring v0+8 thin ring (a/R 0.05) continuum over Kelvin-Saffman at (8, 12) pieces | ../thin_ring/rk_cmb8.out | RAT_T812 | dg | 0.983658 | LIT | thin_ring v0+8
+TN100 | thin_ring v0+8 G1 thin ring (8, 12) off 1 (called under 0.01, method clean) | ../thin_ring/rk_cmb8.out | G1D | dg | 0.0163419 | DEAD | thin_ring v0+8
+TN101 | thin_ring v0+8 G2 thin ring rise (6, 12) to (8, 12) (called 0.002 to 0.006) | ../thin_ring/rk_cmb8.out | G2D | dg | 0.00431804 | LIT | thin_ring v0+8
+TN102 | thin_ring v0+8 G2 flag (1 = yes) | ../thin_ring/rk_cmb8.out | G2OK | dg | 1 | LIT | thin_ring v0+8
+TN103 | thin_ring v0+8 G3 formula share at a/R 0.24: v0 ring over thin ring, both (8, 12); assumes an equal method floor | ../thin_ring/rk_cmb8.out | SHARE | dg | 0.942572 | AMBER | thin_ring v0+8
+TN104 | thin_ring v0+8 KB known-bad: thin ring u_z term alone over Kelvin-Saffman (8, 12) | ../thin_ring/rk_cmb8.out | RATZ_T812 | dg | 0.766356 | LIT | thin_ring v0+8
+TN105 | thin_ring v0+8 KB relative move from dropping u_s, thin ring (called over 0.01) | ../thin_ring/rk_cmb8.out | KBD | dg | 0.220912 | LIT | thin_ring v0+8
+TN106 | thin_ring v0+8 KB flag (1 = yes) | ../thin_ring/rk_cmb8.out | KBOK | dg | 1 | LIT | thin_ring v0+8
+TN107 | thin_ring v0+8 R thin ring (6, 12) recomputed from stored parts (equal to TN89) | ../thin_ring/rk_cmb8.out | RAT_T612 | dg | 0.97934 | LIT | thin_ring v0+8
 <!-- /ROWS -->
