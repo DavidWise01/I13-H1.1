@@ -1,0 +1,81 @@
+TwoNode_kb.lean:21:25: error: `grind` failed
+case grind.1.1.1.1
+a b H : Int
+h : ¬-1 * (a * (H * H)) + a * H * H + b * H * H * H * H = 0
+h_1 : H = H ^ 4
+h_2 : b = H
+h_3 : a = H ^ 4
+h_4 : b * H * H = H ^ 4
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬-1 * (a * (H * H)) + a * H * H + b * H * H * H * H = 0
+    [prop] H = H ^ 4
+    [prop] b = H
+    [prop] a = H ^ 4
+    [prop] b * H * H = H ^ 4
+  [eqc] True propositions
+    [prop] a = b
+    [prop] a = H
+    [prop] a = H ^ 4
+    [prop] b = H
+    [prop] b = H ^ 4
+    [prop] H = H ^ 4
+    [prop] b * H * H = H ^ 4
+  [eqc] False propositions
+    [prop] -1 * (a * (H * H)) + a * H * H + b * H * H * H * H = 0
+  [eqc] Equivalence classes
+    [eqc] {a,
+        b,
+        H,
+        -1 * (a * (H * H)) + a * H * H + b * H * H * H * H,
+        a * H,
+        a * (H * H),
+        b * H,
+        H * H,
+        a * H * H,
+        b * H * H,
+        b * H * H * H,
+        b * H * H * H * H,
+        H ^ 4 * b,
+        H ^ 4}
+    [eqc] {-1 * (a * (H * H)) + a * H * H, -1 * H ^ 4 + a, -1 * H ^ 4 + b, -1 * H ^ 4 + H}
+    [eqc] {-1 * (a * (H * H)), -1 * H ^ 4}
+  [cases] Case analyses
+    [cases] [1/2]: H = H ^ 4
+      [cases] source: Model-based theory combination at argument #4 of
+            H ^ 4 * b
+          and
+            H * H
+    [cases] [1/2]: b = H
+      [cases] source: Model-based theory combination at argument #5 of
+            H ^ 4 * b
+          and
+            H * H
+    [cases] [1/2]: a = H ^ 4
+      [cases] source: Model-based theory combination at argument #4 of
+            H ^ 4 * b
+          and
+            a * (H * H)
+    [cases] [1/2]: b * H * H = H ^ 4
+      [cases] source: Model-based theory combination at argument #4 of
+            b * H * H * H
+          and
+            a * (H * H)
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] a := 1
+    [assign] b := 1
+    [assign] H := 1
+    [assign] 「H ^ 2」 := 0
+    [assign] 「H ^ 4」 := 1
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] b ^ 2 + -1 * b = 0
+      [_] a + -1 * b = 0
+      [_] H + -1 * b = 0
+    [diseqs] Disequalities
+      [_] ¬b = 0
+exit 1

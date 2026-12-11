@@ -63,4 +63,22 @@ BK62 | bkm v0+8 error ratio coarse over fine step, per mille, floored (4000 for 
 BK63 | bkm v0+8 coarse grid w_z peak short of the axis value, per mille, floored | ../bkm/bk5_permille.out | UNDERC_PM | dg | 225 | LIT | bkm v0+8
 BK64 | bkm v0+8 fine grid w_z peak short of the axis value, per mille, floored | ../bkm/bk5_permille.out | UNDERF_PM | dg | 58 | LIT | bkm v0+8
 BK65 | bkm v0+8 known-bad mismatched gap, per mille, floored | ../bkm/bk5_permille.out | GAPKB_PM | dg | 177 | LIT | bkm v0+8
+BK66 | bkm v0+10 one-node axis estimate, coarse grid | ../bkm/bk6_axis.out | ONEC | dg | 7.058457780066215 | LIT | bkm v0+10
+BK67 | bkm v0+10 one-node axis estimate, fine grid | ../bkm/bk6_axis.out | ONEF | dg | 7.388453781660883 | LIT | bkm v0+10
+BK68 | bkm v0+10 two-node axis estimate, coarse grid | ../bkm/bk6_axis.out | TWOC | dg | 7.475901366834897 | LIT | bkm v0+10
+BK69 | bkm v0+10 two-node axis estimate, fine grid | ../bkm/bk6_axis.out | TWOF | dg | 7.498452448859105 | LIT | bkm v0+10
+BK70 | bkm v0+10 one-node error vs the axis value, coarse, ppm floored | ../bkm/bk6_axis.out | EONEC_PPM | dg | 58872 | LIT | bkm v0+10
+BK71 | bkm v0+10 one-node error, fine, ppm floored | ../bkm/bk6_axis.out | EONEF_PPM | dg | 14872 | LIT | bkm v0+10
+BK72 | bkm v0+10 two-node error, coarse, ppm floored (call: at most 10000) | ../bkm/bk6_axis.out | ETWOC_PPM | dg | 3213 | LIT | bkm v0+10
+BK73 | bkm v0+10 two-node error, fine, ppm floored (call: at most 10000) | ../bkm/bk6_axis.out | ETWOF_PPM | dg | 206 | LIT | bkm v0+10
+BK74 | bkm v0+10 A1 two-node within 1 percent on both grids (1 = yes) | ../bkm/bk6_axis.out | A1 | dg | 1 | LIT | bkm v0+10
+BK75 | bkm v0+10 A2a w_z component with the axis added within 1 percent, both grids (1 = yes) | ../bkm/bk6_axis.out | A2A | dg | 1 | LIT | bkm v0+10
+BK76 | bkm v0+10 A2b coarse total peak with the axis added (unchanged) | ../bkm/bk6_axis.out | TOTC | dg | 7.492196173617309 | LIT | bkm v0+10
+BK77 | bkm v0+10 A2b fine total peak with the axis added (unchanged) | ../bkm/bk6_axis.out | TOTF | dg | 7.667100615386269 | LIT | bkm v0+10
+BK78 | bkm v0+10 known-bad coarse innermost shortfall, per mille | ../bkm/bk6_axis.out | KBC_PM | dg | 225 | LIT | bkm v0+10
+BK79 | bkm v0+10 known-bad fine innermost shortfall, per mille | ../bkm/bk6_axis.out | KBF_PM | dg | 58 | LIT | bkm v0+10
+BK80 | bkm v0+10 known-bad made noise (1 = yes) | ../bkm/bk6_axis.out | KB | dg | 1 | LIT | bkm v0+10
+BK81 | bkm v0+10 one-node error ratio per halving, per mille (4000 for H squared) | ../bkm/bk6_ratio.out | R1 | dg | 3958 | LIT | bkm v0+10
+BK82 | bkm v0+10 two-node error ratio per halving, per mille (16000 for H to the 4th) | ../bkm/bk6_ratio.out | R2 | dg | 15597 | LIT | bkm v0+10
+BK83 | bkm v0+10 coarse one-node estimate equals the fine innermost reading exactly (1 = yes) | ../bkm/bk6_ratio.out | SAMEONE | dg | 1 | LIT | bkm v0+10
 <!-- /ROWS -->

@@ -1024,3 +1024,12 @@ S769 | ../bkm/bk5_ratio.out | ck | 1308377 | bkm v0+8
 S770 | ../bkm/chain_v8b.out | ck | 333024484 | bkm v0+8
 S771 | ../bkm/chain_v8b_kb.out | ck | 333021010 | bkm v0+8
 <!-- /SEAL -->
+<!-- SEAL -->
+S772 | ../bkm/axislimit.py | ck | 196668329 | bkm v0+10
+S773 | ../bkm/bk6_unbound.json | ck | 277 | bkm v0+10
+S774 | ../bkm/lean_twonode.out | ck | 1638 | bkm v0+10
+S775 | ../bkm/lean_twonode_kb.out | ck | 179584425 | bkm v0+10
+S776 | ../bkm/lean_twonode_axioms.out | ck | 2485234 | bkm v0+10
+S777 | ../bkm/chain_v10.out | ck | 515973412 | bkm v0+10
+S778 | ../bkm/chain_v10_kb.out | ck | 515968961 | bkm v0+10
+<!-- /SEAL -->

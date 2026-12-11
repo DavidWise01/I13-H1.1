@@ -279,3 +279,27 @@ The seam (v0+5/v0+7) was the cause for ω_s only. Every gap in the three compone
 | Lean | `TwoNode.lean`: for G(s) = a·s² + b·s⁴, 16·G(H) − G(2H) = 12·a·H² (`grind`). Known-bad: the one-node G(H) = a·H² claimed exact must fail (it's off by b·H⁴) |
 
 **Price:** one small evaluator program (about 70k of library tables plus 4 g calls), about 0.08M, plus guard about 3.0M, so **about 3.1M**. Ledger `bk6_ledger.json`, stop 0.2M. Rows BK66 onward. **Pre-close step this time:** list every generated .i13 holding typed decimals in DERIVED.md **before** closing, so the guard isn't refused after the fact.
+
+## v0+11 · 2026-12-11 · results of v0+10 (appended)
+
+`bk6_axis.out` (one I-13 program, 84,706 steps; truth 2K·g(0)/RA = 7.4999999999897):
+
+| estimate of ω_z on the axis | coarse (H 0.125) | fine (H 0.0625) | error ratio per halving |
+|---|---|---|---|
+| uncorrected innermost reading (known-bad) | 5.8061 (22.5% short) | 7.0585 (5.8% short) | |
+| one node, 2·G(H)/H² | 7.0585 (5.89%) | 7.3885 (1.49%) | **3.958** (H², 4 expected) |
+| two nodes, (16·G(H) − G(2H))/(6H²) | **7.4759 (0.32%)** | **7.4985 (0.02%)** | **15.597** (H⁴, 16 expected) |
+
+| call | result | stamp |
+|---|---|---|
+| A1 two-node within 1% on both grids | 0.32%, 0.02% | LIT |
+| A2a ω_z component with the axis added within 1% of 7.5, both grids | 7.4759, 7.4985 | LIT |
+| A2b total ‖ω‖∞ with the axis added (reported, no call) | coarse **7.4922**, fine **7.6671**: **unchanged**. The axis value is below each grid's off-axis total peak, as flagged: the axis is the ω_z peak, not this field's overall peak | as flagged |
+| KB uncorrected readings miss > 5% | 22.5%, 5.8% | LIT |
+| Lean `TwoNode.lean` | 16·G(H) − G(2H) = 12aH² for G = as² + bs⁴ (`grind`); one-node residual b·H⁴; known-bad (one-node exact) exit 1, refuted (`kb_refuted`) | LIT |
+
+**A coincidence that isn't one:** the coarse one-node estimate equals the fine grid's innermost reading **exactly** (SAMEONE = 1). The fine grid's innermost central difference at s = h is (G(2h) − G(0))/(2h)/h = 2·G(2h)/(2h)², which is the one-node formula at H = 2h = 0.125.
+
+**For the monitor:** the axis limit closes ω_z's sampling gap with a two-node extrapolation whose error is O(H⁴), measured 15.6× per halving. With it, every component's peak is accounted for. For this ring the total ‖ω‖∞ is still set off the axis, and the fine grid's 7.6671 stands. Whether that off-axis peak is itself converged is the one question the record still can't answer: it needs |ω| at arbitrary points, from η as well as G.
+
+**Price:** bk6 ledger 84,744; guard 3.11M, **passed first time** (handcopies listed before closing); close and reseals. **About 3.3M**, against the pre-registered 3.1M.

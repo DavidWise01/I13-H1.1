@@ -300,3 +300,5 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `bkm/bk5_ratio.i13` (bkm v0+8) | five values | ERRC, ERRF, AXF, WCOARSE, WFINEIN | copied by script from bk5_axis.out | exact |
 | `bkm/bk5_axis.i13` (bkm v0+8) | two long decimals | 5.806127019760168, 7.058457780066215 | written by axis.py from bk3_coarse.out MZ and bk3_fine.out MZ (X0 check; X0C = X0F = 0) | exact |
 | `bkm/bk5_permille.i13` (bkm v0+8) | four values | RATIO, UNDERC, UNDERF, GAPKB | copied by script from bk5_ratio.out and bk5_axis.out, floored to per mille in I-13 so the bound rows are integers the guard can forge | exact |
+| `bkm/bk6_axis.i13` (bkm v0+10) | two long decimals | 7.492196173617309, 7.667100615386269 | written by axislimit.py from bk2_coarse2.out W and bk2_fine.out W (the grids' total peaks, for A2b) | exact |
+| `bkm/bk6_ratio.i13` (bkm v0+10) | six values | EONEC_PPM, EONEF_PPM, ETWOC_PPM, ETWOF_PPM, ONEC, INF | copied by script from bk6_axis.out | exact |
