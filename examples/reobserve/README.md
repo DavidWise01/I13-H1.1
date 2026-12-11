@@ -97,3 +97,33 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 | price | promised ~0.3M; **spent 1.21M** in I-13 (fg 951,258 + ph 262,244 + classifier 258), plus guard 2.62M. Both ledgers went red (4.96× and 2.91×) for the same reason: arrays are copied on every recursive call, ~110–140 steps a call. A second ledger was opened, and both reprices are recorded | **over, flagged** |
 
 **What it means beyond this tool:** `machina/seal_check.py` uses the same weighted checksum, so **every S-row seal in this repo is blind to a matched pair of edits**. That's exactly what v0+33 said, and now there's a worked example. The commit hash held outside the repo remains the real seal. The polynomial hash is better against careless or hand edits, but it is still linear (see v0+2 flag 3).
+
+## v0+4 · 2026-12-11 · harden the workshop's own seal. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "seal_check": `PRIOR: 2 hit(s) outside any own thread` (fine_run v0+1 batching; reobserve v0+3: this thread's own finding);
+- "dual": `PRIOR: 87 hit(s) outside any own thread` (ball_speed, sawtooth, helicity, …: dual/adjoint in the physics sense, a different sense).
+
+**Correction to v0+3, appended rather than edited:** the reprice note and the reply said the polynomial hash cost "~110 steps per byte". **That was my arithmetic error.** ph_files hashed 7,054 bytes (2,330 + 2,330 + 2,394) in 262,164 steps, which is **37.2 steps/byte**. The red ledger came from my projection (12/byte), not from a slow hash. So the brief's "below 40" call is already met by the unoptimised hash. The real question this turn is how much the per-split power costs, measured against the old sum on the same bytes.
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **"All 44 existing seals"** are SEAL_META's M01–M44 (the seal of seals). SEAL.md holds 675 S-rows over 5.39 MB. Dual-sealing all of it would cost about 37 × 5.39M ≈ 200M steps, which is out of reach, so it isn't attempted. SEAL_META covers about 0.33 MB. Its old-sum check runs every close anyway (reseal_meta verifies that unchanged files reproduce their values), and that check stands as "the 44 still check".
+2. **Price.** Poly-sealing all 44 meta files would cost about 0.33 MB × (the measured rate) ≈ 8–12M. That's far past the 1.5M brief. Best guess: dual-seal **the seal machinery's own code** (the checker and guard scripts in M03–M09 and M15–M17, plus the new checker), and the one planted evidence file. Price the full 44 as a number for you to decide on.
+3. **"Add it beside the old sum in seal_check.py."** seal_check.py is frozen at v0+33 and sealed as M04. Under FREEZE-AT-v0, the dual check goes in a **new file, `seal_dual.py`**, which writes the same program shape plus the polynomial hash. Verdicts are recorded in a new page, **SEAL_POLY.md**, keyed by the same row ids. seal_check.py stays byte-identical, so M04 keeps checking.
+
+**First principles:**
+- **Cut the per-split power.** Hash 32-byte blocks by Horner. Combine blocks by divide and conquer, making the **right part's block count a power of two** (mid = hi − 2^d, where 2^d is the largest power of two below hi − lo). Then the multiplier is always B^(32·2^d), read from a table of about 17 squarings computed once. Depth is about 2·log₂(blocks). The last, short block is folded in last with its own B^len.
+- **Expected effect:** the old version computes a power (~12 levels) at each of about n/24 splits, roughly 4–6 steps/byte. Removing that should save about that much, so predict **25–33 steps/byte**.
+- **The plant:** pick a small digit-bearing S-row evidence file. The I-13 digit-pair search (as forge.py) finds a cancelling pair. If none exists, try the next file, and report how many tries it took.
+- **Expected:** old checksum is equal, so seal_check (old) says OK. Polynomial value differs (no cancelling digit pair exists for the polynomial hash on that structure, same argument as v0+2), so seal_dual refuses.
+
+| call | pass if |
+|---|---|
+| D1 | seal_dual's polynomial value matches poly_batch on the C6 record (750264690) and on "ab" (12805): same function, new route |
+| D2 | measured steps/byte of the new hash on the same file: below 37.2 (the old route) and below 40 |
+| D3 | the old sum alone passes the planted file (seal_check `--swap`, OK = 1) |
+| D4 | seal_dual refuses the planted file, and names it (old OK, poly not OK, DUAL = 0) |
+| D5 | all 44 SEAL_META rows still check under the old sum, and every dual-sealed file passes both |
+| Lean | `Dual.lean`: the dual verdict accepts ⟺ both components match, so a mismatch in either is refused. Instance: the planted file. Known-bad: an "either matches" seal claimed to refuse the plant must fail |
+
+**Price:** measurement on the C6 record (2 × about 75k), the plant search (under 0.3M), dual-sealing about 30 KB of code (about 1M), checks, then guard 2.6M. About **4.5M with guard**. The brief's 1.5M "with guard" couldn't hold the guard alone (2.6M last turn); flagged here, not discovered afterwards. Ledger `sd_ledger.json`, stop 2.0M (excluding guard). Rows SD.
