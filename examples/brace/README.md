@@ -242,3 +242,5 @@ Bound: BC1–BC38, links B1L–B9L.
 **Reading:** the append-only invariant is now proved, not just tested. A gated write, or any sequence of gated writes at rounds ≥ r, never changes a slot below r. Loosen the gate by one slot and the proof breaks at exactly the theorem that should break. This proves the rule as written in Lean; the I-13 gate implements the same rule (`wr(idx, r)` refuses idx < r), and the two are tied together by reading, not by a machine.
 
 Spend: no I-13 steps. One toolchain download, three Lean runs.
+
+**v0+3 correction (from the next turn, caught by me):** the table says L2's "omega finds the counterexample". Lean's actual message was "omega could not prove the goal: a possible counterexample may satisfy the constraints a ≥ 0 where a := ↑i". omega failed to close the step k ≠ i; it did not name a counterexample. The case k = i = r − 1 is my reading, not the checker's output. L2 stays LIT: the known-bad failed, which is what it was called to do.
