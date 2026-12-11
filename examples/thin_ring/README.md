@@ -485,3 +485,35 @@ Also measured: Kelvin–Saffman U/Γ 0.5182 → 0.5158 (mid-step) → 0.5135 as 
 **What the board can't see:** how much of the ring's gap the core's 6% velocity deficit accounts for; the thin-core formula's error at a/R = 0.24; more than one step of settling; any thinner ring (it needs a finer grid).
 
 Bound: TN1–TN80, links R1L–R21L. RULEBOOK v0+117 to v0+120, v0+124 to v0+126.
+
+## v0+7 · 2026-12-11 · suspect 3, the thin-core formula: the ring's speed with no grid at all. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:** "biot": `PRIOR: 0 hit(s) outside any own thread`; "continuum": `PRIOR: 45 hit(s) outside any own thread` (the first hits are ball_speed's and circulation's grid-vs-continuum counts, not a ring speed); "Kelvin": `PRIOR: 67 hit(s) outside any own thread` (keep_spinning v0+20 is Kelvin's circulation theorem, a different Kelvin result).
+
+**Ambiguity flag, best guess (CONTINUANCE):** "the formula's error" could mean against the true steady ring or against our Gaussian start. Best guess: against our Gaussian start, measured the same way the grid measured it (the impulse centroid's speed at t = 0). Then grid/continuum is the grid's error and continuum/Kelvin is the formula's.
+
+**First principles, derived before running:**
+- **Material derivative.** η = ω/s rides with the fluid (inviscid part), so d/dt ∫ f η dV = ∫ η u·∇f dV. With f = z s² and Z the impulse centroid, dZ/dt = ∫ω (2ζ s u_s + s² u_z) ds dz / ∫ω s² ds dz, where ζ = z − z0. The z0 part is ∫ω 2 s u_s, which is dI/dt and is 0.
+- **Viscosity drops out.** The viscous term contributes ∫η L*(z s²), and L*(z s²) = 4z − 4z = 0. So the centroid speed has no ν in it. This is why v0+6's step didn't move it.
+- **Velocity from a filament ring** (per unit Γ, A = (s+s')² + Δz², B = (s−s')² + Δz², K and E at k² = 4ss'/A):
+  - u_z = [K + (s'² − s² − Δz²)/B · E] / (2π√A);
+  - u_s = Δz [−K + (s'² + s² + Δz²)/B · E] / (2π s √A).
+  - Checked by hand at s = 0: u_z = s'²/(2A^{3/2}), the on-axis ring formula. It is checked in the run against central differences of rq.py's ψ.
+- **Quadrature.** The core is split into equal-mass pieces: u = e^{−ρ²/a²} on [e^{−9}, 1], with n_u midpoints by n_θ angles, mass dm = du dθ/2π. That is the same Gaussian cut at 3a. The nodes scale with a, so a thin ring costs the same as a fat one.
+- **Mirror symmetry** about z0 halves the targets.
+- **Self pairs (i = j) are skipped.** Their 2-D part cancels by symmetry, and the log part is a quadrature error the convergence check sees.
+
+**Measures:** U/Γ over Kelvin–Saffman at the same a, for v0's ring (R 0.45, a 0.11, a/R 0.24) and for a thin ring (a 0.0225, a/R 0.05).
+
+| call | test | pass if |
+|---|---|---|
+| K1 | kernel against ψ central differences (rq.py's kf), u_z and u_s at a near and a far pair | relative error < 1e-6 |
+| F0 known-good | thin ring (a/R 0.05) at (6, 12): continuum over Kelvin | within 1% of 1 |
+| F1 | v0's ring: (6, 12) against (8, 16) | differ < 0.5% |
+| F2 (my guess) | v0's ring continuum over Kelvin at (8, 16) | within 3% of 1; formula fine, gap is grid and wall |
+| KB known-bad | drop the u_s term | ratio moves > 1% (I expect about 25%) |
+
+**Price, repriced from 25M / stop 30M:** about 2,000 steps per kernel call.
+- v0's ring: (4, 8) 512 calls ≈ 1M; (6, 12) 2,592 ≈ 5M; (8, 16) 8,192 ≈ 16M.
+- Thin ring: (4, 8) ≈ 1M; (6, 12) ≈ 5M.
+- Total ≈ 28M, split into programs under 4M each. **Stop 34M**, guard 1M; ledger tr6. (8, 16) runs last, and only if the ledger still has room.
