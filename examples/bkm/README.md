@@ -408,3 +408,26 @@ prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
 **What it shows:** over the 7 forced steps, ω_z on the axis **falls steadily**, by **5.1%** (per mille 51, from `bk8_drop.out`), while the off-axis peak dips and recovers. The axis sat 2.4% below the grid peak at the start and 7.9% below at the end (per mille 24 and 79). In this run the forcing (AF·η, which grows the meridional vorticity) feeds the off-axis peak, not the axial spin, so the axis estimate never changes the monitor's reading. The correction is in place and does nothing here, for a measured reason.
 
 **Price:** bk8 ledger 62,921; drop check 49 (bk8b, unsealed); guard 3.28M, passed first time; close and reseals. **About 3.5M**, against the pre-registered 3.8M.
+
+## v0+16 · 2026-12-11 · close the monitor thread and put it on the map. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "close-out": `PRIOR: 4 hit(s) outside any own thread` (ns_map's two close-out pages: the form reused here);
+- "C14": `PRIOR: 0 hit(s) outside any own thread`.
+
+**The brief arrived cut off after its calls.** The known-bad, the Lean target, the prior.py words and the price are taken from v0+15's recommendation.
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **The convergence orders as asked (3.94, 3.958, 15.597) aren't all bound rows.** 3.94 was bound only as the floored per-mille integer 3937 (BK62), because the double 3.9375099854839375 failed the resolution test. 3.958 and 15.597 are BK112 and BK113 per mille (3958, 15597). **The page shows the bound integers, labelled "per mille".** A script dividing by 1,000 would be a new number with no sealed row, which is exactly what the trace check refuses.
+2. **"Settled" on the map.** All 119 bkm rows are bound LIT: they record measured values. The calls that failed (v0+4's ω_s and ω_z grid gaps, v0+6's smoothed-ring calls, v0+8's matched-point 5%, v0+12's symmetry tolerance, the first known-bads) are recorded as DEAD in the README's call tables, not as DEAD rows. map_check's rule (a row citing a DEAD row is "settled with a failure") therefore gives C14 **settled**. **The page must still list those failed calls**, or the map would read cleaner than the thread was. They go in a plain-text list on the page (no digits inside figure blocks), each pointing to its README block.
+3. **Map item number.** C14 is item 14, a new inventory item (this repo's own monitor, not part of the owner's 11-item inventory). map_check requires items 1–11 and counts rows; the Lean file is written from its output.
+
+| call | pass if |
+|---|---|
+| P1 | trace_check on `bkm/closeout.html`: 0 faults; every figure traces to a bound row (TRACED = every figure span) |
+| P2 | map_check on the v0+5 table (C1–C14): 0 faults, C14 settled |
+| P3 | closing_gate for bkm passes (a '## Closing table' section with the stamp line matching BOUND_t_bkm.md: 119 rows, 119 LIT, 0 AMBER, 0 DEAD) |
+| KB | a copy of the page with one hand-typed digit inside a figure block: trace_check faults |
+| Lean | `NSMap2.lean`, written by script from map_check's output: settled + settled-with-failure + untouched = rows; known-bad (rows + 1) must fail |
+
+**Price:** text checks only (trace, map, gate: no machine steps), Lean 3 runs, guard about 3.4M. **About 3.4M**, below the brief's 4.8M because the checks are text checks, not I-13 runs.
