@@ -100,3 +100,25 @@
 **Price:** bk2 ledger 1,443,370 (wrong-box coarse 405,198 is the waste; real coarse 244,174; fine 793,877; comparisons 121); 3 compile failures booked as estimates; guard 2.76M; close and reseals. **About 4.3M**, against the pre-registered 3.6M.
 
 **Correction to the price line above, appended:** the 3 compile failures are in bk2_ledger.json with **0 measured steps** (a compile error runs nothing), not booked as estimates. The total stands at 1,443,370 on this ledger.
+
+## v0+4 · 2026-12-11 · component-wise grid check. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "component": `PRIOR: 10 hit(s) outside any own thread` (visc_mms, swirl_ring, toroidal_drift, reobserve, …: "component" in its ordinary sense);
+- "per component": `PRIOR: 0 hit(s) outside any own thread`.
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **"Each component agrees within 5%"** = for c in {s, φ, z}: |M_c^fine − M_c^coarse| / M_c^fine ≤ 0.05, with M_c = max over nodes of |ω_c|, from INIT_RING(3), with the same formulas as v0+2. **The maxima of different components sit at different nodes.** That's fine; each is compared only with itself.
+2. **The Lean statement as written is true but loose.** The brief asks for 2·S(m) ≥ (m+2)·2^(m−1), with S(m) = Σ_{k=1}^{2^m} ⌊2^m/k⌋. From first principles: for k ≤ 2^m, ⌊2^(m+1)/k⌋ ≥ 2·⌊2^m/k⌋, and each of the 2^m new terms k ∈ (2^m, 2^(m+1)] gives ⌊2^(m+1)/k⌋ ≥ 1. So **S(m+1) ≥ 2·S(m) + 2^m**, with S(0) = 1. This gives the tighter **2·S(m) ≥ (m+2)·2^m**, a factor of 2 above the brief's, which follows from it. Best guess: prove the tighter form by induction on m and derive the brief's as a corollary. It's exact for m ≤ 3 (S = 1, 3, 8, 20).
+3. **Prediction, with a stated uncertainty:** ω_φ = s·η is read directly, so its gap is only a sampling gap. ω_s and ω_z are central differences, with error ∝ H². At H = 0.125 against a ring radius of 0.6, that's of order (0.125/0.6)²/6 ≈ 0.7%, plus the sampling gap. **Predicted: all three within 5%.** Not certain for the derivative components; if one misses, it's reported as missing.
+
+| call | pass if |
+|---|---|
+| C1 | all six maxima computed (3 components × 2 grids), from programs that assert their H |
+| C2 | ω_s within 5% |
+| C3 | ω_φ within 5% |
+| C4 | ω_z within 5% |
+| KB | coarse with ω_z dropped: M_z = 0 against the fine value, gap = **100%** (> 5%): **noise** |
+| Lean | `Harmonic2.lean`: ∀ m, 2·S(m) ≥ (m+2)·2^m by induction (general), and the brief's 2·S(m) ≥ (m+2)·2^(m−1) as a corollary. Known-bad: 2·S(m) ≥ (m+3)·2^m for all m must fail (m = 0: 2 ≥ 3 is false) |
+
+**Price:** coarse about 0.25M (one sweep plus the known-bad sweep); fine about 0.8M; comparison negligible. **About 1.1M**, plus guard 2.8M, so **about 3.9M**. Ledger `bk3_ledger.json`, stop 1.6M. Rows BK17 onward.
