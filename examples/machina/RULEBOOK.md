@@ -662,3 +662,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **A program that hits the 8M cap burns 8M, whatever the ledger books.** The ledger charges a failed run at its projection; record the real cost (about 8M a run) by hand. Price a full rhs over both equations at about 2.5M per pass on 960 nodes; two passes plus set-up don't fit in one program.
 - **Bind values below about 1e-12 scaled** (×1e18, plus a flag), from the start. The chain's tamper test misses them.
 - **chain_tool refuses a `|` in a description; map_check prints CITES.**
+
+## v0+122 (2026-12-11), from cross_check v0+1
+- **launch.py charges a cap hit the count the runner states** ("exceeded N steps"; kind 'cap-hit'), not the projection. Tested at 0 steps on the real stored failures; ok runs and other runtime errors unchanged. cross_check's ledger re-booked (+15M).
+- **cross_check closed; 17 of 17 at the gate.** Every checkable numerical item in the owner's NS material is now tested (ns_map).
+- **A known-bad can often run on stored evidence instead of a fresh failure.** Here that saved an 8M deliberate cap hit.

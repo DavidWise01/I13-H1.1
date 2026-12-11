@@ -1,5 +1,5 @@
 {
- "spent": 34109244,
+ "spent": 49109244,
  "runs": [
   [
    "cx_ns8",
@@ -18,21 +18,24 @@
   ],
   [
    "cx_sw",
+   8000000,
    3000000,
-   3000000,
-   "unmeasured"
+   "cap-hit",
+   "rebooked 2026-12-11 from the 3M estimate (cross_check v0+1)"
   ],
   [
    "cx_swkb",
+   8000000,
    3000000,
-   3000000,
-   "unmeasured"
+   "cap-hit",
+   "rebooked 2026-12-11 from the 3M estimate (cross_check v0+1)"
   ],
   [
    "cx_sw",
+   8000000,
    3000000,
-   3000000,
-   "unmeasured"
+   "cap-hit",
+   "rebooked 2026-12-11 from the 3M estimate (cross_check v0+1)"
   ],
   [
    "cx_swA",
@@ -71,6 +74,10 @@
      "cx_sw"
     ]
    }
+  ],
+  [
+   null,
+   "cross_check v0+1: the three capped runs re-booked from 3,000,000 to 8,000,000 each (+15,000,000); spent now 49,109,244. A fourth capped run (a direct diagnostic, outside any ledger) also ran 8,000,000; real spend for the thread is spent + 8,000,000."
   ]
  ]
 }

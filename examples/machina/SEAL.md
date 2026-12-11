@@ -682,3 +682,12 @@ S493 | ../cross_check/cx_scaled.out | ck | 3517994 | cross_check v0
 S494 | ../cross_check/chain_v0.out | ck | 58092917 | cross_check v0
 S495 | ../cross_check/chain_v0_kb.out | ck | 58517975 | cross_check v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S496 | ../cross_check/y1.out | ck | 246446 | cross_check v0+1
+S497 | ../cross_check/y2.out | ck | 43245 | cross_check v0+1
+S498 | ../cross_check/y3_kb.out | ck | 246376 | cross_check v0+1
+S499 | ../cross_check/y456.out | ck | 835803 | cross_check v0+1
+S500 | ../cross_check/cx_ledger.json | ck | 101037985 | cross_check v0+1
+S501 | ../ns_map/MAP.md | ck | 217225492 | cross_check v0+1
+S502 | launch.py | ck | 938848038 | cross_check v0+1
+<!-- /SEAL -->

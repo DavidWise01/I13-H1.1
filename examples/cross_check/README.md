@@ -89,3 +89,32 @@ Bound: CX1–CX18 (0 DEAD), links Q1L–Q7L, seals S486–S495.
 | Y7 | cx_ledger.json corrected by `reprice` | the three capped runs re-booked from 3M to 8M each; spent rises by 15M; the fourth capped run (outside any ledger) noted |
 
 Price: 0 machine programs, except one seal program and the commit inspection.
+
+### v0+1 results · 2026-12-11
+
+| call | measured | stamp |
+|---|---|---|
+| Y1 closing_check on cross_check | passes (y1.out) | LIT |
+| Y2 closing_gate --all | **TRIGGERED = 17, PASSED = 17, REFUSED = 0** (y2.out) | LIT |
+| Y3 known-bad: stamps line claiming 17 LIT | fails, COUNTS_MATCH = 0 (y3_kb.out) | LIT |
+| Y4 `classify` on the stored cap failures | ('cap-hit', 8000000) for cx_sw.out and cx_swkb.out (y456.out) | LIT |
+| Y5 known-bad: an ok run | ('ok', 5186411), unchanged | LIT |
+| Y6 known-bad: another runtime error | ('unmeasured', projection), unchanged | LIT |
+| Y7 the ledger re-booked | +15,000,000; spent 49,109,244; ledger_guard: ESTIMATES_REAL = 0 across 42 ledgers | LIT |
+
+## Closing table · cross_check · 2026-12-11 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | do the owner's 2D solver and the swirling solver share the diffusion-plus-Heun fingerprint? | yes: one Heun step on a diffusion eigenmode hits Heun's factor to 1.1e-16 and 1.1e-15 (2D, N 8 and 16) and 1.65e-16 (swirl, ψ held at 0); a 1% ν error shows at 2.8e-5 to 9.4e-5. The swirl's lowest radial eigenvalue is −14.61 (continuum −14.68) | 18 LIT |
+| v0+1 | close; book cap hits at their real size; the map | the ledger now charges a cap hit the count the runner states (8,000,000), tested on the real stored failures at 0 steps; cross_check's ledger re-booked to 49,109,244 | evidence files only |
+
+**Stamps:** 18 rows, 18 LIT, 0 AMBER, 0 DEAD
+
+**Spend:** 49,109,244 I-13 steps in cx_ledger.json (re-booked: the three capped runs at 8M each), plus one 8M capped diagnostic run outside any ledger: **57,109,244 real**. About 32M of that was lost to the cap on a mispriced single program. Commit-time inspections are in no ledger.
+
+**What the board can't see:** the swirling step's advection and ψ solve (ψ was held at 0 here); the 2D solver's convergence against the continuum beyond its README (3.95× per halving); any nonlinear cross-check, since the two solvers share no common nonlinear flow on these grids.
+
+Bound: CX1–CX18, links Q1L–Q7L. RULEBOOK v0+121, v0+122.
+
+*Closing checks* (evidence files, not bound rows): y1.out (closing_check), y2.out (closing_gate --all), y3_kb.out (stamps line claiming 17 LIT), y456.out (`classify` on the stored outputs).

@@ -34,3 +34,8 @@ What the 15 closed threads say about each item in the owner's Navier–Stokes ma
 - **C12** (the owner's "torroid"): per the correction above, settled through C3, which is Hill's vortex, the owner's toroidal flow.
 - **A thin vortex ring with a hole,** the other end of the family, is now measured and closed (thread thin_ring, TN1–TN44): it travels at 0.717 of Kelvin–Saffman in the 1-radius tube, rising to 0.861 as the wall moves out, with a fitted no-wall limit of about 0.90 (AMBER).
 - **Next untouched real topic:** C2, the owner's 2D periodic solver, never cross-checked against the swirling line.
+
+## Update · 2026-12-11 (appended)
+
+- **C2** (the owner's 2D periodic solver): **settled for the shared core.** Its one-step Taylor–Green decay matches Heun's factor to 1.1e-16 (N 8) and 1.1e-15 (N 16), and the swirling solver's matches to 1.65e-16 on its own diffusion eigenmode (thread cross_check, CX1–CX18). Their advection is not cross-checked: the two geometries share no common nonlinear flow on these grids.
+- **What's left untouched:** C4, C6, C7 (records, nothing to compute), C10 (the home page, nothing to test), C13 ("solved", out of this grid's reach). Every checkable numerical item in the owner's Navier–Stokes material has now been tested.

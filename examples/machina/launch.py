@@ -21,6 +21,8 @@ def classify(out,projected):
     if m: return 'ok',int(m.group(1))
     m=re.search(r'RUN ERROR · (\d+) step',out)
     if m: return 'runtime-error',int(m.group(1))
+    m=re.search(r'exceeded (\d+) steps',out)
+    if m: return 'cap-hit',int(m.group(1))
     codes=re.findall(r'error\[E(\d{4})\]',out)
     if codes and not any(c.startswith('05') for c in codes): return 'compile-error',0
     return 'unmeasured',int(round(projected))

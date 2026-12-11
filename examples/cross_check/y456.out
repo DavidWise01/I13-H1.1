@@ -1,0 +1,4 @@
+Y4 cx_sw.out -> ('cap-hit', 8000000)
+Y4b cx_swkb.out -> ('cap-hit', 8000000)
+Y5 cx_swA.out -> ('ok', 5186411)
+Y6 synthetic E0507 -> ('unmeasured', 1234567)
