@@ -1,0 +1,4 @@
+'MaxGe.left_le' depends on axioms: [propext]
+'MaxGe.pointwise' depends on axioms: [propext, Quot.sound]
+'kb_refuted' depends on axioms: [propext]
+exit 0

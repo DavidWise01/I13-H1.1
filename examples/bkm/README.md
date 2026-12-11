@@ -386,3 +386,25 @@ prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
 | Lean | `MaxGe.lean`: ∀ a b, a ≤ max a b, and ∀ a b, b ≤ max a b (Nat). Known-bad: max a b ≤ a for all a, b must fail |
 
 **Price:** 8 states × 64 axis points × 3 estimates, with the state array passed per call: about **0.6M**, plus guard 3.2M, so **about 3.8M**. Ledger `bk8_ledger.json`, stop 1.2M. Rows BK98 onward. Handcopies listed before closing.
+
+## v0+15 · 2026-12-11 · results of v0+14 (appended)
+
+`bk8_corr.out` (one I-13 program, 62,921 steps; no solver library):
+
+| state | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| grid peak W | 7.6165 | 7.6045 | 7.5851 | 7.5782 | 7.6038 | 7.6249 | 7.6406 | 7.6517 |
+| axis ω_z (two-node) | 7.4279 | 7.3651 | 7.3061 | 7.2475 | 7.1868 | 7.1286 | 7.0844 | 7.0424 |
+
+| call | result | stamp |
+|---|---|---|
+| T three-node formula exact on a polynomial | error 0 | LIT |
+| M1 corrected ≥ uncorrected at every state | 8/8 | LIT (by construction; `MaxGe.lean`) |
+| M2 corrected integral at most linear | LIN **0.9992**, I₇ = 0.8843: identical to v0, because the axis never wins | LIT |
+| M3 states where the axis sets the peak | **0 of 8** | reported |
+| KB one-node further from the three-node reference than two-node, every state | 8/8 | LIT |
+| Lean `MaxGe.lean` | a ≤ max a b, b ≤ max a b, and the pointwise version over a trajectory (`zipWith max`); known-bad (max a b ≤ a) exit 1, refuted | LIT |
+
+**What it shows:** over the 7 forced steps, ω_z on the axis **falls steadily**, by **5.1%** (per mille 51, from `bk8_drop.out`), while the off-axis peak dips and recovers. The axis sat 2.4% below the grid peak at the start and 7.9% below at the end (per mille 24 and 79). In this run the forcing (AF·η, which grows the meridional vorticity) feeds the off-axis peak, not the axial spin, so the axis estimate never changes the monitor's reading. The correction is in place and does nothing here, for a measured reason.
+
+**Price:** bk8 ledger 62,921; drop check 49 (bk8b, unsealed); guard 3.28M, passed first time; close and reseals. **About 3.5M**, against the pre-registered 3.8M.

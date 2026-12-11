@@ -303,3 +303,5 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `bkm/bk6_axis.i13` (bkm v0+10) | two long decimals | 7.492196173617309, 7.667100615386269 | written by axislimit.py from bk2_coarse2.out W and bk2_fine.out W (the grids' total peaks, for A2b) | exact |
 | `bkm/bk6_ratio.i13` (bkm v0+10) | six values | EONEC_PPM, EONEF_PPM, ETWOC_PPM, ETWOF_PPM, ONEC, INF | copied by script from bk6_axis.out | exact |
 | `bkm/bk7_refine.i13` (bkm v0+12) | typed values | 7.667100615386269 (bk2_fine.out W); PEAKKB 7.448481497610767, PS1 0.5700000000000001, PZ1 1 (bk7_scan.out) | written by peak.py: the grid's fine total peak for C1/C2, the known-bad's peak, and the refine window's centre | exact |
+| `bkm/bk8_corr.i13` (bkm v0+14) | eight typed peaks | W0–W7 | copied by corrected.py from bk_run.out (bkm v0, the same 8 states and formula) | exact |
+| `bkm/corrected.py` three-node coefficients (bkm v0+14) | 3/2, −3/20, 1/90 | a·H² from G at H, 2H, 3H | derived by Cramer's rule in exact fractions (Python, a formula derivation); checked in I-13 by exact recovery of a from a polynomial (T = 1, TESTERR = 0) | exact |

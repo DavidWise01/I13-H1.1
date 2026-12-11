@@ -95,4 +95,28 @@ BK94 | bkm v0+12 C3 off the axis (1 = yes) | ../bkm/bk7_refine.out | C3 | dg | 1
 BK95 | bkm v0+12 known-bad peak below the true peak (1 = yes) | ../bkm/bk7_refine.out | KB | dg | 1 | LIT | bkm v0+12
 BK96 | bkm v0+12 edge probe: abs w at r 0.999, z = z0 | ../bkm/bk7_edge.out | E1 | dg | 7.852991322987473 | LIT | bkm v0+12
 BK97 | bkm v0+12 edge probe: abs w at r 0.99975, z = z0 | ../bkm/bk7_edge.out | E2 | dg | 7.853847907620777 | LIT | bkm v0+12
+BK98 | bkm v0+14 axis estimate of w_z (two-node), driven state 0 | ../bkm/bk8_corr.out | AX0 | dg | 7.427900727428433 | LIT | bkm v0+14
+BK99 | bkm v0+14 axis estimate of w_z (two-node), driven state 1 | ../bkm/bk8_corr.out | AX1 | dg | 7.365089326564626 | LIT | bkm v0+14
+BK100 | bkm v0+14 axis estimate of w_z (two-node), driven state 2 | ../bkm/bk8_corr.out | AX2 | dg | 7.306054256585998 | LIT | bkm v0+14
+BK101 | bkm v0+14 axis estimate of w_z (two-node), driven state 3 | ../bkm/bk8_corr.out | AX3 | dg | 7.247481111743397 | LIT | bkm v0+14
+BK102 | bkm v0+14 axis estimate of w_z (two-node), driven state 4 | ../bkm/bk8_corr.out | AX4 | dg | 7.186809911895452 | LIT | bkm v0+14
+BK103 | bkm v0+14 axis estimate of w_z (two-node), driven state 5 | ../bkm/bk8_corr.out | AX5 | dg | 7.128631243140764 | LIT | bkm v0+14
+BK104 | bkm v0+14 axis estimate of w_z (two-node), driven state 6 | ../bkm/bk8_corr.out | AX6 | dg | 7.084420475790325 | LIT | bkm v0+14
+BK105 | bkm v0+14 axis estimate of w_z (two-node), driven state 7 | ../bkm/bk8_corr.out | AX7 | dg | 7.042375822429463 | LIT | bkm v0+14
+BK106 | bkm v0+14 known-bad noise at state 0 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB0 | dg | 1 | LIT | bkm v0+14
+BK107 | bkm v0+14 known-bad noise at state 1 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB1 | dg | 1 | LIT | bkm v0+14
+BK108 | bkm v0+14 known-bad noise at state 2 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB2 | dg | 1 | LIT | bkm v0+14
+BK109 | bkm v0+14 known-bad noise at state 3 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB3 | dg | 1 | LIT | bkm v0+14
+BK110 | bkm v0+14 known-bad noise at state 4 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB4 | dg | 1 | LIT | bkm v0+14
+BK111 | bkm v0+14 known-bad noise at state 5 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB5 | dg | 1 | LIT | bkm v0+14
+BK112 | bkm v0+14 known-bad noise at state 6 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB6 | dg | 1 | LIT | bkm v0+14
+BK113 | bkm v0+14 known-bad noise at state 7 (1 = one-node further from the three-node reference than two-node) | ../bkm/bk8_corr.out | KB7 | dg | 1 | LIT | bkm v0+14
+BK114 | bkm v0+14 M1 corrected peak at least the uncorrected at every state (1 = yes) | ../bkm/bk8_corr.out | M1 | dg | 1 | LIT | bkm v0+14
+BK115 | bkm v0+14 M2 corrected integral at most linear (1 = yes) | ../bkm/bk8_corr.out | M2 | dg | 1 | LIT | bkm v0+14
+BK116 | bkm v0+14 M3 states where the axis sets the peak | ../bkm/bk8_corr.out | M3 | dg | 0 | LIT | bkm v0+14
+BK117 | bkm v0+14 corrected running integral over 7 steps | ../bkm/bk8_corr.out | IC7 | dg | 0.8843033758233474 | LIT | bkm v0+14
+BK118 | bkm v0+14 corrected integral over first peak times elapsed time | ../bkm/bk8_corr.out | LIN | dg | 0.9991756269894754 | LIT | bkm v0+14
+BK119 | bkm v0+14 three-node formula exact on a polynomial (1 = yes) | ../bkm/bk8_corr.out | T | dg | 1 | LIT | bkm v0+14
+BK120 | bkm v0+14 three-node test error | ../bkm/bk8_corr.out | TESTERR | dg | 0 | LIT | bkm v0+14
+BK121 | bkm v0+14 known-bad noise at all 8 states (1 = yes) | ../bkm/bk8_corr.out | KBALL | dg | 1 | LIT | bkm v0+14
 <!-- /ROWS -->
