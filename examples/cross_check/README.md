@@ -66,3 +66,26 @@ Price: 2D one step ≈ 0.8M (N 8) + 3.1M (N 16) + 0.8M (known-bad); swirl ≈ 2 
   - map_check.py prints CITES (it reads 32).
 
 Bound: CX1–CX18 (0 DEAD), links Q1L–Q7L, seals S486–S495.
+
+## v0+1 · 2026-12-11 · close cross_check; the ledger books a cap hit at its real size; the map. Pre-registration
+
+**Listed before any number was called:** threads closed now: close_audit, driven, faster_step, fine_run, fine_step, headroom, leak_scale, ns_close, ns_review, runner_steps, slope_k, step_edge, thin_ring, upwind_order, value_margin, wide_limiter. That's **16**. **Stamps, read from the bound page:** cross_check 18 rows, 18 LIT, 0 AMBER, 0 DEAD.
+
+**prior.py "unmeasured", count line verbatim:** `PRIOR: 11 hit(s) outside any own thread`. Read before writing:
+- **upwind_order v0+6** set the rule now in launch.py: a runtime error (E05xx) has lost its step count, so charge the projection as "unmeasured".
+- **runner_steps** proposed a runner change that prints `RUN ERROR · N step(s)`. That's the owner's open pull request #67, unmerged, so the runner here doesn't print it.
+- keep_spinning and ns_close use the word for other things.
+
+**First-principles correction to my recommendation (before any change):** the cap error does carry its count. The runner says `reference VM exceeded 8000000 steps`. So the fix is narrow: in `classify`, when that line appears, charge the stated N, kind 'cap-hit', ledger green, because it's a measured cost. Other E05xx errors keep v0+2's rule. And the known-bad needs **no 8M run**: the real failed outputs are on disk (cx_sw.out, cx_swkb.out), so I test `classify` on them directly, at 0 steps. That replaces the 8M known-bad I'd priced.
+
+| call | test | pass if |
+|---|---|---|
+| Y1 | closing_check on cross_check | passes |
+| Y2 | closing_gate --all | 17 triggered, 17 passed |
+| Y3 known-bad | cross_check's stamps line claiming 17 LIT, in a copy | fails on counts |
+| Y4 | `classify` on the stored cx_sw.out | ('cap-hit', 8000000) |
+| Y5 known-bad | `classify` on a stored ok run (cx_swA.out) | ('ok', 5186411), unchanged |
+| Y6 known-bad | `classify` on a synthetic E05xx error without the "exceeded" line | ('unmeasured', projection), unchanged |
+| Y7 | cx_ledger.json corrected by `reprice` | the three capped runs re-booked from 3M to 8M each; spent rises by 15M; the fourth capped run (outside any ledger) noted |
+
+Price: 0 machine programs, except one seal program and the commit inspection.
