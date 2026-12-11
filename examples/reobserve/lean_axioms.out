@@ -1,0 +1,6 @@
+'Reobserve.gone_iff' does not depend on any axioms
+'Reobserve.changed_iff' does not depend on any axioms
+'Reobserve.same_iff' does not depend on any axioms
+'Reobserve.new_iff' does not depend on any axioms
+'Reobserve.covers' does not depend on any axioms
+exit 0

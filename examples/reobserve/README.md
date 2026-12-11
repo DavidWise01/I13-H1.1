@@ -28,3 +28,27 @@
 **A caveat stated now:** the C6 record's I-13 baseline came from text I wrote to disk from the connector's output yesterday. Today's text is written the same way. If R1's hash differs but its blob doesn't, the copying changed, not the record. The tool prints both, so that case is visible rather than mislabelled.
 
 **Price:** 3 or 4 reads, 1 seal_batch hash program, 1 classify program (a few k steps), 3 Lean runs. Ledger ro_ledger.json, stop 0.1M, guard 0.02M. Rows RO.
+
+## v0+1 · 2026-12-11 · results (appended)
+
+Fetched: C6 record via the GitHub connector (toph-cortex main 2faa2742, blob `d7ce2cc0…`); C7 README via the connector (at ad53419d, blob `1297e1e8…`); the syndicated referent via web fetch, which "failed at its site (client_error), nothing retrieved".
+
+`report.txt`, verbatim (I-13 classifier, 123 steps):
+```
+c6_record: SAME · fetched 1 · blob = · i13 now 215728729 base 215728729
+c7_readme: SAME · fetched 1 · blob = · i13 now 257557977 base None
+c6_syndicated: GONE · fetched 0 · blob n/a · i13 now None base None
+c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 215728729
+```
+
+| call | result | stamp |
+|---|---|---|
+| R1 C6 record SAME on both fingerprints | SAME; blob and I-13 hash both match | LIT |
+| R2 C7 README SAME by blob; I-13 baseline set | SAME; baseline 257557977 written to `baseline_next.json` | LIT |
+| R3 syndicated referent GONE | GONE | LIT |
+| KB one character changed (2026-10-27 → 2026-10-28) | CHANGED; 215728809 ≠ 215728729 | LIT |
+| Lean `Status.lean` | exit 0; 0 `sorry`; all five theorems depend on **no axioms**; known-bad (GONE branch dropped) exit 1 | LIT |
+
+**What it says:** nothing on the map moved since it was last read. The one source that left (the syndicated copy) is still gone, and the tool says "gone", not "changed".
+
+**What it can't see (AMBER):** the known-bad hash differs from the baseline by exactly 80 (215728809 − 215728729). Changing '7' to '8' adds 1 to one character code, so the I-13 hash looks like a weighted sum. That's fine for catching accidental drift, but a deliberate edit that keeps the sum can pass it. **The blob SHA is the guard that holds against a deliberate edit; the I-13 hash only catches accidents.** For sources with no blob, such as web pages, today's tool has only the weak check.

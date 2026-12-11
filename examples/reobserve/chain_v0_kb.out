@@ -1,0 +1,25 @@
+RUN OK · 211 step(s) · peak stack 4 · call depth 2
+V_RO1 = 3
+B_RO1 = 2
+OK_RO1 = 0
+V_RO2 = 2
+B_RO2 = 2
+OK_RO2 = 1
+V_RO3 = 0
+B_RO3 = 0
+OK_RO3 = 1
+V_RO4 = 1
+B_RO4 = 1
+OK_RO4 = 1
+V_RO5 = 257557977
+B_RO5 = 257557977
+OK_RO5 = 1
+V_RO6 = 215728809
+B_RO6 = 215728809
+OK_RO6 = 1
+LK_O1L = 1
+OK_L_O1L = 0
+A_ALL = 5
+A_OF = 6
+B_ALL = 0
+B_OF = 1

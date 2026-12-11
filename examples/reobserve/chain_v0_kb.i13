@@ -1,0 +1,28 @@
+// chain_tool: reobserve thread (RO rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_RO1 <- 3
+I B_RO1 <- 2
+I OK_RO1 <- ok(V_RO1, B_RO1, 0.5)
+I V_RO2 <- 2
+I B_RO2 <- 2
+I OK_RO2 <- ok(V_RO2, B_RO2, 0.5)
+I V_RO3 <- 0
+I B_RO3 <- 0
+I OK_RO3 <- ok(V_RO3, B_RO3, 0.5)
+I V_RO4 <- 1
+I B_RO4 <- 1
+I OK_RO4 <- ok(V_RO4, B_RO4, 0.5)
+I V_RO5 <- 257557977
+I B_RO5 <- 257557977
+I OK_RO5 <- ok(V_RO5, B_RO5, 0.5)
+I V_RO6 <- 215728809
+I B_RO6 <- 215728809
+I OK_RO6 <- ok(V_RO6, B_RO6, 0.5)
+// O1L: both records still on file read the same
+I LK_O1L <- V_RO1 - V_RO2
+I OK_L_O1L <- ok(LK_O1L, 0, 0.000000000001)
+I A_ALL <- OK_RO1 + OK_RO2 + OK_RO3 + OK_RO4 + OK_RO5 + OK_RO6
+I A_OF <- 6
+I B_ALL <- OK_L_O1L
+I B_OF <- 1

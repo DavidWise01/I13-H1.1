@@ -1,0 +1,28 @@
+Status_kb.lean:13:9: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Status_kb.lean:22:86: error: Tactic `decide` proved that the proposition
+  ∀ (x : Bool × Option Bool × Option Bool),
+    x ∈ allInputs → (cls x.fst x.snd.fst x.snd.snd = Status.gone ↔ x.fst = false)
+is false
+Status_kb.lean:24:102: error: Tactic `decide` proved that the proposition
+  ∀ (x : Bool × Option Bool × Option Bool),
+    x ∈ allInputs →
+      (cls x.fst x.snd.fst x.snd.snd = Status.changed ↔
+        x.fst = true ∧ (x.snd.fst = some false ∨ x.snd.snd = some false))
+is false
+Status_kb.lean:27:54: error: Tactic `decide` proved that the proposition
+  ∀ (x : Bool × Option Bool × Option Bool),
+    x ∈ allInputs →
+      (cls x.fst x.snd.fst x.snd.snd = Status.same ↔
+        x.fst = true ∧
+          x.snd.fst ≠ some false ∧ x.snd.snd ≠ some false ∧ (x.snd.fst = some true ∨ x.snd.snd = some true))
+is false
+Status_kb.lean:28:115: error: Tactic `decide` proved that the proposition
+  ∀ (x : Bool × Option Bool × Option Bool),
+    x ∈ allInputs → (cls x.fst x.snd.fst x.snd.snd = Status.new ↔ x.fst = true ∧ x.snd.fst = none ∧ x.snd.snd = none)
+is false
+exit 1

@@ -1,0 +1,21 @@
+{
+ "name": "reobserve thread (RO rows, v0)",
+ "rows": [
+  "RO1",
+  "RO2",
+  "RO3",
+  "RO4",
+  "RO5",
+  "RO6"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "O1L",
+   "V_RO1 - V_RO2",
+   "0",
+   "0.000000000001",
+   "both records still on file read the same"
+  ]
+ ]
+}
