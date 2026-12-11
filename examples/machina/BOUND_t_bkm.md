@@ -81,4 +81,18 @@ BK80 | bkm v0+10 known-bad made noise (1 = yes) | ../bkm/bk6_axis.out | KB | dg 
 BK81 | bkm v0+10 one-node error ratio per halving, per mille (4000 for H squared) | ../bkm/bk6_ratio.out | R1 | dg | 3958 | LIT | bkm v0+10
 BK82 | bkm v0+10 two-node error ratio per halving, per mille (16000 for H to the 4th) | ../bkm/bk6_ratio.out | R2 | dg | 15597 | LIT | bkm v0+10
 BK83 | bkm v0+10 coarse one-node estimate equals the fine innermost reading exactly (1 = yes) | ../bkm/bk6_ratio.out | SAMEONE | dg | 1 | LIT | bkm v0+10
+BK84 | bkm v0+12 half-ball scan at 0.03: peak abs w | ../bkm/bk7_scan.out | PEAK1 | dg | 7.794851284107748 | LIT | bkm v0+12
+BK85 | bkm v0+12 half-ball scan: s at the peak | ../bkm/bk7_scan.out | PS1 | dg | 0.5700000000000001 | LIT | bkm v0+12
+BK86 | bkm v0+12 half-ball scan: z at the peak | ../bkm/bk7_scan.out | PZ1 | dg | 1 | LIT | bkm v0+12
+BK87 | bkm v0+12 known-bad scan with w_phi dropped: peak | ../bkm/bk7_scan.out | PEAKKB | dg | 7.448481497610767 | LIT | bkm v0+12
+BK88 | bkm v0+12 mirror pair 1 difference | ../bkm/bk7_scan.out | SYM1 | dg | 0 | LIT | bkm v0+12
+BK89 | bkm v0+12 mirror pair 3 difference | ../bkm/bk7_scan.out | SYM3 | dg | 0 | LIT | bkm v0+12
+BK90 | bkm v0+12 refined scan: s at the peak | ../bkm/bk7_refine.out | PS | dg | 0.5940000000000001 | LIT | bkm v0+12
+BK91 | bkm v0+12 refined scan: r at the peak (last point inside the ball) | ../bkm/bk7_refine.out | PR | dg | 0.9900000000000002 | LIT | bkm v0+12
+BK92 | bkm v0+12 C1 refined peak at least the fine grid's 7.6671 (1 = yes) | ../bkm/bk7_refine.out | C1 | dg | 1 | LIT | bkm v0+12
+BK93 | bkm v0+12 C2 within 5 percent (1 = yes) | ../bkm/bk7_refine.out | C2 | dg | 1 | LIT | bkm v0+12
+BK94 | bkm v0+12 C3 off the axis (1 = yes) | ../bkm/bk7_refine.out | C3 | dg | 1 | LIT | bkm v0+12
+BK95 | bkm v0+12 known-bad peak below the true peak (1 = yes) | ../bkm/bk7_refine.out | KB | dg | 1 | LIT | bkm v0+12
+BK96 | bkm v0+12 edge probe: abs w at r 0.999, z = z0 | ../bkm/bk7_edge.out | E1 | dg | 7.852991322987473 | LIT | bkm v0+12
+BK97 | bkm v0+12 edge probe: abs w at r 0.99975, z = z0 | ../bkm/bk7_edge.out | E2 | dg | 7.853847907620777 | LIT | bkm v0+12
 <!-- /ROWS -->

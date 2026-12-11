@@ -1,0 +1,5 @@
+NestedMax_kb.lean:32:8: error: unsolved goals
+case nil
+m : List Nat
+⊢ maxL m = 0
+exit 1

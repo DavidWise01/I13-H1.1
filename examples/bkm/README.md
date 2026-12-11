@@ -334,3 +334,29 @@ The seam (v0+5/v0+7) was the cause for ω_s only. Every gap in the three compone
 | Lean | `NestedMax.lean`: max over a list ≤ max over that list with more points appended (∀ l m), by induction. Known-bad: the reverse inequality claimed for all lists must fail |
 
 **Price:** a g call costs about 1.1k steps (v0+9: (83k − 70k tables) / 12). There are 5 g calls per point, about 300 points in the half-ball scan plus 121 refined, plus the known-bad's half-scan. **About 3.0M**, above the brief's 1.5M, because I priced g at 1k steps there without measuring. Two programs (scan, then refine), each under the cap. Plus guard 3.1M, so **about 6.1M**. Ledger `bk7_ledger.json`, stop 4.0M. Rows BK84 onward. Handcopies listed before closing.
+
+## v0+13 · 2026-12-11 · results of v0+12 (appended)
+
+prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
+
+| scan | |ω| peak | where |
+|---|---|---|
+| half-ball, spacing 0.03 (420 points) | 7.7949 | s = 0.57, z = z₀ (r = 0.95) |
+| refined, spacing 0.006 (121 points) | **7.8426** | s = 0.594, z = z₀, **r = 0.99: the last point inside the ball in the window** |
+| edge probe | **7.8530 at r = 0.999; 7.8538 at r = 0.99975** | z = z₀, the equator |
+| known-bad: ω_φ dropped | 7.4485 | |
+
+| call | result | stamp |
+|---|---|---|
+| C1 true peak ≥ 7.6671 | refined 7.8426, edge 7.8538 | LIT (v0+12 flag 1's caution was not needed here) |
+| C2 grid within 5% of the true peak | the fine grid's 7.6671 is **2.24%** below the refined peak, and about **2.4%** below the edge limit | LIT |
+| C3 off the axis | s = 0.594 of the ball's 0.6 | LIT |
+| KB ω_φ dropped gives a lower peak | 7.4485 < 7.8426 | LIT |
+| SYM three mirror pairs within 10⁻¹² | two exactly 0; one **5.3×10⁻¹²** | **DEAD as written.** The pair differs by rounding amplified by 1/h (h = 10⁻⁴). The field is symmetric; my tolerance was set below what an h = 10⁻⁴ difference can deliver |
+| Lean `NestedMax.lean` | `le_append` (max over l ≤ max over l ++ m) and `mem_le` (any listed point ≤ the max), by induction; known-bad (refining lowers the max) exit 1, refuted (`kb_refuted`). The refine window contains the coarse best point, so `mem_le` is the step that makes 7.8426 ≥ 7.7949 a guarantee, not luck | LIT |
+
+**What the true peak is:** this field's ‖ω‖∞ is a **supremum at its own jump**: the one-sided limit at the ball's equatorial edge, r → 1⁻, where ω_φ and the G-derivatives drop to 0 outside. Its value is about **7.854**, approached from inside: 7.8426 → 7.8530 → 7.8538 as r = 0.99 → 0.999 → 0.99975. It isn't attained at any point (it's a limit). The fine grid's total (7.6671) reads it about 2.4% low, the coarse (7.4922) about 4.6% low. **Both are within 5%**, and the monitor is honest about this field to that accuracy, but its readings are lower bounds of a supremum the grid can't sit on.
+
+**Binding:** 14 rows (BK84–BK97). The refined peak and its gap failed the resolution test and stay sealed in bk7_refine.out, unbound: binding integer versions would cost another close and guard (about 3M) for values the edge probe (BK96, BK97) already supersedes.
+
+**Price:** bk7 ledger **8,000,153** (scan 6,693,523 at 3.35×; refine 1,218,455 at 1.22×; edge 88,175); two stop raises recorded before each run; guard 3.17M; close and reseals. **About 11.4M**, against the pre-registered 6.1M and the brief's 4.6M. My per-point price (5.5k steps) was 30% low, and the scan included the full known-bad scan. Flagged.

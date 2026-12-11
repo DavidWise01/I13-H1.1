@@ -1033,3 +1033,12 @@ S776 | ../bkm/lean_twonode_axioms.out | ck | 2485234 | bkm v0+10
 S777 | ../bkm/chain_v10.out | ck | 515973412 | bkm v0+10
 S778 | ../bkm/chain_v10_kb.out | ck | 515968961 | bkm v0+10
 <!-- /SEAL -->
+<!-- SEAL -->
+S779 | ../bkm/peak.py | ck | 318842079 | bkm v0+12
+S780 | ../bkm/bk7_unbound.json | ck | 255297 | bkm v0+12
+S781 | ../bkm/lean_nmax.out | ck | 1638 | bkm v0+12
+S782 | ../bkm/lean_nmax_kb.out | ck | 336535 | bkm v0+12
+S783 | ../bkm/lean_nmax_axioms.out | ck | 1358842 | bkm v0+12
+S784 | ../bkm/chain_v12.out | ck | 696175961 | bkm v0+12
+S785 | ../bkm/chain_v12_kb.out | ck | 696170804 | bkm v0+12
+<!-- /SEAL -->

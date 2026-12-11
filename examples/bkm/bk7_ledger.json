@@ -1,0 +1,30 @@
+{
+ "spent": 8000153,
+ "runs": [
+  [
+   "bk7_scan",
+   6693523,
+   2000000
+  ],
+  [
+   "bk7_refine",
+   1218455,
+   1000000
+  ],
+  [
+   "bk7_edge",
+   88175,
+   100000
+  ]
+ ],
+ "repriced": [
+  [
+   "bk7_scan measured 6,693,523 = 3.35x its projection 2,000,000; spent 6,693,523 > stop 4,000,000",
+   "bk7_scan 3.35x: 6,693,523 against 2,000,000; 840 point evaluations (two 420-point half-ball scans) at about 8k steps each, not the 5.5k priced (5 g calls plus the qR square roots). Stop raised 4.0M -> 8.0M before the refined scan (121 points, priced at 8k each = 1.0M), recorded here."
+  ],
+  [
+   null,
+   "Stop raised 8.0M -> 8.2M for one edge probe (2 points just inside r = 1, about 86k with the library tables): the refined peak sat on the last point inside the ball, so the supremum is approached at the edge. Recorded before the run."
+  ]
+ ]
+}

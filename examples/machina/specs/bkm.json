@@ -1,5 +1,5 @@
 {
- "name": "bkm thread (BK rows, v0 to v0+10)",
+ "name": "bkm thread (BK rows, v0 to v0+12)",
  "rows": [
   "BK1",
   "BK2",
@@ -81,7 +81,21 @@
   "BK80",
   "BK81",
   "BK82",
-  "BK83"
+  "BK83",
+  "BK84",
+  "BK85",
+  "BK86",
+  "BK87",
+  "BK88",
+  "BK89",
+  "BK90",
+  "BK91",
+  "BK92",
+  "BK93",
+  "BK94",
+  "BK95",
+  "BK96",
+  "BK97"
  ],
  "sources": {},
  "links": [
