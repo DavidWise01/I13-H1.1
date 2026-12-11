@@ -1,0 +1,12 @@
+I WC <- 7.492196173617309
+I WF <- 7.667100615386269
+I WN <- 7.412668120883648
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+I GAP <- ab(WF - WC) / WF
+I KBGAP <- ab(WF - WN) / WF
+I T2 <- 0
+if GAP <= 0.05 { T2 <- 1 }
+I T3 <- 0
+if WF >= WC { T3 <- 1 }
+I KB <- 0
+if KBGAP > 0.05 { KB <- 1 }

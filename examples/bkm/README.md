@@ -76,3 +76,25 @@
 | Lean | `Block.lean`: the **general** harmonic block lemma. For every j: Σ over the block k = 2^j+1 … 2^(j+1) of ⌊2^(j+1)/k⌋ ≥ 2^j, because each term is ≥ 1 (k ≤ 2^(j+1)). Hence the block's Σ 1/k ≥ 2^j / 2^(j+1) = ½. Proved by induction, not `decide`. Known-bad: claiming the sum is ≥ 2^j + 1 must fail at j = 0 |
 
 **Price:** init and peak on 15 × 64 about 0.4M + 0.24M; on 7 × 32 about a quarter of that; the known-bad about 0.06M. **About 0.9M**, plus guard 2.7M, so **about 3.6M**. Ledger `bk2_ledger.json`, stop 1.4M. Rows BK9 onward.
+
+## v0+3 · 2026-12-11 · results of v0+2 (appended)
+
+| | H | ‖ω‖∞ from INIT_RING(3) |
+|---|---|---|
+| coarse 7 × 32 | 0.125 | **7.4922** |
+| fine 15 × 64 | 0.0625 | **7.6671** |
+| coarse without ω_z (known-bad) | 0.125 | 7.4127 |
+
+| call | result | stamp |
+|---|---|---|
+| T1 both computed | yes | LIT |
+| T2 gap ≤ 5% | **2.28%** | LIT |
+| T3 fine ≥ coarse | 7.6671 ≥ 7.4922 | LIT |
+| KB dropping ω_z moves the coarse value > 5% from fine | **3.32%: no noise** | **DEAD.** As pre-registered, the 5% test is **blind to ω_z** for this ring: dropping a whole vorticity component moves the peak less than the grid gap tolerance. A 5% grid test doesn't certify the monitor's ω_z term; only the formula and the code do |
+| Lean `Block.lean` | **general** block lemma by induction: ∀ j, 2^j ≤ Σ_block ⌊2^(j+1)/k⌋ (propext, Quot.sound). Known-bad (≥ 2^j + 1) exit 1, and `kb0` refutes it at j = 0 with no axioms. `#eval` shows the bound is **tight**: block sums are exactly 1, 2, 4, 8, 16, 32 | LIT |
+
+**A dead run, kept:** `bk2_coarse_wrongbox.out`. The library hard-codes H = 0.0625, so `wide.lib(7, 32, …)` built a **smaller box** (radius 0.44, which cuts through the ring's 0.6), not a coarser grid. Its "gap" of 17.8% compared different domains. It was caught by reading the printed H before trusting the number. grids.py now replaces H for the coarse grid (as keep_spinning does) and asserts both printed H values before comparing.
+
+**What this says about the monitor:** its value converges under refinement, with a 2.3% gap at one halving (one ratio, not an order). At t = 0 the fine grid gives 7.667. The driven trajectory, which started later on the same grid, ran 7.58–7.65. That's consistent.
+
+**Price:** bk2 ledger 1,443,370 (wrong-box coarse 405,198 is the waste; real coarse 244,174; fine 793,877; comparisons 121); 3 compile failures booked as estimates; guard 2.76M; close and reseals. **About 4.3M**, against the pre-registered 3.6M.

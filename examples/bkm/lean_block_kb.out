@@ -1,0 +1,6 @@
+Block_kb.lean:37:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑2 ^ j
+exit 1

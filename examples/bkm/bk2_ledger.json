@@ -1,0 +1,54 @@
+{
+ "spent": 1443370,
+ "runs": [
+  [
+   "bk2_coarse",
+   0,
+   200000,
+   "compile-error"
+  ],
+  [
+   "bk2_coarse",
+   0,
+   200000,
+   "compile-error"
+  ],
+  [
+   "bk2_coarse",
+   0,
+   200000,
+   "compile-error"
+  ],
+  [
+   "bk2_coarse",
+   405198,
+   200000
+  ],
+  [
+   "bk2_fine",
+   793877,
+   1300000
+  ],
+  [
+   "bk2_cmp",
+   59,
+   200
+  ],
+  [
+   "bk2_coarse2",
+   244174,
+   420000
+  ],
+  [
+   "bk2_cmp",
+   62,
+   200
+  ]
+ ],
+ "repriced": [
+  [
+   "bk2_coarse measured 405,198 = 2.03x its projection 200,000",
+   "bk2_coarse 2.03x: 405,198 against 200,000 (224 nodes, ring build plus two peak sweeps, about 1,800 steps a node). Fine grid (960 nodes, one sweep) repriced by node count at 1.3M. Stop raised 1.4M -> 2.2M before the fine run, recorded here."
+  ]
+ ]
+}

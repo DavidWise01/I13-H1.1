@@ -1,0 +1,6 @@
+'Block.block' depends on axioms: [propext, Quot.sound]
+'Block.sum_ge_len' depends on axioms: [propext, Quot.sound]
+'Block.term_pos' depends on axioms: [propext, Quot.sound]
+'kb0' does not depend on any axioms
+[(1, 1), (2, 2), (4, 4), (8, 8), (16, 16), (32, 32)]
+exit 0

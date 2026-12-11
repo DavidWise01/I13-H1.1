@@ -1,5 +1,5 @@
 {
- "name": "bkm thread (BK rows, v0)",
+ "name": "bkm thread (BK rows, v0 and v0+2)",
  "rows": [
   "BK1",
   "BK2",
@@ -7,7 +7,15 @@
   "BK4",
   "BK5",
   "BK7",
-  "BK8"
+  "BK8",
+  "BK9",
+  "BK10",
+  "BK11",
+  "BK12",
+  "BK13",
+  "BK14",
+  "BK15",
+  "BK16"
  ],
  "sources": {},
  "links": [
@@ -17,6 +25,13 @@
    "0",
    "0.000000000001",
    "the ratio row is the two peak rows divided"
+  ],
+  [
+   "K3L",
+   "(V_BK11 - V_BK9) / V_BK11 - V_BK12",
+   "0",
+   "0.000000000001",
+   "the gap row is the two peak rows' relative difference"
   ]
  ]
 }
