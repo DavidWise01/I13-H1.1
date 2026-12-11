@@ -1,0 +1,16 @@
+{
+ "spent": 1894046,
+ "runs": [
+  [
+   "bk_run",
+   1894046,
+   350000
+  ]
+ ],
+ "repriced": [
+  [
+   "bk_run measured 1,894,046 = 5.41x its projection 350,000; spent 1,894,046 > stop 800,000",
+   "bk_run 5.41x: 1,894,046 steps against 350,000. Cause: about 237k steps per state, about 247 per node, because every g()/at() call passes the 1,920-entry state array. Stop raised 0.8M -> 2.2M after the fact, recorded here; no further runs on this ledger this turn."
+  ]
+ ]
+}

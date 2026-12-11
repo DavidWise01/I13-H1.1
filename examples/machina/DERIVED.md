@@ -291,3 +291,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `precision/Ceiling.lean` (precision v0) | typed constants | 94906266, 1000000006, 32767 | 94906266 from the pre-registration's arithmetic; each bound is checked inside Lean by `decide` | exact |
 | `reobserve/baseline_v3_exact.json`, `baseline_next_exact.json` (reobserve v0+6) | exact baselines | C6 651558959, C7 801526543 | C6 copied from sd_polynew2.out PH_c6 (SD1); C7 from ro_classify_v3exact_hash.out PH_x2 (EX5), copied by script | exact |
 | `reobserve/NoCancel.lean` (reobserve v0+6) | typed constant | 426376738 | copied from ex_sweep.out CHK60 (EX8); Lean recomputes it by `decide` | exact |
+| `bkm/bkm.py` input states (bkm v0) | the 8 driven states | driven/step2A.json X, driven/step2..8.json X2 | read from JSON by Python and written into the I-13 program; the 7 joins were checked identical by a text comparison (each X2 = the next X) before pre-registration | exact |

@@ -1,0 +1,10 @@
+'Harmonic.harmonic_le_6' does not depend on any axioms
+'Harmonic.exact_terms' does not depend on any axioms
+[(2, 2),
+ (6, 6),
+ (50, 48),
+ (4566, 4200),
+ (4873118, 4324320),
+ (1172122251245278, 1010824870255200),
+ (11217090234495882437490480102, 9458135072822578140090892800)]
+exit 0

@@ -948,3 +948,21 @@ S709 | ../reobserve/lean_nocancel_axioms.out | ck | 530579 | reobserve v0+6
 S710 | ../reobserve/chain_v6.out | ck | 87153449 | reobserve v0+6
 S711 | ../reobserve/chain_v6_kb.out | ck | 87151716 | reobserve v0+6
 <!-- /SEAL -->
+<!-- SEAL -->
+S712 | ../bkm/bkm.py | ck | 147840435 | bkm v0
+S713 | ../bkm/lean_harmonic.out | ck | 1638 | bkm v0
+S714 | ../bkm/lean_harmonic_kb.out | ck | 845701 | bkm v0
+S715 | ../bkm/lean_harmonic_kb_miscalibrated.out | ck | 1638 | bkm v0
+S716 | ../bkm/lean_harmonic_axioms.out | ck | 2246779 | bkm v0
+S717 | ../bkm/chain_v0.out | ck | 11438016 | bkm v0
+S718 | ../bkm/chain_v0_kb.out | ck | 11466369 | bkm v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S719 | ../bkm/bkm.py | ck | 147840435 | bkm v0
+S720 | ../bkm/lean_harmonic.out | ck | 1638 | bkm v0
+S721 | ../bkm/lean_harmonic_kb.out | ck | 845701 | bkm v0
+S722 | ../bkm/lean_harmonic_kb_miscalibrated.out | ck | 1638 | bkm v0
+S723 | ../bkm/lean_harmonic_axioms.out | ck | 2246779 | bkm v0
+S724 | ../bkm/chain_v0b.out | ck | 8467247 | bkm v0
+S725 | ../bkm/chain_v0b_kb.out | ck | 8466683 | bkm v0
+<!-- /SEAL -->

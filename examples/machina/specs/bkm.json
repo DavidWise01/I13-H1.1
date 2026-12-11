@@ -1,0 +1,22 @@
+{
+ "name": "bkm thread (BK rows, v0)",
+ "rows": [
+  "BK1",
+  "BK2",
+  "BK3",
+  "BK4",
+  "BK5",
+  "BK7",
+  "BK8"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "K1L",
+   "V_BK2 / V_BK1 - V_BK4",
+   "0",
+   "0.000000000001",
+   "the ratio row is the two peak rows divided"
+  ]
+ ]
+}

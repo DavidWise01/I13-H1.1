@@ -5,7 +5,7 @@ Seals the results page, the evidence seal page and the checkers themselves. Same
 
 <!-- SEAL -->
 M01 | BOUND.md | ck | 380106536 | v0+34
-M02 | SEAL.md | ck | 17837869 | v0+34
+M02 | SEAL.md | ck | 264063557 | v0+34
 M03 | bound_check2.py | ck | 486929432 | v0+34
 M04 | seal_check.py | ck | 222431702 | v0+34
 M05 | bound_guard2.py | ck | 516590264 | v0+34
@@ -17,7 +17,7 @@ M10 | BOUND_t_wake.md | ck | 35919362 | v0+45
 M11 | BOUND_t_ball_line.md | ck | 84959032 | ball_line v0
 M12 | BOUND_t_two_ring.md | ck | 25849019 | link_audit v0
 M13 | BOUND_t_circulation.md | ck | 29122874 | link_audit v0
-M14 | DERIVED.md | ck | 285622942 | link_audit v0
+M14 | DERIVED.md | ck | 353664000 | link_audit v0
 M15 | chain_tool.py | ck | 395677836 | link_audit v0
 M16 | bound_guard4.py | ck | 801968912 | link_audit v1
 M17 | handcopy.py | ck | 274647039 | link_audit v1
@@ -50,4 +50,5 @@ M43 | BOUND_t_c6_record.md | ck | 36549456 | c6_record v0
 M44 | BOUND_t_reobserve.md | ck | 526499043 | reobserve v0
 M45 | seal_dual.py | ck | 819572069 | reobserve v0+4 (dual seal checker)
 M46 | BOUND_t_precision.md | ck | 69965223 | precision v0
+M47 | BOUND_t_bkm.md | ck | 39218123 | bkm v0
 <!-- /SEAL -->
