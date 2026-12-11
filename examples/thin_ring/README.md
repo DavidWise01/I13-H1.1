@@ -132,3 +132,24 @@ Price: two rings × (ψ 3.65M + stage about 4.2M) ≈ 15.7M. Ledger tr1_ledger.j
 - The axis leaks are small (0.1–0.3% of the peak) and come from the 3a cut-off reaching the first row, as disclosed before the run. I called them under 0.1% and missed.
 
 Bound: TN18–TN29 (3 DEAD), links R4L–R5L, seals S469–S474. Spend: 15,522,539 I-13 steps (tr1_ledger.json; stop 24M; both stages 0.96× their projection, the v0 lesson applied).
+
+## v0+2 · 2026-12-11 · the clean wall test: same ring, wall moved. Pre-registration (before any run)
+
+**One variable.** Held fixed: v0's ring exactly (R = 0.45, a = 0.11, cut at 3a, z0 = 1, Γ₀ = 1), the grid spacing H = 0.0625, NZ = 64, ν, DT, one Euler stage, and the same code. **Only the number of radial rows changes:** M = 15 (wall at s = 1.0, v0), M = 20 (wall at 1.3125), M = 24 (wall at 1.5625). Checked before writing: `wide.lib` keeps H = 0.0625 for all three M, so the ring sits on the same nodes.
+
+**prior.py:** "confinement" 0 hits; "blockage" 0 hits.
+
+| call | test | pass if |
+|---|---|---|
+| C1 | ratio at M = 20 | > 0.717 (v0) |
+| C2 | ratio at M = 24 | > ratio at M = 20 |
+| C3 (my guess) | ratio at M = 24 | ≥ 0.85 |
+| C4 known-bad | tr.py with M = 15 regenerates v0's two programs byte-for-byte | yes, 0 steps |
+| C5 | Γ unchanged by the wall (same ring, same nodes) | within 1e-12 of v0's 0.99988 |
+
+**What each outcome would mean, written now:**
+- C1 and C2 rising with C3 holding: the wall explains most of v0's 28%.
+- Rising but stalling well below 1, around 0.8: the wall explains part, and the core's resolution (1.8 cells) the rest.
+- Flat: the wall isn't the cause, and v0+1's lean was the confound talking.
+
+Price: grids 1.33× and 1.6× v0's. ψ ≈ 4.9M and 5.8M; stage ≈ 5.4M and 6.5M; total ≈ 22.6M. Each program is under the 8M cap. Ledger tr2_ledger.json, stop 28M, guard 1M.
