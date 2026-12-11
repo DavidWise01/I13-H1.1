@@ -1,0 +1,33 @@
+{
+ "name": "axial_flow thread (AF rows, v0)",
+ "rows": [
+  "AF1",
+  "AF2",
+  "AF3",
+  "AF4",
+  "AF5",
+  "AF6",
+  "AF7",
+  "AF8",
+  "AF9",
+  "AF10",
+  "AF11"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "A1L",
+   "V_AF1 + V_AF2",
+   "0",
+   "0.000000000000001",
+   "puck mirror: UZU = -UZD"
+  ],
+  [
+   "A2L",
+   "V_AF5 + V_AF6",
+   "0",
+   "0.000000000000001",
+   "inverted mirror: UZU = -UZD"
+  ]
+ ]
+}

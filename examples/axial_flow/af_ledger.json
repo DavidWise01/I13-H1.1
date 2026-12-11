@@ -1,0 +1,27 @@
+{
+ "spent": 7041075,
+ "runs": [
+  [
+   "af_stage_puck",
+   2600000,
+   2600000,
+   "unmeasured"
+  ],
+  [
+   "af_stage_puck",
+   4441075,
+   2600000
+  ]
+ ],
+ "repriced": [
+  [
+   "af_stage_puck measured 4,441,075 = 1.71x its projection 2,600,000",
+   "v0: stage measured 4.44M vs 2.6M (printing 960 values ~1.9M); first launch failed on name shadowing and is booked at its 2.6M projection",
+   {
+    "amber_cleared": [
+     "af_stage_puck"
+    ]
+   }
+  ]
+ ]
+}

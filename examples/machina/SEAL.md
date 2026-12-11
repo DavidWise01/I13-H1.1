@@ -801,3 +801,16 @@ S590 | ../thin_ring/x1_v12.out | ck | 272838 | thin_ring v0+12
 S591 | ../thin_ring/x2_v12.out | ck | 43245 | thin_ring v0+12
 S592 | ../thin_ring/x3_v12_kb.out | ck | 453160 | thin_ring v0+12
 <!-- /SEAL -->
+<!-- SEAL -->
+S593 | ../axial_flow/af_stage_puck.out | ck | 212412667 | axial_flow v0
+S594 | ../axial_flow/af_psi_puck.out | ck | 3069413 | axial_flow v0
+S595 | ../axial_flow/af_stage_inv.out | ck | 348960871 | axial_flow v0
+S596 | ../axial_flow/af_psi_inv.out | ck | 3053336 | axial_flow v0
+S597 | ../axial_flow/chain_v0.out | ck | 13635921 | axial_flow v0
+S598 | ../axial_flow/chain_v0_kb.out | ck | 13214053 | axial_flow v0
+<!-- /SEAL -->
+<!-- SEAL -->
+S599 | ../axial_flow/af_sym.out | ck | 1442094 | axial_flow v0
+S600 | ../axial_flow/chain_v0b.out | ck | 16103116 | axial_flow v0
+S601 | ../axial_flow/chain_v0b_kb.out | ck | 15646372 | axial_flow v0
+<!-- /SEAL -->

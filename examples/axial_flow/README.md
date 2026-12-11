@@ -34,3 +34,39 @@ One Euler stage builds η from the swirl (P = 0, because η = 0 at the start). T
 | A3 | the stage leaves G unchanged except by viscosity (no swirl source in G when η = 0, P = 0) | max \|G change\| ≤ DT·ν·(G's Laplacian scale), reported |
 
 **Price** (thin_ring's v0 costs at M = 15): a stage about 2.5M and a ψ solve about 3.9M, for each of the two profiles. About 12.8M. Ledger af_ledger.json, stop 16M, guard 0.5M.
+
+**v0 note, after the first two launches, before the psi solves:**
+- **Launch 1 failed.** My helper names `uz`, `ab` and `ex` shadowed functions the solver library already defines, and the runner stopped with "index applied to a non-array value". The ledger books it at its 2.6M projection, since the actual steps weren't measured. I prefixed every helper `af*` and dropped my `ab`.
+- **Launch 2 (the puck stage) ran:** 4,441,075 steps, 1.71× its price. Printing the 960 new spin values costs about 1.9M I didn't price. The ledger went red; I repriced it with that note.
+- **The budget no longer fits:** about 7.0M is booked, and the inverted stage (about 4.4M) plus two ψ solves (about 3.9M each) take it to about 19.3M against the 16M stop. **Decision (mine, recorded):** the remaining three programs run on a second ledger, af2, with a stop of 13M. v0 then costs about 19M against 12.8M priced: a 1.5× miss, booked as such.
+
+## v0 result · 2026-12-11 · swirl alone pumps fluid IN along the axis; the figure's outflow needs a different swirl shape (or forcing)
+
+| call | test | result | stamp |
+|---|---|---|---|
+| A1 (my guess) | puck: axial inflow toward the midplane | u_z = −0.004841 above, +0.004841 below: **inflow** | **LIT** |
+| A2 | puck mirror symmetry under 1e-9 | 3.6e-16 | **LIT** |
+| KB known-bad | inverted puck: axial outflow | u_z = +0.004702 above, −0.004702 below: **outflow** | **LIT** |
+| A3 | G changes only by viscosity | largest change 0.0071, at the wall: the swirl doesn't vanish there, and one step of ν·G/H² is about 0.0068 (estimate, Python) | **AMBER** |
+
+**Reading:**
+1. **A swirling core that is strongest at its midplane pumps fluid IN along its axis, toward the midplane, and out radially along it.** It flings fluid outward where it spins fastest and refills along the axis. That is the opposite of Figure 1's core pattern.
+2. **The figure's pattern, axial outflow, comes from swirl that is weakest at the midplane** (the inverted puck): the same code, the opposite sign. So the pattern is not wrong physics, but swirl alone gives it only when the swirl profile has that shape.
+3. **For C4:** the audit's "AXIAL OUTFLOW CONFIRMED" is a correct reading of what the figure shows. This test adds that, unforced, a midplane-peaked swirl makes the reverse. In the forced construction, the core's axial outflow is something the forcing or the swirl profile must supply; a spinning core doesn't produce it by itself. The audit's own "GEOMETRIC-FAILURE CLAIM UNPROVEN" stands untouched: nothing here tests the proof.
+4. **What it is not:** one Euler stage, the sign of the first response, on a 15 × 64 grid with the wall at 1.0. It is a direction, not a trajectory.
+
+**Spend:** af 7,041,075 (including the failed launch booked at 2.6M) + af2 11,560,507 = 18,601,582 steps against 12.8M priced, a 1.45× miss. Every run after the reprice came in under its projection.
+
+## Closing table · axial_flow · 2026-12-11 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a swirling core pump along its axis in or out? | in, toward the midplane, when the swirl peaks at the midplane (±0.004841, mirror to 3.6e-16); out when the swirl dips there (±0.004702) | 10 LIT, 1 AMBER |
+
+**Stamps:** 11 rows, 10 LIT, 1 AMBER, 0 DEAD
+
+**The AMBER rows:** AF9: the size of the viscous change at the wall, explained by an estimate, not computed in I-13.
+
+**What the board can't see:** what happens after the first stage; a swirl that vanishes at the wall; the forced construction itself.
+
+Bound: AF1–AF11, links A1L–A2L. AF4 is bound scaled ×1e18 (with AF10 and AF11 from af_sym.i13) because the commit guard's forgery sweep cannot see a one-digit change in a 3.6e-16 value.

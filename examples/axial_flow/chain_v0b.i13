@@ -1,0 +1,46 @@
+// chain_tool: axial_flow thread (AF rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_AF1 <- -0.004841244740841865
+I B_AF1 <- -0.00484124
+I OK_AF1 <- ok(V_AF1, B_AF1, 0.5 / 100000000)
+I V_AF2 <- 0.004841244740841867
+I B_AF2 <- 0.00484124
+I OK_AF2 <- ok(V_AF2, B_AF2, 0.5 / 100000000)
+I V_AF3 <- 1
+I B_AF3 <- 1
+I OK_AF3 <- ok(V_AF3, B_AF3, 0.5)
+I V_AF4 <- 358.32178888670444
+I B_AF4 <- 358.322
+I OK_AF4 <- ok(V_AF4, B_AF4, 0.5 / 1000)
+I V_AF5 <- 0.004701790156816733
+I B_AF5 <- 0.00470179
+I OK_AF5 <- ok(V_AF5, B_AF5, 0.5 / 100000000)
+I V_AF6 <- -0.004701790156816732
+I B_AF6 <- -0.00470179
+I OK_AF6 <- ok(V_AF6, B_AF6, 0.5 / 100000000)
+I V_AF7 <- 1
+I B_AF7 <- 1
+I OK_AF7 <- ok(V_AF7, B_AF7, 0.5)
+I V_AF8 <- 0.2971542791252558
+I B_AF8 <- 0.297154
+I OK_AF8 <- ok(V_AF8, B_AF8, 0.5 / 1000000)
+I V_AF9 <- 0.007119841415612671
+I B_AF9 <- 0.00711984
+I OK_AF9 <- ok(V_AF9, B_AF9, 0.5 / 100000000)
+I V_AF10 <- 184.47478706187857
+I B_AF10 <- 184.475
+I OK_AF10 <- ok(V_AF10, B_AF10, 0.5 / 1000)
+I V_AF11 <- 1
+I B_AF11 <- 1
+I OK_AF11 <- ok(V_AF11, B_AF11, 0.5)
+// A1L: puck mirror: UZU = -UZD
+I LK_A1L <- V_AF1 + V_AF2
+I OK_L_A1L <- ok(LK_A1L, 0, 0.000000000000001)
+// A2L: inverted mirror: UZU = -UZD
+I LK_A2L <- V_AF5 + V_AF6
+I OK_L_A2L <- ok(LK_A2L, 0, 0.000000000000001)
+I A_ALL <- OK_AF1 + OK_AF2 + OK_AF3 + OK_AF4 + OK_AF5 + OK_AF6 + OK_AF7 + OK_AF8 + OK_AF9 + OK_AF10 + OK_AF11
+I A_OF <- 11
+I B_ALL <- OK_L_A1L + OK_L_A2L
+I B_OF <- 2
