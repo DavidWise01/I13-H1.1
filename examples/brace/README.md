@@ -225,3 +225,5 @@ Bound: BC1–BC28, links B1L–B7L.
 **What the board can't see:** the vault's own access control (by path only); one process for all rooms; the Lean proof, not machine-checked (AMBER, outside the bound rows).
 
 Bound: BC1–BC38, links B1L–B9L.
+
+**v0+2 correction (after commit, caught by me):** "the overrun is the re-run kb6new plus 3 init programs" was typed. Counted from bc2_ledger.json: 134 programs = 4 runs (honest, kb6old, kb6new twice) × 33 (1 init, 16 self, 16 gate) + 2 checks. The first check crashed on the wiped log and is booked as an estimate; the guard notes it. The overrun is the fourth run plus that check.
