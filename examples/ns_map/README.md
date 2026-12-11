@@ -100,3 +100,55 @@ Price: 0 machine programs; one seal program; the commit inspection.
 - The close-out page is `ns_map/closeout.html`.
 
 **What the board can't see:** the thin ring's last ~10% (core resolution); advection in the cross-check; any blowup question.
+
+## v0+2 · 2026-12-11 · close-out, second edition: the map after thin_ring v0+4–v0+12, axial_flow, c7_record and c6_record. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:** "closeout": `PRIOR: 4 hit(s) outside any own thread`; "trace_check": `PRIOR: 4 hit(s) outside any own thread`. Both are this map's own v0+1 and its uses.
+
+**Ambiguity flag, best guess:** "close out" could mean editing v0+1's page or writing a new one. Best guess: **a new page**, `closeout2.html`, from a new generator, `closeout2.py`. v0+1's page and script stay frozen (append-only). The new page carries what changed:
+- thin_ring's full answer: formula × grid × wall, with the grid AMBER;
+- axial_flow's in/out pair;
+- the two records re-observed;
+- the brace thread, marked **[nobody asked]**: it isn't Navier–Stokes, but it ran in the same session.
+
+Every figure is a traced span. The house's 3-D toroid canvas sits in W5, filled from traced rows.
+
+| call | test | pass if |
+|---|---|---|
+| Z6 | map_check on the v0+4 table | 13 rows; 10 settled, 1 settled with a failure, 2 untouched; 0 faults |
+| Z7 | trace_check on closeout2.html | 0 faults; every figure traced |
+| Z8 known-bad | a copy with one hand-typed digit inside a figures block | trace_check reports a fault |
+| Z9 | closing_gate --all | every triggered thread passes |
+| Lean | `NSMap.lean`, written by the generator from Z6's output: settled + failed + untouched = rows, and untouched = rows − 11 | exit 0, no `sorry`; known-bad off-by-one fails |
+
+Price: no I-13 steps beyond the commit inspection; 4 text checks; 3 Lean runs.
+
+### v0+2 results · 2026-12-11
+
+| call | measured | stamp |
+|---|---|---|
+| Z6 map_check, v0+4 table | 13 rows; 10 settled, 1 settled with a failure, 2 untouched; 46 citations; 0 faults (z6.out) | **LIT** |
+| Z7 trace_check, closeout2.html | 23 traced spans in 5 figure blocks; 0 faults (z7.out) | **LIT** |
+| Z8 known-bad: a hand-typed 0.944 in W3's figure | `// fig 3: untraced number "0.944"`, exit 1 (z8_kb.out) | **LIT** |
+| Z9 closing_gate --all | **21 triggered, 21 passed** (z9.out) | **LIT** |
+| Lean NSMap.lean (written by closeout2.py from z6.out) | counts add up (10 + 1 + 2 = 13), untouched = rows − 11, word flags = 2; exit 0; no axioms; 0 `sorry` (lean_map.out) | **LIT** |
+| Lean known-bad: off by one | `decide` proved it false; exit 1 (lean_map_kb.out) | **LIT** |
+
+**Faults caught on the way, by the control (trace_check), before the page shipped:** the first build had 15 untraced digits in figure labels ("C7:", "(1 = yes)", "20-row", "a/R 0.05" and so on). Labels inside a figure block may not carry digits, so they were reworded ("flag", "twenty-row", "thin/middle/fat core"). The core sizes moved to prose outside the figures. Also caught by me: the Lean file first lacked the pre-registered theorem `untouched = rows − 11`; added before the run counted.
+
+**The page:** `ns_map/closeout2.html`. Five windows:
+- W1: the map's counts;
+- W2: the records and the axial pair;
+- W3: the ring's three brakes;
+- W4: core size, interactive;
+- W5: a 3-D torus whose sectors are the three brakes' costs, read live from the traced spans, plus the governor thread marked [nobody asked].
+
+v0+1's `closeout.html` and `closeout.py` are unchanged.
+
+## Closing · ns_map · 2026-12-11, second edition
+
+- **The owner's Navier–Stokes material, 11 inventory items plus 2 word flags:** 10 settled, 1 settled with a failure (the swirl solver's leaky floor, fixed), 2 untouched: the home page (no fluid content) and "solved" (no axisymmetric grid reaches it).
+- **Every record has been re-observed at least once:** C4 by axial_flow; C6 and C7 by their own threads.
+- **The open threads' answers are on one traced page,** with 21 of 21 closed threads passing the gate.
+
+**What the board can't see:** any 3-D blowup; the outside mathematics (UNKNOWN); the thin ring's grid factor except by extrapolation (AMBER); records drifting after today.

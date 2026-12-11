@@ -1,0 +1,4 @@
+NSMap_kb.lean:8:75: error: Tactic `decide` proved that the proposition
+  settled + settledFail + untouched + 1 = rows
+is false
+exit 1

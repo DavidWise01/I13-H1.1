@@ -870,3 +870,14 @@ S643 | ../c6_record/lean_basis_axioms.out | ck | 2530481 | c6_record v0
 S644 | ../c6_record/chain_v0.out | ck | 2159124 | c6_record v0
 S645 | ../c6_record/chain_v0_kb.out | ck | 2158613 | c6_record v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S646 | ../ns_map/z6.out | ck | 367645 | ns_map v0+2
+S647 | ../ns_map/z7.out | ck | 46016 | ns_map v0+2
+S648 | ../ns_map/z8_kb.out | ck | 164764 | ns_map v0+2
+S649 | ../ns_map/z9.out | ck | 43043 | ns_map v0+2
+S650 | ../ns_map/closeout2.html | ck | 951119248 | ns_map v0+2
+S651 | ../ns_map/closeout2.py | ck | 324858837 | ns_map v0+2
+S652 | ../ns_map/NSMap.lean | ck | 12381932 | ns_map v0+2
+S653 | ../ns_map/lean_map.out | ck | 1638 | ns_map v0+2
+S654 | ../ns_map/lean_map_kb.out | ck | 771485 | ns_map v0+2
+<!-- /SEAL -->
