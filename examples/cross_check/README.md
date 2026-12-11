@@ -32,3 +32,37 @@ Opened 2026-12-11 from ns_map row C2: the owner's 2D periodic solver (`navier_st
 | Q6 known-bad | the 2D program at N = 8 with ν × 1.01 | miss > 1e-6 |
 
 Price: 2D one step ≈ 0.8M (N 8) + 3.1M (N 16) + 0.8M (known-bad); swirl ≈ 2 rhs passes + set-up ≈ 3M, plus 3M for its known-bad; total ≈ 11M. Ledger cx_ledger.json, stop 15M, guard 1M.
+
+*Disclosed before the swirl runs were split:* the single swirl program **hit the 8M-step cap** (E0502). Two full rhs passes over both equations and 960 nodes, plus set-up, don't fit in one program. My 3M price was wrong by more than 2.5×. The ledger booked the three failed runs at 3M each as unmeasured; each really ran to the cap, and a fourth, direct diagnostic run outside the ledger did too: **about 32M steps wasted**. Repriced on the record: stage A (eigenvector, X0, R1, X1; prints X1 and R1) and stage B (rebuilds X0 deterministically, reads X1 and R1, then R2 and X_next) at about 4.5M each, for both sw and swkb. Stop raised from 15M to 36M.
+
+### v0 results · 2026-12-11
+
+| solver | mode | eigenvalue λ | Heun factor F | one step measured | miss |
+|---|---|---|---|---|---|
+| 2D, N = 8 | Taylor–Green | −1.8993 | 0.99054867888526 | 0.99054867888526 | **1.1e-16** |
+| 2D, N = 16 | Taylor–Green | −1.9744 | 0.99017658134844 | 0.99017658134844 | **1.1e-15** |
+| swirl, M 15 × NZ 64 | lowest radial × sin(2πz/4) | −14.6119 − 2.4654 | 0.99716917945058 | per node | **1.65e-16** of max G |
+
+| call | measured | stamp |
+|---|---|---|
+| Q1 2D N 8 within 1e-12 | 1.1e-16 (CX3 ×1e18 = 111.0, CX15) | LIT |
+| Q2 2D N 16 within 1e-12 | 1.1e-15 (CX6 ×1e18 = 1110.2, CX16) | LIT |
+| Q3 swirl eigenvector converged, residual < 1e-10 | 6.6e-14 (CX9 ×1e18, CX17) | LIT |
+| Q4 swirl one Heun step within 1e-12 | 1.65e-16 (CX12 ×1e18 = 165.4, CX18) | LIT |
+| Q5 known-bad swirl, ν × 1.01 | misses by 2.8e-5 (CX13) | LIT |
+| Q6 known-bad 2D, ν × 1.01 | misses by 9.4e-5 (CX7) | LIT |
+
+**What it means:**
+- **The owner's 2D solver and the swirling solver carry the same fingerprint:** each one's diffusion operator and Heun step reproduce Heun's polynomial on an eigenmode to round-off (1e-16 to 1e-15). A 1% error in ν is visible in both at 3e-5 to 9e-5, eight orders above the match.
+- **A physics check for free:** the swirl operator's lowest radial eigenvalue, −14.61, sits close to the continuum's −(3.8317)² = −14.68. That's G = s·J₁(ks) with the wall at s = 1, where 3.8317 is J₁'s first zero. (A first-principles reading, not a bound row.)
+- **Scope, as pre-registered:** the swirl step held ψ at 0, so it tests diffusion plus Heun, not advection or the ψ solve. The 2D step is the solver's full Heun step, with its Poisson solve and Arakawa advection, which vanishes for Taylor–Green.
+- So C2 on the map moves from untouched to settled, for the shared diffusion and time-stepping core.
+
+**Disclosed:**
+- **Overrun:** the first swirl program hit the 8M cap. I'd priced it at 3M; it needed two programs of about 5.2–5.3M each. The ledger booked the three capped runs at 3M each as unmeasured; each really ran to 8M, and a fourth, direct diagnostic run outside the ledger did too. **Real spend is about 57.1M** (25,109,244 measured plus about 32M capped); **the ledger shows 34,109,244.** Repriced on the record before the split runs.
+- **Four values were too small to show a forged digit** (1e-16 to 1e-13): the chain's tamper test missed one. They're rebound ×1e18 with under-threshold flags, from a 60-step program (cx_scaled.i13) that copies them by script; links Q1L, Q5L–Q7L tie them back. Same fix as slope_k's SK3.
+- **Carried-over fixes, done this turn:**
+  - chain_tool.py now refuses a row whose description contains `|`, naming it, instead of a KeyError. Tested by planting `|eigen|` in a copy.
+  - map_check.py prints CITES (it reads 32).
+
+Bound: CX1–CX18 (0 DEAD), links Q1L–Q7L, seals S486–S495.

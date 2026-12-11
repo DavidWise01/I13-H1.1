@@ -656,3 +656,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+120 (2026-12-11), from thin_ring v0+3
 - **thin_ring closed; 16 of 16 threads pass the gate.** The listing came first and the number held.
 - **Counts in recommendations are claims too:** "31 LIT" was typed without counting (37 true). Every count in a reply now comes from a tool's output line.
+
+## v0+121 (2026-12-11), from cross_check v0
+- **The owner's 2D solver and the swirling solver share a fingerprint to round-off:** Heun's factor on a diffusion eigenmode, missed by 1.1e-16, 1.1e-15 and 1.65e-16; a 1% ν error shows at 3e-5 to 9e-5. The swirl's lowest radial eigenvalue (−14.61) sits near the continuum's −14.68.
+- **A program that hits the 8M cap burns 8M, whatever the ledger books.** The ledger charges a failed run at its projection; record the real cost (about 8M a run) by hand. Price a full rhs over both equations at about 2.5M per pass on 960 nodes; two passes plus set-up don't fit in one program.
+- **Bind values below about 1e-12 scaled** (×1e18, plus a flag), from the start. The chain's tamper test misses them.
+- **chain_tool refuses a `|` in a description; map_check prints CITES.**

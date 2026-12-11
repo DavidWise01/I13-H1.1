@@ -19,6 +19,7 @@ for pg in [os.path.join(here,'BOUND.md')]+sorted(glob.glob(os.path.join(here,'BO
         for l in blk.strip().splitlines():
             p=[x.strip() for x in l.split('|')]
             if len(p)==8: rows[p[0]]=p
+            elif re.fullmatch(r'[A-Z]+\d+',p[0]): sys.exit(f"row {p[0]} in {os.path.basename(pg)} has {len(p)} fields, not 8: a '|' inside its description splits it. Reword the description.")  # thin_ring v0 lesson
 def val(rel,key):
     path=os.path.normpath(os.path.join(here,rel)); path=swap.get(path,path)
     m=re.search(r'^'+re.escape(key)+r' = (\S+)$',open(path).read(),re.M)

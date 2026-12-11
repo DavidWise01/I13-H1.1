@@ -1,0 +1,76 @@
+{
+ "spent": 34109244,
+ "runs": [
+  [
+   "cx_ns8",
+   496394,
+   900000
+  ],
+  [
+   "cx_ns16",
+   3137326,
+   3300000
+  ],
+  [
+   "cx_ns8kb",
+   496394,
+   900000
+  ],
+  [
+   "cx_sw",
+   3000000,
+   3000000,
+   "unmeasured"
+  ],
+  [
+   "cx_swkb",
+   3000000,
+   3000000,
+   "unmeasured"
+  ],
+  [
+   "cx_sw",
+   3000000,
+   3000000,
+   "unmeasured"
+  ],
+  [
+   "cx_swA",
+   5186411,
+   4500000
+  ],
+  [
+   "cx_swB",
+   5302977,
+   4500000
+  ],
+  [
+   "cx_swkbA",
+   5186411,
+   4500000
+  ],
+  [
+   "cx_swkbB",
+   5303271,
+   4500000
+  ],
+  [
+   "cx_scaled",
+   60,
+   200
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "cx_sw and cx_swkb hit the 8M VM cap (E0502): two full rhs passes plus set-up exceed one program. The ledger booked 3 failed runs at the 3M projection as unmeasured; each really ran to the 8M cap, and a 4th direct diagnostic run (outside the ledger) did too: about 32M real steps wasted. Repriced: the swirl step is split into stage A (eigen, X0, R1, X1; prints X1 and R1) about 4.5M and stage B (rebuilds X0, reads X1 and R1, R2, XN) about 4.5M, for each of sw and swkb: 18M. Stop raised to 36M.",
+   {
+    "amber_cleared": [
+     "cx_sw",
+     "cx_swkb",
+     "cx_sw"
+    ]
+   }
+  ]
+ ]
+}

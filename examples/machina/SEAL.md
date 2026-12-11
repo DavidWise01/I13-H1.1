@@ -670,3 +670,15 @@ S483 | ../thin_ring/x2.out | ck | 43205 | thin_ring v0+3
 S484 | ../thin_ring/x3_kb.out | ck | 419819 | thin_ring v0+3
 S485 | ../ns_map/MAP.md | ck | 826473016 | thin_ring v0+3
 <!-- /SEAL -->
+<!-- SEAL -->
+S486 | ../cross_check/cx_ns8.out | ck | 4199375 | cross_check v0
+S487 | ../cross_check/cx_ns16.out | ck | 4293017 | cross_check v0
+S488 | ../cross_check/cx_ns8kb.out | ck | 3783457 | cross_check v0
+S489 | ../cross_check/cx_swA.out | ck | 279723770 | cross_check v0
+S490 | ../cross_check/cx_swB.out | ck | 5127579 | cross_check v0
+S491 | ../cross_check/cx_swkbA.out | ck | 471031675 | cross_check v0
+S492 | ../cross_check/cx_swkbB.out | ck | 4941885 | cross_check v0
+S493 | ../cross_check/cx_scaled.out | ck | 3517994 | cross_check v0
+S494 | ../cross_check/chain_v0.out | ck | 58092917 | cross_check v0
+S495 | ../cross_check/chain_v0_kb.out | ck | 58517975 | cross_check v0
+<!-- /SEAL -->

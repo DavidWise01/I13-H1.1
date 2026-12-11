@@ -30,5 +30,5 @@ for r in rows:
 miss=sorted(set(range(1,12))-items)
 if miss: fault.append(f'inventory items without a row: {miss}')
 for f in fault: print('// '+f)
-print(f"ROWS = {len(rows)}\nITEMS_COVERED = {len(items & set(range(1,12)))}\nSETTLED = {n['settled']}\nSETTLED_FAIL = {n['settled with a failure']}\nUNTOUCHED = {n['untouched']}\nFAULTS = {len(fault)}")
+print(f"ROWS = {len(rows)}\nCITES = {sum(len([c for c in r[4].split(',') if c.strip()]) for r in rows)}\nITEMS_COVERED = {len(items & set(range(1,12)))}\nSETTLED = {n['settled']}\nSETTLED_FAIL = {n['settled with a failure']}\nUNTOUCHED = {n['untouched']}\nFAULTS = {len(fault)}")
 sys.exit(1 if fault else 0)

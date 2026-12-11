@@ -1,0 +1,7 @@
+
+// runner stderr (v0+2 keeps errors in the record):
+error[E0502] runtime/resource: reference VM exceeded 8000000 steps
+ --> cx_sw.i13:47:108
+   |
+47 | def jxp(I P, I p, I W, I w, I i, I j) { -> (at(W, w, i, j + 1) * (at(P, p, i + 1, j + 1) - at(P, p, i - 1, j + 1)) - at(W, w, i, j - 1) * (at(P, p, i + 1, j - 1) - at(P, p, i - 1, j - 1)) - at(W, w, i + 1, j) * (at(P, p, i + 1, j + 1) - at(P, p, i + 1, j - 1)) + at(W, w, i - 1, j) * (at(P, p, i - 1, j + 1) - at(P, p, i - 1, j - 1))) / (4 * H * H) }
+   |                                                                                                            ^~~~~
