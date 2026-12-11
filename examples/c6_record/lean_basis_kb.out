@@ -1,0 +1,4 @@
+Basis_kb.lean:8:84: error: Tactic `decide` proved that the proposition
+  comb Basis.notEstablished Basis.publicReport = strength Basis.publicReport
+is false
+exit 1

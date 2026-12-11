@@ -1,0 +1,20 @@
+{
+ "name": "c6_record thread (PV rows, v0)",
+ "rows": [
+  "PV1",
+  "PV2",
+  "PV3",
+  "PV4",
+  "PV5"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "V1L",
+   "V_PV3 - 2 * V_PV4",
+   "0",
+   "0.000000000001",
+   "report strength is twice an allegation-denial pair"
+  ]
+ ]
+}

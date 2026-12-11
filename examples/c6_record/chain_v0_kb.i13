@@ -1,0 +1,25 @@
+// chain_tool: c6_record thread (PV rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_PV1 <- 0
+I B_PV1 <- 0
+I OK_PV1 <- ok(V_PV1, B_PV1, 0.5)
+I V_PV2 <- 0
+I B_PV2 <- 0
+I OK_PV2 <- ok(V_PV2, B_PV2, 0.5)
+I V_PV3 <- 3
+I B_PV3 <- 2
+I OK_PV3 <- ok(V_PV3, B_PV3, 0.5)
+I V_PV4 <- 1
+I B_PV4 <- 1
+I OK_PV4 <- ok(V_PV4, B_PV4, 0.5)
+I V_PV5 <- 1
+I B_PV5 <- 1
+I OK_PV5 <- ok(V_PV5, B_PV5, 0.5)
+// V1L: report strength is twice an allegation-denial pair
+I LK_V1L <- V_PV3 - 2 * V_PV4
+I OK_L_V1L <- ok(LK_V1L, 0, 0.000000000001)
+I A_ALL <- OK_PV1 + OK_PV2 + OK_PV3 + OK_PV4 + OK_PV5
+I A_OF <- 5
+I B_ALL <- OK_L_V1L
+I B_OF <- 1

@@ -1,0 +1,10 @@
+def st(I c) { if c == 0 { -> 2 } if c == 1 { -> 1 } if c == 2 { -> 1 } -> 0 }
+def comb(I a, I b) { if st(a) <= st(b) { -> st(a) } -> st(b) }
+def viol(I a, I b, I n) { I v <- n  if comb(a, b) > st(a) { v <- v + 1 }  if comb(a, b) > st(b) { v <- v + 1 }  if comb(a, b) != comb(b, a) { v <- v + 1 }  if a == 3 { if comb(a, b) != 0 { v <- v + 1 } } -> v }
+def sweep(I k, I n) { if k >= 16 { -> n } -> sweep(k + 1, viol((k - k % 4) / 4, k % 4, n)) }
+I VIOL <- sweep(0, 0)
+I NE_PR <- comb(3, 0)
+I PR_PR <- comb(0, 0)
+I AL_DE <- comb(1, 2)
+I KBOK <- 0
+if NE_PR != st(0) { KBOK <- 1 }

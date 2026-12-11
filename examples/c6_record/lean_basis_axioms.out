@@ -1,0 +1,5 @@
+'C6Basis.comb_le_left' depends on axioms: [propext]
+'C6Basis.comb_comm' depends on axioms: [propext]
+'C6Basis.notEstablished_absorbs' does not depend on any axioms
+'C6Basis.two_sides_not_a_report' does not depend on any axioms
+exit 0

@@ -1,0 +1,1 @@
+{'../c6_record/record_fetched.json': '215728729'}
