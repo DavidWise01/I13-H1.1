@@ -6,7 +6,8 @@ import sys,re,json
 sys.path.insert(0,'../ring_wide'); sys.path.insert(0,'../machina')
 from launch import Ledger
 src0=open('rq.py').read(); ns={}; exec(src0[:src0.find("if job in ('leg','legkb')")],ns); BASE=ns['BASE']
-LG=Ledger('tr6_ledger.json',34.0e6,1.0e6)
+import os
+LG=Ledger(*{'tr6':('tr6_ledger.json',34.0e6,1.0e6),'tr7':('tr7_ledger.json',18.0e6,1.0e6)}[os.environ.get('RKL','tr6')])   # v0+8: RKL=tr7
 LIB=BASE+'''def cos_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k - 1) * (2 * k)) * cos_h(x2, k + 1, n) }
 def sin_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k) * (2 * k + 1)) * sin_h(x2, k + 1, n) }
 def red(I t) { if t > PI { -> t - 2 * PI } -> t }
@@ -76,7 +77,7 @@ I DEN <- R[2]
     v,n=LG.launch(f'rk_{tag}',src,calls*3200+100000); print(tag,v['NUM'],v['NUMZ'],v['DEN'],'steps/call',round(n/calls))
 else:
     P=lambda f:dict(re.findall(r'^(\w+) = (\S+)$',open(f).read(),re.M))
-    groups=json.load(open('rk_groups.json'))   # {name: [a, [part tags]]}
+    groups=json.load(open(os.environ.get('RKG','rk_groups.json')))   # {name: [a, [part tags]]}
     src=LIB+'I GAM <- 1 - '+repr(UL)+'\n'
     for g,(a,tags) in groups.items():
         for q in ('NUM','NUMZ','DEN'):
@@ -103,5 +104,5 @@ if KBD > 0.01 { KBOK <- 1 }
 I EXT_M <- RAT_M812 + (RAT_M812 - RAT_M612) * (1 / 64) / (1 / 36 - 1 / 64)
 I GRIDW <- 0.8282113519427158 / RAT_M812
 '''
-    open('rk_cmb.i13','w').write(src)
-    v,_=LG.launch('rk_cmb',src,200000); print({k:v[k] for k in v if k.startswith(('U_','K_','RAT','F0','F1','F2','KB','EXT','GRIDW'))})
+    stem=os.environ.get('RKC','rk_cmb'); open(stem+'.i13','w').write(src)
+    v,_=LG.launch(stem,src,200000); print({k:v[k] for k in v if k.startswith(('U_','K_','RAT','F0','F1','F2','KB','EXT','GRIDW'))})

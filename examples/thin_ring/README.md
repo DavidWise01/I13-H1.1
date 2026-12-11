@@ -583,3 +583,23 @@ Extrapolated in n_u, assuming 1/n²: v0's ring 0.9324 (AMBER). The constant −1
 **What the board can't see:** whether the thin calibration ring reaches 1 when refined (its (8, 12) was not run); the convergence order of the pieces; the formula's error as a function of a/R (two points only); thinner rings on the grid.
 
 Bound: TN1–TN98, links R1L–R24L. RULEBOOK v0+117 to v0+120, v0+124 to v0+127.
+
+## v0+8 · 2026-12-11 · the calibration ring at (8, 12): is the method clean, or does it have a floor? Pre-registration (before any run)
+
+**prior.py, count lines verbatim:** "calibrat": `PRIOR: 43 hit(s) outside any own thread` (driven, faster_step and fine_run v0 pre-registrations, which calibrate other instruments); "floor": `PRIOR: 75 hit(s) outside any own thread` (fine_run's floor is a resolution floor of a different solver).
+
+**Ambiguity flag, best guess:** "settle the calibration" could mean run until it converges or run one more level. Best guess: one more level, (8, 12), the same as v0's ring got, so the two rings are compared at equal cuts.
+
+**First principles before running:**
+- The thin ring rose 0.0217 from (4, 8) to (6, 12); v0's ring rose 0.0224 there and then 0.0041 from (6, 12) to (8, 12). The two rings rise alike in units of their own core (the pieces scale with a). So I expect the thin ring to rise about 0.004 too, to about 0.983.
+- If so, the method has a floor of about 1.5 to 2% that is the same for both rings: the self pairs skipped, which hold about 1/N of the mass each. Then the formula's own error at a/R 0.24 is the ratio of the two rings, about 0.947, not 0.927.
+
+| call | test | pass if |
+|---|---|---|
+| G1 | thin ring (8, 12) within 1% of Kelvin–Saffman (method clean) | \|r − 1\| < 0.01 |
+| G2 (my guess) | thin ring rises like v0's ring: r(8,12) − r(6,12) | between 0.002 and 0.006 |
+| G3 | the formula's share at a/R 0.24, v0's ring over the thin ring, both at (8, 12) | reported; my guess 0.93 to 0.95 |
+| KB known-bad | thin ring: dropping u_s moves the ratio | over 1% |
+| R | the combiner recomputes the thin ring (6, 12) from its stored parts | equal to TN89 |
+
+**Price:** 48 targets × 95 calls = 4,560 calls × 3,300 steps ≈ 15M, in 5 programs of about 3M each. Ledger tr7, stop 18M, guard 1M.
