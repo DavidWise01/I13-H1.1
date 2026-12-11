@@ -413,3 +413,27 @@ Bound: TN58–TN70 (1 DEAD, 2 AMBER), links R16L–R19L, seals S522–S528. Spen
 **What the board can't see:** how much of the ring's ~10% speed gap the core's 6% velocity deficit accounts for; the thin-core formula's error at a/R = 0.24; the unrelaxed start; any thinner ring (it needs a finer grid).
 
 Bound: TN1–TN70, links R1L–R19L. RULEBOOK v0+117 to v0+120, v0+124, v0+125.
+
+## v0+6 · 2026-12-11 · suspect 4, the unsettled start: does the ring's speed change after one step? Pre-registration (before any run)
+
+**prior.py, count lines verbatim:** "relax": `PRIOR: 8 hit(s) outside any own thread` (this thread's own blocks, keep_spinning L123, peltier L24; none is a vortex relaxation); "settle": `PRIOR: 64 hit(s) outside any own thread`. The vortex ones are ball_speed v4–v6, about grid weighting of a ball's rim, not relaxation in time.
+
+**Corrections to my recommendation (before any run):**
+- **Price.** I quoted about 32M for two more full steps. A full step at M = 20 is two ψ solves (about 4.9M each) and two stage programs (about 6M each): **about 22M per step, so 44M for two**, over the 40M stop I gave. **Scope cut to fit:** one full Heun step (X0 → X2), then **stage A at X2**. That gives the same Euler-stage speed estimator at t = 0 (already measured) and at t = DT, the cleanest "does the speed change as the ring settles". About 33M. Stop 40M.
+- **The comparison must allow for viscosity.** The core spreads: a² = a₀² + 4νt (a Gaussian vortex under diffusion), which lowers Kelvin–Saffman by about 0.9% per step at these values. Each speed is compared with Kelvin–Saffman at its own a(t), computed in I-13.
+- **Known-bad, done in the same run:** step 1's stage A (through `Sim`, two-program ψ, ledgered) must reproduce v0+2's stored U at M = 20 (0.4291086125552114) to 1e-15. The ψ path differs (two programs, passing D through literals), so this tests that the paths agree.
+
+**Measures (impulse centroid z̄ = Σz·ω·s²/Σω·s², as before):**
+- U_A(0) = stage-A speed from X0;
+- U_step = (z̄(X2) − z̄(X0))/DT, the full step;
+- U_A(DT) = stage-A speed from X2.
+
+Each is divided by Γ (computed) and by Kelvin–Saffman at a(t).
+
+| call | test | pass if |
+|---|---|---|
+| S1 known-bad | step 1's stage A reproduces the stored U | within 1e-15 |
+| S2 (my guess) | the start doesn't matter: \|ratio U_A(DT) − ratio U_A(0)\| | < 0.01, clearing suspect 4 |
+| S3 | the full-step speed ratio sits between the two stage-A ratios, or within 0.005 of them | yes |
+
+Ledger tr5_ledger.json, stop 40M, guard 1M; Sim's programs launched through it.
