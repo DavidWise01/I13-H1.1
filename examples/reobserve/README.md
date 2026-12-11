@@ -127,3 +127,23 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 | Lean | `Dual.lean`: the dual verdict accepts ⟺ both components match, so a mismatch in either is refused. Instance: the planted file. Known-bad: an "either matches" seal claimed to refuse the plant must fail |
 
 **Price:** measurement on the C6 record (2 × about 75k), the plant search (under 0.3M), dual-sealing about 30 KB of code (about 1M), checks, then guard 2.6M. About **4.5M with guard**. The brief's 1.5M "with guard" couldn't hold the guard alone (2.6M last turn); flagged here, not discovered afterwards. Ledger `sd_ledger.json`, stop 2.0M (excluding guard). Rows SD.
+
+## v0+5 · 2026-12-11 · results of v0+4 (appended)
+
+**First, a finding none of the calls predicted: I-13 numbers are IEEE doubles.** `9007199254740992 + 1` returns 9007199254740992, and `679148832 * 679148832` returns …964200 instead of …964224 (`/tmp/big.i13`, reproduced in the reply). Consequences:
+- **The old seal sum is exact.** Its largest intermediate is about 1.2×10¹⁰.
+- **v0+2's polynomial hash (poly_batch) was not.** Its values (FG7 750264690, FG8 993145612, FG9 711561488) are true outputs of a **rounded function**, not of the polynomial. Tombstone: `graveyard/poly_batch_inexact.md`.
+- **Retracted LIT → AMBER: v0+2 F4** ("0 of 9,315 cancelling pairs under the polynomial hash"). The sweep's powers of 131 were rounded, so it didn't test the polynomial it named. The FG rows stand as bound, as outputs of the programs that made them, and this note qualifies them.
+- **v0+2 F3 stands** as a measurement: the rounded function did change on the forgery. **Collide.lean's `poly_sees_it`** stands too: it's about the exact polynomial, which seal_dual now implements.
+
+| call | result | stamp |
+|---|---|---|
+| D1 as written: match poly_batch's 750264690 | **does not match, correctly**: the exact hash of the C6 record is **651558959**; "ab" = 12805; all 10 test lengths match a test-only reference | written call **DEAD**; exact route LIT |
+| D2 below 37.2 and below 40 steps/byte | exact route **27.8/byte** on C6 (64,750 steps), **27.3/byte** over 14,640 bytes (sd_emit). Old inexact route 37.3; old seal sum 28.0 on the same bytes | LIT |
+| D3 the frozen seal_check passes the plant | CONFIRMED **1**. The plant (+7 at weight 12, −1 at weight 84) changes `714 step(s)` to `784` and `OK_CA1 = 1` to `0`: a passing check made to read as failing | LIT |
+| D4 the dual seal refuses the plant, and names it | OKC 1, OKP **0**, DUAL_X322 **0**; PH 634578944 against the stored 851055887 | LIT |
+| D5 the 44 still check; dual-sealed files pass both | reseal_meta: 45 rows, only the new M45 changed, so all 44 reproduced; DUALOK **4/4** (S322, M04, M16, M45) | LIT |
+| Lean `Dual.lean` | exit 0, 0 `sorry`; accept ⟺ both halves match; refused if either differs; the plant refused; the edit cancels. Known-bad (either-matches seal) exit 1. The instance theorems need no axioms; `accept_iff` and `refuse_either` use propext, Classical.choice and Quot.sound (simp/omega) | LIT |
+| price | pre-registered about 4.5M with guard. I-13: sd ledger 1.59M (measure 0.28M, plant 0.06M, emit 0.40M, check 0.83M), D3 0.02M booked by hand, about 0.2M of off-ledger debug booked by hand; guard 2.84M; plus close and reseals | within the stated 4.5M; **3× the brief's 1.5M** |
+
+**What this does and doesn't do:** four files now carry a second, exact, non-linear-in-position fingerprint, and a forgery of the type that beat the old sum is refused. 671 of the 675 S-row files are still old-sum only: dual-sealing all of SEAL.md would be about 5.39 MB × 27.3 ≈ 147M steps. The polynomial hash with public base 131 is still linear in the bytes, and git's SHA plus the outside lock code is still the real seal.

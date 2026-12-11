@@ -1,0 +1,112 @@
+// chain_tool: reobserve thread (RO v0, FG v0+2, SD v0+4) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_RO1 <- 2
+I B_RO1 <- 2
+I OK_RO1 <- ok(V_RO1, B_RO1, 0.5)
+I V_RO2 <- 2
+I B_RO2 <- 2
+I OK_RO2 <- ok(V_RO2, B_RO2, 0.5)
+I V_RO3 <- 0
+I B_RO3 <- 0
+I OK_RO3 <- ok(V_RO3, B_RO3, 0.5)
+I V_RO4 <- 1
+I B_RO4 <- 1
+I OK_RO4 <- ok(V_RO4, B_RO4, 0.5)
+I V_RO5 <- 257557977
+I B_RO5 <- 257557977
+I OK_RO5 <- ok(V_RO5, B_RO5, 0.5)
+I V_RO6 <- 215728809
+I B_RO6 <- 215728809
+I OK_RO6 <- ok(V_RO6, B_RO6, 0.5)
+I V_FG1 <- 9141
+I B_FG1 <- 9141
+I OK_FG1 <- ok(V_FG1, B_FG1, 0.5)
+I V_FG2 <- 1
+I B_FG2 <- 1
+I OK_FG2 <- ok(V_FG2, B_FG2, 0.5)
+I V_FG3 <- 1035
+I B_FG3 <- 1035
+I OK_FG3 <- ok(V_FG3, B_FG3, 0.5)
+I V_FG4 <- 215728729
+I B_FG4 <- 215728729
+I OK_FG4 <- ok(V_FG4, B_FG4, 0.5)
+I V_FG5 <- 2
+I B_FG5 <- 2
+I OK_FG5 <- ok(V_FG5, B_FG5, 0.5)
+I V_FG6 <- 12805
+I B_FG6 <- 12805
+I OK_FG6 <- ok(V_FG6, B_FG6, 0.5)
+I V_FG7 <- 750264690
+I B_FG7 <- 750264690
+I OK_FG7 <- ok(V_FG7, B_FG7, 0.5)
+I V_FG8 <- 993145612
+I B_FG8 <- 993145612
+I OK_FG8 <- ok(V_FG8, B_FG8, 0.5)
+I V_FG9 <- 711561488
+I B_FG9 <- 711561488
+I OK_FG9 <- ok(V_FG9, B_FG9, 0.5)
+I V_FG10 <- 1
+I B_FG10 <- 1
+I OK_FG10 <- ok(V_FG10, B_FG10, 0.5)
+I V_FG11 <- 2
+I B_FG11 <- 2
+I OK_FG11 <- ok(V_FG11, B_FG11, 0.5)
+I V_FG12 <- 0
+I B_FG12 <- 0
+I OK_FG12 <- ok(V_FG12, B_FG12, 0.5)
+I V_FG13 <- 9315
+I B_FG13 <- 9315
+I OK_FG13 <- ok(V_FG13, B_FG13, 0.5)
+I V_SD1 <- 651558959
+I B_SD1 <- 651558959
+I OK_SD1 <- ok(V_SD1, B_SD1, 0.5)
+I V_SD2 <- 12805
+I B_SD2 <- 12805
+I OK_SD2 <- ok(V_SD2, B_SD2, 0.5)
+I V_SD3 <- 196171
+I B_SD3 <- 196171
+I OK_SD3 <- ok(V_SD3, B_SD3, 0.5)
+I V_SD4 <- 17578
+I B_SD4 <- 17578
+I OK_SD4 <- ok(V_SD4, B_SD4, 0.5)
+I V_SD5 <- 1
+I B_SD5 <- 1
+I OK_SD5 <- ok(V_SD5, B_SD5, 0.5)
+I V_SD6 <- 1
+I B_SD6 <- 1
+I OK_SD6 <- ok(V_SD6, B_SD6, 0.5)
+I V_SD7 <- 0
+I B_SD7 <- 0
+I OK_SD7 <- ok(V_SD7, B_SD7, 0.5)
+I V_SD8 <- 0
+I B_SD8 <- 0
+I OK_SD8 <- ok(V_SD8, B_SD8, 0.5)
+I V_SD9 <- 4
+I B_SD9 <- 4
+I OK_SD9 <- ok(V_SD9, B_SD9, 0.5)
+I V_SD10 <- 634578944
+I B_SD10 <- 634578944
+I OK_SD10 <- ok(V_SD10, B_SD10, 0.5)
+I V_SD11 <- 851055887
+I B_SD11 <- 851055887
+I OK_SD11 <- ok(V_SD11, B_SD11, 0.5)
+// O1L: both records still on file read the same
+I LK_O1L <- V_RO1 - V_RO2
+I OK_L_O1L <- ok(LK_O1L, 0, 0.000000000001)
+// F1L: under the old checksum the forgery gets the same status as the real record: the seal is blind
+I LK_F1L <- V_FG5 - V_RO1
+I OK_L_F1L <- ok(LK_F1L, 0, 0.000000000001)
+// F2L: the polynomial sweep tried every pair the old search tried, at 9 values each
+I LK_F2L <- V_FG3 * 9 - V_FG13
+I OK_L_F2L <- ok(LK_F2L, 0, 0.000000000001)
+// D1L: the dual seal's old half and the frozen checker agree on the plant: both pass it
+I LK_D1L <- V_SD6 - V_SD5
+I OK_L_D1L <- ok(LK_D1L, 0, 0.000000000001)
+// D2L: the polynomial half fails and the verdict refuses
+I LK_D2L <- V_SD8 + V_SD7
+I OK_L_D2L <- ok(LK_D2L, 0, 0.000000000001)
+I A_ALL <- OK_RO1 + OK_RO2 + OK_RO3 + OK_RO4 + OK_RO5 + OK_RO6 + OK_FG1 + OK_FG2 + OK_FG3 + OK_FG4 + OK_FG5 + OK_FG6 + OK_FG7 + OK_FG8 + OK_FG9 + OK_FG10 + OK_FG11 + OK_FG12 + OK_FG13 + OK_SD1 + OK_SD2 + OK_SD3 + OK_SD4 + OK_SD5 + OK_SD6 + OK_SD7 + OK_SD8 + OK_SD9 + OK_SD10 + OK_SD11
+I A_OF <- 30
+I B_ALL <- OK_L_O1L + OK_L_F1L + OK_L_F2L + OK_L_D1L + OK_L_D2L
+I B_OF <- 5

@@ -1,0 +1,5 @@
+RUN OK · 23674 step(s) · peak stack 878 · call depth 35
+CK_S322 = 21696425
+ROWS = 1
+CONFIRMED = 1
+MISMATCHES = 0

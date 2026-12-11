@@ -1,5 +1,5 @@
 {
- "name": "reobserve thread (RO rows v0, FG rows v0+2)",
+ "name": "reobserve thread (RO v0, FG v0+2, SD v0+4)",
  "rows": [
   "RO1",
   "RO2",
@@ -19,7 +19,18 @@
   "FG10",
   "FG11",
   "FG12",
-  "FG13"
+  "FG13",
+  "SD1",
+  "SD2",
+  "SD3",
+  "SD4",
+  "SD5",
+  "SD6",
+  "SD7",
+  "SD8",
+  "SD9",
+  "SD10",
+  "SD11"
  ],
  "sources": {},
  "links": [
@@ -43,6 +54,20 @@
    "0",
    "0.000000000001",
    "the polynomial sweep tried every pair the old search tried, at 9 values each"
+  ],
+  [
+   "D1L",
+   "V_SD6 - V_SD5",
+   "0",
+   "0.000000000001",
+   "the dual seal's old half and the frozen checker agree on the plant: both pass it"
+  ],
+  [
+   "D2L",
+   "V_SD8 + V_SD7",
+   "0",
+   "0.000000000001",
+   "the polynomial half fails and the verdict refuses"
   ]
  ]
 }

@@ -906,3 +906,19 @@ S673 | ../reobserve/baseline_v2_poly.json | ck | 38183056 | reobserve v0+2
 S674 | ../reobserve/chain_v2.out | ck | 22079563 | reobserve v0+2
 S675 | ../reobserve/chain_v2_kb.out | ck | 22078696 | reobserve v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S676 | seal_dual.py | ck | 819572069 | reobserve v0+4
+S677 | SEAL_POLY.md | ck | 12186633 | reobserve v0+4
+S678 | ../reobserve/plant.py | ck | 123987494 | reobserve v0+4
+S679 | ../reobserve/sd_emit.py | ck | 62756254 | reobserve v0+4
+S680 | ../reobserve/sd_check.py | ck | 36494045 | reobserve v0+4
+S681 | ../reobserve/sd_measure.py | ck | 21413947 | reobserve v0+4
+S682 | ../reobserve/planted/chain_v1_planted.out | ck | 21696425 | reobserve v0+4
+S683 | ../reobserve/lean_dual.out | ck | 1638 | reobserve v0+4
+S684 | ../reobserve/lean_dual_kb.out | ck | 738741 | reobserve v0+4
+S685 | ../reobserve/lean_dual_axioms.out | ck | 5206057 | reobserve v0+4
+S686 | ../reobserve/sd_old.out | ck | 355079 | reobserve v0+4
+S687 | ../reobserve/sd_polyold.out | ck | 328580 | reobserve v0+4
+S688 | ../reobserve/chain_v4.out | ck | 51912242 | reobserve v0+4
+S689 | ../reobserve/chain_v4_kb.out | ck | 51922868 | reobserve v0+4
+<!-- /SEAL -->

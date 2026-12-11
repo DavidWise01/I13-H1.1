@@ -1,0 +1,54 @@
+{
+ "spent": 1568357,
+ "runs": [
+  [
+   "sd_old",
+   65216,
+   80000
+  ],
+  [
+   "sd_polyold",
+   86827,
+   90000
+  ],
+  [
+   "sd_polynew",
+   62192,
+   80000
+  ],
+  [
+   "sd_polynew2",
+   64750,
+   80000
+  ],
+  [
+   "sd_plant",
+   55115,
+   300000
+  ],
+  [
+   "../reobserve/sd_emit",
+   399903,
+   439200
+  ],
+  [
+   "../reobserve/sd_check",
+   834354,
+   931080
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "Off-ledger debug runs booked by hand: 4 direct runner calls to find the seal_dual bug (/tmp/sdt.i13 78,135 and 108,566 steps; two small probes, about 0.01M). Cause found: I-13 numbers are IEEE doubles, exact only to 2^53, so products near 1e18 were rounded. Total about 0.2M outside this ledger's own count."
+  ],
+  [
+   null,
+   "stop raised 2.0M -> 2.5M before sd_emit: the dual set (4 files, ~16 KB) costs ~28 steps/byte to emit and ~56 to dual-check; recorded before the run."
+  ],
+  [
+   null,
+   "Booked by hand: D3 ran the frozen seal_check.py on the planted copy through its own runner, 23,674 steps (sd_d3_oldcheck.out)."
+  ]
+ ]
+}

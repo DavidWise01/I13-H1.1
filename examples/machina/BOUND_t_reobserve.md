@@ -19,4 +19,15 @@ FG10 | reobserve v0+2 forged copy under the polynomial hash: status code (1 = CH
 FG11 | reobserve v0+2 C6 record under the polynomial hash: status code (2 = SAME) | ../reobserve/ro_classify_v2poly.out | S0 | dg | 2 | LIT | reobserve v0+2
 FG12 | reobserve v0+2 polynomial hash: cancelling digit pairs over all pairs and 9 values (exhaustive) | ../reobserve/fg_poly.out | PHITS | dg | 0 | LIT | reobserve v0+2
 FG13 | reobserve v0+2 polynomial sweep: tries (1035 pairs times 9) | ../reobserve/fg_poly.out | PTRIES | dg | 9315 | LIT | reobserve v0+2
+SD1 | reobserve v0+4 exact polynomial hash of the C6 record (seal_dual route; replaces the inexact v0+2 value) | ../reobserve/sd_polynew2.out | PH_c6 | dg | 651558959 | LIT | reobserve v0+4
+SD2 | reobserve v0+4 exact polynomial hash probe of ab (97 times 131 plus 98) | ../reobserve/sd_polynew2.out | PH_ab | dg | 12805 | LIT | reobserve v0+4
+SD3 | reobserve v0+4 plant search in close_audit chain_v1.out: first cancelling pair (index 196; +7 at weight 12 and -1 at weight 84) | ../reobserve/sd_plant.out | FIRST | dg | 196171 | LIT | reobserve v0+4
+SD4 | reobserve v0+4 digit pairs available in that file | ../reobserve/sd_plant.out | PAIRS | dg | 17578 | LIT | reobserve v0+4
+SD5 | reobserve v0+4 the frozen seal_check on the planted copy: rows confirmed (1 = passes) | ../reobserve/sd_d3_oldcheck.out | CONFIRMED | dg | 1 | LIT | reobserve v0+4
+SD6 | reobserve v0+4 dual seal on the planted copy: old half matches (1) | ../reobserve/sd_check.out | OKC_X322 | dg | 1 | LIT | reobserve v0+4
+SD7 | reobserve v0+4 dual seal on the planted copy: polynomial half matches (0) | ../reobserve/sd_check.out | OKP_X322 | dg | 0 | LIT | reobserve v0+4
+SD8 | reobserve v0+4 dual seal verdict on the planted copy (0 = refused) | ../reobserve/sd_check.out | DUAL_X322 | dg | 0 | LIT | reobserve v0+4
+SD9 | reobserve v0+4 dual seal: real dual-sealed files passing both halves | ../reobserve/sd_check.out | DUALOK | dg | 4 | LIT | reobserve v0+4
+SD10 | reobserve v0+4 polynomial value of the planted copy | ../reobserve/sd_check.out | PH_X322 | dg | 634578944 | LIT | reobserve v0+4
+SD11 | reobserve v0+4 stored polynomial value of S322 (SEAL_POLY) | ../reobserve/sd_emit.out | PH_S322 | dg | 851055887 | LIT | reobserve v0+4
 <!-- /ROWS -->
