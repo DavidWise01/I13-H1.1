@@ -337,3 +337,25 @@ Bound: TN45–TN57 (2 DEAD, 3 AMBER), links R12L–R15L, seals S513–S521. Spen
 **What the board can't see:** where the last ~10% of speed lives (core velocity gradient, thin-core formula, start-up); any rings with a/R well below 0.24 (they'd need a finer grid); more than one stage.
 
 Bound: TN1–TN57, links R1L–R15L. RULEBOOK v0+117 to v0+120, v0+124.
+
+## v0+5 · 2026-12-11 · suspect 2, the core's steep flow: grid u_z against exact u_z. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:** "core velocity": `PRIOR: 1 hit(s) outside any own thread` (thin_ring L337, this thread's own closing table); "self-induced": `PRIOR: 1 hit(s) outside any own thread` (thin_ring L306, this thread's v0+4).
+
+**Measure.** u_z = (1/s)·∂ψ/∂s at two nodes, T1 (6,16) near the core and T2 (0,16) in the hole:
+- **exact:** central difference of v0+4's exact ψ (filament-kernel quadrature) at s ± δ, δ = H/8;
+- **grid:** the solver's own stencil, (ψ(i+1) − ψ(i−1))/(2H)/s, from the stored grid ψ at walls 1.0, 1.3125, 1.5625, with the wall removed by the same 3-point fit (AMBER).
+
+**Corrections and cautions, before running:**
+- **Price.** I said the hole's sums were "cheap"; v0+4 showed a 4 × 4 sum there costs 3.2M. I use 2 × 2 at T2 (v0+4's P5: converged to 9.5e-6 there) and 4 × 4 at T1, about 3.7M each. Total about 7.4M + 1.7M, plus a step-size check at T2 (V4, 1.7M): **about 10.8M, not 8.5M.** Stop 13M.
+- **T1 is inside the core** (0.0125 inside R), where u_z is mostly the core's own rotation, not the ring's travel. So V1 tests how well the grid resolves the *velocity gradient* across the core, which is exactly suspect 2. It does not measure the ring's speed directly.
+- **At T1 the exact sum sits close to the kernel's log singularity.** v0+4 found 2 × 2 vs 4 × 4 differ by 0.37% there; a difference of two such sums carries that error and more. I report it, and don't call tighter than 5%.
+
+| call | test | pass if |
+|---|---|---|
+| V1 (my guess) | T1: grid u_z (no wall, fit) / exact u_z | ≤ 0.95 (the grid at least 5% low) |
+| V2 | T2: the same ratio | within 1% of 1 |
+| V3 known-bad | exact u_z at T2 with the sign convention flipped (u_z = −(1/s)∂ψ/∂s) | its sign disagrees with the grid ring's travel (+z) |
+| V4 | step-size check at T2: δ = H/8 vs δ = H/16 (2 × 2) | within 1e-3 relative |
+
+Ledger tr4_ledger.json, stop 13M, guard 0.5M.
