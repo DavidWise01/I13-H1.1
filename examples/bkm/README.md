@@ -221,3 +221,35 @@
 | Lean | `Quad.lean`: for G = a·s², (G(2h) − G(0)) = 2a·(2h·h), i.e. the quotient is exactly 2a for any h ≠ 0 (`grind`). Known-bad: quotient = a must fail |
 
 **Price:** one program: the library's tables (about 70k) plus about 12 evaluations of g. **About 0.1M**, plus guard 2.9M, so **about 3.0M**. Ledger `bk5_ledger.json`, stop 0.3M. Rows BK49 onward.
+
+## v0+9 · 2026-12-11 · results of v0+8 (appended)
+
+`bk5_axis.out` (one I-13 program, 83,276 steps; no grid built):
+
+| ω_z at z = z₀ | value |
+|---|---|
+| s = 0.125, h = 0.125 (coarse stencil; = the coarse grid's innermost reading) | 5.8061 |
+| s = 0.125, h = 0.0625 (fine stencil, **matched point**) | 6.4156 |
+| s = 0.125, h = 10⁻⁴ (reference) | 6.6231 |
+| s = 0.0625, h = 0.0625 (= the fine grid's innermost reading) | 7.0585 |
+| **on the axis**: 2K·g(0)/RA (formula) / difference at s = 0.001 | **7.5000** / 7.4999 |
+
+| call | result | stamp |
+|---|---|---|
+| X0 evaluator reproduces both grids' innermost ω_z | difference **0** on both | LIT: the evaluator is the grids' field |
+| X1 matched point: coarse vs fine stencil within 5% | **9.5%** | **DEAD.** At s = 0.125 the coarse stencil is 12.3% off the reference and the fine 3.1%. Ratio **3.937** (per mille 3937, BK62): **second-order convergence, measured**. The coarse h is too large for 5% there |
+| X2 axis value above both innermost readings | 7.5 > 7.0585 > 5.8061 | LIT: **ω_z's true peak is on the axis, where no node sits** |
+| KB mismatched gap > 5% | 17.7% (per mille 177) | LIT |
+| Lean `Quad.lean` | `innermost_exact`: G(2h) − G(0) = 2a·(2h·h) for G = a·s²; `any_node_exact` at every node; known-bad (a, not 2a) exit 1, refuted directly (`kb_refuted`) | LIT |
+
+**The ω_z gap, fully accounted for:** the grids' ω_z peaks fall short of the true axis value 7.5 by **22.5%** (coarse) and **5.8%** (fine) (per mille 225 and 58, floored). There are two causes, now both measured:
+1. **Sampling:** the innermost node is at s = H, not on the axis, and ω_z falls away from the axis (7.5 at s = 0 → 6.62 at s = 0.125).
+2. **Stencil error:** second order (ratio 3.94), 12.3% at h = 0.125, 3.1% at h = 0.0625. It comes from g's variation with r; the quadratic part is exact (Lean).
+
+The seam (v0+5/v0+7) was the cause for ω_s only. Every gap in the three components now has a measured cause.
+
+**For the monitor:** on these grids ‖ω‖∞ reads the largest of the sampled components. The true ‖ω‖∞ of this field includes ω_z = 7.5 on the axis, which both grids miss (fine by 5.8%). **A monitor on an axis-staggered grid should add the axis limit** ω_z(0, z) = 2·∂G/∂(s²) at s = 0, which can be computed from the innermost node.
+
+**Binding:** 17 rows (BK49–BK61 direct, BK62–BK65 as I-13-floored per-mille integers). GUARD4's handcopy rule first refused BK60–BK61: it wanted `bk5_axis.i13` itself listed in DERIVED.md, not just the script that writes it. Listed, re-closed S764–S771 (the first close's S757–S763 stay valid).
+
+**Price:** bk5 ledger 83,347; guard 3.01M (plus the refused first pass, about 3M); closes and reseals. **About 6.2M** against the pre-registered 3.0M, flagged: the overrun is entirely the guard running twice.

@@ -296,3 +296,7 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `bkm/bk3_cmp.i13` (bkm v0+4) | seven maxima | coarse and fine MS, MP, MZ; coarse KMZ | copied by comps.py from bk3_coarse.out and bk3_fine.out into the comparison program | exact |
 | `bkm/bk3_unbound.json` (bkm v0+4) | three unbound values | coarse MS, GMS, GMZ | not bound as rows: 17 significant digits, whose last digit a one-digit forgery can't change (BK6's lesson); they stay in their .out files, which are sealed | n/a |
 | `bkm/bk4_cmp.i13` (bkm v0+6) | maxima and r values | O/S MS, MP, MZ; ORS, ORZ (both grids) | copied by seam.py from bk4_coarse.out and bk4_fine.out into the comparison program | exact |
+| `bkm/axis.py` (bkm v0+8) | two grid values | 5.806127019760168, 7.058457780066215 | typed from bk3_coarse.out MZ and bk3_fine.out MZ for the X0 check; X0C = X0F = 0 confirms the copy | exact |
+| `bkm/bk5_ratio.i13` (bkm v0+8) | five values | ERRC, ERRF, AXF, WCOARSE, WFINEIN | copied by script from bk5_axis.out | exact |
+| `bkm/bk5_axis.i13` (bkm v0+8) | two long decimals | 5.806127019760168, 7.058457780066215 | written by axis.py from bk3_coarse.out MZ and bk3_fine.out MZ (X0 check; X0C = X0F = 0) | exact |
+| `bkm/bk5_permille.i13` (bkm v0+8) | four values | RATIO, UNDERC, UNDERF, GAPKB | copied by script from bk5_ratio.out and bk5_axis.out, floored to per mille in I-13 so the bound rows are integers the guard can forge | exact |

@@ -46,4 +46,21 @@ BK45 | bkm v0+6 w_s peak on the edge, coarse (1 = yes) | ../bkm/bk4_cmp.out | ED
 BK46 | bkm v0+6 w_s peak on the edge, fine (1 = yes) | ../bkm/bk4_cmp.out | EDGEFRS | dg | 1 | LIT | bkm v0+6
 BK47 | bkm v0+6 w_z peak on the edge, coarse (1 = yes) | ../bkm/bk4_cmp.out | EDGECRZ | dg | 0 | LIT | bkm v0+6
 BK48 | bkm v0+6 w_z peak on the edge, fine (1 = yes) | ../bkm/bk4_cmp.out | EDGEFRZ | dg | 0 | LIT | bkm v0+6
+BK49 | bkm v0+8 evaluator at s 0.125 with the coarse step: reproduces the coarse grid's innermost w_z | ../bkm/bk5_axis.out | WCOARSE | dg | 5.806127019760168 | LIT | bkm v0+8
+BK50 | bkm v0+8 evaluator at s 0.125 with the fine step (matched point) | ../bkm/bk5_axis.out | WFINEM | dg | 6.415594196168254 | LIT | bkm v0+8
+BK51 | bkm v0+8 evaluator at s 0.125 with step 1e-4 (reference) | ../bkm/bk5_axis.out | WREF | dg | 6.6230716786006 | LIT | bkm v0+8
+BK52 | bkm v0+8 evaluator at s 0.0625 with the fine step: reproduces the fine grid's innermost w_z | ../bkm/bk5_axis.out | WFINEIN | dg | 7.058457780066215 | LIT | bkm v0+8
+BK53 | bkm v0+8 X0 evaluator reproduces both grids (1 = yes) | ../bkm/bk5_axis.out | X0 | dg | 1 | LIT | bkm v0+8
+BK54 | bkm v0+8 matched-point gap, coarse vs fine step (call at most 0.05) | ../bkm/bk5_axis.out | GAPM | dg | 0.09499777538487289 | LIT | bkm v0+8
+BK55 | bkm v0+8 X1 matched point within 5 percent (1 = yes) | ../bkm/bk5_axis.out | X1 | dg | 0 | LIT | bkm v0+8
+BK56 | bkm v0+8 coarse step error against the reference | ../bkm/bk5_axis.out | ERRC | dg | 0.12334830400220671 | LIT | bkm v0+8
+BK57 | bkm v0+8 fine step error against the reference | ../bkm/bk5_axis.out | ERRF | dg | 0.03132647395357568 | LIT | bkm v0+8
+BK58 | bkm v0+8 w_z on the axis from the formula 2 K g(0) / RA | ../bkm/bk5_axis.out | AXF | dg | 7.499999999989684 | LIT | bkm v0+8
+BK59 | bkm v0+8 w_z near the axis by small-step difference at s 0.001 | ../bkm/bk5_axis.out | AXD | dg | 7.499942115779171 | LIT | bkm v0+8
+BK60 | bkm v0+8 X2 axis value above both innermost readings (1 = yes) | ../bkm/bk5_axis.out | X2 | dg | 1 | LIT | bkm v0+8
+BK61 | bkm v0+8 known-bad made noise (1 = yes) | ../bkm/bk5_axis.out | KB | dg | 1 | LIT | bkm v0+8
+BK62 | bkm v0+8 error ratio coarse over fine step, per mille, floored (4000 for second order) | ../bkm/bk5_permille.out | RATIO_PM | dg | 3937 | LIT | bkm v0+8
+BK63 | bkm v0+8 coarse grid w_z peak short of the axis value, per mille, floored | ../bkm/bk5_permille.out | UNDERC_PM | dg | 225 | LIT | bkm v0+8
+BK64 | bkm v0+8 fine grid w_z peak short of the axis value, per mille, floored | ../bkm/bk5_permille.out | UNDERF_PM | dg | 58 | LIT | bkm v0+8
+BK65 | bkm v0+8 known-bad mismatched gap, per mille, floored | ../bkm/bk5_permille.out | GAPKB_PM | dg | 177 | LIT | bkm v0+8
 <!-- /ROWS -->

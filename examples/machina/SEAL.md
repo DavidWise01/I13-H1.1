@@ -1005,3 +1005,22 @@ S754 | ../bkm/lean_edge_axioms.out | ck | 2288938 | bkm v0+6
 S755 | ../bkm/chain_v6.out | ck | 184898298 | bkm v0+6
 S756 | ../bkm/chain_v6_kb.out | ck | 184895714 | bkm v0+6
 <!-- /SEAL -->
+<!-- SEAL -->
+S757 | ../bkm/axis.py | ck | 117564783 | bkm v0+8
+S758 | ../bkm/bk5_unbound.json | ck | 1050652 | bkm v0+8
+S759 | ../bkm/lean_quad.out | ck | 1638 | bkm v0+8
+S760 | ../bkm/lean_quad_kb.out | ck | 50255064 | bkm v0+8
+S761 | ../bkm/lean_quad_axioms.out | ck | 2309815 | bkm v0+8
+S762 | ../bkm/chain_v8.out | ck | 304279682 | bkm v0+8
+S763 | ../bkm/chain_v8_kb.out | ck | 304276233 | bkm v0+8
+<!-- /SEAL -->
+<!-- SEAL -->
+S764 | ../bkm/axis.py | ck | 117564783 | bkm v0+8
+S765 | ../bkm/bk5_unbound.json | ck | 1050652 | bkm v0+8
+S766 | ../bkm/lean_quad.out | ck | 1638 | bkm v0+8
+S767 | ../bkm/lean_quad_kb.out | ck | 50255064 | bkm v0+8
+S768 | ../bkm/lean_quad_axioms.out | ck | 2309815 | bkm v0+8
+S769 | ../bkm/bk5_ratio.out | ck | 1308377 | bkm v0+8
+S770 | ../bkm/chain_v8b.out | ck | 333024484 | bkm v0+8
+S771 | ../bkm/chain_v8b_kb.out | ck | 333021010 | bkm v0+8
+<!-- /SEAL -->

@@ -1,0 +1,36 @@
+Quad_kb.lean:21:23: error: `grind` failed
+case grind.1
+a h : Int
+h_1 : ¬-1 * (a * (2 * h * h)) + a * (2 * h) * (2 * h) = 0
+h_2 : h = h ^ 2
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬-1 * (a * (2 * h * h)) + a * (2 * h) * (2 * h) = 0
+    [prop] h = h ^ 2
+  [eqc] True propositions
+    [prop] h = h ^ 2
+  [eqc] False propositions
+    [prop] -1 * (a * (2 * h * h)) + a * (2 * h) * (2 * h) = 0
+  [eqc] Equivalence classes
+    [eqc] {h, h ^ 2}
+    [eqc] {-1 * (a * (2 * h * h)) + a * (2 * h) * (2 * h), 2 * (a * h ^ 2)}
+  [cases] Case analyses
+    [cases] [1/2]: h = h ^ 2
+      [cases] source: Model-based theory combination at argument #5 of
+            a * h ^ 2
+          and
+            2 * h * h
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] a := 0
+    [assign] h := 0
+    [assign] 「h ^ 2」 := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] h ^ 2 + -1 * h = 0
+    [diseqs] Disequalities
+      [_] ¬2 * (a * h) = 0
+exit 1
