@@ -846,3 +846,14 @@ S623 | ../brace/lean_check.out | ck | 1638 | brace v0+3
 S624 | ../brace/lean_kb.out | ck | 993715 | brace v0+3
 S625 | ../brace/lean_axioms.out | ck | 988150 | brace v0+3
 <!-- /SEAL -->
+<!-- SEAL -->
+S626 | ../c7_record/cr_moment.out | ck | 2321873 | c7_record v0
+S627 | ../c7_record/observed.txt | ck | 79817247 | c7_record v0
+S628 | ../c7_record/Moment.lean | ck | 53054302 | c7_record v0
+S629 | ../c7_record/Moment_kb.lean | ck | 1720798 | c7_record v0
+S630 | ../c7_record/lean_moment.out | ck | 1638 | c7_record v0
+S631 | ../c7_record/lean_moment_kb.out | ck | 425241 | c7_record v0
+S632 | ../c7_record/lean_moment_axioms.out | ck | 1698443 | c7_record v0
+S633 | ../c7_record/chain_v0.out | ck | 4059032 | c7_record v0
+S634 | ../c7_record/chain_v0_kb.out | ck | 3952514 | c7_record v0
+<!-- /SEAL -->

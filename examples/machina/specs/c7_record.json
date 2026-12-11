@@ -1,0 +1,20 @@
+{
+ "name": "c7_record thread (CQ rows, v0)",
+ "rows": [
+  "CQ2",
+  "CQ4",
+  "CQ5",
+  "CQ6",
+  "CQ7"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "Q1L",
+   "V_CQ5 / V_CQ4 - 8 * 0.7 / 3",
+   "0",
+   "0.000001",
+   "n=4 over n=3 ratio = 8 s / 3"
+  ]
+ ]
+}

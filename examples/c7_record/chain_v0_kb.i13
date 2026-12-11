@@ -1,0 +1,25 @@
+// chain_tool: c7_record thread (CQ rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_CQ2 <- -1.8571428570361506
+I B_CQ2 <- -1.85714
+I OK_CQ2 <- ok(V_CQ2, B_CQ2, 0.5 / 100000)
+I V_CQ4 <- 3.7299981429431055
+I B_CQ4 <- 2.73
+I OK_CQ4 <- ok(V_CQ4, B_CQ4, 0.5 / 100)
+I V_CQ5 <- 5.095997400032804
+I B_CQ5 <- 5.096
+I OK_CQ5 <- ok(V_CQ5, B_CQ5, 0.5 / 1000)
+I V_CQ6 <- 6.688499999959225
+I B_CQ6 <- 6.6885
+I OK_CQ6 <- ok(V_CQ6, B_CQ6, 0.5 / 10000)
+I V_CQ7 <- 1
+I B_CQ7 <- 1
+I OK_CQ7 <- ok(V_CQ7, B_CQ7, 0.5)
+// Q1L: n=4 over n=3 ratio = 8 s / 3
+I LK_Q1L <- V_CQ5 / V_CQ4 - 8 * 0.7 / 3
+I OK_L_Q1L <- ok(LK_Q1L, 0, 0.000001)
+I A_ALL <- OK_CQ2 + OK_CQ4 + OK_CQ5 + OK_CQ6 + OK_CQ7
+I A_OF <- 5
+I B_ALL <- OK_L_Q1L
+I B_OF <- 1

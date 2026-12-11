@@ -1,0 +1,10 @@
+# c7_record v0: re-observation through the GitHub connector (mcp get_file_contents), 2026-12-11
+# repository: tristanbuckmaster/navier-stokes, README read at blob sha ad53419de079eb8f95f60313473374624a348546
+O1 root listing: .gitignore, README.md, lean/ (dir), paper/ (dir)
+O2 README, verbatim: "The certificate whose hash the paper gives is not in this repository; the paper says that it will be released."
+O2 README, verbatim: "a rigorous computation, involving interval arithmetic (128 bits of precision, with the Arb library through FLINT), which is not part of the formalization and is not in this repository either."
+O2 lean/ listing has CertificateChallenge.lean (12,329 bytes) and ExtendedCertificateChallenge.lean and FractionalCertificateChallenge.lean: statement files, by the README's account ("statement files ... state the theorems with sorry in place of their proofs"); not certificate data
+O2 README, verbatim: "The patched package was not rebuilt when this repository was assembled."
+O3 lean/lean-toolchain, verbatim: "leanprover/lean4:v4.33.1"
+KB made-up path /no-such-path-c7-kb.txt: "Failed to get file contents. The path does not point to a file or directory, or the file does not exist in the repository."
+NOTE README also states: comparator jsons permit only the axioms propext, Quot.sound and Classical.choice

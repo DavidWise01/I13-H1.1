@@ -1,0 +1,29 @@
+I S <- 0.7
+I Z <- 1.3
+I H <- 0.001
+def pw(I x, I n) { if n <= 0 { -> 1 } -> x * pw(x, n - 1) }
+def f(I s, I z, I n) { -> z * pw(s, n) }
+def sf(I s, I z, I n) { -> s * f(s, z, n) }
+def lstar(I s, I z, I n) {
+  I a <- (sf(s + H, z, n) - 2 * sf(s, z, n) + sf(s - H, z, n)) / (H * H)
+  I b <- (f(s + H, z, n) - f(s - H, z, n)) / (2 * H)
+  I c <- (f(s, z + H, n) - 2 * f(s, z, n) + f(s, z - H, n)) / (H * H)
+  -> (a - 3 * b) / s + c }
+def exact(I s, I z, I n) { -> n * (n - 2) * z * pw(s, n - 2) }
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def ok(I n) { I L <- lstar(S, Z, n)  I E <- 0  if n >= 2 { E <- exact(S, Z, n) }  if n == 1 { E <- 0 - Z / S }
+  if E == 0 { if ab(L) < 0.00000001 { -> 1 } -> 0 }
+  if ab(L - E) / ab(E) < 0.000001 { -> 1 } -> 0 }
+I L0 <- lstar(S, Z, 0)
+I OK0 <- ok(0)
+I L1 <- lstar(S, Z, 1)
+I OK1 <- ok(1)
+I L2 <- lstar(S, Z, 2)
+I OK2 <- ok(2)
+I L3 <- lstar(S, Z, 3)
+I OK3 <- ok(3)
+I L4 <- lstar(S, Z, 4)
+I OK4 <- ok(4)
+I L5 <- lstar(S, Z, 5)
+I OK5 <- ok(5)
+I M1OK <- OK0 * OK1 * OK2 * OK3 * OK4 * OK5
