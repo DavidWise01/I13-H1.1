@@ -835,3 +835,23 @@ Bound: TN1–TN123, links R1L–R30L. RULEBOOK v0+117 to v0+120, v0+124 to v0+12
 Bound: TN1–TN134, links R1L–R33L. RULEBOOK v0+117 to v0+120, v0+124 to v0+130.
 
 **v0+10 correction, after commit, caught by a person (me):** the "0.97·(a/R)²" rule of thumb above was typed, not computed. Computed: e/(a/R)² is 0.966 at a/R 0.24, 0.902 at 0.12 and 0.52 at 0.05. The coefficient isn't constant, which is the same thing as p being 2.10 rather than 2. Corrected rule of thumb: **Kelvin–Saffman is fast by about 0.9·(a/R)² for a/R between 0.12 and 0.24**, AMBER. Below 0.1 the measured error is smaller than that rule gives, and it is near the method's resolution. The table above stands; reading 1's coefficient and reading 2's "0.0024" are replaced by this note.
+
+## v0+11 · 2026-12-11 · a fourth wall point: test the wall fit, and split the grid from the wall. Pre-registration (before any grid run)
+
+**prior.py, count lines verbatim:** "fourth point": `PRIOR: 0 hit(s) outside any own thread`; "overdetermin": `PRIOR: 0 hit(s) outside any own thread`.
+
+**Corrections to my recommendation (before any run):**
+- **M = 28 cannot run.** Stage cost grows about 0.274M per radial row: 5.48M at M = 20 and 6.58M at M = 24 (tr2 ledger). So M = 28 is about 7.7M against the VM's hard 8M cap, too close. **M = 26 instead:** wall at 1.6875; ψ about 6.3M, stage about 7.1M. That stage is above the ledger's default 7M cap, so ledger tr10 gets cap 7.9M (still under the VM's 8M).
+- **Price is lower than quoted:** about 13.4M, not 18M. Stop 16M, guard 0.5M.
+- **Known-bad changed:** a step-1 run at the old wall would cost another 10M. Instead, tr.py with M = 20 must regenerate tr_psi_M20.i13 and tr_stage_M20.i13 byte for byte (0 steps), as C4 did in v0+2.
+
+**The prediction, computed before any grid run.** tr_pred26.i13 (782 steps, ledger tr10) evaluates v0+2's fit RINF − C·wall^(−PW) at wall 1.6875, with PW, C and RINF copied by script from tr_fit.out: **0.8707625916576701**.
+
+| call | test | pass if |
+|---|---|---|
+| W1 | M = 26 ratio over Kelvin–Saffman against the three-point fit's 0.87076 | within 0.5% (relative) |
+| W2 | Γ unchanged by the wall | within 1e-12 of M = 20's |
+| W3 (my guess) | refit on the three widest walls (1.3125, 1.5625, 1.6875); its no-wall limit over the continuum's 0.9444 is the grid's own factor | between 0.94 and 0.98 (the grid 2 to 6% slow) |
+| KB known-bad | tr.py M = 20 regenerates both M = 20 programs byte for byte | identical, 0 steps |
+
+**Price:** ψ about 6.3M + stage about 7.1M + refit about 30k ≈ 13.4M. Ledger tr10, stop 16M, guard 0.5M, cap 7.9M.
