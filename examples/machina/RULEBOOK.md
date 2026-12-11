@@ -681,3 +681,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+125 (2026-12-11), from thin_ring v0+5
 - **The grid under-resolves the thin ring's core velocity by about 6%** (u_z inside the core, against the exact quadrature, wall removed), and over-reads it in the hole by about 2%: a smeared core. That partly explains the ring's ~10% speed gap; the thin-core formula and the unrelaxed start remain (AMBER).
 - **Cut a script's text at the line that defines what you need,** not at the first matching keyword (BASE came after `job=`).
+
+## v0+126 (2026-12-11), from thin_ring v0+6
+- **Extend the spec's `rows` list with every new row ID before closing.** Links that name a row missing from `rows` make the chain program fail to compile, and the chain tool printed nothing. `close_thread.py` then crashed on a missing `A_ALL` rather than saying why. Caught by the tool, not by a person.
+- **The unsettled start does not move the thin ring's speed:** 0.0015 of Kelvin–Saffman over one full step, with Kelvin taken at a² = a₀² + 4νt.

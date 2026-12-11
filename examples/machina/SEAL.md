@@ -723,3 +723,19 @@ S526 | ../thin_ring/rv_cmp.out | ck | 8908848 | thin_ring v0+5
 S527 | ../thin_ring/chain_v5.out | ck | 563837654 | thin_ring v0+5
 S528 | ../thin_ring/chain_v5_kb.out | ck | 572318672 | thin_ring v0+5
 <!-- /SEAL -->
+<!-- SEAL -->
+S529 | ../thin_ring/ts_01_fwd.out | ck | 724353739 | thin_ring v0+6
+S530 | ../thin_ring/ts_02_inv.out | ck | 368984314 | thin_ring v0+6
+S531 | ../thin_ring/ts_03_stage.out | ck | 732107582 | thin_ring v0+6
+S532 | ../thin_ring/ts_04_red.out | ck | 6530776 | thin_ring v0+6
+S533 | ../thin_ring/ts_05_fwd.out | ck | 166715623 | thin_ring v0+6
+S534 | ../thin_ring/ts_06_inv.out | ck | 398666623 | thin_ring v0+6
+S535 | ../thin_ring/ts_07_stage.out | ck | 587058996 | thin_ring v0+6
+S536 | ../thin_ring/ts_08_fwd.out | ck | 231873497 | thin_ring v0+6
+S537 | ../thin_ring/ts_09_inv.out | ck | 391295994 | thin_ring v0+6
+S538 | ../thin_ring/ts_10_stage.out | ck | 603117693 | thin_ring v0+6
+S539 | ../thin_ring/ts_11_red.out | ck | 6598410 | thin_ring v0+6
+S540 | ../thin_ring/ts_cmp.out | ck | 10437374 | thin_ring v0+6
+S541 | ../thin_ring/chain_v6.out | ck | 722279902 | thin_ring v0+6
+S542 | ../thin_ring/chain_v6_kb.out | ck | 723282823 | thin_ring v0+6
+<!-- /SEAL -->

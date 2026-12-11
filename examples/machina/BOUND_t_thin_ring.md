@@ -70,4 +70,14 @@ TN67 | thin_ring v0+5 grid u_z at T2, wall removed (fit) | ../thin_ring/rv_cmp.o
 TN68 | thin_ring v0+5 V2 grid u_z (no wall) over exact u_z at T2 (called within 1% of 1) | ../thin_ring/rv_cmp.out | RV2 | dg | 1.01729 | DEAD | thin_ring v0+5
 TN69 | thin_ring v0+5 V3 exact u_z at T2 points +z (1 = yes) | ../thin_ring/rv_cmp.out | SGOOD | dg | 1 | LIT | thin_ring v0+5
 TN70 | thin_ring v0+5 V3 known-bad, sign flipped: points +z (1 = yes; must be 0) | ../thin_ring/rv_cmp.out | SBAD | dg | 0 | LIT | thin_ring v0+5
+TN71 | thin_ring v0+6 S1 known-bad: stage-A speed at t = 0 through the new two-program path (must equal TN31) | ../thin_ring/ts_cmp.out | UA0 | dg | 0.429109 | LIT | thin_ring v0+6
+TN72 | thin_ring v0+6 Kelvin-Saffman U/Gamma at t = 0, a = 0.11 | ../thin_ring/ts_cmp.out | K0 | dg | 0.518175 | LIT | thin_ring v0+6
+TN73 | thin_ring v0+6 Kelvin-Saffman U/Gamma at t = DT with a^2 = a0^2 + 4 nu t | ../thin_ring/ts_cmp.out | K1 | dg | 0.513451 | LIT | thin_ring v0+6
+TN74 | thin_ring v0+6 circulation after one full step | ../thin_ring/ts_cmp.out | G2 | dg | 0.999885 | LIT | thin_ring v0+6
+TN75 | thin_ring v0+6 stage-A speed over Kelvin at t = 0 | ../thin_ring/ts_cmp.out | RA0 | dg | 0.828211 | LIT | thin_ring v0+6
+TN76 | thin_ring v0+6 full-step speed over Kelvin at the mid-step core size | ../thin_ring/ts_cmp.out | RST | dg | 0.827379 | LIT | thin_ring v0+6
+TN77 | thin_ring v0+6 stage-A speed over Kelvin at t = DT, from the stepped ring | ../thin_ring/ts_cmp.out | RA1 | dg | 0.826702 | LIT | thin_ring v0+6
+TN78 | thin_ring v0+6 change in speed-over-Kelvin over one step (S2 called under 0.01 in size) | ../thin_ring/ts_cmp.out | DR | dg | -0.00150956 | LIT | thin_ring v0+6
+TN79 | thin_ring v0+6 S2 flag: size of the change under 0.01 (1 = yes) | ../thin_ring/ts_cmp.out | S2OK | dg | 1 | LIT | thin_ring v0+6
+TN80 | thin_ring v0+6 S3 flag: full-step ratio between the two stage-A ratios within 0.005 (1 = yes) | ../thin_ring/ts_cmp.out | S3OK | dg | 1 | LIT | thin_ring v0+6
 <!-- /ROWS -->

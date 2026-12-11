@@ -437,3 +437,51 @@ Each is divided by Γ (computed) and by Kelvin–Saffman at a(t).
 | S3 | the full-step speed ratio sits between the two stage-A ratios, or within 0.005 of them | yes |
 
 Ledger tr5_ledger.json, stop 40M, guard 1M; Sim's programs launched through it.
+
+## v0+6 result · 2026-12-11 · the start doesn't matter (suspect 4 cleared)
+
+| call | test | result | stamp |
+|---|---|---|---|
+| S1 known-bad | step 1's stage A through Sim's two-program ψ reproduces the stored U | 0.4291086125552114, equal to all printed digits | **LIT** |
+| S2 (my guess) | \|ratio at t = DT − ratio at t = 0\| < 0.01 | 0.8267 − 0.8282 = −0.0015 | **LIT** |
+| S3 | full-step ratio between the two stage-A ratios (± 0.005) | 0.8274, between them | **LIT** |
+
+Also measured: Kelvin–Saffman U/Γ 0.5182 → 0.5158 (mid-step) → 0.5135 as the core spreads; Γ 0.99988 → 0.99988 (changes in the 8th digit).
+
+**Reading:**
+1. **The unsettled start is not the gap.** After one full step, speed over Kelvin moved by 0.15 points, not the 1+ points needed for the start to matter. It went *down*, not up: the raw speed falls (0.4291 → 0.4244) a little faster than Kelvin falls with the spreading core.
+2. **The three speed estimates agree** to 0.0015 (stage-A at 0, the full step, stage-A at DT). The Euler-stage speed used in v0–v0+2 is a fair measure.
+3. **What is left of the ~17% gap at M = 20:** the wall (v0+2: about 0.90 with no wall, AMBER), the core's 6% velocity deficit (v0+5), and the thin-core formula at a/R = 0.24. The start is ruled out.
+
+**Spend:** tr5 32,746,525 steps against 33M quoted, 40M stop. One fault caught by a control: `close_thread.py` refused the chain because the spec's `rows` list hadn't been extended to TN71–TN80 (RULEBOOK v0+126).
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+6 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: the grid's ψ is about 2% strong near the core, 0.27% in the hole | 8 LIT, 3 AMBER, 2 DEAD |
+| v0+5 | is it the core's steep flow? | partly: the grid's u_z inside the core is about 6% low (0.944 fitted, 0.915 at the widest wall), 1.7% high in the hole | 10 LIT, 2 AMBER, 1 DEAD |
+| v0+6 | is it the unsettled start? | no: speed over Kelvin moves 0.0015 in one step (0.8282 → 0.8267) | 10 LIT |
+
+**Stamps:** 80 rows, 65 LIT, 8 AMBER, 7 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+
+**The AMBER rows:** TN42–TN44, TN52, TN54, TN55, TN64, TN67: every wall fit (three points, three parameters).
+
+**Spend:** 98,335,717 I-13 steps across six ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936; tr4 10,853,834; tr5 32,746,525). Commit-time inspections are in no ledger.
+
+**What the board can't see:** how much of the ring's gap the core's 6% velocity deficit accounts for; the thin-core formula's error at a/R = 0.24; more than one step of settling; any thinner ring (it needs a finer grid).
+
+Bound: TN1–TN80, links R1L–R21L. RULEBOOK v0+117 to v0+120, v0+124 to v0+126.
