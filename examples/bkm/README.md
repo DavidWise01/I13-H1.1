@@ -147,3 +147,25 @@
 **Binding:** 4 values are left unbound (bk3_unbound.json), still sealed inside their .out files. Three have 17 significant digits. One, GMP 0.008590858491687397, has 16 digits but a last digit below double resolution. GUARD4 refused that one (BK23) after binding; it was dropped and the thread re-closed (S742–S749; the first close's S734–S741 stay valid). **The correct test is not a digit count but whether changing the last digit changes the parsed double.** I ran that test by hand this turn; it belongs in bound_guard4 at bind time.
 
 **Price:** bk3 ledger 1,161,782 (coarse 260,557; fine 829,343; comparison 107; kink 71,775, 3.59× its projection: the library's tables); guard 2.82M (refused) + 2.83M (pass); two closes; reseals. **About 7.1M**, against the pre-registered 3.9M. The overrun is the second guard run plus the kink probe I added mid-turn.
+
+## v0+6 · 2026-12-11 · seal the seam question: where the peaks sit, and a smoothed ring. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "argmax": `PRIOR: 3 hit(s) outside any own thread` (this thread, inference, ns_review: ordinary uses);
+- "smoothed": `PRIOR: 2 hit(s) outside any own thread` (ball_speed, helicity: smoothing of other fields, a different object).
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **"Smoothed ring g·(1 − r²)": smooth only the swirl G, not η.** The seam is in G: η's own edge jump is not differentiated by the monitor (ω_φ = s·η is read directly, and it already agreed to 0.86%). So G_s = G·(1 − r²), and η is left as built. The result is an initial field for testing the monitor, not a steady solution, said now. dG_s/dr at r = 1 is g′(1)·0 + g(1)·(−2) = 0, so G_s is C¹ across the edge.
+2. **"r ≈ 1"** = 0.85 ≤ r ≤ 1. The node nearest the seam sits within one cell (H/RA = 0.21 coarse, 0.10 fine, in r units) inside the edge, because nodes with r ≥ 1 have G = 0.
+3. **Cost design:** one program per grid builds the ring once, makes the smoothed copy by scaling each G entry by (1 − r²) at its node, and sweeps both, tracking each component's argmax and its r.
+
+| call | pass if |
+|---|---|
+| S1 | original ring: the ω_s and ω_z argmax sit at 0.85 ≤ r ≤ 1 on **both** grids (AMBER link → LIT if so) |
+| S2 | original ring: ω_s and ω_z still miss 5% (the known-bad must make noise; same numbers as v0+4 expected) |
+| S3 | smoothed ring: ω_s within 5% |
+| S4 | smoothed ring: ω_z within 5% |
+| S5 | smoothed ring: ω_φ within 5% (unchanged from the original, since η isn't touched) |
+| Lean | `Edge.lean`: for f(x) = g(x)·(N² − x²) on an integer grid with g(N) = 0: f(N) − f(N−h) = −g(N−h)·h·(2N − h). The difference quotient therefore carries g(N−h), which goes to g(N) = 0, where the unsmoothed g(N) − g(N−h) = −g(N−h) doesn't shrink with h. Proved as a ring identity (`grind`), with a known-bad (the unsmoothed difference claimed to have the factor h) that must fail |
+
+**Price:** two programs. Each costs about the ring build plus three sweeps, about 1.3× v0+4's single sweep: coarse about 0.35M, fine about 1.1M, comparison negligible. **About 1.5M**, plus guard 2.8M, so **about 4.3M** (under the brief's 5.1M, because both rings share one build per grid). Ledger `bk4_ledger.json`, stop 2.2M. Rows BK32 onward.
