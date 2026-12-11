@@ -153,3 +153,10 @@ Bound: TN18–TN29 (3 DEAD), links R4L–R5L, seals S469–S474. Spend: 15,522,5
 - Flat: the wall isn't the cause, and v0+1's lean was the confound talking.
 
 Price: grids 1.33× and 1.6× v0's. ψ ≈ 4.9M and 5.8M; stage ≈ 5.4M and 6.5M; total ≈ 22.6M. Each program is under the 8M cap. Ledger tr2_ledger.json, stop 28M, guard 1M.
+
+*Correction, appended after the pre-registration was pushed:* I wrote "prior.py: 'confinement' 0 hits; 'blockage' 0 hits" **before reading the output**. The real counts were **9 and 4** (prior.py's own line, PRIOR: n hit(s)), nearly all in **ball_speed** (2026-12-08), which measured both of this thread's suspects for Hill's ball:
+- **grid weakness:** on H = 0.125 grids, ψ comes out about 12–13% weaker than the continuum (the staircase sphere);
+- **confinement:** wall 1 → 2 changes the fitted speed by a factor of about 0.84 (0.512/0.609); wall 2 → 4 only about 2%;
+- the area-blockage model V = U(1 − (a/R)²) is DEAD there.
+
+This should have been read before v0+1's design as well; v0+1 searched only "core resolution" and "wall effect". **The calls above stand as committed.** One expectation I now hold, written before running: from ball_speed's 2% for wall 2 → 4, the step from M = 20 to M = 24 (wall 1.31 → 1.56) should add little. So C2 may pass only narrowly, and C3 (≥ 0.85) is at risk if grid weakness (about 13% at twice this H) carries much of the remaining shortfall.
