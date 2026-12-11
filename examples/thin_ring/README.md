@@ -243,3 +243,40 @@ Price: 0 machine programs; one seal program; the commit inspection.
 Bound: TN1–TN44, links R1L–R11L. RULEBOOK v0+117 to v0+120.
 
 *Closing checks* (evidence files, not bound rows): x1.out (closing_check), x2.out (closing_gate --all), x3_kb.out (TN13's reason removed).
+
+## v0+4 · 2026-12-11 · the last 10%: the grid's ψ against the exact ring's ψ. Pre-registration (derivation on paper first)
+
+**Question:** with the wall removed by extrapolation, how much weaker is the grid's ψ near the ring's core than the continuum's? This is the cheap route ball_speed took for Hill's ball.
+
+**The continuum ψ, from first principles.** A circular vortex filament of strength Γ at (s′, z′) has Stokes stream function
+
+ψ_f(s, z) = (Γ/2π)·√(s·s′)·[(2/k − k)·K(k) − (2/k)·E(k)], with k² = 4ss′/((s + s′)² + (z − z′)²).
+
+The Gaussian ring's ψ is the sum of ψ_f over its vorticity:
+- ω = Γ₀/(πa²)·exp(−ρ²/a²), cut at ρ = 3a;
+- 4 × 4 sub-points per grid cell, so no sub-point sits on a target node, where the kernel's log singularity is;
+- weight (H/4)² per sub-point;
+- **tr.py's own exponential** (7 Taylor terms, good to 3e-7), so ω matches the grid ring's at the nodes exactly;
+- K and E by the arithmetic-geometric mean, **reusing sc_shift's agm**, with one change: stop at convergence (|a − b| < 1e-15) instead of a fixed 20 rounds, to fit the budget. It's free space, no wall.
+
+**Targets:**
+- T1, node (6, 16), s = 0.4375, z = 1, the node nearest the core;
+- T2, node (0, 16), s = 0.0625, the axis row in the hole.
+
+**Grid side, wall removed:** the three stored grid ψ values at each target (walls 1.0, 1.3125, 1.5625; from tr_psi*.out, p400 and p16) are fitted to ψ(b) = PINF − C·b^(−p) in I-13, as v0+2's speed fit was. PINF is AMBER: 3 points, 3 parameters.
+
+**prior.py, count lines verbatim:**
+- "elliptic": `PRIOR: 1 hit(s) outside any own thread`. That's sc_shift L13: AGM elliptic integrals in I-13, reused here.
+- "quadrature": `PRIOR: 16 hit(s) outside any own thread`. ball_speed L6 is the relevant one: it found ψ fully determined by its set-up for Hill's ball. The rest are other quadratures (helicity, circulation, junction_glass, glass_house, sc_shift).
+
+| call | test | pass if |
+|---|---|---|
+| P1 | elliptic code: Legendre's relation at k² = ½, 2EK − K² = π/2 | within 1e-12 |
+| P2 known-bad | the same with the AGM's 2ⁿ weighting removed | misses by > 1e-3 |
+| P3 (my guess, from my recommendation) | at T1, grid PINF / continuum ψ | between 0.85 and 0.95 (the grid 5–15% weak) |
+| P4 | at T2, grid PINF / continuum ψ | reported, no call (far from the core, the grid should do better) |
+| P5 | the quadrature's own convergence at T2: 2 × 2 vs 4 × 4 sub-points | agree within 1e-3 relative |
+
+**A caution, written now:** ψ near the core is dominated by the ring's large-scale field (the logarithm), which a second-order grid gets nearly right. The ring's *speed* depends on the core's fine scale. So P3 may come out much closer to 1 than the 10% speed gap, and the gap could then lie in the velocity at the core rather than in ψ. If so, P3 fails, and the honest reading is "ψ isn't where the 10% lives".
+
+Price: calibrate T2 first (≤ 4M), then T1 (≤ 4M), Legendre and fits ≈ 0.1M. Ledger tr3_ledger.json, stop 10M, guard 0.5M.
