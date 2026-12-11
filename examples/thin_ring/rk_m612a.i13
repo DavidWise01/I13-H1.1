@@ -1,0 +1,60 @@
+I PI <- 3.141592653589793
+I H <- 0.0625
+I RR <- 0.45
+I AA <- 0.11
+I Z0 <- 1.0
+def newton(I x, I y, I i) { if i >= 8 { -> y } -> newton(x, (y + x / y) / 2, i + 1) }
+def scale(I y, I k) { if k == 0 { -> y } if k > 0 { -> scale(y * 2, k - 1) } -> scale(y / 2, k + 1) }
+def sq4(I x, I k) { if x < 1 { -> sq4(x * 4, k - 1) } if x >= 4 { -> sq4(x / 4, k + 1) } -> scale(newton(x, 1.5, 0), k) }
+def sqrtz(I x) { if x <= 0 { -> 0 } -> sq4(x, 0) }
+
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def ex(I x) { if x < 0 - 0.5 { I h <- ex(x / 2) -> h * h } -> 1 + x * (1 + x / 2 * (1 + x / 3 * (1 + x / 4 * (1 + x / 5 * (1 + x / 6 * (1 + x / 7)))))) }
+def agm(I a, I b, I c, I p2, I acc, I n) { if n >= 20 { -> [a, acc] } if ab(a - b) < 0.000000000000001 { -> [a, acc] } -> agm((a + b) / 2, sqrtz(a * b), (a - b) / 2, p2 * 2, acc + p2 * ((a - b) / 2) * ((a - b) / 2), n + 1) }
+def agmbad(I a, I b, I c, I p2, I acc, I n) { if n >= 20 { -> [a, acc] } if ab(a - b) < 0.000000000000001 { -> [a, acc] } -> agmbad((a + b) / 2, sqrtz(a * b), (a - b) / 2, 1, acc + ((a - b) / 2) * ((a - b) / 2), n + 1) }
+def kf(I s, I z, I sp, I zp) { I k2 <- 4 * s * sp / ((s + sp) * (s + sp) + (z - zp) * (z - zp))  I k <- sqrtz(k2)
+  I R <- agm(1, sqrtz(1 - k2), k, 1, 0.5 * k2, 0)  I KK <- PI / (2 * R[0])  I EE <- KK * (1 - R[1])
+  -> sqrtz(s * sp) / (2 * PI) * ((2 / k - k) * KK - (2 / k) * EE) }
+def om(I sp, I zp) { I r2 <- (sp - RR) * (sp - RR) + (zp - Z0) * (zp - Z0)  if r2 < 9 * AA * AA { -> ex(0 - r2 / (AA * AA)) / (PI * AA * AA) } -> 0 }
+def sub(I s, I z, I ci, I cj, I a, I b, I ns, I acc) { if a >= ns { -> acc } if b >= ns { -> sub(s, z, ci, cj, a + 1, 0, ns, acc) }
+  I sp <- (ci + 1) * H + ((a + 0.5) / ns - 0.5) * H  I zp <- cj * H + ((b + 0.5) / ns - 0.5) * H  I w <- om(sp, zp)
+  if w > 0 { -> sub(s, z, ci, cj, a, b + 1, ns, acc + w * kf(s, z, sp, zp) * (H / ns) * (H / ns)) } -> sub(s, z, ci, cj, a, b + 1, ns, acc) }
+def cells(I s, I z, I ci, I cj, I ns, I acc) { if ci >= 15 { -> acc } if cj >= 64 { -> cells(s, z, ci + 1, 0, ns, acc) }
+  I sc <- (ci + 1) * H  I zc <- cj * H  I d2 <- (sc - RR) * (sc - RR) + (zc - Z0) * (zc - Z0)  I lim <- 3 * AA + H
+  if d2 < lim * lim { -> cells(s, z, ci, cj + 1, ns, sub(s, z, ci, cj, 0, 0, ns, acc)) } -> cells(s, z, ci, cj + 1, ns, acc) }
+def cos_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k - 1) * (2 * k)) * cos_h(x2, k + 1, n) }
+def sin_h(I x2, I k, I n) { if k >= n { -> 1 } -> 1 - x2 / ((2 * k) * (2 * k + 1)) * sin_h(x2, k + 1, n) }
+def red(I t) { if t > PI { -> t - 2 * PI } -> t }
+def cs(I t) { I x <- red(t)  -> cos_h(x * x, 1, 16) }
+def sn(I t) { I x <- red(t)  -> x * sin_h(x * x, 1, 16) }
+def ath(I y, I y2, I t, I k, I acc) { if k > 60 { -> acc } -> ath(y, y2, t * y2, k + 2, acc + t / k) }
+def lnm(I m) { I y <- (m - 1) / (m + 1) -> 2 * ath(y, y * y, y, 1, 0) }
+def lnx(I x, I k) { if x >= 2 { -> lnx(x / 2, k + 1) } -> k * lnm(2) + lnm(x) }
+def ln1(I x) { if x >= 1 { -> lnx(x, 0) } -> 0 - lnx(1 / x, 0) }
+def ks(I a) { -> (lnx(8 * RR / a, 0) - 0.558) / (4 * PI * RR) }
+def kv(I s, I z, I sp, I zp) { I dz <- z - zp  I A <- (s + sp) * (s + sp) + dz * dz  I B <- (s - sp) * (s - sp) + dz * dz
+  I k2 <- 4 * s * sp / A  I R <- agm(1, sqrtz(1 - k2), sqrtz(k2), 1, 0.5 * k2, 0)  I KK <- PI / (2 * R[0])  I EE <- KK * (1 - R[1])
+  I q <- 2 * PI * sqrtz(A)  I uz <- (KK + (sp * sp - s * s - dz * dz) / B * EE) / q
+  I us <- dz * (0 - KK + (sp * sp + s * s + dz * dz) / B * EE) / (q * s)  -> [us, uz] }
+I CA <- 0.11
+I NUU <- 6
+I NT <- 12
+I N <- 72
+I UL <- 0.00012340980408667962
+I DU <- (1 - UL) / NUU
+I MM <- DU / NT
+def rh(I j) { I ku <- (j - j % NT) / NT  I u <- UL + (ku + 0.5) * DU  -> CA * sqrtz(0 - ln1(u)) }
+def th(I j) { -> (j % NT + 0.5) * 2 * PI / NT }
+def ms(I T, I j) { if j >= N { -> T } T[j] <- RR + rh(j) * cs(th(j)) -> ms(T, j + 1) }
+def mz(I T, I j) { if j >= N { -> T } T[j] <- Z0 + rh(j) * sn(th(j)) -> mz(T, j + 1) }
+I S <- ms([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)
+I ZS <- mz([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0)
+def vel(I S, I ZS, I i, I j, I us, I uz) { if j >= N { -> [us, uz] } if j == i { -> vel(S, ZS, i, j + 1, us, uz) }
+  I v <- kv(S[i], ZS[i], S[j], ZS[j]) -> vel(S, ZS, i, j + 1, us + v[0], uz + v[1]) }
+def tg(I S, I ZS, I c, I c1, I num, I numz, I den) { if c >= c1 { -> [num, numz, den] }
+  I HT <- NT / 2  I i <- (c - c % HT) / HT * NT + c % HT  I s <- S[i]  I ze <- ZS[i] - Z0  I v <- vel(S, ZS, i, 0, 0, 0)
+  -> tg(S, ZS, c + 1, c1, num + MM * MM * (2 * ze * s * v[0] + s * s * v[1]), numz + MM * MM * s * s * v[1], den + MM * s * s) }
+I R <- tg(S, ZS, 0, 12, 0, 0, 0)
+I NUM <- R[0]
+I NUMZ <- R[1]
+I DEN <- R[2]

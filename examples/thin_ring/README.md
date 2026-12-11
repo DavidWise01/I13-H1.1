@@ -522,3 +522,64 @@ Bound: TN1–TN80, links R1L–R21L. RULEBOOK v0+117 to v0+120, v0+124 to v0+126
 - **Price.** A kernel call measured 2,770 (fat ring) and 3,191 (thin ring) steps, not 2,000. At that rate (8, 16) would cost about 25M on top of about 3M already spent, which is over the 34M stop. So **F1 is replaced, before it runs:** v0's ring at (6, 12) against (8, 12).
 - **Why (8, 12):** it refines u, where midpoints converge slowly. θ is periodic, so the trapezoid rule there is already very accurate.
 - Projected 2,592 × 2,770 ≈ 7.2M (fat ring, (6, 12)) + 2,592 × 3,191 ≈ 8.3M (thin ring, (6, 12)) + 4,560 × 2,770 ≈ 12.6M (fat ring, (8, 12)), so about 31M in total against the 34M stop. Part prices now use 3,200 per call.
+
+## v0+7 result · 2026-12-11 · the formula is guilty too: the ring with no grid runs at 0.927 of Kelvin–Saffman
+
+| call | test | result | stamp |
+|---|---|---|---|
+| K1 | kernel against ψ differences, both pairs < 1e-6 | summed error 7.9e-7 over two pairs | **LIT** |
+| F0 known-good | thin ring (a/R 0.05) at (6, 12) within 1% of Kelvin–Saffman | 0.9793, 2.07% short | **DEAD** |
+| F1 | v0's ring (6, 12) against (8, 12) under 0.5% | 0.44% | **LIT** |
+| F2 (my guess) | v0's ring continuum within 3% of Kelvin–Saffman | 0.9272, 7.3% short | **DEAD** |
+| KB known-bad | dropping u_s moves the ratio over 1% | 32% (0.6299 against 0.9272) | **LIT** |
+
+Levels, continuum over Kelvin–Saffman:
+
+| ring | (4, 8) | (6, 12) | (8, 12) |
+|---|---|---|---|
+| v0's ring, a/R 0.24 | 0.9007 | 0.9231 | 0.9272 |
+| thin ring, a/R 0.05 | 0.9576 | 0.9793 | (not run) |
+
+Extrapolated in n_u, assuming 1/n²: v0's ring 0.9324 (AMBER). The constant −1/2 + (γ − ln 2)/2 computed in I-13 is −0.55797, which matches the −0.558 used.
+
+**Reading:**
+1. **With no grid and no wall, the Gaussian ring runs at about 0.93 of Kelvin–Saffman** (0.927 at the finest pieces, 0.932 extrapolated). Kelvin–Saffman is a thin-core formula, and at a/R = 0.24 it is about 7% fast for this ring. **The formula takes the biggest share of the gap.**
+2. **The calibration missed.** The thin ring reads 0.979, not within 1%. It rises with refinement (0.958 to 0.979) just as v0's ring does, so part of the shortfall is quadrature still converging. Taken against the thin ring at the same pieces, v0's ring is 0.947 of its own calibration. That says the formula's error at a/R = 0.24 is at least about 5%, AMBER until the thin ring's (8, 12) is run.
+3. **The suspects re-scored:** M = 20 grid with wall 0.828; continuum 0.927 to 0.932. So the grid plus the wall cost about 11% (0.893 to 0.888 of continuum). v0+2's no-wall fit of about 0.90 (AMBER) leaves the grid itself about 3% slow. That is consistent with v0+5's 6% slow core flow being diluted across the ring.
+4. **The u_s term matters at the 32% level.** The core's own swirl carries the ring forward as much as a quarter of the way. A speed taken from u_z alone would be badly wrong.
+
+**Spend:** tr6 31,641,444 steps against the 31M repriced projection and a 34M stop. I priced the kernel call at 2,000 steps; it measured about 2,800 to 3,300. Caught by a person (me), after the first two parts and before the rest ran. Every program came in under 1.5× its projection.
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+7 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: the grid's ψ is about 2% strong near the core, 0.27% in the hole | 8 LIT, 3 AMBER, 2 DEAD |
+| v0+5 | is it the core's steep flow? | partly: the grid's u_z inside the core is about 6% low (0.944 fitted, 0.915 at the widest wall), 1.7% high in the hole | 10 LIT, 2 AMBER, 1 DEAD |
+| v0+6 | is it the unsettled start? | no: speed over Kelvin moves 0.0015 in one step (0.8282 → 0.8267) | 10 LIT |
+| v0+7 | is it the thin-core formula? | yes, the biggest share: with no grid the ring runs at 0.927 (0.932 extrapolated) of Kelvin–Saffman; calibration ring 0.979, not converged | 14 LIT, 2 AMBER, 2 DEAD |
+
+**Stamps:** 98 rows, 79 LIT, 10 AMBER, 9 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+- TN90: F0 thin ring (a/R 0.05) at (6, 12) within 1% of Kelvin–Saffman: 0.9793, 2.07% short — DEAD
+- TN93: F2 v0's ring continuum within 3% of Kelvin–Saffman: 0.9272, 7.3% short — DEAD
+
+**The AMBER rows:** TN42–TN44, TN52, TN54, TN55, TN64, TN67: every wall fit (three points, three parameters). TN97: n_u extrapolation assuming 1/n². TN98: grid over a continuum value still converging.
+
+**Spend:** 129,977,161 I-13 steps across seven ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936; tr4 10,853,834; tr5 32,746,525; tr6 31,641,444). Commit-time inspections are in no ledger.
+
+**What the board can't see:** whether the thin calibration ring reaches 1 when refined (its (8, 12) was not run); the convergence order of the pieces; the formula's error as a function of a/R (two points only); thinner rings on the grid.
+
+Bound: TN1–TN98, links R1L–R24L. RULEBOOK v0+117 to v0+120, v0+124 to v0+127.

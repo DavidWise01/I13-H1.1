@@ -685,3 +685,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+126 (2026-12-11), from thin_ring v0+6
 - **Extend the spec's `rows` list with every new row ID before closing.** Links that name a row missing from `rows` make the chain program fail to compile, and the chain tool printed nothing. `close_thread.py` then crashed on a missing `A_ALL` rather than saying why. Caught by the tool, not by a person.
 - **The unsettled start does not move the thin ring's speed:** 0.0015 of Kelvin–Saffman over one full step, with Kelvin taken at a² = a₀² + 4νt.
+
+## v0+127 (2026-12-11), from thin_ring v0+7
+- **Price a kernel by running a few calls of it first, in the check program.** The chk program measured about 2,000 steps per call. That figure was 10 ψ calls (whose sums are cheap) mixed with 2 kernel calls; inside the double sum a kernel call cost 2,770 to 3,330 steps. Taking the price from the first real part, before the rest ran, kept the stop.
+- **The thin-core formula is about 7% fast at a/R = 0.24** for a Gaussian ring with no grid (0.927 measured, 0.932 extrapolated). Treat Kelvin–Saffman as a thin-limit check, not a target, for any core over about a/R = 0.1.
+- **The impulse centroid's speed has no viscous term:** L*(z s²) = 0. Any change of it in a viscous run is advection.

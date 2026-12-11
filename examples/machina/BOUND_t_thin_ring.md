@@ -80,4 +80,22 @@ TN77 | thin_ring v0+6 stage-A speed over Kelvin at t = DT, from the stepped ring
 TN78 | thin_ring v0+6 change in speed-over-Kelvin over one step (S2 called under 0.01 in size) | ../thin_ring/ts_cmp.out | DR | dg | -0.00150956 | LIT | thin_ring v0+6
 TN79 | thin_ring v0+6 S2 flag: size of the change under 0.01 (1 = yes) | ../thin_ring/ts_cmp.out | S2OK | dg | 1 | LIT | thin_ring v0+6
 TN80 | thin_ring v0+6 S3 flag: full-step ratio between the two stage-A ratios within 0.005 (1 = yes) | ../thin_ring/ts_cmp.out | S3OK | dg | 1 | LIT | thin_ring v0+6
+TN81 | thin_ring v0+7 K1 kernel against psi differences: summed relative error at two pairs, x 1e9 (called under 1e-6 each) | ../thin_ring/rk_chk.out | E_E9 | dg | 794.849 | LIT | thin_ring v0+7
+TN82 | thin_ring v0+7 K1 flag: both pairs under 1e-6 (1 = yes) | ../thin_ring/rk_chk.out | K1OK | dg | 1 | LIT | thin_ring v0+7
+TN83 | thin_ring v0+7 Kelvin-Saffman U/Gamma at a 0.11 recomputed in the kernel library (equal to TN33) | ../thin_ring/rk_chk.out | KS11 | dg | 0.518175 | LIT | thin_ring v0+7
+TN84 | thin_ring v0+7 Gaussian-core constant -1/2 + (gamma - ln 2)/2 from the energy formula (Kelvin-Saffman uses -0.558) | ../thin_ring/rk_const.out | C_GAUSS | dg | -0.557966 | LIT | thin_ring v0+7
+TN85 | thin_ring v0+7 continuum centroid speed over Kelvin-Saffman, v0 ring (a/R 0.24), (4, 8) pieces | ../thin_ring/rk_cmb.out | RAT_M48 | dg | 0.900683 | LIT | thin_ring v0+7
+TN86 | thin_ring v0+7 continuum over Kelvin-Saffman, v0 ring, (6, 12) pieces | ../thin_ring/rk_cmb.out | RAT_M612 | dg | 0.923071 | LIT | thin_ring v0+7
+TN87 | thin_ring v0+7 continuum over Kelvin-Saffman, v0 ring, (8, 12) pieces | ../thin_ring/rk_cmb.out | RAT_M812 | dg | 0.927169 | LIT | thin_ring v0+7
+TN88 | thin_ring v0+7 continuum over Kelvin-Saffman, thin ring (a/R 0.05), (4, 8) pieces | ../thin_ring/rk_cmb.out | RAT_T48 | dg | 0.957627 | LIT | thin_ring v0+7
+TN89 | thin_ring v0+7 continuum over Kelvin-Saffman, thin ring, (6, 12) pieces | ../thin_ring/rk_cmb.out | RAT_T612 | dg | 0.97934 | LIT | thin_ring v0+7
+TN90 | thin_ring v0+7 F0 known-good thin ring off 1 (called under 0.01) | ../thin_ring/rk_cmb.out | F0D | dg | 0.02066 | DEAD | thin_ring v0+7
+TN91 | thin_ring v0+7 F1 relative change (6, 12) to (8, 12), v0 ring (called under 0.005) | ../thin_ring/rk_cmb.out | F1D | dg | 0.00441938 | LIT | thin_ring v0+7
+TN92 | thin_ring v0+7 F1 flag (1 = yes) | ../thin_ring/rk_cmb.out | F1OK | dg | 1 | LIT | thin_ring v0+7
+TN93 | thin_ring v0+7 F2 v0 ring continuum off 1 (called under 0.03) | ../thin_ring/rk_cmb.out | F2D | dg | 0.072831 | DEAD | thin_ring v0+7
+TN94 | thin_ring v0+7 KB known-bad: the u_z term alone over Kelvin-Saffman, v0 ring (8, 12) | ../thin_ring/rk_cmb.out | RATZ_M812 | dg | 0.6299 | LIT | thin_ring v0+7
+TN95 | thin_ring v0+7 KB relative move from dropping the u_s term (called over 0.01) | ../thin_ring/rk_cmb.out | KBD | dg | 0.32062 | LIT | thin_ring v0+7
+TN96 | thin_ring v0+7 KB flag (1 = yes) | ../thin_ring/rk_cmb.out | KBOK | dg | 1 | LIT | thin_ring v0+7
+TN97 | thin_ring v0+7 v0 ring continuum over Kelvin-Saffman extrapolated in n_u assuming 1/n^2 | ../thin_ring/rk_cmb.out | EXT_M | dg | 0.932437 | AMBER | thin_ring v0+7
+TN98 | thin_ring v0+7 grid (wall 1.3125) over continuum (8, 12): TN34 over TN87 | ../thin_ring/rk_cmb.out | GRIDW | dg | 0.893269 | AMBER | thin_ring v0+7
 <!-- /ROWS -->

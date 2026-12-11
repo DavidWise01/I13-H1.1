@@ -739,3 +739,22 @@ S540 | ../thin_ring/ts_cmp.out | ck | 10437374 | thin_ring v0+6
 S541 | ../thin_ring/chain_v6.out | ck | 722279902 | thin_ring v0+6
 S542 | ../thin_ring/chain_v6_kb.out | ck | 723282823 | thin_ring v0+6
 <!-- /SEAL -->
+<!-- SEAL -->
+S543 | ../thin_ring/rk_chk.out | ck | 5342256 | thin_ring v0+7
+S544 | ../thin_ring/rk_cmb.out | ck | 62575814 | thin_ring v0+7
+S545 | ../thin_ring/rk_const.out | ck | 856584 | thin_ring v0+7
+S546 | ../thin_ring/rk_m48.out | ck | 2498684 | thin_ring v0+7
+S547 | ../thin_ring/rk_m612a.out | ck | 2598765 | thin_ring v0+7
+S548 | ../thin_ring/rk_m612b.out | ck | 2550957 | thin_ring v0+7
+S549 | ../thin_ring/rk_m612c.out | ck | 2558340 | thin_ring v0+7
+S550 | ../thin_ring/rk_m812a.out | ck | 2609405 | thin_ring v0+7
+S551 | ../thin_ring/rk_m812b.out | ck | 2575452 | thin_ring v0+7
+S552 | ../thin_ring/rk_m812c.out | ck | 2596469 | thin_ring v0+7
+S553 | ../thin_ring/rk_m812d.out | ck | 2589107 | thin_ring v0+7
+S554 | ../thin_ring/rk_t48.out | ck | 2540482 | thin_ring v0+7
+S555 | ../thin_ring/rk_t612a.out | ck | 2609050 | thin_ring v0+7
+S556 | ../thin_ring/rk_t612b.out | ck | 2605368 | thin_ring v0+7
+S557 | ../thin_ring/rk_t612c.out | ck | 2622942 | thin_ring v0+7
+S558 | ../thin_ring/chain_v7.out | ck | 53915919 | thin_ring v0+7
+S559 | ../thin_ring/chain_v7_kb.out | ck | 60625807 | thin_ring v0+7
+<!-- /SEAL -->

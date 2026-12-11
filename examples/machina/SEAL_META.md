@@ -5,7 +5,7 @@ Seals the results page, the evidence seal page and the checkers themselves. Same
 
 <!-- SEAL -->
 M01 | BOUND.md | ck | 380106536 | v0+34
-M02 | SEAL.md | ck | 436537396 | v0+34
+M02 | SEAL.md | ck | 814519438 | v0+34
 M03 | bound_check2.py | ck | 486929432 | v0+34
 M04 | seal_check.py | ck | 222431702 | v0+34
 M05 | bound_guard2.py | ck | 516590264 | v0+34
@@ -17,7 +17,7 @@ M10 | BOUND_t_wake.md | ck | 35919362 | v0+45
 M11 | BOUND_t_ball_line.md | ck | 84959032 | ball_line v0
 M12 | BOUND_t_two_ring.md | ck | 25849019 | link_audit v0
 M13 | BOUND_t_circulation.md | ck | 29122874 | link_audit v0
-M14 | DERIVED.md | ck | 500620354 | link_audit v0
+M14 | DERIVED.md | ck | 452584245 | link_audit v0
 M15 | chain_tool.py | ck | 395677836 | link_audit v0
 M16 | bound_guard4.py | ck | 801968912 | link_audit v1
 M17 | handcopy.py | ck | 274647039 | link_audit v1
@@ -41,6 +41,6 @@ M34 | BOUND_t_value_margin.md | ck | 899291768 | value_margin v0
 M35 | BOUND_t_headroom.md | ck | 264167255 | headroom v0
 M36 | BOUND_t_faster_step.md | ck | 215759590 | faster_step v0
 M37 | BOUND_t_step_edge.md | ck | 158800693 | step_edge v0
-M38 | BOUND_t_thin_ring.md | ck | 503452152 | thin_ring v0
+M38 | BOUND_t_thin_ring.md | ck | 465166940 | thin_ring v0
 M39 | BOUND_t_cross_check.md | ck | 291539821 | cross_check v0
 <!-- /SEAL -->

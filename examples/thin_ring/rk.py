@@ -87,5 +87,21 @@ I K_{g} <- ks({a})
 I RAT_{g} <- U_{g} / GAM / K_{g}
 I RATZ_{g} <- UZO_{g} / GAM / K_{g}
 '''
+    src+='''def ab(I x) { if x < 0 { -> 0 - x } -> x }
+I F0D <- ab(RAT_T612 - 1)
+I F0OK <- 0
+if F0D < 0.01 { F0OK <- 1 }
+I F1D <- ab(RAT_M812 - RAT_M612) / RAT_M812
+I F1OK <- 0
+if F1D < 0.005 { F1OK <- 1 }
+I F2D <- ab(RAT_M812 - 1)
+I F2OK <- 0
+if F2D < 0.03 { F2OK <- 1 }
+I KBD <- ab(RATZ_M812 - RAT_M812) / RAT_M812
+I KBOK <- 0
+if KBD > 0.01 { KBOK <- 1 }
+I EXT_M <- RAT_M812 + (RAT_M812 - RAT_M612) * (1 / 64) / (1 / 36 - 1 / 64)
+I GRIDW <- 0.8282113519427158 / RAT_M812
+'''
     open('rk_cmb.i13','w').write(src)
-    v,_=LG.launch('rk_cmb',src,200000); print({k:v[k] for k in v if k.startswith(('U_','K_','RAT','UZO'))})
+    v,_=LG.launch('rk_cmb',src,200000); print({k:v[k] for k in v if k.startswith(('U_','K_','RAT','F0','F1','F2','KB','EXT','GRIDW'))})
