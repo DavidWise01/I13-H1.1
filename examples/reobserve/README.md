@@ -149,3 +149,27 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 **What this does and doesn't do:** four files now carry a second, exact, non-linear-in-position fingerprint, and a forgery of the type that beat the old sum is refused. 671 of the 675 S-row files are still old-sum only: dual-sealing all of SEAL.md would be about 5.39 MB × 27.3 ≈ 147M steps. The polynomial hash with public base 131 is still linear in the bytes, and git's SHA plus the outside lock code is still the real seal.
 
 **Correction to the price row above, appended:** 1,568,357 + 23,674 + about 200,000 + 2,843,151 = **about 4.64M**, plus close and reseals. That is **just over** the pre-registered 4.5M, not "within" it.
+
+## v0+6 · 2026-12-11 · close the loose ends: exact mode, exact baselines, exact sweep. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "baseline": `PRIOR: 10 hit(s) outside any own thread` (9 in this thread's own earlier blocks, 1 in keep_spinning: a different sense);
+- "exact": `PRIOR: 488 hit(s) outside any own thread` (machina, ns_review, ball_speed, …: "exact" as in exact solutions and exact integers, the ordinary sense).
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **"Switch the polynomial mode"** without erasing the record: reobserve.py gains **MODE `exact`**, which hashes through seal_dual's exact route. MODE `poly` stays in the file but is marked dead in its docstring and refuses to run unless POLYOUT replays a recorded output. Append-only, not overwritten.
+2. **"Re-set the baselines."** C6's exact baseline is **651558959**, bound last turn as SD1, from the same bytes. C7 has no earlier exact value, so today's value is set and **only the next pass tests it**. The forged copy is compared against C6's baseline.
+3. **The Lean range.** The brief asks for k ≤ 60. The record's digit pairs span **339 distinct distances, from 1 to 2,269**, of which only 26 are ≤ 60. Best guess: Lean proves the k ≤ 60 statement exactly as asked (all k from 1 to 60, a and b from 1 to 9). **The I-13 sweep covers all 339 distances that occur.** Together they settle the record; Lean alone does not.
+
+**First principles:** with every product through sdMul, B^k mod p is exact. A pair at distance k with deltas a (earlier) and b (later) cancels ⟺ a·B^k + b ≡ 0 (mod p) ⟺ (a·B^k mod p) = p − b for some 1 ≤ b ≤ 9. Also counting the sign-flipped case (a·B^k ≡ +b), a hit is a residue landing in [1, 9] ∪ [p−9, p−1]. For k ≥ 5, B^k mod p behaves like a random residue: expected hits ≈ 1,035 × 9 × 18 / p ≈ 1.7×10⁻⁴. **Predicted: 0.** For k ≤ 4 the products are below p, so exactly 0.
+
+| call | pass if |
+|---|---|
+| E1 | exact mode: C6 **SAME** at 651558959 |
+| E2 | exact mode: the forged copy **CHANGED** (the known-bad) |
+| E3 | exact mode: C7 hashed, and its exact baseline set (AMBER until the next pass) |
+| E4 | exact sweep over all 1,035 pairs × 9: **0** cancelling pairs, so v0+2's F4 goes AMBER → LIT |
+| E5 | precision scan (scan_src's analysis, I-13 comparison) of this turn's new programs: **0 flagged** |
+| Lean | `NoCancel.lean`: for k = 1..60 and a, b = 1..9, (a·(131^k mod p)) mod p ∉ {b, p−b}, by `decide`, **no axioms**. Known-bad: a claim that some pair cancels must fail |
+
+**Price:** the exact sweep is about fg_poly's 0.65M × about 1.3 for sdMul, so about 0.85M; exact hashing of 3 texts about 0.2M; the classifier and scan are small. Guard about 2.7M. **About 3.8M**, slightly over the brief's 3.6M because of sdMul's overhead. Ledger `ex_ledger.json`, stop 1.4M. Rows EX.
