@@ -359,3 +359,57 @@ Bound: TN1–TN57, links R1L–R15L. RULEBOOK v0+117 to v0+120, v0+124.
 | V4 | step-size check at T2: δ = H/8 vs δ = H/16 (2 × 2) | within 1e-3 relative |
 
 Ledger tr4_ledger.json, stop 13M, guard 0.5M.
+
+### v0+5 results · 2026-12-11
+
+| node | exact u_z (step H/8) | grid u_z, walls 1.0 / 1.3125 / 1.5625 | grid, wall removed (fit, AMBER) | grid / exact |
+|---|---|---|---|---|
+| T1 (6,16), in the core | 0.74775 | 0.61243 / 0.66754 / 0.68415 | 0.70553 | **0.9435** (no fit, widest wall: 0.9149) |
+| T2 (0,16), in the hole | 1.10985 | (per rv_cmp.out) | 1.12904 | **1.0173** |
+
+| call | measured | stamp |
+|---|---|---|
+| V1 grid u_z in the core at most 0.95 of exact | **0.9435** (TN65); without the fit, 0.9149 (TN66) | LIT |
+| V2 grid u_z in the hole within 1% | **1.7% high** (TN68) | DEAD |
+| V3 known-bad: the flipped sign disagrees with +z travel | exact points +z (TN69), flipped does not (TN70) | LIT |
+| V4 step size H/8 vs H/16 within 1e-3 | 1.7e-4 (TN61) | LIT |
+
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+
+**What it means:**
+- **Suspect 2 is partly guilty.** The grid's velocity inside the core is about **6% low** against the exact flow: the 1.8-cell core's velocity gradient is under-resolved. In the hole the grid runs about 2% high. A core-weak, hole-strong pattern fits a smeared core.
+- **This is the velocity at one node, not the ring's speed.** It points the same way as the speed shortfall, but a ~6% core-velocity deficit doesn't by itself account for ~10% of speed. The thin-core formula (suspect 3) and the unrelaxed start (suspect 4) still stand. AMBER.
+- **The exact u_z at T1 is a difference of two sums near the kernel's singularity.** Each carries about 0.4% (v0+4's T1 check); their difference may carry more. That's why V1's band was 5%, not tighter.
+- **Disclosed:** the first rv.py runs failed in Python before launching. I'd cut rq.py's text at the wrong line, so BASE wasn't defined; 0 machine steps.
+
+Bound: TN58–TN70 (1 DEAD, 2 AMBER), links R16L–R19L, seals S522–S528. Spend: 10,853,834 I-13 steps (tr4_ledger.json; stop 13M; every run under its projection).
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+5 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: the grid's ψ is about 2% strong near the core, 0.27% in the hole | 8 LIT, 3 AMBER, 2 DEAD |
+| v0+5 | is it the core's steep flow? | partly: the grid's u_z inside the core is about 6% low (0.944 fitted, 0.915 at the widest wall), 1.7% high in the hole | 10 LIT, 2 AMBER, 1 DEAD |
+
+**Stamps:** 70 rows, 55 LIT, 8 AMBER, 7 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+
+**The AMBER rows:** TN42–TN44, TN52, TN54, TN55, TN64, TN67: every wall fit (three points, three parameters).
+
+**Spend:** 65,589,192 I-13 steps across five ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936; tr4 10,853,834). Commit-time inspections are in no ledger.
+
+**What the board can't see:** how much of the ring's ~10% speed gap the core's 6% velocity deficit accounts for; the thin-core formula's error at a/R = 0.24; the unrelaxed start; any thinner ring (it needs a finer grid).
+
+Bound: TN1–TN70, links R1L–R19L. RULEBOOK v0+117 to v0+120, v0+124, v0+125.

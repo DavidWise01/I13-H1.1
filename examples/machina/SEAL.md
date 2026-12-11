@@ -714,3 +714,12 @@ S519 | ../thin_ring/rq_fit.out | ck | 7630599 | thin_ring v0+4
 S520 | ../thin_ring/chain_v4.out | ck | 377724841 | thin_ring v0+4
 S521 | ../thin_ring/chain_v4_kb.out | ck | 387896884 | thin_ring v0+4
 <!-- /SEAL -->
+<!-- SEAL -->
+S522 | ../thin_ring/rv_T1p.out | ck | 609309 | thin_ring v0+5
+S523 | ../thin_ring/rv_T1m.out | ck | 609885 | thin_ring v0+5
+S524 | ../thin_ring/rv_T2a.out | ck | 839129 | thin_ring v0+5
+S525 | ../thin_ring/rv_T2b.out | ck | 837670 | thin_ring v0+5
+S526 | ../thin_ring/rv_cmp.out | ck | 8908848 | thin_ring v0+5
+S527 | ../thin_ring/chain_v5.out | ck | 563837654 | thin_ring v0+5
+S528 | ../thin_ring/chain_v5_kb.out | ck | 572318672 | thin_ring v0+5
+<!-- /SEAL -->

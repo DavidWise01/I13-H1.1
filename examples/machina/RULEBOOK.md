@@ -677,3 +677,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The thin ring's last ~10% is not in ψ's size:** with the wall removed, the grid's ψ near the core is about 2% stronger than the continuum's (exact ring by filament-kernel quadrature), and 0.27% in the hole. The gap must lie in the core's velocity gradient, the thin-core formula at a/R = 0.24, or the unrelaxed start (AMBER).
 - **A known-bad's threshold is a call too.** The AGM without weights missed by 2.75e-4: visible, 8 orders above the match, but under the 1e-3 I'd called. Size a known-bad threshold from first principles, not by round number.
 - **A thread reopened after closing needs a refreshed closing table,** or the gate refuses it on counts.
+
+## v0+125 (2026-12-11), from thin_ring v0+5
+- **The grid under-resolves the thin ring's core velocity by about 6%** (u_z inside the core, against the exact quadrature, wall removed), and over-reads it in the hole by about 2%: a smeared core. That partly explains the ring's ~10% speed gap; the thin-core formula and the unrelaxed start remain (AMBER).
+- **Cut a script's text at the line that defines what you need,** not at the first matching keyword (BASE came after `job=`).

@@ -57,4 +57,17 @@ TN54 | thin_ring v0+4 grid psi at T2 extrapolated to no wall (fit) | ../thin_rin
 TN55 | thin_ring v0+4 P4 grid psi (no wall) over continuum psi at T2 (reported) | ../thin_ring/rq_fit.out | RT2 | dg | 1.00266 | AMBER | thin_ring v0+4
 TN56 | thin_ring v0+4 grid psi at T1 with the wall at 1.5625 over continuum psi (no fit) | ../thin_ring/rq_fit.out | RT1M24 | dg | 1.00679 | LIT | thin_ring v0+4
 TN57 | thin_ring v0+4 quadrature convergence at T1: (4x4 - 2x2) / 4x4 | ../thin_ring/rq_fit.out | CONV1 | dg | 0.00370808 | LIT | thin_ring v0+4
+TN58 | thin_ring v0+5 exact u_z at T1 (6,16), central difference of the exact psi, step H/8 | ../thin_ring/rv_cmp.out | UX1 | dg | 0.747754 | LIT | thin_ring v0+5
+TN59 | thin_ring v0+5 exact u_z at T2 (0,16), step H/8 | ../thin_ring/rv_cmp.out | UX2 | dg | 1.10985 | LIT | thin_ring v0+5
+TN60 | thin_ring v0+5 exact u_z at T2, step H/16 | ../thin_ring/rv_cmp.out | UX2H | dg | 1.10966 | LIT | thin_ring v0+5
+TN61 | thin_ring v0+5 V4 step-size check at T2: (H/8 - H/16) / H/8 (called within 1e-3) | ../thin_ring/rv_cmp.out | CONVD | dg | 0.00017163 | LIT | thin_ring v0+5
+TN62 | thin_ring v0+5 grid u_z at T1, wall 1.0 (solver stencil) | ../thin_ring/rv_cmp.out | G1A | dg | 0.612427 | LIT | thin_ring v0+5
+TN63 | thin_ring v0+5 grid u_z at T1, wall 1.5625 | ../thin_ring/rv_cmp.out | G1C | dg | 0.68415 | LIT | thin_ring v0+5
+TN64 | thin_ring v0+5 grid u_z at T1, wall removed (fit) | ../thin_ring/rv_cmp.out | UG1 | dg | 0.705526 | AMBER | thin_ring v0+5
+TN65 | thin_ring v0+5 V1 grid u_z (no wall) over exact u_z at T1 (called <= 0.95) | ../thin_ring/rv_cmp.out | RV1 | dg | 0.943527 | LIT | thin_ring v0+5
+TN66 | thin_ring v0+5 grid u_z at T1 with the wall at 1.5625 over exact (no fit) | ../thin_ring/rv_cmp.out | RV1M24 | dg | 0.91494 | LIT | thin_ring v0+5
+TN67 | thin_ring v0+5 grid u_z at T2, wall removed (fit) | ../thin_ring/rv_cmp.out | UG2 | dg | 1.12904 | AMBER | thin_ring v0+5
+TN68 | thin_ring v0+5 V2 grid u_z (no wall) over exact u_z at T2 (called within 1% of 1) | ../thin_ring/rv_cmp.out | RV2 | dg | 1.01729 | DEAD | thin_ring v0+5
+TN69 | thin_ring v0+5 V3 exact u_z at T2 points +z (1 = yes) | ../thin_ring/rv_cmp.out | SGOOD | dg | 1 | LIT | thin_ring v0+5
+TN70 | thin_ring v0+5 V3 known-bad, sign flipped: points +z (1 = yes; must be 0) | ../thin_ring/rv_cmp.out | SBAD | dg | 0 | LIT | thin_ring v0+5
 <!-- /ROWS -->
