@@ -1,0 +1,34 @@
+// chain_tool: precision thread (PA rows, v0) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_PA1 <- 614
+I B_PA1 <- 614
+I OK_PA1 <- ok(V_PA1, B_PA1, 0.5)
+I V_PA2 <- 1
+I B_PA2 <- 1
+I OK_PA2 <- ok(V_PA2, B_PA2, 0.5)
+I V_PA3 <- 2
+I B_PA3 <- 1
+I OK_PA3 <- ok(V_PA3, B_PA3, 0.5)
+I V_PA4 <- 4
+I B_PA4 <- 4
+I OK_PA4 <- ok(V_PA4, B_PA4, 0.5)
+I V_PA5 <- 421
+I B_PA5 <- 421
+I OK_PA5 <- ok(V_PA5, B_PA5, 0.5)
+I V_PA6 <- 321
+I B_PA6 <- 321
+I OK_PA6 <- ok(V_PA6, B_PA6, 0.5)
+I V_PA7 <- 29
+I B_PA7 <- 29
+I OK_PA7 <- ok(V_PA7, B_PA7, 0.5)
+I V_PA8 <- 7
+I B_PA8 <- 7
+I OK_PA8 <- ok(V_PA8, B_PA8, 0.5)
+// C1L: the one file with long integers is the one flagged: the known-bad
+I LK_C1L <- V_PA3 - V_PA2
+I OK_L_C1L <- ok(LK_C1L, 0, 0.000000000001)
+I A_ALL <- OK_PA1 + OK_PA2 + OK_PA3 + OK_PA4 + OK_PA5 + OK_PA6 + OK_PA7 + OK_PA8
+I A_OF <- 8
+I B_ALL <- OK_L_C1L
+I B_OF <- 1

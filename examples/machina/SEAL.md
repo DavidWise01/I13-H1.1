@@ -922,3 +922,15 @@ S687 | ../reobserve/sd_polyold.out | ck | 328580 | reobserve v0+4
 S688 | ../reobserve/chain_v4.out | ck | 51912242 | reobserve v0+4
 S689 | ../reobserve/chain_v4_kb.out | ck | 51922868 | reobserve v0+4
 <!-- /SEAL -->
+<!-- SEAL -->
+S690 | ../precision/scan_out.py | ck | 114959309 | precision v0
+S691 | ../precision/scan_src.py | ck | 833750010 | precision v0
+S692 | ../precision/pa_src_sites.json | ck | 639492136 | precision v0
+S693 | ../precision/big.i13 | ck | 813506 | precision v0
+S694 | ../precision/big.out | ck | 792192 | precision v0
+S695 | ../precision/lean_ceiling.out | ck | 1638 | precision v0
+S696 | ../precision/lean_ceiling_kb.out | ck | 538202 | precision v0
+S697 | ../precision/lean_ceiling_axioms.out | ck | 2400437 | precision v0
+S698 | ../precision/chain_v0.out | ck | 4061652 | precision v0
+S699 | ../precision/chain_v0_kb.out | ck | 4060927 | precision v0
+<!-- /SEAL -->

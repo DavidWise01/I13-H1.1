@@ -1,0 +1,8 @@
+I CEIL <- 9007199254740992
+def paAbs(I x) { if x < 0 { -> 0 - x } -> x }
+def paOne(I n) { if n > 0 { -> 1 } -> 0 }
+def paCnt(I V, I k, I n, I acc) { if k >= n { -> acc } I h <- 0 if paAbs(V[k]) >= CEIL { h <- 1 } -> paCnt(V, k + 1, n, acc + h) }
+I N0 <- paCnt([9007199254740992, 461243136006964200, 9223372030926249000, 9223372036854776000], 0, 4, 0)
+I FILES <- 614
+I WITHTOK <- 1
+I FLAGGED <- paOne(N0)

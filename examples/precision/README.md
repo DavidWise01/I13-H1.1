@@ -33,3 +33,34 @@
 | Lean | `Ceiling.lean`: r < m ≤ 94,906,266 → r·r < 2⁵³. Known-bad: m = 94,906,267 claimed safe must fail |
 
 **Price:** the I-13 comparisons are cheap (a few thousand tokens and sites, under 0.2M). Guard about 2.9M. About **3.1M**, against the brief's 3.5M. Ledger `pa_ledger.json`, stop 0.4M. Rows PA.
+
+## v0+1 · 2026-12-11 · results (appended)
+
+**Part one: values past 2⁵³ in sealed outputs** (`pa_out.out`, 180 steps). Of 614 files (613 sealed `.out` plus big.out), **only 1** holds any integer of 16+ digits: the known-bad big.out, with **4** values past 2⁵³. **0 sealed outputs** hold such a value. A probe showed I-13 always prints every digit and never uses exponent form (`123456789012345678901234` prints as `123456789012345690000000`). A separate text check found no exponent ≥ 16 in any sealed `.out`, so the 16-digit filter misses nothing.
+
+**Part two: residue products** (`pa_src.out`, 3,597 steps). 421 programs hold a literal ≥ 94,906,266. They contain 4,369 product sites: 698 with both bounds known, 7 residue × unknown (RU), 2,553 literal × unknown, 1,111 unknown × unknown. **321** sites have a residue factor and both bounds known. **29 reach 2⁵³, all in reobserve:**
+
+| program | flagged functions | what it is |
+|---|---|---|
+| `reobserve/ph_files.i13`, `ph_probe.i13` | phPow, phH | v0+2's poly_batch (already tombstoned) |
+| `reobserve/fg_poly.i13` | fgPow | v0+2's polynomial sweep (F4, already retracted to AMBER) |
+| `reobserve/sd_polyold.i13` | phPow, phH | v0+4's rerun of the old route, run on purpose as the comparison |
+| `reobserve/sd_polynew.i13` | sdPow, sdH, the table squarings | **v0+4's first seal_dual run, before the split multiply.** Its output (852218136) was never bound, but it's committed, so it gets a note now |
+
+**The other 292** residue sites are safe. The largest bound is **0.36% of 2⁵³**: machina/model 124, machina/wait 56, machina 52, machina/adapt 44, reobserve (seal_dual) 16. They are rolling hashes of the form `(h * 37 + S[k]) % 1000000007`, a residue times a small literal.
+
+| call | result | stamp |
+|---|---|---|
+| P1 known-bad big.out flagged; sealed outputs past 2⁵³ named | flagged (4 values); **0 sealed outputs** | LIT |
+| P2 poly_batch and forge programs flagged | ph_files, ph_probe, fg_poly flagged | LIT |
+| P3 old seal and seal_dual not flagged | SEAL_check: one unknown × unknown (index × byte), not flagged. seal_dual's exact runs (sd_polynew2, sd_check, sd_emit): no flags | LIT |
+| P4 other flagged threads listed | **none outside reobserve**; sd_polynew listed above | LIT |
+| Lean `Ceiling.lean` | exit 0, 0 `sorry`. `square_below`: m ≤ 94,906,266 → r² < 2⁵³ (propext, Quot.sound). `tight`, `p_too_big`: no axioms. `split_safe`: seal_dual's residue × 15-bit half is below 2⁵³. Known-bad (m = 94,906,267) exit 1 | LIT |
+
+**What the audit can't see (AMBER):**
+1. The classification is a **parser's judgment** (scan_src.py); only the final comparison is I-13. It is recorded in DERIVED.md.
+2. **3,664 product sites have an unknown factor** (2,553 literal × unknown, 1,111 unknown × unknown). The analysis neither flags nor clears them. Part one shows that none of their *printed* results passed 2⁵³. An intermediate that passed and then shrank (for example, divided or taken mod) would not show.
+3. **Programs with no literal ≥ 94,906,266** were not parsed. A modulus passed in from outside wouldn't be seen.
+4. **Floats by design** (physics) are out of scope. Their rounding is the ordinary float kind, already handled by tolerances.
+
+**Price:** I-13 3,777 steps on the ledger, plus about 30 off-ledger probe steps (big.i13, fmt.i13); guard 2.65M; close and reseals. About **2.7M**, against the 3.5M brief.

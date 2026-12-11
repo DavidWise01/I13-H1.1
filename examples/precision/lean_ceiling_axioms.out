@@ -1,0 +1,5 @@
+'Ceiling.square_below' depends on axioms: [propext, Quot.sound]
+'Ceiling.tight' does not depend on any axioms
+'Ceiling.p_too_big' does not depend on any axioms
+'Ceiling.split_safe' depends on axioms: [propext, Quot.sound]
+exit 0
