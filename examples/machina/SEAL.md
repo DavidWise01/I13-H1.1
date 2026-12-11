@@ -787,3 +787,12 @@ S580 | ../thin_ring/rs_cmb10.out | ck | 25924241 | thin_ring v0+10
 S581 | ../thin_ring/chain_v10.out | ck | 987056372 | thin_ring v0+10
 S582 | ../thin_ring/chain_v10_kb.out | ck | 987047916 | thin_ring v0+10
 <!-- /SEAL -->
+<!-- SEAL -->
+S583 | ../thin_ring/tr_psi_M26.out | ck | 29665502 | thin_ring v0+11
+S584 | ../thin_ring/tr_stage_M26.out | ck | 4936914 | thin_ring v0+11
+S585 | ../thin_ring/tr_pred26.out | ck | 1810183 | thin_ring v0+11
+S586 | ../thin_ring/tr_refit.out | ck | 12619153 | thin_ring v0+11
+S587 | ../thin_ring/tr_regen.out | ck | 109507 | thin_ring v0+11
+S588 | ../thin_ring/chain_v11.out | ck | 323545010 | thin_ring v0+11
+S589 | ../thin_ring/chain_v11_kb.out | ck | 333479936 | thin_ring v0+11
+<!-- /SEAL -->

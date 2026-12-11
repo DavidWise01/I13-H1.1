@@ -705,3 +705,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Kelvin–Saffman's error for a Gaussian ring grows as (a/R)²** (p = 2.10 from a/R 0.12 and 0.24): fast by about 0.97·(a/R)². Use it to correct the formula, or to decide whether a ring is thin enough for the formula alone.
 - **A script's catch-all `else:` runs on any new job name.** Name every job branch before adding one.
 - **Correction to the line above:** the 0.97 coefficient was typed from one point. Computed, e/(a/R)² is 0.966 (0.24) and 0.902 (0.12), so use about 0.9·(a/R)² for 0.12 ≤ a/R ≤ 0.24, AMBER. The rule that counts come from tool output covers coefficients too.
+
+## v0+131 (2026-12-11), from thin_ring v0+11
+- **A fit with as many parameters as points earns LIT only out of sample.** v0+2's three-point wall fit predicted the fourth wall to 0.024%; the refit's no-wall limit stays AMBER because it is still an extrapolation.
+- **Check a run's cost against the VM's hard cap before quoting.** Stage cost grows about 0.274M per radial row at NZ 64; M = 28 would reach about 7.7M of the 8M cap, so M = 26 ran instead.
+- **The thin_ring answer:** 0.828 at the 20-row wall = formula 0.944 × grid 0.959 (AMBER) × wall 0.9145.

@@ -8,6 +8,7 @@ MG=int(sys.argv[5]) if len(sys.argv)>5 else 15; MN=MG*64; LG=Ledger('tr_ledger.j
 RA,AR,TAG=(sys.argv[2],sys.argv[3],'_'+sys.argv[4]) if len(sys.argv)>4 else ('0.45','0.11','')
 if TAG: LG=Ledger('tr1_ledger.json',24.0e6,1.0e6)
 if MG!=15: LG=Ledger('tr2_ledger.json',28.0e6,1.0e6)
+if MG==26: LG=Ledger('tr10_ledger.json',16.0e6,0.5e6,cap=7.9e6)   # v0+11
 L=wide.lib(MG,64,0.01,0.0166,lim='minmod')+wide.SQ+'''I RR <- '''+RA+'''
 I AA <- '''+AR+'''
 I Z0 <- 1.0

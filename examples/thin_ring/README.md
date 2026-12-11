@@ -855,3 +855,69 @@ Bound: TN1–TN134, links R1L–R33L. RULEBOOK v0+117 to v0+120, v0+124 to v0+13
 | KB known-bad | tr.py M = 20 regenerates both M = 20 programs byte for byte | identical, 0 steps |
 
 **Price:** ψ about 6.3M + stage about 7.1M + refit about 30k ≈ 13.4M. Ledger tr10, stop 16M, guard 0.5M, cap 7.9M.
+
+## v0+11 result · 2026-12-11 · the wall fit predicted the fourth wall to 0.02%; the gap at the 20-row wall splits three ways
+
+| call | test | result | stamp |
+|---|---|---|---|
+| W1 | M = 26 against the three-point fit's 0.87076 | 0.87097, 0.024% off | **LIT** |
+| W2 | Γ unchanged by the wall | identical to every digit | **LIT** |
+| W3 (my guess) | grid factor between 0.94 and 0.98 | 0.959 | **LIT** (the factor itself AMBER: an extrapolation) |
+| KB known-bad | tr.py M = 20 regenerates both programs | IDENTICAL, both; 0 steps | **LIT** |
+
+| radial rows M | wall at s | speed over Kelvin–Saffman |
+|---|---|---|
+| 15 | 1.0 | 0.717 |
+| 20 | 1.3125 | 0.828 |
+| 24 | 1.5625 | 0.861 |
+| 26 | 1.6875 | **0.871** (predicted 0.871) |
+
+Refit on the three widest walls: exponent 3.20 (was 3.36), no-wall limit **0.906** (was 0.903). The refit predicts the wall-1 point at 0.721 against the measured 0.717, a 0.004 miss, so all four points fit one curve.
+
+**Reading, the thread's answer:** v0's ring at the 20-row wall runs at 0.828 of Kelvin–Saffman. The factors multiply:
+- **the formula, 0.944:** Kelvin–Saffman is 5.6% fast for a core this fat (v0+9, LIT);
+- **the grid, 0.959:** with no wall, the grid's ring would run 4.1% slow (AMBER: an extrapolation, though tested out of sample by W1). That is consistent with v0+5's u_z about 6% low inside the core, diluted across the ring;
+- **the wall, 0.9145:** a tube of 1.3125 ring-radii costs 8.5%.
+
+0.944 × 0.959 × 0.9145 reproduces 0.828 by construction. The two earlier suspects, the grid's ψ and the unsettled start, were cleared.
+
+**Spend:** tr10 13,428,413 steps against a 13.4M price and a 16M stop. Every run was under its projection (ψ 0.93×, stage 0.96×).
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+11 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: the grid's ψ is about 2% strong near the core, 0.27% in the hole | 8 LIT, 3 AMBER, 2 DEAD |
+| v0+5 | is it the core's steep flow? | partly: the grid's u_z inside the core is about 6% low (0.944 fitted, 0.915 at the widest wall), 1.7% high in the hole | 10 LIT, 2 AMBER, 1 DEAD |
+| v0+6 | is it the unsettled start? | no: speed over Kelvin moves 0.0015 in one step (0.8282 → 0.8267) | 10 LIT |
+| v0+7 | is it the thin-core formula? | yes, the biggest share: with no grid the ring runs at 0.927 (0.932 extrapolated) of Kelvin–Saffman; calibration ring 0.979, not converged | 14 LIT, 2 AMBER, 2 DEAD |
+| v0+8 | does the calibration settle? | no, it has a floor shared by both rings (thin 0.984); formula alone about 6% fast at a/R 0.24 (0.943, AMBER) | 7 LIT, 1 AMBER, 1 DEAD |
+| v0+9 | can the floor be removed? | yes: the self-pushes put back; thin ring 0.9987, v0's ring 0.9444, converged; the formula is 5.6% fast at a/R 0.24 | 16 LIT |
+| v0+10 | how does the formula's error grow? | as (a/R)²: 1.3% at a/R 0.12, p = 2.10 (AMBER); the square prediction misses by 0.001 | 10 LIT, 1 AMBER |
+| v0+11 | does the wall fit hold, and what is the grid's share? | yes: M = 26 predicted to 0.02%; the 0.828 at the 20-row wall = formula 0.944 × grid 0.959 (AMBER) × wall 0.9145 | 8 LIT, 3 AMBER |
+
+**Stamps:** 145 rows, 120 LIT, 15 AMBER, 10 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+- TN68: V2 grid u_z in the hole within 1% of exact: 1.7% high — DEAD
+- TN90: F0 thin ring (a/R 0.05) at (6, 12) within 1% of Kelvin–Saffman: 0.9793, 2.07% short — DEAD
+- TN93: F2 v0's ring continuum within 3% of Kelvin–Saffman: 0.9272, 7.3% short — DEAD
+- TN100: G1 thin ring (8, 12) within 1% of Kelvin–Saffman: 0.9837, 1.63% short — DEAD
+
+**The AMBER rows:** TN42–TN44, TN52, TN54, TN55, TN64, TN67: every wall fit (three points, three parameters). TN97: n_u extrapolation assuming 1/n². TN98: grid over a continuum value still converging. TN103: the cancelled share, since confirmed by TN117 (LIT). TN129: an exponent from two error points at slightly different cuts. TN140–TN142: the three-widest-walls refit and the grid factor from it (an extrapolation to no wall).
+
+**Spend:** 168,264,000 I-13 steps across twelve ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936; tr4 10,853,834; tr5 32,746,525; tr6 31,641,444; tr7 15,304,648; tr8 710,601; tr8b 896,125; tr9 7,947,052; tr10 13,428,413). Commit-time inspections are in no ledger.
+
+**What the board can't see:** the no-wall grid value itself (only extrapolated); the grid factor at a finer spacing; whether the 0.9·(a/R)² rule holds beyond a/R 0.24.
+
+Bound: TN1–TN145, links R1L–R36L. RULEBOOK v0+117 to v0+120, v0+124 to v0+131.

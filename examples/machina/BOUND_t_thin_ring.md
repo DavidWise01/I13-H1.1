@@ -134,4 +134,15 @@ TN131 | thin_ring v0+10 KB flag: flipped off 1 by more than 0.01 (1 = yes) | ../
 TN132 | thin_ring v0+10 R v0 ring corrected (6, 12) recomputed from stored parts (equal to TN114) | ../thin_ring/rs_cmb10.out | RATC_M612 | dg | 0.945231 | LIT | thin_ring v0+10
 TN133 | thin_ring v0+10 pure-square prediction at a/R 0.12: 1 - e(0.24)/4 | ../thin_ring/rs_cmb10.out | PRED2 | dg | 0.98609 | LIT | thin_ring v0+10
 TN134 | thin_ring v0+10 square-with-log prediction at a/R 0.12 | ../thin_ring/rs_cmb10.out | PREDL | dg | 0.983253 | LIT | thin_ring v0+10
+TN135 | thin_ring v0+11 v0 ring, wall at M = 26 (s 1.6875): measured over Kelvin-Saffman | ../thin_ring/tr_stage_M26.out | RG | dg | 0.87097 | LIT | thin_ring v0+11
+TN136 | thin_ring v0+11 three-point wall fit (v0+2) evaluated at wall 1.6875 before the run | ../thin_ring/tr_pred26.out | PRED | dg | 0.870763 | LIT | thin_ring v0+11
+TN137 | thin_ring v0+11 W1 relative miss of the M = 26 ratio against the prediction (called under 0.005) | ../thin_ring/tr_refit.out | W1D | dg | 0.000238454 | LIT | thin_ring v0+11
+TN138 | thin_ring v0+11 W1 flag (1 = yes) | ../thin_ring/tr_refit.out | W1OK | dg | 1 | LIT | thin_ring v0+11
+TN139 | thin_ring v0+11 W2 flag: circulation at M = 26 equal to M = 20 within 1e-12 (1 = yes) | ../thin_ring/tr_refit.out | W2OK | dg | 1 | LIT | thin_ring v0+11
+TN140 | thin_ring v0+11 refit on the three widest walls: exponent | ../thin_ring/tr_refit.out | PW3 | dg | 3.19745 | AMBER | thin_ring v0+11
+TN141 | thin_ring v0+11 refit on the three widest walls: no-wall limit of speed over Kelvin-Saffman | ../thin_ring/tr_refit.out | RINF3 | dg | 0.905635 | AMBER | thin_ring v0+11
+TN142 | thin_ring v0+11 grid factor: no-wall limit over the continuum 0.9444 (TN115) | ../thin_ring/tr_refit.out | GF | dg | 0.958993 | AMBER | thin_ring v0+11
+TN143 | thin_ring v0+11 W3 flag: grid factor between 0.94 and 0.98 (1 = yes) | ../thin_ring/tr_refit.out | W3OK | dg | 1 | LIT | thin_ring v0+11
+TN144 | thin_ring v0+11 refit predicts the wall-1 point (v0) high by this much | ../thin_ring/tr_refit.out | R0MISS | dg | 0.00421335 | LIT | thin_ring v0+11
+TN145 | thin_ring v0+11 v0 ring, wall at M = 26: grid circulation | ../thin_ring/tr_stage_M26.out | GAM | dg | 0.999885 | LIT | thin_ring v0+11
 <!-- /ROWS -->
