@@ -1,0 +1,4 @@
+NoCancel_kb.lean:23:2: error: Tactic `decide` proved that the proposition
+  ∃ k, k ∈ List.range 60 ∧ ∃ a, a ∈ List.range 9 ∧ ∃ b, b ∈ List.range 9 ∧ ok (k + 1) (a + 1) (b + 1) = false
+is false
+exit 1

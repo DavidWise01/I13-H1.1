@@ -1,5 +1,5 @@
 {
- "name": "reobserve thread (RO v0, FG v0+2, SD v0+4)",
+ "name": "reobserve thread (RO v0, FG v0+2, SD v0+4, EX v0+6)",
  "rows": [
   "RO1",
   "RO2",
@@ -30,7 +30,16 @@
   "SD8",
   "SD9",
   "SD10",
-  "SD11"
+  "SD11",
+  "EX1",
+  "EX2",
+  "EX3",
+  "EX4",
+  "EX5",
+  "EX6",
+  "EX7",
+  "EX8",
+  "EX9"
  ],
  "sources": {},
  "links": [
@@ -68,6 +77,20 @@
    "0",
    "0.000000000001",
    "the polynomial half fails and the verdict refuses"
+  ],
+  [
+   "E1L",
+   "V_EX2 - V_SD1",
+   "0",
+   "0.000000000001",
+   "today's exact C6 hash equals last turn's from the same bytes"
+  ],
+  [
+   "E2L",
+   "V_EX7 - V_FG13",
+   "0",
+   "0.000000000001",
+   "the exact sweep tried exactly what the rounded one tried"
   ]
  ]
 }

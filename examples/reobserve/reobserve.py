@@ -5,7 +5,9 @@ text check), else -1; I13EQ from the I-13 hashes when the baseline has one, else
 GONE 0 if not fetched; CHANGED 1 if any available fingerprint differs; SAME 2 if all available match; NEW 3 if nothing to compare.
 Usage: python3 reobserve.py [OBS BASELINE MODE STEM]   (run from reobserve/; defaults: observations.json baseline.json old ro_classify)
 v0+2: MODE poly takes the I-13 fingerprint from the polynomial hash (poly_batch) instead of the seal checksum; with POLYOUT=<file.out>
-it reads PH<k> lines from an earlier I-13 run of poly_batch over the same texts in the same order, instead of hashing again."""
+it reads PH<k> lines from an earlier I-13 run of poly_batch over the same texts in the same order, instead of hashing again.
+v0+6: MODE poly is DEAD (poly_batch rounds past 2^53, see graveyard/poly_batch_inexact.md). It now refuses to hash and only
+replays a recorded POLYOUT. MODE exact hashes through machina/seal_dual.py's exact route (products split at 2^15)."""
 import json,sys,os,re
 sys.path.insert(0,'../machina'); from launch import Ledger
 here=os.path.dirname(os.path.abspath(__file__)); a=sys.argv[1:]+[None]*4
@@ -16,13 +18,16 @@ paths=['../reobserve/'+O[i]['text'] for i in ids if O[i]['text']]
 if MODE=='old':
     os.chdir('../machina'); import seal_batch
     ck,_=seal_batch.checksums(paths); os.chdir(here)
-else:
+elif MODE=='poly':
     PO=os.environ.get('POLYOUT')
-    if PO:
-        vals=dict(re.findall(r'^PH(\d+) = (\d+)$',open(PO).read(),re.M)); ck={p:vals[str(k)] for k,p in enumerate(paths)}
-    else:
-        import poly_batch; ck,_=poly_batch.hashes([p.replace('../reobserve/','') for p in paths],Ledger('ph_ledger.json',0.6e6,0.03e6),'ph_run',300000)
-        ck={'../reobserve/'+k:v for k,v in ck.items()}
+    if not PO: sys.exit('MODE poly is dead (rounds past 2^53); replay a recorded POLYOUT or use MODE exact')
+    vals=dict(re.findall(r'^PH(\d+) = (\d+)$',open(PO).read(),re.M)); ck={p:vals[str(k)] for k,p in enumerate(paths)}
+else:
+    import seal_dual
+    texts=[open(p.replace('../reobserve/',''),'rb').read() for p in paths]
+    EL=Ledger('ex_ledger.json',1.4e6,0.1e6)
+    eo,_=EL.launch(STEM+'_hash',seal_dual.prog([(f'x{k}',b,None,None) for k,b in enumerate(texts)],old=False),int(30*sum(len(b) for b in texts)))
+    ck={p:eo[f'PH_x{k}'] for k,p in enumerate(paths)}
 rows=[]
 for i in ids:
     f=O[i]['fetched']; h=ck.get('../reobserve/'+O[i]['text']) if O[i]['text'] else None

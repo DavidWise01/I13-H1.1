@@ -173,3 +173,30 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 | Lean | `NoCancel.lean`: for k = 1..60 and a, b = 1..9, (a·(131^k mod p)) mod p ∉ {b, p−b}, by `decide`, **no axioms**. Known-bad: a claim that some pair cancels must fail |
 
 **Price:** the exact sweep is about fg_poly's 0.65M × about 1.3 for sdMul, so about 0.85M; exact hashing of 3 texts about 0.2M; the classifier and scan are small. Guard about 2.7M. **About 3.8M**, slightly over the brief's 3.6M because of sdMul's overhead. Ledger `ex_ledger.json`, stop 1.4M. Rows EX.
+
+## v0+7 · 2026-12-11 · results of v0+6 (appended)
+
+`report_v3exact.txt` (exact mode, seal_dual's route; hashing 193,292 steps, classifier 123):
+```
+c6_record: SAME · fetched 1 · blob = · i13 now 651558959 base 651558959
+c6_record_forged: CHANGED · fetched 1 · blob n/a · i13 now 372462380 base 651558959
+c7_readme: SAME · fetched 1 · blob = · i13 now 801526543 base None
+c6_syndicated: GONE · fetched 0 · blob n/a · i13 now None base None
+```
+
+| call | result | stamp |
+|---|---|---|
+| E1 C6 SAME at 651558959 | SAME; E1L ties it to SD1 | LIT |
+| E2 forged copy CHANGED (known-bad) | CHANGED, 372462380 | LIT |
+| E3 C7 exact baseline set | 801526543, in `baseline_next_exact.json`; the next pass tests it | AMBER until then |
+| E4 exact sweep | **0 of 9,315** (969,956 steps); 131⁶⁰ mod p = 426376738 | LIT. **v0+2 F4 moves AMBER → LIT** |
+| E5 precision scan of the new programs | 7 residue sites, **0 flagged**. 1 residue × unknown: `r * a` in exHitA, where a runs 1..9 (the function exits at a > 9), so the bound is 9p ≈ 9×10⁹. That bound is my reading, not the analyser's | LIT (the RU by reading) |
+| Lean `NoCancel.lean` | all k = 1..60 and a, b = 1..9 by `decide`, **no axioms**; `pw60` = 426376738; known-bad (`∃` a cancelling pair) exit 1; 0 `sorry` | LIT |
+| dead mode | `reobserve.py … poly` without POLYOUT now refuses: "MODE poly is dead (rounds past 2^53)" | LIT |
+
+**Retraction ledger for this thread:**
+- v0+2 F4: LIT → AMBER (v0+5) → **LIT** (v0+7, exact).
+- v0+4 D1 as written: DEAD.
+- v0+2 FG7–FG9: outputs of a rounded function (tombstone stands).
+
+**Price:** ex ledger 1,163,331 (exact hashing 193,292; sweep 969,956; classifier and scan about 200); guard 2.81M; close and reseals; Lean about 25 seconds of wall time across 3 runs. **About 3.98M**, over the brief's 3.6M and my pre-registered 3.8M: the sweep ran 1.14× its projection.

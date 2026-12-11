@@ -934,3 +934,17 @@ S697 | ../precision/lean_ceiling_axioms.out | ck | 2400437 | precision v0
 S698 | ../precision/chain_v0.out | ck | 4061652 | precision v0
 S699 | ../precision/chain_v0_kb.out | ck | 4060927 | precision v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S700 | ../reobserve/reobserve.py | ck | 505021438 | reobserve v0+6
+S701 | ../reobserve/forge_exact.py | ck | 83609224 | reobserve v0+6
+S702 | ../reobserve/ex_scan.py | ck | 34147164 | reobserve v0+6
+S703 | ../reobserve/baseline_v3_exact.json | ck | 30638703 | reobserve v0+6
+S704 | ../reobserve/baseline_next_exact.json | ck | 19206496 | reobserve v0+6
+S705 | ../reobserve/ro_classify_v3exact_hash.out | ck | 5619014 | reobserve v0+6
+S706 | ../reobserve/report_v3exact.txt | ck | 3875341 | reobserve v0+6
+S707 | ../reobserve/lean_nocancel.out | ck | 1638 | reobserve v0+6
+S708 | ../reobserve/lean_nocancel_kb.out | ck | 2019599 | reobserve v0+6
+S709 | ../reobserve/lean_nocancel_axioms.out | ck | 530579 | reobserve v0+6
+S710 | ../reobserve/chain_v6.out | ck | 87153449 | reobserve v0+6
+S711 | ../reobserve/chain_v6_kb.out | ck | 87151716 | reobserve v0+6
+<!-- /SEAL -->

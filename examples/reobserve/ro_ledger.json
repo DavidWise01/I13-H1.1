@@ -1,5 +1,5 @@
 {
- "spent": 381,
+ "spent": 504,
  "runs": [
   [
    "ro_classify",
@@ -13,6 +13,11 @@
   ],
   [
    "ro_classify_v2poly",
+   123,
+   20000
+  ],
+  [
+   "ro_classify_v3exact",
    123,
    20000
   ]

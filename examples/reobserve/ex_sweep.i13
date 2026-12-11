@@ -1,0 +1,12 @@
+I N <- 46
+I P <- [19, 42, 70, 71, 72, 73, 75, 76, 78, 79, 696, 697, 698, 699, 700, 701, 702, 703, 704, 797, 798, 799, 800, 802, 803, 805, 806, 1022, 1023, 1024, 1025, 1027, 1028, 1030, 1031, 1266, 1267, 1268, 1269, 1271, 1272, 1274, 1275, 2286, 2287, 2288]
+I PR <- 1000000007
+I BASE <- 131
+def exMul(I ea, I eb) { I eb0 <- eb % 32768 I eb1 <- (eb - eb0) / 32768 -> (((ea * eb1) % PR) * 32768 + ea * eb0) % PR }
+def exPow(I b, I e) { if e == 0 { -> 1 } I eh <- exPow(b, (e - e % 2) / 2) I ehh <- exMul(eh, eh) if e % 2 == 1 { -> exMul(ehh, b) } -> ehh }
+def exHitA(I r, I a, I acc) { if a > 9 { -> acc } I x <- (r * a) % PR I h <- 0 if x <= 9 { h <- 1 } if x >= PR - 9 { h <- 1 } -> exHitA(r, a + 1, acc + h) }
+def exPJ(I P, I i, I j, I acc) { if j >= N { -> acc } -> exPJ(P, i, j + 1, exHitA(exPow(BASE, P[j] - P[i]), 1, acc)) }
+def exPI(I P, I i, I acc) { if i >= N - 1 { -> acc } -> exPI(P, i + 1, exPJ(P, i, i + 1, acc)) }
+I XHITS <- exPI(P, 0, 0)
+I XTRIES <- ((N * (N - 1)) / 2) * 9
+I CHK60 <- exPow(BASE, 60)

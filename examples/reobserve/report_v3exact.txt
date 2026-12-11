@@ -1,0 +1,4 @@
+c6_record: SAME · fetched 1 · blob = · i13 now 651558959 base 651558959
+c6_record_forged: CHANGED · fetched 1 · blob n/a · i13 now 372462380 base 651558959
+c7_readme: SAME · fetched 1 · blob = · i13 now 801526543 base None
+c6_syndicated: GONE · fetched 0 · blob n/a · i13 now None base None

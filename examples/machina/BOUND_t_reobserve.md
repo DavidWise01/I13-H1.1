@@ -30,4 +30,13 @@ SD8 | reobserve v0+4 dual seal verdict on the planted copy (0 = refused) | ../re
 SD9 | reobserve v0+4 dual seal: real dual-sealed files passing both halves | ../reobserve/sd_check.out | DUALOK | dg | 4 | LIT | reobserve v0+4
 SD10 | reobserve v0+4 polynomial value of the planted copy | ../reobserve/sd_check.out | PH_X322 | dg | 634578944 | LIT | reobserve v0+4
 SD11 | reobserve v0+4 stored polynomial value of S322 (SEAL_POLY) | ../reobserve/sd_emit.out | PH_S322 | dg | 851055887 | LIT | reobserve v0+4
+EX1 | reobserve v0+6 exact mode: C6 record status code (2 = SAME) | ../reobserve/ro_classify_v3exact.out | S0 | dg | 2 | LIT | reobserve v0+6
+EX2 | reobserve v0+6 exact polynomial hash of the C6 record today (equals SD1) | ../reobserve/ro_classify_v3exact.out | H0NOW | dg | 651558959 | LIT | reobserve v0+6
+EX3 | reobserve v0+6 exact mode: forged copy status code (1 = CHANGED; the known-bad) | ../reobserve/ro_classify_v3exact.out | S1 | dg | 1 | LIT | reobserve v0+6
+EX4 | reobserve v0+6 exact polynomial hash of the forged copy | ../reobserve/ro_classify_v3exact.out | H1NOW | dg | 372462380 | LIT | reobserve v0+6
+EX5 | reobserve v0+6 exact polynomial hash of the C7 README (new exact baseline) | ../reobserve/ro_classify_v3exact.out | H2NOW | dg | 801526543 | LIT | reobserve v0+6
+EX6 | reobserve v0+6 exact sweep: cancelling digit pairs in the C6 record (settles v0+2 F4) | ../reobserve/ex_sweep.out | XHITS | dg | 0 | LIT | reobserve v0+6
+EX7 | reobserve v0+6 exact sweep: tries (1035 pairs times 9) | ../reobserve/ex_sweep.out | XTRIES | dg | 9315 | LIT | reobserve v0+6
+EX8 | reobserve v0+6 exact 131^60 mod p (also proved in NoCancel.lean) | ../reobserve/ex_sweep.out | CHK60 | dg | 426376738 | LIT | reobserve v0+6
+EX9 | reobserve v0+6 precision scan of this turn's programs: flagged sites | ../reobserve/ex_scan.out | FLAGGED | dg | 0 | LIT | reobserve v0+6
 <!-- /ROWS -->
