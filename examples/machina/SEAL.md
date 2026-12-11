@@ -796,3 +796,8 @@ S587 | ../thin_ring/tr_regen.out | ck | 109507 | thin_ring v0+11
 S588 | ../thin_ring/chain_v11.out | ck | 323545010 | thin_ring v0+11
 S589 | ../thin_ring/chain_v11_kb.out | ck | 333479936 | thin_ring v0+11
 <!-- /SEAL -->
+<!-- SEAL -->
+S590 | ../thin_ring/x1_v12.out | ck | 272838 | thin_ring v0+12
+S591 | ../thin_ring/x2_v12.out | ck | 43245 | thin_ring v0+12
+S592 | ../thin_ring/x3_v12_kb.out | ck | 453160 | thin_ring v0+12
+<!-- /SEAL -->
