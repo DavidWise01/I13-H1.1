@@ -28,3 +28,9 @@ What the 15 closed threads say about each item in the owner's Navier–Stokes ma
 ## Correction · 2026-12-10 (appended; the table above stays as written)
 
 **Row C12 misreads the owner's word.** The owner defined it himself in toroidal_flow's brief: *"its a torroidal flow not a dougnat"*. "Torroid" names the **toroidal circulation**, fluid up the core, out over the top, down the outside and back in, which Hill's spherical vortex is. It does not name a ring with a hole. So the 14 solver threads (C3) **did** run the owner's toroidal flow. C12 should read: *settled, via C3's citations; a thin-cored ring with a hole is a different member of the same family and is untested*. Found by prior.py while pre-registering the next thread, before any run.
+
+## Update · 2026-12-11 (appended)
+
+- **C12** (the owner's "torroid"): per the correction above, settled through C3, which is Hill's vortex, the owner's toroidal flow.
+- **A thin vortex ring with a hole,** the other end of the family, is now measured and closed (thread thin_ring, TN1–TN44): it travels at 0.717 of Kelvin–Saffman in the 1-radius tube, rising to 0.861 as the wall moves out, with a fitted no-wall limit of about 0.90 (AMBER).
+- **Next untouched real topic:** C2, the owner's 2D periodic solver, never cross-checked against the swirling line.

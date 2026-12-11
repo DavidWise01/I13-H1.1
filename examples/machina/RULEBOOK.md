@@ -652,3 +652,7 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Moving only the wall lifts the thin ring's speed over Kelvin–Saffman from 0.717 to 0.828 to 0.861** (walls at 1.0, 1.31, 1.56). Fitted, it heads for about 0.90 with no wall (AMBER). The wall is about two-thirds of the shortfall; the rest is likely the 1.8-cell core.
 - **prior.py output is read before anything is written about it.** Broken again here ("0 hits" written; 9 and 4 true). The miss also cost v0+1 a design ball_speed had already informed. Search the field's words ("confinement", "blockage"), not only my own.
 - **One variable per comparison** paid off at once: the clean test settled what the confounded one only suggested.
+
+## v0+120 (2026-12-11), from thin_ring v0+3
+- **thin_ring closed; 16 of 16 threads pass the gate.** The listing came first and the number held.
+- **Counts in recommendations are claims too:** "31 LIT" was typed without counting (37 true). Every count in a reply now comes from a tool's output line.

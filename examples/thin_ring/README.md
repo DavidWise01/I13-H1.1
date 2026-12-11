@@ -192,3 +192,54 @@ The same ring on three grids; only the wall moved.
 - **Link R11L first failed** on two swapped row IDs in my spec. It was fixed before any seal.
 
 Bound: TN30–TN44 (3 AMBER), links R6L–R11L, seals S475–S481. Spend: 22,706,515 I-13 steps (tr2_ledger.json; stop 28M; every run 0.96× its projection, plus the 26,400-step fit).
+
+## v0+3 · 2026-12-11 · close thin_ring. Pre-registration
+
+**Listed before any number was called:** threads closed now: close_audit, driven, faster_step, fine_run, fine_step, headroom, leak_scale, ns_close, ns_review, runner_steps, slope_k, step_edge, upwind_order, value_margin, wide_limiter. That's **15**.
+
+**Stamps, read from the bound page:** 44 rows, 37 LIT, 3 AMBER, 4 DEAD (TN13, TN23, TN28, TN29). *Correction:* my previous turn's recommendation said "31 LIT", typed without counting. The page says 37.
+
+**prior.py "closing", its count line verbatim:** `PRIOR: 128 hit(s) outside any own thread`. These are earlier closing tables, the form this block follows.
+
+| call | test | pass if |
+|---|---|---|
+| X1 | closing_check.py on thin_ring | passes |
+| X2 | closing_gate.py --all | 16 triggered, 16 passed |
+| X3 known-bad | TN13's reason line removed, in a copy | fails, naming TN13 |
+
+Price: 0 machine programs; one seal program; the commit inspection.
+
+### v0+3 results · 2026-12-11
+
+| call | measured | stamp |
+|---|---|---|
+| X1 closing_check on thin_ring | passes (x1.out) | LIT |
+| X2 closing_gate --all | **16 triggered, 16 passed** (x2.out) | LIT |
+| X3 known-bad: TN13's reason removed | `// MISSING reason for TN13` (x3_kb.out) | LIT |
+
+## Closing table · thin_ring · 2026-12-11 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian vortex ring travel at Kelvin's speed on this grid? | it travels the right way (+z, through its hole, axis exactly empty) at 0.717 of Kelvin–Saffman, outside the 25% called; the flat 2D formula misses by 2.1× | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid? (confounded design) | ratios 0.779 / 0.717 / 0.641 fall as the core's edge nears the wall; the fatter core came out slowest; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861 for walls at 1.0, 1.31, 1.56; fit → about 0.90 with no wall (AMBER); the wall is about two-thirds of the shortfall | 12 LIT, 3 AMBER |
+| v0+3 | close | checks below | evidence files only |
+
+**Stamps:** 44 rows, 37 LIT, 3 AMBER, 4 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+
+**The AMBER rows:** TN42–TN44, the wall fit: three points and three parameters, with nothing left over to test it.
+
+**Spend:** 45,938,422 I-13 steps across three ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515). Commit-time inspections are in no ledger.
+
+**What the board can't see:** the last ~10% (core resolution), which needs a grid spacing below the solver's fixed 0.0625; more than one stage (the core's relaxation); rings of other sizes on the wide grids; the owner's word "torroid", which this thread does **not** model (that is Hill's vortex, C3).
+
+Bound: TN1–TN44, links R1L–R11L. RULEBOOK v0+117 to v0+120.
+
+*Closing checks* (evidence files, not bound rows): x1.out (closing_check), x2.out (closing_gate --all), x3_kb.out (TN13's reason removed).

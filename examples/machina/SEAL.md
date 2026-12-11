@@ -664,3 +664,9 @@ S479 | ../thin_ring/tr_fit.out | ck | 2968757 | thin_ring v0+2
 S480 | ../thin_ring/chain_v2.out | ck | 215760218 | thin_ring v0+2
 S481 | ../thin_ring/chain_v2_kb.out | ck | 218553951 | thin_ring v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S482 | ../thin_ring/x1.out | ck | 246894 | thin_ring v0+3
+S483 | ../thin_ring/x2.out | ck | 43205 | thin_ring v0+3
+S484 | ../thin_ring/x3_kb.out | ck | 419819 | thin_ring v0+3
+S485 | ../ns_map/MAP.md | ck | 826473016 | thin_ring v0+3
+<!-- /SEAL -->
