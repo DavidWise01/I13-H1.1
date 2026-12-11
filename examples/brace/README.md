@@ -227,3 +227,18 @@ Bound: BC1–BC28, links B1L–B7L.
 Bound: BC1–BC38, links B1L–B9L.
 
 **v0+2 correction (after commit, caught by me):** "the overrun is the re-run kb6new plus 3 init programs" was typed. Counted from bc2_ledger.json: 134 programs = 4 runs (honest, kb6old, kb6new twice) × 33 (1 init, 16 self, 16 gate) + 2 checks. The first check crashed on the wiped log and is booked as an estimate; the guard notes it. The overrun is the fourth run plus that check.
+
+## v0+3 · 2026-12-11 · the Lean proof, machine-checked
+
+**Context:** v0+2 stamped `Brace.lean` AMBER because there was no Lean toolchain. The owner approved installing one; elan installed **Lean 4.36.0** (`leanprover/lean4:stable`) into the workspace, outside the repo. **Disclosed:** the check below was run before this block was written. It is the check v0+2 already pre-registered ("AMBER until run"), not a new call. The known-bad and the axiom audit were added here, and were not pre-registered.
+
+| check | test | result | stamp |
+|---|---|---|---|
+| L1 | `lean Brace.lean`: both theorems check | exit 0, no messages (lean_check.out) | **LIT** |
+| L2 known-bad | the same file with the gate loosened to `r ≤ i + 1` (it may write one slot into the past) must fail | `past_unchanged` fails: omega finds the counterexample; exit 1 (lean_kb.out) | **LIT** |
+| L3 | axioms used | `propext`, `Quot.sound` only: no `sorryAx`, and no axiom of the file's own (lean_axioms.out) | **LIT** |
+| L4 | `sorry` in the file | 0 | **LIT** |
+
+**Reading:** the append-only invariant is now proved, not just tested. A gated write, or any sequence of gated writes at rounds ≥ r, never changes a slot below r. Loosen the gate by one slot and the proof breaks at exactly the theorem that should break. This proves the rule as written in Lean; the I-13 gate implements the same rule (`wr(idx, r)` refuses idx < r), and the two are tied together by reading, not by a machine.
+
+Spend: no I-13 steps. One toolchain download, three Lean runs.

@@ -839,3 +839,10 @@ S618 | ../brace/Brace.lean | ck | 130284595 | brace v0+2
 S619 | ../brace/chain_v2.out | ck | 74097014 | brace v0+2
 S620 | ../brace/chain_v2_kb.out | ck | 74172729 | brace v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S621 | ../brace/Brace.lean | ck | 130284595 | brace v0+3
+S622 | ../brace/Brace_kb.lean | ck | 130728813 | brace v0+3
+S623 | ../brace/lean_check.out | ck | 1638 | brace v0+3
+S624 | ../brace/lean_kb.out | ck | 993715 | brace v0+3
+S625 | ../brace/lean_axioms.out | ck | 988150 | brace v0+3
+<!-- /SEAL -->

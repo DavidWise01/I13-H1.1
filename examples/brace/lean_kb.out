@@ -1,0 +1,6 @@
+Brace_kb.lean:22:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑i
+exit 1
