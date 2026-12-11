@@ -303,3 +303,34 @@ The seam (v0+5/v0+7) was the cause for ω_s only. Every gap in the three compone
 **For the monitor:** the axis limit closes ω_z's sampling gap with a two-node extrapolation whose error is O(H⁴), measured 15.6× per halving. With it, every component's peak is accounted for. For this ring the total ‖ω‖∞ is still set off the axis, and the fine grid's 7.6671 stands. Whether that off-axis peak is itself converged is the one question the record still can't answer: it needs |ω| at arbitrary points, from η as well as G.
 
 **Price:** bk6 ledger 84,744; guard 3.11M, **passed first time** (handcopies listed before closing); close and reseals. **About 3.3M**, against the pre-registered 3.1M.
+
+## v0+12 · 2026-12-11 · find the field's true peak. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "true peak": `PRIOR: 3 hit(s) outside any own thread` (listed in the reply's table of hits);
+- "refined scan": `PRIOR: 0 hit(s) outside any own thread`.
+
+**The brief arrived cut off after the calls.** The known-bad, the Lean target, the prior.py words and the price are taken from v0+11's recommendation.
+
+**The full evaluator** (INIT_RING(3)'s own formulas, at any point, no grid): p = s′²·g(r);
+- ω_φ = s·η = (K²·p + C·s′²)/(s′·RA), read directly;
+- ω_s = −(1/s)·∂G/∂z;
+- ω_z = (1/s)·∂G/∂s, both by central difference with h = 10⁻⁴;
+- |ω| = √(ω_s² + ω_φ² + ω_z²), and 0 outside the ball.
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **Call C1 ("true peak ≥ 7.6671") isn't guaranteed.** The grid's 7.6671 includes central differences at h = 0.0625, and a central difference can overshoot the true derivative: v0+9 measured stencil errors in both directions near features. It's pre-registered as stated. If it fails, that means the grid overshoots.
+2. **Symmetry halves the scan.** The ring is symmetric about z = z₀: G and η depend on z only through z′², so |ω| is even in z′. Scan z ≥ z₀ only, and check the symmetry at 3 mirror pairs in the same program.
+3. **The supremum may sit at the ball's edge, approached from inside.** ω_φ and the G-derivatives jump there (v0+5). The scan stays at r < 1, and the refined scan finds how close the peak sits to r = 1. The finite-difference stencils are only valid at least h inside the edge, so points within 2×10⁻⁴ of r = 1 are skipped.
+4. **Scan design:** s = 0.03·i (i = 1..20), z = z₀ + 0.03·j (j = 0..20), r < 1. Then the refined scan, spacing 0.006, 11 × 11 around the best point.
+
+| call | pass if |
+|---|---|
+| C1 | true peak ≥ 7.6671 (see flag 1) |
+| C2 | |7.6671 − true| / true ≤ 5% |
+| C3 | the true peak lies off the axis (s at the argmax > 0.06, two scan cells) |
+| KB | the same scan with ω_φ dropped reports a smaller peak |
+| SYM | the three mirror pairs agree to 10⁻¹² |
+| Lean | `NestedMax.lean`: max over a list ≤ max over that list with more points appended (∀ l m), by induction. Known-bad: the reverse inequality claimed for all lists must fail |
+
+**Price:** a g call costs about 1.1k steps (v0+9: (83k − 70k tables) / 12). There are 5 g calls per point, about 300 points in the half-ball scan plus 121 refined, plus the known-bad's half-scan. **About 3.0M**, above the brief's 1.5M, because I priced g at 1k steps there without measuring. Two programs (scan, then refine), each under the cap. Plus guard 3.1M, so **about 6.1M**. Ledger `bk7_ledger.json`, stop 4.0M. Rows BK84 onward. Handcopies listed before closing.
