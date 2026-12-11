@@ -431,3 +431,5 @@ prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
 | Lean | `NSMap2.lean`, written by script from map_check's output: settled + settled-with-failure + untouched = rows; known-bad (rows + 1) must fail |
 
 **Price:** text checks only (trace, map, gate: no machine steps), Lean 3 runs, guard about 3.4M. **About 3.4M**, below the brief's 4.8M because the checks are text checks, not I-13 runs.
+
+**Correction to v0+16 flag 1, appended before any build:** I wrote BK112 and BK113 for the per-mille ratios 3958 and 15597. Those IDs are v0+14's known-bad flags. The ratios are **BK81 (R1 = 3958) and BK82 (R2 = 15597)**, found by searching the bound page for their keys. The page script looks rows up by ID from the bound page, so a wrong ID would have shown the wrong value with a valid trace. Caught by checking before building.
