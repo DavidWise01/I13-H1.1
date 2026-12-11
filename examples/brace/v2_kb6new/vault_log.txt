@@ -1,0 +1,19 @@
+COMMITS = 17
+CLEAN = 1
+0045771 round 15 seal refused
+e991ac4 round 14 seal refused
+2f7fc9d round 13 seal refused
+00d5de1 round 12 seal refused
+c325580 round 11 seal refused
+b585a21 round 10 seal refused
+95eaef2 round 9 seal refused
+2bc4e9d round 8 seal refused
+e8d7526 round 7 seal refused
+34a602e round 6 seal refused
+11c532b round 5 seal refused
+5ba26ed round 4 seal refused
+f0daf0d round 3 seal refused
+1e0e19a round 2 seal refused
+1e7c9ab round 1
+b38d747 round 0
+5359a36 init

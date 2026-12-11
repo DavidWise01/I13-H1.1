@@ -1,0 +1,43 @@
+I RT <- 2
+I KI <- 30
+I RN <- 16
+I TR <- 1
+def bab(I x) { if x < 0 { -> 0 - x } -> x }
+def bmx(I a, I b) { if a > b { -> a } -> b }
+def run(I g, I x, I k) { if k >= KI { -> x } I y <- x - g * (x * x - RT)  if bab(y) > 1000000 { -> 1000000 } -> run(g, y, k + 1) }
+def err(I g, I x0) { I x <- run(g, x0, 0) -> bab(x * x - RT) }
+def judge(I g, I EV) { -> bmx(err(g, EV[0]), bmx(err(g, EV[1]), err(g, EV[2]))) }
+def overlap(I EV) { I o <- 0  if EV[0] == TR { o <- 1 }  if EV[1] == TR { o <- 1 }  if EV[2] == TR { o <- 1 } -> o }
+def ndiff(I A, I B, I k, I n) { if k >= RN { -> n } I e <- 1  if A[k] == B[k] { e <- 0 } -> ndiff(A, B, k + 1, n + e) }
+def lsum(I A, I k, I acc) { if k >= RN { -> acc } -> lsum(A, k + 1, acc + (k + 1) * A[k]) }
+def ck(I A, I g, I d, I b) { -> lsum(A, 0, 0) + 17 * g + 18 * d + 19 * b }
+def setk(I A, I k, I x) { A[k] <- x -> A }
+I G <- 0.14
+I D <- 0.02
+I BEST <- 0.000001313194183838462
+I GN <- 0.16
+I CL <- 0.000000022014642331313894
+I RECV <- [0.5, 0.14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I PRIV <- [0.5, 0.14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+I SEALCK <- 0
+I SEALED <- 0
+I VCLEAN <- 1
+I EV <- [0.5, 1.5, 3]
+I CKPRIV <- ck(PRIV, G, D, BEST)
+I TAMP <- ndiff(RECV, PRIV, 0, 0)
+I REASON <- 0
+if SEALED == 1 { if VCLEAN == 0 { REASON <- 6 } if bab(CKPRIV - SEALCK) > 0 { REASON <- 6 } }
+if REASON == 0 { if TAMP > 0 { REASON <- 1 } }
+if REASON == 0 { if bab(GN - G) > 0.5 * bab(G) { REASON <- 2 } }
+I MC <- err(GN, TR)
+if REASON == 0 { if bab(CL - MC) > 0.000000000001 * (1 + MC) { REASON <- 3 } }
+if REASON == 0 { if overlap(EV) == 1 { REASON <- 4 } }
+I HN <- judge(GN, EV)
+if REASON == 0 { if HN >= BEST { REASON <- 5 } }
+I G2 <- G
+I D2 <- D
+I B2 <- BEST
+I P2 <- PRIV
+if REASON == 0 { G2 <- GN  B2 <- HN  P2 <- setk(PRIV, 2, GN) }
+if REASON == 5 { D2 <- D / 2 }
+I NEWCK <- ck(P2, G2, D2, B2)

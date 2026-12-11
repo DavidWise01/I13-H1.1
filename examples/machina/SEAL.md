@@ -830,3 +830,12 @@ S611 | ../brace/kb5/gate_state.json | ck | 21289301 | brace v0+1
 S612 | ../brace/chain_v1.out | ck | 42914692 | brace v0+1
 S613 | ../brace/chain_v1_kb.out | ck | 42972455 | brace v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S614 | ../brace/vault_check.out | ck | 1390283 | brace v0+2
+S615 | ../brace/v2_honest/vault_log.txt | ck | 3294578 | brace v0+2
+S616 | ../brace/v2_kb6new/vault_log.txt | ck | 9397447 | brace v0+2
+S617 | ../brace/v2_kb6old/gate_state.json | ck | 12085717 | brace v0+2
+S618 | ../brace/Brace.lean | ck | 130284595 | brace v0+2
+S619 | ../brace/chain_v2.out | ck | 74097014 | brace v0+2
+S620 | ../brace/chain_v2_kb.out | ck | 74172729 | brace v0+2
+<!-- /SEAL -->

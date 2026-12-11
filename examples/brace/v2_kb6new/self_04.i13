@@ -1,0 +1,14 @@
+I RT <- 2
+I KI <- 30
+I RN <- 16
+I TR <- 1
+def bab(I x) { if x < 0 { -> 0 - x } -> x }
+def bmx(I a, I b) { if a > b { -> a } -> b }
+def run(I g, I x, I k) { if k >= KI { -> x } I y <- x - g * (x * x - RT)  if bab(y) > 1000000 { -> 1000000 } -> run(g, y, k + 1) }
+def err(I g, I x0) { I x <- run(g, x0, 0) -> bab(x * x - RT) }
+def selfp(I g, I d) { I up <- err(g + d, TR)  I dn <- err(g - d, TR)  if up < dn { -> [g + d, up] } -> [g - d, dn] }
+I G <- 0.14
+I D <- 0.02
+I P <- selfp(G, D)
+I GN <- P[0]
+I CL <- P[1]

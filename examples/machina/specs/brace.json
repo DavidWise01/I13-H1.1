@@ -28,7 +28,17 @@
   "BC25",
   "BC26",
   "BC27",
-  "BC28"
+  "BC28",
+  "BC29",
+  "BC30",
+  "BC31",
+  "BC32",
+  "BC33",
+  "BC34",
+  "BC35",
+  "BC36",
+  "BC37",
+  "BC38"
  ],
  "sources": {},
  "links": [
@@ -80,6 +90,20 @@
    "0",
    "0.000000000001",
    "separate rooms accept as many as v0"
+  ],
+  [
+   "B8L",
+   "V_BC35 + 2 - 16",
+   "0",
+   "0.000000000001",
+   "KB6-new: every round from 2 refused by the seal"
+  ],
+  [
+   "B9L",
+   "V_BC29 - V_BC20",
+   "0",
+   "0.000000000001",
+   "sealed honest record as exact as v0+1's"
   ]
  ]
 }

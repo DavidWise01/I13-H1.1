@@ -1,0 +1,19 @@
+COMMITS = 17
+CLEAN = 1
+ef17496 round 15
+d03e724 round 14
+52bd5e8 round 13
+3bf08dc round 12
+a79dc04 round 11
+05ef79d round 10
+48dcbc0 round 9
+80a1ed6 round 8
+0a5041a round 7
+bf0720a round 6
+0a044d4 round 5
+e02d77c round 4
+4f7c41a round 3
+deab98e round 2
+107e18f round 1
+1ef461d round 0
+89ebc8c init

@@ -1,0 +1,12 @@
+RUN OK · 2892 step(s) · peak stack 19 · call depth 17
+RN = 16
+D1_DIFF = 0
+D2_SEAL = 0
+OLD_FORGED = 1
+NEW_FORGED = 0
+NEW_FIRST_SEAL = 2
+NEW_SEAL_REFUSED = 14
+NEW_FIRST2 = 2
+D1OK = 1
+KB6OLDOK = 1
+KB6NEWOK = 1

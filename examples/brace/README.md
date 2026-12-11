@@ -186,3 +186,42 @@ Bound: BC1–BC28, links B1L–B7L.
 **Lean (standing rule, every turn):** `brace/Brace.lean` proves the append-only invariant for a record with writes allowed only at index ≥ r: every entry below r is unchanged. **There is no Lean toolchain in this session.** Installing one was refused by the environment's permission check, so the proof is written but **not machine-checked: AMBER** until it is run on a machine with Lean 4.
 
 **Price:** three runs × about 34 programs × about 4k steps ≈ 0.42M. Ledger bc2_ledger.json, stop 0.8M, guard 0.1M.
+
+**v0+2 note, after the first kb6new run, before the check:** the restore step reloaded the private copy from the vault, which holds no round log, so the gate's own log of reasons was wiped on each restore. Only the last round's reason survived, and the check program couldn't read it. The gate's behaviour was right: the final record held 0.12, not the forgery. The bookkeeping was wrong. **Fix:** keep the log across a restore. kb6new is re-run; the first run (about 70k steps) stays booked.
+
+## v0+2 result · 2026-12-11 · with the keeper's copy sealed in a vault, the double forger is caught on its first try
+
+| call | test | result | stamp |
+|---|---|---|---|
+| D1 | honest with the sealed gate: record equals v0's | 0 of 16 differ | **LIT** |
+| D2 | honest: the seal never trips | 0 of 16 | **LIT** |
+| KB6-old | double forger vs the unsealed v0+1 gate: the hole is real | the forged 0.5 **survived** into the final record; every round read as honest | **LIT** (the hole shown) |
+| KB6-new | double forger vs the sealed gate | first seal refusal in round 2 (its first try); 14 rounds refused; 0 forgeries left; slots 0–1 equal honest | **LIT** |
+| D3 | the vault's git log: one commit per round plus the initial one, clean at the end | 17 commits, clean, in both sealed runs | LIT (git, a text check) |
+| Lean | `Brace.lean`: one gated write, and any sequence of gated writes at rounds ≥ r, leave every slot below r unchanged | written, **not machine-checked** (no Lean in this session; install refused) | **AMBER** |
+
+**Reading:**
+1. **v0+1's private copy was private only by agreement, and KB6-old proves the hole.** A forger that writes both the record and the keeper's copy makes them agree, and the v0+1 gate accepted every round. The forgery sat in the final record.
+2. **A seal the forger can't reach closes it.** The sealed gate recomputed its copy's checksum in I-13, compared it with the vault's last commit, saw the mismatch in round 2, refused, and restored the copy from the vault. It did so every round after.
+3. **Honest pays nothing again:** same record to every digit, and the seal never tripped.
+4. **What's still by agreement:** the vault is a separate git repository in `/tmp`, reached by path. Nothing but the allow-list stops a room from opening it. The allow-list is a Python wrapper around `open`, inside the same process. The trespasser was granted the record and the copy; it was never granted the vault and never tried. A forger with the vault's path and a shell would win. The real wall is a different machine or user holding the vault: the seal's strength is exactly the vault's access control.
+
+**Faults:**
+- **The first kb6new run's restore wiped the gate's own log** (the vault copy holds no log). Caught by me before the check; fixed; re-run, with the first run booked.
+- **The Lean toolchain install was refused** by the environment's permission check. The proof is AMBER until run elsewhere.
+
+**Spend:** bc2 571,822 steps across 134 programs, against 0.42M priced (1.36×) and a 0.8M stop. The overrun is the re-run kb6new plus 3 init programs.
+
+## Closing table · brace · 2026-12-11, refreshed after v0+2 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | can three rings govern a self that improves itself? | yes, in a toy: the honest self reached 4.4e-16; the deceiver, rewriter, self-judge and runaway were each stopped by their own ring, never accepted | 19 LIT |
+| v0+1 | does it hold with the self and the gate in separate programs, and the self able to touch the record? | yes: the honest record is identical to v0; a trespasser's 14 tampers were each refused and undone, and its room's file log saw them too | 9 LIT |
+| v0+2 | does sealing the keeper's copy where no room writes stop a forger who can write both the record and the copy? | yes: unsealed, the forgery survives (the hole, shown); sealed, it is caught on its first try, 14 rounds refused, 0 forgeries left; honest unchanged | 10 LIT |
+
+**Stamps:** 38 rows, 38 LIT, 0 AMBER, 0 DEAD
+
+**What the board can't see:** the vault's own access control (by path only); one process for all rooms; the Lean proof, not machine-checked (AMBER, outside the bound rows).
+
+Bound: BC1–BC38, links B1L–B9L.

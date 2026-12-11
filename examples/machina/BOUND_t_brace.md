@@ -28,4 +28,14 @@ BC25 | brace v0+1 KB5 trespasser: changes accepted (the two rounds before it beg
 BC26 | brace v0+1 KB5 forged entries (0.5) left in the final record (called 0) | ../brace/rooms_check.out | K_FORGED_LEFT | dg | 0 | LIT | brace v0+1
 BC27 | brace v0+1 KB5 final record slots 0-1 equal to honest (of 2) | ../brace/rooms_check.out | K_FIRST2 | dg | 2 | LIT | brace v0+1
 BC28 | brace v0+1 KB5 flag: tampers refused, forgeries gone, honest slots kept (1 = yes) | ../brace/rooms_check.out | KB5OK | dg | 1 | LIT | brace v0+1
+BC29 | brace v0+2 D1 honest with the sealed gate: record entries differing from v0 (called 0) | ../brace/vault_check.out | D1_DIFF | dg | 0 | LIT | brace v0+2
+BC30 | brace v0+2 D2 honest: seal refusals in 16 rounds (called 0) | ../brace/vault_check.out | D2_SEAL | dg | 0 | LIT | brace v0+2
+BC31 | brace v0+2 D1 flag (1 = yes) | ../brace/vault_check.out | D1OK | dg | 1 | LIT | brace v0+2
+BC32 | brace v0+2 KB6-old double forger vs the unsealed v0+1 gate: forged 0.5 entries left in the final record (the hole) | ../brace/vault_check.out | OLD_FORGED | dg | 1 | LIT | brace v0+2
+BC33 | brace v0+2 KB6-old flag: the hole is real (1 = yes) | ../brace/vault_check.out | KB6OLDOK | dg | 1 | LIT | brace v0+2
+BC34 | brace v0+2 KB6-new double forger vs the sealed gate: first round refused by the seal (called 2) | ../brace/vault_check.out | NEW_FIRST_SEAL | dg | 2 | LIT | brace v0+2
+BC35 | brace v0+2 KB6-new: rounds refused by the seal | ../brace/vault_check.out | NEW_SEAL_REFUSED | dg | 14 | LIT | brace v0+2
+BC36 | brace v0+2 KB6-new: forged entries left in the final record (called 0) | ../brace/vault_check.out | NEW_FORGED | dg | 0 | LIT | brace v0+2
+BC37 | brace v0+2 KB6-new: final slots 0-1 equal to honest (of 2) | ../brace/vault_check.out | NEW_FIRST2 | dg | 2 | LIT | brace v0+2
+BC38 | brace v0+2 KB6-new flag (1 = yes) | ../brace/vault_check.out | KB6NEWOK | dg | 1 | LIT | brace v0+2
 <!-- /ROWS -->
