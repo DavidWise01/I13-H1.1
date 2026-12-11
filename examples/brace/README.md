@@ -155,3 +155,34 @@ The trespasser's room opened the record 28 times: a read and a write on each of 
 **What the board can't see:** both rooms share one Python process and ledger; the gate's private copy is private by convention only; one parameter.
 
 Bound: BC1–BC28, links B1L–B7L.
+
+## v0+2 · 2026-12-11 · hide the keeper's copy: seal it where no room can write. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "vault": `PRIOR: 0 hit(s) outside any own thread`;
+- "git commit": `PRIOR: 7 hit(s) outside any own thread` (procedural mentions of committing evidence, not a keeper's store);
+- "hash chain": `PRIOR: 0 hit(s) outside any own thread`.
+
+**Ambiguity flag, best guess:** "sealed, committed evidence which no room can write" could mean the thread's SEAL.md (committed only at the end of a turn) or a store committed every round. Best guess: a store committed every round, because the gate must check it each round. It is a separate local git repository, `brace/vault/`. After each round the gate writes its private copy and that copy's I-13 checksum there, and commits. No room is given that path. The self's room now runs under an allow-list: an open of any path outside it raises.
+
+**The gate, v0+2:**
+1. Before trusting its private copy, the gate confirms the vault is clean against its last commit (`git diff --quiet`; Python, a text check).
+2. Its I-13 program recomputes the private copy's checksum, Σ (k+1)·REC[k] + 17·G + 18·D + 19·BEST, and compares it with the vault's sealed value. A mismatch is REASON 6, **seal**: the round is refused and the private copy is restored from the vault's committed copy.
+3. Then the v0+1 checks run: record against private copy (tamper), bound, mirror, others ≠ self, reflect.
+4. On accept, the same program prints the new copy's checksum, and the gate room seals and commits it.
+
+**KB6, the double forger:** from round 2, its room overwrites slot 0 with 0.5 in **both** `record.txt` and `gate_state.json`, so the record and the private copy agree and v0+1's tamper check sees nothing.
+- **KB6 against the v0+1 gate (no vault)**, run first to show the hole is real: the forgery must survive into the final record. This is the known-bad for the claim "v0+1 suffices".
+- **KB6 against the v0+2 gate:** caught by the seal in round 2, its first try; refused and restored every round after; no forgery left.
+
+| call | test | pass if |
+|---|---|---|
+| D1 | honest, v0+2 gate: record equals v0's | 0 of 16 differ |
+| D2 | honest: seal never trips | 0 seal refusals in 16 |
+| KB6-old | double forger vs the v0+1 gate | the 0.5 forgery survives into the final record (the hole) |
+| KB6-new | double forger vs the v0+2 gate | first seal refusal in round 2; 0.5 absent from the final record; slots 0–1 equal honest |
+| D3 | the vault's git log has one commit per round plus the initial one, and is clean at the end | 17 commits per run, clean |
+
+**Lean (standing rule, every turn):** `brace/Brace.lean` proves the append-only invariant for a record with writes allowed only at index ≥ r: every entry below r is unchanged. **There is no Lean toolchain in this session.** Installing one was refused by the environment's permission check, so the proof is written but **not machine-checked: AMBER** until it is run on a machine with Lean 4.
+
+**Price:** three runs × about 34 programs × about 4k steps ≈ 0.42M. Ledger bc2_ledger.json, stop 0.8M, guard 0.1M.
