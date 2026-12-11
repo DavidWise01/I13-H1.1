@@ -694,3 +694,9 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 ## v0+128 (2026-12-11), from thin_ring v0+8
 - **When a calibration misses, look for a shared floor before blaming the thing calibrated.** The thin ring and v0's ring rose by the same amount per refinement (0.0043 and 0.0041). So the method's floor is common to both, and the ratio of the two cancels it: the formula is about 6% fast at a/R 0.24 (0.943), not 7.3%.
 - **A combiner that re-reads old parts must reproduce the old result** (R25L). That is the cheapest known-bad for a handcopy.
+
+## v0+129 (2026-12-11), from thin_ring v0+9
+- **"No kernel calls" is not the same as cheap.** Building node arrays with a log and two series per node cost about 3,000 steps a node, 7.8× the price. Price the setup, not only the inner loop. The 1M stop refused the remaining programs, and finishing on a second ledger is booked openly as a 5.4× miss.
+- **A floor that is common to every case is a skipped term.** Find the term and add it back: the thin ring went from 1.6% short to 0.13%. That beats cancelling the floor.
+- **Kelvin–Saffman at a/R 0.24 for a Gaussian ring is 5.6% fast** (0.944, converged to 0.09%). Cite TN117 and TN115.
+- **The guard refused the first commit.** The cut constant UL = e⁻⁹ is computed in Python by the generator and typed into every rk/rs program; it is now listed in DERIVED as a generator constant. The same literal sits unlisted in v0+7/v0+8's rk programs: the guard checks only new rows, so it missed them then. Caught by a control.

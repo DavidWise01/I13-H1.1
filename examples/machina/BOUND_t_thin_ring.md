@@ -107,4 +107,20 @@ TN104 | thin_ring v0+8 KB known-bad: thin ring u_z term alone over Kelvin-Saffma
 TN105 | thin_ring v0+8 KB relative move from dropping u_s, thin ring (called over 0.01) | ../thin_ring/rk_cmb8.out | KBD | dg | 0.220912 | LIT | thin_ring v0+8
 TN106 | thin_ring v0+8 KB flag (1 = yes) | ../thin_ring/rk_cmb8.out | KBOK | dg | 1 | LIT | thin_ring v0+8
 TN107 | thin_ring v0+8 R thin ring (6, 12) recomputed from stored parts (equal to TN89) | ../thin_ring/rk_cmb8.out | RAT_T612 | dg | 0.97934 | LIT | thin_ring v0+8
+TN108 | thin_ring v0+9 thin ring with each piece's self-push added, (6, 12), over Kelvin-Saffman | ../thin_ring/rs_cmb.out | RATC_T612 | dg | 0.998934 | LIT | thin_ring v0+9
+TN109 | thin_ring v0+9 thin ring with self-push added, (8, 12), over Kelvin-Saffman | ../thin_ring/rs_cmb.out | RATC_T812 | dg | 0.998739 | LIT | thin_ring v0+9
+TN110 | thin_ring v0+9 H1 thin ring corrected: relative difference (6, 12) to (8, 12) (called under 0.005) | ../thin_ring/rs_cmb.out | H1D | dg | 0.000195541 | LIT | thin_ring v0+9
+TN111 | thin_ring v0+9 H1 flag (1 = yes) | ../thin_ring/rs_cmb.out | H1OK | dg | 1 | LIT | thin_ring v0+9
+TN112 | thin_ring v0+9 H2 thin ring corrected (8, 12) off 1 (called under 0.01) | ../thin_ring/rs_cmb.out | H2D | dg | 0.00126142 | LIT | thin_ring v0+9
+TN113 | thin_ring v0+9 H2 flag (1 = yes) | ../thin_ring/rs_cmb.out | H2OK | dg | 1 | LIT | thin_ring v0+9
+TN114 | thin_ring v0+9 v0 ring with self-push added, (6, 12), over Kelvin-Saffman | ../thin_ring/rs_cmb.out | RATC_M612 | dg | 0.945231 | LIT | thin_ring v0+9
+TN115 | thin_ring v0+9 v0 ring with self-push added, (8, 12), over Kelvin-Saffman | ../thin_ring/rs_cmb.out | RATC_M812 | dg | 0.944361 | LIT | thin_ring v0+9
+TN116 | thin_ring v0+9 v0 ring corrected: relative difference (6, 12) to (8, 12) | ../thin_ring/rs_cmb.out | M1D | dg | 0.000921372 | LIT | thin_ring v0+9
+TN117 | thin_ring v0+9 formula share with the floor removed: v0 ring over thin ring, both corrected (8, 12) | ../thin_ring/rs_cmb.out | SHAREC | dg | 0.945554 | LIT | thin_ring v0+9
+TN118 | thin_ring v0+9 H3 corrected share minus v0+8 cancelled share (called under 0.005) | ../thin_ring/rs_cmb.out | H3D | dg | 0.00298132 | LIT | thin_ring v0+9
+TN119 | thin_ring v0+9 H3 flag (1 = yes) | ../thin_ring/rs_cmb.out | H3OK | dg | 1 | LIT | thin_ring v0+9
+TN120 | thin_ring v0+9 KB known-bad: thin ring with the self-push sign flipped, (8, 12), over Kelvin-Saffman | ../thin_ring/rs_cmb.out | RATF_T812 | dg | 0.968578 | LIT | thin_ring v0+9
+TN121 | thin_ring v0+9 KB flag: flipped lands further from 1 than uncorrected (1 = yes) | ../thin_ring/rs_cmb.out | KBOK | dg | 1 | LIT | thin_ring v0+9
+TN122 | thin_ring v0+9 self-push sum, v0 ring (6, 12), by the rewritten cheap program | ../thin_ring/rs_m612b.out | SC | dg | 0.00119507 | LIT | thin_ring v0+9
+TN123 | thin_ring v0+9 self-push sum, v0 ring (6, 12), by the first program (must equal TN122) | ../thin_ring/rs_m612.out | SC | dg | 0.00119507 | LIT | thin_ring v0+9
 <!-- /ROWS -->

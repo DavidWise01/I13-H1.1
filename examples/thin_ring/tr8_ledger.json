@@ -1,0 +1,21 @@
+{
+ "spent": 710601,
+ "runs": [
+  [
+   "rs_m612",
+   470311,
+   60000
+  ],
+  [
+   "rs_m612b",
+   240290,
+   250000
+  ]
+ ],
+ "repriced": [
+  [
+   "rs_m612 measured 470,311 = 7.84x its projection 60,000",
+   "v0+9: node arrays cost 470k, priced 60k; sc rewritten to build only s for its own targets, priced 250k"
+  ]
+ ]
+}
