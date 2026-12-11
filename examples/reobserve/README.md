@@ -52,3 +52,32 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 **What it says:** nothing on the map moved since it was last read. The one source that left (the syndicated copy) is still gone, and the tool says "gone", not "changed".
 
 **What it can't see (AMBER):** the known-bad hash differs from the baseline by exactly 80 (215728809 − 215728729). Changing '7' to '8' adds 1 to one character code, so the I-13 hash looks like a weighted sum. That's fine for catching accidental drift, but a deliberate edit that keeps the sum can pass it. **The blob SHA is the guard that holds against a deliberate edit; the I-13 hash only catches accidents.** For sources with no blob, such as web pages, today's tool has only the weak check.
+
+## v0+2 · 2026-12-11 · break our own checksum, then replace it. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "collision": `PRIOR: 4 hit(s) outside any own thread` (kelvin, ns_review: name collisions, a different sense);
+- "checksum": `PRIOR: 20 hit(s) outside any own thread` (brace, fine_run, machina, slope_k: the seal machinery itself).
+
+**The owner's own record, read first:** machina README v0+33 (2026-12-08) already derived that the seal checksum is **C = Σ (i+1)·b_i mod 1,000,000,007**. It proved that one changed byte and any swap of two different bytes always move C, and said that **"two compensating edits can fool it"**. That has never been demonstrated, and this turn demonstrates it. Last turn's "+80" is now explained: the changed '7' sits at index 79, weight 80, δ = +1.
+
+**Ambiguity flag, best guess:** "two edits whose effects cancel" could mean any bytes. Best guess: **digit-for-digit edits** (each changed character is still a digit, |δ| ≤ 9). They're the forgery a reader wouldn't notice (dates, numbers), and they keep the search small. The record has 46 digits, so there are 1,035 pairs. Byte-level edits (|δ| ≤ 255) are named as uncovered, not claimed.
+
+**First principles:**
+1. **Old checksum, pair (i < j) with deltas (a, b):** ΔC = (i+1)·a + (j+1)·b. All terms are under 30,000, far below p, so ΔC ≡ 0 only when it's exactly 0, i.e. (j+1)·b = −(i+1)·a. A hit needs (j+1) to divide (i+1)·a with |b| ≤ 9, and both new characters must still be digits. With 46 digit positions spread over 2,330 bytes, weight ratios of 2, 3, … between digit positions are common. **Predicted:** a hit within the first few hundred pairs (in the order i, then j, then a).
+2. **New hash: polynomial (Horner), H = Σ b_i·B^(n−1−i) mod p, with B = 131 and p = 1,000,000,007.** ΔH = B^(n−1−j)·(a·B^k + b), where k = j − i. B is invertible mod the prime p, so ΔH ≡ 0 ⟺ a·B^k ≡ −b (mod p).
+   - **k ≤ 4:** 131 ≤ |a·B^k| ≤ 9·131⁴ = 2.65e9. If a·B^k + b were a nonzero multiple of p, the leftover |b| ≤ 9 would have to equal the distance from a·B^k to that multiple. That's ruled out only by computation, so the I-13 sweep checks every k anyway.
+   - **k ≥ 5:** B^k mod p behaves like a random residue, and the chance that a·B^k lands within ±9 of 0 is about 18/p ≈ 1.8e-8 per (k, a). Over 1,035 × 9 tries that's about 1.7e-4.
+   - **Predicted:** 0 cancelling digit pairs, checked exhaustively in I-13.
+3. **STOP · FLAG · INFORM, ahead of the result:** the polynomial hash is **still linear**. A forger who solves a small lattice problem can find 3- or 4-byte edits that cancel. It raises the bar from "anyone with a calculator" to "anyone with a lattice library". It is **not a seal**. The seal is still git's SHA content address, and the commit hash held outside the repo.
+
+| call | pass if |
+|---|---|
+| F1 | the I-13 sweep finds a cancelling digit pair for the old checksum within the first 300 pairs tried |
+| F2 | the forged copy built from F1's pair has old checksum **215728729**, and reobserve's old classifier prints **SAME** (the known-bad that has to make noise) |
+| F3 | the polynomial hash of the forged copy differs from the original's, so the classifier prints **CHANGED** |
+| F4 | an exhaustive I-13 sweep over all 1,035 digit pairs × 9 values of a: cancelling pairs under the polynomial hash = **0** |
+| F5 | C6 and C7 baselines re-set under the polynomial hash; today's readings classify **SAME** under it |
+| Lean | `Collide.lean`: a weighted sum changes by exactly w_i·a + w_j·b under a two-entry edit (general proof), so it is blind when that's 0. Known-bad: the found forgery claimed to change the sum must fail. |
+
+**Price:** the old-checksum sweep is under 0.1M; the polynomial sweep about 0.15M; hashing 4 texts twice about 0.1M. Ledger stop 0.4M, guard 0.05M. Rows FG.
