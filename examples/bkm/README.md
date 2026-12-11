@@ -360,3 +360,5 @@ prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
 **Binding:** 14 rows (BK84–BK97). The refined peak and its gap failed the resolution test and stay sealed in bk7_refine.out, unbound: binding integer versions would cost another close and guard (about 3M) for values the edge probe (BK96, BK97) already supersedes.
 
 **Price:** bk7 ledger **8,000,153** (scan 6,693,523 at 3.35×; refine 1,218,455 at 1.22×; edge 88,175); two stop raises recorded before each run; guard 3.17M; close and reseals. **About 11.4M**, against the pre-registered 6.1M and the brief's 4.6M. My per-point price (5.5k steps) was 30% low, and the scan included the full known-bad scan. Flagged.
+
+**Check of v0+13's percentages, appended:** "about 2.4%" and "about 4.6%" were my arithmetic when written. `bk7_short.out` (I-13, 35 steps, ledger bk7b) gives the shortfalls against the edge value 7.853847907620777 as **237** and **460** per ten thousand, floored: 2.37% (fine) and 4.60% (coarse). Unsealed (a check of prose, not a bound row).
