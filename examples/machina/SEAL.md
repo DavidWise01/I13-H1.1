@@ -996,3 +996,12 @@ S747 | ../bkm/lean_h2_axioms.out | ck | 2578620 | bkm v0+4
 S748 | ../bkm/chain_v4b.out | ck | 77717104 | bkm v0+4
 S749 | ../bkm/chain_v4b_kb.out | ck | 77715436 | bkm v0+4
 <!-- /SEAL -->
+<!-- SEAL -->
+S750 | ../bkm/seam.py | ck | 313360028 | bkm v0+6
+S751 | ../bkm/bk4_unbound.json | ck | 227876 | bkm v0+6
+S752 | ../bkm/lean_edge.out | ck | 1638 | bkm v0+6
+S753 | ../bkm/lean_edge_kb.out | ck | 9657504 | bkm v0+6
+S754 | ../bkm/lean_edge_axioms.out | ck | 2288938 | bkm v0+6
+S755 | ../bkm/chain_v6.out | ck | 184898298 | bkm v0+6
+S756 | ../bkm/chain_v6_kb.out | ck | 184895714 | bkm v0+6
+<!-- /SEAL -->

@@ -1,0 +1,19 @@
+Edge_kb.lean:20:14: error: `grind` failed
+case grind
+gm h : Int
+h_1 : ¬-1 * gm + gm * h = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬-1 * gm + gm * h = 0
+  [eqc] False propositions
+    [prop] -1 * gm + gm * h = 0
+  [eqc] Equivalence classes
+    [eqc] {gm * h + -1 * gm, -1 * gm + gm * h}
+  [cutsat] Assignment satisfying linear constraints
+    [assign] gm := 1
+    [assign] h := 0
+  [ring] Ring `Int`
+    [diseqs] Disequalities
+      [_] ¬gm * h + -1 * gm = 0
+exit 1

@@ -29,4 +29,21 @@ BK28 | bkm v0+4 known-bad made noise (1 = yes) | ../bkm/bk3_cmp.out | KBNOISE | 
 BK29 | bkm v0+4 one-sided slope of the ring's swirl profile g at its edge r = 1 | ../bkm/bk3_kink.out | SLOPE | dg | -1.026916460016244 | LIT | bkm v0+4
 BK30 | bkm v0+4 swirl profile at the edge g(1) | ../bkm/bk3_kink.out | G1 | dg | 0 | LIT | bkm v0+4
 BK31 | bkm v0+4 kink present (1 = yes) | ../bkm/bk3_kink.out | KINK | dg | 1 | LIT | bkm v0+4
+BK32 | bkm v0+6 original ring, coarse: r at the w_s peak | ../bkm/bk4_coarse.out | ORS | dg | 0.8838834764831844 | LIT | bkm v0+6
+BK33 | bkm v0+6 original ring, fine: r at the w_s peak | ../bkm/bk4_fine.out | ORS | dg | 0.8838834764831844 | LIT | bkm v0+6
+BK34 | bkm v0+6 original ring, fine: r at the w_z peak | ../bkm/bk4_fine.out | ORZ | dg | 0.10416666666666667 | LIT | bkm v0+6
+BK35 | bkm v0+6 smoothed ring, coarse: r at the w_s peak | ../bkm/bk4_coarse.out | SRS | dg | 0.5892556509887896 | LIT | bkm v0+6
+BK36 | bkm v0+6 smoothed ring, fine: r at the w_s peak | ../bkm/bk4_fine.out | SRS | dg | 0.6669921080659218 | LIT | bkm v0+6
+BK37 | bkm v0+6 smoothed ring, coarse: max abs w_s | ../bkm/bk4_coarse.out | SMS | dg | 1.543254708068886 | LIT | bkm v0+6
+BK38 | bkm v0+6 smoothed ring, coarse: max abs w_z | ../bkm/bk4_coarse.out | SMZ | dg | 4.798118856607361 | LIT | bkm v0+6
+BK39 | bkm v0+6 smoothed ring, fine: max abs w_z | ../bkm/bk4_fine.out | SMZ | dg | 6.752101105584174 | LIT | bkm v0+6
+BK40 | bkm v0+6 smoothed ring: relative gap in w_s (call at most 0.05) | ../bkm/bk4_cmp.out | GSMS | dg | 0.06642146511902598 | LIT | bkm v0+6
+BK41 | bkm v0+6 smoothed ring: relative gap in w_z (call at most 0.05) | ../bkm/bk4_cmp.out | GSMZ | dg | 0.2893887722387356 | LIT | bkm v0+6
+BK42 | bkm v0+6 S1 both peaks on the edge on both grids (1 = yes) | ../bkm/bk4_cmp.out | S1 | dg | 0 | LIT | bkm v0+6
+BK43 | bkm v0+6 S2 original ring still misses in w_s and w_z (1 = yes) | ../bkm/bk4_cmp.out | S2 | dg | 1 | LIT | bkm v0+6
+BK44 | bkm v0+6 S3 to S5 smoothed ring all three within 5 percent (1 = yes) | ../bkm/bk4_cmp.out | S345 | dg | 0 | LIT | bkm v0+6
+BK45 | bkm v0+6 w_s peak on the edge, coarse (1 = yes) | ../bkm/bk4_cmp.out | EDGECRS | dg | 1 | LIT | bkm v0+6
+BK46 | bkm v0+6 w_s peak on the edge, fine (1 = yes) | ../bkm/bk4_cmp.out | EDGEFRS | dg | 1 | LIT | bkm v0+6
+BK47 | bkm v0+6 w_z peak on the edge, coarse (1 = yes) | ../bkm/bk4_cmp.out | EDGECRZ | dg | 0 | LIT | bkm v0+6
+BK48 | bkm v0+6 w_z peak on the edge, fine (1 = yes) | ../bkm/bk4_cmp.out | EDGEFRZ | dg | 0 | LIT | bkm v0+6
 <!-- /ROWS -->

@@ -295,3 +295,4 @@ Every typed decimal of 10+ digits on a scalar line of an evidence program, trace
 | `bkm/bk2_cmp.i13` (bkm v0+2) | three peak values | WC 7.492196173617309, WF 7.667100615386269, WN 7.412668120883648 | copied by grids.py from bk2_coarse2.out and bk2_fine.out into the comparison program | exact |
 | `bkm/bk3_cmp.i13` (bkm v0+4) | seven maxima | coarse and fine MS, MP, MZ; coarse KMZ | copied by comps.py from bk3_coarse.out and bk3_fine.out into the comparison program | exact |
 | `bkm/bk3_unbound.json` (bkm v0+4) | three unbound values | coarse MS, GMS, GMZ | not bound as rows: 17 significant digits, whose last digit a one-digit forgery can't change (BK6's lesson); they stay in their .out files, which are sealed | n/a |
+| `bkm/bk4_cmp.i13` (bkm v0+6) | maxima and r values | O/S MS, MP, MZ; ORS, ORZ (both grids) | copied by seam.py from bk4_coarse.out and bk4_fine.out into the comparison program | exact |

@@ -1,5 +1,5 @@
 {
- "name": "bkm thread (BK rows, v0, v0+2, v0+4)",
+ "name": "bkm thread (BK rows, v0 to v0+6)",
  "rows": [
   "BK1",
   "BK2",
@@ -29,7 +29,24 @@
   "BK28",
   "BK29",
   "BK30",
-  "BK31"
+  "BK31",
+  "BK32",
+  "BK33",
+  "BK34",
+  "BK35",
+  "BK36",
+  "BK37",
+  "BK38",
+  "BK39",
+  "BK40",
+  "BK41",
+  "BK42",
+  "BK43",
+  "BK44",
+  "BK45",
+  "BK46",
+  "BK47",
+  "BK48"
  ],
  "sources": {},
  "links": [

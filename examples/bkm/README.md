@@ -169,3 +169,30 @@
 | Lean | `Edge.lean`: for f(x) = g(x)·(N² − x²) on an integer grid with g(N) = 0: f(N) − f(N−h) = −g(N−h)·h·(2N − h). The difference quotient therefore carries g(N−h), which goes to g(N) = 0, where the unsmoothed g(N) − g(N−h) = −g(N−h) doesn't shrink with h. Proved as a ring identity (`grind`), with a known-bad (the unsmoothed difference claimed to have the factor h) that must fail |
 
 **Price:** two programs. Each costs about the ring build plus three sweeps, about 1.3× v0+4's single sweep: coarse about 0.35M, fine about 1.1M, comparison negligible. **About 1.5M**, plus guard 2.8M, so **about 4.3M** (under the brief's 5.1M, because both rings share one build per grid). Ledger `bk4_ledger.json`, stop 2.2M. Rows BK32 onward.
+
+## v0+7 · 2026-12-11 · results of v0+6 (appended)
+
+| | ω_s | ω_φ | ω_z |
+|---|---|---|---|
+| original: r at peak, coarse / fine | **0.884 / 0.884** | 0.625 / 0.729 | **0.208 / 0.104** |
+| original: gap | 15.6% | 0.86% | 17.7% |
+| smoothed: r at peak, coarse / fine | 0.589 / 0.667 | 0.625 / 0.729 | 0.208 / 0.104 |
+| smoothed: gap | **6.6%** | 0.86% | **28.9%** |
+
+| call | result | stamp |
+|---|---|---|
+| S1 ω_s and ω_z peaks at 0.85 ≤ r ≤ 1 on both grids | ω_s **yes** (0.884, the same shared node on both grids); ω_z **no**: r = 0.208 / 0.104, which is H/RA, the first node off the axis at the ball's centre height | **DEAD** as a joint call. **The seam explains ω_s and not ω_z** |
+| S2 original still misses (known-bad noise) | ω_s 15.6%, ω_z 17.7%, reproducing v0+4 exactly | LIT |
+| S3 smoothed ω_s within 5% | **6.6%**: down from 15.6%, peak moved off the edge, but still over | DEAD |
+| S4 smoothed ω_z within 5% | **28.9%**: worse | DEAD |
+| S5 smoothed ω_φ within 5% | 0.86% (η untouched) | LIT |
+| Lean `Edge.lean` | `smoothed_diff`: f(N) − f(N−h) = −g(N−h)·h·(2N−h) when g(N) = 0 (`grind`); `unsmoothed_diff`; known-bad (unsmoothed carries h) exit 1, refuted directly (`kb_refuted`). Axioms: propext, Classical.choice, Quot.sound (grind) | LIT |
+
+**What was learned:**
+1. **ω_s: the seam was the cause, confirmed by both tests.** Its peak sat on the edge; smoothing moved it inside and cut the gap from 15.6% to 6.6%. The remaining 6.6% sits at r ≈ 0.6–0.67, where the two grids' peaks also fall at different positions.
+2. **ω_z: the seam was not the cause. My v0+5 "argued" link is retracted for ω_z.** Its peak is at the innermost node, s = H, which is a **different point on each grid** (s = 0.125 coarse, 0.0625 fine). Neither grid has a node on the axis. Comparing "max over nodes" between grids compares ω_z at two different distances from the axis, where it changes fast. Smoothing G by (1 − r²) changes G near the centre too (r ≈ 0.1–0.2), which is why ω_z's gap moved (to 28.9%) rather than shrank. **The candidate cause is the axis, not the edge.** AMBER, untested: it needs ω_z at matched s, or an on-axis limit.
+3. **For the monitor:** ‖ω‖∞ on these grids is set by ω_φ, which agrees. The derivative components are not grid-converged here, for two different reasons: the edge (ω_s) and the axis sampling (ω_z).
+
+**Binding:** 17 rows (BK32–BK48). 2 values failed the bind-time resolution test and stay unbound but sealed (bk4_unbound.json): the coarse ω_z r, 0.20833333333333334, and the fine smoothed ω_s max, 1.6530529038627075. GUARD4 passed first time; the test worked.
+
+**Price:** bk4 ledger 1,390,606 (coarse 274,113, 0.78×; fine 1,116,260, 1.01×; comparison 233); guard 2.91M; close and reseals. **About 4.4M**, against the pre-registered 4.3M and the brief's 5.1M.
