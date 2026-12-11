@@ -160,3 +160,35 @@ Price: grids 1.33× and 1.6× v0's. ψ ≈ 4.9M and 5.8M; stage ≈ 5.4M and 6.5
 - the area-blockage model V = U(1 − (a/R)²) is DEAD there.
 
 This should have been read before v0+1's design as well; v0+1 searched only "core resolution" and "wall effect". **The calls above stand as committed.** One expectation I now hold, written before running: from ball_speed's 2% for wall 2 → 4, the step from M = 20 to M = 24 (wall 1.31 → 1.56) should add little. So C2 may pass only narrowly, and C3 (≥ 0.85) is at risk if grid weakness (about 13% at twice this H) carries much of the remaining shortfall.
+
+### v0+2 results · 2026-12-11
+
+The same ring on three grids; only the wall moved.
+
+| radial rows M | wall at s | U/Γ | speed / Kelvin–Saffman |
+|---|---|---|---|
+| 15 (v0) | 1.0 | 0.3714 | **0.717** |
+| 20 | 1.3125 | 0.4292 | **0.828** |
+| 24 | 1.5625 | 0.4463 | **0.861** |
+
+| call | measured | stamp |
+|---|---|---|
+| C1 M = 20 above 0.717 | 0.828 (TN34) | LIT |
+| C2 M = 24 above M = 20 | 0.861 > 0.828 (TN40) | LIT |
+| C3 M = 24 at least 0.85 | 0.861 (TN40) | LIT |
+| C4 known-bad: M = 15 regenerates v0 byte-for-byte | both programs identical, 0 steps | LIT |
+| C5 Γ unchanged | identical to v0 on all three grids, to every digit (TN30, TN36; links R6L, R7L) | LIT |
+
+**The fit (AMBER: 3 points, 3 parameters, nothing left over to test it):** ratio(wall) = RINF − C·wall^(−PW), solved in I-13: **PW = 3.36, C = 0.186, RINF = 0.903** (TN42–TN44, residual 4e-15).
+
+**What it means:**
+- **The wall is real, and it's most of the story.** Moving only the wall lifts the ratio from 0.717 to 0.861, and the trend points to about **0.90** with no wall. Of v0's 28% shortfall, about 19 points are the wall (AMBER) and about 10 remain.
+- **The remaining 10% is most likely the grid's resolution of a 1.8-cell core.** ball_speed found its grid's ψ 12–13% weak at twice this spacing, for a fatter ball. I haven't measured it here.
+- **v0+1's lean toward the wall was right,** though that test couldn't prove it. This one changes one variable and does.
+- The wall's pull falls off steeply (exponent ≈ 3.4), so a few more radial rows buy most of the speed back. That's consistent with ball_speed's small wall-2 → 4 gain.
+
+**Disclosed:**
+- **The pre-registration's prior record was wrong:** I wrote "0 hits" before reading prior.py; the counts were 9 and 4. Corrected in an appended note before any run.
+- **Link R11L first failed** on two swapped row IDs in my spec. It was fixed before any seal.
+
+Bound: TN30–TN44 (3 AMBER), links R6L–R11L, seals S475–S481. Spend: 22,706,515 I-13 steps (tr2_ledger.json; stop 28M; every run 0.96× its projection, plus the 26,400-step fit).

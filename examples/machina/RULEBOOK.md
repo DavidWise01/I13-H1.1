@@ -647,3 +647,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **Ring speed over Kelvin–Saffman falls as the core nears the wall:** 0.779, 0.717, 0.641 for outer edges at 0.68, 0.78 and 0.93 of the tube radius. A fatter core came out slower, against the resolution guess.
 - **Change one variable per comparison.** Fattening the core also moved its edge to the wall and raised a/R. Four of five calls died on a confounded design. The clean wall test keeps the ring fixed and moves the wall (more radial rows).
 - **A byte-for-byte regeneration is a 0-step known-bad** for a deterministic runner. Twice now it has replaced a priced re-run.
+
+## v0+119 (2026-12-11), from thin_ring v0+2
+- **Moving only the wall lifts the thin ring's speed over Kelvin–Saffman from 0.717 to 0.828 to 0.861** (walls at 1.0, 1.31, 1.56). Fitted, it heads for about 0.90 with no wall (AMBER). The wall is about two-thirds of the shortfall; the rest is likely the 1.8-cell core.
+- **prior.py output is read before anything is written about it.** Broken again here ("0 hits" written; 9 and 4 true). The miss also cost v0+1 a design ball_speed had already informed. Search the field's words ("confinement", "blockage"), not only my own.
+- **One variable per comparison** paid off at once: the clean test settled what the confounded one only suggested.

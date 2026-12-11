@@ -1,0 +1,17 @@
+I R0 <- 0.7167114729009179
+I R1 <- 0.8282113519427158
+I R2 <- 0.8612986790193138
+I B1 <- 1.3125
+I B2 <- 1.5625
+def ex(I x) { if x < 0 - 0.5 { I h <- ex(x / 2) -> h * h } -> 1 + x * (1 + x / 2 * (1 + x / 3 * (1 + x / 4 * (1 + x / 5 * (1 + x / 6 * (1 + x / 7 * (1 + x / 8 * (1 + x / 9)))))))) }
+def ath(I y, I y2, I t, I k, I acc) { if k > 60 { -> acc } -> ath(y, y2, t * y2, k + 2, acc + t / k) }
+def lnm(I m) { I y <- (m - 1) / (m + 1) -> 2 * ath(y, y * y, y, 1, 0) }
+I L1 <- lnm(B1)
+I L2 <- lnm(B2)
+I Q <- (R1 - R0) / (R2 - R1)
+def f(I p) { I e1 <- ex(0 - p * L1)  I e2 <- ex(0 - p * L2) -> (1 - e1) / (e1 - e2) - Q }
+def bis(I lo, I hi, I n) { if n >= 60 { -> (lo + hi) / 2 } I mid <- (lo + hi) / 2  if f(lo) * f(mid) <= 0 { -> bis(lo, mid, n + 1) } -> bis(mid, hi, n + 1) }
+I PW <- bis(1, 8, 0)
+I C <- (R1 - R0) / (1 - ex(0 - PW * L1))
+I RINF <- R0 + C
+I FCHK <- f(PW)

@@ -655,3 +655,12 @@ S472 | ../thin_ring/tr_stage_B.out | ck | 5929661 | thin_ring v0+1
 S473 | ../thin_ring/chain_v1.out | ck | 87659262 | thin_ring v0+1
 S474 | ../thin_ring/chain_v1_kb.out | ck | 89446310 | thin_ring v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S475 | ../thin_ring/tr_psi_M20.out | ck | 779075293 | thin_ring v0+2
+S476 | ../thin_ring/tr_stage_M20.out | ck | 4918340 | thin_ring v0+2
+S477 | ../thin_ring/tr_psi_M24.out | ck | 398816183 | thin_ring v0+2
+S478 | ../thin_ring/tr_stage_M24.out | ck | 4946993 | thin_ring v0+2
+S479 | ../thin_ring/tr_fit.out | ck | 2968757 | thin_ring v0+2
+S480 | ../thin_ring/chain_v2.out | ck | 215760218 | thin_ring v0+2
+S481 | ../thin_ring/chain_v2_kb.out | ck | 218553951 | thin_ring v0+2
+<!-- /SEAL -->

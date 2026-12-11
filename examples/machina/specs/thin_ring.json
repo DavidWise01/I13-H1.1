@@ -1,5 +1,5 @@
 {
- "name": "thin_ring thread (TN rows, v0 and v0+1)",
+ "name": "thin_ring thread (TN rows, v0 to v0+2)",
  "rows": [
   "TN1",
   "TN2",
@@ -29,7 +29,22 @@
   "TN26",
   "TN27",
   "TN28",
-  "TN29"
+  "TN29",
+  "TN30",
+  "TN31",
+  "TN32",
+  "TN33",
+  "TN34",
+  "TN35",
+  "TN36",
+  "TN37",
+  "TN38",
+  "TN39",
+  "TN40",
+  "TN41",
+  "TN42",
+  "TN43",
+  "TN44"
  ],
  "sources": {},
  "links": [
@@ -67,6 +82,48 @@
    "0",
    "0.000000000001",
    "B: RG = UG / KG"
+  ],
+  [
+   "R6L",
+   "V_TN30 - V_TN1",
+   "0",
+   "0",
+   "C5: M = 20 circulation equals v0"
+  ],
+  [
+   "R7L",
+   "V_TN36 - V_TN1",
+   "0",
+   "0",
+   "C5: M = 24 circulation equals v0"
+  ],
+  [
+   "R8L",
+   "V_TN34 - V_TN32 / V_TN33",
+   "0",
+   "0.000000000001",
+   "M20: RG = UG / KG"
+  ],
+  [
+   "R9L",
+   "V_TN40 - V_TN38 / V_TN39",
+   "0",
+   "0.000000000001",
+   "M24: RG = UG / KG"
+  ],
+  [
+   "R10L",
+   "V_TN33 - V_TN9",
+   "0",
+   "0.000000000001",
+   "Kelvin-Saffman in-program at M20 equals v0 tr_cmp"
+  ],
+  [
+   "R11L",
+   "V_TN44 - (V_TN43 - V_TN12)",
+   "0",
+   "0.000000001",
+   "fit: C = RINF - v0 ratio"
   ]
  ]
 }

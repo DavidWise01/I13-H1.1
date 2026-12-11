@@ -29,4 +29,19 @@ TN26 | thin_ring v0+1 ring B (R 0.45, a 0.16): U / Gamma | ../thin_ring/tr_stage
 TN27 | thin_ring v0+1 ring B (R 0.45, a 0.16): Kelvin-Saffman U/Gamma in-program | ../thin_ring/tr_stage_B.out | KG | dg | 0.451914 | LIT | thin_ring v0+1
 TN28 | thin_ring v0+1 ring B (R 0.45, a 0.16): measured over Kelvin-Saffman (W1 called B > A; W2 called B > 0.717) | ../thin_ring/tr_stage_B.out | RG | dg | 0.640563 | DEAD | thin_ring v0+1
 TN29 | thin_ring v0+1 ring B (R 0.45, a 0.16): axis-row vorticity over the peak (W3 called < 0.001) | ../thin_ring/tr_stage_B.out | AXR | dg | 0.00285303 | DEAD | thin_ring v0+1
+TN30 | thin_ring v0+2 v0 ring, wall at M = 20: grid circulation (C5 equal to v0) | ../thin_ring/tr_stage_M20.out | GAM | dg | 0.999885 | LIT | thin_ring v0+2
+TN31 | thin_ring v0+2 v0 ring, wall at M = 20: speed U, +z | ../thin_ring/tr_stage_M20.out | U | dg | 0.429109 | LIT | thin_ring v0+2
+TN32 | thin_ring v0+2 v0 ring, wall at M = 20: U / Gamma | ../thin_ring/tr_stage_M20.out | UG | dg | 0.429158 | LIT | thin_ring v0+2
+TN33 | thin_ring v0+2 v0 ring, wall at M = 20: Kelvin-Saffman U/Gamma in-program | ../thin_ring/tr_stage_M20.out | KG | dg | 0.518175 | LIT | thin_ring v0+2
+TN34 | thin_ring v0+2 v0 ring, wall at M = 20: measured over Kelvin-Saffman (C1 called > 0.717) | ../thin_ring/tr_stage_M20.out | RG | dg | 0.828211 | LIT | thin_ring v0+2
+TN35 | thin_ring v0+2 v0 ring, wall at M = 20: axis-row vorticity over the peak | ../thin_ring/tr_stage_M20.out | AXR | dg | 0 | LIT | thin_ring v0+2
+TN36 | thin_ring v0+2 v0 ring, wall at M = 24: grid circulation (C5 equal to v0) | ../thin_ring/tr_stage_M24.out | GAM | dg | 0.999885 | LIT | thin_ring v0+2
+TN37 | thin_ring v0+2 v0 ring, wall at M = 24: speed U, +z | ../thin_ring/tr_stage_M24.out | U | dg | 0.446252 | LIT | thin_ring v0+2
+TN38 | thin_ring v0+2 v0 ring, wall at M = 24: U / Gamma | ../thin_ring/tr_stage_M24.out | UG | dg | 0.446303 | LIT | thin_ring v0+2
+TN39 | thin_ring v0+2 v0 ring, wall at M = 24: Kelvin-Saffman U/Gamma in-program | ../thin_ring/tr_stage_M24.out | KG | dg | 0.518175 | LIT | thin_ring v0+2
+TN40 | thin_ring v0+2 v0 ring, wall at M = 24: measured over Kelvin-Saffman (C2 called > M20; C3 called >= 0.85) | ../thin_ring/tr_stage_M24.out | RG | dg | 0.861299 | LIT | thin_ring v0+2
+TN41 | thin_ring v0+2 v0 ring, wall at M = 24: axis-row vorticity over the peak | ../thin_ring/tr_stage_M24.out | AXR | dg | 0 | LIT | thin_ring v0+2
+TN42 | thin_ring v0+2 wall trend fit ratio = RINF - C wall^-PW, exponent (3 points, 3 parameters) | ../thin_ring/tr_fit.out | PW | dg | 3.36149 | AMBER | thin_ring v0+2
+TN43 | thin_ring v0+2 wall trend fit: ratio with the wall at infinity | ../thin_ring/tr_fit.out | RINF | dg | 0.902817 | AMBER | thin_ring v0+2
+TN44 | thin_ring v0+2 wall trend fit: wall share C, v0 ratio to the asymptote | ../thin_ring/tr_fit.out | C | dg | 0.186105 | AMBER | thin_ring v0+2
 <!-- /ROWS -->
