@@ -15,4 +15,18 @@ BK13 | bkm v0+2 known-bad relative gap (call: above 0.05; it is not, so the know
 BK14 | bkm v0+2 two grids within 5 percent (1 = yes) | ../bkm/bk2_cmp.out | T2 | dg | 1 | LIT | bkm v0+2
 BK15 | bkm v0+2 fine peak at least the coarse peak (1 = yes) | ../bkm/bk2_cmp.out | T3 | dg | 1 | LIT | bkm v0+2
 BK16 | bkm v0+2 known-bad made noise (0 = no: the 5 percent test cannot see the dropped term here) | ../bkm/bk2_cmp.out | KB | dg | 0 | LIT | bkm v0+2
+BK17 | bkm v0+4 coarse grid max abs w_phi | ../bkm/bk3_coarse.out | MP | dg | 7.412668120883648 | LIT | bkm v0+4
+BK18 | bkm v0+4 coarse grid max abs w_z | ../bkm/bk3_coarse.out | MZ | dg | 5.806127019760168 | LIT | bkm v0+4
+BK19 | bkm v0+4 coarse grid max abs w_z with w_z dropped (known-bad) | ../bkm/bk3_coarse.out | KMZ | dg | 0 | LIT | bkm v0+4
+BK20 | bkm v0+4 fine grid max abs w_s | ../bkm/bk3_fine.out | MS | dg | 2.345685591990789 | LIT | bkm v0+4
+BK21 | bkm v0+4 fine grid max abs w_phi | ../bkm/bk3_fine.out | MP | dg | 7.476901120365043 | LIT | bkm v0+4
+BK22 | bkm v0+4 fine grid max abs w_z | ../bkm/bk3_fine.out | MZ | dg | 7.058457780066215 | LIT | bkm v0+4
+BK24 | bkm v0+4 known-bad relative gap in w_z (must exceed 0.05) | ../bkm/bk3_cmp.out | KGAP | dg | 1 | LIT | bkm v0+4
+BK25 | bkm v0+4 w_s within 5 percent (1 = yes) | ../bkm/bk3_cmp.out | OKMS | dg | 0 | LIT | bkm v0+4
+BK26 | bkm v0+4 w_phi within 5 percent (1 = yes) | ../bkm/bk3_cmp.out | OKMP | dg | 1 | LIT | bkm v0+4
+BK27 | bkm v0+4 w_z within 5 percent (1 = yes) | ../bkm/bk3_cmp.out | OKMZ | dg | 0 | LIT | bkm v0+4
+BK28 | bkm v0+4 known-bad made noise (1 = yes) | ../bkm/bk3_cmp.out | KBNOISE | dg | 1 | LIT | bkm v0+4
+BK29 | bkm v0+4 one-sided slope of the ring's swirl profile g at its edge r = 1 | ../bkm/bk3_kink.out | SLOPE | dg | -1.026916460016244 | LIT | bkm v0+4
+BK30 | bkm v0+4 swirl profile at the edge g(1) | ../bkm/bk3_kink.out | G1 | dg | 0 | LIT | bkm v0+4
+BK31 | bkm v0+4 kink present (1 = yes) | ../bkm/bk3_kink.out | KINK | dg | 1 | LIT | bkm v0+4
 <!-- /ROWS -->

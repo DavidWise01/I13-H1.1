@@ -1,0 +1,20 @@
+def cAb(I x) { if x < 0 { -> 0 - x } -> x }
+I FMS <- 2.345685591990789
+I CMS <- 1.9809126310170286
+I GMS <- cAb(FMS - CMS) / FMS
+I OKMS <- 0
+if GMS <= 0.05 { OKMS <- 1 }
+I FMP <- 7.476901120365043
+I CMP <- 7.412668120883648
+I GMP <- cAb(FMP - CMP) / FMP
+I OKMP <- 0
+if GMP <= 0.05 { OKMP <- 1 }
+I FMZ <- 7.058457780066215
+I CMZ <- 5.806127019760168
+I GMZ <- cAb(FMZ - CMZ) / FMZ
+I OKMZ <- 0
+if GMZ <= 0.05 { OKMZ <- 1 }
+I KMZ <- 0
+I KGAP <- cAb(FMZ - KMZ) / FMZ
+I KBNOISE <- 0
+if KGAP > 0.05 { KBNOISE <- 1 }

@@ -1,0 +1,6 @@
+'Harmonic2.bound' depends on axioms: [propext, Quot.sound]
+'Harmonic2.brief_form' depends on axioms: [propext, Quot.sound]
+'Harmonic2.step' depends on axioms: [propext, Quot.sound]
+'kb0' does not depend on any axioms
+[1, 3, 8, 20, 50, 119, 280]
+exit 0

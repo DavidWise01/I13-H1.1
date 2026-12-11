@@ -1,0 +1,6 @@
+[
+ "bk3_coarse.out:MS=1.9809126310170286",
+ "bk3_cmp.out:GMS=0.15550803663511295",
+ "bk3_cmp.out:GMZ=0.17742271744441873",
+ "bk3_cmp.out:GMP=0.008590858491687397 (16 digits, but its last digit is below double resolution: changing it leaves the parsed double unchanged)"
+]

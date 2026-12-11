@@ -122,3 +122,28 @@
 | Lean | `Harmonic2.lean`: ∀ m, 2·S(m) ≥ (m+2)·2^m by induction (general), and the brief's 2·S(m) ≥ (m+2)·2^(m−1) as a corollary. Known-bad: 2·S(m) ≥ (m+3)·2^m for all m must fail (m = 0: 2 ≥ 3 is false) |
 
 **Price:** coarse about 0.25M (one sweep plus the known-bad sweep); fine about 0.8M; comparison negligible. **About 1.1M**, plus guard 2.8M, so **about 3.9M**. Ledger `bk3_ledger.json`, stop 1.6M. Rows BK17 onward.
+
+## v0+5 · 2026-12-11 · results of v0+4 (appended)
+
+| component | coarse (H 0.125) | fine (H 0.0625) | gap | call |
+|---|---|---|---|---|
+| ω_φ = s·η | 7.4127 | 7.4769 | **0.86%** | C3 **LIT** |
+| ω_s = −(1/s)∂G/∂z | 1.9809 | 2.3457 | **15.6%** | C2 **DEAD** |
+| ω_z = (1/s)∂G/∂s | 5.8061 | 7.0585 | **17.7%** | C4 **DEAD** |
+| ω_z dropped (known-bad) | 0 | 7.0585 | **100%** | KB **LIT**: noise |
+
+**My prediction (v0+4 flag 3, about 0.7% for the derivative components) was wrong by about 20×.** I looked for the cause in the same turn (`kink.py`, I-13). The ring's swirl profile g(r) is 0 at the ball's edge, but its slope there is **−1.027**, while outside the ball G ≡ 0. So **∂G jumps at r = 1, and ω_s and ω_z are discontinuous in the starting field.** Central differences don't converge like H² across a jump: the value depends on where nodes fall relative to the edge. That's why only the two derivative components miss, and ω_φ (no derivative) agrees to 0.86%. Cause **LIT** (slope ≠ 0, measured); the link from the jump to the 15–18% gap is **AMBER** (argued, not yet measured: it needs the argmax location of each component).
+
+**What it means for the monitor:** v0+2's 2.28% total agreement came from ω_φ dominating the peak. The derivative components of this starting field are not grid-converged at these resolutions, and couldn't be, because the field isn't smooth there. BKM's criterion is about smooth solutions. This starting vorticity is bounded but discontinuous, so the monitor reads it correctly in L∞ but can't claim H² accuracy for ω_s and ω_z.
+
+| Lean `Harmonic2.lean` | result | stamp |
+|---|---|---|
+| `step`: S(m+1) ≥ 2·S(m) + 2^m | proved (propext, Quot.sound) | LIT |
+| `bound`: ∀ m, (m+2)·2^m ≤ 2·S(m) (tighter than the brief by 2×) | induction (propext, Quot.sound) | LIT |
+| `brief_form`: (m+2)·2^(m−1) ≤ 2·S(m) | corollary | LIT |
+| known-bad (m+3) | exit 1; `kb0` refutes it at m = 0, no axioms | LIT |
+| `#eval` S(0..6) | 1, 3, 8, 20, 50, 119, 280 | (equality with the bound for m ≤ 3) |
+
+**Binding:** 4 values are left unbound (bk3_unbound.json), still sealed inside their .out files. Three have 17 significant digits. One, GMP 0.008590858491687397, has 16 digits but a last digit below double resolution. GUARD4 refused that one (BK23) after binding; it was dropped and the thread re-closed (S742–S749; the first close's S734–S741 stay valid). **The correct test is not a digit count but whether changing the last digit changes the parsed double.** I ran that test by hand this turn; it belongs in bound_guard4 at bind time.
+
+**Price:** bk3 ledger 1,161,782 (coarse 260,557; fine 829,343; comparison 107; kink 71,775, 3.59× its projection: the library's tables); guard 2.82M (refused) + 2.83M (pass); two closes; reseals. **About 7.1M**, against the pre-registered 3.9M. The overrun is the second guard run plus the kink probe I added mid-turn.

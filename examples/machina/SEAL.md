@@ -976,3 +976,23 @@ S731 | ../bkm/lean_block_axioms.out | ck | 2685928 | bkm v0+2
 S732 | ../bkm/chain_v2.out | ck | 28328839 | bkm v0+2
 S733 | ../bkm/chain_v2_kb.out | ck | 29456679 | bkm v0+2
 <!-- /SEAL -->
+<!-- SEAL -->
+S734 | ../bkm/comps.py | ck | 182607146 | bkm v0+4
+S735 | ../bkm/kink.py | ck | 27167718 | bkm v0+4
+S736 | ../bkm/bk3_unbound.json | ck | 473255 | bkm v0+4
+S737 | ../bkm/lean_h2.out | ck | 1638 | bkm v0+4
+S738 | ../bkm/lean_h2_kb.out | ck | 2821523 | bkm v0+4
+S739 | ../bkm/lean_h2_axioms.out | ck | 2578620 | bkm v0+4
+S740 | ../bkm/chain_v4.out | ck | 84421303 | bkm v0+4
+S741 | ../bkm/chain_v4_kb.out | ck | 84435134 | bkm v0+4
+<!-- /SEAL -->
+<!-- SEAL -->
+S742 | ../bkm/comps.py | ck | 182607146 | bkm v0+4
+S743 | ../bkm/kink.py | ck | 27167718 | bkm v0+4
+S744 | ../bkm/bk3_unbound.json | ck | 2989258 | bkm v0+4
+S745 | ../bkm/lean_h2.out | ck | 1638 | bkm v0+4
+S746 | ../bkm/lean_h2_kb.out | ck | 2821523 | bkm v0+4
+S747 | ../bkm/lean_h2_axioms.out | ck | 2578620 | bkm v0+4
+S748 | ../bkm/chain_v4b.out | ck | 77717104 | bkm v0+4
+S749 | ../bkm/chain_v4b_kb.out | ck | 77715436 | bkm v0+4
+<!-- /SEAL -->

@@ -1,0 +1,31 @@
+{
+ "spent": 1161782,
+ "runs": [
+  [
+   "bk3_coarse",
+   260557,
+   260000
+  ],
+  [
+   "bk3_fine",
+   829343,
+   820000
+  ],
+  [
+   "bk3_cmp",
+   107,
+   300
+  ],
+  [
+   "bk3_kink",
+   71775,
+   20000
+  ]
+ ],
+ "repriced": [
+  [
+   "bk3_kink measured 71,775 = 3.59x its projection 20,000",
+   "bk3_kink 3.59x: 71,775 against 20,000; the solver library builds its trig tables on every program (about 70k steps) before a single g(r) call. No further runs on this ledger this turn."
+  ]
+ ]
+}
