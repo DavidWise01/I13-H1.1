@@ -51,3 +51,28 @@
 2. **The Lean known-bad** (above).
 
 **Price:** bk ledger 1,894,046 (**5.41×** my 0.35M projection: every g()/at() call passes the 1,920-entry state; reprice recorded); guard 2.70M **twice** (the BK6 refusal, then the pass); close ×2; reseals. **About 7.3M**, against the pre-registered 3.2M. Flagged.
+
+## v0+2 · 2026-12-11 · the monitor on two grids, from the analytic ring. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "two grids": `PRIOR: 4 hit(s) outside any own thread` (2 in this thread's own v0 block, 2 in leak_scale: its coarse-vs-fine nesting check, the same idea for a different quantity);
+- "analytic ring": `PRIOR: 0 hit(s) outside any own thread`.
+
+**The analytic start, read from the code:** `wide.INIT_RING(3)` (ring_wide/wide.py), used for the 15 × 64 start in leak_scale/fine.py. It is a compact spinning vortex ball of radius RA = 0.6 centred at z₀ = 1.0, with swirl parameter K = 3. With p = s′²·g(r): η = (K²p + C·s′²)/(s′·RA·s), G = RA·K·p, and both vanish for r ≥ 1.
+
+**The two grids:** 7 × 32 (H = 0.125), the coarse grid keep_spinning used, and 15 × 64 (H = 0.0625). They nest: fine node (2i+1, 2j) sits at coarse node (i, j), and the z-period is 4.0 on both.
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **"Agree within 5%"** = |W_fine − W_coarse| / W_fine ≤ 0.05, with W = ‖ω‖∞ computed the same way on each grid (bkm v0's formula, central differences, the solver's own `sv`/`g`/`at` for that grid).
+2. **The known-bad** drops ω_z = (1/s)·∂G/∂s on the coarse grid and compares with the full fine value. **I can't predict from first principles that it moves by more than 5%**: the peak may be dominated by ω_φ. If it doesn't move, the known-bad makes no noise. It is then stamped DEAD, and the 5% test is declared blind to ω_z. Said now, not after.
+3. **First principles on the expected gap:** central differences are second order, so the derivative error scales as H². Halving H cuts it about 4×. But the peak is a **maximum over sampled nodes**, and the fine grid samples more points, so it can only find an equal or higher peak of the sampled field. Predict the fine value ≥ the coarse value, within a few percent. **Not** a proof of convergence: two grids give one ratio, not an order.
+
+| call | pass if |
+|---|---|
+| T1 | W_coarse and W_fine computed from INIT_RING(3) on each grid |
+| T2 | relative gap ≤ 5% |
+| T3 | W_fine ≥ W_coarse (the sampling argument) |
+| KB | coarse grid without ω_z: its gap to W_fine > 5% (or DEAD, flag 2) |
+| Lean | `Block.lean`: the **general** harmonic block lemma. For every j: Σ over the block k = 2^j+1 … 2^(j+1) of ⌊2^(j+1)/k⌋ ≥ 2^j, because each term is ≥ 1 (k ≤ 2^(j+1)). Hence the block's Σ 1/k ≥ 2^j / 2^(j+1) = ½. Proved by induction, not `decide`. Known-bad: claiming the sum is ≥ 2^j + 1 must fail at j = 0 |
+
+**Price:** init and peak on 15 × 64 about 0.4M + 0.24M; on 7 × 32 about a quarter of that; the known-bad about 0.06M. **About 0.9M**, plus guard 2.7M, so **about 3.6M**. Ledger `bk2_ledger.json`, stop 1.4M. Rows BK9 onward.
