@@ -749,3 +749,26 @@ Bound: TN1–TN107, links R1L–R27L. RULEBOOK v0+117 to v0+120, v0+124 to v0+12
 **What the board can't see:** the wall/grid split inside the 12% (AMBER fit only); the formula's error as a function of a/R (two points); whether the disc model of a piece's self-push holds for long thin patches (it closed the floor to 0.13%, but that is one test).
 
 Bound: TN1–TN123, links R1L–R30L. RULEBOOK v0+117 to v0+120, v0+124 to v0+129.
+
+## v0+10 · 2026-12-11 · how the formula's error grows with core size: a middle ring at a/R 0.12. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:** "power law": `PRIOR: 4 hit(s) outside any own thread`; "exponent": `PRIOR: 12 hit(s) outside any own thread` (four_forces, keep_spinning v0+19, and kelvin v0+1's melting-point scaling; none is a vortex-ring speed).
+
+**Ambiguity flag, best guess:** "map the error" could mean many points or one. Best guess: one middle point, a = 0.054 (a/R = 0.12), halfway in log between the two rings already measured. That is enough to read an exponent.
+
+**First principles before running:**
+- **Where the error comes from.** Kelvin–Saffman is the first term of a thin-core expansion. The next term comes from the core's shape bending under the ring's own curvature. It has size (a/R)², with a possible ln(R/a) factor.
+- **Two predictions from v0's ring's error, e(0.24) = 1 − 0.9444 = 0.0556:**
+  - pure (a/R)² gives e(0.12) = 0.0139, so r = 0.986;
+  - (a/R)² ln(8R/a) gives 0.25 · ln(66.7)/ln(32.7) · 0.0556 ≈ 0.0168, so r ≈ 0.983.
+- **The exponent:** p = ln(e(0.24)/e(0.12))/ln 2 is 2 for the pure law, about 1.73 for the log law.
+- **Method:** the same as v0+9, at (6, 12). The self-drift is added, and v0+9 showed that cut and (8, 12) agree to 0.1% once it is.
+
+| call | test | pass if |
+|---|---|---|
+| J1 (my guess) | middle ring corrected, within 0.005 of 0.986 | \|r − 0.986\| < 0.005 |
+| J2 | the exponent p, reported | AMBER (two error points, and a model) |
+| KB known-bad | middle ring with the self-drift sign flipped | off 1 by more than 1% |
+| R | the combiner reproduces v0+9's corrected v0 ring at (6, 12) from stored parts | equal to TN114 |
+
+**Price:** 36 targets × 71 calls = 2,556 calls × about 3,000 steps ≈ 7.7M in 3 programs, plus the self-drift program at about 0.25M, plus a combiner. About 8M in total. Ledger tr9, stop 9.5M, guard 0.3M.
