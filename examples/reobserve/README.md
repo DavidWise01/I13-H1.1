@@ -147,3 +147,5 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 | price | pre-registered about 4.5M with guard. I-13: sd ledger 1.59M (measure 0.28M, plant 0.06M, emit 0.40M, check 0.83M), D3 0.02M booked by hand, about 0.2M of off-ledger debug booked by hand; guard 2.84M; plus close and reseals | within the stated 4.5M; **3× the brief's 1.5M** |
 
 **What this does and doesn't do:** four files now carry a second, exact, non-linear-in-position fingerprint, and a forgery of the type that beat the old sum is refused. 671 of the 675 S-row files are still old-sum only: dual-sealing all of SEAL.md would be about 5.39 MB × 27.3 ≈ 147M steps. The polynomial hash with public base 131 is still linear in the bytes, and git's SHA plus the outside lock code is still the real seal.
+
+**Correction to the price row above, appended:** 1,568,357 + 23,674 + about 200,000 + 2,843,151 = **about 4.64M**, plus close and reseals. That is **just over** the pre-registered 4.5M, not "within" it.
