@@ -75,3 +75,5 @@ These are LIT as observations of the repository today, through the connector. Th
 **What the board can't see:** the outside mathematics (UNKNOWN); the paper itself (not read); whether the certificate appears later; the link between the Lean algebra and the I-13 calculus (by reading).
 
 Bound: CQ2, CQ4–CQ7, link Q1L.
+
+**Count correction (caught by me):** "4 connector reads" above should be **5**: root, the made-up path, README.md, lean/, lean/lean-toolchain.
