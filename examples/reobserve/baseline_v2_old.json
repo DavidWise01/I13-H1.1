@@ -1,0 +1,26 @@
+{
+ "c6_record": {
+  "what": "toph-cortex memory/corpus-spine/research/navier-stokes-scientificamerican-20261027.json",
+  "blob": "d7ce2cc0219410a7c81504cdb9b74b2fb7e810a4",
+  "i13": "215728729",
+  "set": "c6_record v0, 2026-12-11"
+ },
+ "c7_readme": {
+  "what": "tristanbuckmaster/navier-stokes README.md",
+  "blob": "1297e1e8515c94a08c4bb4ec56ff609cee98ef51",
+  "i13": null,
+  "set": "c7_record v0 (blob only), 2026-12-11"
+ },
+ "c6_syndicated": {
+  "what": "tech.yahoo.com/ai/chatgpt/articles/inside-story-behind-openai-million-161200492.html",
+  "blob": null,
+  "i13": null,
+  "set": "c6_record v0: unreachable"
+ },
+ "c6_record_forged": {
+  "what": "KNOWN-BAD forgery of the C6 record, compared against the C6 baseline on purpose",
+  "blob": null,
+  "i13": "215728729",
+  "set": "baseline of c6_record"
+ }
+}

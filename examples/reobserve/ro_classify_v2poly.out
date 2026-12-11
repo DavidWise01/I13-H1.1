@@ -1,0 +1,12 @@
+RUN OK · 123 step(s) · peak stack 5 · call depth 1
+H0NOW = 750264690
+H0BASE = 750264690
+H0 = 1
+S0 = 2
+H1NOW = 993145612
+H1BASE = 750264690
+H1 = 0
+S1 = 1
+H2NOW = 711561488
+S2 = 2
+S3 = 0

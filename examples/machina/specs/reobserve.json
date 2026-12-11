@@ -1,12 +1,25 @@
 {
- "name": "reobserve thread (RO rows, v0)",
+ "name": "reobserve thread (RO rows v0, FG rows v0+2)",
  "rows": [
   "RO1",
   "RO2",
   "RO3",
   "RO4",
   "RO5",
-  "RO6"
+  "RO6",
+  "FG1",
+  "FG2",
+  "FG3",
+  "FG4",
+  "FG5",
+  "FG6",
+  "FG7",
+  "FG8",
+  "FG9",
+  "FG10",
+  "FG11",
+  "FG12",
+  "FG13"
  ],
  "sources": {},
  "links": [
@@ -16,6 +29,20 @@
    "0",
    "0.000000000001",
    "both records still on file read the same"
+  ],
+  [
+   "F1L",
+   "V_FG5 - V_RO1",
+   "0",
+   "0.000000000001",
+   "under the old checksum the forgery gets the same status as the real record: the seal is blind"
+  ],
+  [
+   "F2L",
+   "V_FG3 * 9 - V_FG13",
+   "0",
+   "0.000000000001",
+   "the polynomial sweep tried every pair the old search tried, at 9 values each"
   ]
  ]
 }

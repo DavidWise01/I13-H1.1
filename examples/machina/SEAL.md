@@ -893,3 +893,16 @@ S662 | ../reobserve/observations.json | ck | 15020865 | reobserve v0
 S663 | ../reobserve/chain_v0.out | ck | 3215939 | reobserve v0
 S664 | ../reobserve/chain_v0_kb.out | ck | 3215184 | reobserve v0
 <!-- /SEAL -->
+<!-- SEAL -->
+S665 | ../reobserve/forge.py | ck | 235519567 | reobserve v0+2
+S666 | ../reobserve/poly_batch.py | ck | 41212635 | reobserve v0+2
+S667 | ../reobserve/today/c6_record_forged.json | ck | 215728729 | reobserve v0+2
+S668 | ../reobserve/lean_collide.out | ck | 1638 | reobserve v0+2
+S669 | ../reobserve/lean_collide_kb.out | ck | 593622 | reobserve v0+2
+S670 | ../reobserve/lean_collide_axioms.out | ck | 3394225 | reobserve v0+2
+S671 | ../reobserve/report_v2old.txt | ck | 3807131 | reobserve v0+2
+S672 | ../reobserve/report_v2poly.txt | ck | 3873516 | reobserve v0+2
+S673 | ../reobserve/baseline_v2_poly.json | ck | 38183056 | reobserve v0+2
+S674 | ../reobserve/chain_v2.out | ck | 22079563 | reobserve v0+2
+S675 | ../reobserve/chain_v2_kb.out | ck | 22078696 | reobserve v0+2
+<!-- /SEAL -->

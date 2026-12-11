@@ -1,0 +1,4 @@
+Collide_kb.lean:41:56: error: Tactic `decide` proved that the proposition
+  wsum [20, 80] [4, -1] ≠ 0
+is false
+exit 1

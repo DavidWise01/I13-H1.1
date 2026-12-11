@@ -1,0 +1,21 @@
+{
+ "spent": 262244,
+ "runs": [
+  [
+   "ph_probe",
+   80,
+   300
+  ],
+  [
+   "ph_files",
+   262164,
+   90000
+  ]
+ ],
+ "repriced": [
+  [
+   "ph_files measured 262,164 = 2.91x its projection 90,000",
+   "ph_files 2.91x: same cause as fg_old, the byte array is copied on every divide-and-conquer call (~110 steps per byte, not the ~38 I priced). Next: last week's C6 text, 2,330 bytes, priced at 110/byte = ~0.26M; stop raised to 0.6M, recorded here."
+  ]
+ ]
+}

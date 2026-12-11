@@ -1,0 +1,7 @@
+I PR <- 1000000007
+I BASE <- 131
+def phPow(I b, I e) { if e == 0 { -> 1 } I h <- phPow(b, (e - e % 2) / 2) I hh <- (h * h) % PR if e % 2 == 1 { -> (hh * b) % PR } -> hh }
+def phLin(I A, I i, I hi, I acc) { if i >= hi { -> acc } -> phLin(A, i + 1, hi, (acc * BASE + A[i]) % PR) }
+def phH(I A, I lo, I hi) { if hi - lo <= 32 { -> phLin(A, lo, hi, 0) } I mid <- lo + (hi - lo - (hi - lo) % 2) / 2 -> ((phH(A, lo, mid) * phPow(BASE, hi - mid)) % PR + phH(A, mid, hi)) % PR }
+I A0 <- [97, 98]
+I PH0 <- phH(A0, 0, 2)

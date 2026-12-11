@@ -1,0 +1,26 @@
+{
+ "c6_record": {
+  "fetched": 1,
+  "blob": "d7ce2cc0219410a7c81504cdb9b74b2fb7e810a4",
+  "text": "today/c6_record.json",
+  "via": "GitHub connector, toph-cortex main 2faa2742"
+ },
+ "c6_record_forged": {
+  "fetched": 1,
+  "blob": null,
+  "text": "today/c6_record_forged.json",
+  "via": "constructed known-bad: the one cancelling digit pair the I-13 search found (+4 at weight 20, -1 at weight 80)"
+ },
+ "c7_readme": {
+  "fetched": 1,
+  "blob": "1297e1e8515c94a08c4bb4ec56ff609cee98ef51",
+  "text": "today/c7_readme.md",
+  "via": "GitHub connector, at commit ad53419d"
+ },
+ "c6_syndicated": {
+  "fetched": 0,
+  "blob": null,
+  "text": null,
+  "via": "WebFetch: failed at its site (client_error), nothing retrieved"
+ }
+}

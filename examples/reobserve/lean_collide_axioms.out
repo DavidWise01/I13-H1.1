@@ -1,0 +1,5 @@
+'Collide.wsum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collide.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collide.found_pair_cancels' depends on axioms: [propext]
+'Collide.poly_sees_it' does not depend on any axioms
+exit 0

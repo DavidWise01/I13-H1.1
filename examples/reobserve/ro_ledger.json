@@ -1,8 +1,18 @@
 {
- "spent": 123,
+ "spent": 381,
  "runs": [
   [
    "ro_classify",
+   123,
+   20000
+  ],
+  [
+   "ro_classify_v2old",
+   135,
+   20000
+  ],
+  [
+   "ro_classify_v2poly",
    123,
    20000
   ]

@@ -81,3 +81,19 @@ c6_record_kb: CHANGED · fetched 1 · blob n/a · i13 now 215728809 base 2157287
 | Lean | `Collide.lean`: a weighted sum changes by exactly w_i·a + w_j·b under a two-entry edit (general proof), so it is blind when that's 0. Known-bad: the found forgery claimed to change the sum must fail. |
 
 **Price:** the old-checksum sweep is under 0.1M; the polynomial sweep about 0.15M; hashing 4 texts twice about 0.1M. Ledger stop 0.4M, guard 0.05M. Rows FG.
+
+## v0+3 · 2026-12-11 · results of v0+2 (appended)
+
+**The forgery (I-13 search, `fg_old.out`):** of the 1,035 digit pairs in the C6 record, **exactly 1** cancels under the old checksum, and it was the **9th** tried: `"schema": "root0…"` becomes `"root4…"` (byte 19, weight 20, +4), and `"captured_utc_date": "2026-10-27"` becomes `"2026-10-26"` (byte 79, weight 80, −1). 20·4 − 80·1 = 0.
+
+| call | result | stamp |
+|---|---|---|
+| F1 hit within the first 300 pairs | pair 9 of 1,035; only 1 hit in the record | LIT |
+| F2 forged copy, old checksum 215728729, classifier says SAME | 215728729; **SAME** (`report_v2old.txt`) | LIT: the known-bad made noise |
+| F3 polynomial hash differs, classifier says CHANGED | 993145612 vs 750264690; **CHANGED** (`report_v2poly.txt`) | LIT |
+| F4 exhaustive polynomial sweep | **0** cancelling pairs in 9,315 tries | LIT |
+| F5 baselines re-set under the polynomial hash | C6: SAME, carried over because the bytes are identical to last week's (`cmp`). C7: SAME by blob; its polynomial baseline 711561488 is **set today**, so only the next pass can test it | C6 LIT · C7 **AMBER** |
+| Lean `Collide.lean` | exit 0, 0 `sorry`. `blind`: any edit with weighted sum 0 is invisible, for every text. `found_pair_cancels`. `poly_sees_it`: 4·131⁶⁰ − 1 ≢ 0 (mod p), axiom-free. Known-bad (`kb_pair_moves`) exit 1. Axioms: `wsum_add` and `blind` use propext, Classical.choice and Quot.sound (from omega/simp); `found_pair_cancels` uses propext | LIT |
+| price | promised ~0.3M; **spent 1.21M** in I-13 (fg 951,258 + ph 262,244 + classifier 258), plus guard 2.62M. Both ledgers went red (4.96× and 2.91×) for the same reason: arrays are copied on every recursive call, ~110–140 steps a call. A second ledger was opened, and both reprices are recorded | **over, flagged** |
+
+**What it means beyond this tool:** `machina/seal_check.py` uses the same weighted checksum, so **every S-row seal in this repo is blind to a matched pair of edits**. That's exactly what v0+33 said, and now there's a worked example. The commit hash held outside the repo remains the real seal. The polynomial hash is better against careless or hand edits, but it is still linear (see v0+2 flag 3).

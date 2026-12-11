@@ -1,0 +1,21 @@
+{
+ "spent": 951258,
+ "runs": [
+  [
+   "fg_old",
+   297806,
+   60000
+  ],
+  [
+   "fg_poly",
+   653452,
+   500000
+  ]
+ ],
+ "repriced": [
+  [
+   "fg_old measured 297,806 = 4.96x its projection 60,000",
+   "fg_old cost 4.96x: arrays P and V are copied on each of ~2,100 scan calls (about 140 steps a call), not the ~30 a call I priced. fg_poly repriced at the same per-call rate: ~1,035 pair calls x (140 + pow 12 levels + 9 tries) = about 0.5M. Total now ~0.8M, over the 0.4M stop; this ledger's stop raised to 1.0M, recorded here."
+  ]
+ ]
+}

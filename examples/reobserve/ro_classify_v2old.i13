@@ -1,0 +1,14 @@
+def cls(I f, I be, I he) { if f == 0 { -> 0 } if be == 0 { -> 1 } if he == 0 { -> 1 } if be == 1 { -> 2 } if he == 1 { -> 2 } -> 3 }
+I H0NOW <- 215728729
+I H0BASE <- 215728729
+I H0 <- 0
+if H0NOW == H0BASE { H0 <- 1 }
+I S0 <- cls(1, 1, H0)
+I H1NOW <- 215728729
+I H1BASE <- 215728729
+I H1 <- 0
+if H1NOW == H1BASE { H1 <- 1 }
+I S1 <- cls(1, -1, H1)
+I H2NOW <- 257557977
+I S2 <- cls(1, 1, -1)
+I S3 <- cls(0, -1, -1)
