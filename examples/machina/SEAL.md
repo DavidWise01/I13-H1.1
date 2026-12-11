@@ -703,3 +703,14 @@ S510 | ../ns_map/z3.out | ck | 48398 | ns_map v0+1
 S511 | ../ns_map/z4_kb.out | ck | 268128 | ns_map v0+1
 S512 | ../ns_map/z5_kb.out | ck | 160908 | ns_map v0+1
 <!-- /SEAL -->
+<!-- SEAL -->
+S513 | ../thin_ring/rq_leg.out | ck | 2280142 | thin_ring v0+4
+S514 | ../thin_ring/rq_legkb.out | ck | 1975697 | thin_ring v0+4
+S515 | ../thin_ring/rq_T1.out | ck | 606275 | thin_ring v0+4
+S516 | ../thin_ring/rq_T2.out | ck | 622745 | thin_ring v0+4
+S517 | ../thin_ring/rq_T2s2.out | ck | 616949 | thin_ring v0+4
+S518 | ../thin_ring/rq_T1s2.out | ck | 603031 | thin_ring v0+4
+S519 | ../thin_ring/rq_fit.out | ck | 7630599 | thin_ring v0+4
+S520 | ../thin_ring/chain_v4.out | ck | 377724841 | thin_ring v0+4
+S521 | ../thin_ring/chain_v4_kb.out | ck | 387896884 | thin_ring v0+4
+<!-- /SEAL -->

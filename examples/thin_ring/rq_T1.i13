@@ -1,0 +1,25 @@
+I PI <- 3.141592653589793
+I H <- 0.0625
+I RR <- 0.45
+I AA <- 0.11
+I Z0 <- 1.0
+def newton(I x, I y, I i) { if i >= 8 { -> y } -> newton(x, (y + x / y) / 2, i + 1) }
+def scale(I y, I k) { if k == 0 { -> y } if k > 0 { -> scale(y * 2, k - 1) } -> scale(y / 2, k + 1) }
+def sq4(I x, I k) { if x < 1 { -> sq4(x * 4, k - 1) } if x >= 4 { -> sq4(x / 4, k + 1) } -> scale(newton(x, 1.5, 0), k) }
+def sqrtz(I x) { if x <= 0 { -> 0 } -> sq4(x, 0) }
+
+def ab(I x) { if x < 0 { -> 0 - x } -> x }
+def ex(I x) { if x < 0 - 0.5 { I h <- ex(x / 2) -> h * h } -> 1 + x * (1 + x / 2 * (1 + x / 3 * (1 + x / 4 * (1 + x / 5 * (1 + x / 6 * (1 + x / 7)))))) }
+def agm(I a, I b, I c, I p2, I acc, I n) { if n >= 20 { -> [a, acc] } if ab(a - b) < 0.000000000000001 { -> [a, acc] } -> agm((a + b) / 2, sqrtz(a * b), (a - b) / 2, p2 * 2, acc + p2 * ((a - b) / 2) * ((a - b) / 2), n + 1) }
+def agmbad(I a, I b, I c, I p2, I acc, I n) { if n >= 20 { -> [a, acc] } if ab(a - b) < 0.000000000000001 { -> [a, acc] } -> agmbad((a + b) / 2, sqrtz(a * b), (a - b) / 2, 1, acc + ((a - b) / 2) * ((a - b) / 2), n + 1) }
+def kf(I s, I z, I sp, I zp) { I k2 <- 4 * s * sp / ((s + sp) * (s + sp) + (z - zp) * (z - zp))  I k <- sqrtz(k2)
+  I R <- agm(1, sqrtz(1 - k2), k, 1, 0.5 * k2, 0)  I KK <- PI / (2 * R[0])  I EE <- KK * (1 - R[1])
+  -> sqrtz(s * sp) / (2 * PI) * ((2 / k - k) * KK - (2 / k) * EE) }
+def om(I sp, I zp) { I r2 <- (sp - RR) * (sp - RR) + (zp - Z0) * (zp - Z0)  if r2 < 9 * AA * AA { -> ex(0 - r2 / (AA * AA)) / (PI * AA * AA) } -> 0 }
+def sub(I s, I z, I ci, I cj, I a, I b, I ns, I acc) { if a >= ns { -> acc } if b >= ns { -> sub(s, z, ci, cj, a + 1, 0, ns, acc) }
+  I sp <- (ci + 1) * H + ((a + 0.5) / ns - 0.5) * H  I zp <- cj * H + ((b + 0.5) / ns - 0.5) * H  I w <- om(sp, zp)
+  if w > 0 { -> sub(s, z, ci, cj, a, b + 1, ns, acc + w * kf(s, z, sp, zp) * (H / ns) * (H / ns)) } -> sub(s, z, ci, cj, a, b + 1, ns, acc) }
+def cells(I s, I z, I ci, I cj, I ns, I acc) { if ci >= 15 { -> acc } if cj >= 64 { -> cells(s, z, ci + 1, 0, ns, acc) }
+  I sc <- (ci + 1) * H  I zc <- cj * H  I d2 <- (sc - RR) * (sc - RR) + (zc - Z0) * (zc - Z0)  I lim <- 3 * AA + H
+  if d2 < lim * lim { -> cells(s, z, ci, cj + 1, ns, sub(s, z, ci, cj, 0, 0, ns, acc)) } -> cells(s, z, ci, cj + 1, ns, acc) }
+I PSI <- cells(0.4375, 1.0, 0, 0, 4, 0)

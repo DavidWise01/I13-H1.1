@@ -280,3 +280,60 @@ The Gaussian ring's ψ is the sum of ψ_f over its vorticity:
 **A caution, written now:** ψ near the core is dominated by the ring's large-scale field (the logarithm), which a second-order grid gets nearly right. The ring's *speed* depends on the core's fine scale. So P3 may come out much closer to 1 than the 10% speed gap, and the gap could then lie in the velocity at the core rather than in ψ. If so, P3 fails, and the honest reading is "ψ isn't where the 10% lives".
 
 Price: calibrate T2 first (≤ 4M), then T1 (≤ 4M), Legendre and fits ≈ 0.1M. Ledger tr3_ledger.json, stop 10M, guard 0.5M.
+
+### v0+4 results · 2026-12-11
+
+| target | continuum ψ (4 × 4) | grid ψ, walls 1.0 / 1.3125 / 1.5625 | grid, wall removed (fit, AMBER) | grid / continuum |
+|---|---|---|---|---|
+| T1, near the core (6,16) | 0.125443 | 0.11980 / 0.12476 / 0.12629 | 0.12836 | **1.0233** |
+| T2, axis row (0,16) | 0.0021518 | 0.001989 / 0.002085 / 0.002115 | 0.0021576 | **1.0027** |
+
+| call | measured | stamp |
+|---|---|---|
+| P1 Legendre's relation within 1e-12 | 4.4e-16 (TN45, TN46). K = 1.8540746773, E = 1.3506438810 at k² = ½ | LIT |
+| P2 known-bad, AGM without its 2ⁿ weights: miss > 1e-3 | **2.75e-4** (TN47): visible, 8 orders above P1's miss, but under the 1e-3 I called | DEAD |
+| P3 grid ψ near the core 5–15% weak | **2.3% strong** (TN53) | DEAD |
+| P4 grid ψ in the hole | 0.27% strong (TN55, AMBER via the fit) | AMBER |
+| P5 quadrature converged at T2 | 2 × 2 vs 4 × 4: 9.5e-6 relative (TN49, TN50; link R12L) | LIT |
+| unregistered: quadrature at T1 | 2 × 2 vs 4 × 4: 0.37% (TN57), converging from below, so the true continuum ψ is a few tenths of a percent above 0.12544. The grid's excess shrinks to about 2%, but doesn't vanish | LIT |
+
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+
+**What it means:**
+- **The grid's ψ isn't weak; it's about 2% strong near the core,** and right in the hole (0.27%). So the ring's remaining ~10% speed shortfall **does not live in ψ's size.** That's what the caution written before the run warned.
+- **Where it can still live, as AMBER readings, not measured here:**
+  - the *gradient* of ψ across a 1.8-cell core, which sets the self-induced velocity;
+  - **the thin-core formula itself.** At a/R = 0.24, Kelvin–Saffman drops corrections of order (a/R)²·ln(8R/a), about 0.06 × 3.5 ≈ 0.2 in the bracket's units, the same order as the gap;
+  - the speed measure: one Euler stage of an unrelaxed Gaussian start.
+- **The fit's exponents** (3.18 at T1, 3.08 at T2) match the speed fit's 3.36: the wall's pull falls off the same way in ψ as in speed.
+
+Bound: TN45–TN57 (2 DEAD, 3 AMBER), links R12L–R15L, seals S513–S521. Spend: 8,796,936 I-13 steps (tr3_ledger.json; stop 10M; T2 calibrated at 0.81×, every run under its projection).
+
+## Closing table · thin_ring · 2026-12-11, refreshed after v0+4 (thread closed)
+
+| block | question | answer | stamps |
+|---|---|---|---|
+| v0 | does a thin Gaussian ring travel at Kelvin's speed? | the right way, at 0.717 of Kelvin–Saffman in a 1-radius tube | 16 LIT, 1 DEAD |
+| v0+1 | wall or grid (confounded) | leans to the wall; each ring changed two variables | 9 LIT, 3 DEAD |
+| v0+2 | same ring, wall moved | 0.717 → 0.828 → 0.861; no-wall fit about 0.90 (AMBER) | 12 LIT, 3 AMBER |
+| v0+3 | close | 16 of 16 at the gate | evidence files only |
+| v0+4 | is the last 10% in the grid's ψ? | no: near the core the grid's ψ is about 2% *strong*, in the hole 0.27%; the gap must lie in the core's velocity gradient, the thin-core formula's validity at a/R = 0.24, or the unrelaxed start | 8 LIT, 3 AMBER, 2 DEAD |
+
+**Stamps:** 57 rows, 45 LIT, 6 AMBER, 6 DEAD
+
+**The DEAD rows, their reasons quoted from the result tables:**
+- TN13: K2 within 25% of Kelvin–Saffman: 0.717, 28.3% slow — DEAD
+- TN23: W5 A's axis leak under 1e-3 of the peak: 1.14e-3 — DEAD
+- TN28: W1 resolution dominates, B's ratio above A's: B 0.641 < A 0.779; W2 B above v0's 0.717: 0.641 — DEAD
+- TN29: W3 B's axis leak under 1e-3 of the peak: 2.85e-3 — DEAD
+- TN47: P2 known-bad, AGM without its 2ⁿ weights, Legendre miss over 1e-3: 2.75e-4 — DEAD
+- TN53: P3 grid ψ near the core 5–15% weaker than the continuum: 2.3% stronger — DEAD
+
+**The AMBER rows:** TN42–TN44 (the speed's wall fit) and TN52, TN54, TN55 (the ψ wall fits): three points and three parameters each, nothing left over to test them.
+
+**Spend:** 54,735,358 I-13 steps across four ledgers (tr 7,709,368; tr1 15,522,539; tr2 22,706,515; tr3 8,796,936). Commit-time inspections are in no ledger.
+
+**What the board can't see:** where the last ~10% of speed lives (core velocity gradient, thin-core formula, start-up); any rings with a/R well below 0.24 (they'd need a finer grid); more than one stage.
+
+Bound: TN1–TN57, links R1L–R15L. RULEBOOK v0+117 to v0+120, v0+124.

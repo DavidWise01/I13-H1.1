@@ -672,3 +672,8 @@ v0+10's "the 7–1 pair used only 3 of its 6 allowed benches" is **DEAD**.
 - **The Navier–Stokes topic is closed out:** map v0+1 has 7 settled, 1 settled with a failure and 5 untouched; every checkable numerical claim in the owner's NS material is tested. One close-out page, every figure traced (28 spans, 28 data values).
 - **A figure on a page is a claim:** fill it from the bound row by script and check it with trace_check. The rule caught five typed labels in its author's own first draft.
 - **map_check reads the last table** (like closing_check), so a map can be re-frozen append-only.
+
+## v0+124 (2026-12-11), from thin_ring v0+4
+- **The thin ring's last ~10% is not in ψ's size:** with the wall removed, the grid's ψ near the core is about 2% stronger than the continuum's (exact ring by filament-kernel quadrature), and 0.27% in the hole. The gap must lie in the core's velocity gradient, the thin-core formula at a/R = 0.24, or the unrelaxed start (AMBER).
+- **A known-bad's threshold is a call too.** The AGM without weights missed by 2.75e-4: visible, 8 orders above the match, but under the 1e-3 I'd called. Size a known-bad threshold from first principles, not by round number.
+- **A thread reopened after closing needs a refreshed closing table,** or the gate refuses it on counts.

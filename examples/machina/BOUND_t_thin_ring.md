@@ -44,4 +44,17 @@ TN41 | thin_ring v0+2 v0 ring, wall at M = 24: axis-row vorticity over the peak 
 TN42 | thin_ring v0+2 wall trend fit ratio = RINF - C wall^-PW, exponent (3 points, 3 parameters) | ../thin_ring/tr_fit.out | PW | dg | 3.36149 | AMBER | thin_ring v0+2
 TN43 | thin_ring v0+2 wall trend fit: ratio with the wall at infinity | ../thin_ring/tr_fit.out | RINF | dg | 0.902817 | AMBER | thin_ring v0+2
 TN44 | thin_ring v0+2 wall trend fit: wall share C, v0 ratio to the asymptote | ../thin_ring/tr_fit.out | C | dg | 0.186105 | AMBER | thin_ring v0+2
+TN45 | thin_ring v0+4 P1 Legendre relation at k^2 = 1/2, abs miss x 1e18 (called < 1e-12) | ../thin_ring/rq_leg.out | LEG_E18 | dg | 444.089 | LIT | thin_ring v0+4
+TN46 | thin_ring v0+4 P1 Legendre miss under 1e-12 (1 = yes) | ../thin_ring/rq_leg.out | LEG_OK | dg | 1 | LIT | thin_ring v0+4
+TN47 | thin_ring v0+4 P2 known-bad AGM without 2^n weights: Legendre miss (called > 1e-3) | ../thin_ring/rq_legkb.out | LEG | dg | 0.000275352 | DEAD | thin_ring v0+4
+TN48 | thin_ring v0+4 continuum psi of the Gaussian ring at T1, node (6,16), 4 x 4 sub-points | ../thin_ring/rq_T1.out | PSI | dg | 0.125443 | LIT | thin_ring v0+4
+TN49 | thin_ring v0+4 continuum psi at T2, node (0,16), 4 x 4 | ../thin_ring/rq_T2.out | PSI | dg | 0.00215185 | LIT | thin_ring v0+4
+TN50 | thin_ring v0+4 P5 continuum psi at T2 with 2 x 2 sub-points (called within 1e-3 relative of 4 x 4) | ../thin_ring/rq_T2s2.out | PSI | dg | 0.00215187 | LIT | thin_ring v0+4
+TN51 | thin_ring v0+4 unregistered: continuum psi at T1 with 2 x 2 sub-points | ../thin_ring/rq_T1s2.out | PSI | dg | 0.124978 | LIT | thin_ring v0+4
+TN52 | thin_ring v0+4 grid psi at T1 extrapolated to no wall (fit, 3 points) | ../thin_ring/rq_fit.out | PINF1 | dg | 0.128363 | AMBER | thin_ring v0+4
+TN53 | thin_ring v0+4 P3 grid psi (no wall) over continuum psi at T1 (called 0.85 to 0.95) | ../thin_ring/rq_fit.out | RT1 | dg | 1.02328 | DEAD | thin_ring v0+4
+TN54 | thin_ring v0+4 grid psi at T2 extrapolated to no wall (fit) | ../thin_ring/rq_fit.out | PINF2 | dg | 0.00215758 | AMBER | thin_ring v0+4
+TN55 | thin_ring v0+4 P4 grid psi (no wall) over continuum psi at T2 (reported) | ../thin_ring/rq_fit.out | RT2 | dg | 1.00266 | AMBER | thin_ring v0+4
+TN56 | thin_ring v0+4 grid psi at T1 with the wall at 1.5625 over continuum psi (no fit) | ../thin_ring/rq_fit.out | RT1M24 | dg | 1.00679 | LIT | thin_ring v0+4
+TN57 | thin_ring v0+4 quadrature convergence at T1: (4x4 - 2x2) / 4x4 | ../thin_ring/rq_fit.out | CONV1 | dg | 0.00370808 | LIT | thin_ring v0+4
 <!-- /ROWS -->

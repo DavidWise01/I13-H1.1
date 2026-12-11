@@ -1,5 +1,5 @@
 {
- "name": "thin_ring thread (TN rows, v0 to v0+2)",
+ "name": "thin_ring thread (TN rows, v0 to v0+4)",
  "rows": [
   "TN1",
   "TN2",
@@ -44,9 +44,27 @@
   "TN41",
   "TN42",
   "TN43",
-  "TN44"
+  "TN44",
+  "TN45",
+  "TN46",
+  "TN47",
+  "TN48",
+  "TN49",
+  "TN50",
+  "TN51",
+  "TN52",
+  "TN53",
+  "TN54",
+  "TN55",
+  "TN56",
+  "TN57"
  ],
- "sources": {},
+ "sources": {
+  "G1": [
+   "../thin_ring/tr_psi_M24.out",
+   "p400"
+  ]
+ },
  "links": [
   [
    "R1L",
@@ -124,6 +142,34 @@
    "0",
    "0.000000001",
    "fit: C = RINF - v0 ratio"
+  ],
+  [
+   "R12L",
+   "V_TN50 - V_TN49",
+   "0",
+   "0.0000022",
+   "P5: 2x2 vs 4x4 at T2 within 1e-3 relative"
+  ],
+  [
+   "R13L",
+   "V_TN56 - X_G1 / V_TN48",
+   "0",
+   "0.000001",
+   "RT1M24 = grid M24 psi / continuum"
+  ],
+  [
+   "R14L",
+   "V_TN53 - V_TN52 / V_TN48",
+   "0",
+   "0.000001",
+   "RT1 = PINF1 / continuum"
+  ],
+  [
+   "R15L",
+   "V_TN57 - (V_TN48 - V_TN51) / V_TN48",
+   "0",
+   "0.000001",
+   "CONV1"
   ]
  ]
 }
