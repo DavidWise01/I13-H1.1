@@ -196,3 +196,28 @@
 **Binding:** 17 rows (BK32–BK48). 2 values failed the bind-time resolution test and stay unbound but sealed (bk4_unbound.json): the coarse ω_z r, 0.20833333333333334, and the fine smoothed ω_s max, 1.6530529038627075. GUARD4 passed first time; the test worked.
 
 **Price:** bk4 ledger 1,390,606 (coarse 274,113, 0.78×; fine 1,116,260, 1.01×; comparison 233); guard 2.91M; close and reseals. **About 4.4M**, against the pre-registered 4.3M and the brief's 5.1M.
+
+## v0+8 · 2026-12-11 · test the axis with a point evaluator. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "point evaluator": `PRIOR: 0 hit(s) outside any own thread`;
+- "on the axis": `PRIOR: 20 hit(s) outside any own thread` (ns_review, keep_spinning, thin_ring, axial_flow, …: axial velocity and swirl on the axis, the same geometric place for other quantities).
+
+**The evaluator:** G(s, z) = RA·K·s′²·g(r), with s′ = s/RA, z′ = (z − z₀)/RA, r = √(s′² + z′²), and G = 0 for r ≥ 1. It uses INIT_RING(3)'s own g, so it's the same field the grids sampled, evaluated at any point. Then ω_z(s, z; h) = (G(s+h, z) − G(s−h, z)) / (2h) / s, with G(−h) = −G(h)·0 = 0 handled as the grid does (G = 0 at s ≤ 0).
+
+**Ambiguity flags, best guesses (CONTINUANCE):**
+1. **"Analytic reference from a very small h":** h = 10⁻⁴ at the same point (s = 0.125, z = z₀). A double-precision central difference at h = 10⁻⁴ has rounding error of about 10⁻¹²/10⁻⁴ ≈ 10⁻⁸ relative, far below 5%.
+2. **"The analytic value along the axis":** ω_z on the axis is the limit s → 0. There, G ≈ RA·K·(s/RA)²·g(|z′|), so ω_z → 2K·g(|z′|)/RA. At z = z₀ (r = 0) that's **2·3·g(0)/0.6 = 10·g(0)**. Computed two ways in I-13: from that formula, and from the small-h difference at s = 10⁻³. They should agree.
+3. **A consistency check, added:** the evaluator at the two grids' innermost nodes must reproduce v0+4's grid values (5.8061 coarse, 7.0585 fine) to about 10⁻¹². If not, the evaluator isn't the same field, and nothing else here stands.
+
+**First principles on the call:** at a matched point, the coarse stencil (h = 0.125) and the fine one (h = 0.0625) differ only by stencil error. For G = a·s² near the axis that error is exactly 0 (the Lean target), so what remains comes from g's variation with r. **Predicted: within 5%, with the fine stencil closer to the h = 10⁻⁴ reference.**
+
+| call | pass if |
+|---|---|
+| X0 | evaluator at the innermost nodes reproduces v0+4's grid ω_z maxima (|Δ| < 10⁻⁹) |
+| X1 | matched point s = 0.125: coarse vs fine stencil gap ≤ 5% |
+| X2 | the axis value (s → 0) is above both innermost-node readings |
+| KB | mismatched (each grid's innermost node) gap > 5% (v0+4's 17.7% expected) |
+| Lean | `Quad.lean`: for G = a·s², (G(2h) − G(0)) = 2a·(2h·h), i.e. the quotient is exactly 2a for any h ≠ 0 (`grind`). Known-bad: quotient = a must fail |
+
+**Price:** one program: the library's tables (about 70k) plus about 12 evaluations of g. **About 0.1M**, plus guard 2.9M, so **about 3.0M**. Ledger `bk5_ledger.json`, stop 0.3M. Rows BK49 onward.
