@@ -1,0 +1,4 @@
+Resolution_kb.lean:15:96: error: Tactic `native_decide` evaluated that the proposition
+  (2.1553571428571425 != 2.1553571428571426) = true
+is false
+exit 1

@@ -25,3 +25,19 @@
 | Lean | `Resolution.lean`: (2.1553571428571425 : Float) == 2.1553571428571426 by `native_decide`. Predicted AMBER: native_decide trusts the compiler (axiom `Lean.ofReduceBool`), since core Lean's kernel can't evaluate Float. Known-bad: the two claimed different must fail |
 
 **Price:** text and tool checks; the M16 polynomial re-emit about 0.2M in I-13; guard runs about 3.1M. **About 3.4M.** Rows TF.
+
+## v0+1 · 2026-12-11 · results (appended)
+
+| call | result | stamp |
+|---|---|---|
+| F1 shot.js refuses with exit 1 | direct **1**; through tee with pipefail **1**; through plain tee **0** (the old pipeline) | LIT. **shot.js was never at fault.** My pipeline was, and the fix is `set -o pipefail` |
+| F2 mkad numbers from the next free file | a body saying "Issue No. 0" came out "No. 474" in a scratch copy; an explicit taken number still exits 1 | LIT |
+| F3 bind-time resolution test | the staged 17-digit row refused at bind (BIND_REFUSED 1, exit 1, before any machine step, via GUARD_BINDONLY); clean tree exit 0; **all 1,398 existing bound rows pass** (0 unguardable); full GUARD4 PASS with the check in place | LIT |
+| F4 picture lint | the `const top` page refused before a browser launches (exit 1); **0 of 43** existing pictures refused; a `top` local to a function allowed | LIT, after a correction (below) |
+| Lean `Resolution.lean` | 2.1553571428571425 == …426 == …424 as doubles; a guardable value moves; known-bad exit 1 | **AMBER as predicted**: `native_decide` adds its own axiom (it trusts the compiled Float evaluator; the kernel can't evaluate Float) |
+
+**The lint's first version was wrong, and measuring fixed it.** It refused 14 names anywhere in the source, and caught 2 existing pictures that render without error: picture 102's `const top` is local to an arrow function, and picture 109's top-level `function screen` is allowed. A probe in Chromium (`reserved_probe.js`, `f4_probe.out`) declared each of the 14 names four ways at a script's top level. **Only `top` and `location` throw** (const, let, function: 6 of 56). The lint now refuses those two names at brace depth 0, including `var`, which fails silently.
+
+**Sealing:** changing bound_guard4.py changed M16. The old sum was resealed (reseal_meta). The polynomial seal was re-emitted in I-13 (642866135 → 176275667, tf_m16.out), and all 4 dual-sealed files pass both halves (tf_dual.out). New files: `machina/resolution.py`, and `work/mkad_v0.py`, `work/shotpic_v0.js` (the old tools, kept).
+
+**Price:** tf ledger 1,011,540 (M16 re-emit 197,312; dual check 814,228; the stop raised before the dual check, recorded); guard 3.17M; bind-only runs (no machine steps); close and reseals. **About 4.3M**, against the pre-registered 3.4M: I hadn't priced the four-file dual check.

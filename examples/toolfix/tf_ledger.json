@@ -1,0 +1,21 @@
+{
+ "spent": 1011540,
+ "runs": [
+  [
+   "../toolfix/tf_m16",
+   197312,
+   216270
+  ],
+  [
+   "../toolfix/tf_dual",
+   814228,
+   909540
+  ]
+ ],
+ "repriced": [
+  [
+   null,
+   "Stop raised 0.8M -> 1.4M before the four-file dual check (priced at 60 steps a byte, about 0.91M), recorded here. The 0.8M stop was set without pricing this check."
+  ]
+ ]
+}

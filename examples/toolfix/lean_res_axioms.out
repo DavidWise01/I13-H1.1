@@ -1,0 +1,8 @@
+'Resolution.same_double_up' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Resolution.same_double_up._native.native_decide.ax_1_1]
+'Resolution.guardable_moves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Resolution.guardable_moves._native.native_decide.ax_1_1]

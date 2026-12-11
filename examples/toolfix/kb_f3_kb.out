@@ -1,0 +1,5 @@
+   SEAL_META.md M16 (bound_guard4.py) does not check
+   bind: TFKB1 has a last digit below double resolution; no one-digit forgery can be seen
+BIND_CHECKED = 1
+BIND_REFUSED = 2
+EXIT = 1

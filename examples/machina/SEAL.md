@@ -1063,3 +1063,16 @@ S800 | ../bkm/pc_gate.out | ck | 60297 | bkm v0+16
 S801 | ../bkm/chain_v16.out | ck | 144754078 | bkm v0+16
 S802 | ../bkm/chain_v16_kb.out | ck | 144747482 | bkm v0+16
 <!-- /SEAL -->
+<!-- SEAL -->
+S803 | resolution.py | ck | 49547035 | toolfix v0+1
+S804 | bound_guard4.py | ck | 103074692 | toolfix v0+1
+S805 | ../toolfix/reserved_probe.js | ck | 25532254 | toolfix v0+1
+S806 | ../toolfix/f4_kb_top.html | ck | 289657 | toolfix v0+1
+S807 | ../toolfix/f1_short_eli5.html | ck | 131332 | toolfix v0+1
+S808 | ../toolfix/lean_res.out | ck | 1638 | toolfix v0+1
+S809 | ../toolfix/lean_res_kb.out | ck | 872405 | toolfix v0+1
+S810 | ../toolfix/lean_res_axioms.out | ck | 4045041 | toolfix v0+1
+S811 | ../toolfix/tf_m16.out | ck | 4711666 | toolfix v0+1
+S812 | ../toolfix/chain_v1.out | ck | 15530248 | toolfix v0+1
+S813 | ../toolfix/chain_v1_kb.out | ck | 15529531 | toolfix v0+1
+<!-- /SEAL -->

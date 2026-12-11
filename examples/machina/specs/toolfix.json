@@ -1,0 +1,40 @@
+{
+ "name": "toolfix thread (TF rows, v0+1)",
+ "rows": [
+  "TF1",
+  "TF2",
+  "TF3",
+  "TF4",
+  "TF5",
+  "TF6",
+  "TF7",
+  "TF8",
+  "TF9",
+  "TF10",
+  "TF11",
+  "TF12",
+  "TF13",
+  "TF14",
+  "TF15",
+  "TF16",
+  "TF17",
+  "TF18"
+ ],
+ "sources": {},
+ "links": [
+  [
+   "T1L",
+   "V_TF2 - V_TF1",
+   "0",
+   "0.000000000001",
+   "pipefail reports what shot.js returned"
+  ],
+  [
+   "T2L",
+   "V_TF5 - V_TF4 - 474",
+   "0",
+   "0.000000000001",
+   "the stale body's issue number was replaced by the next free number"
+  ]
+ ]
+}

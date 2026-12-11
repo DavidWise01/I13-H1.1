@@ -51,6 +51,10 @@ for r in cur:
     if r[4]=="ap" and r[0] not in LEGACY: fail.append(f"lint: {r[0]} is ap (tolerance 0.01 not below one last digit)")
 def bump(v): k=max(j for j,ch in enumerate(v) if ch.isdigit()); d=int(v[k]); return v[:k]+str(d+1 if d<9 else d-1)+v[k+1:]
 new=[r for r in cur if " | ".join(r) not in old]
+import resolution   # toolfix v0+1: refuse unguardable new rows at bind time, before the sweep spends on them
+for rid in resolution.check(new): fail.append(f"bind: {rid} has a last digit below double resolution; no one-digit forgery can be seen")
+if os.environ.get("GUARD_BINDONLY"):   # toolfix v0+1: stop after the bind check (tests), before any machine step
+    [print("  ",f) for f in fail]; print(f"BIND_CHECKED = {len(new)}\nBIND_REFUSED = {sum(f.startswith('bind:') for f in fail)}"); sys.exit(1 if fail else 0)
 if os.environ.get("GUARD_SELFTEST"): ids=set(os.environ["GUARD_SELFTEST"].split(",")); new=[r for r in cur if r[0] in ids]
 os.makedirs("sweep4",exist_ok=True)
 for r in new:

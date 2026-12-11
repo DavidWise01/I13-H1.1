@@ -1,0 +1,67 @@
+// chain_tool: toolfix thread (TF rows, v0+1) (generated). (a) rows re-read at their digits; (b) links.
+def ab(I a) { if a < 0 { -> 0 - a } -> a }
+def ok(I v, I b, I tol) { if ab(v - b) <= tol { -> 1 } -> 0 }
+I V_TF1 <- 1
+I B_TF1 <- 1
+I OK_TF1 <- ok(V_TF1, B_TF1, 0.5)
+I V_TF2 <- 1
+I B_TF2 <- 1
+I OK_TF2 <- ok(V_TF2, B_TF2, 0.5)
+I V_TF3 <- 0
+I B_TF3 <- 0
+I OK_TF3 <- ok(V_TF3, B_TF3, 0.5)
+I V_TF4 <- 0
+I B_TF4 <- 0
+I OK_TF4 <- ok(V_TF4, B_TF4, 0.5)
+I V_TF5 <- 474
+I B_TF5 <- 474
+I OK_TF5 <- ok(V_TF5, B_TF5, 0.5)
+I V_TF6 <- 1
+I B_TF6 <- 1
+I OK_TF6 <- ok(V_TF6, B_TF6, 0.5)
+I V_TF7 <- 1
+I B_TF7 <- 1
+I OK_TF7 <- ok(V_TF7, B_TF7, 0.5)
+I V_TF8 <- 1
+I B_TF8 <- 1
+I OK_TF8 <- ok(V_TF8, B_TF8, 0.5)
+I V_TF9 <- 0
+I B_TF9 <- 0
+I OK_TF9 <- ok(V_TF9, B_TF9, 0.5)
+I V_TF10 <- 0
+I B_TF10 <- 0
+I OK_TF10 <- ok(V_TF10, B_TF10, 0.5)
+I V_TF11 <- 1398
+I B_TF11 <- 1398
+I OK_TF11 <- ok(V_TF11, B_TF11, 0.5)
+I V_TF12 <- 0
+I B_TF12 <- 0
+I OK_TF12 <- ok(V_TF12, B_TF12, 0.5)
+I V_TF13 <- 1
+I B_TF13 <- 1
+I OK_TF13 <- ok(V_TF13, B_TF13, 0.5)
+I V_TF14 <- 43
+I B_TF14 <- 43
+I OK_TF14 <- ok(V_TF14, B_TF14, 0.5)
+I V_TF15 <- 0
+I B_TF15 <- 0
+I OK_TF15 <- ok(V_TF15, B_TF15, 0.5)
+I V_TF16 <- 6
+I B_TF16 <- 6
+I OK_TF16 <- ok(V_TF16, B_TF16, 0.5)
+I V_TF17 <- 4
+I B_TF17 <- 4
+I OK_TF17 <- ok(V_TF17, B_TF17, 0.5)
+I V_TF18 <- 0
+I B_TF18 <- 0
+I OK_TF18 <- ok(V_TF18, B_TF18, 0.5)
+// T1L: pipefail reports what shot.js returned
+I LK_T1L <- V_TF2 - V_TF1
+I OK_L_T1L <- ok(LK_T1L, 0, 0.000000000001)
+// T2L: the stale body's issue number was replaced by the next free number
+I LK_T2L <- V_TF5 - V_TF4 - 474
+I OK_L_T2L <- ok(LK_T2L, 0, 0.000000000001)
+I A_ALL <- OK_TF1 + OK_TF2 + OK_TF3 + OK_TF4 + OK_TF5 + OK_TF6 + OK_TF7 + OK_TF8 + OK_TF9 + OK_TF10 + OK_TF11 + OK_TF12 + OK_TF13 + OK_TF14 + OK_TF15 + OK_TF16 + OK_TF17 + OK_TF18
+I A_OF <- 18
+I B_ALL <- OK_L_T1L + OK_L_T2L
+I B_OF <- 2
