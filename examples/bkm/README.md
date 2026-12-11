@@ -362,3 +362,27 @@ prior.py note for v0+12: "true peak" hit bkm (2, this thread) and sawtooth (1).
 **Price:** bk7 ledger **8,000,153** (scan 6,693,523 at 3.35×; refine 1,218,455 at 1.22×; edge 88,175); two stop raises recorded before each run; guard 3.17M; close and reseals. **About 11.4M**, against the pre-registered 6.1M and the brief's 4.6M. My per-point price (5.5k steps) was 30% low, and the scan included the full known-bad scan. Flagged.
 
 **Check of v0+13's percentages, appended:** "about 2.4%" and "about 4.6%" were my arithmetic when written. `bk7_short.out` (I-13, 35 steps, ledger bk7b) gives the shortfalls against the edge value 7.853847907620777 as **237** and **460** per ten thousand, floored: 2.37% (fine) and 4.60% (coarse). Unsealed (a check of prose, not a bound row).
+
+## v0+14 · 2026-12-11 · the corrected monitor on driven's trajectory. Pre-registration (before any run)
+
+**prior.py, count lines verbatim:**
+- "corrected monitor": `PRIOR: 0 hit(s) outside any own thread`;
+- "axis estimate": `PRIOR: 2 hit(s) outside any own thread` (this thread's own v0+11 and v0+13 blocks).
+
+**Ambiguity flag, best guess (CONTINUANCE): the known-bad needs a reference that doesn't exist here.** The driven states are an evolved, forced flow with no analytic ω_z on the axis. Best guess: the reference is a **three-node fit**, G = a·s² + b·s⁴ + c·s⁶ through s = H, 2H, 3H. Solving the 3 × 3 system by Cramer's rule (exact fractions, worked in Python as a formula derivation) gives **a·H² = (3/2)·G₁ − (3/20)·G₂ + (1/90)·G₃**, error O(H⁶). The I-13 program checks that formula on a pure polynomial (exact recovery of a) before using it. Known-bad, then: per state, at the z where the two-node estimate peaks, |one-node − three-node| > |two-node − three-node|.
+
+**The corrected monitor** (per state k, on the 15 × 64 grid, H = 0.0625):
+- **axis estimates at every j:** A2_k(j) = |16·G(0, j) − G(1, j)| / (6H²), where G(i, j) = X[MN + i·NZ + j] is G at s = (i+1)H. Likewise A1 (one node) and A3 (three nodes) at the same j;
+- **corrected peak:** Wc_k = max(W_k, max_j A2_k(j)), with W_k from bk_run.out (bkm v0, same states, same formula) copied in (DERIVED.md);
+- **running integral:** trapezoid of Wc over the 8 states, DT = 0.0166; LIN = I₇ / (Wc₀ · 7·DT).
+
+| call | pass if |
+|---|---|
+| M1 | Wc_k ≥ W_k at every state (true by construction; Lean says why) |
+| M2 | LIN ≤ 1.15 (at most linear growth) |
+| M3 | reported: whether the axis ever sets the peak (Wc_k > W_k at any state) |
+| KB | at every state, |A1 − A3| > |A2 − A3| at the two-node peak's j |
+| T | the three-node formula recovers a exactly from a·s² + b·s⁴ + c·s⁶ samples (I-13 check) |
+| Lean | `MaxGe.lean`: ∀ a b, a ≤ max a b, and ∀ a b, b ≤ max a b (Nat). Known-bad: max a b ≤ a for all a, b must fail |
+
+**Price:** 8 states × 64 axis points × 3 estimates, with the state array passed per call: about **0.6M**, plus guard 3.2M, so **about 3.8M**. Ledger `bk8_ledger.json`, stop 1.2M. Rows BK98 onward. Handcopies listed before closing.
