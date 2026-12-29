@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-13 Factory · Light and shadow</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6f1e8;--quiet:#b9c2d3;--line:#374057;--orange:#ffbc7c;--green:#89e6bb;--mono:ui-monospace,monospace}
+body{background:#0a0e16;color:var(--paper);font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,footer,.flex,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small{font:600 12px/1.5 var(--mono);letter-spacing:.045em;color:var(--quiet)}
+header,footer,.tag{text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 28px/1.14 Georgia,serif}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.04em;margin:28px 0 12px}
+h1 span{color:var(--orange)}h3{font-size:22px}
+p{color:var(--quiet);max-width:80ch;margin:8px 0 14px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sum{color:var(--orange);font:24px Georgia,serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:22px 0}
+article{padding:20px;border:1px solid var(--line);background:#111925;border-radius:16px;min-width:0}
+button,select{cursor:pointer;font:inherit;font-size:14px;color:inherit;border:1px solid #53617e;border-radius:8px;background:#192335;padding:9px 10px}
+button{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--orange)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:2px}
+button[aria-pressed=true]{background:#292843;border-color:#c6aaf5}
+.shadow{color:#c6aaf5}
+.four,.matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.four button{padding:10px 1px;text-align:center}
+.four b,.four small{display:block}
+.four b{font:500 24px/1.35 var(--mono)}
+#turns button[aria-pressed=true] b{color:#dac6fc}
+#turns button[aria-pressed=false] b{color:#6e7a93}
+#patterns span{display:block;text-align:center;border:1px solid var(--line);border-radius:6px;font:18px/2 var(--mono);color:#8795ac;letter-spacing:.1em}
+#patterns .possible{background:#1a3432;color:#9ff7c9;border-color:#7ccca5}
+#answer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:13px 0}
+#answer div{padding:10px 0;text-align:center;border-radius:8px;background:var(--tone);color:#121621}
+#answer div.dark{background:#151727;color:var(--tone);box-shadow:inset 0 0 0 2px var(--tone)}
+#answer b,#answer span{display:block;font-size:14px}
+#answer span{font:12px/1.5 var(--mono)}
+#answer div.unknown{background:#273146;color:var(--quiet)}
+.caption{font-size:13px;margin:8px 0}
+#sensors{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+#sensors span{background:#192435;font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:7px 6px}
+i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;background:var(--tone)}
+#step{flex:auto;background:var(--orange);color:#10151f;font-weight:bold;border-color:var(--orange)}
+#step:disabled{cursor:default;background:var(--green);border-color:var(--green)}
+#count{color:var(--green);font-size:24px}
+details{border-top:1px solid var(--line);padding:13px 0 0;margin-top:14px}
+summary{cursor:pointer;color:var(--orange)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.controls label{min-width:0;font-size:13px}
+.controls label:first-child{grid-column:1/-1}
+select{width:100%;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 3px}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--quiet);font-weight:500}
+.hit{background:#16332e;color:var(--green)}
+.math{font:16px/1.8 var(--mono);color:#ede1ff}
+.metric{font:36px Georgia,serif;color:var(--green)}
+footer{padding:18px 0;border-top:1px solid var(--line);margin-top:20px}
+[hidden]{display:none}
+@media(max-width:850px){.grid,.hero{grid-template-columns:1fr}.hero{padding-bottom:14px;gap:0}.sum{font-size:22px}main{padding:16px 14px}article{padding:15px}header,footer{font-size:10px}}
+@media(max-width:490px){.grid{gap:12px}article{padding:12px}button,select,table,#answer b{font-size:12px}button{padding:9px 6px}.four,.matrix,#answer{gap:4px}.four small,#answer span{font-size:10px}.four b{font-size:20px}#patterns span{font-size:16px;letter-spacing:0}.flex{gap:6px}.math{font-size:13px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-1597.html">← 1597 / Jane</a><span>I-13 Factory · Experiment 12</span></header>
+<div class="hero"><div><h1><span>Light</span> &amp; <span class="shadow">shadow</span></h1>
+<p>Four roots. Two orientations each. Jane follows the color to identify the roots, then reads the direction of a rotating vector to recover their signs.</p></div>
+<div class="sum">1597 + 987 = 2584</div></div>
+<p id="status" role="status">Checking 221,184 simulated runs…</p>
+<div id="app" hidden>
+<div class="grid">
+<article>
+<h2>Trace the four operators</h2>
+<p>Start after Jane has identified the roots. Turn 4 leaves four sign patterns. Ask Jane for one more reading, or try a different turn.</p>
+<div class="tag">Identity readings</div>
+<div id="sensors"></div>
+<div class="flex"><span class="tag">Orientation readings</span><small>x sign / y sign</small></div>
+<div id="turns" class="four"></div>
+<p class="caption">Select a turn to reveal or hide its two signs. Each turn rotates the same vector by a quarter turn.</p>
+<div class="flex"><button id="step"></button><button id="replay">From RGB</button><button id="last">Final turn only</button></div>
+<div aria-live="polite"><div id="answer"></div><h3 id="count"></h3><p id="reason" class="caption"></p></div>
+<details><summary>Change the simulated input</summary>
+<div class="controls"><label>Root sequence<select id="seq"></select></label><label>Weights in A, B and final<select id="recipe"></select></label><label>Rounding<select id="method"><option value="final">At the end</option><option value="staged">Each blend</option></select></label></div>
+<div class="tag">Flip a sign before starting</div><div class="four" id="flips"></div>
+<button id="apply">Start from RGB</button> <button id="original">Restore example</button>
+<p class="caption">This panel sets the inputs. Jane receives only the readings you reveal.</p></details>
+</article>
+<article>
+<h2>Which signs still fit?</h2>
+<p>Each box is one possible order of light (+) and shadow (−). Green boxes agree with every selected turn.</p>
+<div id="patterns" class="matrix"></div>
+<div class="flex"><span id="survive" class="tag"></span><small>Order · A1 A2 B1 B2</small></div>
+<details open><summary>Compare the six pairs of turns</summary>
+<table><thead><tr><th>Turns</th><th>Distinct readings</th><th>Patterns left</th></tr></thead><tbody id="pairs"></tbody></table>
+<p class="caption">Only the midpoint and the end distinguish all 16 sign patterns with two readings.</p></details>
+</article></div>
+<div class="flex"><h2>Full simulation</h2><span class="metric" id="score"></span></div>
+<p>All 4,096 signed sequences were tested with 27 weight recipes and two rounding methods. Jane used two orientation readings per run in addition to her identity questions. The test used exact readings.</p>
+<details><summary>Why the midpoint works</summary>
+<p>Start with the vector (1, 2, 3). Each of the four operators has a sign a, b, c or d. Light rotates by +90° and shadow by −90°. The planes alternate between xy and yz, starting with xy. Only the signs of x and y are recorded.</p>
+<div class="math">Turn 2 &nbsp; (−2a, −3b, ab)<br>Turn 4 &nbsp; (3bc, −abd, −2acd)</div>
+<p>The midpoint reveals a and b. Once b is known, the final x sign gives c. With a and b known, the final y sign gives d. Two signs per reading allow four outcomes, so a single reading cannot distinguish 16 patterns.</p>
+<p>This is a separate mathematical measurement. The four I-13 colors stay unchanged. RGB alone leaves all 16 sign patterns possible. Here the turn order is fixed by input position and does not depend on the blend weights.</p></details>
+<details><summary>Jane’s policy and all 2,584 positions</summary>
+<p>Jane uses the 1597 identity policy first. Then she chooses the turn with the smallest worst-case number of patterns left, breaking ties in favor of the latest turn. From RGB starts this full policy. The opening example skips ahead to the final turn.</p>
+<p>The new 987 positions contain 16 rotation traces, 16 subsets of turns, 256 groups of signed sequences, 694 final-color records and five summaries. The first 1,597 positions remain intact.</p>
+<button id="save">Save JSON ↓</button></details>
+</div>
+<footer><span>David Lee Wise / Root0</span><a href="fibonacci-2584.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-2584.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script><script src="fibonacci-610.js"></script>
+<script src="fibonacci-987.js"></script>
+<script src="fibonacci-1597.js"></script>
+<script src="fibonacci-2584.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),f=Fib2584,fmt=n=>n.toLocaleString('en-US');
+const labels={final:'Final',mix:'A blend',firstA:'First A',firstB:'First B',bit:'Weight bit'};
+const glyph=x=>x>0?'+':'−';
+function init(s){
+  const slots=s.slots,seq=i=>slots[610+i];
+  let example,seen,turns,pattern;
+  for(let i=0;i<256;i++)$('seq').add(new Option(seq(i).leaves.map(k=>slots[Number(k)].label).join(' · '),i));
+  for(let r=0;r<27;r++)$('recipe').add(new Option(slots[866+r].value.join(' / '),r));
+  for(let t=1;t<=4;t++){
+    const button=document.createElement('button'),flip=document.createElement('button');
+    button.onclick=()=>{if(turns[t])delete turns[t];else turns[t]=example.turns[t-1];draw();};
+    flip.onclick=()=>{pattern^=16>>t;showInputs();};
+    $('turns').append(button);$('flips').append(flip);
+  }
+  function showInputs(){
+    const ids=seq(+$('seq').value).leaves,signs=f.trace(pattern).signs;
+    Array.from($('flips').children).forEach((b,j)=>{
+      b.setAttribute('aria-pressed',signs[j]<0);
+      b.innerHTML=slots[Number(ids[j])].label+'<b>'+glyph(signs[j])+'</b><small>'+(signs[j]>0?'Light':'Shadow')+'</small>';
+    });
+  }
+  function start(full){
+    seen={final:example.identity.final};turns={};
+    if(!full){
+      let a=f.next(s,seen,turns);
+      while(a.ask&&Object.hasOwn(labels,a.ask)){
+        seen[a.ask]=example.identity[a.ask];a=f.next(s,seen,turns);
+      }
+      turns[4]=example.turns[3];
+    }
+    draw();
+  }
+  function original(){
+    $('seq').value=92;$('recipe').value=13;$('method').value='final';pattern=5;
+    example=f.sample(s,92,13,'final',pattern);showInputs();start(false);
+  }
+  function draw(){
+    const a=f.next(s,seen,turns);
+    $('sensors').innerHTML=Object.entries(seen).map(([k,v])=>'<span>'+(k==='bit'?'':'<i style="--tone:'+v+'"></i>')+labels[k]+' '+v+'</span>').join('');
+    Array.from($('turns').children).forEach((button,j)=>{
+      const t=j+1,v=turns[t];
+      button.setAttribute('aria-pressed',!!v);
+      button.setAttribute('aria-label','Turn '+t);
+      button.innerHTML='Turn '+t+'<b>'+(v?v.map(glyph).join(' '):'· ·')+'</b><small>'+(j%2?'yz':'xy')+' plane</small>';
+    });
+    $('answer').innerHTML=[0,1,2,3].map(j=>{
+      const roots=new Set(a.sequences.map(i=>seq(i).leaves[j]));
+      const signs=new Set(a.patterns.map(p=>f.trace(p).signs[j]));
+      const known=roots.size===1,first=seq(a.sequences[0]),v=signs.size===1?[...signs][0]:0;
+      const name=known?slots[Number(first.leaves[j])].label:'?';
+      return '<div class="'+(!known?'unknown':v===-1?'dark':'')+'" style="--tone:'+first.value[j]+'"><b>'+name+'</b><span>'+
+        (v===1?'+ Light':v===-1?'− Shadow':'± open')+'</span></div>';
+    }).join('');
+    $('patterns').innerHTML=Array.from({length:16},(_,p)=>{
+      const fits=a.patterns.includes(p);
+      return '<span class="'+(fits?'possible':'')+'" aria-label="'+(fits?'Possible ':'Excluded ')+f.trace(p).signs.map(x=>x>0?'light':'shadow').join(' ')+'">'+f.trace(p).signs.map(glyph).join('')+'</span>';
+    }).join('');
+    $('survive').textContent=a.patterns.length+' of 16 fit';
+    $('count').textContent=fmt(a.count)+(a.count===1?' signed sequence':' signed sequences');
+    $('reason').textContent=a.sequences.length+' identity '+(a.sequences.length===1?'order':'orders')+' × '+a.patterns.length+' sign '+(a.patterns.length===1?'pattern':'patterns')+' · '+(Object.keys(seen).length+Object.keys(turns).length)+' readings';
+    $('step').disabled=!a.ask;
+    $('step').textContent=a.ask?'Jane · '+(labels[a.ask]||'Read turn '+a.ask.slice(-1)):'Sequence found';
+    $('step').onclick=()=>{
+      if(!a.ask)return;
+      if(a.ask.startsWith('turn')){const t=Number(a.ask.slice(-1));turns[t]=example.turns[t-1];}
+      else seen[a.ask]=example.identity[a.ask];
+      draw();
+    };
+  }
+  $('seq').onchange=showInputs;
+  $('apply').onclick=()=>{
+    example=f.sample(s,+$('seq').value,+$('recipe').value,$('method').value,pattern);
+    start(true);
+  };
+  $('original').onclick=original;$('replay').onclick=()=>start(true);$('last').onclick=()=>start(false);
+  $('pairs').innerHTML=slots.slice(1613,1629).map(x=>x.value).filter(v=>v.turns.length===2).sort((a,b)=>a.turns[0]-b.turns[0]).map(v=>
+    '<tr class="'+(v.worst===1?'hit':'')+'"><td>'+v.turns.join(' + ')+'</td><td>'+v.distinct+'</td><td>'+v.worst+'</td></tr>').join('');
+  const stats=slots[2583].value;
+  $('score').textContent=fmt(stats.correct)+' / '+fmt(stats.renderings);
+  $('save').onclick=()=>{
+    const a=document.createElement('a');a.download='i13-2584.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  original();$('app').hidden=false;$('status').hidden=true;
+}
+f.run(5,'+',8).then(init).catch(e=>{$('status').textContent='HOLD · '+e.message;});
+</script></body></html>
