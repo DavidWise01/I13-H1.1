@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-13 Factory · Jane and adaptive observation</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6f1e8;--quiet:#b9c2d3;--line:#374057;--orange:#ffb675;--green:#89e6bb;--mono:ui-monospace,monospace}
+body{background:#0a0e16;color:var(--paper);font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,footer,.flex,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small{font:600 12px/1.5 var(--mono);letter-spacing:.045em;color:var(--quiet)}
+header,footer,.tag{text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 28px/1.14 Georgia,serif}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.04em;margin:28px 0 12px}
+h1 span{color:var(--orange)}h3{font-size:22px}
+p{color:var(--quiet);max-width:80ch;margin:8px 0 14px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sum{color:var(--orange);font:24px Georgia,serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:22px 0}
+article{padding:20px;border:1px solid var(--line);background:#111925;border-radius:16px;min-width:0}
+button,select{cursor:pointer;font:inherit;font-size:14px;color:inherit;border:1px solid #53617e;border-radius:8px;background:#192335;padding:9px 10px}
+button{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--orange)}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{color:var(--orange);border-color:var(--orange);background:#39271e}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{gap:6px;justify-content:flex-start;margin:14px 0}
+nav button{flex:auto;font-size:13px}
+#step{background:var(--orange);color:#20180e;border-color:var(--orange);font-weight:700;flex:1}
+#step:disabled{background:var(--green);opacity:1;border-color:var(--green)}
+#observed{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;margin:12px 0}
+.swatch{color:#101824;border-radius:9px;padding:12px 6px;background:var(--tone);text-align:center;font-size:13px;font-weight:650}
+.swatch code{display:block;font:600 13px/1.6 var(--mono)}
+#reason{font-size:14px;margin-bottom:8px}
+#count{color:var(--green)}
+#candidates{max-height:180px;overflow:auto;margin:12px 0}
+.seq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.seq span{border-radius:4px;background:var(--tone);text-align:center;color:#101824;font-size:13px;font-weight:650;padding:6px 0}
+.seq span:nth-child(2){margin-right:6px}
+details{margin-top:14px;border-top:1px solid var(--line);padding:12px 0 0}summary{cursor:pointer;color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:9px 3px;text-align:right}
+th{font-weight:500;color:var(--quiet)}th:first-child,td:first-child{text-align:left}
+.best{color:var(--green);background:#122b29}
+#choices button{font-size:13px;padding:4px 9px}
+.metric{display:flex;align-items:center;gap:14px;margin:14px 0;color:var(--quiet);font-size:14px}
+.metric strong{font:42px Georgia,serif;color:var(--green)}
+.chart{display:flex;height:15px;border-radius:5px;margin:14px 0 7px;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:13px}
+.legend b{display:block;font:22px Georgia,serif}
+.footnote{font-size:13px;margin-top:14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.controls label{min-width:0;font-size:13px}
+.controls label:first-child{grid-column:1/-1}
+select{display:block;width:100%;margin-top:5px}
+footer{padding:18px 0;border-top:1px solid var(--line);margin-top:16px}
+[hidden]{display:none}
+@media(max-width:870px){.grid,.hero{grid-template-columns:1fr}.hero{gap:0;padding-bottom:16px}main{padding:16px 14px}article{padding:15px}header,footer{font-size:10px}.sum{font-size:21px}}
+@media(max-width:480px){article{padding:12px}button,select,table,nav button,.seq span{font-size:12px}nav button{padding:8px 4px}nav{gap:4px}th,td{padding:8px 2px}#observed{grid-template-columns:repeat(2,1fr)}.flex{gap:6px}.flex button{padding:9px 6px}.legend{font-size:12px}.seq span:nth-child(2){margin-right:2px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-987.html">← 987 / Patricia</a><span>I-13 Factory · Experiment 11</span></header>
+<div class="hero"><div><h1><span>Jane</span> · Adaptive observation</h1>
+<p>Jane sees the final color first. Each reading helps her choose what to ask next. She stops as soon as TOPH can identify one ordered sequence.</p></div>
+<div class="sum">987 + 610 = 1597</div></div>
+<p id="status" role="status">Comparing Jane with 24 fixed orders…</p>
+<div id="app" hidden>
+<div class="grid">
+<article>
+<h2>Choose a history</h2>
+<p>The twins share all four RGB readings. Try both and watch what happens when Jane asks Icarium for the final weight comparison.</p>
+<nav id="presets" aria-label="Examples"><button>Twin 1</button><button>Twin 2</button><button>Different start</button><button>Pure Jane</button></nav>
+<div class="tag">Observed so far</div>
+<div id="observed"></div>
+<div class="flex"><button id="step"></button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<div aria-live="polite"><p id="reason"></p><div class="flex"><h3 id="count"></h3><small id="reads"></small></div></div>
+<div id="candidates"></div>
+<small>Pair A on the left · Pair B on the right</small>
+<details><summary>Compare questions or choose your own</summary>
+<p class="footnote">Each estimate includes the selected question and all later questions if Jane resumes. The highlighted row has the lowest expected cost. Ties follow the order shown.</p>
+<div id="choices"></div></details>
+<details><summary>Set a custom simulation</summary>
+<div class="controls"><label>Input sequence<select id="seq"></select></label><label>Ratio in A, B and final<select id="recipe"></select></label><label>Rounding<select id="method"><option value="final">At the end</option><option value="staged">Each blend</option></select></label></div>
+<button id="apply">Start this simulation</button></details>
+</article>
+<article>
+<h2>How many readings?</h2>
+<div class="metric"><strong id="saving"></strong><span>fewer observations than the best fixed order, across all renderings</span></div>
+<table><thead><tr><th>Policy</th><th>Total</th><th>Mean</th><th>Max</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="footnote">All policies start with the final RGB and stop at one sequence. The 987 order then reads the A blend, first A, first B and the bit. A best fixed order reads first A, first B, the A blend and the bit.</p>
+<h3>Jane vs. that fixed order</h3>
+<div class="chart" id="chart"></div><div class="legend" id="legend"></div>
+<p class="footnote">Each comparison uses the same simulated input and rounding method for both policies. Jane minimizes the average over the whole set. Some individual histories take longer.</p>
+<details><summary>Distribution of reading counts</summary>
+<table><thead><tr><th>Reads</th><th>Jane</th><th>Best fixed</th><th>987 order</th></tr></thead><tbody id="hist"></tbody></table></details>
+</article></div>
+<details><summary>How Jane decides</summary>
+<p>The simulator runs all 256 sequences with 27 recipes and two rounding methods. It gives each of the 13,824 renderings equal weight. Jane sees only the readings already taken. TOPH groups surviving possibilities by the ordered four roots, so several recipes can still fit when Jane stops.</p>
+<p>For each unused question, Jane groups the remaining renderings by answer and solves each smaller decision in turn. She chooses the question with the fewest expected remaining observations. Each question costs one, including the bit. A fixed order always takes its next unused question until the sequence is unique.</p>
+<p>First A and first B are the first root colors in each pair. The A blend is the intermediate color of the left pair. Icarium’s bit is 1 when A outweighs B in the final mix and 0 otherwise. The experiment uses the fixed I-13 palette, exact readings and ratios of 5:8, 1:1 and 8:5. Light and shadow share their RGB values.</p>
+</details>
+<details><summary>Inspect all 1,597 positions</summary>
+<p>The first 987 positions remain intact. The new 610 contain 512 sequence totals by rounding method, 27 recipe totals, 24 fixed orders, 16 sets of observed readings, 30 reading counts and one summary.</p>
+<button id="save">Save JSON ↓</button></details>
+</div>
+<footer><span>David Lee Wise / Root0</span><a href="fibonacci-1597.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-1597.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script><script src="fibonacci-610.js"></script>
+<script src="fibonacci-987.js"></script>
+<script src="fibonacci-1597.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),f=Fib1597;
+const fmt=x=>x.toLocaleString('en-US');
+const labels={final:'Final',mix:'A blend',firstA:'First A',firstB:'First B',bit:'Weight bit'};
+const presets=[[18,2,'final'],[27,6,'final'],[11,0,'staged'],[0,0,'final']];
+function init(s){
+  const slots=s.slots,stats=slots[1596].value;
+  const names=i=>slots[610+i].leaves.map(k=>slots[Number(k)].label);
+  let sample,history;
+  function start(i,r,m,p=-1){
+    sample=f.sample(s,i,r,m);
+    $('seq').value=i;$('recipe').value=r;$('method').value=m;
+    Array.from($('presets').children).forEach((b,k)=>b.setAttribute('aria-pressed',p===k));
+    history=['final'];draw();
+  }
+  function take(key){history.push(key);draw();}
+  function draw(){
+    const observed=Object.fromEntries(history.map(k=>[k,sample[k]]));
+    const result=f.next(s,observed),n=result.sequences.length;
+    $('observed').innerHTML=history.map(k=>'<div class="swatch" style="--tone:'+(k==='bit'?'#efddbc':observed[k])+'">'+labels[k]+'<code>'+
+      (k==='bit'?(observed[k]?'1 · A > B':'0 · A ≤ B'):observed[k])+'</code></div>').join('');
+    $('count').textContent=fmt(n)+(n===1?' possible history':' possible histories');
+    $('reads').textContent=history.length+(history.length===1?' reading':' readings');
+    $('undo').disabled=$('reset').disabled=history.length===1;
+    $('step').disabled=!result.ask;
+    $('step').textContent=result.ask?'Ask Jane · '+labels[result.ask]:'Sequence found';
+    $('step').onclick=()=>{if(result.ask)take(result.ask);};
+    $('candidates').innerHTML=result.sequences.map(i=>'<div class="seq">'+names(i).map((name,j)=>
+      '<span style="--tone:'+slots[610+i].value[j]+'">'+name+'</span>').join('')+'</div>').join('');
+    $('candidates').scrollTop=0;
+    if(result.ask){
+      const best=result.options.find(o=>o.sensor===result.ask);
+      $('reason').textContent=fmt(result.count)+' renderings fit. Jane expects '+(best.cost/result.count).toFixed(2)+' more readings on average, including her next question.';
+      $('choices').innerHTML='<table><thead><tr><th>Ask instead</th><th>Answers</th><th>Mean left</th></tr></thead><tbody>'+
+       result.options.map(o=>'<tr class="'+(o===best?'best':'')+'"><td><button>'+labels[o.sensor]+'</button></td><td>'+o.outcomes+'</td><td>'+(o.cost/result.count).toFixed(2)+'</td></tr>').join('')+'</tbody></table>';
+      $('choices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>take(result.options[i].sensor));
+    }else{
+      $('reason').textContent='TOPH found one sequence. '+fmt(result.count)+(result.count===1?' rendering fits.':' renderings fit.');
+      $('choices').textContent='Undo a reading to try another question.';
+    }
+  }
+  for(let i=0;i<256;i++)$('seq').add(new Option(names(i).join(' · '),i));
+  for(let i=0;i<27;i++)$('recipe').add(new Option(slots[866+i].value.join(' / '),i));
+  $('apply').onclick=()=>start(+$('seq').value,+$('recipe').value,$('method').value);
+  Array.from($('presets').children).forEach((b,i)=>b.onclick=()=>start(...presets[i],i));
+  $('undo').onclick=()=>{if(history.length>1)history.pop();draw();};
+  $('reset').onclick=()=>{history=['final'];draw();};
+  $('saving').textContent=(100*(1-stats.total.jane/stats.total.fixed)).toFixed(2)+'%';
+  const policies=['jane','fixed','original'];
+  $('totals').innerHTML=policies.map((p,j)=>'<tr class="'+(j===0?'best':'')+'"><td>'+['Jane','Best fixed','987 order'][j]+'</td><td>'+fmt(stats.total[p])+'</td><td>'+
+    (stats.total[p]/stats.renderings).toFixed(3)+'</td><td>'+stats.worst[p]+'</td></tr>').join('');
+  ['fewer','same','more'].forEach((k,j)=>{
+    const color=['#89e6bb','#aab9d4','#ffb675'][j],v=stats.comparisons[k];
+    $('chart').innerHTML+='<div style="background:'+color+';width:'+100*v/stats.renderings+'%"></div>';
+    $('legend').innerHTML+='<div style="color:'+color+'"><b>'+fmt(v)+'</b>'+['Fewer','Same','More'][j]+'</div>';
+  });
+  $('hist').innerHTML=[1,2,3,4,5].map(n=>'<tr><td>'+n+'</td>'+policies.map(p=>'<td>'+fmt(slots.slice(1566,1596).filter(x=>x.reads===n&&x.policy===p).reduce((a,x)=>a+x.value,0))+'</td>').join('')+'</tr>').join('');
+  $('save').onclick=()=>{
+    const a=document.createElement('a');a.download='i13-1597.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  start(...presets[0],0);$('app').hidden=false;$('status').hidden=true;
+}
+f.run(5,'+',8).then(init).catch(e=>{$('status').textContent='HOLD · '+e.message;});
+</script></body></html>
