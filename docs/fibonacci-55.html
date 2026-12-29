@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · Somatic universes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d15;color:#f5f0e7;font:15px/1.52 system-ui,sans-serif;--muted:#b8c2d3;--line:#313b4d;--ink:#f5f0e7;--accent:#ff994c;--mono:ui-monospace,monospace}
+main{max-width:1100px;margin:auto;padding:25px 30px 40px}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,summary,small{font:600 12px/1.55 var(--mono);color:var(--muted);letter-spacing:.055em}
+header,footer,.tag{text-transform:uppercase}a{color:var(--ink);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 27px/1.13 Georgia,serif}h1{font-size:clamp(36px,5.2vw,60px);letter-spacing:-.04em}
+.hero{padding:31px 0 20px}.sum{font:26px Georgia,serif;color:#ffcc93}p{color:var(--muted);margin-top:7px}
+button,select{color:var(--ink);font:inherit;background:#141c29;border:1px solid #455164;padding:8px 12px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{justify-content:flex-start;font-size:14px;gap:8px}select{padding:6px 8px}button:disabled{opacity:.5}
+section,footer{border-top:1px solid var(--line);padding:18px 0}output{font:16px var(--mono);color:var(--accent)}
+.stage{display:grid;grid-template-columns:1.18fr 1fr;align-items:stretch;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#101622}
+.map{display:grid;grid-template-columns:repeat(2,1fr);position:relative;isolation:isolate;background:#090e19;min-height:420px}
+#space{position:absolute;width:100%;height:100%;z-index:-1;inset:0}
+.world{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:0;color:var(--hue);padding:16px 4px;min-width:0}
+.world:focus-visible{outline-offset:-4px}.world[aria-pressed=true]{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--hue) 12%,transparent),transparent 70%)}
+.planet{display:grid;place-items:center;width:88px;height:88px;position:relative;margin-bottom:6px}
+.planet:before{content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:0 0 27px color-mix(in srgb,currentColor 30%,transparent);background:radial-gradient(circle at 30% 25%,#ffffffb8 0%,transparent 33%),radial-gradient(circle at 28% 30%,currentColor 3%,currentColor 30%,#0a0f1b 79%);border:1px solid currentColor}
+.planet:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed currentColor;opacity:.36}
+.world:hover .planet:after,.world[aria-pressed=true] .planet:after{opacity:1;border-style:solid;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 12%,transparent)}
+.world strong{font:25px Georgia,serif;color:var(--ink)}.world small{color:inherit}
+.middle{pointer-events:none;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);text-align:center;background:#0c1221eb;border:1px solid var(--line);border-radius:50%;width:84px;height:84px;display:grid;align-content:center;letter-spacing:.08em;font:11px var(--mono);color:var(--muted)}
+.middle b{font:26px Georgia,serif;color:var(--ink)}
+.panel{border-left:1px solid var(--line);padding:24px;align-self:center}.panel h2{font-size:36px;letter-spacing:-.02em;margin-top:6px}
+#tone,.active{color:var(--accent)}#tone{font-size:16px;margin-bottom:17px}
+#aspects{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aspect{display:grid;text-align:left;gap:5px;min-width:0}.aspect b{font:19px var(--mono);overflow-wrap:anywhere}
+.aspect[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#101622);color:var(--accent)}
+#reading{min-height:54px;font-size:14px;margin:13px 0}
+#flip{font-size:14px;padding:8px 11px}#result{font:14px/1.6 var(--mono);color:var(--accent);margin-top:12px}
+#compare{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}
+#compare button{display:grid;gap:5px;text-align:left;min-width:0;overflow-wrap:anywhere}#compare b{font-weight:500;color:var(--hue)}#compare .same{border-color:var(--accent)}
+details{margin-top:16px}summary{cursor:pointer;color:var(--ink)}pre{font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#save{font-size:14px}footer{margin-top:5px}
+@media(max-width:800px){main{padding:18px 14px}.stage{grid-template-columns:1fr}.panel{border-left:none;border-top:1px solid var(--line);padding:18px}.map{min-height:310px}.planet{width:64px;height:64px}.middle{width:65px;height:65px;font-size:10px}.world strong{font-size:21px}.world small{font-size:11px}#compare{grid-template-columns:1fr 1fr}.hero{padding:22px 0 16px}.sum{font-size:22px}header,footer{font-size:10px}.tools{font-size:13px;gap:5px}.tools button{padding:7px}#reading{min-height:0}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-34.html">← 34 / Semantics</a><span>I-13 Factory · Experiment 04</span></header>
+<div class="hero"><div class="bar"><h1>One galaxy, four universes</h1><span class="sum">34 + 21 = 55</span></div>
+<p>Semantics gives each operator a meaning. Somatics gives it a color and an affinity. Choose a universe to follow its light and shadow.</p></div>
+<section class="bar">
+<div class="tools"><label>x <select id="x"></select></label><select id="op" aria-label="Operant"></select><label>y <select id="y"></select></label>
+<button id="sum">5 + 8</button><button id="zero">1 − 1</button><button id="pack">1 | 1</button></div>
+<output id="formula" aria-live="polite">Checking origin</output>
+</section>
+<div class="stage">
+<div class="map" id="map" role="group" aria-label="Somatic universes">
+<svg id="space" aria-hidden="true" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="middle" aria-hidden="true"><b>34</b>GALAXY</div>
+</div>
+<div class="panel">
+<div class="tag" id="universe"></div><h2 id="title"></h2><p id="tone"></p>
+<div id="aspects" role="group" aria-label="Aspect"></div>
+<p id="reading"></p><button id="flip">Switch aspect</button>
+<div id="result" aria-live="polite"></div>
+</div>
+</div>
+<section><h2>Carry the aspect across universes</h2>
+<p id="carry"></p>
+<div id="compare"></div>
+<details><summary>How the King / Queen transform works here</summary>
+<p>Jane Light → Jane Shadow supplies the same change for all four names. Reverse the arrow to return. Moving between names instead carries the current aspect across and looks up the new color and affinity. The vectors describe the relation. The four pairings are assigned in I-13.</p>
+<pre id="equation"></pre></details>
+</section>
+<section><div class="bar"><h2>The 55 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>The original 34 positions remain intact. One galaxy at 0x22 groups four universes at 0x23–0x26. Eight color entries at 0x27–0x2E and eight affinity entries at 0x2F–0x36 record both aspects separately.</p>
+<details><summary>Inspect all addresses</summary><pre id="ledger"></pre></details>
+<p>The seed root covers the seed pair and two simulated witness reports. The arithmetic and interpretations sit outside that root.</p>
+</section>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-55.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-55.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script>
+<script src="fibonacci-34.js"></script><script src="fibonacci-55.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),model=Fib55;
+function put(el,tag,txt,cls=''){
+  const n=document.createElement(tag);n.className=cls;n.textContent=txt;el.append(n);return n;
+}
+// Fixed spiral of stars, drawn once. Colors and labels come from the model.
+const stars=[];
+for(let k=0;k<1200;k++){
+  const r=320*Math.pow((k+.5)/1200,.76),a=r/51+(k%3)*2*Math.PI/3+Math.sin(17*k)*.47;
+  const x=280+r*Math.cos(a),y=220+.78*r*Math.sin(a)-.21*r*Math.cos(a);
+  stars.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(k%13?0.7:1.25)+'" opacity="'+(.15+k%7*.067)+'"/>');
+}
+$('space').innerHTML='<g fill="#b2c7ed">'+stars.join('')+'</g>';
+for(const id of ['x','y'])for(let i=0;i<16;i++)$(id).add(new Option(i,i));
+for(const op of Fib13.operants)$('op').add(new Option(op,op));
+let state=null,index=0,version=0,record=null;
+const signed=n=>n===null?'HOLD':n>0?'+'+n:String(n);
+function move(j){
+  if(!state)return;
+  const offset=model.transform(state,index-index%2,2*j,index);
+  index=offset.d;render();
+}
+function flip(){
+  if(!state)return;
+  index=model.transform(state,index%2,1-index%2,index).d;render();
+}
+const buttons=model.universes.map((u,j)=>{
+  const world=put($('map'),'button','','world'),compare=put($('compare'),'button','');
+  for(const b of [world,compare]){b.style.setProperty('--hue',u.rgb);b.onclick=()=>move(j);}
+  put(world,'span','','planet');put(world,'strong',u.name);put(world,'small',u.color+' · '+u.affinity);
+  return {world,compare};
+});
+const aspects=['Light','Shadow'].map((a,i)=>{
+  const btn=put($('aspects'),'button','','aspect');
+  btn.onclick=()=>{if(index%2!==i)flip();};return btn;
+});
+$('flip').onclick=flip;
+function render(){
+  if(!state)return;
+  const side=index%2,change=model.transform(state,side,1-side,index);
+  const {from:r,to:t}=change;
+  const selected=state.slots.find(s=>s.group==='Meaning'&&s.op===state.op);
+  $('formula').textContent=selected.text;
+  document.body.style.setProperty('--accent',r.rgb);
+  $('universe').textContent='Universe '+r.universe+'  /  '+r.aspect;
+  $('title').textContent=r.name+' · '+r.action;
+  $('tone').textContent=r.color+' + '+r.affinity;
+  $('reading').textContent=r.text;
+  $('flip').textContent='Switch to '+t.aspect;
+  $('result').textContent=r.aspect+' → '+t.aspect+'  ·  '+r.color+' + '+r.affinity+' stays fixed';
+  $('carry').textContent='Select another name to carry '+r.aspect+' ('+signed(r.value)+') into its color and affinity.';
+  $('equation').textContent=r.name+' '+r.aspect+' − Jane '+r.aspect+' + Jane '+t.aspect+' = '+t.name+' '+t.aspect+
+    '\nOffset  ['+change.offset.join(' ')+']\nColor  '+r.colorAddress+' → '+t.colorAddress+'   '+r.color+
+    '\nAffinity  '+r.affinityAddress+' → '+t.affinityAddress+'   '+r.affinity;
+  for(const [j,{world,compare}] of buttons.entries()){
+    const same=j===Math.floor(index/2),s=model.read(state,2*j+side);
+    world.setAttribute('aria-pressed',String(same));compare.className=same?'same':'';
+    compare.replaceChildren();put(compare,'b',s.name+' · '+s.affinity);put(compare,'small',s.action+'  '+signed(s.value));
+  }
+  for(const [i,btn] of aspects.entries()){
+    const v=model.read(state,index-side+i);
+    btn.setAttribute('aria-pressed',String(i===side));btn.replaceChildren();
+    put(btn,'small',v.aspect+' · '+v.semantic);put(btn,'b',signed(v.value));put(btn,'span',v.action);
+  }
+  $('ledger').textContent=state.slots.map(s=>s.address+'  '+s.group+'  '+s.label+'  '+(s.value===null?'HOLD':JSON.stringify(s.value))).join('\n');
+  record={state,selected:r,aspectTransform:change};$('save').disabled=state.status!=='READY';
+}
+async function load(){
+  const token=++version;state=null;record=null;$('save').disabled=true;$('formula').textContent='Checking origin';
+  try{
+    const s=await model.run(Number($('x').value),$('op').value,Number($('y').value));
+    if(token!==version)return;
+    if(!s.slots.length)throw Error(s.reason);
+    state=s;render();
+  }catch(e){
+    if(token!==version)return;
+    state=null;record=null;$('formula').textContent='HOLD · '+e.message;
+    for(const id of ['universe','title','tone','reading','result','equation','ledger','carry'])$(id).textContent='';
+    for(const btn of aspects)btn.replaceChildren();
+    for(const {compare} of buttons)compare.replaceChildren();
+  }
+}
+function example(x,op,y){$('x').value=x;$('op').value=op;$('y').value=y;return load();}
+for(const id of ['x','y','op'])$(id).onchange=load;
+$('sum').onclick=()=>example(5,'+',8);$('zero').onclick=()=>example(1,'-',1);$('pack').onclick=()=>example(1,'|',1);
+$('save').onclick=()=>{
+  if(!record||state.status!=='READY')return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  link.download='i13-55.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+example(5,'+',8);
+</script></body></html>
