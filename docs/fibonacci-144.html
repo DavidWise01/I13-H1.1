@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · Chromatic paths</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0e16;color:#f5f0e6;font:15px/1.55 system-ui,sans-serif;--line:#344050;--muted:#bac5d6;--mono:ui-monospace,monospace;--gold:#ffd39b;--paper:#f5f0e6}
+main{max-width:1120px;margin:auto;padding:24px 30px 50px}
+header,footer,.bar,.tools,.key,.result{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small,summary{font:600 12px/1.55 var(--mono);color:var(--muted);letter-spacing:.035em}
+header,footer,.tag{text-transform:uppercase}a{color:var(--paper);text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font:400 28px/1.15 Georgia,serif}h1{font-size:clamp(42px,5.5vw,64px);letter-spacing:-.04em}
+.hero{padding:28px 0 22px}.sum{font:28px Georgia,serif;color:var(--gold)}p{color:var(--muted);max-width:82ch;margin-top:7px}
+button{color:inherit;font:inherit;background:#161e2b;border:1px solid #49566a;border-radius:8px;cursor:pointer;padding:7px 11px}
+button:hover{border-color:white}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}.tools{justify-content:flex-start;gap:7px;font-size:13px}
+section,footer{border-top:1px solid var(--line);padding:20px 0}.tools button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#32271e}
+.lab{display:grid;grid-template-columns:1fr 1.05fr;gap:25px}
+.palette{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:18px 0 12px;align-content:start}
+.swatch{background:var(--tone);color:#121622;aspect-ratio:1;border:1px solid #ffffff33;position:relative;min-width:0;padding:0}
+.swatch[aria-pressed=true]{outline:2px solid var(--paper);outline-offset:3px}
+.swatch:focus-visible,.swatch:hover{box-shadow:inset 0 0 0 3px #151e2f}
+.swatch span{position:absolute;bottom:5px;left:8px;font:600 13px var(--mono)}
+.swatch b{position:absolute;top:4px;right:6px;font:700 16px var(--mono)}
+.key{justify-content:flex-start;gap:14px;font-size:14px;color:var(--muted);margin:10px 0 12px}
+.key i{display:inline-block;background:var(--tone);height:11px;width:11px;border-radius:50%;margin-right:6px}
+.detail{background:#111925;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+#parts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:15px 0 8px}
+.part{background:var(--tone);color:#111521;padding:14px 3px;text-align:center;font:600 14px var(--mono)}
+.part:first-child{border-radius:7px 0 0 7px}.part:last-child{border-radius:0 7px 7px 0}
+#weights{font:14px/1.6 var(--mono);color:var(--muted)}
+#final{color:var(--paper);font:21px var(--mono);display:flex;align-items:center;gap:10px}
+.chip{display:inline-block;background:var(--tone);width:32px;height:24px;border-radius:5px;vertical-align:middle}
+.result{border-block:1px solid var(--line);margin:16px 0 12px;padding:13px 0}
+.path{padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.path+.path{border-top:1px solid var(--line)}.path .code{font:15px var(--mono);display:flex;align-items:center;gap:7px}
+.path small{font-size:11px;letter-spacing:0}.path small:last-child{text-align:right}.changed{color:var(--gold)}
+#verdict{font-size:14px;color:var(--gold)}.summary{font-size:14px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+details{margin-top:14px}summary{color:var(--paper);cursor:pointer}pre{font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#save{font-size:14px}#alert{color:var(--gold)}[hidden]{display:none}
+@media(max-width:870px){main{padding:19px 15px}.lab,.notes{grid-template-columns:1fr;gap:20px}.palette{max-width:520px}.hero{padding:22px 0}.sum{font-size:22px}header,footer{font-size:10px}.detail{padding:15px}}
+@media(max-width:480px){.palette{gap:7px}.swatch span{left:4px;bottom:3px;font-size:11px}.swatch b{right:3px;top:1px;font-size:12px}.path{font-size:13px}.path .code{font-size:13px}.path small{font-size:10px}.chip{width:23px;height:20px}.tools button{padding:7px}.key{gap:8px;font-size:12px}.part{font-size:13px}.detail{padding:12px}.tools{gap:5px}h2{font-size:24px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-89.html">← 89 / Chromatics</a><span>I-13 Factory · Experiment 06</span></header>
+<div class="hero"><div class="bar"><h1>Chromatic paths</h1><span class="sum">89 + 55 = 144</span></div>
+<p>Two ways to combine the same colors can disagree by a single RGB step. Choose a swatch to see which mixing paths lead to it and where rounding changes the result.</p></div>
+<div id="alert" role="status">Reading the 89-position frame…</div>
+<div id="app" hidden>
+<section class="lab">
+<div>
+<div class="bar"><h2>35 compositions</h2><small>55 paths</small></div>
+<div id="key" class="key"></div>
+<div class="tools"><button id="all" aria-pressed="true">All 35</button><button id="split" aria-pressed="false">5 split results</button><button id="equal">Equal shares</button></div>
+<div id="palette" class="palette" role="group" aria-label="Compositions by base color"></div>
+<small>Number = paths &nbsp; · &nbsp; ≠ = paths disagree after early rounding</small>
+<p class="summary" id="count"></p>
+</div>
+<div class="detail" aria-live="polite">
+<div class="bar"><h2>Four equal shares</h2><small id="pathCount"></small></div>
+<div id="parts"></div><div id="weights"></div>
+<div class="result"><span>Round only at the end</span><div id="final"></div></div>
+<div class="bar"><span class="tag">Round each blend</span><small>Δ RGB vs final</small></div>
+<div id="paths"></div>
+<p id="verdict"></p>
+</div>
+</section>
+<section class="notes">
+<div><h2>Where 55 comes from</h2><p>Four base colors and six blends make ten inputs. Pair each input with itself once, then with every other input once. This gives 10 repeats and 45 distinct-input pairs.</p>
+<p>Each input fills half the mix. A pure color contributes two shares of itself. A blend contributes one share of each parent. Grouping paths by their four shares gives 35 compositions.</p></div>
+<div><h2>Why rounding matters</h2><p>Both methods average in linear light. The first keeps the original four contributions until the final conversion to 8-bit sRGB. The second reuses the rounded swatches from position 89 and averages them again.</p>
+<p>The displayed difference is the second result minus the first in red, green and blue. The colors can look identical on screen. Their channel values tell the difference.</p></div>
+</section>
+<section><div class="bar"><h2>All 144 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>Addresses 0x00–0x58 retain the original frame for 5 + 8. The new paths occupy 0x59–0x8F. Colors depend on the four universes and their blends, independently of arithmetic and polarity.</p>
+<details><summary>Inspect addresses and source pairs</summary><pre id="ledger"></pre></details>
+<p>The seed root covers the fixed seed pair and two simulated reports only.</p>
+</section></div>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-144.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-144.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function put(parent,tag,text='',cls='',tone){
+  const n=document.createElement(tag);n.textContent=text;n.className=cls;
+  if(tone)n.style.setProperty('--tone',tone);
+  parent.append(n);return n;
+}
+const split=g=>new Set(g.map(r=>r.staged)).size>1;
+function init(state){
+  if(state.status!=='READY')throw Error(state.reason||'Missing frame');
+  const inputs=Fib144.palette(state),base=inputs.slice(0,4);
+  const {classes,summary}=Fib144.analyze(state);
+  const shares=r=>r.shares.map((n,i)=>n?base[i].label+' '+n*25+'%':'').filter(Boolean).join(' · ');
+  const equal=classes.find(g=>g.length===3);
+  const names=new Map(inputs.map(i=>[i.address,i.label]));
+  let selected=classes.find(split);
+  for(const b of base){
+    const key=put($('key'),'span');put(key,'i','','',b.rgb);key.append(b.name+' / '+b.label);
+  }
+  $('count').textContent=summary.finalColors+' colors with final rounding. '+summary.stagedColors+
+    ' with early rounding. '+summary.changed+' of '+summary.paths+' paths change by at most '+summary.maxChannelChange+' step per channel.';
+  const cells=classes.map(g=>{
+    const row=g[0],btn=put($('palette'),'button','','swatch',row.value);
+    btn.title=shares(row)+' · '+row.value+(split(g)?' · Split':'');
+    btn.setAttribute('aria-label',btn.title);
+    put(btn,'span',g.length);if(split(g))put(btn,'b','≠');
+    btn.onclick=()=>show(g);return btn;
+  });
+  function show(g){
+    selected=g;
+    cells.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(classes[i]===g)));
+    const r=g[0];$('pathCount').textContent=g.length+(g.length===1?' path':' paths');
+    $('parts').replaceChildren();
+    r.shares.forEach((n,i)=>{for(let j=0;j<n;j++)put($('parts'),'div',base[i].label,'part',base[i].rgb);});
+    $('weights').textContent=shares(r);
+    $('final').replaceChildren();put($('final'),'i','','chip',r.value);$('final').append(r.value);
+    $('paths').replaceChildren();
+    for(const p of g){
+      const line=put($('paths'),'div','','path');
+      put(line,'div',p.source.map(a=>names.get(a)).join('  +  '));
+      const code=put(line,'div','','code');put(code,'i','','chip',p.staged);code.append(p.staged);
+      put(line,'small',p.address+' ← '+p.source.join(' + '));
+      put(line,'small','['+p.delta.map(v=>v>0?'+'+v:v).join(', ')+']',p.value!==p.staged?'changed':'');
+    }
+    $('verdict').textContent=split(g)?'Same shares, different rounded colors. The grouping matters here.':
+      (g.length===1?'Only one path reaches these shares.':'All paths agree after early rounding.')+
+      (r.value!==r.staged?' Early rounding still shifts the final color.':' Both methods agree.');
+  }
+  function filter(only){
+    $('all').setAttribute('aria-pressed',String(!only));$('split').setAttribute('aria-pressed',String(only));
+    cells.forEach((btn,i)=>btn.hidden=only&&!split(classes[i]));
+    if(only&&!split(selected))show(classes.find(split));
+  }
+  $('all').onclick=()=>filter(false);$('split').onclick=()=>filter(true);
+  $('equal').onclick=()=>{filter(false);show(equal);};
+  $('ledger').textContent=state.slots.map(r=>r.address+'  '+r.group+'  '+r.label+'  '+JSON.stringify(r.value)+
+    (r.staged?'  '+r.staged+' ← '+r.source.join(' + '):'')).join('\n');
+  $('save').disabled=false;
+  $('save').onclick=()=>{
+    const record={state,inputs,summary,selected:selected.map(r=>r.address),shareOrder:base.map(b=>b.name),
+      methods:{value:'Linear-light average of four base shares, encoded once',staged:'Linear-light average of two 8-bit inputs',delta:'Staged minus final-only RGB'}};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+    a.download='i13-144.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  show(selected);$('alert').hidden=true;$('app').hidden=false;
+}
+Fib144.run(5,'+',8).then(init).catch(e=>{$('alert').textContent='HOLD · '+e.message;});
+</script></body></html>
