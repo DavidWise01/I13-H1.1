@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-13 Factory · Patricia and unequal blends</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6f1e8;--quiet:#b9c2d3;--line:#374057;--violet:#d1aaff;--green:#89e6bb;--mono:ui-monospace,monospace}
+body{background:#0a0e16;color:var(--paper);font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,footer,.flex,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small{font:600 12px/1.5 var(--mono);letter-spacing:.045em;color:var(--quiet)}
+header,footer,.tag{text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 28px/1.14 Georgia,serif}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.04em;margin:28px 0 12px}
+h1 span{color:var(--violet)}h3{font-size:22px}
+p{color:var(--quiet);max-width:80ch;margin:8px 0 14px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sum{color:var(--violet);font:24px Georgia,serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:22px 0}
+article{padding:20px;border:1px solid var(--line);background:#111925;border-radius:16px;min-width:0}
+button,select{cursor:pointer;font:inherit;font-size:14px;color:inherit;border:1px solid #53617e;border-radius:8px;background:#192335;padding:9px 10px}
+button:hover,select:hover{border-color:var(--paper)}
+button[aria-pressed=true]{background:#33244a;border-color:var(--violet);color:#ebd9ff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:2px}
+select{display:block;max-width:100%;width:100%;margin-top:4px}
+nav{justify-content:flex-start;gap:6px;margin:15px 0}
+nav button{flex:auto}
+.examples button{font:13px var(--mono);display:flex;align-items:center;justify-content:center;gap:6px}
+i{display:inline-block;background:var(--tone);width:13px;height:13px;border-radius:50%}
+.strip,.history,.controls{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip button{padding:6px 1px;font-size:13px}
+.strip span{display:block;height:42px;border-radius:4px;background:var(--tone);margin:6px}
+.strip small{font-size:11px;color:inherit}
+.strip button[aria-pressed=false] span{background:repeating-linear-gradient(135deg,#20293a 0 4px,#323a50 4px 6px)}
+#answer{margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}
+#count{color:var(--green);font-size:26px}#bit{color:var(--violet);font:14px var(--mono)}
+#list{max-height:270px;overflow:auto;margin-top:10px}
+.history b{background:var(--tone);padding:9px 0;border-radius:5px;color:#111824;text-align:center;font-size:14px}
+.history b:nth-child(2){margin-right:5px}
+.note{font-size:13px;color:var(--quiet);margin:4px 0 12px}
+details{padding:12px 0;border-top:1px solid var(--line);margin-top:10px}summary{cursor:pointer;color:var(--violet)}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;align-items:end;font-size:13px}
+.controls .wide{grid-column:span 2}
+figure{margin:16px 0 6px}
+figure div{display:flex;align-items:center;gap:12px}
+strong{font:400 36px Georgia,serif;color:var(--green)}
+.track{height:10px;background:#664471;border-radius:6px;overflow:hidden;margin:8px 0}
+.track span{height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--quiet)}
+th:first-child,td:first-child{text-align:left}
+.selected{color:var(--green);background:#15302e}
+td.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.insight{background:#211d33;padding:14px;border-left:3px solid var(--violet);margin:18px 0 0}
+.insight p{margin-bottom:0;font-size:14px}
+footer{padding:20px 0;border-top:1px solid var(--line);margin-top:12px}
+[hidden]{display:none}
+@media(max-width:850px){.grid,.hero{grid-template-columns:1fr}.hero{gap:0;padding-bottom:16px}main{padding:16px 14px}article{padding:15px}header,footer{font-size:10px}.sum{font-size:21px}}
+@media(max-width:490px){.strip button,.history b,button,select,table{font-size:12px}.strip small{font-size:10px}.examples button{font-size:11px;padding:9px 3px}nav{gap:4px}nav button{padding:10px 5px}.strip,.history{gap:4px}article{padding:12px}th,td{padding:9px 2px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-610.html">← 610 / Root</a><span>I-13 Factory · Experiment 10</span></header>
+<div class="hero"><div><h1><span>Patricia</span> · Unequal blends</h1>
+<p>Patricia changes how much each color contributes. Can TOPH recover the original order if Icarium remembers just one thing about the final blend?</p></div>
+<div class="sum">610 + 377 = 987</div></div>
+<p id="status" role="status">Comparing 6,912 cases…</p>
+<div id="app" hidden>
+<div class="grid">
+<article>
+<h2>Trace a color</h2>
+<p>Each of these colors has two histories with identical readings. Pick one, then give Icarium one bit of memory.</p>
+<nav class="examples" id="examples" aria-label="Ambiguous examples"></nav>
+<div class="tag">RGB readings · select how many to keep</div>
+<div class="strip" id="readings"></div>
+<nav id="modes" aria-label="Weight information"><button>No weights</button><button>Remember one bit</button><button>All weights</button></nav>
+<div id="answer" aria-live="polite"><div class="flex"><h3 id="count"></h3><span id="bit"></span></div>
+<div class="note">Pair A on the left · Pair B on the right</div><div id="list"></div></div>
+<details><summary>Change the simulated blend</summary>
+<p>Each ratio gives the left and right shares. The final ratio mixes A with B. TOPH receives only the selected readings and weight information.</p>
+<div class="controls"><label class="wide">Input sequence<select id="seq"></select></label><label>Rounding<select id="round"><option value="final">At end</option><option value="staged">Each blend</option></select></label>
+<label>Pair A<select id="a"></select></label><label>Pair B<select id="b"></select></label><label>Final A / B<select id="end"></select></label></div>
+<div class="flex"><button id="equal">Equal weights</button><button id="other">Other history</button></div>
+<p id="truth"></p></details>
+</article>
+<article>
+<h2>Across all 27 recipes</h2>
+<p>Each recipe mixes 256 ordered sequences. A case counts as unique only if both rounding methods recover the same single sequence.</p>
+<figure><div><strong id="score"></strong><span>of 6,912 unique</span></div><div class="track"><span id="bar"></span></div>
+<figcaption id="caption" class="note"></figcaption></figure>
+<table><thead><tr><th>Readings</th><th>Hidden</th><th>One bit</th><th>All weights</th></tr></thead><tbody id="table"></tbody></table>
+<div class="insight"><h3>What does the bit mean?</h3>
+<p>Did A contribute more than B at the last blend? Icarium stores 1 for 8:5 and 0 for 1:1 or 5:8. This separates all three pairs of competing histories when all four readings survive.</p></div>
+</article>
+</div>
+<details><summary>Why two different histories produce #B9B0E1</summary>
+<p>Pair A contains Icarium twice. Pair B begins with Patricia. If B ends with Patricia and the final ratio is 8:5, Patricia supplies 5/13 of the total. If B ends with Icarium at 8:5 and the final ratio is 5:8, Patricia supplies (8/13)².</p>
+<p>Those fractions differ by just 1/169. At eight bits per channel both give #B9B0E1. The final weighting points in opposite directions, so a single recorded comparison distinguishes them.</p></details>
+<details><summary>Method and all 987 positions</summary>
+<p>Each of the three blends independently uses 5:8, 1:1 or 8:5. Linear-light mixing uses the four fixed I-13 colors. We round to eight-bit sRGB at the end or after each blend. The lookup accepts either method and uses exact readings. Repeated recipes yielding the same ordered roots count as one possible history.</p>
+<p>These are simulated orders. No measurement noise is added. The model cannot distinguish light from shadow or guarantee recovery for arbitrary ratios. The first 610 positions stay intact. The next 377 hold 256 sequences, 27 recipes, 81 recovery records, 12 totals and one summary.</p>
+<button id="save">Save 987 positions as JSON ↓</button></details>
+</div>
+<footer><span>David Lee Wise / Root0</span><a href="fibonacci-987.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-987.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script><script src="fibonacci-610.js"></script>
+<script src="fibonacci-987.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),f=Fib987;
+const labels=['Final','A blend','First A','First B'],modes=['hidden','bit','known'];
+const fmt=n=>n.toLocaleString('en-US');
+function init(s){
+  const slots=s.slots,seq=i=>slots[610+i],recipe=r=>slots[866+r].value;
+  const names=i=>seq(i).leaves.map(x=>slots[Number(x)].label);
+  const ties=slots[986].value.ties;
+  let n=4,mode='hidden';
+  function select(i,r){
+    $('seq').value=i;
+    ['a','b','end'].forEach((id,j)=>$(id).value=f.ratios.indexOf(recipe(r)[j]));
+    draw();
+  }
+  function preset(t){
+    mode='hidden';n=4;$('round').value='final';
+    const match=f.lookup(s,{mode,info:null,readings:t.readings})[0];
+    select(match.sequence,match.recipes[0]);
+  }
+  for(const t of ties){
+    const b=document.createElement('button');
+    b.innerHTML='<i style="--tone:'+t.readings[0]+'"></i>'+t.readings[0];
+    b.onclick=()=>preset(t);$('examples').append(b);
+  }
+  for(let i=0;i<256;i++)$('seq').add(new Option(names(i).join(' · '),i));
+  for(const id of ['a','b','end'])f.ratios.forEach((name,i)=>$(id).add(new Option(name,i)));
+  for(const el of document.querySelectorAll('select'))el.onchange=draw;
+  Array.from($('modes').children).forEach((b,j)=>b.onclick=()=>{mode=modes[j];draw();});
+  labels.forEach((label,j)=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-label','Keep '+(j+1)+' readings through '+label);
+    b.onclick=()=>{n=j+1;draw();};$('readings').append(b);
+  });
+  $('equal').onclick=()=>select(+$('seq').value,13);
+  function draw(){
+    const i=+$('seq').value,r=9*$('a').value+3*$('b').value+Number($('end').value);
+    const query=f.observe(s,i,r,n,mode,$('round').value),results=f.lookup(s,query);
+    Array.from($('examples').children).forEach((b,j)=>b.setAttribute('aria-pressed',query.readings[0]===ties[j].readings[0]));
+    Array.from($('readings').children).forEach((b,j)=>{
+      b.setAttribute('aria-pressed',j<n);
+      b.innerHTML=labels[j]+'<span style="--tone:'+(query.readings[j]||'transparent')+'"></span><small>'+(query.readings[j]||'hidden')+'</small>';
+    });
+    Array.from($('modes').children).forEach((b,j)=>b.setAttribute('aria-pressed',mode===modes[j]));
+    $('count').textContent=results.length+(results.length===1?' possible history':' possible histories');
+    $('bit').textContent=mode==='bit'?(query.info?'1 · A > B':'0 · A ≤ B'):mode==='known'?recipe(r).join(' · '):'Weights hidden';
+    $('list').innerHTML=results.map(({sequence:k,recipes})=>{
+      const finals=[...new Set(recipes.map(x=>recipe(x)[2]))];
+      return '<div class="history">'+names(k).map((name,j)=>'<b style="--tone:'+seq(k).value[j]+'">'+name+'</b>').join('')+'</div>'+
+        '<div class="note">Final A / B · '+finals.join(' or ')+' · '+recipes.length+(recipes.length===1?' recipe':' recipes')+'</div>';
+    }).join('');
+    $('list').scrollTop=0;
+    const alt=results.find(x=>x.sequence!==i);
+    $('other').disabled=!alt;
+    $('other').onclick=()=>{
+      if(!alt)return;
+      const k=alt.sequence,t=alt.recipes[0];
+      $('round').value=JSON.stringify(f.observe(s,k,t,n,mode).readings)===JSON.stringify(query.readings)?'final':'staged';
+      select(k,t);
+    };
+    $('truth').textContent='Simulated input · '+names(i).join(' → ')+'. Weights · '+recipe(r).join(' / ')+'.';
+    const stats=(m,j)=>slots[974+f.modes.indexOf(m)*4+j].value;
+    const {unique,guaranteed}=stats(mode,n-1);
+    $('score').textContent=fmt(unique);
+    $('bar').style.width=(100*unique/6912)+'%';
+    $('caption').textContent=fmt(6912-unique)+' ambiguous cases. '+guaranteed+' of 256 sequences are unique under every recipe.';
+    $('table').innerHTML=labels.map((name,j)=>'<tr class="'+(j===n-1?'selected':'')+'"><th>'+(j?'+ ':'')+name+'</th>'+
+      modes.map(m=>'<td class="'+(mode===m&&j===n-1?'active':'')+'">'+fmt(stats(m,j).unique)+'</td>').join('')+'</tr>').join('');
+  }
+  $('save').onclick=()=>{
+    const a=document.createElement('a');a.download='i13-987.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  preset(ties[0]);$('app').hidden=false;$('status').hidden=true;
+}
+f.run(5,'+',8).then(init).catch(e=>{$('status').textContent='HOLD · '+e.message;});
+</script></body></html>
