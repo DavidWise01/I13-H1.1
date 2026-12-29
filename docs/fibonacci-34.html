@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · The King / Queen transform</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1119;color:#f8f3e8;font:15px/1.5 system-ui,sans-serif;--dim:#bac3d0;--gold:#ffcc89;--l:#89ead6;--s:#d0b4ff;--line:#344051;--mono:ui-monospace,monospace}
+main{max-width:1060px;margin:auto;padding:24px 30px 48px}
+header,footer,.bar,.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer,small,output,.tag{font:600 12px/1.5 var(--mono);letter-spacing:.05em;color:var(--dim)}
+header,footer,.tag{text-transform:uppercase}a{color:var(--l);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 28px/1.1 Georgia,serif}
+h1{font-size:clamp(36px,5.5vw,58px);letter-spacing:-.035em}h3{font-size:23px}
+p{color:var(--dim);margin-top:8px;max-width:82ch}.hero{margin:34px 0 24px}
+.gold,output{color:var(--gold)}.sum{font:30px Georgia,serif}
+section,footer{border-top:1px solid var(--line);padding:20px 0}
+button,select{background:#19212e;color:inherit;border:1px solid #49566a;font:inherit;cursor:pointer;padding:7px 10px;border-radius:7px}
+button:hover,select:hover{border-color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}.tools{justify-content:flex-start;gap:8px;font-size:14px}
+#ops{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 0}
+#ops button{text-align:left;display:grid;gap:4px;min-width:0}#ops b{font:15px var(--mono);overflow-wrap:anywhere}
+button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#34291e}
+#grid{display:grid;grid-template-columns:1fr 36px 1fr;gap:10px;align-items:center;margin:14px 0}
+.term{padding:13px 16px;background:#102627;border:1px solid #275553;border-radius:10px;color:var(--l);min-width:0}
+.term.shadow{background:#231e34;border-color:#514169;color:var(--s)}
+.term:last-child{border-color:var(--gold)}.arrow{text-align:center;font:28px Georgia;color:var(--gold)}
+.term b{font:500 22px var(--mono);overflow-wrap:anywhere}.term small{font-weight:400;letter-spacing:0}.term div+div{margin-top:6px}
+#relation{font:16px/1.6 var(--mono);color:var(--gold)}#effect{margin-top:3px}
+details{color:var(--dim);margin-top:13px;font-size:14px}summary{cursor:pointer;color:var(--l)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono)}
+.row{display:grid;grid-template-columns:1fr 1.45fr 1.45fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row div{min-width:0;overflow-wrap:anywhere}.row p{font-size:14px;margin-top:4px}
+.row a{font-size:13px;color:var(--dim)}.row strong{display:block;color:var(--l)}.row div:last-child strong{color:var(--s)}
+.row small{font-weight:400;letter-spacing:0}.row h3{margin-bottom:4px}
+@media(max-width:760px){main{padding:18px 15px}.sum{font-size:22px}#ops{grid-template-columns:repeat(3,1fr);gap:6px}#ops button{padding:7px}#ops small{font-size:10px}#ops b{font-size:13px}#grid{grid-template-columns:minmax(0,1fr) 19px minmax(0,1fr);gap:6px;align-items:stretch}.term{padding:9px}.term h3{font-size:20px}.term b{font-size:17px}.term small{font-size:11px}.term .bar{gap:3px}.arrow{align-self:center;font-size:20px}.row{grid-template-columns:1fr 1fr;gap:9px}.row div:first-child{grid-column:1/-1}.row h3{display:inline;margin-right:12px}header,footer{font-size:10px}h2{font-size:25px}.hero{margin-top:24px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-21.html">← 21 / Positions</a><span>I-13 Factory · Experiment 03</span></header>
+<div class="hero">
+<div class="bar"><h1>The King / Queen transform</h1><span class="sum gold">21 + 13 = 34</span></div>
+<p>What changes when a relationship moves from one pair to another? Choose a calculation, then carry the same change from one operator to the next.</p>
+</div>
+<section>
+<div class="bar"><h2>Five operants</h2>
+<div class="tools"><label>x <select id="x"></select></label><label>y <select id="y"></select></label>
+<button id="swap">Swap inputs</button><button id="zero">1 − 1</button><button id="pack">1 | 1</button><button id="reset">5 + 8</button></div></div>
+<div id="ops" role="group" aria-label="Choose an operant"></div>
+</section>
+<section>
+<div class="bar"><h2>Transfer the relation</h2><output id="status" aria-live="polite">Loading</output></div>
+<p>The <a href="https://aclanthology.org/N13-1090/">word vector example</a> uses king − man + woman ≈ queen. Here each name has a fixed coordinate and Light or Shadow has its own bit. The calculation is exact by design.</p>
+<div class="tools" style="margin-top:15px">
+<label>From <select id="from"></select></label><label>Apply to <select id="to"></select></label>
+<button id="reverse">Reverse direction</button><button id="axis">Change identity instead</button>
+</div>
+<div id="grid"></div><div aria-live="polite"><div id="relation"></div><p id="effect"></p></div>
+<details><summary>Inspect the coordinates</summary>
+<p>In order, the coordinates are Jane, Icarium, Patricia, TOPH and Shadow. The first four select one name. The last is 0 for Light and 1 for Shadow. Subtract A from B and add the offset to C. Only an exact vocabulary match returns D.</p>
+<pre id="vectors"></pre>
+<p>The signed value travels with the selected reading. It is independent of the vector calculation. King and Queen name the analogy. They occupy no addresses and carry no authority.</p></details>
+</section>
+<section>
+<h2>Four names, eight readings</h2>
+<p>The source links explain the inspirations. The actions below are I-13 interpretations. Each describes one view of the current calculation. No memory persists between runs.</p>
+<div id="rows"></div>
+</section>
+<section>
+<div class="bar"><h2>All 34 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>Positions 0x00–0x14 retain the earlier frame. Five meanings follow at 0x15–0x19 and eight readings at 0x1A–0x21. Each new position points to its original address.</p>
+<details><summary>Inspect addresses and values</summary><pre id="ledger"></pre></details>
+<p>Two simulated witnesses report the fixed seed pair. The root covers those three records only. A division by zero holds the selected calculation.</p>
+</section>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-34.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-34.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const refs=[
+  ['Ender’s Saga · Connection','https://www.supersummary.com/speaker-for-the-dead/chapters-9-12-summary/'],
+  ['Malazan · Memory','https://reactormag.com/malazan-re-read-of-the-fallen-deadhouse-gates-chapters-16-and-17/'],
+  ['Split · Taking the light','https://www.moviefone.com/news/how-james-mcavoy-survived-and-thrived-in-high-heels-in-split/'],
+  ['Avatar · Seismic sense','https://www.youtube.com/watch?v=RUwWb9A6kPA']
+];
+const put=(el,tag,text,cls='')=>{
+  const e=document.createElement(tag);e.textContent=text;e.className=cls;el.append(e);return e;
+};
+const signed=v=>v===null?'HOLD':v>0?'+'+v:String(v);
+const vec=v=>'['+v.join(' ')+']';
+let frame=null,op='+',reversed=false,identity=false,seq=0,record=null;
+for(const key of ['x','y','from','to']){
+  const choices=key.length===1?Array.from({length:16},(_,n)=>n):Fib13.names;
+  choices.forEach((v,i)=>$(key).add(new Option(v,i)));
+  $(key).onchange=key.length===1?load:draw;
+}
+function draw(){
+  if(!frame)return;
+  const state=Fib34.read(frame,op),slots=state.slots;
+  if(!slots.length)throw Error(state.reason);
+  const source=2*Number($('from').value),dest=2*Number($('to').value),side=Number(reversed);
+  const a=source+side,b=identity?dest+side:source+1-side,c=identity?source+1-side:dest+side;
+  const rel=Fib34.analogy(state,a,b,c),[A,B,C,D]=rel.terms;
+  record={state,relation:rel};
+  $('save').disabled=state.status!=='READY';
+  $('status').textContent=state.reason||slots[21+Fib13.operants.indexOf(op)].text;
+  $('axis').textContent=identity?'Change aspect instead':'Change identity instead';
+  for(const [i,s] of slots.slice(21,26).entries()){
+    const btn=$('ops').children[i];
+    btn.setAttribute('aria-pressed',String(s.op===op));btn.title=s.action;
+    btn.replaceChildren();put(btn,'small',s.address+' · '+s.label);put(btn,'b',s.text.split(' · ')[0]);
+  }
+  const grid=$('grid');grid.replaceChildren();
+  rel.terms.forEach((s,i)=>{
+    if(i%2)put(grid,'div','→','arrow');
+    const card=put(grid,'div','','term'+(s.vector[4]?' shadow':''));
+    let line=put(card,'div','','bar');
+    put(line,'small','ABCD'[i]+' / '+s.address);put(line,'small',s.action);
+    line=put(card,'div','','bar');put(line,'h3',s.label);put(line,'b',signed(s.value));
+  });
+  $('relation').textContent=C.label+' − '+A.label+' + '+B.label+' = '+D.label;
+  $('effect').textContent=state.reason?'The relationship remains defined. This calculation has no numeric result.':
+    (identity?(source===dest?'Both names are the same, so the offset is zero. ':'The name changes while the aspect stays fixed. '):'The name stays fixed while the aspect changes. ')+D.text;
+  $('vectors').textContent=rel.terms.map((t,i)=>'ABCD'[i]+'  '+vec(t.vector)+'  '+t.label).join('\n')+
+    '\n\nB − A      '+vec(rel.offset)+'\nC + (B − A) '+vec(rel.target);
+  const rows=$('rows');rows.replaceChildren();
+  refs.forEach(([title,url],i)=>{
+    const row=put(rows,'div','','row'),name=put(row,'div','');
+    put(name,'h3',Fib13.names[i]);put(name,'a',title).href=url;
+    for(const s of slots.slice(26+i*2,28+i*2)){
+      const cell=put(row,'div','');put(cell,'small',s.address+' · '+s.label.split(' ')[1]);
+      put(cell,'strong',s.action+'  '+signed(s.value));put(cell,'p',s.text);
+    }
+  });
+  $('ledger').textContent=slots.map(s=>s.address+'  '+(s.source?'← '+s.source:'      ')+'  '+s.label+'  '+(s.value===null?'HOLD':JSON.stringify(s.value))).join('\n');
+}
+async function load(){
+  const version=++seq;frame=null;record=null;$('save').disabled=true;$('status').textContent='Checking seed';
+  for(const id of ['rows','grid','ledger','relation','vectors','effect'])$(id).replaceChildren();
+  for(const btn of $('ops').children)btn.textContent='…';
+  try{
+    const fresh=await Fib21.frame(Number($('x').value),Number($('y').value));
+    if(version!==seq)return;
+    if(fresh.status!=='LOCKED')throw Error(fresh.reason);
+    frame=fresh;draw();
+  }catch(e){if(version===seq){frame=null;record=null;$('save').disabled=true;$('status').textContent='HOLD · '+e.message;}}
+}
+function example(x,y,operation){$('x').value=x;$('y').value=y;op=operation;return load();}
+for(const sym of Fib13.operants){
+  const btn=put($('ops'),'button',sym);btn.onclick=()=>{op=sym;draw();};
+}
+$('swap').onclick=()=>example($('y').value,$('x').value,op);
+$('zero').onclick=()=>example(1,1,'-');$('pack').onclick=()=>example(1,1,'|');
+$('reset').onclick=()=>example(5,8,'+');
+$('reverse').onclick=()=>{
+  if(identity)[$('from').value,$('to').value]=[$('to').value,$('from').value];
+  else reversed=!reversed;
+  draw();
+};
+$('axis').onclick=()=>{identity=!identity;draw();};
+$('save').onclick=()=>{
+  if(!record||record.state.status!=='READY')return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  link.download='i13-34.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('from').value=0;$('to').value=2;example(5,8,'+');
+</script></body></html>
