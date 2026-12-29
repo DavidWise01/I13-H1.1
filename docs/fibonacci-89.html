@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · Chromatics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d15;color:#f6f0e5;font:15px/1.5 system-ui,sans-serif;--muted:#b4c0d1;--line:#354050;--ink:#f6f0e5;--mono:ui-monospace,monospace;--mix:#cac080}
+main{max-width:1080px;margin:auto;padding:26px 30px 40px}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,summary,small{font:600 12px/1.55 var(--mono);color:var(--muted);letter-spacing:.05em}
+header,footer,.tag{text-transform:uppercase}a{color:var(--ink);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 27px/1.15 Georgia,serif}h1{font-size:clamp(43px,6vw,66px);letter-spacing:-.04em}
+.hero{padding:28px 0 21px}.sum{font:28px Georgia,serif;color:var(--mix)}p{color:var(--muted);margin-top:7px;max-width:80ch}
+button,select{color:var(--ink);font:inherit;background:#141c29;border:1px solid #455164;padding:8px 11px;border-radius:8px;cursor:pointer;min-width:0;max-width:100%}
+button:hover,select:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+.tools{justify-content:flex-start;font-size:14px;gap:8px}select{padding:6px 8px}button:disabled{opacity:.45;cursor:default}
+section,footer{border-top:1px solid var(--line);padding:18px 0}output{font:15px var(--mono);color:var(--mix)}
+.stage{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#101622}
+figure{margin:0;padding:25px 15px;text-align:center;display:grid;align-content:center;gap:10px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--mix) 13%,#090e17),#090e17 74%)}
+.discs{position:relative;width:min(100%,330px);aspect-ratio:1.6;margin:5px auto}
+.disc{position:absolute;top:0;bottom:0;width:62.5%;border-radius:50%;display:grid;align-items:center;color:#111725;font:600 35px var(--mono)}
+.left{left:0;background:var(--a);padding-right:25%}.right{right:0;background:var(--b);padding-left:25%}
+.lens{left:0;background:var(--mix);clip-path:circle(50% at 110% 50%)}
+#pairTitle{font:30px Georgia,serif;color:var(--mix)}
+.controls{padding:23px;align-self:center}.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:10px 0 18px}
+.pick label{color:var(--tone);grid-column:1/-1}.pick select{width:100%}.pick small{grid-column:1/-1;letter-spacing:0}
+#swap{font-size:14px}.tag strong{color:var(--mix)}
+#palette{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.swatch{padding:7px;text-align:left;display:grid;gap:4px;font-size:14px}.chip{height:35px;border-radius:4px;background:var(--sw)}.swatch[aria-pressed=true]{border-color:var(--sw);box-shadow:inset 0 0 0 1px var(--sw)}
+.panels{display:grid;grid-template-columns:0.88fr 1.12fr;gap:14px;margin-top:17px}
+article{min-width:0;border:1px solid var(--line);background:#101622;border-radius:13px;padding:18px}article h3{margin:5px 0 12px;font-size:24px}
+article p,details p{font-size:14px}#product,.route{background:#090e17;padding:13px;border-radius:8px;font:16px/1.5 var(--mono)}
+.route{display:flex;gap:9px;align-items:center;margin-top:8px;justify-content:space-between}.route strong,#product{color:var(--mix)}.route small{letter-spacing:0}#basis{font:14px var(--mono)}
+details{margin-top:14px}summary{cursor:pointer;color:var(--ink)}pre{font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#save{font-size:14px}footer{margin-top:5px}
+@media(max-width:850px){.stage,.panels{grid-template-columns:1fr}#palette{grid-template-columns:repeat(3,1fr)}.controls{padding:13px 18px 16px}figure{padding:17px 13px}.discs{max-width:260px}.pick{margin:6px 0 12px}main{padding:18px 14px}.hero{padding:22px 0 16px}.sum{font-size:23px}.tools{font-size:13px;gap:5px}.tools button{padding:7px}header,footer{font-size:10px}}
+@media(max-width:430px){.swatch{font-size:12px}#palette{gap:5px}.swatch small{font-size:11px}.route{font-size:14px}.pick{font-size:14px}.controls,article{padding:12px}#product{font-size:14px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-55.html">← 55 / Somatics</a><span>I-13 Factory · Experiment 05</span></header>
+<div class="hero"><div class="bar"><h1>Chromatics</h1><span class="sum">55 + 28 + 6 = 89</span></div>
+<p>Choose two operators. Flip one aspect to change the signs, then compare the blend and the two orders of rotation.</p></div>
+<section class="bar">
+<div class="tools"><label>x <select id="x"></select></label><select id="op" aria-label="Operant"></select><label>y <select id="y"></select></label>
+<button id="sum">5 + 8</button><button id="zero">1 − 1</button><button id="pack">1 | 1</button></div>
+<output id="formula" aria-live="polite">Checking origin</output>
+</section>
+<div class="stage">
+<figure aria-label="Visible color blend">
+<div class="tag" id="mixLabel"></div>
+<div class="discs" aria-hidden="true"><div class="disc left" id="left"></div><div class="disc right" id="right"></div><div class="disc lens"></div></div>
+<figcaption><div id="pairTitle"></div><small id="mixValue"></small></figcaption>
+</figure>
+<div class="controls">
+<div class="bar"><h2>Operator pair</h2><small id="pairId"></small></div>
+<div class="pick" id="pickA"><label for="a" class="tag" id="nameA">Operator A</label><select id="a"></select><button id="flipA">Flip A</button><small id="noteA"></small></div>
+<div class="pick" id="pickB"><label for="b" class="tag" id="nameB">Operator B</label><select id="b"></select><button id="flipB">Flip B</button><small id="noteB"></small></div>
+<button id="swap">Swap A and B</button>
+<p id="hint"></p>
+</div></div>
+<section>
+<h2>Six blends</h2><p>Each lens shows an equal mix in linear light, converted back to sRGB. Choose a blend to keep both aspect signs and change the names.</p>
+<div id="palette"></div>
+</section>
+<section>
+<h2>Two physics analogies</h2>
+<p>I-13 borrows a sign rule and an example of order dependence. The four screen colors are a visual vocabulary. These calculations describe no particle dynamics.</p>
+<div class="panels">
+<article>
+<div class="tag">QED · Electromagnetism</div><h3>Do the signs match?</h3>
+<div id="product" aria-live="polite"></div>
+<p>Light carries +1 and Shadow carries −1, even when the arithmetic result is zero. Swapping the two signs leaves the product unchanged.</p>
+<p>In electrostatics like charges repel and unlike charges attract. This rule illustrates one feature of electromagnetism. A full quantum electrodynamics calculation would require a physical system.</p>
+<details><summary>Physics reference</summary><p><a href="https://openstax.org/books/physics/pages/18-1-electrical-charges-conservation-of-charge-and-transfer-of-charge">OpenStax · Electric charge</a></p></details>
+</article>
+<article>
+<div class="bar"><span class="tag">QCD · Color charge</span><label>Start <select id="basis"><option value="1">e₁</option><option value="2">e₂</option><option value="3">e₃</option></select></label></div>
+<h3>Does order matter?</h3>
+<div class="route" id="ab"></div><div class="route" id="ba"></div>
+<p id="outcome" aria-live="polite"></p>
+<p>Quantum chromodynamics uses three abstract color components. Here A and B control two quarter turns in that space. Their signs set the direction. The components are independent of visible color.</p>
+<details><summary>Inspect the SU(3) example</summary>
+<pre id="math"></pre>
+<p>Each real matrix preserves lengths and has determinant +1, so it also belongs to SU(3). The paths show the order of application from left to right. These two rotations illustrate noncommutation.</p>
+<p><a href="https://pdg.lbl.gov/2023/reviews/rpp2023-rev-qcd.pdf">Particle Data Group · Quantum Chromodynamics</a></p></details>
+</article>
+</div>
+</section>
+<section>
+<div class="bar"><h2>All 89 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>The original 55 positions stay in place. Eight operators form 28 unordered pairs at 0x37–0x52. Four pairs share a name and keep its color. The other 24 use six blends at 0x53–0x58.</p>
+<details><summary>Inspect the address map</summary><pre id="ledger"></pre></details>
+<p>The fixed seed pair and two simulated reports are the only records covered by the original Merkle root.</p>
+</section>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-89.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-89.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const signed=n=>n===null?'HOLD':n>0?'+'+n:String(n);
+const glyph=n=>n>0?'+':'−';
+const unit=v=>{const i=v.findIndex(n=>n!==0);return glyph(v[i])+'e'+'₁₂₃'[i];};
+let state=null,record=null,seq=0;
+for(const key of ['x','y'])for(let i=0;i<16;i++)$(key).add(new Option(i,i));
+for(const op of Fib13.operants)$('op').add(new Option(op,op));
+for(const key of ['a','b'])Fib13.operators.forEach((o,i)=>$(key).add(new Option(o.name+' · '+o.aspect,i)));
+$('a').value=0;$('b').value=7;
+function assign(i,j){
+  $('a').value=i;$('b').value=j;draw();
+}
+function route(id,title,start,path){
+  const row=$(id);row.replaceChildren();
+  const dir=document.createElement('small');dir.textContent=title;
+  const end=document.createElement('strong');end.textContent=unit(path[1]);
+  row.append(dir,unit(start)+' → '+unit(path[0])+' → ',end);
+}
+function draw(){
+  if(!state)return;
+  const i=+$('a').value,j=+$('b').value;
+  const selection=Fib89.select(state,i,j,+$('basis').value);
+  const {pair,a,b,signs,paths,electric}=selection;
+  for(const [key,v,other] of [['A',a,j],['B',b,i]]){
+    const field=$(key.toLowerCase());
+    for(const o of field.options)o.disabled=+o.value===other;
+    $('pick'+key).style.setProperty('--tone',v.rgb);
+    $('name'+key).textContent='Operator '+key+' · '+v.color+' / '+v.affinity;
+    $('note'+key).textContent=v.semantic+' · '+v.action+' · '+signed(v.value);
+    $('flip'+key).disabled=(v.index^1)===other;
+    document.body.style.setProperty('--'+key.toLowerCase(),v.rgb);
+  }
+  document.body.style.setProperty('--mix',pair.rgb);
+  $('hint').textContent=pair.blend?'Flipping one aspect preserves the blend.':'Both aspects of one name are in use. Swap them or choose another name.';
+  $('left').textContent=glyph(signs[0]);$('right').textContent=glyph(signs[1]);
+  $('pairId').textContent=pair.address+' / 28 pairs';
+  $('mixLabel').textContent=pair.blend?'Visible blend · '+pair.blend:'Single color';
+  $('pairTitle').textContent=a.affinity+' × '+b.affinity;
+  $('mixValue').textContent=a.rgb+' / '+b.rgb+' → '+pair.rgb;
+  $('product').textContent=signed(signs[0])+' × '+signed(signs[1])+' = '+signed(pair.value)+'  ·  '+electric;
+  route('ab','A then B',paths.start,paths.AB);route('ba','B then A',paths.start,paths.BA);
+  $('outcome').textContent='The same start gives '+unit(paths.AB[1])+' and '+unit(paths.BA[1])+' in opposite orders.';
+  $('math').textContent='a = '+signed(signs[0])+'   b = '+signed(signs[1])+'\nA(x,y,z) = (−ay, ax, z)\nB(x,y,z) = (x, −bz, by)\n\nB(A(v)) = ['+paths.AB[1].join(' ')+']\nA(B(v)) = ['+paths.BA[1].join(' ')+']';
+  for(const [k,p] of state.slots.slice(83).entries()){
+    const btn=$('palette').children[k];btn.setAttribute('aria-pressed',String(p.address===pair.blend));
+  }
+  record={state,selection};$('save').disabled=state.status!=='READY';
+}
+function palette(){
+  $('palette').replaceChildren();
+  for(const p of state.slots.slice(83)){
+    const btn=document.createElement('button');btn.className='swatch';btn.style.setProperty('--sw',p.value);
+    const chip=document.createElement('span');chip.className='chip';
+    const code=document.createElement('small');code.textContent=p.value;
+    btn.append(chip,p.label,code);$('palette').append(btn);
+    const [i,j]=p.source.map(a=>2*(Number(a)-35));
+    btn.onclick=()=>assign(i+Number($('a').value)%2,j+Number($('b').value)%2);
+  }
+}
+async function load(){
+  const token=++seq;state=null;record=null;$('save').disabled=true;$('formula').textContent='Checking origin';
+  try{
+    const s=await Fib89.run(+$('x').value,$('op').value,+$('y').value);
+    if(token!==seq)return;
+    if(!s.slots.length)throw Error(s.reason);
+    state=s;
+    $('formula').textContent=s.slots.find(v=>v.group==='Meaning'&&v.op===s.op).text;
+    $('ledger').textContent=s.slots.map(v=>v.address+'  '+v.group+'  '+v.label+'  '+(v.value===null?'HOLD':JSON.stringify(v.value))+(v.rgb?'  '+v.rgb:'')).join('\n');
+    palette();draw();
+  }catch(e){
+    if(token!==seq)return;
+    state=null;record=null;$('save').disabled=true;$('formula').textContent='HOLD · '+e.message;
+    for(const id of ['ledger','pairId','noteA','noteB','mixValue','mixLabel','pairTitle','left','right','product','math','ab','ba','outcome','palette'])$(id).replaceChildren();
+  }
+}
+for(const key of ['a','b','basis'])$(key).onchange=draw;
+for(const key of ['x','op','y'])$(key).onchange=load;
+$('flipA').onclick=()=>assign(+$('a').value^1,+$('b').value);
+$('flipB').onclick=()=>assign(+$('a').value,+$('b').value^1);
+$('swap').onclick=()=>assign(+$('b').value,+$('a').value);
+function example(x,op,y){$('x').value=x;$('op').value=op;$('y').value=y;return load();}
+$('sum').onclick=()=>example(5,'+',8);$('zero').onclick=()=>example(1,'-',1);$('pack').onclick=()=>example(1,'|',1);
+$('save').onclick=()=>{
+  if(!record||record.state.status!=='READY')return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  link.download='i13-89.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+example(5,'+',8);
+</script></body></html>
