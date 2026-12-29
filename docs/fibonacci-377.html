@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · Temporal chromatics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0e16;color:#f5f0e6;font:15px/1.55 system-ui,sans-serif;--line:#344050;--muted:#bbc5d6;--mono:ui-monospace,monospace;--gold:#ffd39b;--paper:#f5f0e6;--mint:#8de4cd}
+main{max-width:1110px;margin:auto;padding:24px 30px 50px}
+header,footer,.bar,.tools,.readings,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small,summary{font:600 12px/1.55 var(--mono);color:var(--muted);letter-spacing:.035em}
+header,footer,.tag{text-transform:uppercase}a{color:var(--paper);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 27px/1.15 Georgia,serif}h1{font-size:clamp(38px,5.5vw,62px);letter-spacing:-.04em}
+.hero{padding:28px 0 22px}.sum{font:27px Georgia,serif;color:var(--gold)}p{color:var(--muted);max-width:81ch;margin-top:7px}
+button,select,input{color:inherit;font:inherit;background:#161e2b;border:1px solid #49596e;border-radius:8px;padding:7px 11px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{border-color:white}
+:focus-visible{outline:2px solid white;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+.tools,.key{justify-content:flex-start;gap:8px}.tools,button,select{font-size:14px}
+button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#32271e}
+section,footer{border-top:1px solid var(--line);padding:20px 0}.lab{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:28px}
+.panel{background:#111925;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.readings{margin:15px 0;display:grid;grid-template-columns:1fr 1fr}.sample{display:block;border-top:18px solid var(--tone);background:#0b111b;border-radius:8px;padding:8px 10px}
+.sample input{width:100%;font:18px var(--mono);padding:3px 0;background:none;border:none}.sample.off{opacity:.5}
+#status{color:var(--mint);font-size:24px;margin:17px 0 4px}.hint,#reason{font-size:14px}.controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin:12px 0}
+.controls select{display:block;margin-top:4px;width:100%}#paths{margin-top:12px;max-height:262px;overflow:auto}
+.match{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:4px 7px;border-top:1px solid var(--line);padding:8px 0}
+.match code{color:var(--gold);font-size:13px}.match small{grid-column:2;letter-spacing:0;font-weight:400}
+.chip{width:12px;height:12px;border-radius:3px;background:var(--tone);display:inline-block;margin-right:6px}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:10px 0 13px;max-width:468px}
+.cell,.axis{aspect-ratio:1;min-width:0;padding:0;border:0;display:grid;place-items:center;font:600 13px var(--mono);border-radius:5px}
+.cell{background:var(--tone);color:#0a0e16;opacity:.24}.cell.hit,.cell:hover,.cell:focus-visible{opacity:1}
+.cell.hit{box-shadow:inset 0 0 0 1px #fff8}.cell:hover{outline:1px solid var(--paper)}.axis{color:var(--muted);border-bottom:3px solid var(--tone)}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:13px;color:var(--muted)}
+#legend b{font:600 13px var(--mono);color:var(--paper);margin-right:5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:25px}.stats strong{display:block;font:32px Georgia,serif;color:var(--gold);margin:5px 0}.stats p{font-size:14px}
+summary{cursor:pointer;color:var(--paper)}details{margin-top:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font:13px/1.65 var(--mono)}
+#alert{color:var(--gold)}[hidden]{display:none}
+@media(max-width:850px){main{padding:19px 15px}.lab{grid-template-columns:1fr;gap:20px}.hero{padding:22px 0}.sum{font-size:22px}header,footer{font-size:10px}.panel{padding:15px}.panel{grid-row:1}.matrix{gap:3px}.stats{gap:12px}}
+@media(max-width:500px){.stats{grid-template-columns:1fr}.tools{gap:6px}button,select{font-size:13px;padding:7px 8px}.panel{padding:12px}.sample input{font-size:16px}.controls{grid-template-columns:1fr 88px}.match{font-size:13px}.match small{font-size:11px}.cell,.axis{font-size:11px}.tag{font-size:11px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-233.html">← 233 / Chromatic memory</a><span>I-13 Factory · Experiment 08</span></header>
+<div class="hero"><div class="bar"><h1>Temporal chromatics</h1><span class="sum">233 + 144 = 377</span></div>
+<p>Icarium keeps one earlier observation. Can the first input and the final color together reveal which two colors arrived, and in what order?</p></div>
+<div id="alert" role="status">Loading the 55 mixing paths…</div>
+<div id="app" hidden>
+<section class="lab">
+<div>
+<div class="bar"><h2>100 arrival orders</h2><small id="count"></small></div>
+<p class="hint">Rows give the first input and columns give the second. Bright cells are matches. Pick any cell to load its readings.</p>
+<div class="matrix" id="matrix" role="group" aria-label="Ordered pairs"></div>
+<div id="legend"></div>
+</div>
+<div class="panel">
+<div class="bar"><h2>Icarium · Time</h2><span class="tag">Two observations</span></div>
+<div class="readings">
+<label id="sample1" class="sample"><span class="tag">t₁ · First input</span><input id="first" aria-label="First RGB" spellcheck="false" maxlength="7"></label>
+<label id="sample2" class="sample"><span class="tag">t₂ · Final mix</span><input id="last" aria-label="Final RGB" spellcheck="false" maxlength="7"></label>
+</div>
+<div class="tools" role="group" aria-label="Available readings"><button id="end">Final only</button><button id="both">First + final</button></div>
+<div class="controls">
+<label><span class="tag">Rounding</span><select id="mode"><option value="unknown">Allow either</option><option value="final">Only at the end</option><option value="staged">After each blend</option></select></label>
+<label><span class="tag">Tolerance</span><select id="tol"><option value="0">Exact</option><option value="1">±1</option><option value="2">±2</option><option value="3">±3</option><option value="4">±4</option><option value="5">±5</option></select></label>
+</div>
+<div class="tools"><button id="equal">Equal shares</button><button id="boundary">First overlap · ±5</button></div>
+<div aria-live="polite"><h3 id="status"></h3><p id="reason"></p></div>
+<div id="paths"></div>
+</div></section>
+<section class="stats">
+<div><h2>Final color alone</h2><strong>4 of 100</strong>
+<p>Only four exact readings identify their arrival order. In the earlier experiment A + B and B + A shared one path. Here the ten self-pairs have one order each, and the other 45 paths have two.</p></div>
+<div><h2>First input and final color</h2><strong>100 of 100</strong>
+<p>The first reading distinguishes all 100 orders, even if each channel of both observations is off by up to four steps. This bound holds for the fixed palette and both rounding methods.</p></div>
+</section>
+<section><div class="bar"><h2>Why the fifth step matters</h2><button id="try">Load the overlap</button></div>
+<p>After Jane’s orange, pure Time yields <code>#DFAE9C</code> and Chaos × Root yields <code>#D6ACA5</code>. An observed <code>#DAADA0</code> fits both at ±5. At ±4 this particular observation fits neither.</p>
+<details><summary>Inspect the bound and assumptions</summary>
+<p>Each history is a six-number vector containing two 8-bit RGB triples. We measure the largest absolute difference across the six channels. The minimum separation between different orders is nine steps, including comparisons across both rounding methods. At ±4 the two error ranges span eight steps together, so they cannot overlap. At ±5 they can.</p>
+<p>The first reading samples an input’s display color. With final-only rounding, the mix uses the original unrounded shares. A measurement never feeds back into the mix. The recorded order covers the last two inputs only. The earlier internal order of a blend and the light or shadow signs are outside the experiment.</p>
+<pre id="proof"></pre></details>
+</section>
+<section><div class="bar"><h2>All 377 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>The first 233 positions remain intact. The next 144 hold ten input colors, 100 ordered histories, 33 checks of earlier ambiguities and one summary. The original seed root covers the fixed seed pair and the two simulated reports only.</p>
+<details><summary>Inspect the address map</summary><pre id="ledger"></pre></details>
+</section></div>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-377.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-377.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script><script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function add(parent,tag,text='',cls='',rgb){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;
+  if(rgb)el.style.setProperty('--tone',rgb);
+  parent.append(el);return el;
+}
+function init(state){
+  if(state.status!=='READY')throw Error(state.reason||'No valid frame');
+  const inputs=state.slots.slice(233,243),histories=state.slots.slice(243,343),summary=state.slots[376].value;
+  const matrix=$('matrix'),cells=[],letter=i=>'ABCDEFGHIJ'[i];
+  let useFirst=false,record=null;
+  function read(key){
+    const rgb='#'+$(key).value.trim().replace(/^#/,'').toUpperCase();
+    return /^#[0-9A-F]{6}$/.test(rgb)?rgb:null;
+  }
+  function render(){
+    const mode=$('mode').value,tolerance=Number($('tol').value);
+    const first=read('first'),last=read('last');
+    $('first').disabled=!useFirst;
+    $('sample1').classList.toggle('off',!useFirst);
+    $('sample1').style.setProperty('--tone',useFirst&&first?first:'#49596e');
+    $('sample2').style.setProperty('--tone',last||'#49596e');
+    $('both').setAttribute('aria-pressed',String(useFirst));
+    $('end').setAttribute('aria-pressed',String(!useFirst));
+    const observation={first:useFirst?first:null,last,mode,tolerance};
+    const q=last&&(!useFirst||first)?Fib377.lookup(state,observation):null;
+    const matches=q?q.matches:[],ids=new Set(matches.map(m=>m.address));
+    record=q?{state,observation,result:q}:null;$('save').disabled=!q;
+    $('paths').replaceChildren();
+    cells.forEach((cell,k)=>{
+      const r=histories[k],hit=ids.has(r.address),rgb=r.value[mode==='staged'?'staged':'final'];
+      cell.classList.toggle('hit',hit);cell.style.setProperty('--tone',rgb);
+      cell.textContent=hit?'✓':'';cell.title=r.label+' · '+rgb+(hit?' · Match':'');
+      cell.setAttribute('aria-label',cell.title);
+    });
+    $('count').textContent=q?matches.length+' / 100':'';
+    if(!q){$('status').textContent='Use six hex digits per color';$('reason').textContent='';return;}
+    $('status').textContent=matches.length===1?'One possible order':matches.length===0?'No matching order':matches.length+' possible orders';
+    $('reason').textContent=matches.length===0?'No recorded history fits the current error range.':
+      q.paths.length+' unordered path'+(q.paths.length>1?'s':'')+' fit'+(q.paths.length===1?'s':'')+
+      (useFirst?' both readings.':' the final RGB. Add the first reading to test the order.');
+    for(const match of matches){
+      const r=state.slots[Number(match.address)],line=add($('paths'),'div','','match');
+      add(line,'code',r.address);const title=add(line,'span');
+      add(title,'i','','chip',r.value.first);title.append(r.label);
+      const outputs=[...new Set(match.methods.map(m=>r.value[m]))].join(' / ');
+      add(line,'small',r.value.first+' → '+outputs+' · path '+r.path);
+    }
+  }
+  function select(r){
+    $('first').value=r.value.first;
+    $('last').value=r.value[$('mode').value==='staged'?'staged':'final'];
+    render();
+  }
+  function equal(){
+    useFirst=false;$('mode').value='unknown';$('tol').value='0';
+    select(histories.find(r=>r.path==='0x80'));
+  }
+  function overlap(){
+    useFirst=true;$('mode').value='unknown';$('tol').value='5';
+    $('first').value=summary.unknown.midpoint.first;$('last').value=summary.unknown.midpoint.last;render();
+  }
+  add(matrix,'span','↘','axis');
+  inputs.forEach((input,i)=>{
+    add(matrix,'span',letter(i),'axis',input.value);
+    const key=add($('legend'),'div');add(key,'i','','chip',input.value);
+    add(key,'b',letter(i));key.append(input.label);
+  });
+  histories.forEach((r,k)=>{
+    const i=Math.floor(k/10);
+    if(k%10===0)add(matrix,'span',letter(i),'axis',inputs[i].value);
+    const cell=add(matrix,'button','','cell');
+    cell.onclick=()=>select(r);cells.push(cell);
+  });
+  $('both').onclick=()=>{useFirst=true;render();};$('end').onclick=()=>{useFirst=false;render();};
+  $('equal').onclick=equal;$('boundary').onclick=overlap;
+  $('try').onclick=()=>{overlap();$('status').scrollIntoView({block:'center'});};
+  $('mode').onchange=render;$('tol').onchange=render;$('first').oninput=render;$('last').oninput=render;
+  $('proof').textContent=JSON.stringify(summary,null,2);
+  $('ledger').textContent=state.slots.map(s=>s.address+'  '+s.group+'  '+s.label+'  '+JSON.stringify(s.value)).join('\n');
+  $('save').onclick=()=>{
+    if(!record)return;
+    const link=document.createElement('a');link.download='i13-377.json';
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  equal();$('alert').hidden=true;$('app').hidden=false;
+}
+Fib377.run(5,'+',8).then(init).catch(e=>{$('alert').textContent='HOLD · '+e.message;});
+</script></body></html>
