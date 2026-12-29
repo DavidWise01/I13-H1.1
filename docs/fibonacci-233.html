@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · Chromatic memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0e16;color:#f5f0e6;font:15px/1.55 system-ui,sans-serif;--line:#344050;--muted:#bbc5d6;--mono:ui-monospace,monospace;--gold:#ffd39b;--paper:#f5f0e6;--mint:#8de4cd}
+main{max-width:1120px;margin:auto;padding:24px 30px 50px}
+header,footer,.bar,.tools,.item,.sample{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small,summary{font:600 12px/1.55 var(--mono);color:var(--muted);letter-spacing:.035em}
+header,footer,.tag{text-transform:uppercase}a{color:var(--paper);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 28px/1.15 Georgia,serif}h1{font-size:clamp(40px,5.5vw,64px);letter-spacing:-.04em}
+.hero{padding:28px 0 22px}.sum{font:28px Georgia,serif;color:var(--gold)}p{color:var(--muted);max-width:81ch;margin-top:7px}
+button,select,input{color:inherit;font:inherit;background:#161e2b;border:1px solid #49596e;border-radius:8px;padding:7px 11px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{border-color:white}
+:focus-visible{outline:2px solid white;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+.tools,.sample{justify-content:flex-start;gap:8px}.tools,button{font-size:14px}
+button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#32271e}
+section,footer{border-top:1px solid var(--line);padding:20px 0}.lab{display:grid;grid-template-columns:.94fr 1.1fr;gap:24px}
+.panel{background:#111925;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.sample{margin:15px 0 10px}.sample input{width:8em;font:21px var(--mono);padding:10px}
+#swatch{background:var(--color);width:55px;height:49px;border-radius:9px;border:1px solid var(--line)}
+#mode{width:100%;margin:5px 0 13px}.hint{font-size:14px}.options{margin:18px 0 0}.options button{flex:1}
+#status{color:var(--gold);font-size:27px}#share{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:16px}
+#share div{background:var(--color);padding:12px 0;text-align:center;font:600 14px var(--mono);color:#111622}
+#share div:first-child{border-radius:7px 0 0 7px}#share div:last-child{border-radius:0 7px 7px 0}
+#weights{font:14px/1.6 var(--mono);color:var(--muted);margin:8px 0 14px}
+.item{justify-content:flex-start;border-top:1px solid var(--line);padding:11px 0 3px;margin-top:8px}
+.item>div{flex:1;min-width:160px}.chip{display:inline-block;width:25px;height:25px;border-radius:5px;background:var(--color)}
+.item b{font-weight:500}.item small{display:block;font-weight:400;letter-spacing:0}.item code{color:var(--mint)}
+#reason{font-size:14px}#chart{margin:16px 0 10px}.line{display:grid;grid-template-columns:145px 1fr 80px;gap:12px;align-items:center;margin:8px 0}
+.track{display:grid;grid-template-columns:repeat(55,1fr);gap:3px}.track i{height:23px;border-radius:2px;background:#354050}
+.track .one{background:var(--mint)}.track .gain{background:var(--gold)}.line b{text-align:right;font:17px var(--mono)}
+.mint{color:var(--mint)}.gold,#alert{color:var(--gold)}
+details{margin-top:15px}summary{color:var(--paper);cursor:pointer}pre{font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#catalog{margin-top:14px;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+#catalog button{color:#101521;background:var(--color);border:0;font:600 13px var(--mono);padding:12px 0}
+#catalog button:hover{box-shadow:inset 0 0 0 2px #111725}#truth{margin:12px 0 0}
+[hidden]{display:none}
+@media(max-width:830px){main{padding:19px 15px}.lab{grid-template-columns:1fr;gap:20px}.hero{padding:22px 0}.sum{font-size:22px}header,footer{font-size:10px}.panel{padding:15px}.track{gap:1px}#catalog{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:540px){.line{grid-template-columns:1fr auto;gap:4px}.track{grid-column:1/-1;grid-row:2}.track i{height:17px}.panel{padding:12px}.tools{gap:6px}button{font-size:13px;padding:7px 8px}h2,#status{font-size:24px}#share div{font-size:13px}.sample input{font-size:18px;width:7em}.sample{gap:5px}#catalog{grid-template-columns:repeat(5,1fr)}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-144.html">← 144 / Mixing paths</a><span>I-13 Factory · Experiment 07</span></header>
+<div class="hero"><div class="bar"><h1>Chromatic memory</h1><span class="sum">144 + 89 = 233</span></div>
+<p>Can you recover the recipe from a color? Look up an RGB value among 55 mixing paths. Then allow a one-step difference in each channel and see which histories still fit.</p></div>
+<div id="alert" role="status">Loading the original palette…</div>
+<div id="app" hidden>
+<section class="lab">
+<div>
+<h2>Observed color</h2>
+<form id="query" class="sample"><span id="swatch"></span><input id="rgb" aria-label="Observed RGB" value="#CDACC6" spellcheck="false" autocomplete="off" maxlength="7"><button type="submit">Look up</button></form>
+<label class="tag" for="mode">Where was the color rounded?</label>
+<select id="mode"><option value="staged">After each blend</option><option value="final">Only at the end</option><option value="unknown">Unknown · allow either</option></select>
+<div class="tools" role="group" aria-label="Channel tolerance"><button id="exact" aria-pressed="true">Exact RGB</button><button id="near" aria-pressed="false">±1 per channel</button></div>
+<div class="tools options"><button id="split">Split pair</button><button id="all">Equal shares</button><button id="pure">Jane alone</button></div>
+<p class="hint">Try the split pair. Switch between exact and ±1 while keeping the observed color fixed.</p>
+</div>
+<div class="panel" aria-live="polite">
+<div class="bar"><h2 id="status"></h2><small id="count"></small></div>
+<div id="share"></div><div id="weights"></div><div id="paths"></div><p id="reason"></p><details id="truth" hidden><summary id="reveal">Reveal saved path</summary><pre id="history"></pre></details>
+</div>
+</section>
+<section>
+<div class="bar"><h2>How many paths are identifiable?</h2><span class="tag">One mark per path</span></div>
+<div id="chart"></div>
+<small><span class="mint">■ Unique in both</span> &nbsp; <span class="gold">■ Unique with early rounding only</span> &nbsp; □ Ambiguous</small>
+<p id="result"></p>
+<details><summary>What does a one-step difference mean?</summary>
+<p>A match may differ by up to one 8-bit step in each of red, green and blue. The chart queries the original RGB of each path with the selected tolerance. Each row assumes its rounding method is known. The lookup above also accepts an unknown rounding method.</p>
+<p>Separately, the tests try every valid neighboring RGB, including the unmodified value. This gives 1,467 observations per method. Near the edge of the RGB range, values beyond 0–255 are excluded. With a tolerance of one, every observation preserves the original proportions in this palette.</p></details>
+</section>
+<section>
+<div class="bar"><h2>Trace a recorded path</h2><label>Render <select id="render"><option value="staged">Each blend</option><option value="final">At the end</option></select></label></div>
+<p>Pick an address to load its RGB above. The lookup receives only the color, rounding setting and tolerance. Reveal the saved path to compare it with the candidates.</p>
+<div id="catalog" role="group" aria-label="55 recorded paths"></div>
+
+</section>
+<section>
+<div class="bar"><h2>All 233 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>The first 144 positions remain intact. Positions 0x90–0xC6 store 55 histories. Positions 0xC7–0xE7 list ambiguous colors by method, 19 with final rounding and 14 with rounding at every blend. Position 0xE8 holds the comparison.</p>
+<details><summary>Inspect all addresses</summary><pre id="ledger"></pre></details>
+<p>Paths use unordered, equal-weight pairs. The original 5 + 8 frame supplies the palette. RGB alone carries no record of the operator signs, input order or arithmetic. The Merkle root still covers only the seed pair and two simulated witness reports.</p>
+</section></div>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-233.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-233.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script><script src="fibonacci-233.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function add(parent,tag,text='',cls='',rgb){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;
+  if(rgb)el.style.setProperty('--color',rgb);parent.append(el);return el;
+}
+function init(state){
+  if(state.status!=='READY')throw Error(state.reason||'Missing paths');
+  const catalog=state.slots.slice(89,144),histories=state.slots.slice(144,199);
+  const base=Fib144.palette({slots:state.slots.slice(0,144)}).slice(0,4);
+  const methods={staged:'Each blend',final:'Final only'};
+  let tolerance=0,query=null,reference=null;
+  const describe=shares=>shares.map((w,i)=>w?base[i].label+' '+w*25+'%':'').filter(Boolean).join(' · ');
+  function chart(){
+    $('chart').replaceChildren();
+    const key=tolerance?'withinOne':'exact';
+    const counts=[];
+    for(const method of ['final','staged']){
+      const row=add($('chart'),'div','','line');
+      add(row,'span',methods[method]);
+      const track=add(row,'div','','track');track.setAttribute('aria-hidden','true');
+      let n=0;
+      for(const h of histories){
+        const unique=h.value[method][key].length===1;
+        const cls=unique?(h.value.final[key].length===1?'one':'gain'):'';
+        add(track,'i','',cls).title=h.source+' · '+(unique?'Unique':'Ambiguous');
+        if(unique)n++;
+      }
+      counts.push(n);add(row,'b',n+' / 55');
+    }
+    $('result').textContent=tolerance?
+      'With ±1 per channel, both methods identify '+counts[0]+' paths. The ten extra distinctions disappear.':
+      'Exact RGB identifies '+counts[0]+' paths with final rounding and '+counts[1]+' with early rounding. Ten paths become distinguishable because of rounding.';
+  }
+  function forget(){reference=null;$('truth').hidden=true;$('truth').open=false;}
+  function draw(){
+    $('exact').setAttribute('aria-pressed',String(!tolerance));$('near').setAttribute('aria-pressed',String(!!tolerance));
+    chart();query=null;$('save').disabled=true;
+    for(const key of ['paths','weights','share','count','reason'])$(key).replaceChildren();
+    const rgb=$('rgb').value.trim().replace(/^#?/,'#');
+    if(!/^#[0-9a-fA-F]{6}$/.test(rgb)){
+      $('status').textContent='Enter six hex digits';$('swatch').style.removeProperty('--color');return;
+    }
+    query=Fib233.lookup(state,rgb,$('mode').value,tolerance);
+    $('swatch').style.setProperty('--color',query.rgb);$('save').disabled=false;
+    const n=query.matches.length;
+    $('status').textContent=n===0?'No matching path':n===1?'One matching path':n+' possible paths';
+    if(!n){$('reason').textContent='This color is outside the 55 recorded paths under these settings.';return;}
+    $('count').textContent=query.compositions+(query.compositions===1?' composition':' compositions');
+    if(query.compositions===1){
+      const shares=state.slots[Number(query.matches[0].address)].shares;
+      shares.forEach((w,i)=>{for(let j=0;j<w;j++)add($('share'),'div',base[i].label,'',base[i].rgb);});
+      $('weights').textContent=describe(shares);
+    }
+    for(const m of query.matches){
+      const r=Fib233.trace(state,m.address);
+      const item=add($('paths'),'div','','item');
+      add(item,'code',m.address);const data=add(item,'div');
+      add(data,'b',r.inputs.map(p=>p.parts[0]===p.parts[1]?p.label:'('+p.label+')').join(' + '));
+      for(const hit of m.methods)add(data,'small',methods[hit.method]+' · '+hit.rgb+' · '+(hit.difference?'within 1':'exact'));
+      add(item,'span','','chip',m.methods[0].rgb);
+    }
+    $('reason').textContent=n===1?'This RGB identifies one recorded path under these settings.':
+      query.compositions===1?'The proportions are known. The color alone cannot tell you which grouping produced them.':'Several recipes fit this measurement.';
+  }
+  function example(rgb,mode){forget();$('rgb').value=rgb;$('mode').value=mode;tolerance=0;draw();}
+  $('query').onsubmit=e=>{e.preventDefault();draw();};
+  $('rgb').oninput=()=>{forget();draw();};$('mode').onchange=draw;
+  $('exact').onclick=()=>{tolerance=0;draw();};$('near').onclick=()=>{tolerance=1;draw();};
+  $('split').onclick=()=>example('#CDACC6','staged');$('all').onclick=()=>example('#C2B5BD','final');
+  $('pure').onclick=()=>example(base[0].rgb,'unknown');
+  function choose(id){
+    forget();reference=Fib233.trace(state,id);
+    const method=$('render').value;
+    $('rgb').value=reference[method];$('mode').value=method;draw();
+    $('truth').hidden=false;$('reveal').textContent='Reveal saved path for '+reference[method];
+    $('history').textContent=id+' · '+describe(reference.shares)+'\n'+reference.inputs.map(p=>
+      p.address+'  '+p.origins.join(' + ')+'  →  '+p.rgb).join('\n')+
+      '\nFinal only  '+reference.final+'\nEach blend  '+reference.staged;
+    $('status').scrollIntoView({block:'center'});
+  }
+  function fill(){
+    $('catalog').replaceChildren();
+    for(const r of catalog){
+      const rgb=$('render').value==='final'?r.value:r.staged;
+      const btn=add($('catalog'),'button',r.address,'',rgb);btn.title=r.label+' · '+rgb;
+      btn.onclick=()=>choose(r.address);
+    }
+  }
+  $('render').onchange=()=>{fill();if(reference)choose(reference.address);};
+  $('ledger').textContent=state.slots.map(s=>s.address+'  '+s.group+'  '+s.label+'  '+JSON.stringify(s.value)).join('\n');
+  $('save').onclick=()=>{
+    if(!query)return;
+    const file={state,query,reference,shareOrder:base.map(b=>b.name)};
+    const a=document.createElement('a');a.download='i13-233.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  fill();draw();$('alert').hidden=true;$('app').hidden=false;
+}
+Fib233.run(5,'+',8).then(init).catch(e=>{$('alert').textContent='HOLD · '+e.message;});
+</script></body></html>
