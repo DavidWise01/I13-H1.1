@@ -179,7 +179,8 @@ function init(s){
     }).join('');
     $('survive').textContent=a.patterns.length+' of 16 fit';
     $('count').textContent=fmt(a.count)+(a.count===1?' signed sequence':' signed sequences');
-    $('reason').textContent=a.sequences.length+' identity '+(a.sequences.length===1?'order':'orders')+' × '+a.patterns.length+' sign '+(a.patterns.length===1?'pattern':'patterns')+' · '+(Object.keys(seen).length+Object.keys(turns).length)+' readings';
+    const reads=Object.keys(seen).length+Object.keys(turns).length;
+    $('reason').textContent=a.sequences.length+' identity '+(a.sequences.length===1?'order':'orders')+' × '+a.patterns.length+' sign '+(a.patterns.length===1?'pattern':'patterns')+' · '+reads+(reads===1?' reading':' readings');
     $('step').disabled=!a.ask;
     $('step').textContent=a.ask?'Jane · '+(labels[a.ask]||'Read turn '+a.ask.slice(-1)):'Sequence found';
     $('step').onclick=()=>{
