@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 · Light and Shadow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1017;color:#f7f2e7;font:16px/1.55 system-ui,sans-serif;--mint:#80e1ce;--iris:#c5afff;--gold:#ffca88;--edge:#303946;--dim:#acbace}
+main{max-width:990px;margin:auto;padding:28px 26px 55px}header,footer,.row,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header,footer,.label,small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+a{color:var(--mint);text-underline-offset:4px}h1,h2,p{margin:0}h1{font:400 clamp(38px,6.9vw,70px)/1.1 Georgia,serif;letter-spacing:-.04em}h2{font:400 25px Georgia,serif}p{color:var(--dim);font-size:14px}b{font-weight:500;color:var(--mint)}i{font-style:normal;color:var(--iris)}
+.hero{padding:35px 0 25px}.hero code{display:block;white-space:pre;font-size:clamp(13px,3.2vw,27px);margin:14px 0 0;color:#c5d2dd}.total{font:400 36px Georgia;color:var(--gold)}
+section{border-top:1px solid var(--edge);padding:21px 0}.grid{display:grid;gap:9px;grid-template-columns:repeat(5,1fr);margin:16px 0 0}.actors{grid-template-columns:repeat(4,1fr)}
+button,select{border:1px solid #414958;border-radius:9px;color:inherit;background:#141b26;font:inherit;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{border-color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#ops button{font:25px ui-monospace,monospace;min-width:0;padding:9px 0;color:var(--gold)}#ops small{display:block;letter-spacing:0;font-size:11px}#ops [aria-pressed=true]{background:#3c2b1e;border-color:var(--gold)}
+.person{display:grid;gap:6px;grid-template-columns:repeat(2,1fr)}.person strong{grid-column:span 2;font-weight:500}
+.person button{padding:10px 0;font-size:14px;color:var(--mint)}.person button+button{color:var(--iris)}
+.person [aria-pressed=true]{border-color:currentColor;background:#143330}.person button+button[aria-pressed=true]{background:#302442}
+#seal{color:var(--mint)}#seal.hold{color:var(--gold)}.seed{font:15px monospace;padding:8px 0}.tiny{font-size:13px;padding:7px 11px}
+details{margin-top:12px;font-size:14px;color:var(--dim)}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 monospace}
+.display{background:linear-gradient(117deg,#142b2b,#111b24 54%,#231d32);padding:20px;border:1px solid #3e4550;border-radius:13px;margin:6px 0 20px}
+#value{font:400 clamp(34px,5vw,52px)/1.3 ui-monospace,monospace;overflow-wrap:anywhere}#bits{font:18px/1.6 monospace}
+footer{border-top:1px solid var(--edge);padding-top:22px;margin-top:25px}button:disabled{opacity:.45;cursor:default}
+@media(max-width:740px){.actors{grid-template-columns:repeat(2,1fr)}.total{display:none}main{padding:20px 15px}.person button{font-size:13px}.hero{padding:24px 0}header,footer{font-size:10px}select{padding:7px}.grid{gap:7px}#ops small{font-size:10px}.display{padding:14px}}
+</style></head>
+<body><main>
+<header><a href="index.html">I-13 / H1.1</a><span>Factory experiment · 01</span></header>
+<div class="hero spread"><div><h1>Light &amp; Shadow</h1><code>{{ 1 1 2 3 [[ <span style="color:var(--gold)">5</span> (( <b>8</b> )) ]] }}</code></div><div class="total">5 + 8 = 13</div></div>
+<section>
+<div class="spread"><h2>Seed pair</h2><span class="label" id="seal" role="status">Checking</span></div>
+<div class="spread"><div class="seed">0x00 → 1 &nbsp; 0x01 → 1</div><button id="fault" class="tiny" aria-pressed="false">Simulate disagreement</button></div>
+<p id="report"></p>
+<details><summary>Three Merkle leaves and the root</summary>
+<pre id="proof"></pre>
+<p>Each leaf hashes a zero byte followed by its compact UTF-8 JSON record. A branch hashes a one byte followed by two raw child hashes in order. SHA-256 binds the seed pair and the two reports. The arithmetic below is outside that root.</p></details>
+</section>
+<section>
+<div class="spread"><h2>Five operants</h2><div class="row"><label>x <select id="x"></select></label><label>y <select id="y"></select></label><button id="fib" class="tiny">Try 5 + 8</button></div></div>
+<div class="grid" id="ops" role="group" aria-label="Operants"></div>
+<p style="margin-top:10px">Each input is four bits. The bar places x in the high nibble and y in the low nibble. The seed addresses stay fixed.</p>
+</section>
+<section>
+<div class="spread"><h2>Eight operators</h2><code>{-+{ jane , icarium , patricia , toph }}^2</code></div>
+<div class="grid actors" id="actors" role="group" aria-label="Light and shadow operators"></div>
+</section>
+<div class="display" aria-live="polite"><div class="spread"><span class="label" id="which"></span><span id="bits"></span></div>
+<div id="value"></div><p id="explain"></p></div>
+<div class="spread"><button class="tiny" id="reset">Reset to 1 | 1</button><button class="tiny" id="save" disabled>Save run · JSON ↓</button></div>
+<details><summary>Reading the model</summary>
+<p>The sequence starts with two ones. Two simulated witnesses each read both addresses. The pair and both reports make three leaves. Five operants and eight signed operators form the thirteen. Each name has two aspects. Light applies +1 to the result and shadow applies −1. The byte and operator identity remain in the run record even at zero.</p>
+<p>Both witnesses run here in one browser. This models disagreement and provides no independent Byzantine consensus. H1.1’s existing grammar stays unchanged.</p></details>
+<footer><span>David Lee Wise / ROOT0 · I-13</span><a href="fibonacci-13.js">Model source</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-13.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), m=Fib13;
+let op='|', who=0, fault=false, ticket=0, receipt=null;
+const bits=n=>n.toString(2).padStart(4,'0');
+for (const k of ['x','y']) {
+  for(let v=0;v<16;v++) el(k).add(new Option(v,v));
+  el(k).value='1';el(k).onchange=render;
+}
+m.operants.forEach((key,i)=>{
+  const b=document.createElement('button');
+  b.textContent=key;
+  const label=document.createElement('small');
+  label.textContent=['Subtract','Add','Multiply','Divide','Quanta'][i];
+  b.append(label);b.onclick=()=>{op=key;render()};el('ops').append(b);
+});
+m.names.forEach((name,i)=>{
+  const div=document.createElement('div');div.className='person';
+  const tag=document.createElement('strong');tag.textContent=name;div.append(tag);
+  for(const j of [0,1]){
+    const b=document.createElement('button');
+    b.textContent=j?'− Shadow':'+ Light';b.setAttribute('aria-label',name+' '+(j?'shadow':'light'));
+    b.onclick=()=>{who=i*2+j;render()};div.append(b);
+  }
+  el('actors').append(div);
+});
+async function render(){
+  const t=++ticket, x=+el('x').value, y=+el('y').value;
+  receipt=null;el('save').disabled=true;
+  const reports=['A','B'].map(m.witness);
+  if(fault) reports[1].pair[1][1]=0;
+  el('fault').textContent=fault?'Restore agreement':'Simulate disagreement';
+  el('fault').setAttribute('aria-pressed',String(fault));
+  el('ops').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(m.operants[i]===op)));
+  el('actors').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===who)));
+  const o=m.operators[who];
+  el('which').textContent=o.name+' / '+o.aspect+' · '+x+' '+op+' '+y;
+  el('which').style.color=o.sign===1?'var(--mint)':'var(--iris)';
+  el('report').textContent='Witness A sees (1, 1). Witness B sees '+(fault?'(1, 0).':'(1, 1).')+' Both are simulated.';
+  for(const k of ['proof','bits','explain','value'])el(k).textContent='';
+  el('seal').textContent='Checking';
+  let run;
+  try {run=await m.run(m.seed(),reports,x,op,y,who)}
+  catch(e){if(t===ticket){el('seal').textContent='HOLD';el('explain').textContent='Unable to compute the root. Use HTTPS or localhost.'}return}
+  if(t!==ticket)return;
+  const g=run.genesis,r=run.result;
+  el('seal').textContent=g.root?'2 witnesses · 3 leaves · locked':'HOLD · disagreement';
+  el('seal').classList.toggle('hold',!g.root);
+  el('proof').textContent=g.root?g.records.map((v,i)=>JSON.stringify(v)+'\n'+g.leaves[i]).join('\n')+'\n\nRoot = H(H(seed, A), B)\n'+g.root:g.reason+' · no root issued';
+  if(!r||r.status==='HOLD'){el('value').textContent='HOLD';el('explain').textContent=r?r.reason:g.reason;return}
+  el('bits').textContent=r.byte?bits(x)+' | '+bits(y)+' → '+r.byte:'';
+  el('value').textContent=(r.value>0?'+':'')+Number(r.value.toPrecision(10));
+  el('explain').textContent=(r.byte?r.byte+' = '+r.raw+' decimal. ':'')+o.aspect+' applies '+(o.sign===1?'+1':'−1')+' to '+Number(r.raw.toPrecision(10))+'.';
+  receipt={model:'I13-Fibonacci/1',notation:m.notation,simulated:true,...run};
+  el('save').disabled=false;
+}
+el('fault').onclick=()=>{fault=!fault;render()};
+el('fib').onclick=()=>{el('x').value='5';el('y').value='8';op='+';render()};
+el('reset').onclick=()=>{el('x').value=el('y').value='1';op='|';who=0;fault=false;render()};
+el('save').onclick=()=>{
+  if(!receipt)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}));
+  a.download='I13-Fibonacci-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+render();
+</script></body></html>
