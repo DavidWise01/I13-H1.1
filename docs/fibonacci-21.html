@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-13 · Twenty-one positions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1017;color:#f7f2e7;font:16px/1.5 system-ui,sans-serif;--light:#82e1cd;--dark:#c7acff;--gold:#ffca88;--line:#34404e;--dim:#b1bdcc}main{max-width:1050px;margin:auto;padding:25px 30px 60px}
+a{color:var(--light);text-underline-offset:4px}.flex,header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,small,.tag,output{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:var(--dim)}header,footer,.tag{text-transform:uppercase}
+.hero{margin:32px 0 24px}h1,h2,p{margin:0}h1,h2{font:400 28px/1.15 Georgia,serif}h1{font-size:clamp(39px,5.7vw,63px);letter-spacing:-.04em}.sum{font:400 34px Georgia,serif;color:var(--gold)}p{color:var(--dim);font-size:14px;margin-top:7px}
+section,footer{border-top:1px solid var(--line);padding:20px 0}.group{display:grid;gap:8px;margin-top:14px}.origin{grid-template-columns:repeat(8,1fr)}.ops{grid-template-columns:repeat(5,1fr)}.pairs{grid-template-columns:repeat(4,1fr)}
+button,select,.cell{font:inherit;color:inherit;background:#141c26;border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}button,select{cursor:pointer}button:hover,select:hover{border-color:#ffffff}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+.cell,.ops button{text-align:left;display:grid;gap:4px}.cell span{font-size:14px}.cell b{font:500 14px ui-monospace,monospace;color:var(--light);overflow-wrap:anywhere}.cell:last-child{background:#112a2b;border-color:#257063}.cell:last-child b{color:var(--light)}
+.ops button[aria-pressed=true]{border-color:var(--gold);background:#392c20}.ops strong{font:500 24px ui-monospace,monospace;color:var(--gold)}.ops b,.number{font:500 19px ui-monospace,monospace;overflow-wrap:anywhere}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools button,.minor{font-size:13px;padding:7px 10px}select{padding:6px 9px}
+.pair{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(165deg,#122324,#121622 52%,#231d33)}.pair h3{font:400 21px Georgia,serif;margin:0 0 10px}.side{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--light);padding:7px 0}.side+.side{border-top:1px solid #38404a;color:var(--dark)}.side small{letter-spacing:0;display:block;font-size:11px}.side span{font-size:13px}.number{text-align:right}
+details{margin-top:12px;color:var(--dim);font-size:14px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}#expression{font:17px ui-monospace,monospace;color:var(--gold)}.ok{color:var(--light)}.stop{color:var(--gold)}.caption{max-width:76ch}
+@media(max-width:870px){.origin{grid-template-columns:repeat(4,1fr)}.pairs{grid-template-columns:repeat(2,1fr)}.sum{font-size:26px}}
+@media(max-width:580px){main{padding:20px 13px}.group{gap:5px}.cell,.ops button,.pair{padding:8px 6px}.cell b,.cell span{font-size:12px}.ops b,.number{font-size:15px}.ops small,.cell small{font-size:10px}.pair h3{font-size:19px}header,footer{font-size:10px}.tools{gap:6px}.tools button{padding:7px}.hero{margin:22px 0}.side{flex-wrap:wrap}h2{font-size:24px}}
+</style></head><body><main>
+<header><a href="fibonacci-13.html">← I-13 / Light &amp; Shadow</a><span>Factory experiment · 02</span></header>
+<div class="hero"><div class="flex"><h1>Twenty-one positions</h1><div class="sum">8 + 5 + 8 = 21</div></div>
+<p><code>{{ 1 1 2 3 [[ 5 (( 8 )) ]] }}</code> &nbsp; The six groups account for twenty positions. Here the shared root takes one more.</p></div>
+<section>
+<div class="flex"><h2>Eight at the origin</h2><div class="tools"><output id="status" aria-live="polite">Checking</output><button id="fault">Simulate disagreement</button></div></div>
+<div id="origin" class="group origin"></div>
+<p id="pairState"></p>
+<details><summary>Inspect the three leaves and root</summary>
+<pre id="proof"></pre><p>Both witnesses run locally. Their reports and the fixed seed pair are the only three Merkle leaves. The existing root binds those records. It excludes the arithmetic and the eight views. The addresses count roles, so the intermediate hash has no separate position.</p></details>
+</section>
+<section>
+<div class="flex"><h2>Five operants</h2><div class="tools"><label>x <select id="x"></select></label><label>y <select id="y"></select></label><button id="example">5 + 8</button><button id="pack">1 | 1</button></div></div>
+<div id="ops" class="group ops" role="group" aria-label="Select an operant"></div>
+<p>Select any result to send it to all four pairs. Each input is a four-bit value. The bar packs x then y into one byte.</p>
+</section>
+<section>
+<div class="flex"><h2>Eight operators</h2><span id="expression" aria-live="polite"></span></div>
+<div id="pairs" class="group pairs"></div>
+<p class="caption" id="note"></p>
+<div class="flex" style="margin-top:16px"><small>0x0D = 13 · first operator</small><button id="save" class="minor" disabled>Save all 21 positions · JSON ↓</button></div>
+</section>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-21.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-21.test.cjs">Tests</a></footer>
+</main><script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), m=Fib13, f=Fib21;
+let op='+',fault=false,seq=0,frame=null,record=null;
+function add(parent,tag,text,cls=''){
+  const item=document.createElement(tag);item.textContent=text;item.className=cls;parent.append(item);return item;
+}
+const fmt=n=>n===null?'HOLD':Number.isInteger(n)?String(n):String(Number(n.toPrecision(5)));
+const signed=n=>n>0?'+'+fmt(n):fmt(n);
+const cells=f.layout.slice(0,8).map(s=>{
+  const box=add(by('origin'),'div','','cell');
+  add(box,'small',s.address);add(box,'span',s.label);return add(box,'b','—');
+});
+const ops=m.operants.map((symbol,i)=>{
+  const btn=add(by('ops'),'button','');
+  add(btn,'small',f.layout[i+8].address);add(btn,'strong',symbol);
+  btn.setAttribute('aria-label',['Subtract','Add','Multiply','Divide','Quanta'][i]);
+  btn.onclick=()=>{op=symbol;paint()};
+  return {btn,text:add(btn,'b','—')};
+});
+const outputs=m.names.flatMap((name,j)=>{
+  const box=add(by('pairs'),'div','','pair');add(box,'h3',name);
+  return [0,1].map(side=>{
+    const k=j*2+side,row=add(box,'div','','side'),desc=add(row,'span',m.operators[k].aspect);
+    add(desc,'small',f.layout[13+k].address);return add(row,'b','—','number');
+  });
+});
+function paint(){
+  record=null;by('save').disabled=true;
+  const valid=frame?.status==='LOCKED', g=frame?.genesis;
+  const row=valid?frame.rows.find(r=>r.op===op):null;
+  by('status').textContent=valid?'ROOT MATCH':frame?'HOLD':'Checking';
+  by('status').className=valid?'ok':'stop';
+  by('pairState').textContent='Two simulated witnesses. A reads (1, 1) and B reads '+(fault?'(1, 0). All arithmetic is held.':'(1, 1). The two fixed seeds are independent of x and y.');
+  const values=['1','1','(1, 1)',fault?'(1, 0)':'(1, 1)',...(valid?[...g.leaves,g.root].map(h=>h.slice(0,7)+'…'):['—','—','—','—'])];
+  cells.forEach((c,i)=>{c.textContent=values[i]});
+  by('proof').textContent=valid?g.records.map((r,i)=>JSON.stringify(r)+'\n'+g.leaves[i]).join('\n')+'\nRoot\n'+g.root:frame?.reason||'Checking';
+  ops.forEach(({btn,text},i)=>{
+    btn.disabled=!valid;btn.setAttribute('aria-pressed',String(op===m.operants[i]));
+    text.textContent=valid?frame.rows[i].byte||fmt(frame.rows[i].raw):'—';
+  });
+  outputs.forEach((b,i)=>{b.textContent=row?signed(row.values[i]):'—'});
+  by('expression').textContent=row?frame.x+' '+op+' '+frame.y+' = '+(row.byte?row.byte+' · ':'')+fmt(row.raw):frame?.reason||'Checking';
+  by('note').textContent=!valid?'The operator positions stay empty until the root matches.':row.reason?'Division by zero holds this row only. Choose another operant.':row.raw===0?'Both sides read zero. Their addresses and identities remain distinct.':'Light keeps the result and shadow reverses its sign. Each pair sums to zero. The four names share this rule.';
+  if(valid&&row.raw!==null){
+    record={model:'I13-Fibonacci/2',simulated:true,notation:m.notation,selected:op,positions:f.view(frame,op),frame};
+    by('save').disabled=false;
+  }
+}
+async function update(){
+  const ticket=++seq;
+  const reports=['A','B'].map(m.witness);
+  if(fault) reports[1].pair[1][1]=0;
+  by('fault').textContent=fault?'Restore agreement':'Simulate disagreement';
+  frame=null;paint();
+  let next;
+  try{next=await f.frame(+by('x').value,+by('y').value,reports)}
+  catch{next={status:'HOLD',reason:'Computation unavailable'}}
+  if(seq===ticket){frame=next;paint()}
+}
+for (const id of ['x','y']){
+  for(let i=0;i<16;i++)by(id).add(new Option(i,i));
+  by(id).onchange=update;
+}
+function choose(x,y,symbol){by('x').value=x;by('y').value=y;op=symbol;update()}
+by('fault').onclick=()=>{fault=!fault;update()};
+by('example').onclick=()=>choose(5,8,'+');
+by('pack').onclick=()=>choose(1,1,'|');
+by('save').onclick=()=>{
+  if(!record)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  a.download='I13-21.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+choose(5,8,'+');
+</script></body></html>
