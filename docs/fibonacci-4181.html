@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-13 Factory · King and Queen transformations</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6f1e8;--quiet:#b9c2d3;--line:#374057;--orange:#ffbc7c;--green:#89e6bb;--mono:ui-monospace,monospace}
+body{background:#0a0e16;color:var(--paper);font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,footer,.flex,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small{font:600 12px/1.5 var(--mono);letter-spacing:.045em;color:var(--quiet)}
+header,footer,.tag{text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 28px/1.14 Georgia,serif}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.04em;margin:28px 0 12px}
+h1 span{color:var(--orange)}h3{font-size:22px}
+p{color:var(--quiet);max-width:80ch;margin:8px 0 14px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sum{color:var(--orange);font:24px Georgia,serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:22px 0}
+article{padding:20px;border:1px solid var(--line);background:#111925;border-radius:16px;min-width:0}
+button,select{cursor:pointer;font:inherit;font-size:14px;color:inherit;border:1px solid #53617e;border-radius:8px;background:#192335;padding:9px 10px}
+button{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--orange)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+nav{justify-content:flex-start;gap:6px;margin:12px 0}
+nav button{font-size:13px;flex:auto;padding:8px}
+.settings,.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.settings label{min-width:0;color:var(--quiet);font-size:13px}
+select{width:100%;padding:9px 3px;margin-top:5px}
+.route{margin:11px 0;align-items:stretch;gap:6px}
+.route div{min-width:0;display:flex;justify-content:center;flex-direction:column;background:#1c2738;padding:10px 4px;border-radius:8px;text-align:center;border-top:3px solid var(--tone)}
+.route b{font-weight:600;color:var(--tone);font-size:15px}
+.route small{letter-spacing:0;font-size:11px}
+.rule{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+#via{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#via button{padding:8px 1px;font-size:14px;border-color:#38445c;background:#151e2e}
+#via button[aria-pressed=true]{outline:2px solid #f4e9d9;outline-offset:1px}
+#via button:hover{border-color:white}
+#via b{color:var(--tone);display:block;font-weight:600}
+#via small{display:block;text-transform:uppercase;font-size:10px}
+#via .ok{background:#142d2b}
+#via .ok small,.ok{color:var(--green)}
+.no,#via .no small{color:#ffb59c}
+#message{font-size:14px;margin-bottom:0}
+small,.note{font-size:13px}
+details{margin-top:15px;border-top:1px solid var(--line);padding:12px 0 0}
+summary{cursor:pointer;color:var(--orange)}
+code{color:#dfc5ff;font:13px/1.7 var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+th,td{padding:9px 3px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--quiet);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+.selected{background:#283249;color:#fff}
+.strip{display:flex;height:12px;overflow:hidden;border-radius:6px;gap:2px;margin:18px 0 10px}
+.strip div{background:var(--tone)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--tone)}
+#summary{font-size:14px;margin-bottom:0}
+#explain{font-size:14px}
+#reverse{padding:5px 9px;font-size:13px}
+footer{margin-top:23px;padding:15px 0;border-top:1px solid var(--line)}
+[hidden]{display:none}
+@media(max-width:880px){.grid,.hero{grid-template-columns:1fr}.hero{padding-bottom:15px;gap:0}main{padding:16px 14px}article{padding:15px}header,footer{font-size:10px}.sum{font-size:21px}}
+@media(max-width:500px){article{padding:12px}.settings{grid-template-columns:1fr 1fr;gap:6px}.settings label:last-child{grid-column:1/-1}nav button,select,table,#via button,.route b{font-size:12px}.route small{font-size:10px}.route{gap:4px}.route div{padding:8px 1px}#via{gap:5px}#via small{font-size:9px}td,th{padding:9px 2px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-2584.html">← 2584 / Polarity</a><span>I-13 Factory · Experiment 13</span></header>
+<div class="hero"><div><h1>King <span>/</span> Queen</h1>
+<p>Carry a change from one operator to another. Does the same change still work when it passes through a third operator?</p></div><div class="sum">2584 + 1597 = 4181</div></div>
+<p id="status" role="status">Checking all 4,096 routes…</p>
+<div id="app" hidden>
+<div class="grid">
+<article>
+<h2>Transfer a change</h2>
+<nav id="presets" aria-label="Examples"><button>Flip polarity</button><button>Change identity</button><button>Change both</button><button>Unmapped</button></nav>
+<div class="settings"><label>From · A<select id="a"></select></label><label>To · C<select id="c"></select></label><label>Apply to · X<select id="x"></select></label></div>
+<div class="flex rule"><span class="tag">Direct · A → C</span><button id="reverse">Reverse transfer</button></div>
+<div class="route" id="direct"></div>
+<div class="flex rule"><span class="tag">Choose a middle operator · B</span><small id="works"></small></div>
+<div id="via" role="group" aria-label="Middle operator"></div>
+<div class="tag">Two steps · A → B, then B → C</div>
+<div aria-live="polite"><div class="route" id="path"></div>
+<h3 id="verdict"></h3><p id="message"></p></div>
+<details><summary>Inspect the vectors and source</summary><div id="vectors" class="note"></div></details>
+</article>
+<article>
+<h2>All 512 direct transfers</h2>
+<p class="note">Each of 64 ordered changes is applied to all eight operators. The highlighted row follows your direct transfer.</p>
+<table><thead><tr><th>Result</th><th>Transfers</th><th>Reversible</th></tr></thead><tbody id="types"></tbody></table>
+<p id="summary"></p>
+<div class="rule"><h2>All 4,096 routes</h2></div>
+<div class="strip" id="strip" aria-hidden="true"></div>
+<table><thead><tr><th>Outcome</th><th>Routes</th><th>Share</th></tr></thead><tbody id="totals"></tbody></table>
+<p id="explain">The middle operator matters. A direct result can exist even when the first step would leave the eight operators. Every route that completes reaches the direct result.</p>
+</article></div>
+<details><summary>How the King / Queen transform works</summary>
+<p>The <a href="fibonacci-34.html">Fibonacci 34 rule</a> assigns each operator four coordinates for identity and one for polarity. Exactly one identity coordinate is 1. Light is 0 and shadow is 1. King and Queen name the analogy.</p>
+<p>Apply the change A → C to X by calculating <code>X + C − A</code>. For a route through B, first compute <code>Y = X + B − A</code>. If Y is an operator, compute <code>Y + C − B</code>. The two copies of B cancel, so both routes agree whenever the intermediate and final vectors are valid.</p>
+<p>Jane Light → Jane Shadow turns TOPH Light into TOPH Shadow. Passing through Icarium Light would first require removing Jane from TOPH. That leaves an invalid identity vector. The model stops there.</p>
+</details>
+<details><summary>Inspect the 4,181 positions</summary>
+<p>The first 2,584 positions are unchanged. Each four-operator sequence from 2584 supplies A, B, C and X in that order. The 1,597 new positions store 512 direct transfers, 512 groups of eight routes, 512 lists of valid intermediates, 39 distinct offsets, 16 identity pairs, four polarity pairs and two summaries.</p>
+<p>Route counts include repeated operators, including the cases B = A and B = C. The model compares identity and polarity independently of the numeric value of the original calculation.</p>
+<button id="save">Save JSON ↓</button></details>
+</div>
+<footer><span>David Lee Wise / Root0</span><a href="fibonacci-4181.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-4181.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script><script src="fibonacci-610.js"></script>
+<script src="fibonacci-987.js"></script>
+<script src="fibonacci-1597.js"></script>
+<script src="fibonacci-2584.js"></script>
+<script src="fibonacci-4181.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),f=Fib4181,fmt=n=>n.toLocaleString('en-US');
+const types={same:'Unchanged',polarity:'Polarity only',identity:'Identity only',both:'Both change',unmapped:'Unmapped'};
+function init(s){
+  const slots=s.slots,ops=slots.slice(26,34),stats=slots[4180].value;
+  const label=i=>ops[i].label.replace(' Light',' +').replace(' Shadow',' −');
+  const tone=i=>slots[39+i].rgb;
+  const names=i=>ops[i].label.split(' ')[0];
+  const side=i=>i%2?'Shadow':'Light';
+  const vector=v=>'['+v.join(', ')+']';
+  const cell=(text,short,color='#f1e7d7')=>'<div style="--tone:'+color+'"><small>'+short+'</small><b>'+text+'</b></div>';
+  const term=(i,title)=>i===null?cell('Unmapped',title,'#ffb59c'):cell(label(i),title,tone(i));
+  const examples=[[0,2,1,6],[0,3,6,1],[0,2,7,0],[0,2,7,4]];
+  let b=2;
+  function choose(a,m,c,x){
+    b=m;$('a').value=a;$('c').value=c;$('x').value=x;draw();
+  }
+  function issue(t){
+    const invalid=[];
+    if((t.a>>1)!==(t.c>>1)&&(t.a>>1)!==(t.x>>1))
+      invalid.push('the identity change needs '+names(t.a)+' but the input is '+names(t.x));
+    if(t.a%2!==t.c%2&&t.a%2!==t.x%2)
+      invalid.push('the polarity change needs '+side(t.a)+' but the input is '+side(t.x));
+    return invalid.join(' and ');
+  }
+  function draw(){
+    const a=+$('a').value,c=+$('c').value,x=+$('x').value;
+    const t=f.lookup(s,a,b,c,x),d=t.shortcut;
+    $('direct').innerHTML=term(x,'Input')+cell(types[d.change],'Change')+term(d.d,'Result');
+    $('reverse').disabled=d.d===null;
+    $('reverse').onclick=()=>{if(d.d!==null)choose(c,b,a,d.d);};
+    $('works').textContent=t.via.length+' of 8 work';
+    Array.from($('via').children).forEach((button,i)=>{
+      const works=t.via.includes(i);
+      button.setAttribute('aria-pressed',i===b);
+      button.className=works?'ok':'no';
+      button.innerHTML='<b style="--tone:'+tone(i)+'">'+label(i)+'</b><small>'+(works?'Works':'Stops')+'</small>';
+    });
+    $('path').innerHTML=term(x,'Input')+term(t.first.d,'After A → B')+(t.second?term(t.result,'After B → C'):cell('Skipped','Step 2','#c4ccdf'));
+    const ok=t.status==='complete';
+    $('verdict').className=ok?'ok':'no';
+    $('verdict').textContent=ok?'Both routes agree':t.status==='directOnly'?'Only the direct transfer works':'No mapped result';
+    const direction=ops[a].label+' → '+ops[b].label;
+    $('message').textContent=ok?'Via '+ops[b].label+', both steps stay within the eight operators. The output is '+ops[t.result].label+'.':
+      t.blockedAt===1?'Step 1 stops. For '+direction+', '+issue(t.first)+'.':
+      'Step 2 stops. For '+ops[b].label+' → '+ops[c].label+', '+issue(t.second)+'.';
+    $('vectors').innerHTML='<p>Coordinates · Jane, Icarium, Patricia, TOPH, Shadow</p>'+
+      [['Direct',d],['Step 1',t.first],['Step 2',t.second]].map(([name,v])=>'<p>'+name+' · '+(v?'<code>'+vector(ops[v.x].vector)+' + '+vector(v.offset)+' = '+vector(v.target)+'</code>':'skipped')+'</p>').join('')+
+      '<p>2584 source · '+t.source.sequence+' / pattern '+t.source.pattern+'<br>'+[a,b,c,x].map(i=>ops[i].label).join(' · ')+'</p>';
+    $('types').innerHTML=Object.entries(stats.direct).map(([k,v])=>'<tr class="'+(k===d.change?'selected':'')+'"><td>'+types[k]+'</td><td>'+v+'</td><td>'+(k==='unmapped'?'—':v)+'</td></tr>').join('');
+  }
+  for(const id of ['a','c','x']){
+    ops.forEach((o,i)=>$(id).add(new Option(o.label,i)));
+    $(id).onchange=draw;
+  }
+  ops.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.setAttribute('aria-label','Via '+o.label);
+    btn.onclick=()=>{b=i;draw();};$('via').append(btn);
+  });
+  Array.from($('presets').children).forEach((el,j)=>el.onclick=()=>choose(...examples[j]));
+  $('summary').textContent='All '+slots[4179].value.reversed+' mapped transfers reverse exactly. The 64 ordered changes produce '+stats.offsets+' distinct offsets.';
+  const outcomes=[['complete','Both routes work','#89e6bb'],['directOnly','Direct only','#ffbc7c'],['unmapped','Neither works','#828ba9']];
+  $('totals').innerHTML=outcomes.map(([k,title,color])=>'<tr><td><span class="dot" style="--tone:'+color+'"></span>'+title+'</td><td>'+fmt(stats.routes[k])+'</td><td>'+(100*stats.routes[k]/4096).toFixed(2)+'%</td></tr>').join('');
+  $('strip').innerHTML=outcomes.map(([k,title,color])=>'<div style="--tone:'+color+';flex:'+stats.routes[k]+'"></div>').join('');
+  $('save').onclick=()=>{
+    const a=document.createElement('a');a.download='i13-4181.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  choose(...examples[0]);$('app').hidden=false;$('status').hidden=true;
+}
+f.run(5,'+',8).then(init).catch(e=>{$('status').textContent='HOLD · '+e.message;});
+</script></body></html>
