@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I-13 Factory · TOPH and color ancestry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0e16;color:#f5f0e6;font:15px/1.5 system-ui,sans-serif;--line:#354154;--muted:#bcc7d7;--mono:ui-monospace,monospace;--gold:#ffd39b;--mint:#82e4b4}
+main{max-width:1120px;margin:auto;padding:24px 30px 45px}
+header,footer,.bar,.tools,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small,summary{font:600 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.035em}
+header,footer,.tag{text-transform:uppercase}a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:400 28px/1.14 Georgia,serif}h1{font-size:clamp(39px,5.7vw,63px);letter-spacing:-.04em}
+.hero{padding:26px 0 21px}.sum{font:27px Georgia,serif;color:var(--mint)}p{color:var(--muted);margin-top:8px;max-width:83ch}
+button,select{color:inherit;font:14px system-ui,sans-serif;background:#161e2b;border:1px solid #49596e;border-radius:8px;padding:8px 11px;min-width:0;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:white}:focus-visible{outline:2px solid white;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+.tools,.key{justify-content:flex-start;gap:8px}button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#12312a}
+section,footer{border-top:1px solid var(--line);padding:20px 0}.lab{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:24px}
+.panel{background:#111925;border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}
+#count{color:var(--mint);font-size:27px}.key{font-size:13px;color:var(--muted);gap:8px 14px;margin-top:11px}
+.dot{background:var(--tone);width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:5px}
+.options{margin:15px 0}.options button{flex:1;font-size:13px;padding:9px 5px;white-space:nowrap}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0 8px}
+.stages button{padding:8px 2px;font-size:12px}.stages b{display:block;font:26px Georgia,serif}
+select{width:100%}.settings{display:grid;grid-template-columns:1fr 1.1fr;gap:9px;padding-top:10px}
+.settings select{margin-top:4px}
+#candidates{max-height:259px;overflow:auto;margin:13px 0 0}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0}
+.leaf,.branch,.end{background:var(--tone);color:#0c1420;display:grid;place-items:center;min-width:0;padding:12px 1px;border-radius:6px;font-size:14px;font-weight:600}
+.branch{width:44%;padding:10px 0}.branch small,.end small,.leaf small{color:inherit;font-size:11px;letter-spacing:0}
+.branch small{font-size:10px}.end{width:52%;margin:auto}
+#origins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#branches{display:flex;justify-content:space-around}
+.tree{margin:18px 0 16px}.join{width:100%;height:32px;display:block;color:#8b9eb6}
+#candidates .leaf{font-size:12px;font-weight:600;padding:6px 0}
+#candidates .row{gap:3px 4px}.row .leaf:nth-child(2){margin-right:3px}.row .leaf:nth-child(3){margin-left:3px}
+.unknown{background:#202a39;color:var(--muted);border:1px dashed #68798f}
+.hint,#why{font-size:14px}.label{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:10px}
+#why{color:var(--gold)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 4px}th:first-child,td:first-child{text-align:left}
+th{font-weight:550;color:var(--muted)}td:last-child{font-family:var(--mono);color:var(--mint)}
+summary{cursor:pointer;color:var(--paper)}details{margin-top:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font:13px/1.6 var(--mono)}
+#alert{color:var(--gold)}[hidden]{display:none}
+@media(max-width:870px){main{padding:18px 14px}.lab,.stats{grid-template-columns:1fr;gap:20px}.hero{padding:22px 0}.sum{font-size:23px}header,footer{font-size:10px}.panel{padding:14px}}
+@media(max-width:520px){button,select{font-size:13px;padding:8px}.options{gap:4px}.options button{font-size:12px}.leaf,.branch,.end{font-size:12px}.branch small,.leaf small,.end small{font-size:10px}.stages button{font-size:11px}.tag{font-size:10px}.key{gap:5px 8px}h2{font-size:24px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-377.html">← 377 / Time</a><span>I-13 Factory · Experiment 09</span></header>
+<div class="hero"><div class="bar"><h1>TOPH · Color ancestry</h1><span class="sum">377 + 233 = 610</span></div>
+<p>Four inputs form two pairs. The pairs blend into one color. Keep or discard earlier readings to see how many original sequences could have produced it.</p></div>
+<div id="alert" role="status">Loading the 377-position frame…</div>
+<div id="app" hidden>
+<section class="lab">
+<div>
+<div class="bar"><h2>Trace the roots</h2><div class="tools"><button id="equal">Equal shares</button><button id="next">Next sequence</button></div></div>
+<div id="key" class="key"></div>
+<div class="tree">
+<div id="origins"></div>
+<svg class="join" aria-hidden="true" viewBox="0 0 400 32" preserveAspectRatio="none"><path d="M50 0V14H150V0 M100 14V32 M250 0V14H350V0 M300 14V32" fill="none" stroke="currentColor"/></svg>
+<div id="branches"></div>
+<svg class="join" aria-hidden="true" viewBox="0 0 400 32" preserveAspectRatio="none"><path d="M100 0V14H300V0 M200 14V32" fill="none" stroke="currentColor"/></svg>
+<div id="end" class="end"></div>
+</div>
+<p class="hint">A question mark means the matching histories disagree. Solid colors show what the available readings establish.</p>
+<div class="stages" id="stages" aria-label="Cumulative observations"></div>
+<div class="tools options" id="options"><button id="mix">A blend</button><button id="af">First in A</button><button id="bf">First in B</button></div>
+<div class="settings">
+<label><span class="tag">Round the sample</span><select id="render"><option value="final">At the end</option><option value="staged">Each blend</option></select></label>
+<label><span class="tag">Lookup assumes</span><select id="mode"><option value="unknown">Either method</option><option value="known">Known method</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="bar"><h2 id="count" aria-live="polite"></h2><small id="orders"></small></div>
+<p id="shares"></p><p id="why"></p>
+<div class="label tag"><span>Pair A · First</span><span>Pair B · Second</span></div>
+<div id="candidates"></div>
+<details><summary>Inspect the observations</summary><pre id="inputs"></pre></details>
+<details id="reveal"><summary>Reveal the simulated sequence</summary><pre id="truth"></pre></details>
+</div>
+</section>
+<section class="stats">
+<div><h2>Recovering the full sequence</h2>
+<p>Each row adds one RGB reading to those above it. The counts cover all 256 possible sequences, with either rounding method allowed.</p>
+<table><thead><tr><th>Available readings</th><th>Unique</th><th>Most matches</th></tr></thead><tbody id="results"></tbody></table>
+<details><summary>Compare every subset of readings</summary>
+<p>Counts show unique sequences out of 256 for exact RGB. “Either” requires a unique result for both possible ways of rendering the sample.</p>
+<table><thead><tr><th>Extra readings</th><th>End</th><th>Each</th><th>Either</th></tr></thead><tbody id="compare"></tbody></table></details></div>
+<div><h2>When do two histories overlap?</h2>
+<p>With all four readings, the closest two sequences differ by 11 steps in at least one RGB channel. Errors of up to five steps per channel leave them distinguishable. At six, the same readings can fit both.</p>
+<div class="tools" style="margin:14px 0"><button id="five">Test ±5</button><button id="six">Test ±6</button></div>
+<div id="boundary" aria-live="polite"></div>
+<details><summary>Inspect the boundary example</summary><pre id="edge"></pre>
+<p>The first color of A and its blend are Jane’s orange. The first color of B is Patricia’s purple. Only the final RGB has been shifted in this example. The error guarantee allows shifts in all twelve channels across the four readings.</p></details>
+</div></section>
+<section><div class="bar"><h2>All 610 positions</h2><button id="save" disabled>Save JSON ↓</button></div>
+<p>TOPH follows source addresses back to four equal shares. A pure input counts as two shares of the same color. The earlier model kept each pair unordered. Here the two possible orders of a mixed pair are simulated alternatives.</p>
+<p>The new 233 positions contain 16 ordered pairs for each branch, 100 ancestry trees, 100 counts of possible orders and one summary. The four colors and equal weights are fixed. Light and shadow use identical base colors, so the experiment cannot recover polarity.</p>
+<details><summary>Inspect the address map</summary><pre id="ledger"></pre></details>
+</section></div>
+<footer><span>David Lee Wise / ROOT0</span><a href="fibonacci-610.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-610.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script><script src="fibonacci-610.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function add(parent,tag,text='',cls='',color){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;
+  if(color)el.style.setProperty('--tone',color);parent.append(el);return el;
+}
+function init(s){
+  if(s.status!=='READY')throw Error(s.reason||'Missing history');
+  const f=Fib610,base=f.roots(s),all=f.expand(s),stats=s.slots[609].value;
+  const root=id=>base.find(b=>b.address===id);
+  const initial=all.findIndex(r=>r.history==='0x124');
+  const masks=[0,1,3,7],labels=['Final only','+ A blend','+ First in A','+ First in B'];
+  let index=initial,mask=1,record=null,boundary=null;
+  for(const b of base){
+    const key=add($('key'),'span');add(key,'i','','dot',b.rgb);key.append(b.name+' / '+b.affinity);
+  }
+  function leafRow(el,r){
+    const row=add(el,'div','','row');
+    for(const id of r.leaves)add(row,'span',root(id).name,'leaf',root(id).rgb);
+  }
+  function queryFor(k){
+    const method=$('render').value;
+    return {...f.observe(all[index],k,method),mode:$('mode').value==='known'?method:'unknown'};
+  }
+  const stages=masks.map((m,i)=>{
+    const btn=add($('stages'),'button');btn.onclick=()=>{mask=m;draw();};return btn;
+  });
+  const toggle=['mix','af','bf'];
+  toggle.forEach((id,j)=>$(id).onclick=()=>{mask^=1<<j;draw();});
+  function draw(){
+    const query=queryFor(mask),result=f.lookup(s,query),set=result.matches,sample=all[index];
+    if(!set.length)throw Error('No history matches its own sample');
+    record={query,result,sample};$('reveal').open=false;
+    const common=fn=>set.every(r=>fn(r)===fn(set[0]))?fn(set[0]):null;
+    $('origins').replaceChildren();$('branches').replaceChildren();$('candidates').replaceChildren();
+    for(let i=0;i<4;i++){
+      const id=common(r=>r.leaves[i]),b=id&&root(id);
+      const item=add($('origins'),'div',b?b.name:'?','leaf'+(b?'':' unknown'),b?.rgb);
+      add(item,'small',(i<2?'A':'B')+(i%2+1));
+    }
+    for(let i=0;i<2;i++){
+      const code=common(r=>s.slots[Number(r.branches[i])].value.mix);
+      const item=add($('branches'),'div',i?'Pair B':'Pair A','branch'+(code?'':' unknown'),code);
+      add(item,'small',code||'?');
+    }
+    $('end').style.setProperty('--tone',query.last);$('end').textContent='Final mix';add($('end'),'small',query.last);
+    $('count').textContent=set.length+(set.length===1?' possible history':' possible histories');
+    $('orders').textContent=result.orders+(result.orders===1?' parent order':' parent orders');
+    const shares=s.slots[Number(set[0].path)].shares;
+    $('shares').textContent=result.compositions===1?shares.map((n,i)=>n?base[i].affinity+' '+25*n+'%':'').filter(Boolean).join(' · '):result.compositions+' compositions';
+    $('why').textContent=set.length===1?'Only one sequence fits these RGB readings.':result.orders===1?
+      'The two blends are known. The order inside at least one pair is still open.':'The final color leaves several possible orders for the two blends.';
+    for(const r of set)leafRow($('candidates'),r);
+    stages.forEach((btn,i)=>{
+      btn.replaceChildren();add(btn,'b',f.lookup(s,queryFor(masks[i])).matches.length);btn.append(labels[i]);
+      btn.setAttribute('aria-pressed',String(mask===masks[i]));
+    });
+    toggle.forEach((id,i)=>$(id).setAttribute('aria-pressed',String(!!(mask&(1<<i)))));
+    $('inputs').textContent=JSON.stringify(query,null,2);
+    $('truth').textContent=sample.leaves.map(id=>root(id).name).join(' → ')+'\nParent order '+sample.history+' · Path '+sample.path+
+      '\nBranches '+sample.branches.join(' and ')+'\nSequence '+(index+1)+' of 256';
+  }
+  $('next').onclick=()=>{index=(index+1)%all.length;draw();};
+  $('equal').onclick=()=>{index=initial;mask=1;$('render').value='final';$('mode').value='unknown';draw();};
+  $('render').onchange=draw;$('mode').onchange=draw;
+  function tableRow(id,values){const tr=add($(id),'tr');values.forEach(v=>add(tr,'td',v));}
+  masks.forEach((k,i)=>tableRow('results',[labels[i],stats.unknown[k].unique,stats.unknown[k].worst]));
+  for(let k=0;k<8;k++)tableRow('compare',[['A blend','First A','First B'].filter((_,i)=>k&(1<<i)).join(' + ')||'None',
+    ...['final','staged','unknown'].map(m=>stats[m][k].unique)]);
+  function edge(tolerance){
+    const q={aFirst:'#FF994C',aMix:'#FF994C',bFirst:'#BC91FF',last:'#DBA7AA',tolerance};
+    const answer=f.lookup(s,q);boundary={query:q,result:answer};
+    $('five').setAttribute('aria-pressed',String(tolerance===5));$('six').setAttribute('aria-pressed',String(tolerance===6));
+    $('boundary').replaceChildren();
+    add($('boundary'),'small',answer.matches.length+(answer.matches.length===1?' match':' matches')+' at ±'+tolerance);
+    for(const r of answer.matches)leafRow($('boundary'),r);
+    $('edge').textContent=JSON.stringify(q,null,2)+'\n'+answer.matches.map(r=>r.history+'  '+r.final).join('\n');
+  }
+  $('five').onclick=()=>edge(5);$('six').onclick=()=>edge(6);
+  $('ledger').textContent=s.slots.map(r=>r.address+'  '+r.group+'  '+r.label+'  '+JSON.stringify(r.value)).join('\n');
+  $('save').onclick=()=>{
+    const a=document.createElement('a');a.download='i13-610.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({state:s,record,boundary},null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  draw();edge(6);$('save').disabled=false;$('app').hidden=false;$('alert').hidden=true;
+}
+Fib610.run(5,'+',8).then(init).catch(e=>{$('alert').textContent='HOLD · '+e.message;});
+</script></body></html>
