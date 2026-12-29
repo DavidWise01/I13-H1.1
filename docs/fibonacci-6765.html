@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-13 Factory · The unmapped vectors</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6f1e8;--quiet:#b9c2d3;--line:#374057;--orange:#ffbc7c;--green:#89e6bb;--mono:ui-monospace,monospace}
+body{background:#0a0e16;color:var(--paper);font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1110px;margin:auto;padding:24px 28px}
+header,footer,.flex,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.tag,small{font:600 12px/1.5 var(--mono);letter-spacing:.045em;color:var(--quiet)}
+header,footer,.tag{text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 28px/1.14 Georgia,serif}
+h1{font-size:clamp(40px,5vw,62px);letter-spacing:-.04em;margin:28px 0 12px}
+h1 span{color:var(--orange)}h3{font-size:22px}
+p{color:var(--quiet);max-width:80ch;margin:8px 0 14px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sum{color:var(--orange);font:24px Georgia,serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:22px 0}
+article{padding:20px;border:1px solid var(--line);background:#111925;border-radius:16px;min-width:0}
+button,select{cursor:pointer;font:inherit;font-size:14px;color:inherit;border:1px solid #53617e;border-radius:8px;background:#192335;padding:9px 10px}
+button{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--orange)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+:root{--lilac:#cfb2ff}
+h1 span,.sum,summary{color:var(--lilac)}
+h3{font-size:21px}
+p{font-size:14px}
+.hero p{font-size:15px}
+.grid{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+header,footer{gap:8px}
+nav{justify-content:flex-start;gap:6px;margin:14px 0}
+nav button{flex:1;padding:8px 3px;font-size:13px}
+button[aria-pressed=true]{background:#332844;border-color:var(--lilac);color:#f4eaff}
+select{display:block;width:100%;margin-top:4px;font-size:14px}
+label{display:block;color:var(--quiet);font-size:13px;margin:11px 0}
+.vector{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0 7px}
+.vector div{text-align:center;border-radius:6px;background:#1b2638;border-top:3px solid var(--tone);padding:6px 0;color:var(--tone);font-size:12px}
+.vector b{display:block;font:26px/1.22 var(--mono)}
+#badge{font:13px var(--mono);color:var(--lilac)}
+.rule{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+#choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+#choice button{padding:8px 4px;font-size:13px}
+#choice b{display:block;font-size:14px;color:var(--tone)}
+#choice small{display:block;letter-spacing:0;font-weight:400}
+#result{background:#0c1420;padding:12px 14px;border-radius:8px;border-left:3px solid var(--green)}
+#result p{margin:4px 0 0}
+#outcome{color:var(--green);font-size:20px}
+strong{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 2px}
+th{color:var(--quiet);font-weight:500}th:first-child,td:first-child{text-align:left}
+.band{display:flex;gap:3px;overflow:hidden;height:11px;border-radius:5px;margin:15px 0 10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--tone)}
+.note{font-size:13px}
+details{padding:12px 0 0;margin-top:14px;border-top:1px solid var(--line)}
+summary{cursor:pointer}
+code{font:14px/1.7 var(--mono);color:#ede0ff}
+.growth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.growth div{background:#1b2638;text-align:center;border-radius:8px;padding:8px 0}
+.growth b{font:26px Georgia,serif;display:block;color:var(--lilac)}
+.growth small{font-size:11px}
+footer{padding:15px 0;border-top:1px solid var(--line);margin-top:20px}
+[hidden]{display:none}
+@media(max-width:880px){.grid,.hero{grid-template-columns:1fr}.hero{padding-bottom:15px;gap:0}main{padding:16px 14px}article{padding:15px}header,footer{font-size:10px}.sum{font-size:21px}}
+@media(max-width:500px){article{padding:12px}nav button,select,table,#choice b{font-size:12px}.vector div,.growth small,#choice small{font-size:10px}.vector b{font-size:21px}.vector{gap:3px}#choice button{font-size:12px}.growth b{font-size:21px}.growth{gap:4px}}
+</style></head>
+<body><main>
+<header><a href="fibonacci-4181.html">← 4181 / Transform</a><span>I-13 Factory · Experiment 14</span></header>
+<div class="hero"><div><h1>The <span>unmapped</span> vectors</h1>
+<p>What happens if we keep the vector when a transformation leaves the eight operators? Follow it back to its starting point or choose a different destination.</p></div>
+<div class="sum">4181 + 2584 = 6765</div></div>
+<p id="status" role="status">Checking all 344 unmapped transfers…</p>
+<div id="app" hidden>
+<div class="grid">
+<article>
+<div class="flex"><h2>Trace a return</h2><span id="badge"></span></div>
+<nav id="presets" aria-label="Examples by destination count"><button>1 destination</button><button>2 destinations</button><button>4 destinations</button></nav>
+<label>Retained vector<select id="state"></select></label>
+<div class="vector" id="vector"></div>
+<p id="family" class="note"></p>
+<label>Original transfer · apply A → B to X<select id="origin"></select></label>
+<div class="rule flex"><h3>Choose a return</h3><button id="undo">Exact inverse</button></div>
+<p id="hint" class="note"></p>
+<div id="choice"></div>
+<div id="result" aria-live="polite"><h3 id="outcome"></h3><p id="reason"></p></div>
+<details><summary>Inspect the arithmetic</summary><div id="math"></div></details>
+</article>
+<article>
+<h2>How many ways back?</h2>
+<p>The 344 transfers produced <strong>104 distinct vectors</strong>. Every vector can return in one step. The vector alone identifies the starting operator in 24 cases.</p>
+<div class="band" id="band" aria-hidden="true"></div>
+<table><thead><tr><th>Possible destinations</th><th>Vectors</th><th>Share</th></tr></thead><tbody id="distribution"></tbody></table>
+<p class="note">Different transfers can lead to the same operator. Each destination counts once per vector. Keeping the original transfer lets us reverse all 344 events exactly.</p>
+<div class="rule"><h3>Replaying all 4,096 routes</h3></div>
+<table><thead><tr><th>Outcome</th><th>Strict</th><th>Retained</th></tr></thead><tbody id="routes"></tbody></table>
+<p id="recovery"></p>
+<div class="rule"><h3>Does the set stop growing?</h3></div>
+<div class="growth" id="growth"></div>
+<p class="note">Each box counts vectors first reached at that distance from the eight operators. The first layer is reversible, but one more transfer can leave it.</p>
+</article></div>
+<details><summary>Why the extended set is infinite</summary>
+<p>Begin with Jane Light. Repeatedly apply Jane Light → Icarium Light, retaining the full result each time. After n steps the vector is <code>[1−n, n, 0, 0, 0]</code>. Each step produces a different vector. Reversing the transfer n times returns to Jane Light.</p>
+<p>The four identity coordinates always sum to 1. The fifth coordinate records polarity. Only a single 1 among four otherwise zero identity coordinates and a polarity of 0 or 1 describe an original operator.</p>
+<p>To find the minimum number of steps back, add the magnitudes of the negative identity coordinates and measure the polarity’s distance from the interval [0, 1]. Take the larger number. Each step can repair one unit of each at once. The identity and polarity choices are independent, so any remaining units can be repaired separately.</p></details>
+<details><summary>What changed since 4181?</summary>
+<p>The original eight operators still define every transfer. In 4181 each intermediate had to match an operator. Here we retain the exact vector and require only the endpoint to match. No coordinate is rounded or clamped. The original strict results stay available.</p>
+<p>For a route A → B → C applied to X, the first step gives <code>Y = X + B − A</code>. The second gives <code>Y + C − B = X + C − A</code>. In the return panel, moves that start with B continue that route. Other moves are independent transfers.</p></details>
+<details><summary>Inspect all 6,765 positions</summary>
+<p>Positions 1 through 4,181 retain the previous model. The next 2,584 contain 344 transfer records, 104 first-layer vectors, 440 second-layer vectors, 584 recovered routes, 552 transition profiles, 552 shortest returns and eight summaries. Each profile counts the 39 distinct offsets, including the zero offset.</p>
+<button id="save">Save JSON ↓</button></details>
+</div>
+<footer><span>David Lee Wise / Root0</span><a href="fibonacci-6765.js">Model</a><a href="https://github.com/DavidWise01/I13-H1.1/blob/main/tests/fibonacci-6765.test.cjs">Tests</a></footer>
+</main>
+<script src="fibonacci-13.js"></script><script src="fibonacci-21.js"></script><script src="fibonacci-34.js"></script>
+<script src="fibonacci-55.js"></script><script src="fibonacci-89.js"></script><script src="fibonacci-144.js"></script>
+<script src="fibonacci-233.js"></script><script src="fibonacci-377.js"></script><script src="fibonacci-610.js"></script>
+<script src="fibonacci-987.js"></script>
+<script src="fibonacci-1597.js"></script>
+<script src="fibonacci-2584.js"></script>
+<script src="fibonacci-4181.js"></script>
+<script src="fibonacci-6765.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),f=Fib6765,fmt=n=>n.toLocaleString('en-US');
+const vector=v=>'['+v.join(', ')+']';
+function init(s){
+  const rows=s.slots,states=rows.slice(4525,4629),ops=rows.slice(26,34);
+  const label=i=>ops[i].label,name=i=>label(i).replace(' Light',' +').replace(' Shadow',' −');
+  const rgb=i=>rows[39+i].rgb;
+  const names=['Jane','Icarium','Patricia','TOPH','Polarity'];
+  const colors=[rgb(0),rgb(2),rgb(4),rgb(6),'#cfb2ff'];
+  const example=rows.find(r=>r.group==='Unmapped transfer'&&r.value.a===0&&r.value.b===2&&r.value.x===6);
+  const distribution=rows[6758].value,counts=rows[6760].value;
+  let v,e,choice;
+  function selectMove(j){
+    const r=v.choices[j];
+    const inverse=r.a===e.b&&r.b===e.a;
+    const linked=r.a===e.b;
+    Array.from($('choice').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===j));
+    $('outcome').textContent=(inverse?'Exact inverse':r.to===e.x?'Same origin':'New destination')+' · '+label(r.to);
+    const intro=inverse?'Reversing the recorded transfer restores '+label(e.x)+'.':
+      'Applying '+label(r.a)+' → '+label(r.b)+' returns the vector to '+label(r.to)+'.';
+    $('reason').textContent=intro+(linked?' This completes a route that stopped in 4181.':' This move starts a separate transfer.');
+    $('math').innerHTML='<p>Original input · '+label(e.x)+'</p><code>'+vector(ops[e.x].vector)+' + '+vector(rows[Number(e.source)].value.offset)+' = '+vector(v.vector)+'</code>'+
+      '<p>Return · '+label(r.a)+' → '+label(r.b)+'</p><code>'+vector(v.vector)+' + '+vector(ops[r.b].vector.map((n,k)=>n-ops[r.a].vector[k]))+' = '+vector(ops[r.to].vector)+'</code>'+
+      '<p>Original transfer · '+e.source+'<br>Retained vector · '+e.state+'</p>';
+  }
+  function origin(){
+    e=rows[Number($('origin').value)].value;
+    choice=v.choices.findIndex(r=>r.a===e.b&&r.b===e.a);
+    $('choice').replaceChildren();
+    v.choices.forEach((r,j)=>{
+      const b=document.createElement('button');
+      b.style.setProperty('--tone',rgb(r.to));
+      b.innerHTML='<small>'+name(r.a)+' → '+name(r.b)+'</small><b>'+label(r.to)+'</b>';
+      b.setAttribute('aria-label',label(r.a)+' to '+label(r.b)+', returns '+label(r.to));
+      b.onclick=()=>selectMove(j);$('choice').append(b);
+    });
+    $('hint').textContent=v.choices.length+' valid '+(v.choices.length===1?'move':'moves')+' to '+v.distinct.length+' '+(v.distinct.length===1?'operator':'operators')+'. Each button shows a move above its result.';
+    selectMove(choice);
+  }
+  function show(i,source){
+    $('state').value=i;v=states[i].value;
+    $('badge').textContent=(i+1)+' / '+states.length;
+    $('vector').innerHTML=v.vector.map((n,j)=>'<div style="--tone:'+colors[j]+'">'+names[j]+'<b>'+n+'</b></div>').join('');
+    const issues={identity:'The identity coordinates fall outside the original four names.',polarity:'Polarity falls outside light (0) and shadow (1).',both:'Both identity and polarity fall outside their original ranges.'};
+    $('family').textContent=issues[v.family]+' '+v.events.length+(v.events.length===1?' transfer produced this vector.':' transfers produced this vector.');
+    $('origin').replaceChildren();
+    for(const id of v.events){
+      const t=rows[Number(id)].value;
+      $('origin').add(new Option(name(t.a)+' → '+name(t.b)+' applied to '+name(t.x),id));
+    }
+    $('origin').value=source??v.events[0];origin();
+  }
+  states.forEach((r,i)=>$('state').add(new Option((i+1)+' · '+vector(r.value.vector)+' · '+r.value.family,i)));
+  $('origin').onchange=origin;$('state').onchange=()=>show(+$('state').value);
+  $('undo').onclick=()=>selectMove(choice);
+  function preset(n){
+    if(n===4)show(states.findIndex(r=>r.address===example.value.state),example.address);
+    else show(states.findIndex(r=>r.value.distinct.length===n));
+  }
+  Array.from($('presets').children).forEach((el,j)=>el.onclick=()=>preset(2**j));
+  Object.entries(distribution).forEach(([n,total],i)=>{
+    const tone=['#ffbc7c','#cfb2ff','#89e6bb'][i];
+    $('band').innerHTML+='<div style="background:'+tone+';flex:'+total+'"></div>';
+    $('distribution').innerHTML+='<tr><td><span class="dot" style="--tone:'+tone+'"></span>'+n+'</td><td>'+total+'</td><td>'+(100*total/states.length).toFixed(1)+'%</td></tr>';
+  });
+  const completed=counts.complete+counts.recovered;
+  $('routes').innerHTML=[['Reached an operator',counts.complete,completed],['Stopped outside',counts.unmapped+counts.recovered,counts.unmapped]].map(([title,before,after])=>'<tr><td>'+title+'</td><td>'+fmt(before)+'</td><td>'+fmt(after)+'</td></tr>').join('');
+  $('recovery').innerHTML='<strong>'+counts.recovered+' more routes finish.</strong> Each reaches the same operator as the direct transfer. The remaining '+fmt(counts.unmapped)+' end outside the original eight.';
+  $('growth').innerHTML=rows[6761].value.map((n,i)=>'<div><small>'+(i?'Layer '+i:'Original')+'</small><b>'+fmt(n)+'</b></div>').join('');
+  $('save').onclick=()=>{
+    const a=document.createElement('a');a.download='i13-6765.json';
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  preset(4);$('app').hidden=false;$('status').hidden=true;
+}
+f.run(5,'+',8).then(init).catch(e=>{$('status').textContent='HOLD · '+e.message;});
+</script></body></html>
